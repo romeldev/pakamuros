@@ -20,7 +20,7 @@ class Ups extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdUpsPlantilla,
+                'value' => $item->IdUps,
                 'text'  => $item->Denominacion
             ];
         });

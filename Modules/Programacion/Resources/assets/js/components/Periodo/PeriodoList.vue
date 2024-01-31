@@ -92,13 +92,13 @@ export default {
       title: "Gestión de Periodos",
       loading: false,
       form: new Form({
-        IdTurno: null,
+        IdPeriodoProgramacion: null,
         BuscarPor: "Descripcion",
         BuscarTexto: null,
       }),
 
       headers: [
-        { text: "Año", value: "Periodo" },
+        { text: "Año", value: "Anio" },
         { text: "Mes", value: "Mes" },
         { text: "Inicio", value: "FechaInicio" },
         { text: "Cierre", value: "FechaCierre" },
@@ -112,7 +112,7 @@ export default {
       itemsPerPage: 10,
       pageOptions: [10, 25, 50, 100],
       filtros: [
-        { text: "Año", value: "Periodo" },
+        { text: "Año", value: "Anio" },
         { text: "Mes", value: "Mes" }
       ],
     };

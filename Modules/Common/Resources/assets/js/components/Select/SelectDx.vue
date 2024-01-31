@@ -47,6 +47,7 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: Array },
         readonly: { type: Boolean },
+        IdFuenteFinanciamiento: { type: Number },
     },
 
     data() {
@@ -75,7 +76,7 @@ export default {
     methods: {
         initFocus() {
             this.$nextTick(() => {
-                this.$refs.input.focus()
+                this.$refs.autocomplete.focus()
             })
         },
 
@@ -84,7 +85,10 @@ export default {
             // this.page = 0
             // this.items = []
             // this.pageCount = 0
-            this.$refs.input.reset()
+
+            this.$nextTick(() => {
+                this.$refs.autocomplete.reset()
+            })
         },
 
         async findAndSelect(IdDiagnostico) {
@@ -121,6 +125,7 @@ export default {
                 const params = {
                     search: this.search,
                     page: this.page,
+                    IdFuenteFinanciamiento: this.IdFuenteFinanciamiento,
                 }
                 const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data.map(item => ({

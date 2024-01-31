@@ -16,10 +16,10 @@ use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use Carbon\Carbon;
 use Illuminate\Routing\Controller;
-use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Receta;
 use Modules\Caja\Http\Requests\ComprobanteStoreRequest;
+use Modules\Caja\Http\Requests\NotaCreditoRequest;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\CajaDevoluciones;
@@ -36,7 +36,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 
 class DocumentController extends Controller
 {
-    public function registrarNotaCredito(Request $request)
+    public function registrarNotaCredito(NotaCreditoRequest $request)
     {
 
         $idCajero           = auth()->user()->IdEmpleado;
@@ -253,7 +253,7 @@ class DocumentController extends Controller
                 $ordenSrvPago->IdUsuario = $idEmpleado;
                 $ordenSrvPago->IdEstadoFacturacion = 4;
                 $ordenSrvPago->ImporteExonerado = 0;
-                $ordenSrvPago->idUsuarioExonera = 0;
+                $ordenSrvPago->idUsuarioExonera = $request->IdUsuarioExonera || 0;
                 $ordenSrvPago->save();
                 //(SGH)UPDATE CAJACOMPROBANTEPAGO
                 $comprobante->IdOrdenPago = $ordenSrvPago->idOrdenPago;
@@ -296,12 +296,12 @@ class DocumentController extends Controller
             // $nrocomprobante++;
             // $newNroCompro = cajaDocNumeroFormat($nrocomprobante);
             // Documento::incrementCorrelativo($request->idCaja, $request->IdTipoComprobante, $serie, $newNroCompro);
+            Auditoria::RegistrarVSIGH('CajaComprobantesPago',  $comprobante->IdComprobantePago, $idEmpleado, 'A', $comprobante->RazonSocial, 702);
+            DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
-        Auditoria::RegistrarVSIGH('CajaComprobantesPago',  $comprobante->IdComprobantePago, $idEmpleado, 'A', $comprobante->RazonSocial, 702);
-        DB::connection('sigh')->commit();
         return response()->json($comprobante);
     }
 

@@ -12,8 +12,20 @@
                         <v-text-field label="Nombre" v-model="form.nombre" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="3">
+                    <v-col cols="12" md="2">
                         <v-text-field label="CONEXIÓN" v-model="form.conexion" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Shared" v-model="form.shared" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Driver" v-model="form.driver" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Port" v-model="form.port" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                 </template>
@@ -21,13 +33,23 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form">
+                <template #index="{ index }">
+                    {{ index + 1 }}
+                </template>
                 <template #online_status="{ item }">
                     <v-chip :color="item.online ? 'success' : 'error'" label small>
                         {{ item.online_status }}
                     </v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)" />
+                    <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)">
+                        <template #body.preprend>
+                            <v-btn @click="test(item.IdImpresora)" :disabled="hiddeWatch && can('C')" fab x-small color="primary"
+                                title="IMPRESIÓN DE PRUEBA">
+                                <v-icon>mdi-printer-pos-play-outline</v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -51,14 +73,21 @@ export default {
             status: null,
             nombre: null,
             conexion: null,
+            driver: null,
+            port: null,
+            shared: null,
         })
     }),
     created() {
         this.headers = [
+            { text: "N°", value: "index" },
             { text: "Id", value: "IdImpresora" },
-            { text: "Nombre", value: "Nombre" },
-            { text: "Conexion", value: "Conexion" },
-            { text: "Estado", value: "online_status" },
+            { text: "Nombre", value: "Nombre", sortable: true },
+            { text: "Conexion", value: "Conexion", sortable: true },
+            { text: "Shared", value: "shared", sortable: true },
+            { text: "Driver", value: "driver", sortable: true },
+            { text: "Port", value: "port", sortable: true },
+            { text: "Estado", value: "online_status", sortable: true },
             { text: "", value: "actions", width: "8rem" },
         ];
     },
@@ -66,7 +95,7 @@ export default {
         getData() {
             this.$refs.dataTable.getRecords();
         },
-        deleteItem(item){
+        async deleteItem(item) {
             this.$store.dispatch("SHOW_CONFIRM", {
                 title: "ELIMINAR IMPRESORA",
                 message: "Estas seguro de realizar esta accion?",
@@ -76,18 +105,29 @@ export default {
                 },
             });
         },
-        saveDeleteItem(item) {
-            axios.delete(this.apiResource + "/" + item.IdImpresora).then((response) => {
+        async saveDeleteItem(item) {
+            try {
+                await axios.delete(this.apiResource + "/" + item.IdImpresora);
                 this.getData();
-            });
+            } catch (error) {
+                this.$toast2("error", error);
+            }
         },
         triggerEvent(event, item) {
             if (event == 'delete') {
                 this.deleteItem(item);
-            }else{
-                this.$emit('click:crud',event, item);
+            } else {
+                this.$emit('click:crud', event, item);
             }
         },
+        async test(id) {
+            try {
+                await axios.get(this.apiResource + "/test/" + id);
+                this.$toast2("success", "Impresión de prueba realizada con exito");
+            } catch (error) {
+                this.$toast2("error", error);
+            }
+        }
     },
 };
 </script>

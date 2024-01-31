@@ -25,7 +25,6 @@ class EspecialidadCe extends ModelSIGH {
         'IdProductoInterconsulta' => 'integer',
     ];
 
-
     public function especialidad()
     {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
@@ -36,4 +35,8 @@ class EspecialidadCe extends ModelSIGH {
         return $this->belongsTo(CatalogoServicio::class, 'IdProductoConsulta', 'IdProducto')->withDefault();
     }
 
+    public function productoInterconsulta()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProductoInterconsulta', 'IdProducto')->withDefault();
+    }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\SIGH\Models\Facturacion;
+namespace Modules\Facturacion\Models;
 
 use App\Models\ModelSIGH;
 
@@ -30,4 +30,18 @@ class OrdenServicioPago extends ModelSIGH {
         'IdEstadoFacturacion' => 'integer',
         'idUsuarioExonera' => 'integer',
     ];
+
+    public function serviciosPago()
+    {
+        return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
+
+    public function OrdenServicio(){
+        return $this->belongsTo(OrdenServicio::class, 'idOrden', 'idOrden');
+    }
+
+    public function estadoFacturacion()
+    {
+        return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion')->withDefault();
+    }
 }

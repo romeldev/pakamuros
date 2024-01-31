@@ -2,7 +2,10 @@
 
 namespace Modules\Emergencia\Http\Resources;
 
+use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
+
+use Modules\Emergencia\Http\Resources\PacienteResource;
 
 class AtencionFormResource extends JsonResource
 {
@@ -28,27 +31,29 @@ class AtencionFormResource extends JsonResource
             'Edad' => $this->Edad,
             'IdTipoEdad' => $this->IdTipoEdad,
             'IdTipoSexo' => $this->paciente->IdTipoSexo,
-            'RecienNacido' => $this->datosAdicionales->RecienNacido,
+            'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
-            'NombreAcompaniante' => $this->datosAdicionales->NombreAcompaniante,
+            'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            'IdFormaPago' => $this->IdFormaPago,
-            'CodigoPrestacion' => $this->datosAdicionales->FuaCodigoPrestacion, //datos adicionales
+            // 'IdFormaPago' => $this->IdFormaPago,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+            'CodigoPrestacion' => $this->DatosAdicionales->FuaCodigoPrestacion, //datos adicionales
 
-            'IdSiaSis' => $this->datosAdicionales->IdSiaSis,
+            'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
 
+         
             // REFERENCIA
-            'IdTipoReferenciaOrigen' => $this->datosAdicionales->IdTipoReferenciaOrigen,
-            'NroReferenciaOrigen' => $this->datosAdicionales->NroReferenciaOrigen,
-            'IdEstablecimientoOrigen' => $this->datosAdicionales->IdEstablecimientoOrigen,
+            'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
+            'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $this->DatosAdicionales->IdEstablecimientoOrigen: $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen,
+            'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
+            'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
+
             // 'IdTriajeIngreso' => $this->triajeIngreso->id,
             'IdTriaje' => $this->triajeIngreso->IdTriaje,
-
-            'NombreEstablecimientoOrigen' => needle($this->datosAdicionales->establecimientoOrigen)->Nombre,
 
             // Control
             'IdEspecialidad' => $this->IdEspecialidadMedico,
@@ -67,6 +72,49 @@ class AtencionFormResource extends JsonResource
             'IdPosicionLesionadoALAB' => $this->atencionEmergencia->IdPosicionLesionadoALAB,
             'IdGrupoOcupacionalALAB' => $this->atencionEmergencia->IdGrupoOcupacionalALAB,
             'IdTipoAgenteAGAN' => $this->atencionEmergencia->IdTipoAgenteAGAN,
+
+
+            'Paciente' => new PacienteResource($this->Paciente),
+
+            'Filiacion' => $this->getFiliacion(),
         ];
+    }
+
+    public function getEstablecimientoOrigen()
+    {
+        $establecimientoOrigen = null;
+        if($this->DatosAdicionales->IdTipoReferenciaOrigen) {
+            $establecimientoOrigen = $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA
+            ? $this->DatosAdicionales->EstablecimientoOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoOrigen->Nombre
+            : $this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Codigo.' - '.$this->DatosAdicionales->EstablecimientoNoMinsaOrigen->Nombre;
+        }
+
+        return $establecimientoOrigen;
+    }
+
+    public function getFiliacion()
+    {
+        $filiacion = [
+            'IdSiaSis' => null,
+            'CodigoAsegurado' => null,
+            'CodigoEstab' => null,
+            'UbicacionEstab' => null,
+            'DescripcionEstab' => null,
+            'Estado' => null,
+            'FechaCaducidad' => null,
+            'DescripcionEstab' => null,
+        ];
+        if($this->DatosAdicionales->IdSiaSis){
+            $filiacion = [
+                'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
+                'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
+                'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
+                'Estado' => $this->DatosAdicionales->SisFiliacion->Estado,
+                'FechaCaducidad' => $this->DatosAdicionales->SisFiliacion->FechaCaducidad,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
+            ];
+        }
+
+        return $filiacion;
     }
 }

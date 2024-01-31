@@ -1,0 +1,84 @@
+export default {
+    icon: "img-config",
+    clave: "KG",
+    title: "General",
+    items: [
+        {
+            icon: "mdi-loupe",
+            title: "Diagnosticos",
+            to: { name: "general.diagnosticos" },
+            clave: "Diagnosticos",
+        },
+
+
+        // Fact - Config
+        {
+            icon: "mdi-table",
+            title: "Bienes e Insumos",
+            to: { name: "general.bienes-insumos" },
+            clave: "CatalogoBienes",
+        },
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Servicios",
+            to: { name: "general.catalogo-servicios" },
+            clave: "Servicios",
+        },
+
+        // General
+        {
+            icon: "mdi-table",
+            title: "Parametros",
+            to: { name: "general.parametros" },
+            clave: "Parametros",
+        },
+                {
+            icon: "mdi-shopping",
+            title: "Ups Hospital",
+            to: { name: "common.ups" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Servicios Hospital",
+            to: { name: "common.servicio" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-package-up",
+            title: "Punto Carga",
+            to: { name: "common.puntoCarga" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-package",
+            title: "Producto / Plan",
+            to: { name: "common.productoPlan" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-clipboard-account",
+            title: "Fuente Financiamiento",
+            to: { name: "common.fuenteFinanciamiento" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-store-cog-outline",
+            title: "Consultorios",
+            to: { name: "general.consultorios" },
+            clave: "Especialidades",
+        },
+        {
+            icon: "mdi-monitor",
+            title: "Sistema",
+            to: { name: "general.sistema" },
+            clave: "Sistema",
+        },
+        {
+            icon: "img-comando",
+            title: "Tareas Programadas",
+            to: { name: "general.tareas-programadas" },
+            clave:"Sistema",
+        },
+    ],
+};

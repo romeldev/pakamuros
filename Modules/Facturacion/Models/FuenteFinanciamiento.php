@@ -2,7 +2,10 @@
 
 namespace Modules\Facturacion\Models;
 
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\TipoFinanciador;
+use App\SIGH\Models\Maestra\AreaTramitaSeguro;
 
 class FuenteFinanciamiento extends ModelSIGH {
 
@@ -10,7 +13,15 @@ class FuenteFinanciamiento extends ModelSIGH {
 
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
+    const SIS = 3;
+    const UTILIZADOEN = [
+        ['value'    => 1,   'text'=>'CONSULTORIO EXTERNOS'],
+        ['value'    => 2,   'text'=> 'Hospitalización/Emergencia'],
+        ['value'    => 3,   'text'=> 'Ambos'],
+    ];
+
     protected $fillable = [
+        'IdFuenteFinanciamiento',
         'Descripcion',
         'IdTipoFinanciamiento',
         'idTipoConceptoFarmacia',
@@ -25,6 +36,7 @@ class FuenteFinanciamiento extends ModelSIGH {
     ];
 
     protected $casts = [
+        'IdFuenteFinanciamiento' => 'integer',
         'IdTipoFinanciamiento' => 'integer',
         'idTipoConceptoFarmacia' => 'integer',
         'UtilizadoEn' => 'integer',
@@ -58,5 +70,38 @@ class FuenteFinanciamiento extends ModelSIGH {
     public function tarifas()
     {
         return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+    public function tipoFinanciador(){
+        return $this->belongsTo(TipoFinanciador::class, 'idTipoFinanciador','idTipoFinanciador');
+    }
+
+    public function tipoConceptoFarmacia(){
+        return $this->belongsTo(FarmTipoConcepto::class, 'idTipoConceptoFarmacia', 'idTipoConcepto');
+    }
+
+    public function areaTramitaSeguros(){
+        return $this->belongsTo(AreaTramitaSeguro::class, 'idAreaTramitaSeguros', 'idAreaTramitaSeguros'); //todas
+    }
+    public function tarifario(){
+        return $this->hasMany(Tarifa::class, 'idFuenteFinanciamiento', 'IdFuenteFinanciamiento');
+    }
+
+    public function saveData($request)
+    {   
+        
+        $this->IdFuenteFinanciamiento       = $request->IdFuenteFinanciamiento;
+        $this->Descripcion                  = $request->Descripcion;
+        $this->IdTipoFinanciamiento         = $request->IdTipoFinanciamiento;
+        $this->idTipoConceptoFarmacia       = $request->idTipoConceptoFarmacia;
+        $this->UtilizadoEn                  = $request->UtilizadoEn;
+        $this->CodigoFuenteFinanciamientoSEM= $request->CodigoFuenteFinanciamientoSEM;
+        $this->idAreaTramitaSeguros         = $request->idAreaTramitaSeguros;
+        $this->EsUsadoEnCaja                = $request->EsUsadoEnCaja;
+        $this->CodigoHIS                    = $request->CodigoHIS;
+        $this->idTipoFinanciador            = $request->idTipoFinanciador;
+        $this->codigo                       = $request->codigo;
+        $this->save();
+
+        return $this;
     }
 }

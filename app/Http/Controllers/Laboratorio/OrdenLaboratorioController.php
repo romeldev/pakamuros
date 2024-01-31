@@ -24,6 +24,7 @@ use Illuminate\Support\Facades\Cache;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Laboratorio\Jobs\AudDelExamJob;
 use Modules\Laboratorio\Jobs\AudDelOrdenLabJob;
+use Modules\Laboratorio\Http\Resources\OrdenListResources;
 
 class OrdenLaboratorioController extends Controller
 {
@@ -65,18 +66,13 @@ class OrdenLaboratorioController extends Controller
     {
         try {
             DB::beginTransaction();
-            $maxIdOrden =  OrdenLaboratorio::max('IdOrdenLaboratorio');
             $IdEmpleado = $request->IdEmpleado;
             $request->merge([
-                'IdOrdenLaboratorio' => (int) $maxIdOrden + 1,
                 'empleado_id'        => $IdEmpleado,
             ]);
-            //Habilito la inserción de primary key
-            DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio ON');
             $orden = OrdenLaboratorio::create($request->all());
             $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;
-            //Deshabilito la inserción de primary key
-            DB::unprepared('SET IDENTITY_INSERT OrdenesLaboratorio OFF');
+            (\Modules\Laboratorio\Models\v1\Orden::find($IdOrdenLaboratorio))->despacharReceta();
             foreach ($request->examenes as $key => $value) {
                 $this->clonaExamen($value, $IdOrdenLaboratorio, $IdEmpleado);
             }
@@ -518,7 +514,6 @@ class OrdenLaboratorioController extends Controller
         $user = User::find($request->IdEmpleado);
         $id = $request->IdOrdenLaboratorio;
         $orden = OrdenLaboratorio::findOrFail($id);
-        DB::beginTransaction();
         try {
             if ($orden->Estado === "Completado" && !$user->canCargo("Respons.Laboratorio")) {
                 throw new \Exception("No tienes permisos para eliminar una orden completada");
@@ -546,10 +541,8 @@ class OrdenLaboratorioController extends Controller
             }
             AudDelOrdenLabJob::dispatch($orden, $request->IdEmpleado, $id);
         } catch (\Exception $th) {
-            DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        DB::commit();
         //event(new OrdenEvent((int)$orden->IdOrdenLaboratorio, "Eliminar", $request->IdEmpleado, true, $orden));
         return ['status' => 200, 'message' => 'OK'];
     }
@@ -615,12 +608,12 @@ class OrdenLaboratorioController extends Controller
             }
             $this->verificarEstado($request->IdOrdenLaboratorio, $request->IdEmpleado);
             $orden->insertInInterfazado();
+            Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
+            DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             throw new Exception($th->getMessage(), 1);
         }
-        Auditoria::Registrar($request->IdEmpleado, 'OrdenesLaboratorio', 'EditarExamenes', $orden->IdOrdenLaboratorio);
-        DB::commit();
         $message = ['added' => $examenesAdded, 'removed' => $examenesRemoved];
         Cache::forget('OL.ExamenesPorIdOL.' . $request->IdOrdenLaboratorio);
         event(new OrdenEvent((int)$request->IdOrdenLaboratorio, "EditarExamenes", $request->IdEmpleado, true, $message));
@@ -652,11 +645,7 @@ class OrdenLaboratorioController extends Controller
     }
     private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
     {
-        $maxIdExam =  Examen::max('IdExamen');
-        //Habilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Examenes ON');
         $examen = Examen::create([
-            'IdExamen'           => (int) $maxIdExam + 1,
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
             'Descripcion'        => $examen_old['Descripcion'],
@@ -666,8 +655,6 @@ class OrdenLaboratorioController extends Controller
             'clave_e'            => $examen_old['IdExamenPlantilla'],
             'empleado_id'        => $IdEmpleado
         ]);
-        //Deshabilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $subexamenes = $plantilla->subexamenes;
         foreach ($subexamenes as $key => $examen_old) {
@@ -678,11 +665,7 @@ class OrdenLaboratorioController extends Controller
     }
     private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
     {
-        $maxIdExam =  Examen::max('IdExamen');
-        //Habilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Examenes ON');
         $examen = Examen::create([
-            'IdExamen'           => (int) $maxIdExam + 1,
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
             'IdAreaLaboratorio'  => $examen_old['IdAreaLaboratorio'],
             'Descripcion'        => $examen_old['Descripcion'],
@@ -693,18 +676,12 @@ class OrdenLaboratorioController extends Controller
             'examen_id'        => $Id_padre,
             'empleado_id'        => $IdEmpleado
         ]);
-        //Deshabilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Examenes OFF');
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $pruebas = $plantilla->pruebas;
-        //Habilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Pruebas ON');
         foreach ($pruebas as $key => $prueba_old) {
-            $maxIdPrueba =  Prueba::max('IdPrueba');
             $prueba = $prueba_old->replicate()->fill([
                 'IdExamen' => $examen->IdExamen
             ]);
-            $prueba->IdPrueba = (int) $maxIdPrueba + 1;
             $prueba->IdExamen = $examen->IdExamen;
             $prueba->clave_p = $prueba_old->IdPrueba;
             $prueba->EsPlantilla = false;
@@ -712,11 +689,10 @@ class OrdenLaboratorioController extends Controller
             $prueba->val_ref_det = NULL;
             $prueba->save();
         }
-        //Deshabilito la inserción de primary key
-        DB::unprepared('SET IDENTITY_INSERT Pruebas OFF');
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
+
     private function saveExamen($value, Examen $examen, $idEmpleado)
     {
         $examen->Comentarios = $value['Comentarios'];

@@ -1,5 +1,10 @@
 export default [
     {
+        path: "/spa/archivo/pacientes",
+        name: "archivo.pacientes",
+        component: require('@moduleArchivo/views/pacientes').default,
+    },
+    {
         path: "/spa/archivo/archivero",
         name: "archivo.archivero",
         component: require('@moduleArchivo/views/ArchiveroView').default,
@@ -50,5 +55,15 @@ export default [
                 component: require('@moduleArchivo/views/atencion/Resultados').default,
             },
         ]
+    },
+    {
+        path: "/spa/archivo/movimiento-hc",
+        name: "archivo.movimientohc",
+        component: require('./views/HCMovimiento.vue').default,
+    },
+    {
+        path: "/spa/archivo/archivero-hc",
+        name: "archivo.archiverohc",
+        component: require('./views/HCArchivero.vue').default,
     },
 ];

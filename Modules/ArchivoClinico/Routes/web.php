@@ -12,6 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\ArchivoClinico\Http\Controllers\MovimientoHCController;
 
 Route::prefix('archivoclinico')->group(function () {
     Route::get('atenciones/{atencion}', 'CommonController@atencion');
@@ -31,4 +32,16 @@ Route::prefix('archivoclinico')->group(function () {
     //     Route::get('filter', 'ArchiveroController@filter');
     //     Route::get('', 'ArchiveroController@records');
     // });
+
+    Route::apiResource('movimiento-hc', 'MovimientoHCController');
+    Route::get('cita-asignada-list','MovimientoHCController@listCitasAsignadasFilter');// MovimientoHCController::class, 'listCitasAsignadasFilter');
+    Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
+    Route::get('devolucion-hc','MovimientoHCController@devolucionHc');
+    Route::get('movimiento-generico','MovimientoHCController@movimientoGenerico');
+    Route::get('hc-last','MovimientoHCController@hcLast');
+    Route::post('empleado-busq','MovimientoHCController@listEmpleadoFilter');
+
+    Route::apiResource('archivero-hc','ArchiveroHCController');
+    Route::get('archivero-servicio','ArchiveroHCController@archiveroServiciosPaginate');
+    Route::get('servicios','ArchiveroHCController@archiveroServicios');
 });

@@ -3,7 +3,9 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Carbon\Carbon;
+use Modules\Facturacion\Models\CatalogoServicio;
 
 class Cita extends ModelSIGH {
 
@@ -44,9 +46,45 @@ class Cita extends ModelSIGH {
         'EsCitaAdicional' => 'boolean',
     ];
 
+    public function getCupoAttribute()
+    {
+        $cupos = $this->Programacion->Cupos;
+        $index = 0;
+        foreach($cupos as $key => $cupo)
+        {
+            if($cupo['FechaInicio'] == $this->FechaInicio->format('Y-m-d H:i') && $cupo['FechaFin'] == $this->FechaFin->format('Y-m-d H:i')){
+                $index = $key;
+                break;
+            }
+        }
+
+        // encontrar el index del cupo dentro de la coleccion de cupos
+        // $index = $cupos->search(function($cupo, $key){
+        //     return $cupo['FechaInicio'] == $this->FechaInicio->format('Y-m-d H:i')
+        //         && $cupo['FechaFin'] == $this->FechaFin->format('Y-m-d H:i') && false;
+        // });
+
+        return $index+1;
+    }
+
+    public function programacion()
+    {
+        return $this->belongsTo(ProgramacionMedica::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function cuenta(){
+        return $this->hasOneThrough(
+            CuentaAtencion::class,
+            Atencion::class,
+            'IdAtencion',
+            'IdCuentaAtencion',
+            'IdAtencion',
+            'IdCuentaAtencion');
     }
 
     public function medico()
@@ -63,6 +101,10 @@ class Cita extends ModelSIGH {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
     }
 
+    public function producto(){
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
+    }
+
     public function getFechaReferenciaAttribute()
     {
         $fecha = $this->attributes['FechaReferencia'];
@@ -71,6 +113,20 @@ class Cita extends ModelSIGH {
             return Carbon::createFromFormat('d/m/Y', $fecha);
         }else {
             return null;
+        }
+    }
+
+    public function getFechaInicioAttribute()
+    {
+        return Carbon::parse($this->Fecha->format('Y-m-d').' '.$this->HoraInicio);
+    }
+
+    public function getFechaFinAttribute()
+    {
+        if($this->HoraInicio > $this->HoraFin) {
+            return Carbon::parse($this->Fecha->format('d-m-Y').' '.$this->HoraFin)->addDay();
+        }else {
+            return Carbon::parse($this->Fecha->format('Y-m-d').' '.$this->HoraFin);
         }
     }
 

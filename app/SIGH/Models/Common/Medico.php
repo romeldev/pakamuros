@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Especialidad;
 use Modules\Common\Models\Empleado;
+use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 
 class Medico extends ModelSIGH {
 
@@ -49,5 +50,10 @@ class Medico extends ModelSIGH {
     public function servicios()
     {
         return $this->hasManyThrough(Servicio::class, MedicoEspecialidad::class, 'IdMedico', 'IdEspecialidad', 'IdMedico', 'IdEspecialidad');
+    }
+
+    public function programacionesMedicas()
+    {
+        return $this->hasMany(ProgramacionMedica::class, 'IdMedico', 'IdMedico');
     }
 }

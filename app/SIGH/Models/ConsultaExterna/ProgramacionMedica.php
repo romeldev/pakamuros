@@ -3,11 +3,13 @@
 namespace App\SIGH\Models\ConsultaExterna;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\DepartamentoHospital;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\TipoProgramacion;
+use Carbon\Carbon;
 
 class ProgramacionMedica extends ModelSIGH {
 
@@ -76,5 +78,53 @@ class ProgramacionMedica extends ModelSIGH {
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
-    
+
+    public function citas(){
+        return $this->hasMany(Cita::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function getCuposAttribute()
+    {
+        $tiempo = $this->TiempoPromedioAtencion;
+        $fechaInicio = $this->FechaInicio->clone();
+        $fechaFin = $this->FechaFin->clone();
+
+        $cupos = [];
+        //generar listado de cupos
+        while($fechaInicio->lt($fechaFin)) {
+            $cupos[] = [
+                'FechaInicio' => $fechaInicio->format('Y-m-d H:i'),
+                'FechaFin' => $fechaInicio->addMinutes($tiempo)->format('Y-m-d H:i'),
+            ];
+        }
+
+        return collect($cupos);
+    }
+
+    public function getFechaInicioAttribute()
+    {
+        return Carbon::parse($this->Fecha->format('Y-m-d').' '.$this->HoraInicio);
+    }
+
+    public function getFechaFinAttribute()
+    {
+        if($this->HoraInicio > $this->HoraFin) {
+            return Carbon::parse($this->Fecha->format('d-m-Y').' '.$this->HoraFin)->addDay();
+        }else {
+            return Carbon::parse($this->Fecha->format('Y-m-d').' '.$this->HoraFin);
+        }
+    }
+
+    //get all programaciones through servicio and limit for Fecha
+    public function programacionServicio(){
+        return $this->hasManyThrough(
+            ProgramacionMedica::class,
+            Servicio::class,
+            'IdServicio',
+            'IdServicio',
+            'IdServicio',
+            'IdServicio')
+            ->whereDate('Fecha', '=', $this->Fecha->format('Y-m-d'));
+    }
+
 }

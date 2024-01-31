@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Farmacia\Saldo;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -40,7 +41,7 @@ class CatalogoBienInsumo extends ModelSIGH
         'IdPaisOrigen',
         'Petitorio',
         'TipoProductoSismed',
-        'esPaquete',
+        // 'esPaquete',
     ];
 
     protected $casts = [
@@ -55,6 +56,7 @@ class CatalogoBienInsumo extends ModelSIGH
         'PrecioDistribucion'        => 'float',
         'PrecioDonacion'            => 'float',
         'PrecioUltCompra'           => 'float',
+        'Petitorio'           => 'boolean',
     ];
 
     public $appends = [
@@ -63,6 +65,25 @@ class CatalogoBienInsumo extends ModelSIGH
         'Concentracion',
         'Presentacion',
     ];
+
+    public static function tiposProducto()
+    {
+        return [
+            ['value' => self::TIPO_MEDICAMENTO, 'text' => 'MEDICAMENTO'],
+            ['value' => self::TIPO_INSUMO, 'text' => 'INSUMO'],
+        ];
+    }
+
+    public function getTipoProductoDescripcionAttribute()
+    {
+        if($this->TipoProducto == self::TIPO_MEDICAMENTO){
+            return 'MEDICAMENTO';
+        }else if($this->TipoProducto == self::TIPO_INSUMO){
+            return 'INSUMO';
+        }else{
+            return 'DESCONOCIDO';
+        }
+    }
 
     public function getCodigoNombreAttribute()
     {
@@ -92,6 +113,17 @@ class CatalogoBienInsumo extends ModelSIGH
     public function precios()
     {
         return $this->hasMany(CatalogoBienInsumoHosp::class, 'IdProducto', 'IdProducto');
+    }
+
+    public function tiposFinanciamiento()
+    {
+        return $this->belongsToMany(TipoFinanciamiento::class, 'FactCatalogoBienesInsumosHosp', 'IdProducto', 'IdTipoFinanciamiento')
+            // ->using(CatalogoBienInsumoHosp::class)
+            // ->withPivot([
+            //     'PrecioUnitario',
+            //     'Activo',
+            // ])
+            ;
     }
 
     public function saldos()
@@ -168,5 +200,64 @@ class CatalogoBienInsumo extends ModelSIGH
         }
 
         return $query;
+    }
+
+    public function deleteData()
+    {
+        $this->tiposFinanciamiento()->detach();
+        $this->delete();
+        return true;
+    }
+
+    public function saveData($request)
+    {
+        $this->Codigo = $request->Codigo;
+        $this->Nombre = $request->Nombre;
+        $this->NombreComercial = $request->NombreComercial;
+        $this->IdGrupoFarmacologico = $request->IdGrupoFarmacologico;
+        $this->IdSubGrupoFarmacologico = $request->IdSubGrupoFarmacologico;
+        $this->IdPartida = $request->IdPartida;
+        $this->IdCentroCosto = $request->IdCentroCosto;
+        $this->PrecioCompra = $request->PrecioCompra;
+        $this->PrecioDistribucion = $request->PrecioDistribucion;
+        $this->PrecioDonacion = $request->PrecioDonacion;
+        $this->PrecioUltCompra = $request->PrecioUltCompra;
+        $this->idTipoSalidaBienInsumo = $request->IdTipoSalidaBienInsumo;
+        $this->StockMinimo = $request->StockMinimo;
+        $this->TipoProducto = $request->TipoProducto;
+        $this->Denominacion = $request->Denominacion;
+        $this->Concentracion = $request->Concentracion;
+        $this->Presentacion = $request->Presentacion;
+        $this->FormaFarmaceutica = $request->FormaFarmaceutica;
+        $this->MaterialEnvase = $request->MaterialEnvase;
+        $this->PresentacionEnvase = $request->PresentacionEnvase;
+        $this->Fabricante = $request->Fabricante;
+        $this->IdPaisOrigen = $request->IdPaisOrigen;
+        $this->Petitorio = $request->Petitorio;
+        $this->TipoProductoSismed = $request->TipoProductoSismed;
+        // $this->esPaquete = $request->esPaquete;
+        $this->save();
+
+        $this->savePrecios($request->Precios);
+        // dd('CatalogoBienInsumo', $this->load('Precios')->toArray());
+        return $this;
+    }
+
+    public function savePrecios($data)
+    {
+        $data = collect($data)->filter(function($row){
+            $precio = trim($row['PrecioUnitario']);
+            return $precio != '';
+        });
+
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['IdTipoFinanciamiento'] => [
+                    'PrecioUnitario' => $row['PrecioUnitario'],
+                    'Activo' => true,
+                ]
+            ];
+        })->toArray();
+        $x = $this->tiposFinanciamiento()->sync($data);
     }
 }

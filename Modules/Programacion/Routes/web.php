@@ -16,11 +16,17 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('programacion')->group(function() {
     Route::get('/', 'ProgramacionMedicaController@index');
 
-    Route::apiResource('calendarizacion','ProgramacionMedicaController');
+  //  Route::apiResource('calendarizacion','ProgramacionMedicaController');
+    Route::apiResource('programacionMedica','ProgramacionMedicaController');
+
     Route::apiResource('programacionServicio','VwProgramacionServiciosController');
     Route::apiResource('turnos','TurnoController');
     Route::apiResource('periodos','PeriodoProgramacionController');
     Route::apiResource('servicios','ServicioController');
+    Route::apiResource('medico','MedicoController')
+    ->parameters(['medico' => 'MedicoController']);
+    
+
   
     Route::get('/common', 'CommonController@index');
 });

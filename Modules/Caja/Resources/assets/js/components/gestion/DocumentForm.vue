@@ -177,17 +177,28 @@
                                 <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader">
                                     <template slot="Cantidad" slot-scope="{ item }">
                                         <v-text-field @keyup="changeCantidad(item)" @keydown.tab="newService()"
-                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto"
-                                            dense></v-text-field>
+                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto" dense>
+                                        </v-text-field>
                                     </template>
                                     <template slot="Total" slot-scope="{ item, index }">
                                         <v-text-field class="rm-inputline" readonly v-model="item.Total" hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.Total')"
-                                            dense></v-text-field>
+                                            :error-messages="form.errors.get('detalles.' + index + '.Total')" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="Codigo" slot-scope="{ item, index }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo" hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.Codigo')" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="PrecioUnitario" slot-scope="{ item, index }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario" hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.PrecioUnitario')" dense>
+                                        </v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
                                         <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
-                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon></v-btn>
+                                            color="error" x-small icon><v-icon small>mdi-delete</v-icon>
+                                        </v-btn>
                                     </template>
                                 </CSlimDataTable>
                             </v-col>
@@ -195,9 +206,17 @@
                     </v-col>
                 </v-row>
                 <v-row justify="end">
+                    <v-col cols="4" md="3">
+                        <v-autocomplete class="rm-inputline" :items="serv_social"
+                            :error-messages="form.errors.get('IdUsuarioExonera')" v-model="form.IdUsuarioExonera"
+                            label="Serv.Social" min="0" :disabled="disables.ServSocial" hide-details="auto" dense clearable>
+                        </v-autocomplete>
+                    </v-col>
+                    <v-spacer></v-spacer>
                     <v-col cols="4" md="1">
                         <v-text-field class="rm-inputline" v-model="form.SubTotal" label="SubTotal" min="0" dense
-                            hide-details type="number" readonly></v-text-field>
+                            hide-details type="number" readonly>
+                        </v-text-field>
                     </v-col>
                     <v-col cols="4" md="1">
                         <v-text-field class="rm-inputline" v-model="igv" label="IGV" min="0" dense hide-details
@@ -206,8 +225,8 @@
                 </v-row>
                 <v-row>
                     <v-col cols="4" md="2">
-                        <v-text-field v-model="form.Exoneraciones" label="Exonerado" min="0" dense hide-details
-                            background-color="blue lighten-5" type="number"></v-text-field>
+                        <v-text-field v-model="form.Exoneraciones" label="Exonerados" min="0" dense hide-details
+                            background-color="blue lighten-5" type="number" @input="changeExoneracion"></v-text-field>
                     </v-col>
                     <v-col cols="4" md="2">
                         <v-text-field class="rm-inputline" v-model="form.PagoCuenta" label="Pago a cuenta" dense
@@ -233,7 +252,7 @@
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
-                <v-btn color="primary" @click="save ()" :loading="form.busy"> GUARDAR</v-btn>
+                <v-btn color="primary" @click="save()" :loading="form.busy"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
         <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente"></ModalOrdenesPendientes>
@@ -300,6 +319,8 @@ export default {
             IdOrdenPago: null,
             IdReceta: null,
             idsis: null,
+            IdUsuarioExonera: null,
+            TipoOperacionId: 1,
             //DATOS ADICIONALES
             fact_doc_id_receptor: '1',
             nro_doc_receptor: null,
@@ -334,6 +355,9 @@ export default {
         documentosPaciente() {
             if (!this.meta?.tipos_documento) return [];
             return this.meta['tipos_documento'].filter(x => x.value != "6");
+        },
+        serv_social() {
+            return this.meta['serv_social'] || [];
         },
         vuelto() {
             let val = this.form.Efectivo - this.total;
@@ -408,6 +432,7 @@ export default {
                 items: false,
                 rmItems: false,
                 receta: false,
+                ServSocial: true,
             };
             switch (this.params.tipoOpeId) {
                 case 1:
@@ -417,6 +442,7 @@ export default {
                     base.tipoDocId = false;
                     base.nroDoc = false;
                     base.cuenta = false;
+                    base.ServSocial = this.form.Exoneraciones > 0 ? false : true;
                     break;
                 case 2:
                     base.orden = false;
@@ -813,6 +839,7 @@ export default {
             }
             let disponible = await this.verificarSerieDocumento();
             if (!disponible) return;
+            this.form.TipoOperacionId = this.params.tipoOpeId;
             this.form.NroSerie = this.comprobante.NroSerie;
             this.form.NroComprobante = this.comprobante.NroDocumento;
             this.form.IdGestionCaja = this.idGestionCaja;
@@ -851,6 +878,11 @@ export default {
                 this.loadingFiliacion = false
             }
         },
+        changeExoneracion(value) {
+            if (!(value > 0)) {
+                this.form.IdUsuarioExonera = null;
+            }
+        }
     },
 };
 </script>

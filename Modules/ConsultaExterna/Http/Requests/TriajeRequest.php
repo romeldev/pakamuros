@@ -4,11 +4,16 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cita;
+use App\SIGH\Models\ConsultaExterna\TriajeCe;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
 use Illuminate\Validation\Rule;
+use Modules\Facturacion\Models\EstadoFacturacion;
+use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class TriajeRequest extends FormRequest
 {
@@ -27,8 +32,9 @@ class TriajeRequest extends FormRequest
      */
     public function rules()
     {
+        $now = now()->format('Y-m-d');
+
         $rules = [
-            // SIGNOS VITALES
             'IdAtencion' => [
                 'required',
                 'integer',
@@ -43,24 +49,72 @@ class TriajeRequest extends FormRequest
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
 
+            'Fecha' =>'required|date|date_equals:'.$now,
+
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
 
         $rules = $this->validarValoresNormales($rules);
 
+
+        $atencion = Atencion::find($this->IdAtencion);
+        $triaje = TriajeCe::find($this->IdAtencion);
+        $esNuevo = !($triaje && $triaje->TriajeFecha);
+
+        if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
+            $rules['Filiacion.IdSiaSis'] = 'required';
+            $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
+        }
+
         return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+            'Fecha.date_equals' => 'El triaje solo puede ser registrado el mismo día de la cita',
+            'Filiacion.FechaCaducidad.after_or_equal' => 'La filiacion SIS a expirado a la fecha de hoy',
+        ];
     }
 
     public function withValidator($validator)
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
-                $atencion = Atencion::find($this->IdAtencion);
-                if( $atencion->FechaIngreso->format('Y-m-d') !== now()->format('Y-m-d')){
-                    // $validator->errors()->add("TriajeFecha", "No es posible agregar los datos, debido a que la fecha de la cita es diferente a la fecha actual");
-                }
+
+                // $this->validarSisActivo();
+
+                $this->validarPagosPendientes();
             });
         }
+    }
+
+    public function validarPagosPendientes()
+    {
+        $atencion = Atencion::find($this->IdAtencion);
+
+        $generaPago = $atencion->TipoFinanciamiento->GeneraPago==1;
+
+        if($generaPago) {
+            $ordenServicio = OrdenServicio::where('IdCuentaAtencion', $atencion->IdCuenta)
+                ->where('IdPuntoCarga', PuntoCarga::ADMISION_CE)
+                ->first();
+            $ordenServicioPago = $ordenServicio? $ordenServicio->ordenesServicioPago()->with('EstadoFacturacion')->first(): null;
+
+            if($ordenServicioPago==null) {
+                $this->validator->errors()->add('IdOrdenPago', 'La cuenta de atencion no tiene registro de pago');
+                return;
+            }else {
+                $serviciosPagoTotal = $ordenServicioPago->serviciosPago->sum('Total');
+
+
+                if($ordenServicioPago->EstadoFacturacion->IdEstadoFacturacion != EstadoFacturacion::PAGADO && $serviciosPagoTotal>0) {
+                    $this->validator->errors()->add('IdOrdenPago', 'La orden de pago no esta facturada');
+                    return;
+                }
+            }
+        }
+
     }
 
     public function validarValoresNormales($rules)

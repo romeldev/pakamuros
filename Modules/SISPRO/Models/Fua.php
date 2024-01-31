@@ -189,6 +189,12 @@ class Fua extends ModelSISPRO {
         return $this->hasMany(FuaAtencion::class, 'IdFua', 'IdFua');
     }
 
+    public function fuaObservaciones()
+    {
+        return $this->hasMany(FuaObservacion::class, 'IdFua', 'IdFua');
+    }
+
+
     public function modalidadAtencion()
     {
         return $this->belongsTo(ModalidadAtencion::class, 'IdModalidadAtencion', 'IdModalidadAtencion')->withDefault();
@@ -324,6 +330,8 @@ class Fua extends ModelSISPRO {
 
     public function deleteData()
     {
+        $fuaTmp = FuaTmp::add($this->FuaDisa, $this->Lote, $this->Correlativo);
+
         $s = $this->fuaSmis()->delete();
         $p = $this->fuaProcedimientos()->delete();
         $i = $this->fuaInsumos()->delete();
@@ -341,25 +349,27 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
-        $fuaGenerator = FuaGenerator::next();
+        //verificar si hay un correlativo temporar para reusar
+        $fuaGenerator = FuaTmp::next();
+        if($fuaGenerator==null){
+            $fuaGenerator = FuaGenerator::next();
+        }
 
         if($this->IdFua==null) {
             $this->IdDigitador = auth()->id();
             $this->FechaRegistro = now();
             // $this->Anio = '2023';
             // $this->Mes = '08';
+
+            $this->FuaDisa = $fuaGenerator->Disa;
+            $this->Lote = $fuaGenerator->Lote;
+            $this->Correlativo = $fuaGenerator->Numero;
         }
+        $this->IdEstado = $request->IdEstado;
 
         $fechaAtencion = Carbon::create($request->FechaAtencion);
         $this->Anio = $fechaAtencion->year;
         $this->Mes = str_pad($fechaAtencion->month, 2, '0', STR_PAD_LEFT);
-
-        $this->IdEstado = EstadoFua::CERRADO;
-
-        $this->FuaDisa = $fuaGenerator->Disa;
-        $this->Lote = $fuaGenerator->Lote;
-        $this->Correlativo = $fuaGenerator->Numero;
-
         $this->IpressRenaes = $request->IpressRenaes;
 
         // Colegio
@@ -462,7 +472,7 @@ class Fua extends ModelSISPRO {
             $this->DestinoRefNumero = null;
         }
 
-        $this->Observaciones = $request->Observaciones;
+        // $this->Observaciones = $request->Observaciones;
 
         $this->save();
 
@@ -529,7 +539,7 @@ class Fua extends ModelSISPRO {
         $this->FuaResponsable->Colegiatura = $data['Colegiatura'];
         $this->FuaResponsable->Rne = $data['Rne'];
         $this->FuaResponsable->save();
-        // dd('FuaResponsable', $this->FuaResponsable->toArray());
+        // dd('FuaResponsable', $this->FuaResponsable->load('Empleado')->toArray());
         return $this->FuaResponsable;
     }
 

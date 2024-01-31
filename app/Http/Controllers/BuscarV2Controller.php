@@ -22,6 +22,8 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Modules\Facturacion\Models\FuenteFinanciamiento;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\SIS\Models\InstitucionEducativa;
 use Modules\SISPRO\Models\Maestra\Iiee;
 
@@ -33,9 +35,17 @@ class BuscarV2Controller extends Controller
             ->when($request->IdDiagnostico, function($q) use($request) {
                 $q->where('IdDiagnostico', $request->IdDiagnostico);
             }, function($q) use($request) {
-                $q->where('CodigoCIE10', 'like', "{$request->search}%");
-                $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+
+                $q->where(function($q) use($request) {
+                    $q->where('CodigoCIE10', 'like', "{$request->search}%");
+                    $q->orWhere('Descripcion', 'like', "%{$request->search}%");
+                });
+
             })
+            ->when($request->IdFuenteFinanciamiento == FuenteFinanciamiento::SIS, function($q){
+                $q->whereNotNull('CodigoSis');
+            })
+            ->where('EsActivo', true)
             ->orderBy('CodigoCIE10')
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
@@ -92,12 +102,13 @@ class BuscarV2Controller extends Controller
 
         $IdFarmacias = [6, 8, 116, 155, 211];
 
-
         // 6	FARMACIA 1 PRINCIPAL-SISMED	F	01	1	04210F01	6	23:59	T
         // 8	FARMACIA 3 HOSPITALIZADOS-SISMED	F	01	1	04210F05	6	23:59	T
         // 116	FARMACIA 4 DOSIS UNITARIA -SISMED	F	01	0	04210F04	2345671	__:__
         // 155	FARMACIA ESTRATEGIAS SANITARIAS-Sismed	F	01	1	04210F08	2345671	__:__
         // 211	FARMACIA 6 - EMERGENCIA (NUEVA) - SISMED	F	01	1	04210F06	2345671	23:59	T
+
+        $buscarSinStock = param('RECETA.SIN_STOCK')==='1';
 
         $data = CatalogoBienInsumo::query()
         ->when($request->search, function($query, $search) {
@@ -107,14 +118,15 @@ class BuscarV2Controller extends Controller
                 return $query->where('Nombre', 'like', "%{$search}%");
             }
         })
-        ->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
-            return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
-                return $query->where([
-                    'idTipoLocales' => 'F',
-                    // 'idAlmacen' => $IdFarmacia,
-                ])
-                ->whereIn('idAlmacen', $IdFarmacias)
-                ;
+        ->when($buscarSinStock===false, function($q) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
+            return $q->whereHas('Saldos', function($query) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
+                return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function($query) use($IdFarmacia, $IdFarmacias) {
+                    return $query->where([
+                        'idTipoLocales' => 'F',
+                    ])
+                    ->whereIn('idAlmacen', $IdFarmacias)
+                    ;
+                });
             });
         })
         ->with(['Saldos' => function($query) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {

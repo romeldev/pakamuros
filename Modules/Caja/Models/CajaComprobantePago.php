@@ -10,6 +10,7 @@ use App\Models\Paciente;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Http\Resources\ComprobanteDocResource;
+use Modules\Farmacia\Models\FarmPreVenta;
 
 class CajaComprobantePago extends ModelSIGH
 {
@@ -49,6 +50,7 @@ class CajaComprobantePago extends ModelSIGH
         'idsis',
         "IdPreventa",
         "IdOrdenPago",
+        "IdReceta",
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/
@@ -120,13 +122,14 @@ class CajaComprobantePago extends ModelSIGH
         return $this->attributes["RUC"];
     }
 
+    public function getComprobanteFMTAttribute($value)
+    {
+        return $this->NroSerie . '-' . cajaDocNumeroFormat($this->NroDocumento);
+    }
+
     public function getRazonSocialFinalAttribute($value)
     {
-        $datoAdicional = $this->datoAdicional;
-        if ($datoAdicional) {
-            return $datoAdicional->razon_social_receptor;
-        }
-        return $this->attributes["RazonSocial"];
+        return $this->datoAdicional->razon_social_receptor ?? $this->attributes["RazonSocial"];
     }
 
     public function getRUCAttribute($value)
@@ -159,13 +162,9 @@ class CajaComprobantePago extends ModelSIGH
     {
         $configuracion      = app('config')->get('facturacion');
         $url = $configuracion['url'];
-        //dd($this);
         $factControl = $this->facturacionElectronicaEmitida;
-        if ($factControl && $factControl->respuesta) {
-            $respuesta = $factControl->respuesta;
-            if ($respuesta->success) {
-                return $url . "print/document/{$respuesta->data->external_id}";
-            }
+        if ($factControl && $factControl->respuesta && $factControl->respuesta->success) {
+            return $url . "print/document/{$factControl->respuesta->data->external_id}";
         }
 
         return null;
@@ -174,32 +173,23 @@ class CajaComprobantePago extends ModelSIGH
     public function getUrlAnulacionFactControlAttribute()
     {
         $resp = $this->notaCreditoResponse;
-        if ($resp) {
-            $url = $resp->url;
-            return $url . "print/document/{$resp->data->external_id}";
-        }
-
-        return null;
+        if (!$resp) return null;
+        $url = $resp->url;
+        return $url . "print/document/{$resp->data->external_id}";
     }
 
     public function getNumeroNotaCreditoAttribute()
     {
         $resp = $this->notaCreditoResponse;
-        if ($resp) {
-            return $resp->data->number;
-        }
-
-        return null;
+        if(!$resp) return null;
+        return $resp->data->number;
     }
 
     public function getFileNameNotaCreditoAttribute()
     {
         $resp = $this->notaCreditoResponse;
-        if ($resp) {
-            return $resp->data->filename;
-        }
-
-        return null;
+        if (!$resp) return null;
+        return $resp->data->filename;
     }
 
     public function getTipoComprobanteTextAttribute()
@@ -289,9 +279,19 @@ class CajaComprobantePago extends ModelSIGH
         return $this->hasOne(ComprobanteDatoAdicional::class, 'IdComprobantePago', 'IdComprobantePago');
     }
 
+    public function farmPreventa()
+    {
+        return $this->belongsTo(FarmPreVenta::class, 'IdPreventa', 'IdPreventa');
+    }
+
+    public function devoluciones()
+    {
+        return $this->hasMany(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
     public function getTicket($format = 80, $height = null)
     {
-        // boost the memory limit if it's low ;)
+        /*boost the memory limit if it's low */
         ini_set('memory_limit', '256M');
         $init_height = 200;
         $config = [
@@ -307,13 +307,11 @@ class CajaComprobantePago extends ModelSIGH
         } else {
             $pdf = mpdfclass($config);
         }
-        // retrieve data from model or just static date
+        /*retrieve data from model or just static date*/
         $data['document'] = $this;
-        //dd($this->Total);
-        //return view("caja::pdf.ticket", $data);
         $pdf->loadView("caja::pdf.ticket", $data);
         $pageTotal = optional($pdf->getMpdf())->page;
-        //change height of page
+        /*change height of page*/
         if ($pageTotal > 1) {
             if ($height) {
                 $init_height = $height;
@@ -333,12 +331,12 @@ class CajaComprobantePago extends ModelSIGH
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$this->NroSerie', @NroDocumento='$this->NroDocumento';");
     }
 
-    public function getDetalles()
+    public function getDetallesAttribute()
     {
         $detalles = [];
         $detalles = array_merge($detalles, $this->detallesPorServicios());
         $detalles = array_merge($detalles, $this->detallesPorProductos());
-        return $detalles;
+        return collect($detalles);
     }
 
     public function getQRInformation()

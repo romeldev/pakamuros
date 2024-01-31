@@ -2,7 +2,7 @@
 
 namespace Modules\Programacion\Models;
 use App\Models\ModelSIGH;
-
+use Modules\Common\Models\Servicio;
 
 class Consultorio extends ModelSIGH
 {
@@ -43,7 +43,8 @@ class Consultorio extends ModelSIGH
         'NoUsaMensajeTexto',     
         'NoUsaMensajeTexto',
         'TipoEmergencia',
-        'TiempoPromedioAtencion'
+        'TiempoPromedioAtencion',        
+        'Color',
     ];
 
     protected $casts = [
@@ -54,7 +55,7 @@ class Consultorio extends ModelSIGH
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
         'Triaje' => 'boolean',
-
+        'TiempoPromedioAtencion'=>'integer',  
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',     
     ];
@@ -66,12 +67,25 @@ class Consultorio extends ModelSIGH
                 'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
                 'IdEspecialidad'  => $item->IdEspecialidad,
+                'TiempoPromedioAtencion'=>$item->TiempoPromedioAtencion,
+                'IdTipoServicio'    => $item->IdTipoServicio
             ];
         });
     } 
 
-    public function Especialidad(){
-        return $this->belongsTo(Especialidad::class,'IdEspecialidad');
+    public function scopeDisplaySelectPc($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdServicio,
+                'text'  => $item->Nombre,
+                'IdDepartamentoId'=>$item->Especialidades->IdDepartamento,
+            ];
+        });
+    } 
+
+    public function Especialidades(){
+        return $this->belongsTo(Servicio::class,'IdEspecialidad')->withDefault();
     }
 
 

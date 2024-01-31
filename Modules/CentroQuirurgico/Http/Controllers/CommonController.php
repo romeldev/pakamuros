@@ -56,6 +56,9 @@ class CommonController extends Controller
     {
         $query = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
             ->withoutAccentsColumn("Nombre")
+            ->whereHas('FactCatalogoServiciosHosp', function ($q) use($request) {
+                $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
             ->where('idEstado', '<>', 0);
         if (isset($request->ptsCarga)) {
             $pto_carga = explode(',', $request->ptsCarga);

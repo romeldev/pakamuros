@@ -5,8 +5,8 @@
                 @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
                 :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
                 :sort-desc="sortDesc">
-                <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item }">
-                    <slot :name="head.value" :item="item">{{ item[head.value] }}</slot>
+                <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
+                    <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
                 </template>
             </v-data-table>
         </v-col>
@@ -138,6 +138,9 @@ export default {
         this.addPerPageOption(this.perPage);
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
+            if(isNaN(parseInt(this.pagination?.per_page))){
+                this.pagination.per_page = 15;
+            }
         }
 
         if (this.autoSearch) {
@@ -179,16 +182,17 @@ export default {
                         this.$emit('handleItem', data.data[0])
                     }
                     if (data.hasOwnProperty('meta')) {
+                        let per_page = isNaN(parseInt(data.meta.per_page)) ? 15 : parseInt(data.meta.per_page);
                         delete data.meta.path;
                         this.pagination = data.meta;
-                        this.pagination.per_page = parseInt(data.meta.per_page);
+                        this.pagination.per_page = per_page;
                     } else {
+                        let per_page = isNaN(parseInt(data.per_page)) ? 15 : parseInt(data.per_page);
                         let meta = {
                             current_page: data.current_page,
                             from: data.from,
                             last_page: data.last_page,
-                            // path: data.path,
-                            per_page: parseInt(data.per_page),
+                            per_page: per_page,
                             to: data.to,
                             total: data.total,
                         };
@@ -235,6 +239,9 @@ export default {
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;
             }
+        },
+        replaceRecords(records){
+            this.records = records;
         },
     },
 

@@ -40,6 +40,11 @@
                         v-model="form.IdFTipoF" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
+                <v-col cols="6" md="3">
+                    <v-autocomplete :items="recetaEstados" label="Estado" hide-details="auto" dense outlined clearable
+                        v-model="form.IdEstado" @change="getRecords()">
+                    </v-autocomplete>
+                </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="4"
                         @dblclick:row="selected($event)">
@@ -101,6 +106,7 @@ export default {
             IdMedico: null,
             IdServicio: null,
             IdCuenta: null,
+            IdEstado: 1,
             IdFTipoF: null,
             FechaInicio: moment().startOf("month").format("YYYY-MM-DD"),
             FechaFin: moment().format("YYYY-MM-DD"),
@@ -123,6 +129,7 @@ export default {
             "medicos": state => state.repo.maestras.medicos,
             "servicios": state => state.repo.maestras.servicios,
             "tiposFinanciamiento": state => state.repo.maestras.tiposFinanciamiento,
+            "recetaEstados": state => state.farmacia.maestras.meta.recetaEstados || [],
         })
     },
     methods: {

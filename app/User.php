@@ -11,7 +11,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpKernel\Exception\UnauthorizedHttpException;
 use Laravel\Sanctum\HasApiTokens;
-use Modules\Common\Models\Empleado;
+use Modules\Common\Models\EmpleadoLugarTrabajo;
 
 class User extends Authenticatable
 {
@@ -221,6 +221,10 @@ class User extends Authenticatable
     public function cargos()
     {
         return $this->belongsToMany(TipoCargo::class, 'EmpleadosCargos', 'idEmpleado', 'idCargo');
+    }
+
+    public function lugaresTrabajoPivot(){
+        return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
     }
 
     public function canCargo(String $cargo)

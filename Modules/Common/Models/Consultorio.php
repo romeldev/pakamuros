@@ -3,102 +3,161 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
-use Modules\Maestro\Models\TipoServicio;
-use Modules\Maestro\Models\UpsRenaes;
+use Modules\Facturacion\Models\PuntoCarga;
+use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 
+/*El Consultorio es un alias vinculado a la tabla servicios */
 class Consultorio  extends ModelSIGH
 {
-    protected $table = 'VConsultorios';
+    protected $table = 'VConsultorios'; 
 
     protected $primaryKey = 'IdConsultorio';
-    
+
     protected $fillable = [
-        'Nombre',
-        'IdServicio',
         'IdTipoServicio',
+        'IdServicio',
+        'Nombre',
         'Codigo',
-        'SVG',
+        'GeneraFua',
+        'Activo',
         'IdProducto',
-        'soloTipoSexo',
-        'maximaEdad',
-        'codigoServicioSEM',
-        'ubicacionSEM',
-        'codigoServicioHIS',
-        'CostoCeroCE',
-        'MinimaEdad',
-        'idEstado',
-        'Triaje',
-        'EsObservacionEmergencia',
+        
+        'IdTipoSexo',
+        'IdTipoEdad',
+        'EdadMinima',
+        'EdadMaxima',
+        
+        'GeneraFuaEnCita',
+        'CostoCeroCe',
+        'RequiereTriaje',
+        
         'UsaModuloNinoSano',
         'UsaModuloMaterno',
-        'UsaGalenHos',
-        'TipoEdad',
-        'UsaFUA',
-        'codigoServicioSuSalud',
-        'codigoServicioFUA',
-        'FuaTipoAnexo2015',
-        'codigoServicioRenaes',
-        'EsTriaje',
-        'EsTopico',
-        'TipoEmergencia',
+        
+        'EsTriajeEmer',
+        'EsTopicoEmer',
+        'EsObservacionEmer',
+        
+        'CodigoRenaes',
         'TiempoPromedioAtencion',
+        'Color',
     ];
+
     protected $casts = [
-        'IdServicio' => 'integer',
         'IdTipoServicio' => 'integer',
+        'IdServicio' => 'integer',
+        'UsaFua' => 'boolean',
+        'Activo' => 'boolean',
         'IdProducto' => 'integer',
-        'soloTipoSexo' => 'integer',
-        'maximaEdad' => 'integer',
-
-        'MinimaEdad' => 'integer',
-        'idEstado' => 'integer',
-
-        'Triaje' => 'boolean',
-        'EsObservacionEmergencia' => 'boolean',
+        
+        'IdTipoSexo' => 'integer',
+        'IdTipoEdad' => 'integer',
+        'EdadMinima' => 'integer',
+        'EdadMaxima' => 'integer',
+        
+        'GeneraFuaEnCita' => 'boolean',
+        'CostoCeroCe' => 'boolean',
+        'RequiereTriaje' => 'boolean',
+        
         'UsaModuloNinoSano' => 'boolean',
         'UsaModuloMaterno' => 'boolean',
-        'UsaGalenHos' => 'boolean',
-        'TipoEdad' => 'integer',
-        'UsaFUA' => 'boolean',
-        'FuaTipoAnexo2015' => 'integer',
-        'EsTriaje' => 'boolean',
-        'EsTopico' => 'boolean',
-        'TipoEmergencia' => 'integer',
+        
+        'EsTriajeEmer' => 'boolean',
+        'EsTopicoEmer' => 'boolean',
+        'EsObservacionEmer' => 'boolean',
+        
         'TiempoPromedioAtencion' => 'integer',
     ];
 
-    public function scopeDisplaySelect($builder)
-    {
-        return $builder->get()->transform(function ($item) {
-            return [
-                'value' => $item->IdConsultorio,
-                'text'  => $item->Nombre,
-            ];
-        });
-    }
-
     public function servicio()
     {
-        return $this->belongsTo(Servicio2::class, 'IdServicio', 'IdServicio')->withDefault();
+        return $this->belongsTo(ServicioV::class, 'IdServicio', 'IdServicio')->withDefault();
     }
 
-    public function tipoServicio()
+    public function puntoCarga()
     {
-        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
+        return $this->hasOne(PuntoCarga::class, 'idServicio', 'IdConsultorio')->withDefault();
     }
 
-    public function upsHis()
+    public function serviciosSis()
     {
-        return $this->belongsTo(UpsRenaes::class, 'codigoServicioHIS', 'UPS')->withDefault();
+        return $this->belongsToMany(ServicioSis::class, 'SIGH.dbo.ServiciosCodPrestacional', 'idservicio', 'FuaCodigoPrestacion', 'IdConsultorio', 'IdServicio');
+        // return $this->belongsToMany(CatalogoBien::class, 'RecetaDetalle',                    'idReceta',    'idItem',        'idReceta',            'IdProducto')
+    }
+    
+    public function saveData($request)
+    {
+        $this->IdServicio = $request->IdServicio;
+        $this->IdTipoServicio = $this->Servicio->IdTipoServicio;
+        $this->Nombre = $request->Nombre;
+        $this->Codigo = $request->Codigo;
+        $this->GeneraFua = $request->GeneraFua;
+        $this->Activo = $request->Activo;
+        $this->IdProducto = $request->IdProducto;
+        
+        $this->IdTipoSexo = $request->IdTipoSexo;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->EdadMinima = $request->IdTipoEdad? $request->EdadMinima: null;
+        $this->EdadMaxima = $request->IdTipoEdad? $request->EdadMaxima: null;
+        
+        $this->GeneraFuaEnCita = $request->GeneraFuaEnCita?? null;
+        $this->CostoCeroCe = $request->CostoCeroCe?? null;
+        $this->RequiereTriaje = $request->RequiereTriaje?? null;
+        $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
+        $this->UsaModuloMaterno = $request->UsaModuloMaterno?? null;
+        
+        $this->EsTriajeEmer = $request->EsTriajeEmer?? false;
+        $this->EsTopicoEmer = $request->EsTopicoEmer?? false;
+        $this->EsObservacionEmer = $request->EsObservacionEmer?? false;
+        
+        $this->CodigoRenaes = $request->CodigoRenaes;
+        $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
+        $this->Color = $request->Color;
+        $this->save();
+
+        $this->savePuntoCarga($request);
+        $this->saveServiciosSis($request->ServiciosSis);
+        // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
+        return $this;
     }
 
-    public function upsSem()
+    public function saveServiciosSis($data)
     {
-        return $this->belongsTo(UpsRenaes::class, 'codigoServicioSEM', 'UPS')->withDefault();
+        $data = collect($data);
+
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['Codigo'] => [
+                    'nombre' => $this->Nombre,
+                ]
+            ];
+        })->toArray();
+
+        $this->ServiciosSis()->sync($data);
     }
 
-    public function upsFua()
+    public function savePuntoCarga($request)
     {
-        return $this->belongsTo(UpsRenaes::class, 'codigoServicioFUA', 'UPS')->withDefault();
+        if($request->EsPuntoCarga) {
+            if(!$this->PuntoCarga->IdPuntoCarga){
+                $ultimoPunto = PuntoCarga::orderBy('IdPuntoCarga', 'desc')->first();
+                $this->PuntoCarga->IdPuntoCarga = $ultimoPunto? $ultimoPunto->IdPuntoCarga+1: 1;
+            }
+
+            $this->PuntoCarga->Descripcion = $this->Nombre;
+            $this->PuntoCarga->idServicio = $this->IdConsultorio;
+            $this->PuntoCarga->IdUPS = $this->Servicio->IdUps;
+            $this->PuntoCarga->save();
+            $this->load('PuntoCarga');
+        }else {
+            $this->PuntoCarga()->delete();
+        }  
+    }
+
+    public function deleteData()
+    {
+        $this->PuntoCarga()->delete();
+        $this->ServiciosSis()->detach();
+        return $this->delete();
     }
 }

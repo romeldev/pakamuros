@@ -4,6 +4,7 @@ namespace Modules\Programacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
+
 class ProgramacionMedicaResource extends JsonResource
 {
     /**
@@ -15,28 +16,37 @@ class ProgramacionMedicaResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdProgramacionAsistencial'=> $this->IdProgramacionAsistencial,
-            'Fecha'=> $this->Fecha->format('Y-m-d'),
-            'HoraInicio'=> $this->HoraInicio->format('H:i'),
-            'HoraFin'=>  $this->HoraFin->format('H:i'),
-            'FechaRegistro'=>  $this->FechaRegistro,
-            'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,
-            'IdConsultorio'=> $this->IdConsultorio,
+            'IdProgramacion'=> $this->IdProgramacion,
             'IdMedico'=> $this->IdMedico,
+            'IdDepartamento'=> $this->IdDepartamento,
+            'Fecha'=> $this->Fecha->format('Y-m-d'),
+            'HoraInicio'=> $this->HoraInicio,           
+            'HoraFin'=>  $this->HoraFin,
+            'IdTipoProgramacion'=> $this->IdTipoProgramacion,
+            'Descripcion'=> $this->Descripcion,
             'IdTurno'=>  $this->IdTurno,
-            'IdPeriodoProgramacion'=>$this->IdPeriodoProgramacion,            
-            'IdEstadoRegistroProgramacion'=>  $this->IdEstadoRegistroProgramacion,            
+            'IdEspecialidad'=>  $this->IdEspecialidad,
+            'Color'=>  $this->Color,
+            'IdServicio'=> $this->IdServicio,
+            'IdTipoServicio'=> $this->IdTipoServicio,
+            'FechaReg'=>  $this->FechaReg,
+            'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,
+            'HoraFinProgramacion'=>  $this->HoraFinProgramacion,  
+            'IdPeriodoProgramacion'=>$this->IdPeriodoProgramacion, 
             //relaciones
-            'NombreConsultorio'=> $this->Consultorio->Denominacion,
-            'NombreServicio'=> $this->Consultorio->Servicio->Denominacion,   
-            'IdServicio'=> $this->Consultorio->Servicio->IdServicio,    
-            'NombreUps'=> $this->Consultorio->Servicio->Ups->UpsPlantilla->Denominacion,
-            'IdUps'=> $this->Consultorio->Servicio->Ups->IdUps,
-            'NombreDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->Denominacion,
-            'IdDepartamento'=> $this->Consultorio->Servicio->Ups->Departamento->IdDepartamento,
+            'NombreConsultorio'=> $this->Servicios->Nombre,
+            //'NombreServicio'=> $this->Servicios->Especialidades->Nombre,   
+           // 'IdServicio'=> $this->Servicios->Especialidades->IdEspecialidad,    
+            'NombreUps'=> $this->Servicios->Especialidades->Ups->Denominacion,
+            'IdUps'=> $this->Servicios->Especialidades->Ups->IdUps,
+            'NombreDepartamento'=> $this->Servicios->Especialidades->DepartamentoHospital->Denominacion,
+            'IdDepartamento'=> $this->Servicios->Especialidades->DepartamentoHospital->IdDepartamento,            
             'Periodo'=> $this->PeriodoProgramacion->AnioMes,
-            'NombreMedico'=>$this->Medicos->DatosMedico,
+            'NombreMedico'=>$this->Medico->DatoMedico,
+            'Cita'=>$this->Cita,
+            'Color'=>$this->Servicios->Color,
 
         ];
     }
 }
+

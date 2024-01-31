@@ -27,7 +27,6 @@ use App\SIGH\Models\Facturacion\CatalogoPaquete;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use App\SIGH\Models\Maestra\RecetaDosis;
 use App\SIGH\Models\Maestra\RecetaVia;
-use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
@@ -39,11 +38,13 @@ use App\Http\Requests\SelectEspecialidadMedicosResource;
 use App\Http\Resources\CFullAtencionResource;
 use App\Http\Resources\CFullPacienteResource;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\MotivoInterconsulta;
 use App\SIGH\Models\Maestra\RecetaFrecuencia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoInterconsulta;
 use App\User;
+use Modules\SISPRO\Models\Maestra\TipoDocumento;
 
 class CommonController extends Controller
 {
@@ -253,17 +254,16 @@ class CommonController extends Controller
 
 
     public function getMetaConsultaFiliacionSis(Request $request) {
-        $data['documentos'] = TipoDocumento::whereIn('ide_IdTipoDocumento', [1,3])->orderBy('ide_IdTipoDocumento')->displaySelect();
-        $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
-            return [
-                'value' => $index.'-'.$item->lot_IdTablaSiasis,
-                'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
-            ];
-        });
-        // $data['formatos'] = TipoFormato::where([
-        //     'tfrm_Atencion' => 'S',
-        //     'tfrm_IdEstado' => 0
-        // ])->displaySelect();
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get();
+
+        // $data['formatos'] = ProcedureSIS::TipoFormatoSIS()->map(function($item, $index) {
+        //     return [
+        //         'value' => $index.'-'.$item->lot_IdTablaSiasis,
+        //         'text' => $item->lot_IdTablaSiasis.' = '.$item->tfrm_Descripcion.' ('.$item->tfrm_Descripcion.')'
+        //     ];
+        // });
+        $data['formatos'] = [];
+
         return response()->json(['data' => $data]);
     }
 

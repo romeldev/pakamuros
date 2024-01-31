@@ -1,0 +1,106 @@
+<template>
+    <v-row class="pa-3">
+        <v-col cols="12" sm="6">
+            <General :data-form="form.General" @update="updateGeneral"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Logos :data-form="form.Logos" @update="updateLogos"/>
+        </v-col>
+        <v-col cols="12" sm="3">
+            <Reniec :data-form="form.Reniec" @update="updateReniec"/>
+        </v-col>
+        <v-col cols="12" sm="3">
+            <ConsultaSis :data-form="form.ConsultaSis" @update="updateConsultaSis"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Facturacion :data-form="form.Facturacion" @update="updateFacturacion"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Parametros />
+        </v-col>
+    </v-row>
+</template>
+
+<script>
+import General from '../components/Sistema/General.vue'
+import Reniec from '../components/Sistema/Reniec.vue'
+import ConsultaSis from '../components/Sistema/ConsultaSis.vue'
+import Logos from '../components/Sistema/Logos.vue'
+import Facturacion from '../components/Sistema/Facturacion.vue'
+import Parametros from '../components/Sistema/Parametros.vue'
+import Soasis from '../components/Sistema/Soasis.vue'
+
+export default {
+    components: {
+        General,
+        Reniec,
+        Logos,
+        ConsultaSis,
+        Facturacion,
+        Parametros,
+        Soasis,
+    },
+
+    data() {
+        return {
+            form: new Form({
+                General: {},
+                Reniec: {},
+                Logos: {},
+                ConsultaSis: {},
+                Facturacion: {},
+                Soasis: {},
+            })
+        }
+    },
+
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        updateGeneral(data) {
+            this.form.General = data
+        },
+
+        updateReniec(data) {
+            this.form.Reniec = data
+        },
+
+        updateLogos(data) {
+            this.form.Logos = data
+        },
+
+        updateConsultaSis(data) {
+            this.form.ConsultaSis = data
+        },
+
+        updateFacturacion(data) {
+            this.form.Facturacion = data
+        },
+
+        updateSoasis(data) {
+            this.form.Soasis = data
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const {data} = await axios.get('/common/sistema')
+                this.form.fill(data.data)
+            } catch (error) {
+                
+            } finally {
+                this.loading = false
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

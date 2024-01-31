@@ -4,6 +4,7 @@ namespace Modules\SISPRO\Models;
 
 use App\Events\GenericEvent;
 use App\Models\ModelSISPRO;
+use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
 use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
@@ -13,6 +14,7 @@ use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
 
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Storage;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -32,6 +34,7 @@ class Paquete extends ModelSISPRO {
     protected $fillable = [
         'Anio',
         'Mes',
+        'Correlativo', // (new)
         'IdPeriodo',
 
         'IdEstadoEnvio',
@@ -74,6 +77,7 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta' => 'array',
     ];
 
+
     public function getAnioMesAttribute()
     {
         return $this->Anio.'-'.$this->Mes;
@@ -115,13 +119,55 @@ class Paquete extends ModelSISPRO {
         return $this->belongsToMany(Fua::class, 'paquetes_fuas', 'IdPaquete', 'IdFua');
     }
 
+    public static function codigoRenaes()
+    {
+        $codigo = parametro(280); //'COD RENAES'
+        $codigo = str_pad($codigo, 8, '0', STR_PAD_LEFT);
+        return $codigo;
+    }
+
+    public static function generaNombre($anio, $mes, $correlativo=null)
+    {
+        $correlativoTmp = null;
+
+        if($correlativo==null){
+
+            $ultimoPaquete = Paquete::query()
+            ->where('Anio', $anio)
+            ->where('Mes', $mes)
+            ->orderBy('IdPaquete', 'desc')
+            ->orderBy('Correlativo', 'desc')
+            ->first();
+
+            if($ultimoPaquete && $ultimoPaquete->Correlativo){
+                $correlativoTmp = ((int) $ultimoPaquete->Correlativo) +1;
+                $correlativoTmp = str_pad($correlativoTmp, 5, '0', STR_PAD_LEFT);
+            }else{
+                $correlativoTmp = '00001';
+            }
+        }else {
+            $correlativoTmp = $correlativo;
+        }
+
+        $nombre = implode('', [
+            self::codigoRenaes(),
+            $anio,
+            $mes,
+            $correlativoTmp
+        ]);
+
+        return $nombre;
+    }
+
     public function saveData($request)
     {
         $this->IdEstado = EstadoPaquete::REGISTRADO;
         $this->IdPeriodo = $request->IdPeriodo;
-        $this->Anio = $this->Periodo->Anio;
-        $this->Mes = $this->Periodo->Mes;
-        $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
+        $this->Anio = $request->Anio;
+        $this->Mes = $request->Mes;
+        $this->Correlativo = $request->Correlativo;
+        $this->Nombre = $this->generaNombre($this->Anio, $this->Mes, $this->Correlativo).'.zip';
+        // $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
         // $this->IdEstado = EstadoPaquete::LOCAL;
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
@@ -289,8 +335,7 @@ class Paquete extends ModelSISPRO {
             'Resumen' => $textResumen,
         ], $paquetePath);
 
-
-        $password = config('sis.fua.password_zip');
+        $password = param('SOASIS.PASSWORD_ZIP');
         $output = $this->filepath;
         $res = zipped($tmpFolder, $output, $password);
         $this->eliminarCarpeta($tmpFolder);
@@ -375,107 +420,20 @@ class Paquete extends ModelSISPRO {
         //     throw new \Exception("Error: el paquete ya registro envio previamente", 1);
         // }
 
-        $body = view('sispro::soap.registro_fua_batch', [
-            'canal' => config('sis.fua.canal'),
-            'usuario' => config('sis.fua.usuario'),
-            'autorizacion' => config('sis.fua.autorizacion'),
-            'nombreZip' => $this->Nombre,
-            'dataZip' => $this->Contents,
-        ])->render();
+        $servicioSoasis = new ServicioSoasis();
+        $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
 
-        // dd($body);
-
-        $url = config('sis.fua.webservice');
-
-        try {
-            $response = Http::withoutVerifying()->withHeaders([
-                'content-type' => 'text/xml; charset=utf-8',
-                'User-Agent' => getUserAgent(),
-            ])->withBody(
-                $body, 'text/xml'
-            )->post($url);
-
-
-            if($response->status()==200){
-                $xmlResponse = str_replace('soap:', '', $response->body());
-
-                $xmlObject = simplexml_load_string($xmlResponse);
-                $json = json_encode($xmlObject);
-                $response = json_decode($json, true);
-                $data = $response['Body']['registrarFuaResponse']?? null;
-
-                // dd('data respuesta', $data);
-
-                $this->guardarRespuestaEnvio($data);
-
-                $enviado = $data['codigo']==0;
-                $res = [
-                    'status' => $enviado,
-                    'message' => $enviado? 'Paquete enviado!': $data['respuesta']
-                ];
-            }else {
-                $res = [
-                    'status' => false,
-                    'message' => "Error: Codigo HTTP {$response->status()}",
-                ];
-            }
-        } catch (\Exception $e) {
-            $res = [
-                'status' => false,
-                'message' => "Exception: {$e->getMessage()}",
-            ];
-        }
+        if($res['status']) $this->guardarRespuestaEnvio($res['data']);
         return $res;
     }
 
     public function consultar()
     {
-        $body = view('sispro::soap.consulta_paquete', [
-            'canal' => config('sis.fua.canal'),
-            'usuario' => config('sis.fua.usuario'),
-            'autorizacion' => config('sis.fua.autorizacion'),
-            'nombrePaquete' => explode('.', $this->Nombre)[0],
-        ])->render();
+        $servicioSoasis = new ServicioSoasis();
+        $res = $servicioSoasis->consultaPaquete(explode('.', $this->Nombre)[0]);
 
-        $url = config('sis.fua.webservice');
-
-        try {
-            $response = Http::withoutVerifying()->withHeaders([
-                'content-type' => 'text/xml; charset=utf-8',
-                'User-Agent' => getUserAgent(),
-            ])->withBody(
-                $body, 'text/xml'
-            )->post($url);
-
-
-            if($response->status()==200){
-                $xmlResponse = str_replace('soap:', '', $response->body());
-                $xmlObject = simplexml_load_string($xmlResponse);
-                $json = json_encode($xmlObject);
-                $response = json_decode($json, true);
-
-                $data = $response['Body']['consultarPaqueteResponse']?? null;
-
-                $this->guardarRespuestaConsulta($data);
-
-                $res = [
-                    'status' => true,
-                    'message' => 'Paquete consultado!'
-                ];
-            }else {
-                $res = [
-                    'status' => false,
-                    'message' => "Error: Codigo HTTP {$response->status()}",
-                ];
-            }
-        } catch (\Exception $e) {
-            $res = [
-                'status' => false,
-                'message' => "Exception: {$e->getMessage()}",
-            ];
-        }
+        if($res['status']) $this->guardarRespuestaConsulta($res['data']);
         return $res;
-
     }
 
     public function guardarRespuestaConsulta($data)
@@ -512,8 +470,7 @@ class Paquete extends ModelSISPRO {
         $this->save();
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
 
-
-        $this->actualizaEstadoFuasObservados();
+        // $this->actualizaEstadoFuasObservados();
     }
 
 

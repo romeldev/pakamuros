@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="700" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -16,15 +16,32 @@
                     ref="BuscarCuenta"
                     @searched="handleBuscarCuenta"
                     @onClear="handleClearBuscarCuenta"
-                    v-if="action=='create'"
+                    v-if="action=='create' && !atencion.IdAtencion"
                 />
 
                 <v-row>
                     <v-col cols="12">
-                        <InfoAtencion :paciente="paciente" :atencion="atencion" />
+                        <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" @click:clear="clearForm()" />
+
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('IdOrdenPago')"
+                            v-html="form.errors.get('IdOrdenPago')"
+                        ></span>
                     </v-col>
+
                     <v-col cols="12" sm="5">
                         <InfoPaciente :paciente="paciente" :atencion="atencion" />
+
+                        <InfoFiliacion class="mt-3"
+                            ref="InfoFiliacion"
+                            v-if="esAtencionSis"
+                            :loading="loadingFiliacion"   
+                        />
+
+                        <span class="text-caption red--text pl-3"
+                            v-if="form.errors.has('Filiacion.FechaCaducidad')"
+                            v-html="form.errors.get('Filiacion.FechaCaducidad')"
+                        ></span>
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -122,29 +139,33 @@
                                     suffix="cm"
                                 ></v-text-field>
                             </v-col>
+                            <!-- Fecha -->
+                            <v-col cols="12">
+                                <v-text-field dense outlined
+                                    disabled
+                                    type="date"
+                                    label="Fecha de atención"
+                                    v-model="form.Fecha"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Fecha')"
+                                    :error-messages="form.errors.get('Fecha')"
+                                ></v-text-field>
+                            </v-col>
                         </v-row>
                     </v-col>
-
-                    <v-col cols="12" v-if="$beforeDate('2023-06-21')" class="py-0">
-                         <v-alert text prominent dense
-                            type="warning"
-                            icon="mdi-alert"
-                            class="mb-0 text-caption"
-                        >
-                            <b>Actualizacion! </b> Se unifico el ingreso de la presión sistólica y diastólica en un solo campo llamado presión arterial (PA)
-                            debe ingresar los valores separados por una diagonal (/) Ejemplo: 120/80. Además si es menor de edad puede dejarlo vacío
-                        </v-alert>
-                    </v-col>
                 </v-row>
-
             </v-card-text>
             <v-card-actions>
+                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
+                    El paciente es particular, no pagó consulta médica
+                </v-alert>
+
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                    :disabled="loadingForm"
+                    :disabled="loadingForm && loadingFiliacion"
                 >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
@@ -167,6 +188,8 @@
 import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
+
+import { mapState } from 'vuex'
 
 export default {
     components: {
@@ -195,6 +218,8 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
+
+                Fecha: null,
             }),
 
             meta: {
@@ -220,10 +245,17 @@ export default {
             atencion: {},
 
             loadingAtencion: false,
+
+            loadingFiliacion: false,
         }
     },
 
     computed: {
+
+        ...mapState({
+            valoresNormales: state => state.repo.maestras.triajeValoresNormales,
+        }),
+
         edadDias() {
             let tipoEdad = this.atencion.IdTipoEdad
             let edad = this.isNull(this.atencion.Edad)? 0: parseInt(this.atencion.Edad)
@@ -248,7 +280,7 @@ export default {
 
             const EdadDias300Anios = 300 * 365;
 
-            return this.meta.valoresNormales.filter(x => {
+            return this.valoresNormales.filter(x => {
                 const EdadFinalEnDia = x.EdadFinalEnDia!=null? x.EdadFinalEnDia: EdadDias300Anios
 
                 const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
@@ -260,7 +292,7 @@ export default {
         },
 
         loadingForm() {
-            return ( this.loadingMeta || this.loading);
+            return ( this.loadingMeta || this.loadingFiliacion);
         },
         vnPS() { return this.getValorNormal(this.PS) },
         vnPD() { return this.getValorNormal(this.PD) },
@@ -270,10 +302,26 @@ export default {
         vnPulso() { return this.getValorNormal(this.PULSO) },
         vnTemp() { return this.getValorNormal(this.TEMP) },
 
+
+        esAtencionSis() {
+            return this.atencion.IdFuenteFinanciamiento==3
+        },
+
+        _faltaPagarConsulta() {
+            return this.atencion
+                && this.atencion?.GeneraPago===true
+                && this.atencion?.OrdenPago?.EstadoFacturacion.IdEstadoFacturacion!==4
+                && this.atencion?.OrdenPago?.OrdenPagoTotal>0
+        }
     },
 
     methods: {
-
+        clearForm() {
+            this.form.clear()
+            this.form.reset()
+            this.paciente = {}
+            this.atencion = {}
+        },
         
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
@@ -311,6 +359,12 @@ export default {
             this.paciente = paciente
             this.form.IdAtencion = atencion.IdAtencion
             this.form.NroHistoria = paciente.NroHistoria
+            this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
+
+
+            if(this.esAtencionSis){
+                this.buscarFiliacion(paciente.NroDocumento)
+            }
         },
 
         handleClearBuscarCuenta(){
@@ -325,17 +379,13 @@ export default {
             this.action = action
             this.index = index
 
-            if(!this.loadedMeta) this.getMeta()
-
-            // this.$nextTick(() => {
-            //     this.$refs.BuscarCuenta.clearForm()
-            // })
-
+            // if(!this.loadedMeta) this.getMeta()
             if(action!='create'){
                 try {
                     this.loading = true
                     const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
                     item = data.data
+
                     this.form.IdCuenta = item.IdCuenta,
                     this.form.NroHistoria = item.NroHistoriaClinica
 
@@ -349,10 +399,17 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
+                    this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
                     this.paciente = item.Paciente
 
+                    if(this.esAtencionSis){
+                        this.$nextTick(() => {
+                            this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
+                        })
+                    }
                 } catch (error) {
+                    console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
                 } finally {
                     this.loading = false
@@ -361,6 +418,10 @@ export default {
         },
 
         closeForm(){
+            if(this.esAtencionSis){
+                this.$refs.InfoFiliacion.clearData()
+            }
+
             this.form.clear()
             this.form.reset()
             this.action = null
@@ -372,6 +433,8 @@ export default {
         },
 
         async onSubmit() {
+            this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
+            // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
                 this.saving = true
                 this.form.clear()
@@ -379,9 +442,7 @@ export default {
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `/ce/triajes`: `/ce/triajes/${this.form.IdAtencion}`
                 const { data } = await this.form.submit(method, url)
-
                 // return
-
                 if( this.action== 'create'){
                     this.$toast('success', 'Triaje Registrado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
@@ -394,11 +455,8 @@ export default {
                 }
                 this.closeForm()
             } catch (error) {
-
                 this.form.errors.has('TriajeFecha') && this.$toast('warning', this.form.errors.get('TriajeFecha'))
-
                 this.form.errors.has('IdAtencion') && this.$toast('warning', this.form.errors.get('IdAtencion'))
-
                 if(error.response && error.response.status!=422){
                     this.$toast('error', error.message)
                 }
@@ -422,6 +480,47 @@ export default {
                 this.loadingMeta = false
             }
         },
+
+
+        async buscarFiliacion(numero) {
+            try {
+                this.loadingFiliacion = true
+                const params = {
+                    TipoBusqueda: 'PorDocumento', // PorFiliacion
+                    TipoDocumento: 1, //DNI
+                    NroDocumento: numero,
+                }
+
+                const {data} = await axios.get(`/buscar/filiacion-sis`, {params})
+
+                if(data.status) {
+                    const filiacion = data.filiacion
+                    const item = {
+                        IdSiaSis: filiacion.idSiasis,
+                        CodigoAsegurado: filiacion.CodigoAsegurado,
+                        CodigoEstab: filiacion.CodigoEstablAdscripcion,
+                        UbicacionEstab: filiacion.DescEESSUbigeo,
+                        DescripcionEstab: filiacion.Establecimiento,
+                        Estado: filiacion.Estado,
+                        FechaCaducidad: filiacion.FechaCaducidad,
+                    }
+
+                    this.atencion.Filiacion = item
+
+                    this.$nextTick(() => {
+                        this.$refs.InfoFiliacion.fillData(item)
+                    })
+
+                }else{
+                    this.$toast('warning', data.error)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener datos de filiacion')                
+            } finally {
+                this.loadingFiliacion = false
+            }
+        }
     }
 }
 </script>

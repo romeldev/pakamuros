@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Emergencia\Http\Resources\CamaResource;
 
 class ConsultorioResource extends JsonResource
 {
@@ -16,38 +17,64 @@ class ConsultorioResource extends JsonResource
     {
         return [
             'IdConsultorio' => $this->IdConsultorio,
-            'Nombre' => $this->Nombre,
-            'IdServicio' => $this->IdServicio,
             'IdTipoServicio' => $this->IdTipoServicio,
+            'IdServicio' => $this->IdServicio,
+            'Nombre' => $this->Nombre,
             'Codigo' => $this->Codigo,
-            'SVG' => $this->SVG,
+            'GeneraFua' => $this->GeneraFua,
+            'Activo' => $this->Activo,
             'IdProducto' => $this->IdProducto,
-            'SoloTipoSexo' => $this->soloTipoSexo,
-            'MaximaEdad' => $this->maximaEdad,
-            'CodigoServicioSEM' => $this->codigoServicioSEM,
-            'UbicacionSEM' => $this->ubicacionSEM,
-            'CodigoServicioHIS' => $this->codigoServicioHIS,
-            'CostoCeroCE' => $this->CostoCeroCE,
-            'MinimaEdad' => $this->MinimaEdad,
-            'IdEstado' => $this->idEstado,
-            'Triaje' => $this->Triaje,
-            'EsObservacionEmergencia' => $this->EsObservacionEmergencia,
+            'EsPuntoCarga' => $this->PuntoCarga->IdPuntoCarga? true: false,
+            
+            'IdTipoSexo' => $this->IdTipoSexo,
+            'IdTipoEdad' => $this->IdTipoEdad,
+            'EdadMinima' => $this->EdadMinima,
+            'EdadMaxima' => $this->EdadMaxima,
+            
+            'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
+            'CostoCeroCe' => $this->CostoCeroCe,
+            'RequiereTriaje' => $this->RequiereTriaje,
+            
             'UsaModuloNinoSano' => $this->UsaModuloNinoSano,
             'UsaModuloMaterno' => $this->UsaModuloMaterno,
-            'UsaGalenHos' => $this->UsaGalenHos,
-            'TipoEdad' => $this->TipoEdad,
-            'UsaFUA' => $this->UsaFUA,
-            'CodigoServicioSuSalud' => $this->codigoServicioSuSalud,
-            'CodigoServicioFUA' => $this->codigoServicioFUA,
-            'FuaTipoAnexo2015' => $this->FuaTipoAnexo2015,
-            'CodigoServicioRenaes' => $this->codigoServicioRenaes,
-            'EsTriaje' => $this->EsTriaje,
-            'EsTopico' => $this->EsTopico,
-            'TipoEmergencia' => $this->TipoEmergencia,
+            
+            'EsTriajeEmer' => $this->EsTriajeEmer,
+            'EsTopicoEmer' => $this->EsTopicoEmer,
+            'EsObservacionEmer' => $this->EsObservacionEmer,
+            
+            'CodigoRenaes' => $this->CodigoRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
+            'Color' => $this->Color,
 
             'Servicio' => $this->Servicio->Nombre,
-            'TipoServicio' => $this->TipoServicio->Descripcion,
+
+            'ServiciosSis' => $this->ServiciosSis->map(function($row){
+                return [
+                    'Codigo' => $row->IdServicio,
+                    'Descripcion' => $row->Descripcion,
+                ];
+            }),
         ];
+    }
+
+    protected function calcularEdadMinima(){
+        $EdadMinima =$this->EdadMinima;
+        switch($this->IdTipoEdad){
+            case 1:$EdadMinima =$this->EdadMinima/365; break;
+            case 2:$EdadMinima =$this->EdadMinima/30;break;
+            case 3:$EdadMinima =$this->EdadMinima;break;
+            case 4:$EdadMinima =$this->EdadMinima;break;            
+        }
+        return $EdadMinima;
+    }
+    protected function calcularEdadMaxima(){
+        $EdadMaxima =$this->EdadMaxima;
+        switch($this->IdTipoEdad){
+            case 1:$EdadMaxima =$this->EdadMaxima/365; break;
+            case 2:$EdadMaxima =$this->EdadMaxima/30;break;
+            case 3:$EdadMaxima =$this->EdadMaxima;break;
+            case 4:$EdadMaxima =$this->EdadMaxima;break;            
+        }
+        return $EdadMaxima;
     }
 }

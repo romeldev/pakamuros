@@ -106,19 +106,20 @@ class CommonController extends Controller
         return response()->json($data);
     }
 
-    public function getMetaAtencionForm($request)
+    public function getMetaAdmisionForm($request)
     {
         $data['servicioTipos'] = TipoServicio::whereIn('IdTipoServicio', [2, 4])->get();
         $data['origenes'] = OrigenAtencion::where('IdTipoServicio', 2)->displaySelect();
         $data['gravedades'] = Gravedad::displaySelect();
-        $data['referenciaTipos'] = TipoReferencia::get();
+        $data['tiposReferencia'] = TipoReferencia::displaySelect();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
         ->with('tarifas.tipoFinanciamiento')
         ->displaySelect();
 
-        $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+        // $data['sisServicios'] = ProcedureSIS::SisServiciosSeleccionarPorFiltro();
+        $data['sisServicios'] = []; // deprecated
 
         return response()->json($data);
     }

@@ -19,6 +19,7 @@ class PeriodoProgramacionController extends Controller
     {
         $query = PeriodoProgramacion::query();
         $records=$query->paginate($request->itemsPerPage);
+        $query->orderBy('Anio', 'desc')->orderBy('Mes', 'desc');
         return PeriodoProgramacionResource::collection($records);
     }
 
@@ -39,15 +40,15 @@ class PeriodoProgramacionController extends Controller
     public function store(Request $request)
     {
         
-        DB::connection('sis_rrhh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try{
             $periodo =(new PeriodoProgramacion())->saveData($request);
             //return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sis_rrhh')->commit();
+            DB::connection('sigh')->commit();
             return new PeriodoProgramacionResource($periodo);
         }catch(\Exception $e){
-            DB::connection('sis_rrhh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
     }
@@ -80,15 +81,15 @@ class PeriodoProgramacionController extends Controller
      */
     public function update(Request $request, PeriodoProgramacion $periodo)
     {
-        DB::connection('sis_rrhh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try{
             $periodo->saveData($request);
            // return new TurnoResource($turno);
             // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-            DB::connection('sis_rrhh')->commit();
+            DB::connection('sigh')->commit();
             return new PeriodoProgramacionResource($periodo);
         }catch(\Exception $e){
-            DB::connection('sis_rrhh')->rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(),500);
         }
     }
@@ -100,15 +101,15 @@ class PeriodoProgramacionController extends Controller
      */
     public function destroy(PeriodoProgramacion $periodo)
     {
-        DB::connection('sis_rrhh')->beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $periodo->deleteData();
             //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection('sis_rrhh')->commit();
+            DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection('sis_rrhh')->rollBack();
+            DB::connection('sigh')->rollBack();
 
             return response()->json($e->getMessage(), 500);
         }

@@ -49,8 +49,11 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
     Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
     Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
+    Route::get('reportes/{cuenta}/historia/pc', 'ReportesController@historiaPc');
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
+    Route::get('atenciones/{atencion}/ticket', 'AtencionController@ticket');
+
 
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
@@ -69,7 +72,17 @@ Route::group(['prefix' => 'externa'], function () {
         ->parameters(['citas' => 'cita']);
 
     Route::get('citas/buscar/citas', 'CitaController@buscar');
+    // Route::get('citas/programacion/refresh', 'CitaController@refreshProgramacion');
 
     Route::apiResource('atenciones-maternas', 'AtencionMaternaController')->only(['show', 'store', 'update', 'destroy'])
         ->parameters(['atenciones-maternas' => 'atencionMaterna']);
+
+
+    Route::apiResource('programaciones-medicas', 'ProgramacionMedicaController')->only(['show'])
+        ->parameters(['programaciones-medicas' => 'programacionMedica']);
+
+    Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show', 'destroy'])
+        ->parameters(['admisiones' => 'admision']);
+
+    Route::get('admisiones/paciente/{paciente}/historial', 'AdmisionController@pacienteHistorial');
 });

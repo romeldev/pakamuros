@@ -3,23 +3,24 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use Modules\Common\Models\Parametro;
+use Illuminate\Support\Facades\Storage;
 
 class SpaController extends Controller
 {
-    /**
-     * Crea una nueva instancia del controlador
-     * @return void
-     */
     public function __construct()
     {
         $this->middleware('auth');
     }
 
-    /**
-     * Muestra la aplicacion spa
-     * @return \Illuminate\Contracts\Support\Renderable
-     */
-    public function index(){
-        return view('spa');
+    public function index()
+    {
+        $pathLogoApp = Parametro::findKey('IMAGEN.APP');
+        $urlLogo = null;
+        if(Storage::disk('public')->exists($pathLogoApp)){
+            $urlLogo = Storage::disk('public')->url($pathLogoApp);
+        }
+
+        return view('spa', compact('urlLogo'));
     }
 }

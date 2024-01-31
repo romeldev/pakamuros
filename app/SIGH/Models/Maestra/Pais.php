@@ -10,6 +10,8 @@ class Pais extends ModelSIGH {
 
     protected $primaryKey = 'IdPais';
 
+    const PERU = 166;
+
     protected $fillable = [
         'Codigo',
         'Nombre',

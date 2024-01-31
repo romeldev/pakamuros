@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Paciente;
@@ -14,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Rol;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
@@ -22,6 +24,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
 {
@@ -91,7 +94,10 @@ class AtencionController extends Controller
 
     public function esAuditoreCe()
     {
-        $rol = Empleado::find(auth()->id())->roles()->where('Roles.IdRol', 1158)->first();
+        $empleado = Empleado::find(auth()->id());
+        if($empleado==null) return false;
+
+        $rol = $empleado->roles()->where('Roles.IdRol', 1158)->first();
         $ce = $rol? $rol->BarItems()
             ->where('Clave', 'AtencionesCE')
             ->wherePivot('Consultar', 1)
@@ -264,5 +270,29 @@ class AtencionController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
+    }
+
+    public function ticket(Request $request, Atencion $atencion)
+    {
+        $mensajeTriaje = ModelsParametro::findKey('TICKET.Pie_Ticket');
+
+        $usuarioImprime = $request->user? Empleado::find($request->user): null;
+        $usuarioImprime = $usuarioImprime? $usuarioImprime->Usuario: 'Desconocido';
+
+        $ordenPago = null;
+
+        if($atencion->TipoFinanciamiento->GeneraPago==1){
+            $ordenServicioAdmision = $atencion->Cuenta->OrdenesServicio()->first();
+            $ordenPago = OrdenServicioPago::where('idOrden', $ordenServicioAdmision->IdOrden)->first();
+            // dd($ordenPago->toArray());
+        }
+
+        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
+
+        if($request->format=='html') {
+            return $view;
+        }
+
+        return TicketGenerator::make($view, 80, 90);
     }
 }

@@ -54,7 +54,9 @@ class Empleado extends ModelSIGH
         'session_id',
         'password',
         'key_fact',
-        'Image',
+
+        'Imagen',
+        'Firma',
     ];
 
     protected $casts = [
@@ -193,6 +195,8 @@ class Empleado extends ModelSIGH
         $this->telefono = $request->Telefono;
         $this->Usuario = $request->Usuario;
         $this->esActivo = $request->EsActivo;
+        $this->Firma = $request->Firma;
+        $this->Imagen = $request->Imagen;
 
         // Configurar password
         if($isNew){
@@ -224,17 +228,17 @@ class Empleado extends ModelSIGH
 
     public function deleteData($request)
     {
-        // $this->Roles()->detach();
-        // $this->Cargos()->detach();
-        // $this->LugaresTrabajo()->delete();
+        $this->Roles()->detach();
+        $this->Cargos()->detach();
+        $this->LugaresTrabajo()->delete();
 
-        // $this->Medico->Especialidades2()->detach();
-        // $this->Medico()->delete();
-        // $this->delete();
-        // return true;
+        $this->Medico->Especialidades2()->detach();
+        $this->Medico()->delete();
+        $this->delete();
+        return true;
 
-        $this->esActivo = false;
-        $this->save();
+        // $this->esActivo = false;
+        // $this->save();
     }
 
     public function saveRoles($data)

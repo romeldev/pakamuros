@@ -3,11 +3,38 @@ export default [
         path: "/spa/general/diagnosticos",
         name: "general.diagnosticos",
         component: require('./views/diagnosticos.vue').default,
-        // props: { clave: "Empleado" },
     },
     {
-        path: "/spa/general/upsdepartamento",
-        name: "general.upsdepartamento",
-        component: require('./views/UpsDepartamentoHospital.vue').default,
+        path: "/spa/general/bienes-insumos",
+        name: "general.bienes-insumos",
+        component: require('./views/bienes-insumos.vue').default,
+    },
+    {
+        path: "/spa/general/catalogo-servicios",
+        name: "general.catalogo-servicios",
+        component: require('./views/catalogo-servicios.vue').default,
+        props: { clave: "FacturacionCatalogoServicios" },
+    },
+    {
+        path: "/spa/general/parametros",
+        name: "general.parametros",
+        component: require('./views/parametros.vue').default,
+    },
+    {
+        path: "/spa/general/sistema",
+        name: "general.sistema",
+        component: require('./views/sistema.vue').default,
+        props: { clave: "Sistema" },
+    },
+    {
+        path: "/spa/general/consultorios",
+        name: "general.consultorios",
+        component: require('./views/consultorios.vue').default,
+        props: { clave: "FacturacionCatalogoServicios" },
+    },
+    {
+        path: "/spa/general/tareas-programadas",
+        name: "general.tareas-programadas",
+        component: require('./views/TareaProgramadaView.vue').default,
     },
 ];

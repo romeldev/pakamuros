@@ -19,6 +19,16 @@ class Distrito extends ModelSIGH {
         'nombreEncriptado',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdDistrito,
+                'text'  => $item->Nombre,
+                'IdProvincia'  => $item->IdProvincia,
+            ];
+        });
+    }
 
     public function provincia(): BelongsTo
     {

@@ -7,6 +7,7 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Psr7\Request;
 
 use Illuminate\Support\Facades\Http;
+use Modules\Common\Models\Parametro;
 
 class SISFiliacionService {
     public static function consulta(int $opcion, array $params)
@@ -22,9 +23,9 @@ class SISFiliacionService {
 
     public function consultaFiliacion(int $opcion, array $params)
     {
-        $USER = config('sis.user');
-        $PASS = config('sis.pass');
-        $DNI = config('sis.dni');
+        $USER = Parametro::findKey('CONSULTA_SIS.USUARIO');
+        $PASS = Parametro::findKey('CONSULTA_SIS.CLAVE');
+        $DNI = Parametro::findKey('CONSULTA_SIS.DNI');
 
         $autorization = $this->getAutorization($USER, $PASS);
 

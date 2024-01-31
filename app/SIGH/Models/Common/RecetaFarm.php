@@ -4,7 +4,8 @@ namespace App\SIGH\Models\Common;
 
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
-class RecetaFarm extends Receta {
+class RecetaFarm extends Receta
+{
 
     protected static function booted()
     {
@@ -23,28 +24,33 @@ class RecetaFarm extends Receta {
         return $this->hasMany(RecetaDetalleFarm::class, 'idReceta', 'idReceta');
     }
 
+    public function detallesItem()
+    {
+        return $this->hasMany(RecetaDetalleItem::class, 'idReceta', 'idReceta');
+    }
+
     public function items()
     {
         return $this->belongsToMany(CatalogoBienInsumo::class, 'RecetaDetalle', 'idReceta', 'idItem', 'idReceta', 'IdProducto')
-        // ->withPivot([
-        //     'CantidadPedida',
-        //     'Precio',
-        //     'Total',
-        //     'SaldoEnRegistroReceta',
-        //     'idDosisRecetada',
-        //     'idEstadoDetalle',
-        //     'IdViaAdministracion',
-        //     'idDiagnostico',
-        //     'IdFrecuencia',
-        //     'observaciones',
-        // ])
+            // ->withPivot([
+            //     'CantidadPedida',
+            //     'Precio',
+            //     'Total',
+            //     'SaldoEnRegistroReceta',
+            //     'idDosisRecetada',
+            //     'idEstadoDetalle',
+            //     'IdViaAdministracion',
+            //     'idDiagnostico',
+            //     'IdFrecuencia',
+            //     'observaciones',
+            // ])
         ;
     }
 
     public function saveData($request)
     {
-        if(!$this->idReceta){
-            $diasVigencia = parametro(356)?? 0;
+        if (!$this->idReceta) {
+            $diasVigencia = parametro(356) ?? 0;
             $this->FechaReceta = now();
             $this->fechaVigencia = $this->FechaReceta->copy()->addDays($diasVigencia)->format('Y-m-d');
             $this->idEstado = Receta::ESTADO_REGISTRO; // Registrado
@@ -57,7 +63,7 @@ class RecetaFarm extends Receta {
             $this->SecuenciaEstancia = $request->SecuenciaEstancia;
             $this->IdEvolucion = $request->IdEvolucion;
             $this->save();
-        }else{
+        } else {
             // $this->detalles()->delete();
         }
         // $this->saveDetalles($request->Detalles);
@@ -65,7 +71,7 @@ class RecetaFarm extends Receta {
 
         $data = collect($request->Detalles);
 
-        $data = $data->mapWithKeys(function($row){
+        $data = $data->mapWithKeys(function ($row) {
             $tipoProducto = $row['TipoProducto'];
 
             return [
@@ -85,9 +91,9 @@ class RecetaFarm extends Receta {
 
                     // new
                     'IdFrecuencia' => $row['IdFrecuencia'],
-                    'DosisUnitaria' => $tipoProducto==0? $row['DosisUnitaria']: null,
-                    'UnidadMedida' => $tipoProducto==0? $row['UnidadMedida']: null,
-                    'DuracionTratamiento' => $tipoProducto==0? $row['DuracionTratamiento']: null,
+                    'DosisUnitaria' => $tipoProducto == 0 ? $row['DosisUnitaria'] : null,
+                    'UnidadMedida' => $tipoProducto == 0 ? $row['UnidadMedida'] : null,
+                    'DuracionTratamiento' => $tipoProducto == 0 ? $row['DuracionTratamiento'] : null,
                 ]
             ];
         })->toArray();
@@ -101,7 +107,7 @@ class RecetaFarm extends Receta {
     public function saveDetalles($detalles)
     {
         $detalles = collect($detalles);
-        $detalles = $detalles->map(function($row){
+        $detalles = $detalles->map(function ($row) {
             $body = [
                 'idItem' => $row['IdItem'],
                 'CantidadPedida' => $row['Cantidad'],
@@ -128,5 +134,40 @@ class RecetaFarm extends Receta {
     {
         $this->detalles()->delete();
         return $this->delete();
+    }
+
+    public function saveDespacho($detalles, $docDespacho)
+    {
+        $farmDetalles = $this->detalles;
+        $many = [];
+        foreach ($detalles as $detalle) {
+            $farmDetalle = $farmDetalles->where('idItem', $detalle['IdProducto'])->first();
+            if ($farmDetalle) {
+                RecetaDetalle::where('idReceta', $farmDetalle->idReceta)
+                    ->where('idItem', $farmDetalle->idItem)
+                    ->update([
+                        'idEstadoDetalle' => $detalle['Cantidad'],
+                        'CantidadDespachada' => 1,
+                    ]);
+                $many[] = new RecetaDetalleItem([
+                    'idItem' => $detalle['IdProducto'],
+                    'CantidadDespachada' => $detalle['Cantidad'],
+                    'DocumentoDespacho' => $docDespacho,
+                ]);
+            }
+        }
+        $this->detallesItem()->saveMany($many);
+        return $this;
+    }
+
+    //ActualizaRecetaCabeceraYDetalle
+    public static function revertirDespachoRecetaYDetalle($idReceta, $idComprobantePago = 0)
+    {
+        $receta = RecetaFarm::where('idReceta', $idReceta)->orWhere('idComprobantePago', $idComprobantePago)->first();
+        $receta->idEstado = Receta::ESTADO_REGISTRO;
+        $receta->save();
+        $receta->detallesItem()->delete();
+        $receta->detalles()->update(['CantidadDespachada' => 0]);
+        return $receta;
     }
 }

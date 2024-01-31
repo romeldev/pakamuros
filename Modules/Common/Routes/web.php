@@ -16,7 +16,6 @@
 Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
-
     Route::post('/terminal', 'TerminalController@index');
 
     // RECETAS FARMACIA
@@ -27,13 +26,13 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/receta-farms', 'RecetaFarmController');
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
-    Route::get('/receta-farms/{recetaFarm}/prescripcion2', 'RecetaFarmController@prescripcion2');
+    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
 
 
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
-
+    
     Route::get('/interconsultas/{interconsulta}/ticket', 'InterconsultaController@ticket');
     Route::get('/interconsultas/{interconsulta}/report', 'InterconsultaController@report');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
@@ -49,6 +48,9 @@ Route::prefix('common')->group(function() {
 
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
+    Route::get('/search/{func}', 'SearchController@index');
+    Route::post('/search/consultaSis', 'SearchController@consultaSis');
+    Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
 
 
     Route::prefix('seguridad')->group(function() {
@@ -57,21 +59,56 @@ Route::prefix('common')->group(function() {
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
         Route::post('empleados/buscar/datos', 'EmpleadoController@buscarDatos');
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
+        Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
     });
 
     Route::prefix('catalogo')->group(function() {
-
         Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
-
     });
 
     //  FILE ATENCION
     Route::apiResource('/atencion-file', 'AtencionFileController')->only(['index','store', 'show', 'destroy']);
 
+    Route::apiResource('catalogo-bienes-insumos', 'CatalogoBienInsumoController')
+        ->parameters(['catalogo-bienes-insumos' => 'catalogoBienInsumo']);
+
+    Route::apiResource('catalogo-servicios', 'CatalogoServicioController')
+        ->parameters(['catalogo-servicios' => 'catalogoServicio']);
+
+    Route::apiResource('parametros', 'ParametroController')
+        ->parameters(['parametros' => 'parametro']);
+    // UPS
+    Route::apiResource('/ups','UpsDepartamentoHospitalController')
+    ->parameters(['ups' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/departamento','DepartamentoHospitalController')
+    ->parameters(['departamento' => 'UpsDepartamentoHospital']);
+
+    Route::apiResource('/servicio','ServicioController');
+    Route::apiResource('/servcicioCE','EspecialidadCEController');
+    Route::apiResource('/catalogoServicio','CatalogoServicioController');
+    Route::apiResource('/ups','UpsDepartamentoHospitalController');
+    Route::apiResource('/punto-carga', 'PuntoCargaController')
+            ->parameters(['punto-carga' => 'puntoCarga']);
+    Route::apiResource('/producto-plan', 'TipoFinanciamientoController')
+            ->parameters(['producto-plan' => 'tipoFinanciamiento']);
+    Route::apiResource('/fuente-financiamiento', 'FuenteFinanciamientoController')
+            ->parameters(['fuente-financiamiento' => 'fuenteFinanciamiento']);
 
 
+    Route::get('/sistema','SistemaController@show');
+    Route::put('/sistema/general','SistemaController@updateGeneral');
+    Route::put('/sistema/logos','SistemaController@updateLogos');
+    Route::put('/sistema/consulta-sis','SistemaController@updateConsultaSis');
+    Route::put('/sistema/facturacion','SistemaController@updateFacturacion');
+    Route::put('/sistema/soasis','SistemaController@updateSoasis');
+    Route::put('/sistema/reniec','SistemaController@updateReniec');
 
-    Route::apiResource('/consultorios', 'ConsultorioController')->only(['index','store', 'show', 'destroy'])
+    Route::get('/sistema/parametros','SistemaController@parametros');
+    Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
+
+
+    Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
 });

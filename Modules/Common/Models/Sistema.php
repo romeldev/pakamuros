@@ -1,0 +1,202 @@
+<?php
+namespace Modules\Common\Models;
+
+use App\Models\ModelSIGH;
+use Illuminate\Support\Facades\Storage;
+
+class Sistema extends ModelSIGH {
+
+    public $parametros;
+
+    public function __construct()
+    {
+        $this->reload();
+    }
+
+    public function reload()
+    {
+        $this->parametros = Parametro::all();
+    }
+
+
+    public function getValue($key)
+    {
+        $parts = explode('.', $key);
+        if(count($parts)!=2) return null;
+        $param = $this->parametros->where('Tipo', $parts[0])->where('Codigo', $parts[1])->first();
+        return $param? $param->ValorTexto: null;
+    }
+
+    public function updateValue($key, $value)
+    {
+        $parts = explode('.', $key);
+        $parametro = Parametro::where(['Tipo' => $parts[0], 'Codigo' => $parts[1]])->first();
+        if($parametro==null){
+            $parametro = new Parametro([
+                'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1,
+                'Tipo' => $parts[0],
+                'Codigo' => $parts[1],
+            ]);
+        }
+
+        $parametro->ValorTexto = $value;
+        $parametro->Manual = false;
+        $parametro->save();
+
+        // encontrar el index del parametro en la coleccion
+        $index = $this->parametros->search(function($item, $key) use ($parametro) {
+            return $item->IdParametro == $parametro->IdParametro;
+        });
+
+        if($index!==false) {
+            // reemplazar el parametro en la coleccion
+            $this->parametros->splice($index, 1, [$parametro]);
+        }else {
+            // agregar parametro a la coleccion
+            $this->parametros->push($parametro);
+        }
+    }
+
+    public function saveGeneral($request)
+    {
+        $this->updateValue('DATOS_GENERALES.NOMBRE_ANIO', $request->NombreAnio);
+        $this->updateValue('DATOS_GENERALES.NOMBRE', $request->Nombre);
+        $this->updateValue('DATOS_GENERALES.DIRECCION', $request->Direccion);
+        $this->updateValue('DATOS_GENERALES.TELEFONO', $request->Telefono);
+        $this->updateValue('DATOS_GENERALES.CODIGO', $request->Codigo);
+        $this->updateValue('DATOS_GENERALES.RUC_EESS', $request->Ruc);
+    }
+
+    public function saveReniec($request)
+    {
+        $this->updateValue('RENIEC.APP', $request->App);
+        $this->updateValue('RENIEC.USUARIO', $request->Usuario);
+        $this->updateValue('RENIEC.CLAVE', $request->Clave);
+    }
+
+    public function saveLogos($request)
+    {
+        if($request->App) {
+            $pathApp = $this->saveImage($request->App, 'app');
+            $this->updateValue('IMAGEN.APP', $pathApp);
+        }
+        if($request->Hospital) {
+            $pathHospital = $this->saveImage($request->Hospital, 'hospital');
+            $this->updateValue('IMAGEN.HOSPITAL', $pathHospital);
+        }
+        if($request->Region) {
+            $pathRegion = $this->saveImage($request->Region, 'region');
+            $this->updateValue('IMAGEN.REGION', $pathRegion);
+        }
+    }
+
+    public function saveConsultaSis($request)
+    {
+        $this->updateValue('CONSULTA_SIS.URL', $request->Url);
+        $this->updateValue('CONSULTA_SIS.DNI', $request->Dni);
+        $this->updateValue('CONSULTA_SIS.USUARIO', $request->Usuario);
+        $this->updateValue('CONSULTA_SIS.CLAVE', $request->Clave);
+    }
+
+    public function saveFacturacion($request)
+    {
+        $this->updateValue('FACTURACION.URL', $request->Url);
+        $this->updateValue('FACTURACION.TOKEN', $request->Token);
+    }
+
+    public function saveSoasis($request)
+    {
+        $this->updateValue('SOASIS.WEBSERVICE', $request->Webservice);
+        $this->updateValue('SOASIS.CANAL', $request->Canal);
+        $this->updateValue('SOASIS.USUARIO', $request->Usuario);
+        $this->updateValue('SOASIS.AUTORIZACION', $request->Autorizacion);
+        $this->updateValue('SOASIS.PASSWORD_ZIP', $request->PasswordZip);
+    }
+
+    public function getLogosAttribute()
+    {
+        return (object)[
+            'App' => $this->getImageB64($this->getValue('IMAGEN.APP')),
+            'Hospital' => $this->getImageB64($this->getValue('IMAGEN.HOSPITAL')),
+            'Region' => $this->getImageB64($this->getValue('IMAGEN.REGION')),
+        ];
+    }
+
+    public function getGeneralAttribute()
+    {
+        return (object)[
+            'Nombre' => $this->getValue('DATOS_GENERALES.NOMBRE'),
+            'Direccion' => $this->getValue('DATOS_GENERALES.DIRECCION'),
+            'Telefono' => $this->getValue('DATOS_GENERALES.TELEFONO'),
+            'Codigo' => $this->getValue('DATOS_GENERALES.CODIGO'),
+            'Ruc' => $this->getValue('DATOS_GENERALES.RUC_EESS'),
+            'NombreAnio' => $this->getValue('DATOS_GENERALES.NOMBRE_ANIO'),
+        ];
+    }
+
+    public function getReniecAttribute()
+    {
+        return (object)[
+            'App' => $this->getValue('RENIEC.APP'),
+            'Usuario' => $this->getValue('RENIEC.USUARIO'),
+            'Clave' => $this->getValue('RENIEC.CLAVE'),
+        ];
+    }
+
+    public function getConsultaSisAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('CONSULTA_SIS.URL'),
+            'Dni' => $this->getValue('CONSULTA_SIS.DNI'),
+            'Usuario' => $this->getValue('CONSULTA_SIS.USUARIO'),
+            'Clave' => $this->getValue('CONSULTA_SIS.CLAVE'),
+        ];
+    }
+    
+    public function getFacturacionAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('FACTURACION.URL'),
+            'Token' => $this->getValue('FACTURACION.TOKEN'),
+        ];
+    }
+
+    public function getSoasisAttribute()
+    {
+        return (object)[
+            'Webservice' => $this->getValue('SOASIS.WEBSERVICE'),
+            'Canal' => $this->getValue('SOASIS.CANAL'),
+            'Usuario' => $this->getValue('SOASIS.USUARIO'),
+            'Autorizacion' => $this->getValue('SOASIS.AUTORIZACION'),
+            'PasswordZip' => $this->getValue('SOASIS.PASSWORD_ZIP'),
+        ];
+    }
+
+    public function getImageB64($path)
+    {
+        if( trim($path)!=="" && Storage::disk('public')->exists($path)){
+            $ext = explode('.', $path)[1];
+            $content64 = base64_encode(Storage::disk('public')->get($path));
+            return "data:image/{$ext};base64,{$content64}";
+        }else {
+            return null;
+        }
+    }
+
+    public function saveImage($base64Image, $name)
+    {
+        if(!$name) $name = 'image_' . time();
+
+        $ext = explode('/', mime_content_type($base64Image))[1];
+
+        $content64 = explode(',', $base64Image)[1];
+
+        $filename = "{$name}.{$ext}";
+
+        $path = "logo/{$filename}";
+
+        Storage::disk('public')->put($path, base64_decode($content64));
+
+        return $path;
+    }
+}

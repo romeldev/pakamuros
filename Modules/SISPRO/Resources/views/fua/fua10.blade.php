@@ -48,13 +48,13 @@ $fua->load('FuaMedicamentos.Producto');
             <td colspan="1" class="bbrl">{{ $item1? $item1->Codigo: null }}</td>
             <td colspan="1" class="bbr text-left">{{ $item1? $item1->Producto->Nombre: null }}</td>
             <td colspan="1" class="bbr">{{ $item1? $item1->CantidadPrescrita: null }}</td>
-            <td colspan="1" class="bbr">{{ $item1? $item1->CantidadEntregada: null }}</td>
+            <td colspan="1" class="bbr">{{ $item1? ($item1->CantidadEntregada>0? $item1->CantidadEntregada: null): null }}</td>
             <td colspan="1" class="bbr">{{ $item1? $item1->NumeroDx: null }}</td>
 
             <td colspan="1" class="bbr">{{ $item2? $item2->Codigo: null }}</td>
             <td colspan="1" class="bbr text-left">{{ $item2? $item2->Producto->Nombre: null }}</td>
             <td colspan="1" class="bbr">{{ $item2? $item2->CantidadPrescrita: null }}</td>
-            <td colspan="1" class="bbr">{{ $item2? $item2->CantidadEntregada: null }}</td>
+            <td colspan="1" class="bbr">{{ $item2? ($item2->CantidadEntregada>0? $item2->CantidadEntregada: null): null }}</td>
             <td colspan="1" class="bbr">{{ $item2? $item2->NumeroDx: null }}</td>
         </tr>
     @endfor

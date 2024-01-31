@@ -7,10 +7,12 @@ use App\Models\Parametros;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\RecetaEstado;
+use Modules\Farmacia\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
@@ -29,16 +31,73 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1],['idTipoLocales', 'F'],['idTipoSuministro', 1]])->DisplaySelect();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F'], ['idTipoSuministro', 1]])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
+        $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['config'] = [
             '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
         ];
 
         return response()->json($meta, 200);
+    }
+
+    public function getAtencionesV2(Request $request)
+    {
+        $hideFutures = $request->hideFutures;
+        $query = Atencion::with([
+            'cuenta',
+            'Estancias',
+            'Estancias.Servicio',
+            'Estancias.Diagnostico',
+            'Estancias.MedicoRecibe.Empleado',
+            'Estancias.MedicoEnvia.Empleado',
+            'Estancias.Cama',
+            'Estancias.Cama.ServicioPropietario',
+            'Estancias.Cama.ServicioUbicacionActual',
+            'Estancias.Cama.TipoCama',
+            'Estancias.Cama.EstadoCama',
+
+            'AtencionDiagnosticos',
+            'AtencionDiagnosticos.Diagnostico',
+            'AtencionDiagnosticos.SubClasificacionDx',
+            'AtencionDiagnosticos.OrdenDx',
+
+            'RecetasFarm',
+            'RecetasFarm.Estado',
+            'RecetasFarm.PuntoCarga',
+            'RecetasFarm.Detalles.Item',
+
+            'RecetasServ',
+            'RecetasServ.Estado',
+            'RecetasServ.PuntoCarga',
+            'RecetasServ.Detalles.Item',
+
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+            'medicoIngreso.empleado',
+            'tipoServicio',
+            'servicioIngreso',
+            'datosAdicionales',
+        ])
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc');
+
+        isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
+        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
+        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
+        isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->IdCuentaAtencion);
+        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->doc);
+        });
+
+        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
+        return AtencionShowResource::collection($meta);
     }
 }

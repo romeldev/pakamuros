@@ -14,6 +14,7 @@
                     <v-btn color="primary"
                         small rounded
                         @click="clickCrud()"
+                        v-if="this.$canItem('AtencionesTriaje', 'Agregar')"
                     >
                         <v-icon left>mdi-plus</v-icon>
                         Nuevo
@@ -81,7 +82,7 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    <v-menu offset-y>
+                    <v-menu offset-y  v-if="$canItem('AtencionesTriaje', 'Consultar') || $canItem('AtencionesTriaje', 'Modificar') || $canItem('AtencionesTriaje', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -91,14 +92,14 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('AtencionesTriaje', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('AtencionesTriaje', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('AtencionesTriaje', 'Eliminar')">
+                                <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -146,10 +147,11 @@ export default {
             headers: [
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha', value: 'TriajeFecha' },
-                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'Historia', value: 'NumeroHistoria' },
+                { text: 'Archivo', value: 'NumeroArchivo' },
                 { text: 'Paciente', value: 'NombrePaciente' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
-                { text: 'Atencion', value: 'IdAtencion' },
+                { text: 'Financiamiento', value: 'FuenteFinanciamiento' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -163,8 +165,8 @@ export default {
 
             filtros: [
                 { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
         }
@@ -202,16 +204,16 @@ export default {
         },
 
         updateItem({action, item}){
-            /*
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
                 this.items.splice(index, 1, item)
             } else if(action=='delete'){
-                const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
-                this.items.splice(index, 1)
+                // const index = this.items.findIndex(x => x.IdAtencion==item.IdAtencion)
+                // this.items.splice(index, 1)
+                this.getData()
             }else{
                 this.getData()
-            }*/
+            }
         },
     }
 }

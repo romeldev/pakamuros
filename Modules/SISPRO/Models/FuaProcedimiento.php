@@ -18,7 +18,7 @@ class FuaProcedimiento extends ModelSISPRO {
 
     protected $fillable = [
         'IdFua',
-        'Codigo',
+        'Codigo', // codigoCpt
         'CantidadPrescrita',
         'CantidadEjecutada',
         'PrecioUnitario',

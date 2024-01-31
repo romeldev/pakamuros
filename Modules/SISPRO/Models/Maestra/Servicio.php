@@ -15,6 +15,11 @@ class Servicio extends ModelSISPRO
     protected $fillable = [
         'Descripcion',
         'Hospitalaria',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)

@@ -257,11 +257,11 @@ class SolicitudController extends Controller
             $solicitud = Solicitud::find($request->id);
             $solicitud->estado_solicitud_id = 6;
             $solicitud->save();
+            DB::commit();
         } catch (\Throwable $th) {
             DB::rollback();
             return ['status' => 500, 'message' => $th->getMessage()];
         }
-        DB::commit();
         return ['status' => 200, 'message' => "Operación realizada satisfactoriamente"];
     }
     private function getRecords($request)

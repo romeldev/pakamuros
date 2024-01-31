@@ -3,15 +3,20 @@
 namespace Modules\ArchivoClinico\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
-use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
+use App\SIGH\Models\Common\Empleado;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ArchivoClinico\Http\Resources\AtencionShowResource;
 use Modules\ArchivoClinico\Models\Archivero;
+use Modules\ArchivoClinico\Models\CitaAsignada;
 use Modules\ArchivoClinico\Models\Colordigito;
 use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
 use Modules\ArchivoClinico\Models\Gestion;
 use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
+use Modules\ArchivoClinico\Models\MotivoMovimientoHistoria;
+use Modules\Hospitalizacion\Entities\TipoServicio;
+use Modules\Programacion\Models\Consultorio;
 
 class CommonController extends Controller
 {
@@ -140,8 +145,33 @@ class CommonController extends Controller
             'RecetasServ.Detalles.Item',
 
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'atencionInterconsultas',
         ]);
         auditSIGH($atencion, 'C');
         return new AtencionShowResource($atencion);
     }
+
+    public function getMetaMovimientoHCForm(){
+        $meta['motivoMovimiento']       = MotivoMovimientoHistoria::displaySelect();
+        $meta['servicio']               = Consultorio::where('idEstado',1)->displaySelect();
+        $meta['empleado']               = [
+                                            'EmpleadoId' => auth()->user()->IdEmpleado,
+                                            'ApellidoPaterno' => auth()->user()->ApellidoPaterno,
+                                            'ApellidoMaterno' => auth()->user()->ApellidoMaterno,
+                                            'Nombres' => auth()->user()->Nombres,
+                                            'EmpleadoNombres' => auth()->user()->Nombres .' '.auth()->user()->ApellidoPaterno .' '.auth()->user()->ApellidoMaterno,
+                                            'Usuario' => auth()->user()->Usuario,
+                                        ];
+        
+
+
+        return response()->json($meta);
+    }
+
+   public function getMetaArchiveroHCForm(){
+        $meta['servicioOptions']               = Consultorio::where('idEstado',1)->displaySelect();
+        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();      
+        return response()->json($meta);
+    }
+
 }

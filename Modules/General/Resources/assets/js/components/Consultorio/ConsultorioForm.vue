@@ -1,0 +1,496 @@
+<template>
+    <v-dialog
+        v-model="dialog"
+        scrollable width="900"
+        persistent
+        :fullscreen="$vuetify.breakpoint.smAndDown"
+    >
+        <v-card>
+            <v-card-title>
+                <v-icon left>{{icon}}</v-icon>
+                {{ title }}
+                <v-spacer></v-spacer>
+                <v-btn icon @click="close()">
+                    <v-icon>mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <!-- <v-divider class="ma-0"></v-divider> -->
+            <v-card-text class="pt-1">
+                <v-row>
+                    <v-col cols="12" sm="6">
+                        <v-row>
+                            <!-- GENERAL -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        GENERAL
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text>
+                                        <v-row>
+                                            <!-- IdServicio -->
+                                            <v-col cols="12">
+                                                <v-autocomplete dense outlined
+                                                    :items="meta.servicios"
+                                                    label="Servicio"
+                                                    v-model="form.IdServicio"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdServicio')"
+                                                    :error-messages="form.errors.get('IdServicio')"
+                                                ></v-autocomplete>
+                                            </v-col>
+                                            <!-- Codigo -->
+                                            <v-col cols="12">
+                                                <v-text-field dense outlined
+                                                    label="Codigo"
+                                                    v-model="form.Codigo"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Codigo')"
+                                                    :error-messages="form.errors.get('Codigo')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- Nombre -->
+                                            <v-col cols="12">
+                                                <v-text-field dense outlined
+                                                    label="Nombre"
+                                                    v-model="form.Nombre"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Nombre')"
+                                                    :error-messages="form.errors.get('Nombre')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- UsaFua -->
+                                            <v-col cols="12" sm="6">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="UsaFua"
+                                                    v-model="form.GeneraFua"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFua')"
+                                                    :error-messages="form.errors.get('GeneraFua')"
+                                                    @change="handleUsaFua()"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- Activo -->
+                                            <v-col cols="12" sm="6">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Activo"
+                                                    v-model="form.Activo"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Activo')"
+                                                    :error-messages="form.errors.get('Activo')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- EsPuntoCarga -->
+                                            <v-col cols="12" sm="6">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Es punto de carga"
+                                                    v-model="form.EsPuntoCarga"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsPuntoCarga')"
+                                                    :error-messages="form.errors.get('EsPuntoCarga')"
+                                                ></v-checkbox>
+                                            </v-col>                                            
+                                            <!-- Color -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="color"
+                                                    label="Color"
+                                                    v-model="form.Color"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Color')"
+                                                    :error-messages="form.errors.get('Color')"
+                                                ></v-text-field>
+                                            </v-col>
+
+                                            <!-- CodigoServicioRenaes -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Codigo (RENAES)"
+                                                    v-model="form.CodigoRenaes"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CodigoRenaes')"
+                                                    :error-messages="form.errors.get('CodigoRenaes')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- TiempoPromedioAtencion -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Tiempo promedio de atencion"
+                                                    v-model="form.TiempoPromedioAtencion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('TiempoPromedioAtencion')"
+                                                    :error-messages="form.errors.get('TiempoPromedioAtencion')"
+                                                ></v-text-field>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                            <!-- EMERGENCIA Y HOSPITALIZACIÓN -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        EMERGENCIA Y HOSPITALIZACIÓN
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text>
+                                        <v-row>
+                                            <!-- EsTriajeEmer -->
+                                            <v-col cols="12">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Es triaje de emergencia"
+                                                    v-model="form.EsTriajeEmer"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsTriajeEmer')"
+                                                    :error-messages="form.errors.get('EsTriajeEmer')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- Activo -->
+                                            <v-col cols="12">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Es topico de emergencia"
+                                                    v-model="form.EsTopicoEmer"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsTopicoEmer')"
+                                                    :error-messages="form.errors.get('EsTopicoEmer')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- EsObservacionEmer -->
+                                            <v-col cols="12">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Es observación de emergencia"
+                                                    v-model="form.EsObservacionEmer"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EsObservacionEmer')"
+                                                    :error-messages="form.errors.get('EsObservacionEmer')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                        </v-row>
+
+                    </v-col>
+                    <v-col cols="12" sm="6">
+                        <v-row>
+                            <!-- SOLO ATIENDE A PERSONAS -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        SOLO ATIENDE A PERSONAS
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text>
+                                        <v-row>
+                                            <!-- IdTipoSexo -->
+                                            <v-col cols="12" sm="6">
+                                                <v-select dense outlined clearable
+                                                    :items="meta.sexos"
+                                                    label="Sexo"
+                                                    v-model="form.IdTipoSexo"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoSexo')"
+                                                    :error-messages="form.errors.get('IdTipoSexo')"
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- IdTipoSexo -->
+                                            <v-col cols="12" sm="6">
+                                                <v-select dense outlined clearable
+                                                    :items="meta.edades"
+                                                    label="Tipo de edad"
+                                                    v-model="form.IdTipoEdad"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdTipoEdad')"
+                                                    :error-messages="form.errors.get('IdTipoEdad')"
+                                                    @change="handleTipoEdad()"
+                                                ></v-select>
+                                            </v-col>
+                                            <!-- EdadMinima -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    label="Edad mínima"
+                                                    v-model="form.EdadMinima"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EdadMinima')"
+                                                    :error-messages="form.errors.get('EdadMinima')"
+                                                    :disabled="!this.form.IdTipoEdad"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- EdadMaxima -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined                                                     
+                                                    label="Edad máxima"
+                                                    v-model="form.EdadMaxima"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('EdadMaxima')"
+                                                    :error-messages="form.errors.get('EdadMaxima')"
+                                                    :disabled="!this.form.IdTipoEdad"
+                                                ></v-text-field>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+                            <!-- CONSULTORIO EXTERNO -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-card-subtitle class="d-flex py-2">
+                                        CONSULTORIO EXTERNO
+                                    </v-card-subtitle>
+                                    <v-divider class="my-0"></v-divider>
+                                    <v-card-text>
+                                        <v-row>
+                                            <!-- CostoCeroCe -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Costo cero (no se cobra a particulares)"
+                                                    v-model="form.CostoCeroCe"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CostoCeroCe')"
+                                                    :error-messages="form.errors.get('CostoCeroCe')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- RequiereTriaje -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Require triaje antes de la atención"
+                                                    v-model="form.RequiereTriaje"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('RequiereTriaje')"
+                                                    :error-messages="form.errors.get('RequiereTriaje')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- UsaModuloMaterno -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Usa módulo materno"
+                                                    v-model="form.UsaModuloMaterno"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('UsaModuloMaterno')"
+                                                    :error-messages="form.errors.get('UsaModuloMaterno')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- UsaModuloNinoSano -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Usa módulo niño sano"
+                                                    v-model="form.UsaModuloNinoSano"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('UsaModuloNinoSano')"
+                                                    :error-messages="form.errors.get('UsaModuloNinoSano')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <!-- GeneraFuaEnCita -->
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Genera FUA en la cita"
+                                                    v-model="form.GeneraFuaEnCita"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFuaEnCita')"
+                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"
+                                                    :disabled="!this.form.UsaFua"
+                                                ></v-checkbox>
+                                            </v-col>
+                                        </v-row>
+                                    </v-card-text>
+                                </v-card>
+                            </v-col>
+
+                            <!-- CODIGO PRESTACIONAL -->
+                            <v-col cols="12">
+                                <CodigoPrestacional
+                                    :serviciosSis="meta.serviciosSis"
+                                    :form="form"
+                                />
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+            <v-card-actions>
+                <v-spacer />
+                <v-btn text color="primary"
+                    v-if="action=='create'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Agregar
+                </v-btn>
+                <v-btn text color="success"
+                    v-if="action=='edit'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Modificar
+                </v-btn>
+                <v-btn text color="error"
+                    v-if="action=='delete'"
+                    @click="onSubmit()"
+                    :loading="saving"
+                >
+                    Eliminar
+                </v-btn>
+            </v-card-actions>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import CodigoPrestacional from './CodigoPrestacional.vue'
+export default {
+    components: {
+        CodigoPrestacional,
+    },
+
+    data() {
+        return {
+            icon: 'mdi-table',
+            title: 'CONSULTORIO',
+            apiResource: '/common/consultorios',
+            dialog: false,
+            saving: false,
+            loading: false,
+            action: null,
+
+            form: new Form({
+                IdConsultorio: null,
+                IdTipoServicio: null,
+                IdServicio: null,
+                Nombre: null,
+                Codigo: null,
+                GeneraFua: null,
+                Activo: null,
+                IdProducto: null,
+                EsPuntoCarga: null,
+                
+                IdTipoSexo: null,
+                IdTipoEdad: null,
+                EdadMinima: null,
+                EdadMaxima: null,
+                
+                GeneraFuaEnCita: null,
+                CostoCeroCe: null,
+                RequiereTriaje: null,
+                UsaModuloNinoSano: null,
+                UsaModuloMaterno: null,
+                
+                EsTriajeEmer: null,
+                EsTopicoEmer: null,
+                EsObservacionEmer: null,
+                
+                CodigoRenaes: null,
+                TiempoPromedioAtencion: null,
+                Color:null,
+
+
+                ServiciosSis: [],
+            }),
+
+            meta: {
+                servicios: [],
+                edades: [],
+                sexos: [],
+
+                serviciosSis: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
+        }
+    },
+
+    methods: {
+        async open({action, item}) {
+            this.dialog = true
+            this.action = action
+
+            if(!this.loadedMeta) await this.getMeta()
+
+            if(action!=='create'){
+                const itemTmp = JSON.parse(JSON.stringify(item));
+                this.form.fill(itemTmp)
+            }
+        },
+
+        handleUsaFua() {
+            if(!this.form.UsaFua){
+                this.form.GeneraFuaEnCita = false
+            }
+        },
+
+        handleTipoEdad() {
+            if(this.form.IdTipoEdad==null){
+                this.form.EdadMinima = null
+                this.form.EdadMaxima = null
+            }
+        },
+
+        close() {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaConsultorioForm',
+                }
+                const {data} = await this.form.get('/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async onSubmit() {
+            try {
+                this.saving = true
+                this.form.clear()
+
+                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsultorio}`
+                const {data} = await this.form.submit(method, url)                
+                // return
+                if( this.action== 'create'){
+                    this.$toast('success', 'Consultorio registrado!')
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                }else if( this.action== 'edit'){
+                    this.$toast('success', 'Consultorio actualizado!')
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                }else if( this.action== 'delete'){
+                    this.$toast('info', 'Consultorio eliminado!')
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                }
+                this.close()
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.saving = false
+            }
+        },
+    }
+}
+</script>
+
+<style scoped>
+    .custom-checkbox >>> .v-label {
+        margin-bottom: 0 !important;
+    }
+</style>

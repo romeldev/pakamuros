@@ -78,7 +78,7 @@
                     <v-row v-show="form.TipoBusqueda=='PorDocumento'">
                         <!-- TipoDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-select dense
+                            <v-select dense outlined
                                 :items="meta.documentos"
                                 label="Doc.Identidad"
                                 v-model="form.TipoDocumento"
@@ -89,7 +89,7 @@
                         </v-col>
                         <!-- NroDocumento -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="NroDocumento"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
@@ -104,7 +104,7 @@
                     <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
                         <!-- Tabla -->
                         <v-col cols="12">
-                            <v-select dense
+                            <v-select dense outlined
                                 :items="meta.formatos"
                                 label="Tabla"
                                 v-model="form.Tabla"
@@ -116,7 +116,7 @@
 
                         <!-- Disa -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Disa"
                                 v-model="form.Disa"
@@ -129,7 +129,7 @@
 
                         <!-- TipoFormato -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 type="search"
                                 label="Tipo Formato"
                                 v-model="form.TipoFormato"
@@ -142,7 +142,7 @@
 
                         <!-- NroContrato -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="Nro Contrato"
                                 v-model="form.NroContrato"
                                 hide-details="auto"
@@ -153,7 +153,7 @@
                         </v-col>
                         <!-- Correlativo -->
                         <v-col cols="12" sm="6">
-                            <v-text-field dense
+                            <v-text-field dense outlined
                                 label="Correlativo"
                                 v-model="form.Correlativo"
                                 hide-details="auto"
@@ -201,15 +201,28 @@
                                             <td>{{ seguro.AfiliacionFecha? this.$moment(seguro.AfiliacionFecha).format('DD/MM/YYYY'): '' }}</td>
                                         </tr>
                                         <tr>
-                                            <td>Establecimiento de salud</td>
+                                            <td>EESS</td>
                                             <td>
                                                 {{ seguro.CodigoEstablAdscripcion? `(RENAES: ${seguro.CodigoEstablAdscripcion})`: '' }}
                                                 {{ seguro.Establecimiento }}
                                             </td>
                                         </tr>
                                         <tr>
-                                            <td>Ubicacion del Establecimiento</td>
+                                            <td>Ubicacion del EESS</td>
                                             <td>{{ seguro.DescEESSUbigeo }}</td>
+                                        </tr>
+
+                                        <tr>
+                                            <td>
+                                                Estado:
+                                                <span v-if="seguro.IdSiaSis">
+                                                    <v-chip x-small color="success" v-if="seguro.Estado">Activo</v-chip>
+                                                    <v-chip x-small color="error" v-else>Deshabilitado</v-chip>
+                                                </span>
+                                            </td>
+                                            <td>
+                                                F.Caducidad: {{ seguro.FechaCaducidad? this.$moment(seguro.FechaCaducidad).format('DD/MM/YYYY'): '' }}
+                                            </td>
                                         </tr>
                                     </table>
                                 </v-card-text>
@@ -420,10 +433,13 @@ export default {
                 if(data.status) {
                     this.seguro = data.filiacion
                 }else{
-                    this.$toast('warning', data.error)
+                    this.$toast('warning', data.message)
                 }
+
+                return data.status? data.filiacion: null
             } catch (error) {
                 this.$toast('error', error.message)
+                return null
             } finally {
                 this.loading = false
             }

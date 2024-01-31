@@ -14,7 +14,15 @@
 
                     <v-col cols="12">
                         <v-row>
-                            <v-col cols="12" md="9" lg="10">
+                            <!-- Foto -->
+                            <v-col cols="12" sm="4" md="3">
+                                <v-card max-width="120" class="mx-auto">
+                                    <img :src="`data:image/jpeg;base64,${form.Imagen}`" width="100%" v-if="form.Imagen" />
+                                    <!-- <img src="/img/avatar-vector.jpg" width="100%" v-else /> -->
+                                    <img src="/img/avatar3.png" width="100%" v-else />
+                                </v-card>
+                            </v-col>
+                            <v-col cols="12" sm="8" md="9">
                                 <v-row>
                                     <!-- IdTipoDocumento -->
                                     <v-col cols="12" sm="6">
@@ -37,11 +45,10 @@
                                             :error="form.errors.has('NroDocumento')"
                                             :error-messages="form.errors.get('NroDocumento')"
                                             :readonly="readonly"
-                                        >
-                                            <template #append>
-                                                <v-icon @click="searchByDoc()">mdi-magnify</v-icon>
-                                            </template>
-                                        </v-text-field>
+                                            @keyup.enter="consultaIdentidad()"
+                                            :loading="loadingIdentidad"
+                                            :append-icon="action=='create' || action=='edit'? 'mdi-magnify': null"
+                                        ></v-text-field>
                                     </v-col>
                                     <!-- CodigoPlanilla -->
                                     <v-col cols="12" sm="6">
@@ -54,7 +61,7 @@
                                             :readonly="readonly"
                                         ></v-text-field>
                                     </v-col>
-                                    <!-- Nombres -->
+                                     <!-- Nombres -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             label="Nombres"
@@ -88,11 +95,6 @@
                                         ></v-text-field>
                                     </v-col>
                                 </v-row>
-                            </v-col>
-                            <v-col cols="12" md="3" lg="2">
-                                <v-card outlined height="166px">
-                                    foto de perfil
-                                </v-card>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -386,7 +388,7 @@ export default {
             form: new Form({
                 IdEmpleado: null,
                 CodigoPlanilla: null,
-                IdTipoDocumento: null,
+                IdTipoDocumento: 1, // DNI
                 NroDocumento: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
@@ -420,7 +422,10 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
-                }
+                },
+
+                Firma: null,
+                Imagen: null,
             }),
 
             action: null,
@@ -438,6 +443,8 @@ export default {
             },
             loadingMeta: false,
             loadedMeta: false,
+
+            loadingIdentidad: false,
         }
     },
 
@@ -452,30 +459,38 @@ export default {
     },
 
     methods: {
-
-        async searchByDoc() {
+        async consultaIdentidad() {
+            if( (this.action=='create' || this.action=='edit') && (!this.form.IdTipoDocumento || !this.form.NroDocumento)) return
             try {
-                this.searching = true
+                this.loadingIdentidad = true
                 const params = {
                     IdTipoDocumento: this.form.IdTipoDocumento,
                     NroDocumento: this.form.NroDocumento,
                 }
-                const {data} = await axios.post(`${this.apiResource}/buscar/datos`, params)
+                const {data} = await this.form.get('/common/seguridad/empleados/consulta/identidad', {params})
 
-                if(data.data.status===true){
-                    this.form.Nombres = data.data.data.Nombres
-                    this.form.ApellidoPaterno = data.data.data.ApellidoPaterno
-                    this.form.ApellidoMaterno = data.data.data.ApellidoMaterno
-                    this.form.FechaNacimiento = data.data.data.FechaNacimiento
+                if(data.success) {
+                    this.form.NroDocumento = data.data.NroDocumento
+                    this.form.Nombres = data.data.Nombres
+                    this.form.ApellidoPaterno = data.data.ApellidoPaterno
+                    this.form.ApellidoMaterno = data.data.ApellidoMaterno
+                    this.form.FechaNacimiento = data.data.FechaNacimiento
 
-                    //TODO: crear imagen
+                    this.form.Firma = data.data.Firma
+                    this.form.Imagen = data.data.Imagen
+
+                    if(this.action=='create'){
+                        this.form.Usuario = data.data.NroDocumento
+                        this.form.CodigoPlanilla = data.data.NroDocumento
+                    }
                 }else {
-                    this.$toast('error', data.data.message)
+                    this.$toast('warning', data.message)
                 }
             } catch (error) {
-                this.$toast('error', 'Ocurio un erro al buscar datos')
+                console.error(error.messsage)
+                this.$toast('error', "Ocurrio un error al consultar los datos")
             } finally {
-                this.searching = true
+                this.loadingIdentidad = false
             }
         },
 

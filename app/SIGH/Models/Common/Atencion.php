@@ -32,6 +32,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
+use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
@@ -45,7 +46,6 @@ use Modules\SISPRO\Models\FuaAtencion;
 
 class Atencion extends ModelSIGH
 {
-
     use \Awobaz\Compoships\Compoships;
 
     protected $table = 'SIGH.dbo.Atenciones';
@@ -130,6 +130,9 @@ class Atencion extends ModelSIGH
         'idCondicionMaterna' => 'integer',
         'IdFua' => 'integer',
         // 'EsPacienteExterno' => 'boolean',
+
+        'CondEstab' => 'integer',
+        'CondServ' => 'integer',
     ];
 
     protected $appends = [
@@ -295,7 +298,7 @@ class Atencion extends ModelSIGH
 
     public function cita()
     {
-        return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasOne(Cita::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function atencionCe()
@@ -426,6 +429,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(HistoriaSolicitada::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function solicitudHistoria(): HasOne
+    {
+        return $this->hasOne(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function solicitudesHistoria()
+    {
+        return $this->hasMany(SolicitudHistoria::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function atencionEmergencia(): HasOne
     {
         return $this->hasOne(AtencionEmergencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -474,10 +487,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(FactOrdenServicio::class, ['IdPaciente', 'IdCuentaAtencion'], ['IdPaciente', 'IdCuentaAtencion']);
     }
 
+    public function ordenesServicio()
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
+    }
+
     public function ordenesServicios()
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
+
 
     public function medicoIngreso()
     {
@@ -775,9 +794,6 @@ class Atencion extends ModelSIGH
     {
         if ($this->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
-
-            // dd($this->ServicioIngreso->toArray());
-
             return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         }
 

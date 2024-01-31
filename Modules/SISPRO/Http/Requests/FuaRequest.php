@@ -97,7 +97,10 @@ class FuaRequest extends FormRequest
             $rules['CodigoUps'] = 'required';
 
             $rules['CodigoPrestacion'] = 'required';
-            $rules['IdDestinoAsegurado'] = 'required';
+
+            if(!$this->Manual){
+                $rules['IdDestinoAsegurado'] = 'required';
+            }
 
             $rules['Responsable.IdEmpleado'] = 'required';
             $rules['Responsable.IdTipoDocumento'] = 'required';
@@ -105,10 +108,12 @@ class FuaRequest extends FormRequest
             $rules['Responsable.IdTipoPersonal'] = 'required';
             $rules['Responsable.EsEgresado'] = 'required';
 
-            $rules['Diagnosticos'] = 'required|array|min:1';
-            $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
-            $rules['Diagnosticos.*.TipoDPR'] = 'required';
-            $rules['Diagnosticos.*.TipoIE'] = 'required';
+            if(!$this->Manual){
+                $rules['Diagnosticos'] = 'required|array|min:1';
+                $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
+                $rules['Diagnosticos.*.TipoDPR'] = 'required';
+                $rules['Diagnosticos.*.TipoIE'] = 'required';
+            }
         }
 
 
@@ -139,51 +144,55 @@ class FuaRequest extends FormRequest
             $rules['FechaCorteAdmin'] = 'required|date';
         }
 
-        $codigosDx = collect($this->Diagnosticos)->pluck('CodigoDx')->implode(',');
 
+        if(!$this->Manual) {
+            $codigosDx = collect($this->Diagnosticos)->pluck('CodigoDx')->implode(',');
+    
+            // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
+            if(isset($this->Medicamentos[0])){
+                $rules['Medicamentos'] = 'required|array|min:1';
+                $rules['Medicamentos.*.Codigo'] = 'required|exists:sispro.m_medicamentos,Codigo';
+                $rules['Medicamentos.*.CodigoDx'] = "required|in:{$codigosDx}";
+                $rules['Medicamentos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+                $rules['Medicamentos.*.CantidadEntregada'] = 'required|numeric|gte:0|lte:Medicamentos.*.CantidadPrescrita';
+            }
+    
+            // Los insumos son opcionales
+            if(isset($this->Insumos[0])){
+                $rules['Insumos'] = 'required|array|min:1';
+                $rules['Insumos.*.Codigo'] = 'required|exists:sispro.m_insumos,Codigo';
+                $rules['Insumos.*.CodigoDx'] = "required|in:{$codigosDx}";
+                $rules['Insumos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+                $rules['Insumos.*.CantidadEntregada'] = 'required|numeric|gte:0|lte:Insumos.*.CantidadPrescrita';
+            }
+    
+            // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
+            if(isset($this->Procedimientos[0])){
+                $rules['Procedimientos'] = 'required|array|min:1';
+                $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
+                $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
+                $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
+                $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
+                $rules['Procedimientos.*.CantidadEjecutada'] = 'nullable|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
+                $rules['Procedimientos.*.IdTipoPersonal'] = 'required|string';
+                // $rules['Procedimientos.*.IdTipoEmpleado'] = 'required|string|length:4';
+            }
+    
+            if($this->CodigoIE) {
+                $rules['IdNivelIE'] = 'required';
+                $rules['IdGradoIE'] = 'required';
+                $rules['IdTurnoIE'] = 'required';
+                $rules['SeccionIE'] = 'required';
+            }
 
-        // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
-        if(isset($this->Medicamentos[0])){
-            $rules['Medicamentos'] = 'required|array|min:1';
-            $rules['Medicamentos.*.Codigo'] = 'required|exists:sispro.m_medicamentos,Codigo';
-            $rules['Medicamentos.*.CodigoDx'] = "required|in:{$codigosDx}";
-            $rules['Medicamentos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
-            $rules['Medicamentos.*.CantidadEntregada'] = 'required|numeric|gte:0|lte:Medicamentos.*.CantidadPrescrita';
-        }
-
-        // Los insumos son opcionales
-        if(isset($this->Insumos[0])){
-            $rules['Insumos'] = 'required|array|min:1';
-            $rules['Insumos.*.Codigo'] = 'required|exists:sispro.m_insumos,Codigo';
-            $rules['Insumos.*.CodigoDx'] = "required|in:{$codigosDx}";
-            $rules['Insumos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
-            $rules['Insumos.*.CantidadEntregada'] = 'required|numeric|gte:0|lte:Insumos.*.CantidadPrescrita';
-        }
-
-        // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
-        if(isset($this->Procedimientos[0])){
-            $rules['Procedimientos'] = 'required|array|min:1';
-            $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
-            $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
-            $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
-            $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
-            $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
-            $rules['Procedimientos.*.IdTipoPersonal'] = 'required|string';
-            // $rules['Procedimientos.*.IdTipoEmpleado'] = 'required|string|length:4';
-        }
-
-        if($this->CodigoIE) {
-            $rules['IdNivelIE'] = 'required';
-            $rules['IdGradoIE'] = 'required';
-            $rules['IdTurnoIE'] = 'required';
-            $rules['SeccionIE'] = 'required';
-        }
-
-        if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
-            if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
-                $rules['NoTieneConsumos'] = 'required';
+            if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
+                if(count($this->Medicamentos)==0 && count($this->Insumos)==0 && count($this->Procedimientos)==0 ){
+                    $rules['NoTieneConsumos'] = 'required';
+                }
             }
         }
+
+
 
         return $rules;
     }

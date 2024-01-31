@@ -8,12 +8,14 @@
             </v-btn>
 
             <v-spacer></v-spacer>
-            <v-btn small color="primary" rounded @click="clickCrud()" class="ml-3">
+            <v-btn small color="primary" rounded class="ml-3"
+                @click="clickCrud()"
+                v-if="$canItem('Fuas', 'Agregar')"
+            >
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
         </v-card-title>
-
         <v-card-text class="px-0 py-0">
             <v-row class="px-3">
                 <!-- Desde -->
@@ -43,7 +45,7 @@
 
                 <!-- Estado -->
                 <v-col cols="12" sm="6" md="2">
-                    <v-select dense outlined
+                    <v-select dense outlined multiple
                         :items="fuaEstados"
                         label="Estado"
                         v-model="form.Estado"
@@ -99,7 +101,7 @@
 
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
-                        :color="`#${item.Estado.Color}`"
+                        :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
                 </template>
 
@@ -133,7 +135,7 @@
                         </v-list>
                     </v-menu>
 
-                    <v-menu offset-y>
+                    <v-menu offset-y v-if="$canItem('Fuas', 'Consultar') || $canItem('Fuas', 'Modificar') || $canItem('Fuas', 'Eliminar')">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -143,25 +145,25 @@
                             </v-btn>
                         </template>
                         <v-list dense class="py-0">
-                            <v-list-item @click="generaReporte(item)">
+                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-file</v-icon>
                                     Reporte
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Fuas', 'Consultar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-eye</v-icon>
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Fuas', 'Modificar')">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Fuas', 'Eliminar')">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar
@@ -173,7 +175,6 @@
                 </template>
             </v-data-table>
         </v-card-text>
-
         <v-card-actions>
             <div style="width: 120px;">
                 <v-select dense outlined
@@ -191,7 +192,6 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
-
         <IframeVideo ref="IframeVideo" />
     </v-card>
 </template>
@@ -215,9 +215,10 @@ export default {
                 IdCuenta: null,
                 BuscarTexto: null,
                 BuscarPor: 'NroCuenta',
-                FechaInicio: this.$moment().format('YYYY-MM-DD'),
+                FechaInicio: null,
+                // FechaInicio: this.$moment().format('YYYY-MM-DD'),
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
-                Estado: 2,
+                Estado: null,
             }),
 
             headers: [

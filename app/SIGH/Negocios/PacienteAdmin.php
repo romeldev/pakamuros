@@ -115,6 +115,10 @@ class PacienteAdmin extends Paciente {
         $this->IdDistritoNacimiento = $this->request['IdDistritoNacimiento'];
         $this->IdCentroPobladoNacimiento = $this->request['IdCentroPobladoNacimiento'];
         $this->Autogenerado = $this->makeAutogenerado();
+
+        $this->Firma = $this->request['Firma'];
+        $this->Imagen = $this->request['Imagen'];
+
         $this->save();
         // dd('paciente', $this->toArray());
 
@@ -145,7 +149,7 @@ class PacienteAdmin extends Paciente {
     {
         $this->historia->IdPaciente = $this->IdPaciente;
         $this->historia->IdTipoNumeracion  = $this->IdTipoNumeracion;
-        if( $this->historia->IdTipoNumeracion != sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
+        if( $this->historia->IdTipoNumeracion !=  sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
             if( Parametro::select(287) == "S"){ //'Requerimiento INSNSB, Actualizado por FCV 30032015
                 $this->historia->NroHistoriaClinica = $this->NroDocumento;
             }else{

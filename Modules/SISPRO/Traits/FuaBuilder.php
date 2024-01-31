@@ -64,7 +64,8 @@ trait FuaBuilder
         // Datos del asegurado/Usuario
         $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
-        $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
+        // $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
+        $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
         $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
         $this->PrimerNombre = $this->Atencion->Paciente->PrimerNombre;

@@ -17,7 +17,8 @@ class UpsDepartamentoHospital extends ModelSIGH
     protected $casts = [
         'IdUpsDepartamentosHospital' => 'integer',
         'IdUps' => 'integer',
-        'IdDepartamentosHospital' => 'integer',   
+        'IdDepartamentosHospital' => 'integer',
+        'Estado' => 'integer',   
     ];
     
     public function scopeDisplaySelect($builder)
@@ -26,13 +27,15 @@ class UpsDepartamentoHospital extends ModelSIGH
             return [
                 'value' => $item->IdUps,
                 'text'  => $item->NombreUps,
-                'IdDepartamento' => $item->IdDepartamento,
+                'IdDepartamentosHospital' => $item->IdDepartamentosHospital,
+                'IdUpsDepartamentosHospital'=>$item->IdUpsDepartamentosHospital,
+                'CodigoSuSalud'=>$item->CodigoSuSalud,
             ];
         });
     }
 
-    public function DepartamentosHospital(){
-        return $this->belongsTo(DepartamentosHospital::class,'IdDepartamento');
+    public function DepartamentoHospital(){
+        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamentosHospital');
     }
 
     public function Ups(){
@@ -43,6 +46,26 @@ class UpsDepartamentoHospital extends ModelSIGH
     {
         return $this->Ups->Denominacion;
     }
+
+    public function getCodigoSuSaludAttribute()
+    {
+        return $this->Ups->CodigoSuSalud;
+    }
+
+
+    public function saveData($request){                  
+             
+        $this->IdUps=$request->IdUps;
+        $this->IdDepartamentosHospital=$request->IdDepartamentosHospital;                     
+        $this->Estado=$request->Estado;                     
+        $this->save();   
+        return $this;
+    } 
+
+    public function deleteData(){
+        return $this->delete();
+    }  
+    
 
 
 }

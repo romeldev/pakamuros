@@ -1,14 +1,13 @@
 <template>
-  <div class="pt-3">
+  <div class="pt-3">   
     <ResourceForm
-            ref="ResourceForm"
-            :IdProgramacionAsistencial="IdProgramacionAsistencial"
+            ref="ResourceForm"   
+            :IdProgramacion="IdProgramacion"       
             @submited="$refs.ResourceList.updateItem($event)"
         />
-
     <ResourceList
-            ref="ResourceList"
-            :IdProgramacionAsistencial="IdProgramacionAsistencial"
+            ref="ResourceList"          
+            :IdProgramacion="IdProgramacion"
             @click:crud="$refs.ResourceForm.open($event)"         
         />
   </div>
@@ -31,7 +30,7 @@ export default {
     },
     data() {
         return {
-            IdProgramacionAsistencial: 0,
+            IdProgramacion: 0,
         }
     },
 }

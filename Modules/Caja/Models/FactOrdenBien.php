@@ -3,6 +3,7 @@
 namespace Modules\Caja\Models;
 
 use App\Models\Atencion;
+use App\Models\Farmacia\FactCatalogoPaquete;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -13,9 +14,10 @@ class FactOrdenBien extends ModelSIGH
     protected $table        = "FactOrdenesBienes";
     protected $primaryKey   = "idOrden";
     public $timestamps      = false;
-    CONST PTO_CARGA_FARM    = 5;
-    CONST ESTADO_ATENDIDO  = 1;
-    CONST ESTADO_PENDIENTE = 3;
+    const PTO_CARGA_FARM    = 5;
+    const ESTADO_ATENDIDO  = 1;
+    const ESTADO_PENDIENTE = 3;
+    const ESTADO_ANULADO   = 9;
 
     protected $fillable = [
         'idPuntoCarga',
@@ -23,6 +25,7 @@ class FactOrdenBien extends ModelSIGH
         'idCuentaAtencion',
         'idComprobantePago',
         'MovNumero',
+        'MovTipo',
         'idPreventa',
         'ImporteExonerado',
         'FechaCreacion',
@@ -74,12 +77,18 @@ class FactOrdenBien extends ModelSIGH
         return $this->belongsTo(EstadoFacturacion::class, 'idEstadoFacturacion', 'IdEstadoFacturacion');
     }
 
-    public function detalles() : HasMany
+    public function detalles(): HasMany
     {
         return $this->hasMany(FactBienPago::class, 'IdOrden', 'idOrden');
     }
 
-    public function saveDetalles($detalles){
+    public function comprobantePago()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
+    public function storeDetalles($detalles)
+    {
         $many = [];
         foreach ($detalles as $detalle) {
             $many[] = new FactBienPago([
@@ -90,6 +99,37 @@ class FactOrdenBien extends ModelSIGH
             ]);
         }
         $this->detalles()->saveMany($many);
+    }
+
+    public function saveOrden($request)
+    {
+        $this->idCuentaAtencion = $request->IdCuenta;
+        $this->idEstadoFacturacion = $request->IdEstadoFacturacion;
+        $this->IdPaciente = $request->IdPaciente;
+        $this->idPreventa = $request->IdPreventa;
+        $this->idPuntoCarga = $request->IdPuntoCarga;
+        $this->idComprobantePago = $request->IdComprobantePago;
+        $this->ImporteExonerado = $request->ImporteExonerado ?? 0;
+        $this->idUsuarioExonera = $request->idUsuarioExonera ?? 0;
+        $this->Descripcion = $request->Descripcion;
+        if (!$this->Paquete && isset($request->IdPaquete)) {
+            $paquete = FactCatalogoPaquete::find($request->IdPaquete);
+            $this->Paquete = $paquete->Codigo . ' ' . $paquete->Descripcion;
+        }else{
+            $this->Paquete = $request->Paquete;
+        }
+        $this->DNI = $request->DNI;
+        if ($this->idOrden) {
+            //EDIT ACTIONS
+
+        } else {
+            $this->idUsuario = auth()->id();
+            $this->FechaCreacion = date('Y-m-d');
+            $this->MovNumero = $request->MovNumero;
+            $this->MovTipo = $request->MovTipo;
+        }
+        $this->save();
+        return $this;
     }
 
     // public function saveOrden($request){

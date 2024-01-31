@@ -1,35 +1,121 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Services\Reniec;
+use App\Models\Ups;
+use App\Services\ConsultaSis;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use App\User;
-use Modules\Common\Models\Consultorio;
-use Modules\Common\Models\Identidad;
-use Modules\Common\Models\Servicio2;
+use Maatwebsite\Excel\Facades\Excel;
+use Modules\Facturacion\Models\OrdenServicio;
+use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
-    public function index(Request $request){
-
-
-        $servicios = Servicio2::with('Consultorios')->get();
-
-        dd($servicios->toArray());
-
-        $consultorios = Consultorio::all();
-
-        $servicios = Servicio::all();
-
-        dd($consultorios->toArray());
-    }
-
-    public function searchReniec()
+    public function index(Request $request)
     {
-        $res = Reniec::search('72918104');
+        $tiposFormato  = ['2','E','3','6','R','8','9'];
 
-        dd($res);
+        $consultaSis = new ConsultaSis();
+
+        // $result = $consultaSis->consultaContrato(null, 'R', '00779795', '0');
+        // $result = $consultaSis->consultaDocumento(1, '73496915');
+        // $result = $consultaSis->consultaContrato('036',	'R',	'00779795');
+
+
+        foreach($tiposFormato as $tipoFormato){
+            $result = $consultaSis->consultaContrato('160',	$tipoFormato, '72918104');
+
+            if($result['success']){
+                dd($tipoFormato, $result);
+            }
+        }
+
+        dd('end');
     }
-    
+
+    public function migrarUps()
+    {
+        $path = "C:\\Users\\romel\\Downloads\\UPS - Unidad Productora de Servicios-SETIIPRESS_04_08_2021.xlsx";
+        $data = Excel::toCollection(null, $path)[0]->toArray();
+        unset($data[0]);
+        $data = array_values($data);
+
+
+        foreach ($data as $key => $value) {
+
+            // Limipar texto original
+            $descripcion = trim($value[1]);
+            if (substr($descripcion, -1) == '-') {
+                $descripcion = trim(substr($descripcion, 0, -1));
+            }
+            $descripcion = preg_replace('/\s+/', ' ', $descripcion);
+
+            $descripcionParts = explode('-', $descripcion);
+
+            $codigo = $value[0];
+
+            // dd($descripcionParts);
+
+            $nivel = count($descripcionParts);
+
+            if($nivel == 1){
+                $padre = null;
+                $nombre = trim($descripcionParts[0]);
+            }
+
+            if($nivel == 2){
+                $padre = substr($codigo, 0, 2).'0000';
+                $nombre = trim($descripcionParts[1]);
+            }
+
+            if($nivel == 3){
+                $padre = substr($codigo, 0, 4).'00';
+                $nombre = trim($descripcionParts[2]);
+            }
+
+            if($nivel == 4){
+                $padre = substr($codigo, 0, 5).'0';
+                $nombre = trim($descripcionParts[3]);
+            }
+
+
+            Ups::updateOrCreate(
+                [ 'Codigo' => $codigo ],
+                [
+                    'Descripcion' => $descripcion,
+                    'Nombre' => $nombre,
+                    'Nivel' => count($descripcionParts),
+                    'Padre' => $padre,
+                ]
+            );
+        }
+    }
+
+
+    public function homologarCondicionPaciente()
+    {
+        // memory limit 1g
+        ini_set('memory_limit', '-1');
+
+        $atenciones = Atencion::whereNotNull('FechaEgreso')->get();
+
+        foreach ($atenciones as $key => $atencion) {
+            $IdPaciente = $atencion->IdPaciente;
+            $FechaHora = $atencion->FechaIngreso->format('Y-m-d').' '.$atencion->HoraIngreso;
+            $IdAtencion = $atencion->IdAtencion;
+            $IdServicio = $atencion->IdServicioIngreso;
+
+            $condEstab = Paciente::calCondEstab($IdPaciente, $FechaHora, $IdAtencion);
+            $condServ = Paciente::calCondServ($IdPaciente, $FechaHora, $IdAtencion, $IdServicio);
+            $atencion->CondEstab = $condEstab;
+            $atencion->CondServ = $condServ;
+            $atencion->save();
+        }
+        dd('Atenciones homologadas', $data->count());
+
+       
+    }
 }

@@ -1,0 +1,179 @@
+<?php
+
+namespace Modules\Common\Http\Controllers;
+
+use App\Services\ConsultaReniec;
+use App\Services\ConsultaSis;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\CentroPoblado;
+use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
+use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
+use Modules\Common\Http\Resources\Search\CentroPobladoResource;
+use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
+use Modules\Common\Http\Resources\Search\DistritoResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
+use Modules\Common\Http\Resources\Search\EstablecimientoResource;
+use Modules\Common\Http\Resources\Search\PacienteResource;
+
+class SearchController extends Controller
+{
+
+    public function index(Request $request)
+    {
+        $func = $request->func;
+        try {
+            return $this->$func($request);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+    public function distritos($request)
+    {
+        $data = Distrito::query()
+            ->with(['Provincia.Departamento'])
+            ->when($request->Nombre, function($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            })
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('IdDistrito', 'like', "%{$value}%");
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return DistritoResource::collection($data);
+    }
+
+    public function centrosPoblados($request)
+    {
+        $data = CentroPoblado::query()
+            ->with(['Distrito'])
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('IdCentroPoblado', 'like', "%{$value}%");
+            })
+            ->when($request->Nombre, function($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            })
+            ->when($request->IdDistrito, function($q, $value) {
+                $q->where('IdDistrito', $value);
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return CentroPobladoResource::collection($data);
+    }
+
+    public function pacientes(Request $request)
+    {
+        $esNumero = preg_match('/^\d{8,12}$/', $request->BuscarTexto)===1;
+
+
+        $data = Paciente::query()
+            ->when($esNumero, function ($query) use ($request) {
+                return $query->where('NroDocumento', $request->BuscarTexto);
+            }, function ($query) use ($request) {
+                $apellidosNombres = str_replace(' ', '', $request->BuscarTexto);
+                return $query->whereRaw("concat(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre) like '%$apellidosNombres%'");
+            })
+            ->orderBy('ApellidoPaterno')
+            ->orderBy('ApellidoMaterno')
+            ->orderBy('PrimerNombre')
+            ->orderBy('SegundoNombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return PacienteResource::collection($data);
+    }
+
+
+    public function establecimientos(Request $request)
+    {
+
+        $esMinsa = $request->NoMinsa==='false' || $request->NoMinsa=='0';
+
+        if ($esMinsa) {
+            $data = Establecimiento::query()
+                ->with(['Distrito.Provincia.Departamento'])
+                ->when($request->IdDepartamento, function($q) use ($request) {
+                    $q->whereHas('Distrito.Provincia', function($q) use ($request) {
+                        $q->where('IdDepartamento', $request->IdDepartamento);
+                    });
+                })
+                ->when($request->IdProvincia, function($q) use ($request) {
+                    $q->whereHas('Distrito', function($q) use ($request) {
+                        $q->where('IdProvincia', $request->IdProvincia);
+                    });
+                })
+                ->when($request->IdDistrito, function($q) use ($request) {
+                    $q->where('IdDistrito', $request->IdDistrito);
+                })
+                ->when($request->Nombre, function($q) use ($request) {
+                    $q->where('Nombre', 'like', "%{$request->Nombre}%");
+                })
+                ->when($request->Codigo, function($q) use ($request) {
+                    $q->where('Codigo', $request->Codigo);
+                })
+                ->paginate($request->itemsPerPage ?? 10);
+
+            return EstablecimientoResource::collection($data);
+        }else {
+            $data = EstablecimientoNoMinsa::query()
+                ->with(['Distrito.Provincia.Departamento'])
+                ->when($request->IdDepartamento, function($q) use ($request) {
+                    $q->whereHas('Distrito.Provincia', function($q) use ($request) {
+                        $q->where('IdDepartamento', $request->IdDepartamento);
+                    });
+                })
+                ->when($request->IdProvincia, function($q) use ($request) {
+                    $q->whereHas('Distrito', function($q) use ($request) {
+                        $q->where('IdProvincia', $request->IdProvincia);
+                    });
+                })
+                ->when($request->IdDistrito, function($q) use ($request) {
+                    $q->where('IdDistrito', $request->IdDistrito);
+                })
+                ->when($request->Nombre, function($q) use ($request) {
+                    $q->where('Nombre', 'like', "%{$request->Nombre}%");
+                })
+                ->when($request->Codigo, function($q) use ($request) {
+                    $q->where('Codigo', $request->Codigo);
+                })
+                ->paginate($request->itemsPerPage ?? 10);
+    
+            return EstablecimientoNoMinsaResource::collection($data);
+        }
+    }
+
+    public function consultaSis(ConsultaSisRequest $request)
+    {
+        if($request->Opcion==1) {
+            $consultaSis = new ConsultaSis();
+            $data = $consultaSis->consultaDocumento($request->TipoDocumento, $request->NroDocumento);
+            return response()->json(['data' => $data]);
+        }
+
+        if($request->Opcion==2) {
+            $consultaSis = new ConsultaSis();
+            $data = $consultaSis->consultaContrato($request->Disa, $request->TipoFormato, $request->NroContrato, $request->Correlativo);
+            return response()->json(['data' => $data]);
+        }
+    }
+
+    public function consultaReniec(ConsultaReniecRequest $request)
+    {
+        $consultaReniec = new ConsultaReniec();
+        $data = $consultaReniec->consultaDocumento($request->NroDocumento);
+
+        if($data['success']===false) {
+            return response()->json(['data' => null]);
+        }
+
+        $paciente = Paciente::fillFromReniec($data['data']);
+        return new ConsultaPacienteReniecResource($paciente);
+    }
+}

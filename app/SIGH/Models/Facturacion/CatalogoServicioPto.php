@@ -19,7 +19,7 @@ class CatalogoServicioPto extends ModelSIGH {
     protected $casts = [
         'idPuntoCarga' => 'integer',
         'idProducto' => 'integer',
-        'EsPreVenta' => 'boollean',
+        'EsPreVenta' => 'boolean',
     ];
 
 }

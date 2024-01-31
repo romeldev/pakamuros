@@ -197,7 +197,7 @@ return [
     'scan' => [
         'enabled' => true,
         'paths' => [
-            base_path('modules/*'),
+            base_path('Modules/*'),
         ],
     ],
     /*

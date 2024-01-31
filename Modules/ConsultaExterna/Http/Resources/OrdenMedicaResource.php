@@ -14,20 +14,9 @@ class OrdenMedicaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $intenconsultas = [];
-        if ($this->atencionInterconsultas->count() > 0) {
-            $this->atencionInterconsultas->each(function ($item) use (&$intenconsultas) {
-                $intenconsultas[] = optional($item->especialidadSolicitada)->Nombre;
-            });
-            $intenconsultas = array_unique($intenconsultas);
-        } else {
-            //DEPRECATED
-            $this->solicitudesEspecialidades->each(function ($item) use (&$intenconsultas) {
-                $intenconsultas[] = optional($item->especialidad)->Nombre;
-            });
-            $intenconsultas = array_unique($intenconsultas);
-            //
-        }
+        $intenconsultas = (new BothInterconsultaResource($this))->resolve();
+
+        $intenconsultas = array_unique(array_column($intenconsultas, 'EspecialidadSolicitada'));
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
         foreach ($recetas as $key => $value) {

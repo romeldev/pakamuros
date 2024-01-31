@@ -19,7 +19,9 @@ class ServicioCatalogo extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdServicioCatalogo,
-                'text'  => $item->Denominacion
+                'text'  => $item->Denominacion,
+                'CodigoSuSalud'=> $item->CodigoSuSalud,
+
             ];
         });
     }   

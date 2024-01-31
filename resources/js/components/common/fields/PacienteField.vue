@@ -1,13 +1,25 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
-        <template v-slot:activator="{}">
-            <v-text-field hide-details dense outlined label="#HC" v-mask="'############'" v-model="valueCmp"
-                :clearable="clearable" :readonly="readonly" append-icon="mdi-account-search-outline"
-                clear-icon="mdi-close-circle" @click:append="openEvent()" @change="$emit('change')"
-                @keydown.enter="$emit('keydown:enter')" @click:clear="$emit('click:clear')">
+        <template v-slot:activator="{ }">
+            <v-text-field hide-details="auto" dense outlined v-mask="'############'" v-model="valueCmp" :label="label"
+                :readonly="readonly" :disabled="disabled" :loading="loading" :error-messages="errorMessages"
+                @change="$emit('change')" @keydown.enter="$emit('keydown:enter')">
+                <template v-slot:append>
+                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled" icon small color="primary"
+                        @click="clear()">
+                        <v-icon>
+                            mdi-close
+                        </v-icon>
+                    </v-btn>
+                    <v-btn :disabled="disabled || disabledSearchedCmp" icon small @click="openEvent()">
+                        <v-icon>
+                            mdi-account-search-outline
+                        </v-icon>
+                    </v-btn>
+                </template>
             </v-text-field>
         </template>
-        <SearchPacienteV2 @click:close="closeEvent" @selected="handlePaciente" :returnObject="returnObject" />
+        <SearchPacienteV2 @click:close="closeEvent" @selected="handleItem" returnObject />
     </v-menu>
 </template>
 
@@ -16,15 +28,24 @@ export default {
     model: { prop: "value", event: "input" },
     props: {
         value: { type: [String, Number, Object] },
+        label: { type: String, default: '#ARCHIVO' },
         clearable: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
+        disabled: { type: Boolean, default: false },
+        disabledSearched: { type: Boolean, default: false },
+        loading: { type: Boolean, default: false },
+        errorMessages: { type: Array / String, default: () => Array() },
         enterEvent: { type: Function },
-        returnObject: { type: Boolean, default: false },
     },
     data: () => ({
         show: false,
+        searching: false,
+        searched: false,
     }),
     computed: {
+        disabledSearchedCmp() {
+            return this.disabledSearched && this.searched && this.isNotNull(this.value)
+        },
         valueCmp: {
             get: function () {
                 return this.value;
@@ -34,6 +55,13 @@ export default {
             },
         },
     },
+    watch: {
+        valueCmp(val, oldVal) {
+            if (val != oldVal) {
+                this.searched = false;
+            }
+        }
+    },
     methods: {
         openEvent() {
             this.show = true;
@@ -42,10 +70,44 @@ export default {
             this.$emit("click:close");
             this.show = false;
         },
-        handlePaciente(data) {
-            this.valueCmp = data;
-            this.$emit('change')
+        handleItem(data) {
+            this.valueCmp = data.NroHistoriaClinica;
+            this.$emit('handleItem', data)
+            this.$nextTick(() => {
+                this.searched = true;
+            })
+            // this.$emit('change')
             this.show = false;
+        },
+        async search() {
+            if (this.searching || this.searched) return;
+            if (this.valueCmp) {
+                this.searching = true;
+                try {
+                    let { data } = await axios.get('/common', {
+                        params: {
+                            service: 'getPacientesV2',
+                            hc: this.valueCmp,
+                        }
+                    });
+                    this.searched = true;
+                    if (data.data.length > 0) {
+                        this.handleItem(data.data[0])
+                    } else {
+                        this.$toast2('warning', 'Paciente no encontrado')
+                    }
+                } catch (error) {
+                    console.error(error)
+                    this.$toast2('error', 'Error al buscar paciente')
+                } finally {
+                    this.searching = false;
+                }
+            }
+        },
+        clear() {
+            this.valueCmp = null
+            this.$emit('click:clear')
+            this.searched = false;
         },
     },
 }
