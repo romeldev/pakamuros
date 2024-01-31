@@ -513,7 +513,7 @@ export default {
         open({action='create', item=null}){
             this.form.clear()
             this.form.reset()
-            this.tab = 4
+            this.tab = 0
             this.dialog = true
             this.action = action
             if(!this.loadedMeta) this.getMeta()

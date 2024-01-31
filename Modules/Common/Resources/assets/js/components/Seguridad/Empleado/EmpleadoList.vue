@@ -147,8 +147,8 @@ export default {
 
            form: new Form({
                 BuscarPor: 'NroDocumento',
-                // BuscarTexto: null,
-                BuscarTexto: '44477551', // oliva
+                BuscarTexto: null,
+                // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
             }),
 
