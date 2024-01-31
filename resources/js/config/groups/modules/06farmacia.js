@@ -9,5 +9,11 @@ export default {
             to: { name: "farmacia.ventas" },
             clave: "Ventas",
         },
+        {
+            icon: "mdi-clipboard-arrow-down-outline",
+            title: "NOTA INGRESO FARMACIA",
+            to: { name: "farmacia.nota.ingreso" },
+            clave: "NIF",
+        },
     ],
 };

@@ -25,8 +25,10 @@ class FarmAlmacen extends Model
         ->get()
         ->transform(function ($item) {
             return [
-                'value' => $item->idAlmacen,
-                'text'  => $item->descripcion
+                'value'         => $item->idAlmacen,
+                'text'          => $item->descripcion,
+                'TipoAlmacen'   => $item->idTipoLocales,
+                'TipoSuministro'=> $item->idTipoSuministro,
             ];
         });
     }

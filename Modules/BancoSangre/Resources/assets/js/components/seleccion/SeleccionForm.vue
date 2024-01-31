@@ -1,6 +1,14 @@
 <template>
     <!-- <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem"> -->
     <div>
+        <v-toolbar color="warning" dense class="fixed-bar">
+            <v-btn small class="mr-2" @click="back()" :loading="form.busy" text dark>
+                <v-icon left dark class="mr-1">
+                    mdi-arrow-left-bold-box-outline
+                </v-icon>
+                Atrás
+            </v-btn>
+        </v-toolbar>
         <v-card elevation="0">
             <!-- <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
                 absolute right>
@@ -103,9 +111,13 @@
                 </v-tabs-items>
             </v-card-text>
             <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
+            <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" block x-large @click="saveItems()"> GUARDAR</v-btn>
+            </v-card-actions>
         </v-card>
 
-        <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
+        <!-- <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
             <v-btn color="error" class="mx-3" @click="back()" :loading="form.busy">
                 <v-icon left dark class="mr-1">
                     mdi-arrow-left-bold-box-outline
@@ -113,9 +125,8 @@
                 Atrás
             </v-btn>
             <v-spacer></v-spacer>
-            <!-- {{ itemAltered }} -->
             <v-btn color="success" @click="saveItems()"> GUARDAR</v-btn>
-        </v-footer>
+        </v-footer> -->
 
     </div>
     <!-- </v-dialog> -->
@@ -348,4 +359,13 @@ export default {
 }
 </script>
 
-<style></style>
+<style scoped>
+.fixed-bar {
+    position: sticky;
+    position: -webkit-sticky;
+    /* for Safari */
+    top: 64px;
+    z-index: 2;
+}
+</style>
+

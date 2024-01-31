@@ -1,7 +1,14 @@
 <template>
     <v-card>
         <v-card-text>
-            <table width="100%">
+            <template v-if="form.busy">
+                <v-row>
+                    <v-col class="text-center" cols="12">
+                        <v-progress-circular v-if="form.busy" size="200" indeterminate color="success"></v-progress-circular>
+                    </v-col>
+                </v-row>
+            </template>
+            <table width="100%" v-else>
                 <tbody>
                     <tr v-for="(row, index) in form.Respuestas" :key="index" v-if="showQuestionBySex(row.tipo_sexo_id)">
                         <table width="100%">
