@@ -178,4 +178,33 @@ class EmpleadoController extends Controller
         $file = $report->make();
         return JReport::response($file.'.pdf', 'Empleados', true);
     }
+
+    public function buscarDatos(Request $request)
+    {
+        if($request->IdTipoDocumento == DocIdentidad::DNI){
+            $res = Reniec::search($request->NroDocumento);
+            
+            if($res['status']==true){
+                $data = $res['data'];
+                $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;
+                return response()->json(['data' => [
+                    'status' => true,
+                    'data' => [
+                        'NroDocumento' => $data['NroDocumento'],
+                        'ApellidoMaterno' => $data['ApellidoMaterno'],
+                        'ApellidoPaterno' => $data['ApellidoPaterno'],
+                        'Nombres' => $data['Nombres'],
+                        'FechaNacimiento' => $fechaNacimiento,
+                        'Imagen' => $data['Imagen'],
+                    ]
+                ]]);
+
+            }else {
+                return response()->json(['data' => [
+                    'status' => false,
+                    'message' => $res['message'],
+                ]]);
+            }
+        }
+    }
 }

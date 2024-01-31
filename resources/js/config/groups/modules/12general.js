@@ -80,5 +80,12 @@ export default {
             to: { name: "general.tareas-programadas" },
             clave:"Sistema",
         },
+
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Especialidades",
+            to: { name: "general.catalogo-especialidades" },
+            clave:"CatalogoEspecialidades",
+        },
     ],
 };

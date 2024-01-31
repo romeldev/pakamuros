@@ -5,7 +5,6 @@ namespace App;
 use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
 use App\Models\Medico;
-use App\SIGH\Models\Common\Empleado;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -184,6 +183,11 @@ class User extends Authenticatable
     public function medico()
     {
         return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
+    }
+
+    public function empleado()
+    {
+        return $this->hasOne(Empleado::class, 'IdEmpleado', 'IdEmpleado');
     }
 
     public function datos()

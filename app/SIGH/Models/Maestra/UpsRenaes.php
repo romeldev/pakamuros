@@ -24,9 +24,19 @@ class UpsRenaes extends ModelSIGH {
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->UPS,
-                'text'  => $item->UPS.' - '.$item->Descripcion
+                'value' => $item->Codigo,
+                'text'  => $item->Codigo.' - '.$item->Descripcion
             ];
         });
+    }
+
+    public function getCodigoAttribute()
+    {
+        return $this->attributes['UPS'];
+    }
+
+    public function setCodigoAttribute($value)
+    {
+        $this->attributes['UPS'] = $value;
     }
 }

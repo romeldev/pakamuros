@@ -66,6 +66,7 @@ use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\CatalogoColegio;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
@@ -103,6 +104,12 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    private function getMetaCatalogoEspecialidadForm(Request $request)
+    {
+        $data['colegios'] = CatalogoColegio::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
     }
 
     private function getMetaConsultorioForm(Request $request)
@@ -259,6 +266,18 @@ class CommonController extends Controller
     {
         $data['subAreas'] = EmpleadoLugarTrabajo::buscarLugaresTrabajo($request->IdArea);
         return response()->json($data);
+    }
+
+    private function getMetaConsultorioForm2(Request $request)
+    {
+        $meta['tiposServicio'] = TipoServicioMaestro::orderBy('Descripcion')->displaySelect();
+        $meta['departamentos'] = DepartamentoHostalMaestro::orderBy('Nombre')->displaySelect();
+        $meta['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
+        $meta['tiposSexo'] = TipoSexoMaestro::orderBy('Descripcion')->displaySelect();
+        $meta['tiposEdad'] = TipoEdad::orderBy('Descripcion')->displaySelect();
+        $meta['ups'] = UpsRenaes::orderBy('Descripcion')->displaySelect();
+
+        return response()->json($meta);
     }
 
     private function getMetaEmpleadoForm(Request $request)

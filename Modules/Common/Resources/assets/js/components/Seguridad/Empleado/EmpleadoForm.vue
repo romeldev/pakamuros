@@ -99,6 +99,8 @@
                         </v-row>
                     </v-col>
 
+                    
+
                     <!-- Telefono -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined

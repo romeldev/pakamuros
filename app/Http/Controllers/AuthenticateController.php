@@ -35,6 +35,9 @@ class AuthenticateController extends Controller
         $this->attemptLogin($request, $user);
 
         if (Auth::check()) {
+            //actualizar imagen del empleado
+            // $user->empleado->syncImage();
+
             return $this->sendLoginResponse($request, $user);
         };
 
