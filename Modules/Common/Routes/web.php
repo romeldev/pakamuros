@@ -111,4 +111,8 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
+
+    Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
+        ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
+
 });
