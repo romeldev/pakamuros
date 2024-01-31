@@ -60,6 +60,10 @@ class Postulante extends ModelBase
         return $this->hasMany(Solicitud::class);
     }
 
+    public function historico(){
+        return $this->solicitudes()->limit(5)->orderBy('fechaSolicitud','desc');
+    }
+
     public function viajes()
     {
         return $this->hasMany(Viaje::class);

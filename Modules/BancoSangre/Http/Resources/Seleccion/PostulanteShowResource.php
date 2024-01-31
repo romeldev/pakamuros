@@ -39,7 +39,7 @@ class PostulanteShowResource extends JsonResource
             'IdEtnia'                   => $this->IdEtnia,
             'Edad'                      => $this->Edad,
             'Viajes'                    => ViajeShowResource::collection($this->Viajes),
-            'Historico'                 => $this->solicitudes()->limit(10)->orderBy('fechaSolicitud', 'desc')->get()->transform(function ($item) {
+            'Historico'                 => $this->historico->transform(function ($item) {
                 return [
                     'Id'                    => $item->id,
                     'FechaSolicitud'        => Carbon::parse($item->fechaSolicitud)->format('Y-m-d'),
