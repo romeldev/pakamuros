@@ -38,6 +38,7 @@ class PostulanteRENIECResource extends JsonResource
             'IdEtnia'                   => null,
             'Edad'                      => Carbon::parse($this->FechaNacimiento)->age,
             'Viajes'                    => [],
+            'Historico'                 => [],
         ];
     }
 }

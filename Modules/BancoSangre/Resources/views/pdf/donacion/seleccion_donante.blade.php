@@ -13,7 +13,7 @@
             <td colspan="5" class="title text-center"> <strong>FORMATO DE SELECCIÓN DEL POSTULANTE </strong></td>
         </tr>
         <tr>
-            <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->FullName }}</td>
+            <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->ApellidosNombres }}</td>
         </tr>
         <tr>
             <td rowspan="3" width="10%">

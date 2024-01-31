@@ -34,8 +34,8 @@ class NotaIngresoController extends Controller
             ])
             ->orderBy('FechaCreacion', 'desc');
 
-        isset($request->fecha_inicio) && $query->where('MovFecha', '>=', $request->fecha_inicio);
-        isset($request->fecha_fin) && $query->where('MovFecha', '<=', $request->fecha_fin);
+        isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
+        isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '<=', $request->fechaInicio);
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
         isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {
