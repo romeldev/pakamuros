@@ -69,6 +69,7 @@ class Empleado extends ModelSIGH {
         });
     }
 
+
     public function getApellidosNombresAttribute()
     {
 

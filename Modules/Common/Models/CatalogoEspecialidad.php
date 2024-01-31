@@ -27,6 +27,16 @@ class CatalogoEspecialidad  extends ModelBase
         'IdColegio' => 'integer',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdEspecialidad,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    }
+
     public function colegio()
     {
         return $this->belongsTo(CatalogoColegio::class, 'IdColegio', 'IdColegio')->withDefault();
