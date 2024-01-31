@@ -12,7 +12,7 @@
                         </v-col>
                         <v-col cols="6" md="3">
                             <v-text-field dense outlined :loading="form.busy" v-model="form.NroDocumento"
-                                label="N° Documento" clearable append-outer-icon="mdi-account-search-outline"
+                                label="N° Documento" :clearable="isCreate" append-outer-icon="mdi-account-search-outline"
                                 hide-details="auto" @click:append-outer="fetchPostulante()"
                                 v-on:keyup.enter="fetchPostulante()" @click:clear="clearPostulante()"
                                 :error-messages="form.errors.get('NroDocumento')">
@@ -120,6 +120,14 @@
                     </v-row>
                 </v-col>
                 <v-col cols="5" md="4">
+                    <CSlimDataTable v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
+                        <template #EstadoExamenFisico="{ item }">
+                            <CState :values="item.EstadoExamenFisico" xsmall></CState>
+                        </template>
+                        <template #Precalificacion="{ item }">
+                            <CState :values="item.Precalificacion" xsmall></CState>
+                        </template>
+                    </CSlimDataTable>
                     <ViajesList v-model="form.Viajes"></ViajesList>
                     <small class="error--text" v-if="form.errors.has('tables')" v-html="form.errors.get('tables')">
                     </small>
@@ -176,9 +184,17 @@ export default {
             DireccionDomicilio: null,
             IdEtnia: null,
             Otros: null,
-            Viajes: []
+            Viajes: [],
+            Historico: [],
         }),
         original: null,
+        historicoHeaders: [
+            { text: "F. Solicitud", sortable: false, value: "FechaSolicitud" },
+            { text: "Tip. Don.", sortable: false, value: "TipoDonante", },
+            { text: "Diferido", sortable: false, value: "MotivoDiferido", },
+            { text: "Exam. Fisico", sortable: false, value: "EstadoExamenFisico", },
+            { text: "Precalificación", sortable: false, value: "Precalificacion", },
+        ],
     }),
     computed: {
         valueCmp: {
@@ -192,6 +208,13 @@ export default {
         },
         altered() {
             return this.original != JSON.stringify(this.form.data());
+        },
+        isCreate() {
+            return this.action == "create";
+        },
+        historico() {
+            if (!this.idSolicitud) return this.form.Historico;
+            return this.form.Historico.filter(item => item.Id != this.idSolicitud);
         }
     },
     watch: {
@@ -247,6 +270,10 @@ export default {
             } finally {
                 this.busy = false;
             }
+        },
+        clearPostulante() {
+            this.valueCmp = null;
+            this.clearForm();
         },
         async fetchPostulante() {
             if (this.isNull(this.form.IdDocIdentidad) || this.isNull(this.form.NroDocumento)) return;
