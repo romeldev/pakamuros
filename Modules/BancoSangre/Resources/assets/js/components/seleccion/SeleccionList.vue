@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
+                clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="HC Paciente">
