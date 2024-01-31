@@ -1344,6 +1344,14 @@ var render = function render() {
       items: _vm.historico
     },
     scopedSlots: _vm._u([{
+      key: "top",
+      fn: function fn() {
+        return [_c("strong", {
+          staticClass: "ml-5"
+        }, [_vm._v("HISTORICO POSTULANTE")])];
+      },
+      proxy: true
+    }, {
       key: "EstadoExamenFisico",
       fn: function fn(_ref) {
         var item = _ref.item;
@@ -1365,7 +1373,7 @@ var render = function render() {
           }
         })];
       }
-    }], null, false, 2636126825)
+    }], null, false, 1698218284)
   }) : _vm._e(), _vm._v(" "), _c("ViajesList", {
     model: {
       value: _vm.form.Viajes,

@@ -121,6 +121,9 @@
                 </v-col>
                 <v-col cols="5" md="4">
                     <CSlimDataTable v-if="historico.length > 0" :respHeaders="historicoHeaders" :items="historico">
+                        <template #top>
+                            <strong class="ml-5">HISTORICO POSTULANTE</strong>
+                        </template>
                         <template #EstadoExamenFisico="{ item }">
                             <CState :values="item.EstadoExamenFisico" xsmall></CState>
                         </template>
