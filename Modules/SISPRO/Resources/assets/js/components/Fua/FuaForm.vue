@@ -317,7 +317,7 @@ export default {
                     NumeroDocumento: null,
                     IdTipoPersonal: null,
                     IdEspecialidad: null,
-                    EsEgresado: null,
+                    EsEgresado: null, // 1: No egresado, 0: Egresado
                     Colegiatura: null,
                     Rne: null,
                     ApellidosNombres: null,

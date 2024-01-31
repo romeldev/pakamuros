@@ -86,10 +86,10 @@ class FuaRequest extends FormRequest
             // 'Responsable.IdTipoDocumento' => 'required',
             // 'Responsable.NumeroDocumento' => 'required',
             // 'Responsable.IdTipoPersonal' => 'required',
-            // 'Responsable.IdEspecialidad' => 'required',
-            // 'Responsable.EsEgresado' => 'required',
-            // 'Responsable.Colegiatura' => 'required',
-            // 'Responsable.Rne' => 'required',
+            'Responsable.Colegiatura' => 'required|digits_between:4,8',
+            'Responsable.IdEspecialidad' => 'nullable|digits_between:1,2',
+            'Responsable.EsEgresado' => 'nullable|in:0,1',
+            'Responsable.Rne' => 'nullable|digits_between:4,8',
 
         ];
 
@@ -197,12 +197,24 @@ class FuaRequest extends FormRequest
         return $rules;
     }
 
-    // public function withValidator($validator)
-    // {
-    //     if( !$validator->fails() ) {
-    //         $validator->after(function ($validator) {
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
 
-    //         });
-    //     }
-    // }
+
+                // $this->validarEspecialidad();
+            });
+        }
+    }
+
+    public function validarEspecialidad()
+    {
+        if($this->Responsable['IdEspecialidad']){
+            $esEgresado = trim($this->Responsable['EsEgresado'])==="0";
+            if($esEgresado==false && trim($this->Responsable['Rne'])==="" ){
+                $this->validator->errors()->add('Responsable.IdEspecialidad', 'Ingrese el RNE o Marque egresado');
+            }
+        }
+    }
 }

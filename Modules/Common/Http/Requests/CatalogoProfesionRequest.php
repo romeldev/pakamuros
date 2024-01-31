@@ -4,7 +4,7 @@ namespace Modules\Common\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
-class CatalogoEspecialidadRequest extends FormRequest
+class CatalogoProfesionRequest extends FormRequest
 {
     /**
      * Determina si el usuario tiene autorización
@@ -21,10 +21,10 @@ class CatalogoEspecialidadRequest extends FormRequest
      */
     public function rules()
     {
-        $id = ($model = $this->route('catalogoEspecialidad'))? $model->IdEspecialidad: 'NULL';
+        $id = ($model = $this->route('catalogoProfesion'))? $model->IdProfesion: 'NULL';
 
         $rules = [
-            'IdEspecialidad' => 'required|integer|gt:0|unique:CatalogoEspecialidades,IdEspecialidad,'.$id.',IdEspecialidad',
+            'IdProfesion' => 'required|integer|gt:0|unique:CatalogoProfesiones,IdProfesion,'.$id.',IdProfesion',
             'IdColegio' => 'nullable|integer',
             'Descripcion' => 'required',
             'CodigoSis' => 'nullable',

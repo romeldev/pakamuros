@@ -83,9 +83,9 @@ export default {
 
         {
             icon: "mdi-table",
-            title: "Catalogo de Especialidades",
-            to: { name: "general.catalogo-especialidades" },
-            clave:"CatalogoEspecialidades",
+            title: "Catalogo de Profesiones",
+            to: { name: "general.catalogo-profesiones" },
+            clave:"CatalogoProfesiones",
         },
     ],
 };

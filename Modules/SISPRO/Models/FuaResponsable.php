@@ -18,6 +18,11 @@ class FuaResponsable extends ModelSISPRO {
 
     public $timestamps = false;
 
+
+    const EGRESADO = 0;
+    
+    const NO_EGRESADO = 1;
+
     protected $fillable = [
         'IdFua',
         'IdEmpleado',

@@ -17,14 +17,14 @@
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
-                    <!-- IdEspecialidad -->
+                    <!-- IdProfesion -->
                     <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Código"
-                            v-model="form.IdEspecialidad"
+                            v-model="form.IdProfesion"
                             hide-details="auto"
-                            :error="form.errors.has('IdEspecialidad')"
-                            :error-messages="form.errors.get('IdEspecialidad')"
+                            :error="form.errors.has('IdProfesion')"
+                            :error-messages="form.errors.get('IdProfesion')"
                             :loading="loadingMeta"
                             :readonly="readonly"
                         ></v-text-field>
@@ -122,14 +122,14 @@ export default {
         return {
             tab: 0,
             icon: 'mdi-table',
-            title: 'CATALOGO DE ESPECIALIDAD',
-            apiResource: '/common/catalogo-especialidades',
+            title: 'CATALOGO DE PROFESIÓN',
+            apiResource: '/common/catalogo-profesiones',
             dialog: false,
             saving: false,
             loading: false,
 
             form: new Form({
-                IdEspecialidad: null,
+                IdProfesion: null,
                 IdColegio: null,
                 Descripcion: null,
                 CodigoSis: null,
@@ -198,17 +198,17 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEspecialidad}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProfesion}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Especialidad registrada!')
+                    this.$toast('success', 'Profesión registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Especialidad actualizada!')
+                    this.$toast('success', 'Profesión actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Especialidad eliminada!')
+                    this.$toast('info', 'Profesión eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.close()

@@ -207,7 +207,6 @@
                                 <v-tab>Cargos</v-tab>
                                 <v-tab>Lugares.T</v-tab>
                                 <v-tab>Prof.Salud</v-tab>
-                                <v-tab>Especialidades</v-tab>
                             </v-tabs>
 
                             <v-tabs-items v-model="tab">
@@ -323,15 +322,6 @@
                                         </v-card-text>
                                     </v-card>
                                 </v-tab-item>
-
-                                <v-tab-item eager>
-                                    <EmpleadoEspecialidades
-                                        :form="form"
-                                        :catalogo="meta.especialidades"
-                                        ref="EmpleadoEspecialidades"
-                                        :readonly="readonly"
-                                    />
-                                </v-tab-item>
                             </v-tabs-items>
                         </v-card>
                     </v-col>
@@ -378,7 +368,6 @@ import EmpleadoRoles from './EmpleadoRoles.vue'
 import EmpleadoCargos from './EmpleadoCargos.vue'
 import EmpleadoLugares from './EmpleadoLugares.vue'
 import MedicoEspecialidades from './MedicoEspecialidades.vue'
-import EmpleadoEspecialidades from './EmpleadoEspecialidades.vue'
 
 export default {
     components:{
@@ -386,7 +375,6 @@ export default {
         EmpleadoCargos,
         EmpleadoLugares,
         MedicoEspecialidades,
-        EmpleadoEspecialidades,
     },
 
     data() {

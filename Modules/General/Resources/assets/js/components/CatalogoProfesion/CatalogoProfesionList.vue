@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
+                v-if="$canItem('CatalogoProfesiones', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -53,19 +53,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('CatalogoEspecialidades', 'Consultar') || $canItem('CatalogoEspecialidades', 'Modificar') || $canItem('CatalogoEspecialidades', 'Eliminar')"
+                                v-if="$canItem('CatalogoProfesiones', 'Consultar') || $canItem('CatalogoProfesiones', 'Modificar') || $canItem('CatalogoProfesiones', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoProfesiones', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoProfesiones', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoProfesiones', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -98,12 +98,12 @@ export default {
     data() {
         return {
             icon: 'mdi-table',
-            title: 'CATALOGO DE ESPECIALIDADES',
-            apiResource: '/common/catalogo-especialidades',
+            title: 'CATALOGO DE PROFESIONES',
+            apiResource: '/common/catalogo-profesiones',
             loading: false,
 
             headers: [
-                { text: 'Código', value: 'IdEspecialidad' },
+                { text: 'Código', value: 'IdProfesion' },
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'Colegio', value: 'Colegio' },
                 { text: 'Código SIS', value: 'SubGrupo' },
@@ -165,10 +165,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
+                const foundIndex = this.items.findIndex(x => x.IdProfesion == item.IdProfesion)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
+                const foundIndex = this.items.findIndex(x => x.IdProfesion == item.IdProfesion)
                 this.items.splice(foundIndex, 1, item)
             }
         },

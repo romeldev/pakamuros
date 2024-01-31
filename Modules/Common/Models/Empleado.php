@@ -133,11 +133,6 @@ class Empleado extends ModelSIGH
         return $this->hasMany(EmpleadoCargo::class, 'idEmpleado', 'IdEmpleado');
     }
 
-    public function empleadoEspecialidades()
-    {
-        return $this->hasMany(EmpleadoEspecialidad::class, 'IdEmpleado', 'IdEmpleado');
-    }
-
     public function medico()
     {
         return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
@@ -227,7 +222,6 @@ class Empleado extends ModelSIGH
         $this->saveLugaresTrabajo($request->LugaresTrabajo);
 
         $this->saveMedico($request->EsMedico, $request->Medico);
-        $this->saveEspecialidades($request->Especialidades);
         // dd('empleado', $this->toArray());
         return $this;
     }
@@ -288,17 +282,5 @@ class Empleado extends ModelSIGH
             $this->Medico->Especialidades2()->detach();
             $this->Medico->delete();
         }
-    }
-
-    public function saveEspecialidades($data)
-    {
-        $data = collect($data)->map(function($item){
-            return new EmpleadoEspecialidad([
-                'IdEspecialidad' => $item['IdEspecialidad'],
-            ]);
-        });
-
-        $this->EmpleadoEspecialidades()->delete();
-        $this->EmpleadoEspecialidades()->saveMany($data);
     }
 }

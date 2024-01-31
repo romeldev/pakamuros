@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Common\Database\Seeders\CatalogoEspecialidadTableSeeder;
+use Modules\Common\Database\Seeders\CatalogoProfesionTableSeeder;
 
-class CreateCatalogoEspecialidadesTable extends Migration
+class CreateCatalogoProfesionesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,7 +14,7 @@ class CreateCatalogoEspecialidadesTable extends Migration
      */
     public function up()
     {
-        Schema::create('CatalogoEspecialidades', function (Blueprint $table) {
+        Schema::create('CatalogoProfesiones', function (Blueprint $table) {
             $table->id('IdEspecialidad'); //his, susalud
             $table->foreignId('IdColegio')->nullable()->constrained('CatalogoColegios', 'IdColegio');
             $table->string('Descripcion');
@@ -23,7 +23,7 @@ class CreateCatalogoEspecialidadesTable extends Migration
             $table->boolean('EsMedica')->default(true);
         });
 
-        (new CatalogoEspecialidadTableSeeder())->run();
+        (new CatalogoProfesionTableSeeder())->run();
     }
 
     /**
@@ -33,6 +33,6 @@ class CreateCatalogoEspecialidadesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('CatalogoEspecialidades');
+        Schema::dropIfExists('CatalogoProfesiones');
     }
 }

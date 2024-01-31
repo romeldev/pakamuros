@@ -5,15 +5,15 @@ namespace Modules\Common\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Http\Requests\CatalogoEspecialidadRequest;
-use Modules\Common\Http\Resources\CatalogoEspecialidadResource;
-use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Http\Requests\CatalogoProfesionRequest;
+use Modules\Common\Http\Resources\CatalogoProfesionResource;
+use Modules\Common\Models\CatalogoProfesion;
 
-class CatalogoEspecialidadController extends Controller
+class CatalogoProfesionController extends Controller
 {
     public function index(Request $request)
     {
-        $data = CatalogoEspecialidad::query()
+        $data = CatalogoProfesion::query()
             ->with(['Colegio'])
             ->when($request->Codigo, function ($query, $value) {
                 return $query->where('IdEspecialidad', 'like', "%$value%");
@@ -24,47 +24,47 @@ class CatalogoEspecialidadController extends Controller
             ->orderBy('Descripcion')
             ->paginate($request->itemsPerPage?? 10);
 
-        return CatalogoEspecialidadResource::collection($data);
+        return CatalogoProfesionResource::collection($data);
     }
 
-    public function store(CatalogoEspecialidadRequest $request)
+    public function store(CatalogoProfesionRequest $request)
     {
         DB::beginTransaction();
         try {
-            $catalogoEspecialidad = (new CatalogoEspecialidad())->saveData($request);
-            // return new CatalogoEspecialidadResource($catalogoEspecialidad);
+            $catalogoProfesion = (new CatalogoProfesion())->saveData($request);
+            // return new CatalogoProfesionResource($catalogoProfesion);
             DB::commit();
-            return new CatalogoEspecialidadResource($catalogoEspecialidad);
+            return new CatalogoProfesionResource($catalogoProfesion);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function update(CatalogoEspecialidadRequest $request, CatalogoEspecialidad $catalogoEspecialidad)
+    public function update(CatalogoProfesionRequest $request, CatalogoProfesion $catalogoProfesion)
     {
         DB::beginTransaction();
         try {
-            $catalogoEspecialidad->saveData($request);
-            // return new CatalogoEspecialidadResource($catalogoEspecialidad);
+            $catalogoProfesion->saveData($request);
+            // return new CatalogoProfesionResource($catalogoProfesion);
             DB::commit();
-            return new CatalogoEspecialidadResource($catalogoEspecialidad);
+            return new CatalogoProfesionResource($catalogoProfesion);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(CatalogoEspecialidad $catalogoEspecialidad)
+    public function show(CatalogoProfesion $catalogoProfesion)
     {
-        return new CatalogoEspecialidadResource($catalogoEspecialidad);
+        return new CatalogoProfesionResource($catalogoProfesion);
     }
 
-    public function destroy(CatalogoEspecialidad $catalogoEspecialidad)
+    public function destroy(CatalogoProfesion $catalogoProfesion)
     {
         DB::beginTransaction();
         try {
-            $deleted = $catalogoEspecialidad->deleteData();
+            $deleted = $catalogoProfesion->deleteData();
             // return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);

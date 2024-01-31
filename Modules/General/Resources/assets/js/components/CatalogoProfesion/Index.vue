@@ -12,8 +12,8 @@
 
 <script>
 
-import ResourceForm from './CatalogoEspecialidadForm.vue'
-import ResourceList from './CatalogoEspecialidadList.vue'
+import ResourceForm from './CatalogoProfesionForm.vue'
+import ResourceList from './CatalogoProfesionList.vue'
 
 export default {
     components: {

@@ -5,16 +5,16 @@ namespace Modules\Common\Models;
 use App\Models\ModelBase;
 use Illuminate\Support\Facades\DB;
 
-class CatalogoEspecialidad  extends ModelBase
+class CatalogoProfesion  extends ModelBase
 {
-    protected $table = 'CatalogoEspecialidades'; 
+    protected $table = 'CatalogoProfesiones'; 
 
-    protected $primaryKey = 'IdEspecialidad';
+    protected $primaryKey = 'IdProfesion';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdEspecialidad',
+        'IdProfesion',
         'IdColegio',
         'Descripcion',
         'CodigoSis',
@@ -31,7 +31,7 @@ class CatalogoEspecialidad  extends ModelBase
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdEspecialidad,
+                'value' => $item->IdProfesion,
                 'text'  => $item->Descripcion,
             ];
         });
@@ -44,16 +44,16 @@ class CatalogoEspecialidad  extends ModelBase
 
     public function saveData($request)
     {
-        $this->IdEspecialidad = $request->IdEspecialidad;
+        $this->IdProfesion = $request->IdProfesion;
         $this->IdColegio = $request->IdColegio;
         $this->Descripcion = $request->Descripcion;
         $this->CodigoSis = $request->CodigoSis;
         $this->CodigoRefcon = $request->CodigoRefcon;
         $this->EsMedica = $request->EsMedica;
 
-        DB::unprepared('SET IDENTITY_INSERT '.CatalogoEspecialidad::tableName().' ON');
+        DB::unprepared('SET IDENTITY_INSERT '.CatalogoProfesion::tableName().' ON');
         $this->save();
-        DB::unprepared('SET IDENTITY_INSERT '.CatalogoEspecialidad::tableName().' OFF');
+        DB::unprepared('SET IDENTITY_INSERT '.CatalogoProfesion::tableName().' OFF');
         // dd('especialidad', $this->toArray());
         return $this;
     }

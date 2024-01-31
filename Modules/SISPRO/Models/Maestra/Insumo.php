@@ -13,7 +13,7 @@ class Insumo extends ModelSISPRO
     protected $fillable = [
         'Codigo',
         'Nombre',
-        'Precentacion',
+        'Presentacion',
         'Concentracion',
         'FormaFarmaceutica',
         'Activo',
@@ -22,4 +22,17 @@ class Insumo extends ModelSISPRO
     protected $casts = [
         'Activo' => 'boolean',
     ];
+
+    public function getDescripcionAttribute()
+    {
+        $value = $this->Nombre;
+
+        if(trim($this->Concentracion)!=='') $value .= " {$this->Concentracion}";
+
+        if(trim($this->Presentacion)!=='') $value .= " {$this->Presentacion}";
+
+        if(trim($this->FormaFarmaceutica)!=='') $value .= " {$this->FormaFarmaceutica}";
+        
+        return $value;
+    }
 }

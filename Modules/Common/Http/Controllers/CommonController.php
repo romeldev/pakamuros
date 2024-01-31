@@ -67,7 +67,6 @@ use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
 use Modules\Common\Models\CatalogoColegio;
-use Modules\Common\Models\CatalogoEspecialidad;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
 use Modules\Common\Models\Interconsulta;
@@ -107,7 +106,7 @@ class CommonController extends Controller
         }
     }
 
-    private function getMetaCatalogoEspecialidadForm(Request $request)
+    private function getMetaCatalogoProfesionForm(Request $request)
     {
         $data['colegios'] = CatalogoColegio::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
@@ -298,10 +297,6 @@ class CommonController extends Controller
             }])
             ->orderBy('IdDepartamento')
             ->get();
-
-        $meta['especialidades'] = CatalogoEspecialidad::displaySelect();
-
-
         return response()->json($meta);
     }
 

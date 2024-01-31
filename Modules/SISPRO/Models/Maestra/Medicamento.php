@@ -27,9 +27,9 @@ class Medicamento extends ModelSISPRO
     {
         $value = $this->Nombre;
 
-        if(trim($this->Presentacion)!=='') $value .= " {$this->Presentacion}";
-
         if(trim($this->Concentracion)!=='') $value .= " {$this->Concentracion}";
+
+        if(trim($this->Presentacion)!=='') $value .= " {$this->Presentacion}";
 
         if(trim($this->FormaFarmaceutica)!=='') $value .= " {$this->FormaFarmaceutica}";
         
