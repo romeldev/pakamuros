@@ -16,16 +16,24 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $url = 'https://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/?wsdl';
+        $tiposFormato  = ['2','E','3','6','R','8','9'];
 
-        $url = urlIp($url);
+        $consultaSis = new ConsultaSis();
 
-        dd($url);
+        // $result = $consultaSis->consultaContrato(null, 'R', '00779795', '0');
+        // $result = $consultaSis->consultaDocumento(1, '73496915');
+        // $result = $consultaSis->consultaContrato('036',	'R',	'00779795');
 
-        return response()->json([
-            'host' => $host,
-            'ip' => $ip,
-        ]);
+
+        foreach($tiposFormato as $tipoFormato){
+            $result = $consultaSis->consultaContrato('160',	$tipoFormato, '72918104');
+
+            if($result['success']){
+                dd($tipoFormato, $result);
+            }
+        }
+
+        dd('end');
     }
 
     public function migrarUps()

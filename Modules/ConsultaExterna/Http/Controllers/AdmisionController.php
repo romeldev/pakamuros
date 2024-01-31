@@ -3,11 +3,13 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionResource;
 use Modules\ConsultaExterna\Http\Requests\AdmisionRequest;
+use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Models\Admision;
 
 class AdmisionController extends Controller
@@ -65,6 +67,17 @@ class AdmisionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function pacienteHistorial(Paciente $paciente)
+    {
+        $data = Admision::where('IdPaciente', $paciente->IdPaciente)
+            ->with('ServicioIngreso')
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('FechaEgreso', 'desc')
+            ->get();
+
+        return AdmisionHistorialResource::collection($data);
     }
 
 }
