@@ -9,6 +9,11 @@
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-text-field label="N°DOCUMENTO POSTULANTE" v-model="form.nroDocumento" hide-details dense
+                            outlined clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @keydown.enter="getData()">
                         </v-text-field>
@@ -68,6 +73,7 @@ export default {
         apiUrl: "/bancosangre/donacion/seleccion",
         form: new Form({
             hc: null,
+            nroDocumento: null,
             fechaInicio: Moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: Moment().format('YYYY-MM-DD'),
         }),

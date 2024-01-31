@@ -3,7 +3,7 @@
 namespace Modules\BancoSangre\Models;
 
 use App\Models\ModelBase;
-use App\Models\Paciente;
+use App\SIGH\Models\Common\Paciente;
 use App\User;
 
 class Solicitud extends ModelBase

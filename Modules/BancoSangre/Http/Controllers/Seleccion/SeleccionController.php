@@ -100,8 +100,11 @@ class SeleccionController extends Controller
             ->orderBy("horaSolicitud", "DESC");
         isset($request->fechaInicio) && $query->whereDate('fechaSolicitud', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fechaSolicitud', '<=', $request->fechaFin);
-        isset($request->hc) && $query->whereHas('postulante', function ($q) use ($request) {
+        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->hc);
+        });
+        isset($request->nroDocumento) && $query->whereHas('postulante', function ($q) use ($request) {
+            $q->where('NroDocumento', $request->nroDocumento);
         });
         return $query;
     }
