@@ -22,9 +22,11 @@ class InterLabDetalle extends Model
         'itemMetodo',
         'idEstado',
         'und',
+        'Consultado',
     ];
 
     protected $casts = [
         'identificador' => 'integer',
+        'Consultado' => 'boolean',
     ];
 }

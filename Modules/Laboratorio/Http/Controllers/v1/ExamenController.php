@@ -58,6 +58,7 @@ class ExamenController extends Controller
                 if ($plantilla->ClaveInterfazado == ($item->item . '-'. $item->und) && strlen($item->itemResultado) > 0) {
                     $prueba->Resultado = $item->itemResultado;
                     $prueba->save();
+                    $item->Consultado = true;
                 }
             });
         });
