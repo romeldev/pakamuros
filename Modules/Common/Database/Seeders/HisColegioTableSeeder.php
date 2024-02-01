@@ -5,9 +5,9 @@ namespace Modules\Common\Database\Seeders;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\DB;
-use Modules\Common\Models\CatalogoColegio;
+use Modules\Common\Models\HisColegio;
 
-class CatalogoColegioTableSeeder extends Seeder
+class HisColegioTableSeeder extends Seeder
 {
     /**
      * Run the database seeds.
@@ -18,15 +18,15 @@ class CatalogoColegioTableSeeder extends Seeder
     {
         Model::unguard();
 
-        DB::unprepared('SET IDENTITY_INSERT '.CatalogoColegio::tableName().' ON');
+        DB::unprepared('SET IDENTITY_INSERT '.HisColegio::tableName().' ON');
         
         foreach($this->data() as $row) {
-            CatalogoColegio::updateOrCreate([
+            HisColegio::updateOrCreate([
                 'IdColegio' => $row['IdColegio']
             ], $row);
         }
 
-        DB::unprepared('SET IDENTITY_INSERT '.CatalogoColegio::tableName().' OFF');
+        DB::unprepared('SET IDENTITY_INSERT '.HisColegio::tableName().' OFF');
     }
 
     public function data()

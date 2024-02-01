@@ -19,9 +19,11 @@ class Medico extends ModelSIGH {
         'idColegioHIS',
         'rne',
         'egresado',
+        'IdEspecialidad',
     ];
 
     protected $casts = [
+        'IdEspecialidad' => 'integer',
         'IdEmpleado' => 'integer',
         'egresado' => 'boolean',
     ];

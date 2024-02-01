@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\Fua;
 
@@ -16,24 +17,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $tiposFormato  = ['2','E','3','6','R','8','9'];
+        // $tipoEmpleado = new TipoEmpleado();
+        $tipoEmpleado = TipoEmpleado::first();
 
-        $consultaSis = new ConsultaSis();
-
-        // $result = $consultaSis->consultaContrato(null, 'R', '00779795', '0');
-        // $result = $consultaSis->consultaDocumento(1, '73496915');
-        // $result = $consultaSis->consultaContrato('036',	'R',	'00779795');
-
-
-        foreach($tiposFormato as $tipoFormato){
-            $result = $consultaSis->consultaContrato('160',	$tipoFormato, '72918104');
-
-            if($result['success']){
-                dd($tipoFormato, $result);
-            }
-        }
-
-        dd('end');
+        dd($tipoEmpleado->Nombre);
     }
 
     public function migrarUps()

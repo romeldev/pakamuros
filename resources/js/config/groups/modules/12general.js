@@ -87,5 +87,17 @@ export default {
             to: { name: "general.catalogo-profesiones" },
             clave:"CatalogoProfesiones",
         },
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Especialidades",
+            to: { name: "general.catalogo-especialidades" },
+            clave:"CatalogoEspecialidades",
+        },
+        {
+            icon: "mdi-table",
+            title: "Tipos de Empleados",
+            to: { name: "general.tipos-empleados" },
+            clave:"TiposEmpleado",
+        },
     ],
 };
