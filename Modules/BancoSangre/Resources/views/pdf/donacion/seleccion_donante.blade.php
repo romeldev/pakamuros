@@ -46,7 +46,7 @@
         </tr>
         <tr>
             <td width="30%" class="pl-2">
-                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion}}:
+                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion }}:
             </td>
             <td>
                 {{ $post_paciente->NroDocumento }}
@@ -231,7 +231,8 @@
                     <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}</td>
+                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                    </td>
                     <td></td>
                     <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -316,7 +317,8 @@
                     <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}</td>
+                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}
+                    </td>
                     <td></td>
                     <td class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -371,12 +373,17 @@
                 <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
             </tr>
             <tr>
-                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}</td>
+                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}
+                </td>
                 <td></td>
                 <td class="text-center">{{ $post_paciente->FullName }}</td>
                 <td width="10%" class="text-center">HUELLA</td>
             </tr>
         </table>
+    @endif
+    {{-- DIFERIDO --}}
+    @if ($solicitud->diferido)
+        <strong style="font-size: 10rem;color:red; padding-left: 3rem;">DIFERIDO</strong>
     @endif
 </body>
 
