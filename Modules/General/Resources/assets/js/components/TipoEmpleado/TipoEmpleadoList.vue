@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('CatalogoProfesiones', 'Agregar')"
+                v-if="$canItem('TiposEmpleado', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -18,14 +18,6 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
-                        label="Codigo"
-                        v-model="form.Codigo"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="4">
-                    <v-text-field dense outlined
                         label="Descripcion"
                         v-model="form.Descripcion"
                         hide-details
@@ -34,7 +26,7 @@
                 </v-col>
             </v-row>
             <v-data-table dense
-                :headers="_headers"
+                :headers="headers"
                 :items="items"
                 disable-filtering
                 disable-pagination
@@ -42,8 +34,12 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.EsMedica`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsMedica">mdi-check</v-icon>
+                <template v-slot:[`item.EsColegiatura`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
+                    <v-icon small color="error" v-else>mdi-close</v-icon>
+                </template>
+                <template v-slot:[`item.EsProgramado`]="{ item }" >
+                    <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
                     <v-icon small color="error" v-else>mdi-close</v-icon>
                 </template>
 
@@ -53,19 +49,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('CatalogoProfesiones', 'Consultar') || $canItem('CatalogoProfesiones', 'Modificar') || $canItem('CatalogoProfesiones', 'Eliminar')"
+                                v-if="$canItem('TiposEmpleado', 'Consultar') || $canItem('TiposEmpleado', 'Modificar') || $canItem('TiposEmpleado', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoProfesiones', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('TiposEmpleado', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoProfesiones', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('TiposEmpleado', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoProfesiones', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('TiposEmpleado', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -98,23 +94,22 @@ export default {
     data() {
         return {
             icon: 'mdi-table',
-            title: 'CATALOGO DE PROFESIONES',
-            apiResource: '/common/catalogo-profesiones',
+            title: 'TIPOS DE EMPLEADOS',
+            apiResource: '/common/tipos-empleados',
             loading: false,
 
             headers: [
-                { text: 'Código', value: 'IdProfesion' },
+                { text: 'ID', value: 'IdTipoEmpleado' },
                 { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'Colegio', value: 'Colegio' },
-                { text: 'Código SIS', value: 'SubGrupo' },
-                { text: 'Código REFCON', value: 'SubGrupo' },
-                { text: 'Médica', value: 'EsMedica', align: 'center' },
+                { text: 'Código SIS', value: 'TipoEmpleadoSis' },
+                { text: 'Código HIS', value: 'TipoEmpleadoHis' },
+                { text: 'Colegiatura', value: 'EsColegiatura' },
+                { text: 'Programador', value: 'EsProgramado' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
                 Descripcion: null,
-                Codigo: null,
             }),
 
             items: [],
@@ -125,16 +120,6 @@ export default {
     },
     mounted() {
         this.getData()
-    },
-
-    computed: {
-        _headers() {
-            if(this.form.IdTipoFinanciamiento){
-                return this.headers 
-            } else {
-                return this.headers.filter(x => x.value != 'Precio')
-            }
-        }
     },
 
     methods: {
@@ -165,10 +150,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdProfesion == item.IdProfesion)
+                const foundIndex = this.items.findIndex(x => x.IdTipoEmpleado == item.IdTipoEmpleado)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdProfesion == item.IdProfesion)
+                const foundIndex = this.items.findIndex(x => x.IdTipoEmpleado == item.IdTipoEmpleado)
                 this.items.splice(foundIndex, 1, item)
             }
         },

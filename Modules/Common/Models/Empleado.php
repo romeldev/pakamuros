@@ -3,7 +3,6 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoCargo;
@@ -13,7 +12,6 @@ use Illuminate\Support\Str;
 
 class Empleado extends ModelSIGH
 {
-
     protected $table = 'Empleados';
 
     protected $primaryKey = 'IdEmpleado';
@@ -80,8 +78,6 @@ class Empleado extends ModelSIGH
         'sexo' => 'integer',
         'AccesoCE' => 'integer',
         'idArea' => 'integer',
-
-
     ];
 
     public function scopeDisplaySelect($builder)
@@ -272,8 +268,10 @@ class Empleado extends ModelSIGH
             $this->Medico->Colegiatura = $data['Colegiatura'];
             $this->Medico->LoteHIS = $data['LoteHis'];
             $this->Medico->idColegioHIS = $data['IdColegioHis'];
+            $this->Medico->IdEspecialidad = $data['IdEspecialidad'];
             $this->Medico->rne = $data['Rne'];
-            $this->Medico->egresado = $data['Egresado']?? false;
+            // $this->Medico->egresado = $data['Egresado']?? false;
+            $this->Medico->egresado = $data['IdEspecialidad']? ($data['Rne']? false: true): null;
             $this->Medico->save();
 
             $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');

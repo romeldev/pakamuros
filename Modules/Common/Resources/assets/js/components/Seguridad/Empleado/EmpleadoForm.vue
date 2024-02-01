@@ -102,7 +102,7 @@
                     
 
                     <!-- Telefono -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Telefono"
                             v-model="form.Telefono"
@@ -113,7 +113,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Correo -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Correo"
                             v-model="form.Correo"
@@ -124,7 +124,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- FechaNacimiento -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             type="date"
                             label="F.Nacimiento"
@@ -136,7 +136,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- IdTipoEmpleado -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-autocomplete dense outlined
                             :items="meta.tiposEmpleados"
                             label="Tipo empleado"
@@ -148,7 +148,7 @@
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdCondicionTrabajo -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-select dense outlined
                             :items="meta.condicionesTrabajo"
                             label="Condicion trabajo"
@@ -160,7 +160,7 @@
                         ></v-select>
                     </v-col>
                     <!-- IdTipoDestacado -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-select dense outlined
                             :items="meta.tiposDestacados"
                             label="Tipo destacado"
@@ -171,9 +171,8 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
-
                     <!-- Usuario -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Usuario"
                             v-model="form.Usuario"
@@ -184,7 +183,7 @@
                         ></v-text-field>
                     </v-col>
                     <!-- Password -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Contraseña"
                             v-model="form.Password"
@@ -234,93 +233,15 @@
                                         :readonly="readonly"
                                     />
                                 </v-tab-item>
-                                
                                 <v-tab-item eager>
-                                    <v-card outlined>
-                                        <v-card-text>
-                                            <v-row>
-                                                <!-- EsMedico -->
-                                                <v-col cols="12">
-                                                    <v-switch dense outlined inset
-                                                        label="Profesional de la salud"
-                                                        v-model="form.EsMedico"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('EsMedico')"
-                                                        :error-messages="form.errors.get('EsMedico')"
-                                                        :readonly="readonly"
-                                                        :disabled="form.Medico.IdMedico? true: false"
-                                                    ></v-switch>
-                                                </v-col>
-                                            </v-row>
-                                            <v-row v-show="form.EsMedico">
-                                                <!-- Colegiatura -->
-                                                <v-col cols="12" sm="6">
-                                                    <v-text-field dense outlined
-                                                        label="Colegiatura"
-                                                        v-model="form.Medico.Colegiatura"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('Medico.Colegiatura')"
-                                                        :error-messages="form.errors.get('Medico.Colegiatura')"
-                                                        :readonly="readonly"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- Rne -->
-                                                <v-col cols="12" sm="6">
-                                                    <v-text-field dense outlined
-                                                        label="RNE"
-                                                        v-model="form.Medico.Rne"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('Medico.Rne')"
-                                                        :error-messages="form.errors.get('Medico.Rne')"
-                                                        :readonly="readonly"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- LoteHis -->
-                                                <v-col cols="12" sm="6">
-                                                    <v-text-field dense outlined
-                                                        label="Lote (HIS)"
-                                                        v-model="form.Medico.LoteHis"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('Medico.LoteHis')"
-                                                        :error-messages="form.errors.get('Medico.LoteHis')"
-                                                        :readonly="readonly"
-                                                    ></v-text-field>
-                                                </v-col>
-                                                <!-- IdColegioHis -->
-                                                <v-col cols="12" sm="6">
-                                                    <v-select dense outlined
-                                                        :items="meta.hisColegios"
-                                                        label="Colegio Prof. (HIS)"
-                                                        v-model="form.Medico.IdColegioHis"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('Medico.IdColegioHis')"
-                                                        :error-messages="form.errors.get('Medico.IdColegioHis')"
-                                                        :readonly="readonly"
-                                                    ></v-select>
-                                                </v-col>
-                                                <!-- Egresado -->
-                                                <v-col cols="12" sm="6">
-                                                    <v-checkbox dense outlined
-                                                        label="Egresado"
-                                                        v-model="form.Medico.Egresado"
-                                                        hide-details="auto"
-                                                        :error="form.errors.has('Medico.Egresado')"
-                                                        :error-messages="form.errors.get('Medico.Egresado')"
-                                                        :readonly="readonly"
-                                                    ></v-checkbox>
-                                                </v-col>
-                                                <!-- Especialidades -->
-                                                <v-col cols="12">
-                                                    <MedicoEspecialidades
-                                                        :form="form"
-                                                        :departamentos="meta.departamentos"
-                                                        ref="MedicoEspecialidades"
-                                                        :readonly="readonly"
-                                                    />
-                                                </v-col>
-                                            </v-row>
-                                        </v-card-text>
-                                    </v-card>
+                                    <EmpleadoMedico
+                                        :form="form"
+                                        ref="EmpleadoMedico"
+                                        :readonly="readonly"
+                                        :colegios="meta.hisColegios"
+                                        :departamentos="meta.departamentos"
+                                        :especialidades="meta.catalogoEspecialidades"
+                                    />
                                 </v-tab-item>
                             </v-tabs-items>
                         </v-card>
@@ -368,6 +289,7 @@ import EmpleadoRoles from './EmpleadoRoles.vue'
 import EmpleadoCargos from './EmpleadoCargos.vue'
 import EmpleadoLugares from './EmpleadoLugares.vue'
 import MedicoEspecialidades from './MedicoEspecialidades.vue'
+import EmpleadoMedico from './EmpleadoMedico.vue'
 
 export default {
     components:{
@@ -375,6 +297,7 @@ export default {
         EmpleadoCargos,
         EmpleadoLugares,
         MedicoEspecialidades,
+        EmpleadoMedico,
     },
 
     data() {
@@ -424,11 +347,11 @@ export default {
                     IdColegioHis: null,
                     Egresado: null,
                     Especialidades: [],
+                    // IdEspecialidad: [], (new)
                 },
 
                 Firma: null,
                 Imagen: null,
-                Especialidades: [],
             }),
 
             action: null,
@@ -443,7 +366,7 @@ export default {
                 cargos: [],
                 areas: [],
                 departamentos: [],
-                especialidades: [],
+                catalogoEspecialidades: [],
             },
             loadingMeta: false,
             loadedMeta: false,

@@ -43,43 +43,6 @@
                     ></v-select>
                 </v-col>
 
-                <!-- IdEspecialidad -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="meta.especialidades"
-                        label="Especialidad"
-                        v-model="form.Responsable.IdEspecialidad"
-                        hide-details="auto"
-                        :error="form.errors.has('Responsable.IdEspecialidad')"
-                        :error-messages="form.errors.get('Responsable.IdEspecialidad')"
-                    ></v-autocomplete>
-                </v-col>
-
-                <!-- EsEgresado -->
-                <!-- <v-col cols="12" sm="6" md="4">
-                    <v-checkbox dense outlined
-                        clearable
-                        label="Es egresado"
-                        :true-value="0"
-                        :false-value="1"
-                        v-model="form.Responsable.EsEgresado"
-                        hide-details="auto"
-                        :error="form.errors.has('Responsable.EsEgresado')"
-                        :error-messages="form.errors.get('Responsable.EsEgresado')"
-                    ></v-checkbox>
-                </v-col> -->
-
-                <!-- Rne -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined
-                        label="RNE"
-                        v-model="form.Responsable.Rne"
-                        hide-details="auto"
-                        :error="form.errors.has('Responsable.Rne')"
-                        :error-messages="form.errors.get('Responsable.Rne')"
-                    ></v-text-field>
-                </v-col>
-
                 <!-- Colegiatura -->
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
@@ -104,6 +67,42 @@
                     ></v-text-field>
                 </v-col>
 
+                <!-- IdEspecialidad -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-autocomplete dense outlined clearable
+                        :items="meta.especialidades"
+                        label="Especialidad"
+                        v-model="form.Responsable.IdEspecialidad"
+                        hide-details="auto"
+                        :error="form.errors.has('Responsable.IdEspecialidad')"
+                        :error-messages="form.errors.get('Responsable.IdEspecialidad')"
+                    ></v-autocomplete>
+                </v-col>
+
+                <!-- Rne -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        label="RNE"
+                        v-model="form.Responsable.Rne"
+                        hide-details="auto"
+                        :error="form.errors.has('Responsable.Rne')"
+                        :error-messages="form.errors.get('Responsable.Rne')"
+                    ></v-text-field>
+                </v-col>
+
+                <!-- EsEgresado -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-checkbox dense outlined
+                        clearable
+                        label="Es egresado"
+                        :true-value="0"
+                        :false-value="1"
+                        v-model="form.Responsable.EsEgresado"
+                        hide-details="auto"
+                        :error="form.errors.has('Responsable.EsEgresado')"
+                        :error-messages="form.errors.get('Responsable.EsEgresado')"
+                    ></v-checkbox>
+                </v-col>
             </v-row>
         </v-card-text>
     </v-card>

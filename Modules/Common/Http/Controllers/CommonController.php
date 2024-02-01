@@ -66,9 +66,10 @@ use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Http\Resources\RecetaFarmGlobResource;
 use Modules\Common\Models\BarItem;
 use Modules\Common\Models\BarReporte;
-use Modules\Common\Models\CatalogoColegio;
+use Modules\Common\Models\CatalogoEspecialidad;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\EmpleadoLugarTrabajo;
+use Modules\Common\Models\HisProfesion;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Permiso;
@@ -90,7 +91,9 @@ use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\Programacion\Models\Consultorio;
+use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
+use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -106,9 +109,15 @@ class CommonController extends Controller
         }
     }
 
-    private function getMetaCatalogoProfesionForm(Request $request)
+    private function getMetaCatalogoEspecialidadForm(Request $request)
     {
-        $data['colegios'] = CatalogoColegio::orderBy('Descripcion')->displaySelect();
+        $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
+    private function getMetaTipoEmpleadoForm(Request $request)
+    {
+        $data['tiposPersonalSis'] = TipoPersonalSis::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -297,6 +306,9 @@ class CommonController extends Controller
             }])
             ->orderBy('IdDepartamento')
             ->get();
+
+        $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
+        
         return response()->json($meta);
     }
 

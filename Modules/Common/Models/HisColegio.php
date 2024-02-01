@@ -4,9 +4,9 @@ namespace Modules\Common\Models;
 
 use App\Models\ModelBase;
 
-class CatalogoColegio  extends ModelBase
+class HisColegio  extends ModelBase
 {
-    protected $table = 'CatalogoColegios'; 
+    protected $table = 'HisColegios'; 
 
     protected $primaryKey = 'IdColegio';
 

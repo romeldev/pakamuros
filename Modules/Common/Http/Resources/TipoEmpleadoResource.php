@@ -4,7 +4,7 @@ namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class CatalogoProfesionResource extends JsonResource
+class TipoEmpleadoResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,14 +15,12 @@ class CatalogoProfesionResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdProfesion' => $this->IdProfesion,
-            'IdColegio' => $this->IdColegio,
+            'IdTipoEmpleado' => $this->IdTipoEmpleado,
             'Descripcion' => $this->Descripcion,
-            'CodigoSis' => $this->CodigoSis,
-            'CodigoRefcon' => $this->CodigoRefcon,
-            'EsMedica' => $this->EsMedica,
-        
-            'Colegio' => $this->Colegio->Descripcion,
+            'TipoEmpleadoSis' => $this->TipoEmpleadoSIS,
+            'TipoEmpleadoHis' => $this->TipoEmpleadoHIS,
+            'EsColegiatura' => $this->EsColegiatura,
+            'EsProgramado' => $this->EsProgramado,
         ];
     }
 }

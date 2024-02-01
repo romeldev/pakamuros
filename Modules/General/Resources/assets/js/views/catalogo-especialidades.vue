@@ -3,7 +3,7 @@
 </template>
 
 <script>
-import CatalogoEspecialidades from '../components/CatalogoProfesion/Index.vue'
+import CatalogoEspecialidades from '../components/CatalogoEspecialidad/Index.vue'
 
 export default {
     components: {

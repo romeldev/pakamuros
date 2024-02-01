@@ -112,7 +112,10 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
 
-    Route::apiResource('/catalogo-profesiones','CatalogoProfesionController')
-        ->parameters(['catalogo-profesiones' => 'catalogoProfesion']);
+    Route::apiResource('/tipos-empleados','TipoEmpleadoController')
+        ->parameters(['tipos-empleados' => 'tipoEmpleado']);
+
+    Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
+        ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
 
 });
