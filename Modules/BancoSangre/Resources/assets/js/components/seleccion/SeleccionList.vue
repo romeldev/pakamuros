@@ -80,6 +80,7 @@ export default {
         headers: [
             { text: "F. Solicitud", sortable: false, value: "fechaSolicitud" },
             { text: "Codigo Post.", sortable: false, value: "codigoPostulante" },
+            { text: "Codigo Donan.", sortable: false, value: "codigoDonante" },
             { text: "Postulante", sortable: false, value: "postulante" },
             { text: "E.Años", sortable: false, value: "edad_postulante_anos", },
             { text: "Tip. Don.", sortable: false, value: "tipodonante_text", },

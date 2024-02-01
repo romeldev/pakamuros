@@ -22,6 +22,7 @@ class PreCalificacionShowResource extends JsonResource
             'FechaHabilitacion'         => $this->fecha_habilitacion,
             'Motivo'                    => $this->motivo,
             'Tiempo'                    => $this->tiempo,
+            'CodigoDonante'             => (int)$this->solicitud->codigoDonante,
         ];
     }
 }

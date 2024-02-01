@@ -33,6 +33,12 @@
                         :error-messages="form.errors.get('Motivo')">
                     </v-textarea>
                 </v-col>
+                <v-col cols="12" v-if="form.PrecalificacionId == 2">
+                    <v-text-field dense outlined :loading="form.busy" v-model="form.CodigoDonante" label="CODIGO DONANTE"
+                        clearable hide-details="auto" :error-messages="form.errors.get('CodigoDonante')" v-mask="'##########'"
+                        :readonly="readonly">
+                    </v-text-field>
+                </v-col>
             </v-row>
         </v-card-text>
         <!-- <v-card-actions>
@@ -64,6 +70,7 @@ export default {
             PermanenciaId: 3,
             FechaHabilitacion: null,
             Motivo: null,
+            CodigoDonante: null,
         })
     }),
     computed: {

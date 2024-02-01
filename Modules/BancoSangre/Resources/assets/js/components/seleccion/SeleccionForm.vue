@@ -332,7 +332,9 @@ export default {
                 }
                 let { data } = await this.form.submit(method, url);
                 this.form.fill(data);
-                this.$router.replace({ params: { id: this.form.id } });
+                if (this.isNull(this.id)) {
+                    this.$router.replace({ params: { id: this.form.id } });
+                }
                 this.resetAltered();
             } catch (error) {
                 this.$toast2("error", error);
