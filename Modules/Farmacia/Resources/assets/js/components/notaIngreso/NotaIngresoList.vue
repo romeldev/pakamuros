@@ -2,7 +2,7 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense

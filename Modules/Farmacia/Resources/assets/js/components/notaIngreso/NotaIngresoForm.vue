@@ -1,5 +1,5 @@
 <template>
-    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="90rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template #title.prepend>
             <span class="headline">
@@ -46,7 +46,7 @@
                         :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="4">
                     <v-row dense>
                         <v-col cols="12">
                             <v-autocomplete label="TIPO DOCUMENTO" hide-details="auto" dense outlined
@@ -86,7 +86,7 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="8">
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N°DOCUMENTO" hide-details="auto" dense outlined
@@ -160,15 +160,18 @@
                                     </template>
                                     <template v-else>
                                         <v-col cols="3">
-                                            <v-text-field label="N°CUENTA" hide-details="auto" dense outlined
-                                                v-model="form.Cuenta" :loading="form.busy" :disabled="disable.Cuenta"
-                                                :error-messages="form.errors.get('Cuenta')">
-                                            </v-text-field>
+                                            <AtencionField ref="atencionFieldRef" clearable disabledSearched
+                                                v-model="form.Cuenta" apiUrl="/farmacia/common" @handleItem="handleAtencion"
+                                                :disabled="disable.Cuenta" :loading="form.busy"
+                                                :errorMessages="form.errors.get('Cuenta')" @keydown:enter="searchCuenta()"
+                                                @click:clear="clearCuenta()">
+                                            </AtencionField>
                                         </v-col>
                                         <v-col cols="9">
-                                            <v-text-field hide-details="auto" dense outlined v-model="form.CuentaInfo"
-                                                :loading="form.busy" :error-messages="form.errors.get('CuentaInfo')">
-                                            </v-text-field>
+                                            <v-textarea hide-details="auto" dense outlined v-model="form.CuentaInfo"
+                                                rows="1" :loading="form.busy"
+                                                :error-messages="form.errors.get('CuentaInfo')">
+                                            </v-textarea>
                                         </v-col>
                                         <v-col cols="3">
                                             <v-text-field label="N°ARCHIVO" hide-details="auto" dense outlined
@@ -260,12 +263,11 @@ export default {
         ...mapState({
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-            conceptosCmp: state => state.farmacia.maestras.meta.conceptos || [],
         }),
         conceptos() {
             if (!this.form.IdAlmacenDestino) return [];
             let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenDestino);
-            return this.conceptosCmp.filter(x => x.TipoMov === 'E'
+            return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
             );
@@ -297,7 +299,7 @@ export default {
             return this.meta['config']?.[282] === 'S';
         },
     },
-    mounted() {
+    created() {
         this.getResources();
     },
     methods: {
@@ -309,6 +311,21 @@ export default {
             this.form.clear();
             this.form.errors.clear();
             this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+        },
+        clearCuenta() {
+            this.form.Cuenta = null;
+            this.form.CuentaInfo = null;
+            this.form.HC = null;
+            this.form.Paciente = null;
+            this.disable.HC = false;
+        },
+        async handleAtencion(item) {
+            this.form.Cuenta = item.IdCuenta;
+            this.form.CuentaInfo = item.CuentaInfo;
+            this.form.HC = item.Paciente.NroHistoriaClinica;
+            this.form.Paciente = item.Paciente.ApellidosNombres;
+            this.disable.HC = true;
+            await this.findMovVentaDetallesCuenta();
         },
         changeAlmacen(value) {
             this.clearForm();
@@ -416,6 +433,19 @@ export default {
                 this.form.busy = false;
             }
         },
+        async findMovVentaDetallesCuenta() {
+            try {
+                this.form.busy = true;
+                let params = { service: 'findMovVentaDetallesCuenta' }
+                params.params = { Cuenta: this.form.Cuenta };
+                let { data } = await this.fetchCommon(params);
+                console.log(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
@@ -439,6 +469,10 @@ export default {
             let { data } = await this.form.get(`${this.apiUrl}/${numero}-${tipo}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+        },
+        async searchCuenta() {
+            if (this.isNull(this.form.Cuenta) || this.$refs.atencionFieldRef.searched) return;
+            await this.$refs.atencionFieldRef.search()
         },
     },
 }

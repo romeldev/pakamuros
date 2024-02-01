@@ -35,4 +35,12 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
     public function bien(){
         return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
     }
+
+    public function movimiento(){
+        return $this->belongsTo(FarmMovimiento::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+    }
+
+    public function venta(){
+        return $this->belongsTo(FarmMovimientoVenta::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+    }
 }

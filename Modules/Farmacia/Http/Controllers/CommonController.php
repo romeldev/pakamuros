@@ -15,6 +15,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoProceso;
@@ -42,8 +43,6 @@ class CommonController extends Controller
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
-        $meta['conceptos'] = RelMod::with('concepto')->get();
-        $meta['conceptos'] = collect(RelModConceptoResource::collection($meta['conceptos'])->resolve())->sortBy('text')->values()->all();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['config'] = [
             '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
@@ -129,9 +128,25 @@ class CommonController extends Controller
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
         $meta['documentos'] = TipoDocumento::DisplaySelect();
         $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['conceptos'] = RelMod::with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($meta['conceptos'])->resolve())->sortBy('text')->values()->all();
         $meta['config'] = [
             '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
         ];
         return response()->json($meta);
+    }
+
+    public function findMovVentaDetallesCuenta($request)
+    {
+        $records = FarmMovimientoVentaDetalle::query()
+            ->whereHas('venta', function ($q) use ($request) {
+                $q->where('idCuentaAtencion', $request->Cuenta);
+            })
+            ->whereHas('movimiento', function ($q) use ($request) {
+                $q->where('idEstadoMovimiento', 1);
+            })
+            ->get();
+
+        return response()->json($records);
     }
 }
