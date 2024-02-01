@@ -128,34 +128,23 @@ class Paquete extends ModelSISPRO {
 
     public static function generaNombre($anio, $mes, $correlativo=null)
     {
-        $correlativoTmp = null;
-
         if($correlativo==null){
 
-            $ultimoPaquete = Paquete::query()
+            $paquete = Periodo::query()
             ->where('Anio', $anio)
             ->where('Mes', $mes)
-            ->orderBy('IdPaquete', 'desc')
-            ->orderBy('Correlativo', 'desc')
             ->first();
-
-            if($ultimoPaquete && $ultimoPaquete->Correlativo){
-                $correlativoTmp = ((int) $ultimoPaquete->Correlativo) +1;
-                $correlativoTmp = str_pad($correlativoTmp, 5, '0', STR_PAD_LEFT);
-            }else{
-                $correlativoTmp = '00001';
-            }
+            $correlativo = $paquete->nextCorrelativo();
         }else {
-            $correlativoTmp = $correlativo;
+            $correlativo = str_pad($correlativo, 5, '0', STR_PAD_LEFT);
         }
 
         $nombre = implode('', [
             self::codigoRenaes(),
             $anio,
             $mes,
-            $correlativoTmp
+            $correlativo
         ]);
-
         return $nombre;
     }
 
@@ -166,13 +155,14 @@ class Paquete extends ModelSISPRO {
         $this->Anio = $request->Anio;
         $this->Mes = $request->Mes;
         $this->Correlativo = $request->Correlativo;
-        $this->Nombre = $this->generaNombre($this->Anio, $this->Mes, $this->Correlativo).'.zip';
+        $this->Nombre = static::generaNombre($this->Anio, $this->Mes, $this->Correlativo).'.zip';
         // $this->Nombre = $this->Periodo->generaNombrePaquete().'.zip';
         // $this->IdEstado = EstadoPaquete::LOCAL;
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
         $this->save();
+        // dd('Paquete', $this->toArray());
 
         $this->savePaqueteFuas($request->Fuas);
 
