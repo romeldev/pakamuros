@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\Parametros;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
@@ -13,6 +14,11 @@ use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
+use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
+use Modules\Farmacia\Models\FarmTipoCompra;
+use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoProceso;
 
 class CommonController extends Controller
 {
@@ -31,7 +37,7 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F'], ['idTipoSuministro', 1]])->DisplaySelect();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
@@ -99,5 +105,48 @@ class CommonController extends Controller
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return AtencionShowResource::collection($meta);
+    }
+
+    public function almacenesFiltrar($request)
+    {
+        $query =  FarmAlmacen::where([['idEstado', 1]])->orderBy('descripcion');
+        isset($request->filter) && $query->whereRaw($request->filter);
+        $records = $query->get()->transform(function ($item) {
+            return [
+                'value'         => $item->idAlmacen,
+                'text'          => $item->descripcion,
+                'TipoAlmacen'   => $item->idTipoLocales,
+                'TipoSuministro' => $item->idTipoSuministro,
+            ];
+        });
+        return response()->json($records);
+    }
+
+    public function getCRUDNotaIngreso($request)
+    {
+        $params = Parametros::GetValues([282]);
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['conceptos'] = RelMod::with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($meta['conceptos'])->resolve())->sortBy('text')->values()->all();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
+
+    public function findMovVentaDetallesCuenta($request)
+    {
+        $records = FarmMovimientoVentaDetalle::query()
+            ->whereHas('venta', function ($q) use ($request) {
+                $q->where('idCuentaAtencion', $request->Cuenta);
+            })
+            ->whereHas('movimiento', function ($q) use ($request) {
+                $q->where('idEstadoMovimiento', 1);
+            })
+            ->get();
+
+        return response()->json($records);
     }
 }

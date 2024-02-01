@@ -1,0 +1,13 @@
+{
+    "name": "Maestro",
+    "alias": "maestro",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Maestro\\Providers\\MaestroServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

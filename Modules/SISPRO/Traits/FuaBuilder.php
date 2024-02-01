@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\Medico;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaInsumo;
@@ -249,16 +250,25 @@ trait FuaBuilder
             $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
+            $IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+
+            $esEgresado = FuaResponsable::NO_EGRESADO;
+
+            if($IdEspecialidad) {
+                $esEgresado = $medicoResponsable->rne? FuaResponsable::NO_EGRESADO: FuaResponsable::EGRESADO;
+            }
+
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
             $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
             $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
-            $fuaResponsable->IdEspecialidad = null;
-            $fuaResponsable->EsEgresado = 0; // 0=Egresado, 1=No Egresado
+            $fuaResponsable->IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+            $fuaResponsable->EsEgresado = $esEgresado; // 0=Egresado, 1=No Egresado
             $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
             $fuaResponsable->Rne = $medicoResponsable->rne;
         }
         // dd('fuaResponsable', $fuaResponsable->toArray());
+
         $this->setRelation('FuaResponsable', $fuaResponsable);
 
         // dd('fua', $this->toArray());
@@ -414,7 +424,9 @@ trait FuaBuilder
     public function calMedicoResponsable()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
-            return $this->Atencion->MedicoIngreso;
+            // return $this->Atencion->MedicoIngreso;
+            $medico = Medico::find($this->Atencion->IdMedicoIngreso);
+            return $medico;
         }
 
         if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {

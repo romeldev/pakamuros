@@ -63,7 +63,7 @@ class CerrarCuentaCECommand extends Command
                 CuentaAtencion::whereIn('IdCuentaAtencion', $cuentasIds)
                     ->update(['IdEstado' => 4]);
                 Atencion::whereIn('IdCuentaAtencion', $cuentasIds)
-                    ->update(['idEstadoAtencion' => 3]);
+                    ->update(['idEstadoAtencion' => 2]);
                 array_push($cuentas, ...$cuentasIds);
             }
 

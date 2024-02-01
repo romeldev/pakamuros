@@ -1,7 +1,7 @@
 <template>
     <v-dialog
       v-model="dialog"
-      width="950"
+      width="1000"
       scrollable
       persistent    
       :fullscreen="$vuetify.breakpoint.smAndDown"
@@ -179,34 +179,36 @@
                 </v-tabs>
                 <v-tabs-items v-model="tab">
                     <v-tab-item>
-                        <v-data-table dense class="mt-4" :headers="headers" :items="items"
-                            no-data-text="No hay resultados disponibles"
+                        <v-data-table dense :headers="headers" :items="items"  density="compact"
                             v-if="items.length>0 && action=='create'"
                         >
                           <template v-slot:item="{ item }">
                             <tr :class="validarData(item) ? ''  : 'fila-invalida'">
-                                <td>
-                                  <v-checkbox v-if="validarData(item) ??  'disabled' " v-model="item.isSelected"></v-checkbox>
-                                  <v-tooltip v-if="!validarData(item) " top >
-                                    <template v-slot:activator="{ on, attrs }">
-                                      <v-btn icon v-bind="attrs" v-on="on" >
-                                        <v-icon>mdi-alert </v-icon>
-                                      </v-btn>
-                                    </template>
-                                    <span>{{mostrarMensaje(item)}}</span>
-                                  </v-tooltip>
-                                </td>
-                                <td>{{ item.hc }}</td>
-                                <td class="text-truncate">
-                                  {{ item.pacienteNombre }}
-                                </td>
-                                <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td><!-- verificar-->
-                                <td class="text-truncate">{{ item.fecha_cita }}</td>
-                                <td class="text-truncate"> {{ item.fecha_cita }}</td>
-                                <!--td></td-->
-                                <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
-                                <td class="text-truncate">{{ item.servicio.Nombre }}</td>
-                                <td></td>
+                              <td>
+                                <input type="checkbox" v-if="validarData(item) ??  'disabled' " v-model="item.isSelected">
+                                <v-tooltip v-if="!validarData(item) " top >
+                                  <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
+                                      <v-icon>mdi-alert </v-icon>
+                                    </v-btn>
+                                  </template>
+                                  <span>{{mostrarMensaje(item)}}</span>
+                                </v-tooltip>
+                              </td>
+                              <td>{{ item.hc }}</td>
+                              <td class="text-truncate">
+                                {{ item.pacienteNombre }}
+                              </td>
+                              <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
+                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
+                              <td class="text-truncate">{{ item.fecha_cita }}</td>
+                              <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
+                              <td class="text-truncate">{{ item.servicio.Nombre }}</td>
+                              <td>
+                                <v-text-field clearable hide-details="auto" dense
+                                  v-model="item.observacionItem"
+                                ></v-text-field>
+                              </td>
                             </tr>
                           </template>
                         </v-data-table>
@@ -216,17 +218,15 @@
                             v-if="action != 'create' "
                         >
                           <template v-slot:item="{ item }">
-                            <tr :class="validarData(item) ? ''  : 'fila-invalida'">
-                                <td>
-                                </td>
+                            <tr>
+                                <td></td>
                                 <td>{{ item.paciente.NroHistoriaClinica }}</td>
                                 <td class="text-truncate">
                                   {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
                                 </td>
                                 <td>{{ item.atencion ? item.atencion.forma_pago.Descripcion : '' }}</td>
-                                <td class="text-truncate">{{item.cita ? item.cita.Fecha : ''}}</td>
-                                <td class="text-truncate"> {{ item.cita ?  item.cita.Fecha : '' }}</td>
-                                <!--td></td-->
+                                <td class="text-truncate">{{item.fecha_cita}}</td>
+                                <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
                                 <td class="text-truncate">{{ item.origen.Nombre}}</td>
                                 <td class="text-truncate">{{ item.destino.Nombre }}</td>
                                 <td >{{ item.Observacion  }}</td>
@@ -313,17 +313,16 @@
   
   <script>
   import { mapActions } from "vuex";
-  import moment from 'moment';
   export default {
     data() {
       return {
-        ApiFilter : {
+        ApiFilter : { // url de acuerdo al tipo de movimineto
           1 : '/archivoclinico/cita-asignada-list',
           2 : '/archivoclinico/hospitalizacion-list',
           3 : '/archivoclinico/hospitalizacion-list',
           9 : '/archivoclinico/devolucion-hc',
         },
-        noGenerico : {
+        noGenerico : { // tipos de motivo , para ocultar ciertos formularios
           1 : true,
           2 : true,
           3 : true,
@@ -383,7 +382,6 @@
           empleadoTransporte: null,
           empleadoRecepcion: null,
           //IdGrupoMovimiento: ,
-          EsUsadoEnCaja: null,    
         }),
         meta: {
             motivoMovimiento: [],
@@ -401,20 +399,16 @@
         loadedMeta: false,
         action: null,
 
-        //  sdfsdfsf
         headers: [
             { text: '', value: '', align: 'center' },
-            { text: 'Nro Historia'/*, value: 'name' */},
-            { text: 'Apellidos y Nombre'/*, value: 'age' */},
-            { text: 'Forma Pago', /*value: 'age'*/ },
-            { text: 'Fecha. Solicitud', /*value: 'age'*/ },
-            { text: 'Fecha Requerida', /*value: 'age'*/ },
-            //{ text: 'N° Folio', },
-            { text: 'Servicio Origen', /*value: 'age'*/ },
-            { text: 'Servicio Destino', /*value: 'age'*/ },
-            { text: 'Observaciones',/*value: 'age'*/ },
-
-            // Agrega más columnas según tu estructura de datos
+            { text: 'Nro Historia'},
+            { text: 'Apellidos y Nombre'},
+            { text: 'Forma Pago'},
+            { text: 'Fecha. Solicitud'},
+            { text: 'Fecha Requerida' },
+            { text: 'Servicio Origen'},
+            { text: 'Servicio Destino'},
+            { text: 'Observaciones'},
         ],
         selectedItems: [],
       };
@@ -451,8 +445,20 @@
         if(action!='create'){
           
           this.items = [item];
-          this.empleadosRecepcion       = item.empleadoRecepcion ? [{value: item.empleadoRecepcion.IdEmpleado , text: item.empleadoRecepcion.ApellidoPaterno+' '+item.empleadoRecepcion.ApellidoMaterno+' '+item.empleadoRecepcion.Nombres}] : [];
-          this.empleadosTransporte      = item.empleadoTransporte ? [{value: item.empleadoTransporte.IdEmpleado , text: item.empleadoTransporte.ApellidoPaterno+' '+item.empleadoTransporte.ApellidoMaterno+' '+item.empleadoTransporte.Nombres}] : [];
+          this.empleadosRecepcion       = item.empleadoRecepcion ? [{
+                                            value: item.empleadoRecepcion.IdEmpleado , 
+                                            text: item.empleadoRecepcion.ApellidoPaterno+' '+item.empleadoRecepcion.ApellidoMaterno+' '+item.empleadoRecepcion.Nombres,
+                                            ApellidoPaterno: item.empleadoRecepcion.ApellidoPaterno,
+                                            ApellidoMaterno : item.empleadoRecepcion.ApellidoMaterno,
+                                            Nombres         : item.empleadoRecepcion.Nombres,
+                                          }] : [];
+          this.empleadosTransporte      = item.empleadoTransporte ? [{
+                                            value: item.empleadoTransporte.IdEmpleado , 
+                                            text: item.empleadoTransporte.ApellidoPaterno+' '+item.empleadoTransporte.ApellidoMaterno+' '+item.empleadoTransporte.Nombres,
+                                            ApellidoPaterno : item.empleadoTransporte.ApellidoPaterno,
+                                            ApellidoMaterno : item.empleadoTransporte.ApellidoMaterno,
+                                            Nombres         : item.empleadoTransporte.Nombres,
+                                            }] : [];
           this.form.IdEmpleadoRecepcion   = item.empleadoRecepcion ? item.empleadoRecepcion.IdEmpleado : null;
           this.form.IdEmpleadoTransporte  = item.empleadoTransporte ? item.empleadoTransporte.IdEmpleado: null;
           this.form.Observacion         = item.Observacion;
@@ -483,6 +489,21 @@
       mounted() {
         this.getMeta();
       }, 
+
+      cargarEmpleado(){
+        const empleadoTransporte  = this.empleadosTransporte.find(x => x.value==this.form.IdEmpleadoTransporte);
+        const empleadoRecepcion   = this.empleadosRecepcion.find(x => x.value==this.form.IdEmpleadoRecepcion);
+        this.form.empleadoTransporte.IdEmpleado       = empleadoTransporte.value;
+        this.form.empleadoTransporte.ApellidoPaterno  = empleadoTransporte.ApellidoPaterno;
+        this.form.empleadoTransporte.ApellidoMaterno  = empleadoTransporte.ApellidoMaterno;
+        this.form.empleadoTransporte.Nombres          = empleadoTransporte.Nombres;
+
+        this.form.empleadoRecepcion.IdEmpleado       = empleadoRecepcion.value;
+        this.form.empleadoRecepcion.ApellidoPaterno  = empleadoRecepcion.ApellidoPaterno;
+        this.form.empleadoRecepcion.ApellidoMaterno  = empleadoRecepcion.ApellidoMaterno;
+        this.form.empleadoRecepcion.Nombres          = empleadoRecepcion.Nombres;
+          
+      },
   
       async onSubmit() {
         if (this.action != "delete") {
@@ -498,10 +519,9 @@
           }
         }
         
-        
         try {
           this.saving = true;
-          this.form.clear();
+          this.form.clear(); 
           if (this.action == "create") {
             // validamos si existe item seleccionados
             const elementosSeleccionados = this.items.filter(item => item.isSelected);
@@ -526,22 +546,19 @@
               });
             }
           } else if (this.action == "edit") {
-            const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST');
-            const url =  (method=='POST') ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdMovimiento}`;
-            const {data} = await this.form.submit(method, url)
+            // cargarmos los resp de transporte y recepcion
+            this.cargarEmpleado();
+            const {data} = await this.form.submit('PUT', `${this.apiResource}/${this.form.IdMovimiento}`)
             if (data.message) {
               this.$toast("success", "Movimiento actualizado!");
-              this.closeForm();
               this.$emit("submited", {
-              action: this.action,
-              item: this.form.data(),
-              index: this.index,
-            });
+                action: this.action,
+                item: this.form.data(),
+                index: this.index,
+              });
             }
           } else if (this.action == "delete") {
-            const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST');
-            const url =  (method=='POST') ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdMovimiento}`;
-            const {data} = await this.form.submit(method, url)
+            const {data} = await this.form.submit('DELETE', `${this.apiResource}/${this.form.IdMovimiento}`)
             this.$toast("success", "Movimiento eliminado!");
             this.$emit("submited", {
               action: this.action,
@@ -565,7 +582,7 @@
         this.clearTransferencia()
       },
       selectServicioDestino(){
-        this.form.hc = null;
+        this.form.IdMotivo == '7' ? '' : ( this.filtroFecha ? (this.form.hc = null) : '')
       },
       handleInputHc(){
         this.form.servicio_destino  = null
@@ -573,7 +590,7 @@
         this.origen                 = null
       },
       addTransferenciaServicios(){
-        let aux = {
+        let aux = { // creamos el objeto item
           hc : null,
           paciente_id: null,
           servicio_id: null,
@@ -614,9 +631,6 @@
         this.items.push(aux);
         this.clearTransferencia()
         
-
-        //console.log(JSON.stringify(this.items));
-        
       },
       clearTransferencia(){
         // limpiamos formularios
@@ -656,12 +670,12 @@
             ...this.form.data(),
           };
           const esgenerico = this.noGenerico[this.form.IdMotivo] ? false : true
-          if (esgenerico) {
+          if (esgenerico) { // si es generico 
             const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
             this.items = data.data;
             return false
           }
-          if (this.form.IdMotivo == '7') {
+          if (this.form.IdMotivo == '7') { // si es transferencia de servicios
             this.form.servicio_origen = null
             this.origen = null
             const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
@@ -681,7 +695,6 @@
           this.items = data.data;
           if (this.items.length == 0)this.$toast("info", 'Sin resultados');
           this.tab = 0;
-          //console.log('data::'+JSON.stringify(data.data));
         } catch (error) {
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
@@ -691,7 +704,7 @@
         }
       },
 
-      async handleInput(event, tipo){
+      async handleInput(event, tipo){ // busqueda de empleados T: transporte R: recepción
         const { data } = await axios.post("/archivoclinico/empleado-busq", {
               data : event.target.value
         });
@@ -700,16 +713,15 @@
 
       validarData(item){
         const key = this.form.IdMotivo;
-        //console.log('key::'+key);
         switch (key) {
           case 1:
             if (item.facturacionCuentaAtencion) { // SOLO SE FILTRA PAGO SI ES POR CE
-                if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
-                else return false;
+              if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
+              else return false;
             }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == 48)) {
-                return true;
+              return true;
             }else{
-                return false;
+              return false;
             }
             break;
           case 7:
@@ -751,17 +763,17 @@
   </script>
   
   <style scoped>
-  .row-2 {
-    height: 48px;
-  }
-  .fila-invalida {
-    background-color: #fff5f0 !important; /* Puedes ajustar el color según tus preferencias */
-  }
-  .text-info {
-    color: blue;
-  }
-  ::v-deep .small-label .v-label{
-    font-size: 15px;
-  }
+    .row-2 {
+      height: 48px;
+    }
+    .fila-invalida {
+      background-color: #fff5f0 !important; /* Puedes ajustar el color según tus preferencias */
+    }
+    .text-info {
+      color: blue;
+    }
+    ::v-deep .small-label .v-label{
+      font-size: 15px;
+    }
   </style>
   

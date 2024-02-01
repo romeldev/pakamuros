@@ -12,8 +12,59 @@ class Identidad extends ModelBase {
 
     protected $primaryKey = 'IdIdentidad';
 
-    protected $fillable = [
+    const SERVICE_RENIEC = 'reniec';
 
+    protected $fillable = [
+        'NroDocumento',
+        'DigitoVerificacion',
+        'ApellidoPaterno',
+        'ApellidoMaterno',
+        'ApellidoCasada',
+        'Nombres',
+        'CodUbiContDomi',
+        'CodUbiPaisDomi',
+        'CodUbiDepaDomi',
+        'CodUbiProvDomi',
+        'CodUbiDistDomi',
+        'ContDomi',
+        'PaisDomi',
+        'DepaDomi',
+        'ProvDomi',
+        'DistDomi',
+        'EstadoCivil',
+        'Sexo',
+        'CodUbiContNaci',
+        'CodUbiPaisNaci',
+        'CodUbiDepaNaci',
+        'CodUbiProvNaci',
+        'CodUbiDistNaci',
+        'ContNaci',
+        'PaisNaci',
+        'DepaNaci',
+        'ProvNaci',
+        'DistNaci',
+        'FechaNaci',
+        'NombrePadre',
+        'NombreMadre',
+        'FechaInscripcion',
+        'FechaExpedicion',
+        'Restriccion',
+        'prefijo_direccion',
+        'Direccion',
+        'NumeroDireccion',
+        'BlockChalet',
+        'Interior',
+        'Urbanizacion',
+        'Etapa',
+        'Manzana',
+        'Lote',
+        'PrefijoBlockChalet',
+        'PrefijoDepPisoInterior',
+        'PrefijoUrbCondResid',
+        'Reservado',
+        'Imagen',
+        'Firma',
+        'Provider',
     ];
 
     protected $casts = [
@@ -21,7 +72,32 @@ class Identidad extends ModelBase {
     ];
 
 
-    public static function findReniec($NroDocumento)
+    public static function search($NroDocumento): ?Identidad
+    {
+        $identidad = Identidad::where('NroDocumento', $NroDocumento)->first();
+
+        // sincronizar data cada 1 hora basado en created_at
+        if($identidad){
+
+            if($identidad->updated_at->diffInHours(now())>1) {
+                $res = self::fetchDataRenic($NroDocumento);
+                if($res['status']){
+                    $identidad->update($res['data']);
+                }
+                return $identidad;
+            }else {
+                return $identidad;
+            }
+        }else if($identidad==null){
+            $res = self::fetchDataRenic($NroDocumento);
+            if($res['status']){
+                $identidad = Identidad::create($res['data']);
+                return $identidad;
+            }
+        }
+    }
+
+    public static function fetchDataRenic($NroDocumento)
     {
         $client = new Client();
 
@@ -57,17 +133,94 @@ class Identidad extends ModelBase {
             $xml = simplexml_load_string($xml);
             $data = (array) $xml->Body->obtenerDatosCompletosResponse->obtenerDatosCompletosResult->string;
 
-            return [
-                'state' => true,
-                'data' => $data,
-            ];
-
+            if($data[0]=="0000"){
+                $props = Identidad::mapData($data);
+                return [
+                    'status' => true,
+                    'data' => $props,
+                ];
+            }else {
+                return [
+                    'status' => false,
+                    'message' => "Error: {$data[0]}",
+                ];
+            }
         }else {
             return [
-                'state' => false,
+                'status' => false,
                 'message' => "Error estatus: {$code}",
             ];
         }
+    }
+
+    public static function clearValue($value)
+    {
+        $value = (string) $value;
+        if($value==='' || $value==='SIN DATOS'){
+            return null;
+        }else {
+            return $value;
+        }
+    }
+
+    public static function mapData($data)
+    {
+        $props = [
+            'NroDocumento' => self::clearValue($data[2]),
+            'DigitoVerificacion' => self::clearValue($data[3]),
+            'ApellidoPaterno' => self::clearValue($data[4]),
+            'ApellidoMaterno' => self::clearValue($data[5]),
+            'ApellidoCasada' => self::clearValue($data[6]),
+            'Nombres' => self::clearValue($data[7]),
+            'CodUbiContDomi' => self::clearValue($data[8]),
+            'CodUbiPaisDomi' => self::clearValue($data[9]),
+            'CodUbiDepaDomi' => self::clearValue($data[10]),
+            'CodUbiProvDomi' => self::clearValue($data[11]),
+            'CodUbiDistDomi' => self::clearValue($data[12]),
+            'ContDomi' => self::clearValue($data[13]),
+            'PaisDomi' => self::clearValue($data[15]),
+            'DepaDomi' => self::clearValue($data[16]),
+            'ProvDomi' => self::clearValue($data[17]),
+            'DistDomi' => self::clearValue($data[18]),
+            'EstadoCivil' => self::clearValue($data[19]),
+            'Sexo' => self::clearValue($data[20]),
+            'CodUbiContNaci' => self::clearValue($data[21]),
+            'CodUbiPaisNaci' => self::clearValue($data[22]),
+            'CodUbiDepaNaci' => self::clearValue($data[23]),
+            'CodUbiProvNaci' => self::clearValue($data[24]),
+            'CodUbiDistNaci' => self::clearValue($data[25]),
+            'ContNaci' => null,
+            'PaisNaci' => null,
+            'DepaNaci' => self::clearValue($data[26]),
+            'ProvNaci' => self::clearValue($data[27]),
+            'DistNaci' => self::clearValue($data[28]),
+            'FechaNaci' => self::clearValue($data[29]),
+            'NombrePadre' => self::clearValue($data[30]),
+            'NombreMadre' => self::clearValue($data[31]),
+            'FechaInscripcion' => self::clearValue($data[32]),
+            'FechaExpedicion' => self::clearValue($data[33]),
+
+            'Restriccion' => self::clearValue($data[34]),
+            'PrefijoDireccion' => self::clearValue($data[35]),
+            'Direccion' => self::clearValue($data[36]),
+
+            'NumeroDireccion' => null,
+            'BlockChalet' => null,
+            'Interior' => null,
+            'Urbanizacion' => null,
+            'Etapa' => null,
+            'Manzana' => null,
+            'Lote' => null,
+            'PrefijoBlockChalet' => null,
+            'PrefijoDepPisoInterior' => null,
+            'PrefijoUrbCondResid' => null,
+            'Reservado' => null,
+
+            'Imagen' => self::clearValue($data[47]),
+            'Firma' => self::clearValue($data[48]),
+        ];
+
+        return $props;
     }
 
 

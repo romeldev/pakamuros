@@ -247,7 +247,7 @@ export default {
         ...mapState({
             config: state => state.farmacia.maestras.meta.config || [],
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            almacenesCmp: state => state.farmacia.maestras.meta.almacenes || [],
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
@@ -256,6 +256,9 @@ export default {
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
+        almacenes(){
+            return this.almacenesCmp.filter(x => x.TipoSuministro == 1);
+        },
         readonly() {
             return this.action === 'read';
         },

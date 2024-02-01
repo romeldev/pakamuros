@@ -685,8 +685,9 @@ class OrdenLaboratorioController extends Controller
             $prueba->IdExamen = $examen->IdExamen;
             $prueba->clave_p = $prueba_old->IdPrueba;
             $prueba->EsPlantilla = false;
-            $prueba->Resultado = NULL;
-            $prueba->val_ref_det = NULL;
+            $prueba->Resultado = null;
+            $prueba->val_ref_det = null;
+            $prueba->ClaveInterfazado = null;
             $prueba->save();
         }
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' =>  (string) $IdOrdenLaboratorio]);

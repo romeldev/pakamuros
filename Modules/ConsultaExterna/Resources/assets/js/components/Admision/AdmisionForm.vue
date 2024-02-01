@@ -17,7 +17,7 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <!-- PACIENTE -->
-                    <v-col cols="12">
+                    <v-col cols="12" sm="6">
                         <InfoPaciente
                             ref="InfoPaciente"
                             :loading="loading"
@@ -26,6 +26,15 @@
                             @remove="removePaciente()"
                         />
                         <error-message class="ml-2" :message="this.form.errors.get('Paciente.IdPaciente')"></error-message>
+                    </v-col>
+                    <!-- PACIENTE -->
+                    <v-col cols="12" sm="6">
+                        <AdmisionHistorial
+                            ref="AdmisionHistorial"
+                            :items="historial"
+                            :loading="loadingHistorial"
+                            @click:search="getHistorial(form.Paciente.IdPaciente)"
+                        />
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
@@ -182,7 +191,6 @@
                                             @click:accept="handleConsultaFiliacion"
                                             show-open-btn
                                         />
-
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
@@ -412,6 +420,7 @@ import ErrorMessage from '@/components/common/ErrorMessage.vue'
 import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
+import AdmisionHistorial from './AdmisionHistorial.vue'
 
 export default {
     components: {
@@ -420,6 +429,7 @@ export default {
         InfoFiliacion,
         PrintTicket,
         FuaForm,
+        AdmisionHistorial,
     },
     data() {
         return {
@@ -512,6 +522,9 @@ export default {
 
             loadingProgramacion: false,
             searchingFiliacion: false,
+
+            loadingHistorial: false,
+            historial: [],
         }
     },
 
@@ -625,6 +638,7 @@ export default {
                 this.consultaFiliacionSis(this.form.Paciente.IdPaciente)
             }
 
+            this.getHistorial(this.form.Paciente.IdPaciente)
         },
 
         async open({action, item=null}) {
@@ -632,6 +646,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+
 
             if(action=='create') {
                 this.$nextTick(() => {
@@ -665,6 +680,8 @@ export default {
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
                 admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(admision)
+
+                this.getHistorial(this.form.Paciente.IdPaciente)
             }
         },
 
@@ -672,6 +689,21 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+        },
+
+
+        async getHistorial(IdPaciente) {
+            try {
+                this.loadingHistorial = true
+                this.historial = []
+                const {data} = await axios.get(`${this.apiResource}/paciente/${IdPaciente}/historial`)
+                this.historial = data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al obtener el historial')
+            } finally {
+                this.loadingHistorial = false
+            }
         },
 
         async getProgramacion(id) {
@@ -747,6 +779,19 @@ export default {
         },
 
         async onSubmit() {
+            // verificar citas mayores a la fecha de hoy
+            const citasPosteriores = this.historial.filter(item => {
+                // const now = this.$moment('2023-12-12T16:30:00.000000Z')
+                const now = this.$moment()
+                const fecha = this.$moment(item.Fecha)
+                return fecha.isAfter(now, 'day')
+            })
+
+            if(citasPosteriores.length > 0) {
+                const message = `Existen ${citasPosteriores.length} CITAS mayores a HOY (color rojo). ¿Desea continuar?`
+                if(!confirm(message)) return
+            }
+
             try {
                 this.saving = true
                 this.form.clear()

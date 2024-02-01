@@ -53,6 +53,7 @@ class PruebaController extends Controller
             'MaximoValorReferencial' => $request['MaximoValorReferencial'],
             'TipoCampo' => $request['TipoCampo'],
             'DatosCombo' => $request['DatosCombo'],
+            'ClaveInterfazado' => $request['ClaveInterfazado'],
         ]);
         if ($request['val_ref_det'] != null) {
             $prueba->tiene_val_ref_det = true;
@@ -83,6 +84,7 @@ class PruebaController extends Controller
         $prueba->MaximoValorReferencial = $request['MaximoValorReferencial'];
         $prueba->TipoCampo = $request['TipoCampo'];
         $prueba->DatosCombo = $request['DatosCombo'];
+        $prueba->ClaveInterfazado = $request['ClaveInterfazado'];
         if ($request['val_ref_det'] != NULL && $request['tiene_val_ref_det']) {
             $prueba->tiene_val_ref_det = true;
             $prueba->val_ref_det = $request['val_ref_det'];

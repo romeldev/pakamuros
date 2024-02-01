@@ -36,4 +36,10 @@ export default [
         name: "common.fuenteFinanciamiento",
         component: require('./views/FuenteFinanciamiento.vue').default,
     },
+    {
+        path: "/spa/common/consultorios",
+        name: "common.consultorios",
+        component: require('./views/consultorios.vue').default,
+        props: { clave: "Consultorios" },
+    },
 ];

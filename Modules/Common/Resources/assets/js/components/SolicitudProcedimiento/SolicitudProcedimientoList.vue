@@ -83,7 +83,7 @@ export default {
     data() {
         return {
             icon: 'mdi-file',
-            title: 'SOLICITUDES DE OTROS PROCEDIMIENTOS',
+            title: 'SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)',                   
             loading: false,
             apiResource: '/common/solicitudes-procedimientos',
 

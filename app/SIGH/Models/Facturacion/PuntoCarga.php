@@ -25,12 +25,14 @@ class PuntoCarga extends ModelSIGH {
         'TipoPunto',
         'IdUPS',
         'idServicio',
+        'GeneraOrdenMedica', // (new)
     ];
 
     protected $casts = [
         'IdPuntoCarga' => 'integer',
         'IdUPS' => 'integer',
         'idServicio' => 'integer',
+        'GeneraOrdenMedica' => 'boolean',
     ];
 
     public $appends = [
@@ -73,10 +75,10 @@ class PuntoCarga extends ModelSIGH {
         return $this->belongsTo(Servicio::class, 'idServicio', 'IdServicio');
     }
     public function servicioP(){
-        return $this->belongsTo(Consultorio::class, 'idServicio','IdServicio');//->withDefault();
+        return $this->belongsTo(Consultorio::class, 'idServicio','IdServicio')->withDefault();
     }
     public function ups(){
-        return $this->belongsTo(Ups::class, 'IdUPS','IdUps');//->withDefault();
+        return $this->belongsTo(Ups::class, 'IdUPS','IdUps');
     }
 
     public function catalogoPaquetes()
@@ -89,6 +91,7 @@ class PuntoCarga extends ModelSIGH {
         return trim($this->attributes['Descripcion']);
     }
     public function saveData($request){                  
+        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;   
         $this->IdPuntoCarga = $request->IdPuntoCarga;   
         $this->Descripcion=$request->Descripcion;
         $this->TipoPunto=$request->TipoPunto;                     

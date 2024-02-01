@@ -440,3 +440,47 @@ function urlIp($value)
     // remplazar el host por la ip
     return str_replace($hosname, $ip, $value);
 }
+
+if (! function_exists('make_watermark')) {
+    /**
+     * Generate watermark image path from string
+     *
+     * @param  string $text
+     * @param  bool $regenerate
+     * @param  int $repeat number of times to repeat the text
+     * @return string  $path
+     */
+    function make_watermark($text, $regenerate = false, int $repeat = 1)
+    {
+        $uuid = str_replace(' ', '', $text) . '.png';
+        $path = storage_path("app/public/watermark/$uuid");
+        //verifica si ya existe el archivo
+        if (file_exists($path) && !$regenerate) {
+            return asset("storage/watermark/" . $uuid);
+        }
+        // Crea una nueva imagen en blanco
+        $im = imagecreate(1000, 1500);
+
+        // Establece el color de fondo
+        $fondo = imagecolorallocate($im, 255, 255, 255);
+
+        // Establece el color del texto
+        $text_color = imagecolorallocate($im, 0, 0, 0);
+
+        //repetor una misma palabra tres veces por fila y 40 por columna
+        $text = str_repeat($text . "   ", 5 * $repeat);
+
+        foreach (range(1, 100) as $value) {
+            // Escribe el texto en la imagen
+            imagestring($im, 20, 10, $value * 55, $text, $text_color);
+        }
+
+        // Guarda la imagen en el servidor
+        imagepng($im, $path);
+
+        // Libera la memoria utilizada por la imagen
+        imagedestroy($im);
+
+        return asset("storage/watermark/" . $uuid);
+    }
+}

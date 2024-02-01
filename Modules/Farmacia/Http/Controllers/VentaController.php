@@ -88,6 +88,14 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
+    public function report($id, $type='80MM'){
+        if (!is_array($ids)) {
+            $ids = explode('-', $ids);
+        }
+        $movimiento = FarmMovimientoVenta::find($ids);
+
+    }
+
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {

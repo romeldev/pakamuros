@@ -126,7 +126,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ab-testing',
-            title: 'APOYO DX ',
+            title: 'SOLICITUDES - APOYO DX Y PROCEDIMIENTOS ',            
             apiResource: '/common/receta-servs',
 
             form: new Form({

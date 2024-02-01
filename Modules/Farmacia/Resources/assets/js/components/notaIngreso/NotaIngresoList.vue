@@ -1,0 +1,124 @@
+<template>
+    <v-card elevation="0">
+        <v-card-subtitle>
+            <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
+                <template #body.append>
+                    <v-col md="2">
+                        <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
+                            outlined clearable></v-autocomplete>
+                    </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Concepto" :items="conceptos" v-model="form.conceptoId" hide-details
+                            dense outlined clearable></v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense
+                            outlined clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-spacer></v-spacer>
+                </template>
+            </CDataFilter>
+        </v-card-subtitle>
+        <v-card-text>
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
+                :filters="form">
+                <template #FechaCreacion="{ item }">
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                </template>
+                <template #Estado="{ item }">
+                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                </template>
+                <template #actions="{ item }">
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions" />
+                </template>
+            </CDataTable>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+import moment from 'moment';
+import { mapState, mapActions } from "vuex";
+export default {
+    data: () => ({
+        apiUrl: "/farmacia/nota/ingreso",
+        title: "FARMACIA-NOTA-INGRESO",
+        icon: "mdi-clipboard-arrow-down-outline",
+        permissions: "NIF",
+        form: new Form({
+            almacenId: null,
+            conceptoId: null,
+            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaFin: moment().format('YYYY-MM-DD'),
+        }),
+        headers: [
+            { text: 'Numero', value: 'MovNumero' },
+            { text: 'Tipo', value: 'MovTipo' },
+            { text: 'Origen', value: 'AlmacenOrigen' },
+            { text: 'Destino', value: 'AlmacenDestino' },
+            { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
+            { text: 'N°Doc', value: 'DocumentoNumero' },
+            { text: 'Comprobante', value: 'Comprobante' },
+            { text: 'Reg.Sanitario', value: 'RegistroSanitario' },
+            { text: 'Estado', value: 'Estado' },
+            { text: 'TipoConcepto', value: 'TipoConcepto' },
+            { text: 'Total', value: 'Total' },
+            { text: 'N°Cuenta', value: 'Cuenta' },
+            { text: 'Fecha', value: 'FechaCreacion' },
+            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+        ],
+    }),
+    computed: {
+        ...mapState({
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            conceptosCmp: state => state.farmacia.maestras.meta.conceptos || [],
+        }),
+        headersComp() {
+            let headers = this.headers;
+            if (this.form.almacenId) {
+                headers = headers.filter(x => x.value != 'AlmacenDestino');
+            }
+            return headers;
+        },
+        conceptos(){
+            return this.conceptosCmp.filter(x => x.TipoMov === 'E');
+        }
+    },
+    created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
+        this.getMaestras();
+    },
+    methods: {
+        ...mapActions({
+            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
+        }),
+        clearForm() {
+            this.form.reset();
+            this.getData();
+        },
+        getData(reset = true) {
+            this.$nextTick(() => {
+                this.$refs.dataTable.getRecords(reset)
+            });
+        },
+    },
+};
+</script>
+<style scoped>
+.fix-check-lbl>>>label {
+    margin-bottom: 0px !important;
+}
+</style>

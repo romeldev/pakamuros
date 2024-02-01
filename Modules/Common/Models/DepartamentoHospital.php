@@ -1,14 +1,14 @@
 <?php
-
 namespace Modules\Common\Models;
  
 use App\Models\ModelSIGH;
 
-
 class DepartamentoHospital extends ModelSIGH
 {
-    protected $table = 'DepartamentosHospital'; 
+    protected $table = 'DepartamentosHospital';
+
     protected $primaryKey = 'IdDepartamento';
+
     protected $fillable = [
         'Nombre',       
     ];
@@ -22,5 +22,4 @@ class DepartamentoHospital extends ModelSIGH
             ];
         });
     }
-   
 }

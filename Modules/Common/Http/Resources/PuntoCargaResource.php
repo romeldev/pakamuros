@@ -20,10 +20,10 @@ class PuntoCargaResource extends JsonResource
             'TipoPunto'     => $this->TipoPunto,
             'IdUPS'         => $this->IdUPS,
             'idServicio'    => $this->idServicio,
-            'servicio'     => $this->servicioP,
+            'IdDepartamento'=> $this->servicioP->especialidades->IdDepartamento,
+            'servicio'      => $this->servicioP,
             'ups'           => $this->ups,
-            /*'NombreServicio' => $this->NombreServicio,
-            'NombreUps'     => $this->NombreUps*/
+            'GeneraOrdenMedica' => $this->GeneraOrdenMedica?? false,
         ];
     }
 }

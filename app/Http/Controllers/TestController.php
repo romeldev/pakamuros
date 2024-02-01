@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\Fua;
 
@@ -16,16 +17,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $url = 'https://pruebaws01.sis.gob.pe/cxf/esb/negocio/registroFuaBatch/v2/?wsdl';
+        // $tipoEmpleado = new TipoEmpleado();
+        $tipoEmpleado = TipoEmpleado::first();
 
-        $url = urlIp($url);
-
-        dd($url);
-
-        return response()->json([
-            'host' => $host,
-            'ip' => $ip,
-        ]);
+        dd($tipoEmpleado->Nombre);
     }
 
     public function migrarUps()
