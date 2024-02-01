@@ -124,11 +124,19 @@
                         <template #top>
                             <strong class="ml-5">HISTORICO POSTULANTE</strong>
                         </template>
+                        <template #FechaSolicitud="{ item }">
+                            <v-chip x-small outlined label>
+                                <strong>{{ item.FechaSolicitud }}</strong>
+                            </v-chip>
+                        </template>
                         <template #EstadoExamenFisico="{ item }">
                             <CState :values="item.EstadoExamenFisico" xsmall></CState>
                         </template>
                         <template #Precalificacion="{ item }">
                             <CState :values="item.Precalificacion" xsmall></CState>
+                        </template>
+                        <template #actions="{ item }">
+                            <v-btn icon x-small @click="openSolicitud(item.Id)"> <v-icon>mdi-eye</v-icon> </v-btn>
                         </template>
                     </CSlimDataTable>
                     <ViajesList v-model="form.Viajes"></ViajesList>
@@ -197,6 +205,7 @@ export default {
             { text: "Diferido", sortable: false, value: "MotivoDiferido", },
             { text: "Exam. Fisico", sortable: false, value: "EstadoExamenFisico", },
             { text: "Precalificación", sortable: false, value: "Precalificacion", },
+            { text: "", sortable: false, value: "actions", width: "0.5rem" },
         ],
     }),
     computed: {
@@ -374,6 +383,10 @@ export default {
             await this.getDistritos();
             await this.getCentrosPoblados();
         },
+        openSolicitud(id) {
+            const routeData = this.$router.resolve({ name: 'bs.seleccion.form', params: { id: id } });
+            window.open(routeData.href, '_blank');
+        }
     }
 }
 </script>
