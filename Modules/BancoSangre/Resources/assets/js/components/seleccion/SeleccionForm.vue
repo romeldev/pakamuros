@@ -1,12 +1,12 @@
 <template>
     <!-- <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem"> -->
     <div>
-        <v-toolbar color="warning" dense class="fixed-bar">
-            <v-btn small class="mr-2" @click="back()" :loading="form.busy" text dark>
-                <v-icon left dark class="mr-1">
+        <v-toolbar dense class="fixed-bar" elevation="0">
+            <v-btn small class="mr-2" @click="back()" :loading="form.busy" text color="error">
+                <v-icon left color="error" class="mr-1">
                     mdi-arrow-left-bold-box-outline
                 </v-icon>
-                Atrás
+                <strong>Atrás</strong>
             </v-btn>
         </v-toolbar>
         <v-card elevation="0">
@@ -91,7 +91,8 @@
             <v-card-text>
                 <v-tabs-items v-model="tab">
                     <v-tab-item value="tab-1">
-                        <PostulanteForm eager ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId" />
+                        <PostulanteForm eager ref="postulanteRef" :idSolicitud="form.id" v-model="form.PostulanteId"
+                            :action="(form.id && form.PostulanteId) ? 'update' : 'create'" />
                     </v-tab-item>
                     <v-tab-item value="tab-2">
                         <ExamenPreDonacion eager ref="examenLabRef" :idSolicitud="form.id"
@@ -112,8 +113,8 @@
             </v-card-text>
             <c-modal-paciente ref="don_mdl_pac" @selected="cargarPaciente($event)"></c-modal-paciente>
             <v-card-actions>
-            <v-spacer></v-spacer>
-            <v-btn color="primary" block x-large @click="saveItems()"> GUARDAR</v-btn>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" block x-large @click="saveItems()"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
 

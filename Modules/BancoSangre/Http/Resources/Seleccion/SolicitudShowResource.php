@@ -27,7 +27,7 @@ class SolicitudShowResource extends JsonResource
             'TipoDonanteId'             => $this->tipodonante_id,
             'CalificaDonanteId'         => $this->calificadonante_id,
             'IdPacienteGalenhos'        => $this->id_pacienteGalenhos,
-            'PacienteGalenhos'          => $this->paciente->FullName ?? null,
+            'PacienteGalenhos'          => $this->paciente->ApellidosNombres ?? null,
             'EspecialistaExtrevId'      => $this->EspecialistaExtrevId,
             'EspecialistaValidadorId'   => $this->EspecialistaValidadorId,
             'Diferido'                  => $this->diferido,

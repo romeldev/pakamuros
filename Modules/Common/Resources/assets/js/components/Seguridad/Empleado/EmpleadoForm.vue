@@ -99,6 +99,8 @@
                         </v-row>
                     </v-col>
 
+                    
+
                     <!-- Telefono -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
@@ -232,6 +234,7 @@
                                         :readonly="readonly"
                                     />
                                 </v-tab-item>
+                                
                                 <v-tab-item eager>
                                     <v-card outlined>
                                         <v-card-text>
@@ -245,7 +248,7 @@
                                                         :error="form.errors.has('EsMedico')"
                                                         :error-messages="form.errors.get('EsMedico')"
                                                         :readonly="readonly"
-                                                        :disabled="form.Medico.IdMedico"
+                                                        :disabled="form.Medico.IdMedico? true: false"
                                                     ></v-switch>
                                                 </v-col>
                                             </v-row>
@@ -365,6 +368,7 @@ import EmpleadoRoles from './EmpleadoRoles.vue'
 import EmpleadoCargos from './EmpleadoCargos.vue'
 import EmpleadoLugares from './EmpleadoLugares.vue'
 import MedicoEspecialidades from './MedicoEspecialidades.vue'
+
 export default {
     components:{
         EmpleadoRoles,
@@ -424,6 +428,7 @@ export default {
 
                 Firma: null,
                 Imagen: null,
+                Especialidades: [],
             }),
 
             action: null,
@@ -438,6 +443,7 @@ export default {
                 cargos: [],
                 areas: [],
                 departamentos: [],
+                especialidades: [],
             },
             loadingMeta: false,
             loadedMeta: false,

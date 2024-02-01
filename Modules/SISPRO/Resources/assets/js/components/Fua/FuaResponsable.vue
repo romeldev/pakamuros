@@ -45,8 +45,7 @@
 
                 <!-- IdEspecialidad -->
                 <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined
-                        clearable
+                    <v-autocomplete dense outlined clearable
                         :items="meta.especialidades"
                         label="Especialidad"
                         v-model="form.Responsable.IdEspecialidad"
@@ -57,7 +56,7 @@
                 </v-col>
 
                 <!-- EsEgresado -->
-                <v-col cols="12" sm="6" md="4">
+                <!-- <v-col cols="12" sm="6" md="4">
                     <v-checkbox dense outlined
                         clearable
                         label="Es egresado"
@@ -67,8 +66,18 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.EsEgresado')"
                         :error-messages="form.errors.get('Responsable.EsEgresado')"
-                        disabled
                     ></v-checkbox>
+                </v-col> -->
+
+                <!-- Rne -->
+                <v-col cols="12" sm="6" md="4">
+                    <v-text-field dense outlined
+                        label="RNE"
+                        v-model="form.Responsable.Rne"
+                        hide-details="auto"
+                        :error="form.errors.has('Responsable.Rne')"
+                        :error-messages="form.errors.get('Responsable.Rne')"
+                    ></v-text-field>
                 </v-col>
 
                 <!-- Colegiatura -->
@@ -79,18 +88,6 @@
                         hide-details="auto"
                         :error="form.errors.has('Responsable.Colegiatura')"
                         :error-messages="form.errors.get('Responsable.Colegiatura')"
-                        disabled
-                    ></v-text-field>
-                </v-col>
-
-                <!-- Rne -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-text-field dense outlined
-                        label="RNE"
-                        v-model="form.Responsable.Rne"
-                        hide-details="auto"
-                        :error="form.errors.has('Responsable.Rne')"
-                        :error-messages="form.errors.get('Responsable.Rne')"
                         disabled
                     ></v-text-field>
                 </v-col>

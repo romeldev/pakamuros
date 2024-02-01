@@ -249,6 +249,7 @@ trait FuaBuilder
             $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
+
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
             $fuaResponsable->NumeroDocumento = trim($empleado->DNI);

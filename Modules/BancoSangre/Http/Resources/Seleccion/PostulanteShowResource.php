@@ -2,6 +2,7 @@
 
 namespace Modules\BancoSangre\Http\Resources\Seleccion;
 
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class PostulanteShowResource extends JsonResource
@@ -38,6 +39,18 @@ class PostulanteShowResource extends JsonResource
             'IdEtnia'                   => $this->IdEtnia,
             'Edad'                      => $this->Edad,
             'Viajes'                    => ViajeShowResource::collection($this->Viajes),
+            'Historico'                 => $this->historico->transform(function ($item) {
+                return [
+                    'Id'                    => $item->id,
+                    'FechaSolicitud'        => Carbon::parse($item->fechaSolicitud)->format('Y-m-d'),
+                    'HoraSolicitud'         => Carbon::parse($item->horaSolicitud)->format('H:i:s'),
+                    "Precalificacion"       => $item->preCalificacion,
+                    "TipoDonante"           => $item->tipoDonante->nombre ?? null,
+                    "EstadoExamenFisico"    => $item->estadoExamenFisico,
+                    "Diferido"              => $item->diferido,
+                    "MotivoDiferido"        => $item->motivo_diferido,
+                ];
+            }),
         ];
     }
 }

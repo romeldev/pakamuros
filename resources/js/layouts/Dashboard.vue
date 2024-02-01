@@ -235,7 +235,8 @@ export default {
                 .then((response) => { })
                 .finally(() => {
                     this.$router.replace({ query: null });
-                    window.location.href = window.location.href;
+                    window.location.reload(true);
+                    // window.location.href = window.location.href;
                 });
         },
 
@@ -247,7 +248,7 @@ export default {
 
             axios.post("/logout")
                 .then((response) => {
-                    window.location.href = window.location.href;
+                    window.location.reload(true);
                 })
                 .catch((error) => {
                     console.log(error.config);

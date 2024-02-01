@@ -2,11 +2,16 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
+                clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="HC Paciente">
                         </PacienteField>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°DOCUMENTO POSTULANTE" v-model="form.nroDocumento" hide-details dense
+                            outlined clearable @keydown.enter="getData()">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
@@ -68,6 +73,7 @@ export default {
         apiUrl: "/bancosangre/donacion/seleccion",
         form: new Form({
             hc: null,
+            nroDocumento: null,
             fechaInicio: Moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: Moment().format('YYYY-MM-DD'),
         }),

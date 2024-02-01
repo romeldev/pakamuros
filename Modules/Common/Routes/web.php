@@ -57,6 +57,7 @@ Route::prefix('common')->group(function() {
 
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
+        Route::post('empleados/buscar/datos', 'EmpleadoController@buscarDatos');
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
         Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
@@ -110,4 +111,8 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
+
+    Route::apiResource('/catalogo-profesiones','CatalogoProfesionController')
+        ->parameters(['catalogo-profesiones' => 'catalogoProfesion']);
+
 });
