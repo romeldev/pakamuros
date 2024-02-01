@@ -3,6 +3,7 @@
 namespace Modules\BancoSangre\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\BancoSangre\Models\Solicitud;
 
 class PreCalificacionReq extends FormRequest
 {
@@ -21,6 +22,7 @@ class PreCalificacionReq extends FormRequest
             'PermanenciaId'         => 'nullable',
             'FechaHabilitacion'     => 'nullable',
             'Motivo'                => 'nullable',
+            'CodigoDonante'         => 'nullable|numeric'
         ];
     }
 
@@ -45,6 +47,13 @@ class PreCalificacionReq extends FormRequest
             if ($precalificacionId == 4 && !$this->Motivo) {
                 $validator->errors()->add('Motivo', 'El campo Motivo es requerido');
             }
+            if ($this->CodigoDonante > 0) {
+                $CodigoDonante = (int)$this->CodigoDonante;
+                $solicitud = Solicitud::where('codigoDonante', $CodigoDonante)->first();
+                if ($solicitud) {
+                    $validator->errors()->add('CodigoDonante', 'El Codigo Donante ya ha sido asignado');
+                }
+            }
         });
     }
 
@@ -56,5 +65,18 @@ class PreCalificacionReq extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function attributes()
+    {
+        return [
+            'SolicitudId'           => 'Solicitud',
+            'PrecalificacionId'     => 'Precalificacion',
+            'Tiempo'                => 'Tiempo',
+            'PermanenciaId'         => 'Permanencia',
+            'FechaHabilitacion'     => 'Fecha Habilitacion',
+            'Motivo'                => 'Motivo',
+            'CodigoDonante'         => 'Codigo Donante'
+        ];
     }
 }
