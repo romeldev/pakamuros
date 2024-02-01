@@ -84,6 +84,10 @@ class SeleccionController extends Controller
     public function print(Solicitud $solicitud)
     {
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "SOLICITUD DEL DONANTE"]);
+        if ($solicitud->diferido) {
+            $watermark = make_watermark('DIFERIDO');
+            $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
+        }
         $departamento = 'DEPARTAMENTO DE APOYO AL TRATAMIENTO';
         $servicio = 'SERVICIO DE HEMOTERAPIA Y BANCO DE SANGRE';
         $pdf->loadHeaderView('pdf.common.header_landscape_v2', compact('departamento', 'servicio'));
