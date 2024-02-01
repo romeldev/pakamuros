@@ -85,7 +85,7 @@ class SeleccionController extends Controller
     {
         $pdf = mpdfclass(["margin_top" => 25, "margin_bottom" => 15, "format" => "A4", "title" => "SOLICITUD DEL DONANTE"]);
         if ($solicitud->diferido) {
-            $watermark = make_watermark('DIFERIDO', false, 0.5);
+            $watermark = make_watermark('DIFERIDO', false, 3);
             $pdf->getMpdf()->SetWatermarkImage($watermark, 0.12, 'P', 'P');
         }
         $departamento = 'DEPARTAMENTO DE APOYO AL TRATAMIENTO';
