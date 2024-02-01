@@ -59,6 +59,7 @@ class ExamenController extends Controller
                     $prueba->Resultado = $item->itemResultado;
                     $prueba->save();
                     $item->Consultado = true;
+                    $item->save();
                 }
             });
         });
