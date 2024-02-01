@@ -445,10 +445,12 @@ if (! function_exists('make_watermark')) {
     /**
      * Generate watermark image path from string
      *
-     * @param  string
+     * @param  string $text
+     * @param  bool $regenerate
+     * @param  int $repeat number of times to repeat the text
      * @return string  $path
      */
-    function make_watermark($text, $regenerate = false)
+    function make_watermark($text, $regenerate = false, int $repeat = 1)
     {
         $uuid = str_replace(' ', '', $text) . '.png';
         $path = storage_path("app/public/watermark/$uuid");
@@ -466,7 +468,7 @@ if (! function_exists('make_watermark')) {
         $text_color = imagecolorallocate($im, 0, 0, 0);
 
         //repetor una misma palabra tres veces por fila y 40 por columna
-        $text = str_repeat($text . "   ", 5);
+        $text = str_repeat($text . "   ", 5 * $repeat);
 
         foreach (range(1, 100) as $value) {
             // Escribe el texto en la imagen
