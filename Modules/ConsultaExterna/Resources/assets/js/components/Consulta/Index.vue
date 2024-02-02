@@ -28,7 +28,7 @@
         <v-card-actions>
             <span v-if="dataChanged" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
             <v-spacer></v-spacer>
-            <v-btn class="primary" @click="onSave()" :loading="saving" :readonly="readonly"
+            <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly"
                 :class="{ 'heartbeat-chip': dataChanged }">Guardar</v-btn>
         </v-card-actions>
     </v-card>
