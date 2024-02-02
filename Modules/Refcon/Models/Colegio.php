@@ -11,11 +11,7 @@ class Colegio extends ModelBase {
 
     protected $primaryKey = 'IdColegio';
 
-    protected $keyType = 'string';
-
     public $timestamps = false;
-
-    public $incrementing = false;
 
     protected $fillable = [
         'IdColegio',

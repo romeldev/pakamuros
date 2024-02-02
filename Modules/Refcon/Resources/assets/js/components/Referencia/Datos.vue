@@ -106,15 +106,15 @@
                                 :error-messages="form.errors.get('IdCondicionPaciente')"
                             ></v-select>
                         </v-col>
-                        <!-- IdTipoTransporte -->
+                        <!-- Transportes -->
                         <v-col cols="12">
                             <v-select dense outlined multiple
                                 :items="meta.tiposTransporte"
                                 label="Tipo de Transporte"
-                                v-model="form.IdTipoTransporte"
+                                v-model="form.Transportes"
                                 hide-details="auto"
-                                :error="form.errors.has('IdTipoTransporte')"
-                                :error-messages="form.errors.get('IdTipoTransporte')"
+                                :error="form.errors.has('Transportes')"
+                                :error-messages="form.errors.get('Transportes')"
                             ></v-select>
                         </v-col>
                     </v-row>
@@ -205,7 +205,7 @@ export default {
         },
 
         handleBuscarEstab({item}) {
-            this.form[`IdEstab${this.contextBuscarEstab}`] = item.Codigo
+            this.form[`IdEstab${this.contextBuscarEstab}`] = item.IdEstablecimiento
             this.form[`DescEstab${this.contextBuscarEstab}`] = item.Nombre
             this.form[`IdServicio${this.contextBuscarEstab}`] = null
             this.form[`DescServicio${this.contextBuscarEstab}`] = null

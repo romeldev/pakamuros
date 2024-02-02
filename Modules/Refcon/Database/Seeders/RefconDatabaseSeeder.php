@@ -24,6 +24,7 @@ class RefconDatabaseSeeder extends Seeder
             CondicionPacienteTableSeeder::class,
             TipoTransporteTableSeeder::class,
             ProfesionTableSeeder::class,
+            ColegioTableSeeder::class,
             TipoSexoTableSeeder::class,
             FinanciadorTableSeeder::class,
             TipoSeguroTableSeeder::class,

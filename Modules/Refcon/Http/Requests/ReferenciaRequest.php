@@ -87,8 +87,8 @@ class ReferenciaRequest extends FormRequest
             'IdEspecialidad' => 'required|integer|exists:RefEspecialidades,IdEspecialidad',
             'IdCondicionPaciente' => 'required|integer|exists:RefCondicionesPaciente,IdCondicionPaciente',
             'IdMotivoReferencia' => 'required|integer|exists:RefMotivosReferencia,IdMotivoReferencia',
-            'IdTipoTransporte' => 'required|array|min:1',
-            'IdTipoTransporte.*' => 'required|integer|exists:RefTiposTransporte,IdTipoTransporte',
+            'Transportes' => 'required|array|min:1',
+            'Transportes.*' => 'required|integer|exists:RefTiposTransporte,IdTipoTransporte',
             'Notas' => 'nullable|string|max:1500',
         ];
 
@@ -120,7 +120,7 @@ class ReferenciaRequest extends FormRequest
             $rules['ResponsableAcompania.ApellidoMaterno'] = 'required|string|max:150';
             $rules['ResponsableAcompania.Nombres'] = 'required|string|max:150';
             $rules['ResponsableAcompania.IdProfesion'] = 'required|integer|exists:RefProfesiones,IdProfesion';
-            $rules['ResponsableAcompania.IdColegio'] = 'nullable|integer|exists:RefColegios,IdColegio';
+            $rules['ResponsableAcompania.IdColegio'] = 'required|integer|exists:RefColegios,IdColegio';
             $rules['ResponsableAcompania.IdTipoSexo'] = 'required|integer|exists:RefTiposSexo,IdTipoSexo';
             $rules['ResponsableAcompania.FechaNacimiento'] = 'required|date_format:Y-m-d';
         }

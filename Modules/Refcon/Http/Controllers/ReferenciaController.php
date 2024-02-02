@@ -2,6 +2,7 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
+use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Request;
@@ -47,7 +48,7 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia->saveData($request);
-            return new ReferenciaResource($referencia);
+            // return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
         } catch (\Exception $e) {
@@ -106,6 +107,13 @@ class ReferenciaController extends Controller
         $pdf->setOption('margin-bottom', '0');
         $pdf->loadHTML($view);
         return $pdf->inline("REFERENCIA.pdf");
+    }
+
+
+    public function enviar(Referencia $referencia)
+    {
+        $servicioRefcon = new ServicioRefcon();
+        $res = $servicioRefcon->generaReferencia($referencia->trama);
     }
 
 

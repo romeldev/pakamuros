@@ -66,6 +66,8 @@ class ReferenciaShowResource extends JsonResource
                 ];
             }),
 
+            'Transportes' => $this->TiposTransporte->pluck('IdTipoTransporte'),
+
             'ResponsableReferencia' => new ResponsableReferencia($this->ResponsableReferencia),
             'ResponsableEstab' => new ResponsableReferencia($this->ResponsableEstab),
             'ResponsableAcompania' => new ResponsableReferencia($this->ResponsableAcompania),

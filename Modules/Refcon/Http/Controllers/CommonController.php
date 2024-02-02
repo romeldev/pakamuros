@@ -10,8 +10,10 @@ use Modules\Refcon\Models\MotivoReferencia;
 use Modules\Refcon\Models\Profesion;
 use Modules\Refcon\Models\TipoDocumento;
 use Modules\Refcon\Models\TipoTransporte;
-use App\Services\ServicioRefon;
+use App\Services\ServicioRefcon;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\Refcon\Models\Aseguradora;
+use Modules\Refcon\Models\Colegio;
 use Modules\Refcon\Models\Financiador;
 use Modules\Refcon\Models\TipoDx;
 use Modules\Refcon\Models\TipoRegistro;
@@ -33,13 +35,17 @@ class CommonController extends Controller
 
     public function getServiciosPorEstab($request)
     {
+        $estab = Establecimiento::find($request->IdEstab);
+
+        $codigoEstab = $estab? $estab->Codigo: null;
+
         $data = [];
-        if($request->IdEstab){
-            $data = (new ServicioRefon())->fetchUpsByEstab($request->IdEstab);
+        if($codigoEstab){
+            $data = (new ServicioRefcon())->fetchUpsByEstab($codigoEstab);
         }else {
             $data = [
                 'success' => false,
-                'message' => 'No se ha enviado el IdEstab',
+                'message' => 'No se encontro el codigo de establecimiento',
                 'code' => null,
                 'data' => null
             ];
@@ -70,6 +76,7 @@ class CommonController extends Controller
         $data['tiposRegistro'] = TipoRegistro::displaySelect();
         $data['unidadesTiempo'] = UnidadTiempo::displaySelect();
         $data['tiposDx'] = TipoDx::displaySelect();
+        $data['colegios'] = Colegio::displaySelect();
 
         return response()->json(['data' => $data]);
     }

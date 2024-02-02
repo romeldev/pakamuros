@@ -1754,7 +1754,7 @@ __webpack_require__.r(__webpack_exports__);
     },
     handleBuscarEstab: function handleBuscarEstab(_ref) {
       var item = _ref.item;
-      this.form["IdEstab".concat(this.contextBuscarEstab)] = item.Codigo;
+      this.form["IdEstab".concat(this.contextBuscarEstab)] = item.IdEstablecimiento;
       this.form["DescEstab".concat(this.contextBuscarEstab)] = item.Nombre;
       this.form["IdServicio".concat(this.contextBuscarEstab)] = null;
       this.form["DescServicio".concat(this.contextBuscarEstab)] = null;
@@ -2239,7 +2239,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           FrecuenciaCardiaca: null,
           FrecuenciaRespiratoria: null
         },
-        IdTipoTransporte: [],
+        Transportes: [],
         Diagnosticos: [],
         Tratamientos: [],
         Procedimientos: [],
@@ -2318,7 +2318,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         tiposSexo: [],
         aseguradoras: [],
         tiposSeguro: [],
-        unidadesTiempo: []
+        unidadesTiempo: [],
+        colegios: []
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -2548,7 +2549,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: '',
         value: 'actions',
-        width: 80,
+        width: 160,
         align: 'center'
       }],
       form: new Form({
@@ -2644,6 +2645,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         });
         this.items.splice(_foundIndex, 1, item);
       }
+    },
+    enviar: function enviar(IdReferencia) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _yield$axios$post, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.sending = false;
+              _context2.next = 4;
+              return axios.post("".concat(_this2.apiResource, "/").concat(IdReferencia, "/enviar"));
+            case 4:
+              _yield$axios$post = _context2.sent;
+              data = _yield$axios$post.data;
+              _context2.next = 12;
+              break;
+            case 8:
+              _context2.prev = 8;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this2.$toast('error', 'Ocurrió un error al enviar la referencia');
+            case 12:
+              _context2.prev = 12;
+              _this2.sending = false;
+              return _context2.finish(12);
+            case 15:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 8, 12, 15]]);
+      }))();
     }
   }
 });
@@ -3921,15 +3954,15 @@ var render = function render() {
       items: _vm.meta.tiposTransporte,
       label: "Tipo de Transporte",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdTipoTransporte"),
-      "error-messages": _vm.form.errors.get("IdTipoTransporte")
+      error: _vm.form.errors.has("Transportes"),
+      "error-messages": _vm.form.errors.get("Transportes")
     },
     model: {
-      value: _vm.form.IdTipoTransporte,
+      value: _vm.form.Transportes,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoTransporte", $$v);
+        _vm.$set(_vm.form, "Transportes", $$v);
       },
-      expression: "form.IdTipoTransporte"
+      expression: "form.Transportes"
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -5028,7 +5061,23 @@ var render = function render() {
       fn: function fn(_ref4) {
         var item = _ref4.item,
           index = _ref4.index;
-        return [_c("v-menu", {
+        return [_c("v-btn", {
+          attrs: {
+            color: "orange",
+            dark: "",
+            icon: "",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.enviar(item.IdReferencia);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-send")])], 1), _vm._v(" "), _c("v-menu", {
           attrs: {
             "offset-y": ""
           },
@@ -5237,22 +5286,22 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Colegio",
+      items: _vm.meta.colegios,
+      label: "Colegio ".concat(_vm.form[_vm.formKey].IdColegio || ""),
       "hide-details": "auto",
       error: _vm.form.errors.has("".concat(_vm.formKey, ".IdColegio")),
-      "error-messages": _vm.form.errors.get("".concat(_vm.formKey, ".IdColegio")),
-      disabled: ""
+      "error-messages": _vm.form.errors.get("".concat(_vm.formKey, ".IdColegio"))
     },
     model: {
-      value: _vm.form[_vm.formKey].DescColegio,
+      value: _vm.form[_vm.formKey].IdColegio,
       callback: function callback($$v) {
-        _vm.$set(_vm.form[_vm.formKey], "DescColegio", $$v);
+        _vm.$set(_vm.form[_vm.formKey], "IdColegio", $$v);
       },
-      expression: "form[formKey].DescColegio"
+      expression: "form[formKey].IdColegio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {

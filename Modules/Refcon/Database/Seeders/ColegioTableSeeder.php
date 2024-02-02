@@ -34,6 +34,7 @@ class ColegioTableSeeder extends Seeder
     public function data()
     {
         return [
+            [ 'IdColegio' => 0,	'Descripcion' => 'PERSONAL DE SALUD SIN COLEGIATURA' ],
             [ 'IdColegio' => 1,	'Descripcion' => 'COLEGIO MEDICO DE PERU' ],
             [ 'IdColegio' => 2,	'Descripcion' => 'COLEGIO QUIMICO FARMACEUTICO DEL PERU' ],
             [ 'IdColegio' => 3,	'Descripcion' => 'COLEGIO ODONTOLOGICO DEL PERU' ],

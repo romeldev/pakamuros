@@ -17,6 +17,7 @@ Route::prefix('refcon')->group(function() {
     Route::apiResource('/referencias', 'ReferenciaController');
 
     Route::get('/referencias/{id}/reporte', 'ReferenciaController@reporte');
+    Route::post('/referencias/{referencia}/enviar', 'ReferenciaController@enviar');
 
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
 

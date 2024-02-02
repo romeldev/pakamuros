@@ -181,7 +181,7 @@ export default {
                     FrecuenciaRespiratoria: null,
                 },
 
-                IdTipoTransporte: [],
+                Transportes: [],
                 Diagnosticos: [],
                 Tratamientos: [],
                 Procedimientos: [],
@@ -270,6 +270,7 @@ export default {
                 aseguradoras: [],
                 tiposSeguro: [],
                 unidadesTiempo: [],
+                colegios: [],
             },
             loadingMeta: false,
             loadedMeta: false,

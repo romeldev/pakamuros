@@ -26,6 +26,8 @@ class TestController extends Controller
 
         $referencia = Referencia::with(['Diagnosticos'])->first();
 
+        return response()->json($referencia->trama);
+
         dd($referencia->trama);
     }
 

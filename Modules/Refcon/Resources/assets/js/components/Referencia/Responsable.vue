@@ -49,14 +49,14 @@
         </v-col>
         <!-- IdColegio -->
         <v-col cols="12">
-            <v-text-field dense outlined
-                label="Colegio"
-                v-model="form[formKey].DescColegio"
+            <v-select dense outlined
+                :items="meta.colegios"
+                :label="`Colegio ${form[formKey].IdColegio||''}`"
+                v-model="form[formKey].IdColegio"
                 hide-details="auto"
                 :error="form.errors.has(`${formKey}.IdColegio`)"
                 :error-messages="form.errors.get(`${formKey}.IdColegio`)"
-                disabled
-            ></v-text-field>
+            ></v-select>
         </v-col>
         <!-- IdTipoSexo -->
         <v-col cols="12" sm="6">

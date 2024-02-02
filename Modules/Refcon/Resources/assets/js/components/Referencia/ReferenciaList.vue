@@ -64,6 +64,11 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
+
+                    <v-btn @click="enviar(item.IdReferencia)"  color="orange" dark icon small>
+                        <v-icon small>mdi-send</v-icon>
+                    </v-btn>
+
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -125,7 +130,7 @@ export default {
                 { text: 'Establecimiento', value: 'EstabDestino' },
                 { text: 'Servicio', value: 'DescServicioDestino' },
                 { text: 'Especialidad', value: 'Especialidad' },
-                { text: '', value: 'actions', width: 80, align: 'center' },
+                { text: '', value: 'actions', width: 160, align: 'center' },
             ],
 
             form: new Form({
@@ -187,6 +192,18 @@ export default {
                 this.items.splice(foundIndex, 1, item)
             }
         },
+
+        async enviar(IdReferencia) {
+            try {
+                this.sending = false
+                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/enviar`)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al enviar la referencia')
+            } finally {
+                this.sending = false
+            }
+        }
     }
 }
 </script>

@@ -92,6 +92,11 @@ class Referencia extends ModelBase {
         return $this->belongsToMany(CatalogoServicio::class, ReferenciaProcedimiento::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'Codigo');
     }
 
+    public function tiposTransporte()
+    {
+        return $this->belongsToMany(TipoTransporte::class, ReferenciaTransporte::class, 'IdReferencia', 'IdTipoTransporte', 'IdReferencia', 'IdTipoTransporte');
+    }
+
     public function responsables()
     {
         return $this->hasMany(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia');
@@ -207,7 +212,7 @@ class Referencia extends ModelBase {
             'apelmatrefiere' => $this->ResponsableReferencia->ApellidoMaterno,
             'apelpatrefiere' => $this->ResponsableReferencia->ApellidoPaterno,
             'fechanacrefiere' => $this->ResponsableReferencia->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
-            'idcolegioref' => $this->ResponsableReferencia->IdColegio,
+            'idcolegioref' => $this->ResponsableReferencia->IdColegio? $fillZero($this->ResponsableReferencia->IdColegio, 2): '00',
             'idprofesionref' => $this->ResponsableReferencia->IdProfesion,
             'idsexorefiere' => $this->ResponsableReferencia->TipoSexo->Codigo,
             'idtipodocref' => $this->ResponsableReferencia->IdTipoDocumento,
@@ -216,15 +221,15 @@ class Referencia extends ModelBase {
         ];
 
         $data['persona_establecimiento'] = [
-            'apelmatacomp' => $this->ResponsableEstab->ApellidoMaterno,
-            'apelpatacomp' => $this->ResponsableEstab->ApellidoPaterno,
-            'fechanacacomp' => $this->ResponsableEstab->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
-            'idcolegioacomp' => $this->ResponsableEstab->IdColegio,
-            'idprofesionacomp' => $this->ResponsableEstab->IdProfesion,
-            'idsexoacomp' => $this->ResponsableEstab->TipoSexo->Codigo,
-            'idtipodocacmop' => $this->ResponsableEstab->IdTipoDocumento,
-            'nombperacomp' => $this->ResponsableEstab->Nombres,
-            'numdocacomp' => $this->ResponsableEstab->NroDocumento,
+            'apelmata' => $this->ResponsableEstab->ApellidoMaterno,
+            'apelpata' => $this->ResponsableEstab->ApellidoPaterno,
+            'fechanac' => $this->ResponsableEstab->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'idcolegio' => $this->ResponsableEstab->IdColegio? $fillZero($this->ResponsableEstab->IdColegio, 2): '00',
+            'idprofesion' => $this->ResponsableEstab->IdProfesion,
+            'idsexo' => $this->ResponsableEstab->TipoSexo->Codigo,
+            'idtipodoc' => $this->ResponsableEstab->IdTipoDocumento,
+            'nombper' => $this->ResponsableEstab->Nombres,
+            'numdoc' => $this->ResponsableEstab->NroDocumento,
         ];
 
         $data['persona_acompana'] = [
@@ -274,11 +279,13 @@ class Referencia extends ModelBase {
             ];
         })->toArray();
 
-        $data['cpt'] = $this->ReferenciaProcedimientos->map(function($detalle, $key){
+        $data['cpt'] = $this->ReferenciaProcedimientos->mapWithKeys(function($detalle, $key){
             return [
                 'cpt_'.($key+1) => $detalle->Codigo,
             ];
         })->toArray();
+
+        $idTipoTransporte = $this->TiposTransporte->pluck('IdTipoTransporte')->toArray()[0]?? null;
 
         $data['datos_referencia'] = [
             'codEspecialidad' => $this->Especialidad->Codigo,
@@ -290,9 +297,9 @@ class Referencia extends ModelBase {
             'idCarteraServicio' => null,
             'idEnvio' => $this->TipoEnvio->Codigo,
             'idTipoAtencion' => $this->TipoAtencion->Codigo,
-            'idTipoTransporte' => $this->Transportes->toArray(),
-            'idestabDestino' => $fillZero($this->EstabDestino->Codigo),
-            'idestabOrigen' => $fillZero($this->EstabOrigen->Codigo),
+            'idTipoTransporte' => $idTipoTransporte,
+            'idestabDestino' => fill($this->EstabDestino->Codigo, '0', 6),
+            'idestabOrigen' => fill($this->EstabOrigen->Codigo, '0', 6),
             'idupsOrigen' => $this->IdServicioOrigen,
             'idupsdestino' => $this->IdServicioDestino,
             'notasobs' => $this->Notas,
@@ -301,6 +308,8 @@ class Referencia extends ModelBase {
                 'obsmotivoref' => $this->MotivoReferencia->Descripcion,
             ],
         ];
+        
+        // dd($data['datos_referencia']);
 
         return $data;
     }
@@ -336,8 +345,14 @@ class Referencia extends ModelBase {
         $this->saveResponsable($request->ResponsableReferencia, ReferenciaResponsable::TIPO_REFERENCIA);
         $this->saveResponsable($request->ResponsableEstab, ReferenciaResponsable::TIPO_ESTABL);
         $this->saveResponsable($request->ResponsableAcompania, ReferenciaResponsable::TIPO_ACOMPANIA);
+        $this->saveTransportes($request->Transportes);
 
         return $this;
+    }
+
+    public function saveTransportes($data)
+    {
+        $this->TiposTransporte()->sync($data);
     }
 
     public function saveCita($data)
@@ -427,7 +442,6 @@ class Referencia extends ModelBase {
 
     public function saveResponsable($data, $tipo)
     {
-        
         if($data['NroDocumento']) {
             $x = ReferenciaResponsable::updateOrCreate([
                 'IdReferencia' => $this->IdReferencia,

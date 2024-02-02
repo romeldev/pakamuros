@@ -3,7 +3,7 @@
 namespace App\Services;
 use Illuminate\Support\Facades\Http;
 
-class ServicioRefon
+class ServicioRefcon
 {
 	protected $ipClient;
 
@@ -28,6 +28,17 @@ class ServicioRefon
 			'username' => $this->username,
 			'Content-Type' => 'application/json',
 		])->{$method}($url, $params);
+	}
+
+	public function generaReferencia($data)
+	{
+		$slug = 'refcon/integracion/v1.0/referencia/saveReferencia';
+
+		$url = $this->urlIntegra.'/'.$slug;
+
+		$result = $this->http('post', $url, $data);
+
+		dd($result->status(), $result->json());
 	}
 
 	public function getError($context, $codigo)
