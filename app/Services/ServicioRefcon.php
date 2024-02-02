@@ -38,7 +38,18 @@ class ServicioRefcon
 
 		$result = $this->http('post', $url, $data);
 
-		dd($result->status(), $result->json());
+		$result = [
+			"respuesta" => [
+			  "codRespuesta" => "0000",
+			  "mensajeRespuesta" => "Registro satisfactorio"
+			],
+			"idReferencia" => "1364237",
+			"nro_referencia" => "002125-0000"
+		];
+
+		dd($result);
+
+		// dd($result->status(), $result->json());
 	}
 
 	public function getError($context, $codigo)
