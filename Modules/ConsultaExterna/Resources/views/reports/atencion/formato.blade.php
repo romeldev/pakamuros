@@ -77,6 +77,10 @@
             <span>{!! nl2br(e($consulta->CitaMotivoJson->TiempoEnfermedad ?? '')) !!}</span><br>
             <span><strong>Motivo de la consulta:</strong>
                 {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span><br>
+            {{-- @if ($atencion->paciente->IdTipoSexo == 2)
+                <span><strong>Motivo de la consulta:</strong>
+                    {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span><br>
+            @endif --}}
             <span><strong>Sintomas y signos principales:</strong>
                 {!! nl2br(e(optional($consulta->CitaMotivoJson)->Relato)) !!}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>

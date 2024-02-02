@@ -48,7 +48,7 @@ class ConsultaResource extends JsonResource
                 'AlturaUterina' => $this->AlturaUterina,
                 'IdCondicionMaterna' => $this->idCondicionMaterna,
                 'FechaParto' => $this->FechaParto ? $this->FechaParto->format('Y-m-d') : null,
-                'FechaProbableParto' => $this->FechaProbableParto ? $this->FechaParto->format('Y-m-d') : null,
+                'FechaProbableParto' => $this->FechaProbableParto ? $this->FechaProbableParto->format('Y-m-d') : null,
                 'EdadGestacionalSemanas' => $this->EdadGestacionalSemanas,
                 'EdadGestacionalDias' => $this->EdadGestacionalDias,
             ]
