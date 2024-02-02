@@ -43,6 +43,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Atencion extends ModelSIGH
 {
@@ -717,6 +718,11 @@ class Atencion extends ModelSIGH
     public function files(): HasMany
     {
         return $this->hasMany(AtencionFile::class, 'IdCuenta', 'IdCuentaAtencion');
+    }
+
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
     }
 
     public function getTieneAltaAttribute()
