@@ -660,7 +660,7 @@ class Fua extends ModelSISPRO {
         return $detalles;
     }
 
-    public function getTrama($periodoProd, $mesProd)
+    public function getTramaDeprecated($periodoProd, $mesProd)
     {
         $codigoUdr = parametro(305);
 
@@ -723,6 +723,7 @@ class Fua extends ModelSISPRO {
         // 15. Componente del asegurado
         $trama->setValue(15, 1); //TODO
 
+        // dd($this->sisFiliacion->toArray());
         // 16. DISA del formato del asegurado SIS
         $trama->setValue(16, $this->sisFiliacion->AfiliacionDisa);
 

@@ -17,10 +17,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $tipoEmpleado = new TipoEmpleado();
-        $tipoEmpleado = TipoEmpleado::first();
+        $fua = Fua::find(31904);
 
-        dd($tipoEmpleado->Nombre);
+        dd($fua->trama);
     }
 
     public function migrarUps()
