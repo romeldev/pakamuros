@@ -47,10 +47,10 @@
         <span>{{ $solicitudProcedimiento->Observacion }}</span>
     </div>
 
+    <br><br><br><br><br><br>
+    
     <hr class="line">
     <div class="text-italic text-right">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
-
-    <br> <br>
     <div class="text-center">
         <b>Conserve su TIKET-CENTRAL</b>
     </div>
