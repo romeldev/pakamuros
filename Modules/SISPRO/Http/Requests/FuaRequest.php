@@ -91,6 +91,9 @@ class FuaRequest extends FormRequest
             'Responsable.EsEgresado' => 'nullable|in:0,1',
             'Responsable.Rne' => 'nullable|digits_between:4,8',
 
+            'Smis' => 'nullable|array|min:1',
+            'Smis.*.Codigo' => 'required',
+            'Smis.*.Resultado' => 'required',
         ];
 
         if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){

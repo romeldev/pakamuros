@@ -105,7 +105,7 @@ class FuaController extends Controller
             'FuaInsumos.Producto',
             'FuaProcedimientos.Producto',
             'FuaDiagnosticos.Diagnostico',
-            'FuaSmis',
+            'FuaSmis.Preventivo',
             'FuaObservaciones.Usuario',
         ]);
 
