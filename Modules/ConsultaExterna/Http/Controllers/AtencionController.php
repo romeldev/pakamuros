@@ -17,6 +17,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Rol;
+use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
@@ -196,7 +197,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveConsulta(Request $request, Atencion $atencion)
+    public function saveConsulta(ConsultaSaveRequest $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();
         try {
