@@ -171,16 +171,16 @@ class CommonController extends Controller
         };
 
         $data['especialidades'] = Especialidad::whereHas('programacionesMedicas', $prograCallback)
-        ->with(['Medicos'])
-        ->orderBy('Nombre', 'ASC')
-        ->get(['IdEspecialidad', 'Nombre'])
-        ->transform(function ($especialidad) {
-            return [
-                'value' => $especialidad->IdEspecialidad,
-                'text' => $especialidad->Nombre,
-                'IdMedicos' => $especialidad->Medicos->pluck('IdMedico')->unique()->toArray(),
-            ];
-        });
+            ->with(['Medicos'])
+            ->orderBy('Nombre', 'ASC')
+            ->get(['IdEspecialidad', 'Nombre'])
+            ->transform(function ($especialidad) {
+                return [
+                    'value' => $especialidad->IdEspecialidad,
+                    'text' => $especialidad->Nombre,
+                    'IdMedicos' => $especialidad->Medicos->pluck('IdMedico')->unique()->toArray(),
+                ];
+            });
 
         $data['servicios'] = Servicio::whereHas('Programaciones', $prograCallback)
             ->with(['Programaciones' => $prograCallback])
@@ -248,6 +248,8 @@ class CommonController extends Controller
     public function getProgramaciones($request)
     {
         // ini_set('memory_limit', '-1');
+        //check if $request->IdMedico is array
+        $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
 
         $programaciones = ProgramacionMedica::query()
             ->with(['Servicio'])
@@ -256,7 +258,7 @@ class CommonController extends Controller
                     $q->where('IdEstado', '<>', 9);
                 });
             }])
-            ->where('IdMedico', $request->IdMedico)
+            ->whereIn('IdMedico', $IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
             ->get();

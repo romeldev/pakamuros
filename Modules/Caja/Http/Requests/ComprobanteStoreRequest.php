@@ -74,6 +74,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "idTipoFinanciamiento"  => "required",
             "detalles"              => "array",
             "detalles.*.Total"      => "required|gt:0",
+            "detalles.*.Cantidad"   => "required|gt:0",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"  => "required",
             "nro_doc_receptor"      => $ruleDocRecep,

@@ -1,19 +1,29 @@
 <template>
     <v-dialog v-model="dialog" width="80%">
         <v-card>
-            <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar"></PDFViewer>
-            <v-fab-transition>
-                <v-btn color="error" fab small dark bottom right absolute style="margin-bottom: 30px; margin-right: 10px"
-                    @click="closeForm()">
-                    <v-icon>mdi-close</v-icon>
+            <v-card-text>
+                <v-btn elevation="0" small @click="closeForm()" :disabled="saving" color="error" title="Cerrar" fab absolute
+                    right top style="margin-top: 1.5rem; z-index: 10000;">
+                    <v-icon color="white">mdi-close</v-icon>
                 </v-btn>
-            </v-fab-transition>
+                <PDFViewer :url="url" :secondaryToolbar="secondaryToolbar" height="100rem"></PDFViewer>
+                <!-- <v-fab-transition>
+                    <v-btn color="error" fab small dark top right absolute
+                        style="margin-top: 30px; margin-right: 10px" @click="closeForm()">
+                        <v-icon>mdi-close</v-icon>
+                    </v-btn>
+                </v-fab-transition> -->
+            </v-card-text>
         </v-card>
     </v-dialog>
 </template>
 <script>
 export default {
     props: {
+        height: {
+            type: String,
+            default: "100rem",
+        },
         secondaryToolbar: {
             type: Boolean,
             default: false,
