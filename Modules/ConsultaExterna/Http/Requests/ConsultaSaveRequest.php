@@ -32,4 +32,14 @@ class ConsultaSaveRequest extends FormRequest
             'Gestante.EdadGestacionalDias' => 'nullable|integer|gt:0',
         ];
     }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $EdadGestacionalDias = $this->input('Gestante.EdadGestacionalDias');
+            if ($EdadGestacionalDias && $EdadGestacionalDias > 6) {
+                $validator->errors()->add('Gestante.EdadGestacionalDias', 'Pasado 6 días se debe ingresar en semanas');
+            }
+        });
+    }
 }
