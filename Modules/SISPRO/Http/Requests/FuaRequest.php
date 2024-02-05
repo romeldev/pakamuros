@@ -91,10 +91,17 @@ class FuaRequest extends FormRequest
             'Responsable.EsEgresado' => 'nullable|in:0,1',
             'Responsable.Rne' => 'nullable|digits_between:4,8',
 
-            'Smis' => 'nullable|array|min:1',
-            'Smis.*.Codigo' => 'required',
-            'Smis.*.Resultado' => 'required',
+            // 'Smis' => 'nullable|array|min:0',
+            // 'Smis.*.Codigo' => 'required',
+            // 'Smis.*.Resultado' => 'required',
         ];
+
+        if(isset($this->Smis[0])){
+            $rules['Smis'] = 'required|array|min:1';
+            $rules['Smis.*.Codigo'] = 'required';
+            $rules['Smis.*.CodigoDx'] = "required";
+        }
+
 
         if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
             $rules['CodigoUps'] = 'required';
