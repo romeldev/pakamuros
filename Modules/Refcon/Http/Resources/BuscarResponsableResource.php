@@ -24,9 +24,9 @@ class BuscarResponsableResource extends JsonResource
             'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d') : null,
 
-            'IdProfesion' => null,
-            'IdColegio' => null,
-            'DescColegio' => null,
+            'IdProfesion' => $this->Medico->Especialidad->IdEspecialidadRefcon,
+            'IdColegio' => $this->Medico->Colegio->IdColegio,
+            'DescColegio' => $this->Medico->Colegio->Descripcion,
         ];
     }
 }

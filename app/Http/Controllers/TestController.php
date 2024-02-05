@@ -11,6 +11,7 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\Empleado;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Refcon\Models\CatalogoDiagnostico;
@@ -23,16 +24,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // dd(CatalogoServicio::first()->toArray(), CatalogoMedicamento::first()->toArray(), CatalogoDiagnostico::first()->toArray());
+        $empleado = Empleado::where('DNI', '44477551')->first();
 
-        $referencia = Referencia::with(['Diagnosticos'])->first();
+        dd($empleado->Medico->toArray(), $empleado->Medico->Colegio);
 
-        dd($url);
-
-        return response()->json([
-            'host' => $host,
-            'ip' => $ip,
-        ]);
     }
 
     public function migrarUps()

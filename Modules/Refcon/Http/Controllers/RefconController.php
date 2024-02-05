@@ -2,9 +2,8 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
-use App\Services\ServicioRefon;
+use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Routing\Controller;
@@ -16,6 +15,7 @@ use Modules\Refcon\Http\Resources\BuscarDiagnosticoResource;
 use Modules\Refcon\Http\Resources\BuscarMedicamentoResource;
 use Modules\Refcon\Http\Resources\BuscarProcedimientoResource;
 use Illuminate\Support\Facades\Validator;
+use Modules\Common\Models\Empleado;
 use Modules\Refcon\Http\Resources\BuscarResponsableResource;
 
 class RefconController extends Controller
@@ -69,7 +69,7 @@ class RefconController extends Controller
 
     public function buscarDiagnosticoCiex($ciex)
     {
-        $servicioRefcon = new ServicioRefon();
+        $servicioRefcon = new ServicioRefcon();
         $res = $servicioRefcon->fetchInterop(
             'get', 'refcon-interoperabilidad/v1.0/listadoCiex',
             ['idCiex' => $ciex]

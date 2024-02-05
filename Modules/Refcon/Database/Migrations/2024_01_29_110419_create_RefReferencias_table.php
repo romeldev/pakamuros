@@ -33,7 +33,13 @@ class CreateRefReferenciasTable extends Migration
             $table->text('DescServicioDestino')->nullable();
 
             $table->string('Estado')->nullable();
-            $table->json('Envio')->nullable();
+            $table->foreignId('IdEstabOrigen')->nullable();
+            $table->json('ResEnvio')->nullable();
+            $table->json('ResConsulta')->nullable();
+
+            $table->datetime('FechaEnvio')->nullable();
+            $table->datetime('FechaConsulta')->nullable();
+
         });
     }
 

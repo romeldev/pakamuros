@@ -22,6 +22,8 @@
                 :error-messages="form.errors.get(`${formKey}.NroDocumento`)"
                 append-icon="mdi-magnify"
                 @click:append="buscarResponsable()"
+                :loading="searching"
+                :disabled="searching"
             ></v-text-field>
         </v-col>
         <!-- _fullname -->

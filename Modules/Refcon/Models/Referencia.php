@@ -31,7 +31,12 @@ class Referencia extends ModelBase {
         'Notas',
         'DescServicioOrigen',
         'DescServicioDestino',
-        'Envio',
+        'Estado',
+        'IdReferenciaRefcon',
+        'ResEnvio',
+        'ResConsulta',
+        'FechaEnvio',
+        'FechaConsulta',
     ];
 
     protected $casts = [
@@ -47,7 +52,11 @@ class Referencia extends ModelBase {
         'IdEspecialidad' => 'integer',
         'IdCondicionPaciente' => 'integer',
         'IdMotivoReferencia' => 'integer',
-        'Envio' => 'array',
+        'ResEnvio' => 'array',
+        'ResConsulta' => 'array',
+        'IdReferenciaRefcon' => 'integer',
+        'FechaEnvio' => 'datetime',
+        'FechaConsulta' => 'datetime',
     ];
 
     public function cita()
@@ -192,7 +201,6 @@ class Referencia extends ModelBase {
             return str_pad($value, $length, "0", STR_PAD_LEFT);
         };
 
-
         $data['paciente'] = [
             'apelmatpac' =>  $this->Paciente->ApellidoMaterno,
             'apelpatpac' =>  $this->Paciente->ApellidoPaterno,
@@ -279,7 +287,7 @@ class Referencia extends ModelBase {
             ];
         })->toArray();
 
-        $data['cpt'] = $this->ReferenciaProcedimientos->mapWithKeys(function($detalle, $key){
+        $data['cpt'] = (object) $this->ReferenciaProcedimientos->mapWithKeys(function($detalle, $key){
             return [
                 'cpt_'.($key+1) => $detalle->Codigo,
             ];

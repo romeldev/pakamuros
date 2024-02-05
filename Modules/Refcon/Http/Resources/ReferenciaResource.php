@@ -19,6 +19,8 @@ class ReferenciaResource extends JsonResource
     {
         return [
             'IdReferencia' => $this->IdReferencia,
+            'Numero' => $this->Numero,
+            'IdEstado' => $this->IdEstado,
             'IdEstabOrigen' => $this->IdEstabOrigen,
             'IdEstabDestino' => $this->IdEstabDestino,
             'IdServicioOrigen' => $this->IdServicioOrigen,
@@ -34,12 +36,16 @@ class ReferenciaResource extends JsonResource
             'DescServicioOrigen' => $this->DescServicioOrigen,
             'DescServicioDestino' => $this->DescServicioDestino,
 
+            'EstabOrigen' => $this->EstabOrigen->Nombre,
             'EstabDestino' => $this->EstabDestino->Nombre,
             'Especialidad' => $this->Especialidad->Descripcion,
 
             'Paciente' => $this->Paciente->ApellidosNombres,
             'IdEstado' => $this->IdEstado,
             'Estado' => $this->EstadoReferencia,
+            'ResEnvio' => $this->ResEnvio,
+            'ResConsulta' => $this->ResConsulta,
+            'IdReferenciaRefcon' => $this->IdReferenciaRefcon,
         ];
     }
 }

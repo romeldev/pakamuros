@@ -52,20 +52,22 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.Financiamiento`]="{ item }" >
-                    {{ item.Precios.length? 'SI': 'NO' }}
-                </template>
-                <template v-slot:[`item.Precio`]="{ item }" >
-                    {{ item.Precios.find(x => x.IdTipoFinanciamiento==form.IdTipoFinanciamiento)?.PrecioUnitario || '' }}
-                </template>
-                <template v-slot:[`item.EsActivo`]="{ item }" >
-                    <v-icon small color="success" v-if="item.EsActivo">mdi-check</v-icon>
-                    <v-icon small color="error" v-else>mdi-check</v-icon>
+                <template v-slot:[`item.Estado`]="{ item }" >
+                    <v-chip x-small :color="item.Estado.Color">{{ item.Estado.Descripcion }}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
+                    
+                    <v-btn @click="consultar(item.IdReferencia)" color="info" dark icon small
+                        :loading="querying.includes(item.IdReferencia)"
+                        v-if="item.IdReferenciaRefcon"
+                    >
+                        <v-icon small>mdi-reload</v-icon>
+                    </v-btn>
 
-                    <v-btn @click="enviar(item.IdReferencia)"  color="orange" dark icon small>
+                    <v-btn @click="enviar(item.IdReferencia)" color="orange" dark icon small
+                        :loading="sending.includes(item.IdReferencia)"
+                    >
                         <v-icon small>mdi-send</v-icon>
                     </v-btn>
 
@@ -124,13 +126,16 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'Codigo', value: 'Codigo' },
+                { text: 'ID', value: 'IdReferencia' },
                 { text: 'Fecha', value: 'FechaHora' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Establecimiento', value: 'EstabDestino' },
+                { text: 'E.Origen', value: 'EstabOrigen' },
+                { text: 'E.Destino', value: 'EstabDestino' },
                 { text: 'Servicio', value: 'DescServicioDestino' },
                 { text: 'Especialidad', value: 'Especialidad' },
-                { text: '', value: 'actions', width: 160, align: 'center' },
+                { text: 'Estado', value: 'Estado', width: 100, align: 'center'  },
+                { text: 'Numero', value: 'Numero' },
+                { text: '', value: 'actions', width: 160, align: 'right' },
             ],
 
             form: new Form({
@@ -150,6 +155,9 @@ export default {
                 { text: 'N° Historia', value: 'NroDocumento' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
             ],
+
+            sending: [],
+            querying: [],
         }
     },
 
@@ -195,13 +203,41 @@ export default {
 
         async enviar(IdReferencia) {
             try {
-                this.sending = false
+                this.sending.push(IdReferencia)
+
                 const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/enviar`)
+
+                if(data.success) {
+                    this.$toast('success', data.message)
+                    const index = this.items.find(x => x.IdReferencia == data.referencia.IdReferencia)
+                    this.items.splice(index, 1, data.referencia)
+                }else {
+                    this.$toast('error', data.message)
+                }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al enviar la referencia')
             } finally {
-                this.sending = false
+                this.sending = this.sending.filter(x => x != IdReferencia)
+            }
+        },
+
+        async consultar(IdReferencia) {
+            try {
+                this.querying.push(IdReferencia)
+                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/consultar`)
+                if(data.success) {
+                    this.$toast('success', data.message)
+                    const index = this.items.find(x => x.IdReferencia == data.referencia.IdReferencia)
+                    this.items.splice(index, 1, data.referencia)
+                }else {
+                    this.$toast('error', data.message)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al consultar la referencia')
+            } finally {
+                this.querying = this.querying.filter(x => x != IdReferencia)
             }
         }
     }

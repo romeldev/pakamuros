@@ -19,6 +19,7 @@ class ReferenciaController extends Controller
     {
         $data = Referencia::query()
             ->with([
+                'EstabOrigen',
                 'EstabDestino',
                 'Especialidad',
                 'Paciente',
@@ -114,10 +115,46 @@ class ReferenciaController extends Controller
     {
         $servicioRefcon = new ServicioRefcon();
         $res = $servicioRefcon->generaReferencia($referencia->trama);
+
+        if($res['success']){
+            $data = $res['data'];
+            $referencia->Numero = $data['nro_referencia'];
+            $referencia->IdReferenciaRefcon = $data['idReferencia'];
+            $referencia->ResEnvio = $res;
+            $referencia->FechaEnvio = now();
+            $referencia->save();
+        }
+
+        $res['referencia'] = new ReferenciaResource($referencia);
+
+        return response()->json($res);
+    }
+
+    public function consultar(Referencia $referencia)
+    {
+        $servicioRefcon = new ServicioRefcon();
+      
+        $res = $servicioRefcon->consultaReferencia(
+            $referencia->EstabDestino->Codigo,
+            $referencia->Paciente->IdTipoDocumento,
+            $referencia->Paciente->NroDocumento,
+        );
+
+        if($res['success']){
+            $data = $res['data'];
+            $referencia->IdEstado = (int) $data['codigoEstado'];
+            $referencia->ResConsulta = $res;
+            $referencia->FechaConsulta = now();
+            $referencia->save();
+        }
+
+        $res['referencia'] = new ReferenciaResource($referencia);
+
+        return response()->json($res);
     }
 
 
-    public function consultar(Request $request)
+    public function consultarManual(Request $request)
     {
         $api = "https://dservicios.minsa.gob.pe/mcs-sihce-refcon/refcon/integracion/v1.0/referencia/";
 

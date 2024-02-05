@@ -288,13 +288,10 @@ export default {
         }
     },
 
-    mounted() {
-        console.log('CodigoEstablecimiento', this.CodigoEstablecimiento)
-    },
-
     computed: {
         ...mapState({
             CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
+            IdEstablecimiento: state => state.system.config.IdEstablecimiento,
         })
     },
 
@@ -307,10 +304,12 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action==='create'){
-                this.form.IdEstabOrigen = this.CodigoEstablecimiento
+                this.form.IdEstabOrigen = this.IdEstablecimiento
                 this.form.FechaHora = this.$moment().format('YYYY-MM-DD HH:mm')
             }else {
+                this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${item.IdReferencia}`)
+                this.loading = false
                 this.form.fill(data.data)
             }
         },

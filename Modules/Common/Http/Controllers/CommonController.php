@@ -91,6 +91,8 @@ use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 use Modules\Programacion\Models\Consultorio;
+use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
+use Modules\Refcon\Models\Profesion as ProfesionRefcon;
 use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
@@ -112,6 +114,7 @@ class CommonController extends Controller
     private function getMetaCatalogoEspecialidadForm(Request $request)
     {
         $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();
+        $data['especialidadesRefcon'] = ProfesionRefcon::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
