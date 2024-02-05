@@ -90,6 +90,7 @@ use Modules\Common\Models\Ups;
 use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
+use Modules\Maestro\Models\TipoSexo as TipoSexoMaestro;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
 use Modules\Refcon\Models\Profesion as ProfesionRefcon;
@@ -299,6 +300,7 @@ class CommonController extends Controller
         $meta['tiposEmpleados'] = TipoEmpleado::displaySelect();
         $meta['hisColegios'] = HisColegio::displaySelect();
         $meta['tiposDestacados'] = TipoDestacado::displaySelect();
+        $meta['tiposSexo'] = TipoSexoMaestro::displaySelect();
 
         $meta['areas'] = EmpleadoLugarTrabajo::areas();
         $meta['roles'] = Rol::orderBy('Nombre')->displaySelect();

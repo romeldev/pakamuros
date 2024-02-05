@@ -15,6 +15,11 @@ class Calificacion extends Model
         "estado"
     ];
 
+    const PENDIENTE = 1;
+    const APTO = 2;
+    const NO_APTO_TEMPORAL = 3;
+    const NO_APTO_PERMANENTE = 4;
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

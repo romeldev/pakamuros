@@ -9,6 +9,7 @@ use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use Modules\Maestro\Models\TipoSexo;
 
 class Empleado extends ModelSIGH
 {
@@ -55,6 +56,7 @@ class Empleado extends ModelSIGH
 
         'Imagen',
         'Firma',
+        'IdTipoSexo',
     ];
 
     protected $casts = [
@@ -78,6 +80,8 @@ class Empleado extends ModelSIGH
         'sexo' => 'integer',
         'AccesoCE' => 'integer',
         'idArea' => 'integer',
+
+        'IdTipoSexo' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -149,6 +153,11 @@ class Empleado extends ModelSIGH
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
     }
 
+    public function tipoSexo()
+    {
+        return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
     public function syncImage()
     {
 
@@ -193,6 +202,7 @@ class Empleado extends ModelSIGH
         $this->esActivo = $request->EsActivo;
         $this->Firma = $request->Firma;
         $this->Imagen = $request->Imagen;
+        $this->IdTipoSexo = $request->IdTipoSexo;
 
         // Configurar password
         if($isNew){

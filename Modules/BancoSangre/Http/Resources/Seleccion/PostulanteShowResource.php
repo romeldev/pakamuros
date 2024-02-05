@@ -51,6 +51,12 @@ class PostulanteShowResource extends JsonResource
                     "MotivoDiferido"        => $item->motivo_diferido,
                 ];
             }),
+            'Info'                      => [
+                'DiasHabilitacion'      => $this->DiasHabilitacion,
+                'FechaUltimaDonacion'   => $this->UltimaSolicitudApta ? $this->UltimaSolicitudApta->fechaSolicitud->format('Y-m-d') : null,
+                'FechaHabilitacion'     => optional($this->ultimaSolicitud)->precalificacionDetalle ? optional($this->ultimaSolicitud)->precalificacionDetalle->fecha_habilitacion : null,
+                'NoAptoPerm'            => $this->solicitudNoAptaPermanente ? true : false,
+            ]
         ];
     }
 }
