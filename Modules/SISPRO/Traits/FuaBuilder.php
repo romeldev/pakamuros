@@ -80,7 +80,15 @@ trait FuaBuilder
         $this->IdEdad = $this->Atencion->IdTipoEdad;
         $this->Edad = $this->Atencion->Edad;
         $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
-        $this->FechaParto = null;
+
+        if($this->IdCondicionMaterna == 1) { //Gestante
+            $this->FechaParto = $this->Atencion->FechaProbableParto? $this->Atencion->FechaProbableParto->format('Y-m-d'): null;
+        }else if($this->IdCondicionMaterna == 2) { //Puerpera
+            $this->FechaParto = $this->Atencion->FechaParto? $this->Atencion->FechaParto->format('Y-m-d'): null;
+        }else { //Ninguna
+            $this->FechaParto = null;
+        }
+
         $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
         $this->FechaFallecimiento = null;
         $this->AfiliacionDisa = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionDisa;
