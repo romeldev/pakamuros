@@ -660,7 +660,7 @@ class Fua extends ModelSISPRO {
         return $detalles;
     }
 
-    public function getTramaDeprecated($periodoProd, $mesProd)
+    public function getTrama($periodoProd, $mesProd)
     {
         $codigoUdr = parametro(305);
 
