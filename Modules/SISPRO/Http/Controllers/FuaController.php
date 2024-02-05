@@ -105,7 +105,7 @@ class FuaController extends Controller
             'FuaInsumos.Producto',
             'FuaProcedimientos.Producto',
             'FuaDiagnosticos.Diagnostico',
-            'FuaSmis',
+            'FuaSmis.Preventivo',
             'FuaObservaciones.Usuario',
         ]);
 
@@ -150,6 +150,8 @@ class FuaController extends Controller
 
     public function pdf(Fua $fua)
     {
+        $fua->load('FuaSmis.Preventivo');
+
         $view = view('sispro::fua.index', compact('fua'))->render();
 
         if(request()->format=='html'){

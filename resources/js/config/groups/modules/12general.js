@@ -22,7 +22,7 @@ export default {
             icon: "mdi-table",
             title: "Catalogo de Servicios",
             to: { name: "general.catalogo-servicios" },
-            clave: "FacturacionCatalogoServicios",
+            clave: "Servicios",
         },
 
         // General
@@ -78,6 +78,26 @@ export default {
             icon: "img-comando",
             title: "Tareas Programadas",
             to: { name: "general.tareas-programadas" },
+            clave:"Sistema",
+        },
+
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Profesiones",
+            to: { name: "general.catalogo-profesiones" },
+            clave:"CatalogoProfesiones",
+        },
+        {
+            icon: "mdi-table",
+            title: "Catalogo de Especialidades",
+            to: { name: "general.catalogo-especialidades" },
+            clave:"CatalogoEspecialidades",
+        },
+        {
+            icon: "mdi-table",
+            title: "Tipos de Empleados",
+            to: { name: "general.tipos-empleados" },
+            clave:"TiposEmpleado",
         },
     ],
 };

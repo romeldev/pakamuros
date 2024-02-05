@@ -64,7 +64,7 @@ class CommonController extends Controller
         $data['mServicios'] = Servicio::displaySelect();
 
         $data['tiposPersonal'] = TipoPersonal::displaySelect();
-        $data['especialidades'] = Especialidad::displaySelect();
+        $data['especialidades'] = Especialidad::orderBy('Descripcion')->displaySelect();
 
         $data['estadosFua'] = EstadoFua::displaySelect();
 

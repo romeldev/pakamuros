@@ -40,4 +40,14 @@ class TipoServicio extends Model
             ];
         });
     }
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdTipoServicio,
+                'text'  => $item->Descripcion
+            ];
+        });
+    }
 }

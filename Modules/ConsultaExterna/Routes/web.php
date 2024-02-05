@@ -83,4 +83,6 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('admisiones', 'AdmisionController')->only(['store', 'update', 'show', 'destroy'])
         ->parameters(['admisiones' => 'admision']);
+
+    Route::get('admisiones/paciente/{paciente}/historial', 'AdmisionController@pacienteHistorial');
 });

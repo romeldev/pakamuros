@@ -535,11 +535,19 @@ class Fua extends ModelSISPRO {
         $this->FuaResponsable->NumeroDocumento = $data['NumeroDocumento'];
         $this->FuaResponsable->IdTipoPersonal = $data['IdTipoPersonal'];
         $this->FuaResponsable->IdEspecialidad = $data['IdEspecialidad'];
-        $this->FuaResponsable->EsEgresado = $data['EsEgresado'];
+
+
+        if($this->FuaResponsable->IdEspecialidad){
+            $this->FuaResponsable->Rne = $data['Rne'];
+            $this->FuaResponsable->EsEgresado = $data['Rne']? FuaResponsable::NO_EGRESADO: FuaResponsable::EGRESADO;
+        }else{
+            $this->FuaResponsable->Rne = null;
+            $this->FuaResponsable->EsEgresado = FuaResponsable::NO_EGRESADO;
+        }
+        
         $this->FuaResponsable->Colegiatura = $data['Colegiatura'];
-        $this->FuaResponsable->Rne = $data['Rne'];
         $this->FuaResponsable->save();
-        // dd('FuaResponsable', $this->FuaResponsable->load('Empleado')->toArray());
+        // dd('FuaResponsable', $this->FuaResponsable->toArray());
         return $this->FuaResponsable;
     }
 
@@ -652,7 +660,7 @@ class Fua extends ModelSISPRO {
         return $detalles;
     }
 
-    public function getTrama($periodoProd, $mesProd)
+    public function getTramaDeprecated($periodoProd, $mesProd)
     {
         $codigoUdr = parametro(305);
 
@@ -715,6 +723,7 @@ class Fua extends ModelSISPRO {
         // 15. Componente del asegurado
         $trama->setValue(15, 1); //TODO
 
+        // dd($this->sisFiliacion->toArray());
         // 16. DISA del formato del asegurado SIS
         $trama->setValue(16, $this->sisFiliacion->AfiliacionDisa);
 

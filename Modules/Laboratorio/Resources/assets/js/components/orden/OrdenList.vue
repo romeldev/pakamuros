@@ -154,7 +154,6 @@ export default {
     data: () => ({
         title: "ORDENES-LAB",
         icon: "gif-jeringuilla",
-        permissions: "Ventas",
         apiUrl: "/lab/orden",
         showModalEditarExamenes: false,
         showFormPersonaRecoge: false,

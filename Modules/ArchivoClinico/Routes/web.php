@@ -40,4 +40,8 @@ Route::prefix('archivoclinico')->group(function () {
     Route::get('movimiento-generico','MovimientoHCController@movimientoGenerico');
     Route::get('hc-last','MovimientoHCController@hcLast');
     Route::post('empleado-busq','MovimientoHCController@listEmpleadoFilter');
+
+    Route::apiResource('archivero-hc','ArchiveroHCController');
+    Route::get('archivero-servicio','ArchiveroHCController@archiveroServiciosPaginate');
+    Route::get('servicios','ArchiveroHCController@archiveroServicios');
 });

@@ -13,7 +13,7 @@
             <td colspan="5" class="title text-center"> <strong>FORMATO DE SELECCIÓN DEL POSTULANTE </strong></td>
         </tr>
         <tr>
-            <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->FullName }}</td>
+            <td colspan="5">PACIENTE: {{ needle($solicitud->paciente)->ApellidosNombres }}</td>
         </tr>
         <tr>
             <td rowspan="3" width="10%">
@@ -29,7 +29,7 @@
             <td>
                 {{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}
             </td>
-            <td rowspan="2">
+            <td>
                 HEMATOCRITO: {{ $examPreDon->hematocrito }}
             </td>
         </tr>
@@ -40,10 +40,13 @@
             <td>
                 {{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}
             </td>
+            <td>
+                HEMOGLOBINA: {{ $examPreDon->hemoglobina }}
+            </td>
         </tr>
         <tr>
             <td width="30%" class="pl-2">
-                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion}}:
+                {{ optional($post_paciente->TipoDocIdentidad)->Descripcion }}:
             </td>
             <td>
                 {{ $post_paciente->NroDocumento }}
@@ -207,7 +210,7 @@
                 <td>TEMPERATURA:</td>
                 <td>{{ $examenFisico->temperatura }} °C</td>
                 <td>INSPECCION BRAZOS (ACCESO VENOSO)</td>
-                <td colspan="3">{{ $examenFisico->accesoVenoso->nombre }}</td>
+                <td colspan="3">{{ $examenFisico->accesoVenoso->nombre ?? null }}</td>
             </tr>
             <tr>
                 <td width="15%">Observaciones:</td>
@@ -228,7 +231,8 @@
                     <td colspan="4" class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td colspan="3" class="text-center">{{ dd($examenFisico->especialistaEvalua) }}</td>
+                    <td colspan="3" class="text-center">{{ $examenFisico->especialistaEvalua->FullName ?? null }}
+                    </td>
                     <td></td>
                     <td colspan="4" class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -238,7 +242,7 @@
     {{-- Cuestionario examinador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasExaminador = Modules\BancoSangre\Http\Resources\BSRespuestaEncResource::collection($solicitud->respuestasExaminador)->toArray($request);
+        $respuestasExaminador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasExaminador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasExaminador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasExaminador,
@@ -246,7 +250,7 @@
     {{-- Cuestionario entrevistador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\BSRespuestaEncResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
+        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
     @endphp
     @includeWhen(count($respuestasEntrevistador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasEntrevistador,
@@ -313,7 +317,8 @@
                     <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
                 </tr>
                 <tr>
-                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}</td>
+                    <td class="text-center" colspan="2">{{ optional($solicitud->especialistaValida)->FullName }}
+                    </td>
                     <td></td>
                     <td class="text-center">{{ $post_paciente->FullName }}</td>
                 </tr>
@@ -368,12 +373,17 @@
                 <td class="border-top dotted text-center">FIRMA DEL POSTULANTE</td>
             </tr>
             <tr>
-                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}</td>
+                <td class="text-center" colspan="2">{{ optional($solicitud->especialistaEntrevista)->FullName }}
+                </td>
                 <td></td>
                 <td class="text-center">{{ $post_paciente->FullName }}</td>
                 <td width="10%" class="text-center">HUELLA</td>
             </tr>
         </table>
+    @endif
+    {{-- DIFERIDO --}}
+    @if ($solicitud->diferido)
+        <strong style="font-size: 10rem;color:red; padding-left: 3rem;">DIFERIDO</strong>
     @endif
 </body>
 

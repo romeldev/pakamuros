@@ -101,7 +101,7 @@ class AdmisionRequest extends FormRequest
                 if( !$this->validarActualizarFacturacion($validator) ) return;
 
                 // validar el numero maximo de citas del paciente en el mes segun financiamiento
-                if( !$this->validarMaxCitasEnMes($validator) ) return;
+                // if( !$this->validarMaxCitasEnMes($validator) ) return;
 
                 // validar que el paciente no tenga mas de una cita en el dia para el mismo servicio
                 if( !$this->validarCitaUnicaEnElDia($validator) ) return;

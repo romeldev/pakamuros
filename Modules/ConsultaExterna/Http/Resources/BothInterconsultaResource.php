@@ -35,6 +35,7 @@ class BothInterconsultaResource extends JsonResource
                 'IdEstado'                  => $value->IdEstado ?? $value->Estado,
                 'EstadoItem'                => $value->EstadoItem,
                 'MotivoInterconsulta'       => $old ? $value->motivo : $value->MotivoInterconsulta->Descripcion,
+                'Resumen'                   => !$old ? $value->Resumen : null,
                 'Diagnostico'               => implode(', ', array_unique(array_column($diagnosticos, 'Diagnostico'))),
                 'Diagnosticos'              => $diagnosticos,
             ];

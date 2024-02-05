@@ -37,4 +37,16 @@ export default [
         name: "general.tareas-programadas",
         component: require('./views/TareaProgramadaView.vue').default,
     },
+    {
+        path: "/spa/general/tipos-empleados",
+        name: "general.tipos-empleados",
+        component: require('./views/tipos-empleados.vue').default,
+        props: { clave: "TiposEmpleados" },
+    },
+    {
+        path: "/spa/general/catalogo-especialidades",
+        name: "general.catalogo-especialidades",
+        component: require('./views/catalogo-especialidades.vue').default,
+        props: { clave: "CatalogoEspecialidades" },
+    },
 ];

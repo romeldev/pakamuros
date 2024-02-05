@@ -4,13 +4,15 @@
     $ResponsableNombre = $responsable->Empleado->ApellidosNombres;
     $ResponsableColegiatura = $responsable->Colegiatura;
     $ResponsableTipoPersonal = $responsable->IdTipoPersonal;
-    $ResponsableEspecialidad = $responsable->Especialidad->Descripcion;
     $ResponsableRne = $responsable->Rne;
-    $ResponsableEgresado = $responsable->EsEgresado? 'X': null;
 
+    $ResponsableEgresado = $responsable->EsEgresado===0? 'X': null;
+    
+    $ResponsableEspecialidad = $responsable->Especialidad->Descripcion;
 
+    // dd($ResponsableEspecialidad);
     // TODO: DATO ESTATICO
-    $ResponsableEspecialidad = '1';
+    // $ResponsableEspecialidad = '1';
 @endphp
 
 <table>
@@ -39,7 +41,9 @@
         <td colspan="1" class="bbrl bold dark">RESPONSABLE DE LA ATENCIÓN</td>
         <td colspan="1" class="bbr">{{ $ResponsableTipoPersonal }}</td>
         <td colspan="1" class="bbr bold dark">ESPECIALIDAD</td>
-        <td colspan="1" class="bbr">{{ $ResponsableEspecialidad }}</td>
+        <td colspan="1" class="bbr" style="width: 200px !important; font-size: 6px">
+            {{ $ResponsableEspecialidad }}
+        </td>
         <td colspan="1" class="bbr bold dark">N° RNE</td>
         <td colspan="1" class="bbr">{{ $ResponsableRne }}</td>
         <td colspan="1" class="bbr bold dark">EGRESADO</td>

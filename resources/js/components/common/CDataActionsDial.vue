@@ -6,7 +6,7 @@
                     mdi-close
                 </v-icon>
                 <v-icon v-else>
-                    mdi-arrow-left-drop-circle-outline
+                    mdi-cog
                 </v-icon>
             </v-btn>
         </template>

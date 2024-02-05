@@ -133,13 +133,11 @@ class Consultorio  extends ModelSIGH
             ];
         })->toArray();
 
-        $this->serviciosSis()->sync($data);
+        $this->ServiciosSis()->sync($data);
     }
 
     public function savePuntoCarga($request)
     {
-
-
         if($request->EsPuntoCarga) {
             if(!$this->PuntoCarga->IdPuntoCarga){
                 $ultimoPunto = PuntoCarga::orderBy('IdPuntoCarga', 'desc')->first();
@@ -154,5 +152,12 @@ class Consultorio  extends ModelSIGH
         }else {
             $this->PuntoCarga()->delete();
         }  
+    }
+
+    public function deleteData()
+    {
+        $this->PuntoCarga()->delete();
+        $this->ServiciosSis()->detach();
+        return $this->delete();
     }
 }

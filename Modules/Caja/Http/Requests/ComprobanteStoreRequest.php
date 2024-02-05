@@ -2,6 +2,9 @@
 
 namespace Modules\Caja\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Caja\Models\FactIdenDoc;
 
@@ -17,7 +20,7 @@ class  ComprobanteStoreRequest extends FormRequest
         $ruleDocRecep = "required";
         $tipoComprobante = $this->get('IdTipoComprobante');
         $facDocs = FactIdenDoc::get();
-        $callValDoc = function($docId) use ($facDocs){
+        $callValDoc = function ($docId) use ($facDocs) {
             $ruleDocRecep = "required";
             $facDoc = $facDocs->where('id', $docId)->first();
             if ($facDoc->type != 'text') {
@@ -25,15 +28,15 @@ class  ComprobanteStoreRequest extends FormRequest
             }
             if ($facDoc->exact_length) {
                 $ruleDocRecep .= "|digits:" . $facDoc->length;
-            }else{
+            } else {
                 $ruleDocRecep .= "|max:" . $facDoc->length;
             }
             return $ruleDocRecep;
         };
 
-        if ($tipoComprobante == 2){
+        if ($tipoComprobante == 2) {
             $ruleDocRecep .= "|numeric|digits:11";
-        }else{
+        } else {
             $ruleDocRecep = $callValDoc($this->get('fact_doc_id_receptor'));
         }
         $reqServSocialId = $this->get('TipoOperacionId') == 1 && $this->get('Exoneraciones') > 0 ? "required" : "nullable";
@@ -71,6 +74,7 @@ class  ComprobanteStoreRequest extends FormRequest
             "idTipoFinanciamiento"  => "required",
             "detalles"              => "array",
             "detalles.*.Total"      => "required|gt:0",
+            "detalles.*.Cantidad"   => "required|gt:0",
             //DATOS ADICIONALES
             "fact_doc_id_receptor"  => "required",
             "nro_doc_receptor"      => $ruleDocRecep,
@@ -86,6 +90,63 @@ class  ComprobanteStoreRequest extends FormRequest
     public function authorize()
     {
         return true;
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            $IdReceta = $this->input('IdReceta');
+            // dd($IdReceta);
+            if (isset($IdReceta)) {
+                $receta = Receta::find($IdReceta);
+                if (!$receta) {
+                    $validator->errors()->add('IdReceta', 'La receta no existe en el sistema');
+                }
+                if ($receta->idEstado != 1) {
+                    $validator->errors()->add('IdReceta', 'La receta tiene estado distinto a registrado');
+                }
+                if ($receta->IdPuntoCarga != 5) {
+                    $this->validateServicios($validator);
+                } else{
+
+                }
+            }
+        });
+    }
+
+    public function validateServicios($validator)
+    {
+        $detalles = $this->input('detalles');
+        $IdsItem = array_column($detalles, 'IdProducto');
+        $cuenta = Atencion::where('IdCuentaAtencion', $this->input('IdCuentaAtencion'))->first();
+        if (!$cuenta) return;
+        $IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+        $Items = CatalogoServicio::whereIn('IdProducto', $IdsItem)
+            ->with(['Precios' => function ($query) use ($IdTipoFinanciamiento) {
+                return $query->where('Activo', true)->where('IdTipoFinanciamiento', $IdTipoFinanciamiento);
+            }])->get();
+        foreach ($detalles as $key => $detalle) {
+            $item = $Items->where('IdProducto', $detalle['IdProducto'])->first();
+            if (!$item) {
+                $validator->errors()->add('detalles.' . $key . '.Codigo', 'El item no existe en el sistema');
+            }
+            if (!$item->Precios->count()) {
+                $validator->errors()->add('detalles. ' . $key . '.PrecioUnitario', 'El item no tiene precio registrado en el sistema');
+            }
+            if ($detalle['Precio'] - $item->Precios->first()->PrecioUnitario != 0) {
+                $validator->errors()->add('detalles.' . $key . '.PrecioUnitario', 'El precio del item no coincide con el financiamiento de la cuenta');
+            }
+        }
+    }
+
+    public function validateFarmacia($validator)
+    {
+        $detalles = $this->input('detalles');
+        $IdsItem = array_column($detalles, 'IdProducto');
+        $cuenta = Atencion::where('IdCuentaAtencion', $this->input('IdCuentaAtencion'))->first();
+        if (!$cuenta) return;
+        $IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+
     }
 
     public function attributes()

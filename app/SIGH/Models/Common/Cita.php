@@ -52,11 +52,20 @@ class Cita extends ModelSIGH {
         dd('aki');
         
         $cupos = $this->Programacion->Cupos;
+        $index = 0;
+        foreach($cupos as $key => $cupo)
+        {
+            if($cupo['FechaInicio'] == $this->FechaInicio->format('Y-m-d H:i') && $cupo['FechaFin'] == $this->FechaFin->format('Y-m-d H:i')){
+                $index = $key;
+                break;
+            }
+        }
+
         // encontrar el index del cupo dentro de la coleccion de cupos
-        $index = $cupos->search(function($cupo, $key){
-            return $cupo['FechaInicio'] == $this->FechaInicio->format('Y-m-d H:i')
-                && $cupo['FechaFin'] == $this->FechaFin->format('Y-m-d H:i') && false;
-        });
+        // $index = $cupos->search(function($cupo, $key){
+        //     return $cupo['FechaInicio'] == $this->FechaInicio->format('Y-m-d H:i')
+        //         && $cupo['FechaFin'] == $this->FechaFin->format('Y-m-d H:i') && false;
+        // });
 
         return $index+1;
     }

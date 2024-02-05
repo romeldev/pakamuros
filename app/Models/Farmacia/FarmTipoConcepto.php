@@ -3,6 +3,7 @@
 namespace App\Models\Farmacia;
 
 use Illuminate\Database\Eloquent\Model;
+use Modules\Farmacia\Models\RelMod;
 
 class FarmTipoConcepto extends Model
 {
@@ -23,5 +24,9 @@ class FarmTipoConcepto extends Model
                 'text'  => $item->Concepto
             ];
         });
+    }
+
+    public function relMod(){
+        return $this->hasOne(RelMod::class, 'ConceptoCodigo', 'codigoMINSA');
     }
 }

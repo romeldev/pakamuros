@@ -15,8 +15,9 @@ use App\Models\Admision\TipoOcupacion;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\TipoSexo;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Modules\BancoSangre\Http\Resources\BSPostulanteResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PostulanteRENIECResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PostulanteShowResource;
+use Modules\BancoSangre\Http\Resources\Seleccion\PreguntaEncuestaResource;
 use Modules\BancoSangre\Models\AccesoVenoso;
 use Modules\BancoSangre\Models\Calificacion;
 use Modules\BancoSangre\Models\Especialista;
@@ -52,7 +53,6 @@ class CommonController extends Controller
         $meta['estados_civil'] = TipoEstadoCivil::DisplaySelect();
         $meta['sexos'] = TipoSexo::DisplaySelect();
         $meta['ocupaciones'] = TipoOcupacion::DisplaySelect();
-        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
         $meta['permanencias'] = Permanencia::DisplaySelect();
         $meta['paises'] = Pais::DisplaySelect();
         $meta['departamentos'] = Departamento::DisplaySelect();
@@ -96,12 +96,8 @@ class CommonController extends Controller
 
     private function getMetaCRUDCuestEntrev()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 2)->get();
-        $meta['preguntas']->append('respuesta');
-        $meta['preguntas']->append('respuestasRePregunta');
-        /*$meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
-        ->where('Denominacion', 'like', 'VACUNA%')
-        ->groupBy('Denominacion')->pluck('Denominacion');*/
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderBy('orden_pregunta')->get();
+        $meta['preguntas'] = PreguntaEncuestaResource::collection($meta['preguntas']);
 
         return response()->json($meta);
     }
@@ -122,16 +118,20 @@ class CommonController extends Controller
         $postulante = Postulante::with('solicitudes')->where('NroDocumento', $nroDoc)
             ->where('IdDocIdentidad', $tipoDoc)
             ->first();
-        if ($postulante) {
-            $postulante->append('Edad');
-        }
+
         if (!$postulante && $tipoDoc == 1) {
             $postulante = RENIEC::searchDNI($nroDoc);
+            $postulante->IdDocIdentidad = 1;
+            return response()->json(PostulanteRENIECResource::make($postulante));
         }
-        if (isset($postulante->NroDocumento)) {
-            return response()->json($postulante);
-        }else{
-            return response()->json('No se encontró el postulante',500);
-        }
+
+        if (!$postulante) return response()->json('No se encontró el postulante', 500);
+        return response()->json(PostulanteShowResource::make($postulante));
+    }
+
+    public function getMetaSeleccion()
+    {
+        $meta['tipos_donante'] = TiposDonante::DisplaySelect();
+        return $meta;
     }
 }

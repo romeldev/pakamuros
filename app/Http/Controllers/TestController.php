@@ -11,6 +11,7 @@ use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Refcon\Models\CatalogoDiagnostico;
 use Modules\Refcon\Models\CatalogoMedicamento;
@@ -26,9 +27,12 @@ class TestController extends Controller
 
         $referencia = Referencia::with(['Diagnosticos'])->first();
 
-        return response()->json($referencia->trama);
+        dd($url);
 
-        dd($referencia->trama);
+        return response()->json([
+            'host' => $host,
+            'ip' => $ip,
+        ]);
     }
 
     public function migrarUps()

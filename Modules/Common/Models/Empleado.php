@@ -3,15 +3,15 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Maestra\CondicionTrabajo;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoCargo;
 use App\SIGH\Models\Maestra\TipoEmpleado;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class Empleado extends ModelSIGH
 {
-
     protected $table = 'Empleados';
 
     protected $primaryKey = 'IdEmpleado';
@@ -78,8 +78,6 @@ class Empleado extends ModelSIGH
         'sexo' => 'integer',
         'AccesoCE' => 'integer',
         'idArea' => 'integer',
-
-
     ];
 
     public function scopeDisplaySelect($builder)
@@ -149,6 +147,30 @@ class Empleado extends ModelSIGH
     public function lugaresTrabajo()
     {
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
+    }
+
+    public function syncImage()
+    {
+
+        if(!$this->Image) return true;
+
+        $identidad = Identidad::search($this->NroDocumento);
+
+        if($identidad) {
+            $imageB64 = $identidad->Imagen;
+
+            if($imageB64) {
+                $contents = base64_decode($imageB64);
+                $name = Str::random(32).'.png';
+                $path = 'public/empleados/'.$name;
+                Storage::put($path, $contents);
+                $this->Image = $path;
+                $this->save();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public function saveData($request)
@@ -246,8 +268,10 @@ class Empleado extends ModelSIGH
             $this->Medico->Colegiatura = $data['Colegiatura'];
             $this->Medico->LoteHIS = $data['LoteHis'];
             $this->Medico->idColegioHIS = $data['IdColegioHis'];
+            $this->Medico->IdEspecialidad = $data['IdEspecialidad'];
             $this->Medico->rne = $data['Rne'];
-            $this->Medico->egresado = $data['Egresado']?? false;
+            // $this->Medico->egresado = $data['Egresado']?? false;
+            $this->Medico->egresado = $data['IdEspecialidad']? ($data['Rne']? false: true): null;
             $this->Medico->save();
 
             $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');

@@ -9,17 +9,15 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\ArchivoClinico\Http\Resources\CitaAsignadaResource;
+use Modules\ArchivoClinico\Http\Resources\CitaResource;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
-use Modules\ArchivoClinico\Models\CitaAsignada;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Atencion;
 use App\Models\Paciente;
 use Modules\ArchivoClinico\Http\Resources\AtencionHospResource;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
-
-use function GuzzleHttp\Promise\all;
+use Modules\ConsultaExterna\Models\Cita;
 
 class MovimientoHCController extends Controller
 {
@@ -34,7 +32,7 @@ class MovimientoHCController extends Controller
                                             'origen:IdServicio,Nombre', 
                                             'destino:IdServicio,Nombre', 
                                             'motivo',
-                                            'cita:IdAtencion,IdCita,Fecha,HoraSolicitud,FechaSolicitud',
+                                            'cita:IdAtencion,IdCita,Fecha,HoraInicio,HoraSolicitud,FechaSolicitud',
                                             'atencion:IdAtencion,IdFormaPago',
                                             'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                             'empleadoArchivo:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres',
@@ -70,7 +68,7 @@ class MovimientoHCController extends Controller
                                         }else $q->whereDate('FechaMovimiento', '<=', $request->hasta);
                                         
                                     })
-                                    ->orderByDesc('IdMovimiento')->paginate();
+                                    ->orderByDesc('IdMovimiento')->paginate($request->itemsPerPage);
 
        return MovimientoHCResource::collection($data);
     }
@@ -81,37 +79,39 @@ class MovimientoHCController extends Controller
             'fecha' => 'required',
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
-        $data = CitaAsignada::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
+
+        $data = Cita::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
                                     'servicio:IdServicio,Nombre',
-                                    'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre',
-                                    'cita:IdCita,Fecha,HoraSolicitud,FechaSolicitud',
+                                    'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
                                     'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago'])
                                     ->when($request->hc, function($q, $value){
-                                        $q->where('hc','=', $value);
+                                        $q->whereHas('paciente', function ($q) use ($value) {
+                                            $q->where('NroHistoriaClinica','=', $value);
+                                        });
                                     })
                                     ->when($request->fecha, function($q) use($request){
                                         if ($request->operadorFiltro) {
                                             if ($request->operadorFiltro == 'entre') {
-                                                $q->whereDate('FechaMovimiento', '>=', $request->fecha)
-                                                    ->whereDate('FechaMovimiento', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
+                                                $q->whereDate('Fecha', '>=', $request->fecha)
+                                                    ->whereDate('Fecha', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
                                             }else {
-                                                $q->whereDate('fecha_cita',$request->operadorFiltro,$request->fecha);
+                                                $q->whereDate('Fecha',$request->operadorFiltro,$request->fecha);
                                             }
                                         }else{
-                                            $q->whereDate('fecha_cita','=',$request->fecha);
+                                            $q->whereDate('Fecha','=',$request->fecha);
                                         }
                                         
                                     })
                                     ->when($request->servicio_destino, function($q, $value){
-                                        $q->where('servicio_id','=', $value);
+                                        $q->where('IdServicio','=', $value);
                                     })
                                     ->when($request->turno != 'X', function($q)use ($request){
                                         if($request->turno == 'M'){
-                                            $q->whereTime('hora_cita', '<=', '12:59:00');
+                                            $q->whereTime('HoraInicio', '<=', '12:59:00');
                                         }else{
-                                            $q->whereTime('hora_cita', '>=', '13:00:00');
+                                            $q->whereTime('HoraInicio', '>=', '13:00:00');
                                         }
                                     })
                                     ->with(['facturacionCuentaAtencion' => function ($query) {
@@ -119,16 +119,18 @@ class MovimientoHCController extends Controller
                                             $subquery->where('GeneraPago', '1');
                                         });
                                     },'facturacionCuentaAtencion.estadosCuenta'])
-                                    ->orderBy('fecha_cita')
-                                    ->get();
-                                    $data = $data->filter(function ($citaAsignada) {
-                                        return $citaAsignada->cita !== null;
-                                    });
-                                    
-        return CitaAsignadaResource::collection($data);
+                                    ->orderBy('Fecha')
+                                    ->orderBy('HoraInicio')
+                                    ->get();                          
+        return CitaResource::collection($data);
     }
 
     public function listHospitalizacionFilter( Request $request){
+        $this->validate($request, [
+            'IdMotivo' => 'required',
+            'fecha' => 'required',
+            'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
+        ]);
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
@@ -182,9 +184,10 @@ class MovimientoHCController extends Controller
     }
 
     public function listEmpleadoFilter(Request $request){
-        return  Empleado::when($request->data, function($q, $value){
+        $data = trim($request->data);
+        return  Empleado::when($data, function($q, $value){
                         $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]);           
-                })->displaySelect();   
+                })->displaySelectHc();   
     }
 
     public function hcLast(Request $request){
@@ -245,7 +248,6 @@ class MovimientoHCController extends Controller
                                     ->get();
         
         return DevolucionHCResource::collection($data);
-        //return response()->json($data);
     }
 
     public function movimientoGenerico(Request $request){
@@ -276,9 +278,7 @@ class MovimientoHCController extends Controller
     public function store(Request $request)
     {   
         $formData = $request->input('formData');
-        //$idMotivo= $request->input('formData')['IdMotivo'];
         DB::beginTransaction();
-      
         try {
             $cant = 0;
             foreach ($request->input('elementos') as $data) {
@@ -286,10 +286,9 @@ class MovimientoHCController extends Controller
                     'IdPaciente' => $data['paciente_id'],
                     'FechaMovimiento'=> Carbon::now(),
                     'IdMotivo'  => $formData['IdMotivo'],
-                    'Observacion' => $formData['Observacion'],
+                    'Observacion' => isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
                     'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : 48, //si no tiene ultimo movimiento se asigna archivo
                     'IdServicioDestino' => $data['servicio_id'],
-                    //'NroFolios' => '',
                     'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
@@ -335,7 +334,6 @@ class MovimientoHCController extends Controller
      */
     public function update(Request $request)
     {   
-        //dd($request);
         DB::beginTransaction();
         try {
 
@@ -345,7 +343,7 @@ class MovimientoHCController extends Controller
                 'Observacion'           => $request->Observacion,
             ]);
             DB::commit();
-            return response()->json(['message'=>true , 'data'=> $request->all()]);// new MovimientoHCResource($data);
+            return response()->json(['message'=>true , 'data'=> $request->all()]);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e, 500);
@@ -360,7 +358,6 @@ class MovimientoHCController extends Controller
      */
     public function destroy(Request $request)
     {   
-        //dd($request->IdMovimiento);
         DB::beginTransaction();
         try {
             $deleted = MovimientoHistoria::find($request->IdMovimiento)->delete();

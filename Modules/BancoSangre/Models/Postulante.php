@@ -51,12 +51,17 @@ class Postulante extends ModelBase
         "IdDepartamentoDomicilio" => 'integer',
         "IdProvinciaDomicilio" => 'integer',
         "IdDistritoDomicilio" => 'integer',
-        "IdEtnia" => 'integer'
+        "IdEtnia" => 'integer',
+        "no_apto_perm" => 'boolean',
     ];
 
     public function solicitudes()
     {
         return $this->hasMany(Solicitud::class);
+    }
+
+    public function historico(){
+        return $this->solicitudes()->limit(5)->orderBy('fechaSolicitud','desc');
     }
 
     public function viajes()
@@ -67,27 +72,6 @@ class Postulante extends ModelBase
     public function donaciones()
     {
         return $this->hasMany(Donante::class);
-    }
-
-    public function updatePaciente(array $newData)
-    {
-        $this->update($newData);
-        $this->save();
-    }
-
-    static function createOrGet(array $paciente): Postulante
-    {
-        $postulante = Postulante::where([['IdDocIdentidad', $paciente['IdDocIdentidad']], ['NroDocumento', $paciente['NroDocumento']]])->first();
-
-        if (!$postulante) {
-            $postulante = self::create($paciente);
-            $postulante->save();
-        }
-
-        if ($postulante->no_apto_perm) {
-            throw new \Exception("Postulante no apto permanentemente", 1);
-        }
-        return $postulante;
     }
 
     //
@@ -111,7 +95,7 @@ class Postulante extends ModelBase
 
     public function getEdadAttribute()
     {
-        return Carbon::parse($this->FechaNacimiento)->diffInYears(Carbon::now());
+        return Carbon::parse($this->FechaNacimiento)->age;
     }
 
     public function getTipoEdadttribute()
@@ -182,5 +166,69 @@ class Postulante extends ModelBase
     public function CentroPobladoProcedencia()
     {
         return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoProcedencia');
+    }
+
+    public function updatePaciente(array $newData)
+    {
+        $this->update($newData);
+        $this->save();
+    }
+
+    static function createOrGet(array $data): Postulante
+    {
+        $postulante = Postulante::where([['IdDocIdentidad', $data['IdDocIdentidad']], ['NroDocumento', $data['NroDocumento']]])->first();
+
+        if (!$postulante) {
+            $postulante = self::create($data);
+            $postulante->save();
+        }
+
+        if ($postulante->no_apto_perm) {
+            throw new \Exception("Postulante no apto permanentemente", 1);
+        }
+        return $postulante;
+    }
+
+    public function storeOrUpdate(array $data): Postulante
+    {
+        $option = needle($data);
+        $this->no_apto_perm = $option->NoAptoPerm ?? false;
+        $this->lugar_trabajo = $option->LugarTrabajo;
+        $this->Email = $option->Email;
+        $this->ApellidoPaterno = $option->ApellidoPaterno;
+        $this->ApellidoMaterno = $option->ApellidoMaterno;
+        $this->Nombres = $option->Nombres;
+        $this->FechaNacimiento = $option->FechaNacimiento;
+        $this->NroDocumento = $option->NroDocumento;
+        $this->Telefono = $option->Telefono;
+        $this->IdTipoSexo = $option->IdTipoSexo;
+        $this->IdEstadoCivil = $option->IdEstadoCivil;
+        $this->IdDocIdentidad = $option->IdDocIdentidad;
+        $this->IdTipoOcupacion = $option->IdTipoOcupacion;
+        $this->IdPaisDomicilio = $option->IdPaisDomicilio;
+        $this->IdDepartamentoDomicilio = $option->IdDepartamentoDomicilio;
+        $this->IdProvinciaDomicilio = $option->IdProvinciaDomicilio;
+        $this->IdDistritoDomicilio = $option->IdDistritoDomicilio;
+        $this->IdCentroPobladoDomicilio = $option->IdCentroPobladoDomicilio;
+        $this->DireccionDomicilio = $option->DireccionDomicilio;
+        $this->IdEtnia = $option->IdEtnia;
+        $this->save();
+
+        $viajes = collect($option->Viajes);
+        $viajes = $viajes->where('id', '=', null);
+        $viajes = $viajes->map(function ($viaje) {
+            $viaje = needle($viaje);
+            return new Viaje([
+                'lugar'             => $viaje->Lugar,
+                'valorPermanencia'  => $viaje->ValorPermanencia,
+                'permanencia_id'    => $viaje->PermanenciaId,
+                'fechaViaje'        => $viaje->FechaViaje,
+                'postulante_id'     => $this->id
+            ]);
+        });
+
+        $this->viajes()->saveMany($viajes);
+
+        return $this;
     }
 }

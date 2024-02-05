@@ -47,4 +47,25 @@ class ExamenFisico extends ModelBase
     {
         return $this->belongsTo(AccesoVenoso::class,'acces_venoso_id');
     }
+
+    public function storeOrUpdate(array $data){
+        $data = needle($data);
+        $this->peso     = $data->Peso;
+        $this->talla    = $data->Talla;
+        $this->presion_diastolica   = $data->PresionDiastolica;
+        $this->presion_sistolica    = $data->PresionSistolica;
+        $this->frec_cardiaca    = $data->FrecCardiaca;
+        $this->temperatura  = $data->Temperatura;
+        $this->acces_venoso_id  = $data->AccesVenosoId;
+        $this->especialista_id  = $data->EspecialistaId;
+        $this->observacion  = $data->Observacion;
+        $this->solicitud_id  = $data->SolicitudId;
+        $this->save();
+
+        //update relations
+        $this->solicitud->estadoexamenfisico_id = $data->EstadoExamenFisicoId;
+        $this->solicitud->save();
+
+        return $this;
+    }
 }

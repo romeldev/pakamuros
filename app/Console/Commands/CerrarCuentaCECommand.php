@@ -4,6 +4,7 @@ namespace App\Console\Commands;
 
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
+use App\SIGH\Models\Common\Parametro;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
@@ -21,7 +22,7 @@ class CerrarCuentaCECommand extends Command
      *
      * @var string
      */
-    protected $description = 'Cerrar cuentas de paciente de ce que pasen el tiempo especificado en env CUENTA_CE_TIEMPO_CERRAR default 30 dias';
+    protected $description = 'Cerrar cuentas de paciente de ce que pasen el tiempo especificado en el parametro TIEMPO_CIERRE (default 30 dias)';
 
     /**
      * Create a new command instance.
@@ -42,7 +43,9 @@ class CerrarCuentaCECommand extends Command
     {
         try {
             $cuentas = [];
-            $tiempo = env('CUENTA_CE_TIEMPO_CERRAR', 30);
+            $tiempo = Parametro::where('Tipo', 'CE_ATENCION')
+                ->where('Codigo', 'TIEMPO_CIERRE')
+                ->first()->ValorTexto ?? 30;
             $lote_size = 1000;
             ini_set('memory_limit', '-1');
             $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')
@@ -60,7 +63,7 @@ class CerrarCuentaCECommand extends Command
                 CuentaAtencion::whereIn('IdCuentaAtencion', $cuentasIds)
                     ->update(['IdEstado' => 4]);
                 Atencion::whereIn('IdCuentaAtencion', $cuentasIds)
-                    ->update(['idEstadoAtencion' => 3]);
+                    ->update(['idEstadoAtencion' => 2]);
                 array_push($cuentas, ...$cuentasIds);
             }
 

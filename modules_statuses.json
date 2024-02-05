@@ -23,6 +23,10 @@
     "Facturacion": true,
     "General": true,
     "SISPRO": true,
+<<<<<<< HEAD
     "Programacion": true,
     "Refcon": true
+=======
+    "Programacion": true
+>>>>>>> 7fbfd799c9539969fc1b7f564783f7b184547ba0
 }

@@ -34,6 +34,16 @@ class Periodo extends ModelSISPRO {
         'IdUsuarioRegistro' => 'integer',
     ];
 
+    public function nextCorrelativo()
+    {
+        $numero = intval($this->Correlativo);
+        $numero = $numero + 1;
+        $numero = str_pad($numero, 5, '0', STR_PAD_LEFT);
+        $this->Correlativo = $numero;
+        $this->save();
+        return $this->Correlativo;
+    }
+
     public function paquetes()
     {
         return $this->hasMany(Paquete::class, 'IdPeriodo', 'IdPeriodo');

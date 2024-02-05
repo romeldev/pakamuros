@@ -49,7 +49,7 @@ class MovimientoHistoria extends ModelSIGH
         return $this->belongsTo(MotivoMovimientoHistoria::class, 'IdMotivo');
     }
     public function cita(){
-        return $this->belongsTo(Cita::class, 'IdAtencion','IdAtencion');
+        return $this->belongsTo(Cita::class, 'IdAtencion','IdAtencion');//->withDefault();
     }
 
     public function paciente()

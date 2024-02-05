@@ -8,8 +8,7 @@
             <div style="width: 20rem;">
                 <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false" v-model="form.IdReceta"
                     :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
-                    :disabled="disabled.IdReceta" :loading="form.busy"
-                    :errorMessages="form.errors.get('IdReceta')"
+                    :disabled="disabled.IdReceta" :loading="form.busy" :errorMessages="form.errors.get('IdReceta')"
                     @handleItem="handleReceta" @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
@@ -166,9 +165,9 @@
                                 <template #nro="{ index }">
                                     {{ index + 1 }}
                                 </template>
-                                <template #Nombre="{ item, index }">
+                                <template #Nombre="{ item }">
                                     <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                        :error-messages="form.errors.get(`Detalles.${index}.Cantidad`)"
+                                        :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                         v-model="item.Nombre">
                                     </v-text-field>
                                 </template>
@@ -177,6 +176,11 @@
                                         append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
                                         @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                                     </v-text-field>
+                                </template>
+                                <template #actions="{ item }">
+                                    <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly">
+                                        <v-icon color="error">mdi-minus-circle-outline</v-icon>
+                                    </v-btn>
                                 </template>
                             </CSlimDataTable>
                         </v-col>
@@ -247,7 +251,7 @@ export default {
         ...mapState({
             config: state => state.farmacia.maestras.meta.config || [],
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            almacenesCmp: state => state.farmacia.maestras.meta.almacenes || [],
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
@@ -256,6 +260,9 @@ export default {
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
+        almacenes() {
+            return this.almacenesCmp.filter(x => x.TipoSuministro == 1);
+        },
         readonly() {
             return this.action === 'read';
         },
@@ -372,15 +379,31 @@ export default {
             this.form.fillMatch(data);
         },
         handleBuscar({ item, isPack }) {
-            if (this.form.Detalles.some(x => x.IdProducto == item.IdProducto)) return;
-            this.form.Detalles.push({
-                Cantidad: 0,
-                Total: 0,
-                ...item,
-            });
+            if (isPack) {
+                this.handleSelectPack(item);
+            } else {
+                if (this.form.Detalles.some(x => x.IdProducto == item.IdProducto)) return;
+                this.form.Detalles.push({
+                    Cantidad: 0,
+                    Total: 0,
+                    ...item,
+                });
+            }
         },
         handleSelectPack(item) {
-
+            this.form.IdPaquete = item.IdFactPaquete;
+            item.Detalles.forEach(x => {
+                if (this.form.Detalles.some(y => y.IdProducto == x.IdProducto)) return;
+                let cantidad = parseInt(x.Cantidad);
+                let precio = parseFloat(x.Producto.Precio).toFixed(3);
+                let total = parseFloat(cantidad * precio).toFixed(3);
+                this.form.Detalles.push({
+                    ...x.Producto,
+                    Cantidad: cantidad,
+                    Precio: precio,
+                    Total: total,
+                });
+            });
         },
         handleAtencion(item) {
             // this.form.IdCuenta = null;
@@ -562,6 +585,11 @@ export default {
             if (this.isNull(this.form.IdReceta) || this.$refs.recetaFieldRef.searched) return;
             this.clearReceta();
             await this.$refs.recetaFieldRef.search()
+        },
+        removeDetail(index) {
+            let rm = this.form.Detalles.splice(index, 1);
+            this.form.errors.clear(`Detalles.${rm[0].idx_xyz}.Cantidad`);
+            this.$emit("removed", rm[0]);
         },
     },
 }

@@ -73,6 +73,7 @@
                             hide-details="auto"
                             :error="filtro.errors.has('FechaInicio')"
                             :error-messages="filtro.errors.get('FechaInicio')"
+                            @keyup.enter="getFuas()"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -83,6 +84,7 @@
                             hide-details="auto"
                             :error="filtro.errors.has('FechaFin')"
                             :error-messages="filtro.errors.get('FechaFin')"
+                            @keyup.enter="getFuas()"
 
                             append-outer-icon="mdi-magnify"
                             @click:append-outer="getFuas()"
