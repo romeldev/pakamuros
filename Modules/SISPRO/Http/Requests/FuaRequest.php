@@ -99,7 +99,7 @@ class FuaRequest extends FormRequest
         if(isset($this->Smis[0])){
             $rules['Smis'] = 'required|array|min:1';
             $rules['Smis.*.Codigo'] = 'required';
-            $rules['Smis.*.CodigoDx'] = "required";
+            $rules['Smis.*.Resultado'] = "required";
         }
 
 
