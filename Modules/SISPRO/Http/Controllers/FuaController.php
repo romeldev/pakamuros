@@ -150,6 +150,8 @@ class FuaController extends Controller
 
     public function pdf(Fua $fua)
     {
+        $fua->load('FuaSmis.Preventivo');
+
         $view = view('sispro::fua.index', compact('fua'))->render();
 
         if(request()->format=='html'){

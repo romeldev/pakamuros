@@ -392,7 +392,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action=action
-            this.tab = 3
+            this.tab = 4
 
             if(!this.loadedMeta) this.getMeta()
 
