@@ -12,6 +12,22 @@
                     <v-card-title>
                         {{  title  }}
 
+                        <div style="width: 180px" class="ml-3">
+                            <v-text-field outlined dense rounded
+                                placeholder="N° Cuenta"
+                                v-model="formSearch.NumeroCuenta"
+                                hide-details="auto"
+                                :error="formSearch.errors.has(`NumeroCuenta`)"
+                                :error-messages="formSearch.errors.get(`NumeroCuenta`)"
+                                append-icon="mdi-magnify"
+                            >
+                                <template #append>
+                                    <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion">mdi-magnify</v-icon>
+                                    <v-icon @click="resetForm()" v-if="form.IdAtencion">mdi-delete-empty-outline</v-icon>
+                                </template>
+                            </v-text-field>
+                        </div>
+
                         <v-spacer></v-spacer>
                         <v-btn @click="close()" icon>
                             <v-icon>mdi-close</v-icon>
@@ -143,7 +159,15 @@ export default {
             saving: false,
             loading: false,
 
+            IdCuenta: null,
+
+            formSearch: new Form({
+                NumeroCuenta: '661853'
+            }),
+
             form: new Form({
+                IdAtencion: null,
+
                 Paciente: {
                     IdPaciente: null,
                     IdTipoDocumento: 1,
@@ -296,6 +320,24 @@ export default {
     },
 
     methods: {
+
+        resetForm() {
+            this.form.clear()
+            this.formSearch.clear()
+            this.formSearch.NumeroCuenta = null
+        },
+
+        async buscarCuenta() {
+            try {
+                this.searching = true
+                const {data} = await axios.get(`/refcon/referencias/buscar-cuenta/${this.formSearch.NumeroCuenta}`)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+            } finally {
+                this.searching = false
+            }
+        },
         
         async open({action, item=null}) {
             this.dialog = true

@@ -153,6 +153,10 @@ class ReferenciaController extends Controller
         return response()->json($res);
     }
 
+    public function buscarCuenta(Request $IdCuenta)
+    {
+        return $IdCuenta;
+    }
 
     public function consultarManual(Request $request)
     {
