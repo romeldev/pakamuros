@@ -22,7 +22,8 @@ class PrecalificacionDetalle extends ModelBase
     protected $casts = [
         "solicitud_id" => 'integer',
         "permanencia_id" => 'integer',
-        "precalificacion_id" => 'integer'
+        "precalificacion_id" => 'integer',
+        'fecha_habilitacion' => 'date',
     ];
 
 
