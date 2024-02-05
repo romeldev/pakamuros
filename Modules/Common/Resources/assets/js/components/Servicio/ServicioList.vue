@@ -90,7 +90,7 @@ export default {
             loadedMeta: false,
 
             headers: [
-            { text: "id", value: "IdServicio" },
+                { text: "Codigo", value: "IdServicio" },
                 { text: "Denominación", value: "Nombre" },
                 { text: "Servicio", value: "NombreServicio" },
                 { text: "Departamento", value: "NombreDepartamento" },
