@@ -86,6 +86,8 @@ export default {
                     FechaProbableParto: null,
                     EdadGestacionalSemanas: null,
                     EdadGestacionalDias: null,
+                    FechaParto:null,
+
                 }
             }),
 
