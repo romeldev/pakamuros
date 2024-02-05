@@ -90,6 +90,7 @@ export default {
             loadedMeta: false,
 
             headers: [
+            { text: "id", value: "IdServicio" },
                 { text: "Denominación", value: "Nombre" },
                 { text: "Servicio", value: "NombreServicio" },
                 { text: "Departamento", value: "NombreDepartamento" },
@@ -120,8 +121,8 @@ export default {
             this.$emit('click:crud', { action, item })
         },
 
-        async getData(resetPage = true) {
-           // if (resetPage) this.page = 1;
+        async getData(resetPage = false) {
+            if (resetPage) this.page = 1;
             try {
                 this.loading = true;
                 const params = {

@@ -14,7 +14,7 @@
                 <v-row>
                     <v-col class="d-flex" cols="12" md="12">
                         <v-autocomplete :loading="loadingMeta" :items="meta.tipoServicioOptions" label="Tipo de Servicio"
-                            hide-details="auto" v-model="form.IdTipoServicio2" dense outlined>
+                            hide-details="auto" v-model="form.IdTipoServicio" dense outlined>
                         </v-autocomplete>
                     </v-col>
                 </v-row>
@@ -149,14 +149,14 @@ export default {
             loading: false,
             loadingForm: false,
             form: new Form({
-                IdEspecialidad: null,
+                IdServicio: null,
                 Nombre: null,
                 IdDepartamento: null,
                 TiempoPromedioAtencion: null,
                 MedicoNoMedico: null,
                 IdServicioCatalogo: null,
                 IdUps: null,
-                IdTipoServicio2: null,
+                IdTipoServicio: null,
                 buscar:null,
                 //Tabla Especialidad CE
                 EspecialidadCE:{
