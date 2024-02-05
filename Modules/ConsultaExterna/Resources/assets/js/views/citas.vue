@@ -8,9 +8,10 @@
                         :loading="form.busy"></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense :items="especialidades"
-                        label="Servicio" v-model="form.IdEspecialidad" hide-details="auto" clearable
-                        :error="form.errors.has('IdEspecialidad')" :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
+                    <v-autocomplete outlined dense :items="especialidades" label="Servicio" v-model="form.IdEspecialidad"
+                        hide-details="auto" clearable :error="form.errors.has('IdEspecialidad')"
+                        @click:clear="clearEspecialidad()"
+                        :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico" item-text="ApellidosNombres"
@@ -28,6 +29,9 @@
                         label="Programaciones" v-model="form.IdProgramacion" hide-details="auto"
                         :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
+                </v-col>
+                <v-col cols="12">
+                    <v-btn @click="clear" color="error" block outlined>LIMPIAR FILTROS</v-btn>
                 </v-col>
             </v-row>
         </v-col>
@@ -91,6 +95,15 @@ export default {
             handler: function (val, oldVal) {
                 if (this.isNotNull(val)) {
                     this.changePeriodo()
+                }
+            },
+            deep: true
+        },
+        'form.IdEspecialidad': {
+            handler: function (val, oldVal) {
+                this.$refs.CitaCupos.clear()
+                if (this.isNotNull(val)) {
+                    this.getProgramaciones()
                 }
             },
             deep: true
@@ -171,7 +184,11 @@ export default {
         },
 
         programacionesFiltradas() {
-            let temp = this.programaciones.filter((x) => (x.IdMedico == this.form.IdMedico && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)));
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : this.medicosComp.map(x => x.IdMedico).includes(x.IdMedico))
+                // (x.IdMedico == this.form.IdMedico)
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
             if (this.form.Fecha) {
                 return temp.filter(x => x.Fecha == this.form.Fecha)
             }
@@ -190,6 +207,13 @@ export default {
     },
 
     methods: {
+        clear() {
+            this.form.reset()
+            this.form.clear()
+            this.changePeriodo()
+            this.$refs.CitaCupos.clear()
+
+        },
         handleCita() {
             this.$refs.CitaCupos.clear()
             if (!this.form.IdProgramacion) return;
@@ -249,9 +273,10 @@ export default {
 
         async getProgramaciones() {
             try {
+                let value = this.form.IdMedico ? this.form.IdMedico : this.medicosComp.map(x => x.IdMedico);
                 const params = {
                     service: 'getProgramaciones',
-                    IdMedico: this.form.IdMedico,
+                    IdMedico: value,
                     periodo: this.form.Periodo,
                 }
                 const { data } = await this.form.get('/externa/common', { params })
@@ -289,11 +314,21 @@ export default {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-
+        clearProgramaciones() {
+            this.programaciones = []
+            this.form.IdProgramacion = null
+        },
         clearMedico() {
             this.form.IdMedico = null
             this.$refs.CitaCupos.clear()
+            this.clearProgramaciones()
         },
+        clearEspecialidad() {
+            this.form.IdEspecialidad = null
+            this.form.IdServicio = null
+            this.clearMedico()
+        },
+
     }
 }
 </script>

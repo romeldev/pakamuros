@@ -319,6 +319,90 @@ export default {
             this.form.Paciente = null;
             this.disable.HC = false;
         },
+        openForm(action = 'create', data) {
+            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.action = action;
+            this.dialog = true;
+            if (data) {
+                this.form.fillMatch(data);
+                this.find(data.MovNumero, data.MovTipo);
+            }
+        },
+        closeForm() {
+            this.clearForm();
+            this.dialog = false;
+            this.tab = 'tab-1';
+        },
+        async submit() {
+            try {
+                if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
+                    return;
+                if (this.action === 'create') {
+                    let { data } = await this.form.post(this.apiUrl);
+                    this.$emit("event:success", data);
+                } if (this.action === 'delete') {
+                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    this.$emit("event:success", data);
+                }
+                this.$toast('success', "Operación realizada con éxito");
+                this.closeForm();
+            }
+            catch (error) {
+                this.$toast2('error', error);
+            }
+        },
+        async getResources() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async findMovVentaDetallesCuenta() {
+            try {
+                this.form.busy = true;
+                let params = { service: 'findMovVentaDetallesCuenta' }
+                params.params = { Cuenta: this.form.Cuenta };
+                let { data } = await this.fetchCommon(params);
+                console.log(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async getAlmacenesFiltrados(filter) {
+            try {
+                this.form.busy = true;
+                this.meta['almacenesDestino'] = [];
+                this.form.IdAlmacenOrigen = null;
+                let params = { service: 'almacenesFiltrar' }
+                params.params = { filter: filter };
+                let { data } = await this.fetchCommon(params);
+                this.meta['almacenesDestino'] = data;
+                if (data.length === 1) {
+                    this.form.IdAlmacenOrigen = data[0].value;
+                }
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async find(numero, tipo) {
+            this.form.busy = true;
+            let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
+            this.form.busy = false;
+            this.form.fillMatch(data);
+        },
+        async searchCuenta() {
+            if (this.isNull(this.form.Cuenta) || this.$refs.atencionFieldRef.searched) return;
+            await this.$refs.atencionFieldRef.search()
+        },
         async handleAtencion(item) {
             this.form.Cuenta = item.IdCuenta;
             this.form.CuentaInfo = item.CuentaInfo;
@@ -389,90 +473,6 @@ export default {
             /**PRODUCTOS*/
 
             console.log(item);
-        },
-        openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
-            this.action = action;
-            this.dialog = true;
-            if (data) {
-                this.form.fillMatch(data);
-                this.find(data.Numero, data.Tipo);
-            }
-        },
-        closeForm() {
-            this.clearForm();
-            this.dialog = false;
-            this.tab = 'tab-1';
-        },
-        async submit() {
-            try {
-                if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
-                    return;
-                if (this.action === 'create') {
-                    let { data } = await this.form.post(this.apiUrl);
-                    this.$emit("event:success", data);
-                } if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
-                    this.$emit("event:success", data);
-                }
-                this.$toast('success', "Operación realizada con éxito");
-                this.closeForm();
-            }
-            catch (error) {
-                this.$toast2('error', error);
-            }
-        },
-        async getResources() {
-            try {
-                this.form.busy = true;
-                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
-                this.meta = data;
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
-            }
-        },
-        async findMovVentaDetallesCuenta() {
-            try {
-                this.form.busy = true;
-                let params = { service: 'findMovVentaDetallesCuenta' }
-                params.params = { Cuenta: this.form.Cuenta };
-                let { data } = await this.fetchCommon(params);
-                console.log(data);
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
-            }
-        },
-        async getAlmacenesFiltrados(filter) {
-            try {
-                this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
-                this.form.IdAlmacenOrigen = null;
-                let params = { service: 'almacenesFiltrar' }
-                params.params = { filter: filter };
-                let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
-                if (data.length === 1) {
-                    this.form.IdAlmacenOrigen = data[0].value;
-                }
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
-            }
-        },
-        async find(numero, tipo) {
-            this.form.busy = true;
-            let { data } = await this.form.get(`${this.apiUrl}/${numero}-${tipo}`);
-            this.form.busy = false;
-            this.form.fillMatch(data);
-        },
-        async searchCuenta() {
-            if (this.isNull(this.form.Cuenta) || this.$refs.atencionFieldRef.searched) return;
-            await this.$refs.atencionFieldRef.search()
         },
     },
 }

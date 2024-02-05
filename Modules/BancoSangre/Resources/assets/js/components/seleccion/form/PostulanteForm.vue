@@ -81,21 +81,21 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.departamentos"
+                            <v-autocomplete :loading="form.busy" :items="meta.departamentos" @change="getProvincias()"
                                 v-model="form.IdDepartamentoDomicilio" dense outlined label="Departamento"
                                 hide-details="auto" :error-messages="form.errors.get('IdDepartamentoDomicilio')"
                                 :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.provincias"
+                            <v-autocomplete :loading="form.busy" :items="meta.provincias" @change="getDistritos()"
                                 v-model="form.IdProvinciaDomicilio" dense outlined label="Provincia" hide-details="auto"
                                 :error-messages="form.errors.get('IdProvinciaDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
                             <v-autocomplete :loading="form.busy" :items="meta.distritos" v-model="form.IdDistritoDomicilio"
-                                dense outlined label="Distrito" hide-details="auto"
+                                dense outlined label="Distrito" hide-details="auto" @change="getCentrosPoblados()"
                                 :error-messages="form.errors.get('IdDistritoDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>

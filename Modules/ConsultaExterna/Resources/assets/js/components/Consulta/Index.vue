@@ -1,15 +1,17 @@
 <template>
-
     <v-card outlined>
         <v-row no-gutters>
             <v-col cols="12" md="6">
                 <Antecedentes :form="form" :readonly="readonly" />
             </v-col>
-            <v-col cols="12" md="6" :class="$vuetify.breakpoint.smAndDown? 'col-border-top' :'col-border-left'">
+            <v-col cols="12" md="6" :class="$vuetify.breakpoint.smAndDown ? 'col-border-top' : 'col-border-left'">
                 <Anamnesis :form="form" :readonly="readonly" />
             </v-col>
             <v-col cols="12" class="col-border-top">
                 <ExamenFisico :form="form" :readonly="readonly" />
+            </v-col>
+            <v-col cols="12" class="col-border-top" v-if="atencion.Paciente.IdTipoSexo == 2">
+                <ExamenGestante :form="form" :readonly="readonly" />
             </v-col>
         </v-row>
         <v-divider class="ma-0"></v-divider>
@@ -26,12 +28,8 @@
         <v-card-actions>
             <span v-if="dataChanged" class="orange--text font-weight-medium">Nuevos cambios en la información...</span>
             <v-spacer></v-spacer>
-            <v-btn class="primary"
-                @click="onSave()"
-                :loading="saving"
-                :disabled="readonly"
-                :class="{ 'heartbeat-chip': dataChanged }"
-            >Guardar</v-btn>
+            <v-btn class="primary" @click="onSave()" :loading="saving" :disabled="readonly"
+                :class="{ 'heartbeat-chip': dataChanged }">Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -40,6 +38,7 @@
 import Antecedentes from './Antecedentes.vue'
 import Anamnesis from './Anamnesis.vue'
 import ExamenFisico from './ExamenFisico.vue'
+import ExamenGestante from './ExamenGestante.vue'
 
 export default {
     props: {
@@ -51,6 +50,7 @@ export default {
         Antecedentes,
         Anamnesis,
         ExamenFisico,
+        ExamenGestante,
     },
 
     data() {
@@ -80,6 +80,13 @@ export default {
                     Genitourinario: null,
                     Otros: null,
                 },
+                Gestante: {
+                    IdCondicionMaterna: null,
+                    AlturaUterina: null,
+                    FechaProbableParto: null,
+                    EdadGestacionalSemanas: null,
+                    EdadGestacionalDias: null,
+                }
             }),
 
             formData: null,
@@ -104,9 +111,9 @@ export default {
             immediate: true,
             deep: true,
             handler(value) {
-                if(value){
+                if (value) {
                     this.formData = {
-                         Antecedentes: {
+                        Antecedentes: {
                             Quirurgicos: value.Antecedentes?.Quirurgicos || '',
                             Patologicos: value.Antecedentes?.Patologicos || '',
                             Obstetricos: value.Antecedentes?.Obstetricos || '',
@@ -129,8 +136,16 @@ export default {
                             Genitourinario: value.EF?.Genitourinario || '',
                             Otros: value.EF?.Otros || '',
                         },
+                        Gestante: {
+                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna || null,
+                            FechaProbableParto: value.Gestante?.FechaProbableParto || null,
+                            FechaParto: value.Gestante?.FechaParto || null,
+                            AlturaUterina: value.Gestante?.AlturaUterina || null,
+                            EdadGestacionalSemanas: value.Gestante?.EdadGestacionalSemanas || null,
+                            EdadGestacionalDias: value.Gestante?.EdadGestacionalDias || null,
+                        }
                     }
-                    this.form.fill( JSON.parse(JSON.stringify(this.formData)) )
+                    this.form.fill(JSON.parse(JSON.stringify(this.formData)))
                 }
             }
         }
@@ -142,7 +157,7 @@ export default {
         async onSave() {
             try {
                 this.saving = true
-                const {data} = await this.form.put(`/externa/atenciones/${this.atencion.IdAtencion}/consulta`)
+                const { data } = await this.form.put(`/externa/atenciones/${this.atencion.IdAtencion}/consulta`)
                 this.$store.commit('externa/atencion/SET_CONSULTA', data.data)
                 this.$toast('success', 'Datos de consulta guardados!')
             } catch (error) {
@@ -157,33 +172,34 @@ export default {
 </script>
 
 <style scoped>
+.col-border-top {
+    border-top: 1px solid #e0e0e0;
+}
 
-    .col-border-top {
-        border-top: 1px solid #e0e0e0;
-    }
-    .col-border-left {
-        border-left: 1px solid #e0e0e0;
-    }
+.col-border-left {
+    border-left: 1px solid #e0e0e0;
+}
 
 
-    
-    @keyframes heartbeat {
-        0% {
-            transform: scale(1);
-            /* background-color: red; */
-        }
-        50% {
-            transform: scale(1.2);
-            /* background-color: yellow; */
-        }
-        100% {
-            transform: scale(1);
-            /* background-color: blue; */
-        }
+
+@keyframes heartbeat {
+    0% {
+        transform: scale(1);
+        /* background-color: red; */
     }
 
-    .heartbeat-chip {
-        animation: heartbeat 1s infinite;
+    50% {
+        transform: scale(1.2);
+        /* background-color: yellow; */
     }
 
+    100% {
+        transform: scale(1);
+        /* background-color: blue; */
+    }
+}
+
+.heartbeat-chip {
+    animation: heartbeat 1s infinite;
+}
 </style>

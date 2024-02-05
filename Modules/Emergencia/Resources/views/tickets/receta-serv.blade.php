@@ -30,6 +30,8 @@
     <hr class="line">
 
     <div class="text-center text-bold" style="font-size: 22px;">SOLICITUD MÉDICA</div>
+    <div class="text-center text-bold" style="font-size: 22px;">{{ strtoupper($receta->PuntoCarga->Descripcion) }}</div>
+    <br>
 
     <div>Fecha: {{ $receta->FechaReceta? $receta->FechaReceta->format('d/m/Y h:i A'): null }}</div>
     <div>Consultorio: {{ $atencion->ServicioIngreso->Nombre }}</div>

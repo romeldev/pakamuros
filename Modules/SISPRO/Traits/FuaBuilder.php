@@ -63,7 +63,10 @@ trait FuaBuilder
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
+        // $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
+        $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS;
+
+
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
         // $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
         $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
@@ -77,7 +80,15 @@ trait FuaBuilder
         $this->IdEdad = $this->Atencion->IdTipoEdad;
         $this->Edad = $this->Atencion->Edad;
         $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
-        $this->FechaParto = null;
+
+        if($this->IdCondicionMaterna == 1) { //Gestante
+            $this->FechaParto = $this->Atencion->FechaProbableParto? $this->Atencion->FechaProbableParto->format('Y-m-d'): null;
+        }else if($this->IdCondicionMaterna == 2) { //Puerpera
+            $this->FechaParto = $this->Atencion->FechaParto? $this->Atencion->FechaParto->format('Y-m-d'): null;
+        }else { //Ninguna
+            $this->FechaParto = null;
+        }
+
         $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
         $this->FechaFallecimiento = null;
         $this->AfiliacionDisa = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionDisa;
@@ -182,7 +193,8 @@ trait FuaBuilder
 
                 'CodigoCPMS' => $detalle->Item->Codigo, //Cpms
                 'Resultado' => null,
-                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                // 'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
                 'NroDocProf' => trim($responsable->DNI),
 
                 'IdTipoPersonal' => $IdTipoPersonal,
@@ -202,6 +214,7 @@ trait FuaBuilder
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
 
+
             $x = new FuaProcedimiento([
                 'Codigo' => $procedimiento->Producto->CodigoCpt,
                 'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
@@ -214,7 +227,8 @@ trait FuaBuilder
 
                 'CodigoCPMS' => $procedimiento->Producto->Codigo, //CPMS
                 'Resultado' => null,
-                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                // 'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
                 'NroDocProf' => trim($responsable->DNI),
 
                 'IdTipoPersonal' => $IdTipoPersonal,

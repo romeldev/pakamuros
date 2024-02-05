@@ -77,6 +77,23 @@
             <span>{!! nl2br(e($consulta->CitaMotivoJson->TiempoEnfermedad ?? '')) !!}</span><br>
             <span><strong>Motivo de la consulta:</strong>
                 {!! nl2br(e($consulta->CitaMotivoJson->MotivoConsulta ?? '')) !!}</span><br>
+            @if ($atencion->paciente->IdTipoSexo == 2)
+                <span><strong>Condición gestante:</strong>
+                    {{ implode(' ', [
+                        '(',
+                        $atencion->condicionMaterna->Descripcion,
+                        ') Fecha Probable de Parto: ',
+                        $atencion->FechaProbableParto ? $atencion->FechaProbableParto->format('d-m-Y') : '',
+                        '/ Altura Uterina: ',
+                        $atencion->AlturaUterina,
+                        '/ Edad Gestacional: ',
+                        $atencion->EdadGestacionalSemanas ?? 0,
+                        'semanas',
+                        $atencion->EdadGestacionalDias ?? 0,
+                        'días',
+                    ]) }}
+                </span><br>
+            @endif
             <span><strong>Sintomas y signos principales:</strong>
                 {!! nl2br(e(optional($consulta->CitaMotivoJson)->Relato)) !!}</span><br>
             <span><strong>Funciones fisiológicas:</strong></span><br>
