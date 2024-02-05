@@ -206,6 +206,7 @@ trait FuaBuilder
             return $x;
         });
 
+        // dd($fuaProcedimientos->toArray());
 
         // Procedimientos ejecutados en la consulta
         foreach($this->Atencion->Procedimientos as $procedimiento)
