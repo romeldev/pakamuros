@@ -18,6 +18,7 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteServ;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
@@ -236,10 +237,16 @@ class BuscarV2Controller extends Controller
 
         $IdPuntoCarga = $request->IdPuntoCarga;
 
+        if($IdPuntoCarga==-1) {
+            $IdPuntoCarga = PuntoCarga::where('GeneraOrdenMedica', true)->where('IdPuntoCarga', '<>', PuntoCarga::FARMACIA)->get()->pluck('IdPuntoCarga')->toArray();
+        }else {
+            $IdPuntoCarga = [$IdPuntoCarga];
+        }
+
 
         $data = CatalogoServicio::query()
         ->whereHas('puntos', function($query) use($IdPuntoCarga) {
-            return $query->where('idPuntoCarga', $IdPuntoCarga);
+            return $query->whereIn('idPuntoCarga', $IdPuntoCarga);
         })
         ->when($request->search, function($query, $search) {
             return $query->where(function($query) use($search){

@@ -1,10 +1,10 @@
 @php
-    $triaje = $fua->Atencion->AtencionCe;
+    // $triaje = $fua->Atencion->AtencionCe;
 
-    $presion = $triaje->TriajePresion;
-    $peso = $triaje->TriajePeso;
-    $talla = $triaje->TriajeTalla;
-    $imc = $triaje->Imc;
+    // $presion = $triaje->TriajePresion;
+    // $peso = $triaje->TriajePeso;
+    // $talla = $triaje->TriajeTalla;
+    // $imc = $triaje->Imc;
 
     // dd([
     //     'presion' => $presion,
@@ -13,6 +13,24 @@
     //     'imc' => $imc,
     // ]);
 
+    $resultadoActividad = function($codigo) use($fua) {
+        $actividad = $fua->FuaSmis->firstWhere('Codigo', $codigo);
+        return $actividad ? $actividad->Resultado : null;
+    };
+
+    $peso = $resultadoActividad('003');
+    $talla = $resultadoActividad('004');
+    $presion = $resultadoActividad('301');
+
+    $edadGestacional = $resultadoActividad('005');
+    $alturaUterina = $resultadoActividad('010');
+
+    $imc = null;
+    if( $peso && $talla){
+        $imc = number_format($peso / (($talla / 100) ** 2), 2);
+    }
+
+    // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
 <table>
     <tr>
@@ -63,7 +81,9 @@
 
     <tr>
         <td colspan="1" class="bbrl bold dark">EDAD GEST</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">
+            {{ $edadGestacional }}
+        </td>
         <td colspan="1" class="bbr" rowspan="2">APGAR</td>
         <td colspan="1" class="bbr bold dark" rowspan="2">1°</td>
         <td colspan="1" class="bbr wx" rowspan="2">{{--*--}}</td>
@@ -77,7 +97,9 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">ALTURA UTERINA</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">
+            {{ $alturaUterina }}
+        </td>
         <!-- <td colspan="1" class="bbr">APGAR</td>
         <td colspan="1" class="bbr">1°</td>
         <td colspan="1" class="bbr">{{--*--}}</td>

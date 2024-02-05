@@ -79,6 +79,7 @@
                             <v-tab>DIAGNÓSTICOS</v-tab>
                             <v-tab>FARMACIA</v-tab>
                             <v-tab>PROCEDIMIENTOS</v-tab>
+                            <v-tab>PREVENTIVOS</v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -127,15 +128,19 @@
                                     form-key="Procedimientos"
                                 />
                             </v-tab-item>
+                            <v-tab-item>
+                                <FuaSmis
+                                    :items="form.Smis"
+                                    :form="form"
+                                    form-key="Smis"
+                                />
+                            </v-tab-item>
                         </v-tabs-items>
 
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-
-                
-
                 <v-chip color="warning" v-if="form.Manual">
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
@@ -194,7 +199,7 @@ import FuaProcedimientos from './FuaProcedimientos.vue'
 import FuaInsumos from './FuaInsumos.vue'
 import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
-
+import FuaSmis from './FuaSmis.vue'
 import FuaObservaciones from './FuaObservaciones.vue'
 
 export default {
@@ -211,6 +216,7 @@ export default {
         FuaProcedimientos,
         FuaVacunas,
         FuaServiciosPreventivos,
+        FuaSmis,
         FuaObservaciones,
     },
 
@@ -243,6 +249,7 @@ export default {
                 Medicamentos: [],
                 Insumos: [],
                 Procedimientos: [],
+                Smis: [],
 
                 // Colegio
                 IE: null,
@@ -323,10 +330,7 @@ export default {
                     ApellidosNombres: null,
                 },
 
-                Smis: {},
-
                 Manual: false,
-
                 Observaciones: [],
             }),
 
@@ -388,7 +392,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action=action
-            this.tab = 0
+            this.tab = 4
 
             if(!this.loadedMeta) this.getMeta()
 

@@ -14,6 +14,7 @@ use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
 use Modules\SISPRO\Models\FuaResponsable;
 use Modules\SISPRO\Models\FuaSmi;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\Cpms;
 use Modules\SISPRO\Models\Maestra\Cpt;
 use Modules\SISPRO\Models\Maestra\Diagnostico;
@@ -81,9 +82,9 @@ trait FuaBuilder
         $this->Edad = $this->Atencion->Edad;
         $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
 
-        if($this->IdCondicionMaterna == 1) { //Gestante
+        if($this->IdCondicionMaterna == CondicionMaterna::GESTANTE) { //Gestante
             $this->FechaParto = $this->Atencion->FechaProbableParto? $this->Atencion->FechaProbableParto->format('Y-m-d'): null;
-        }else if($this->IdCondicionMaterna == 2) { //Puerpera
+        }else if($this->IdCondicionMaterna == CondicionMaterna::PUERPERA) { //Puerpera
             $this->FechaParto = $this->Atencion->FechaParto? $this->Atencion->FechaParto->format('Y-m-d'): null;
         }else { //Ninguna
             $this->FechaParto = null;
@@ -119,6 +120,8 @@ trait FuaBuilder
             $this->DestinoRefRenaes = null;
             $this->DestinoRefNumero = null;
         }
+
+        $this->Observaciones = null;
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -422,7 +425,21 @@ trait FuaBuilder
                 ];
             }
 
-            return collect($data);
+            if($this->Atencion->IdCondicionMaternaSis === CondicionMaterna::GESTANTE) {
+                // 005	Edad Gestacional (en Semanas)
+                $data[] = [
+                    'Codigo' => '005',
+                    'Resultado' => $this->Atencion->EdadGestacionalSemanas
+                ];
+                // 010	Altura Uterina
+                $data[] = [
+                    'Codigo' => '010',
+                    'Resultado' => $this->Atencion->AlturaUterina
+                ];
+            }
+
+            return collect($data); 
+
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
