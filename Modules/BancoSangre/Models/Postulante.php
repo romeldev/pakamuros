@@ -17,6 +17,8 @@ class Postulante extends ModelBase
 {
 
     protected $table = "bs_postulantes";
+    const HOMBRE = 1;
+    const MUJER = 2;
 
     protected $fillable = [
         "no_apto_perm",
@@ -60,8 +62,23 @@ class Postulante extends ModelBase
         return $this->hasMany(Solicitud::class);
     }
 
-    public function historico(){
-        return $this->solicitudes()->limit(5)->orderBy('fechaSolicitud','desc');
+    public function solicitudNoAptaPermanente()
+    {
+        return $this->hasOne(Solicitud::class)->where('precalificacion_id', 4)->orderBy('fechaSolicitud', 'desc');
+    }
+    public function ultimaSolicitudApta()
+    {
+        return $this->hasOne(Solicitud::class)->where('precalificacion_id', 2)->orderBy('fechaSolicitud', 'desc');
+    }
+
+    public function ultimaSolicitud()
+    {
+        return $this->hasOne(Solicitud::class)->orderBy('fechaSolicitud', 'desc');
+    }
+
+    public function historico()
+    {
+        return $this->solicitudes()->limit(5)->orderBy('fechaSolicitud', 'desc');
     }
 
     public function viajes()
@@ -72,45 +89,6 @@ class Postulante extends ModelBase
     public function donaciones()
     {
         return $this->hasMany(Donante::class);
-    }
-
-    //
-    public function scopeLikeFullName($builder, $apellidos_nombres)
-    {
-        return $builder->whereRaw("upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' '
-        + COALESCE(PrimerNombre,'')+ ' '
-         + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'')) like upper('%' +'" . $apellidos_nombres . "' + '%')");
-    }
-
-    public function getFullNameAttribute()
-    {
-        return strtoupper(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno, trim($this->Nombres)]));
-    }
-
-    public function getNamesAttribute()
-    {
-        $full_name = rtrim(ltrim($this->Nombres));
-        return rtrim(strtoupper($full_name));
-    }
-
-    public function getEdadAttribute()
-    {
-        return Carbon::parse($this->FechaNacimiento)->age;
-    }
-
-    public function getTipoEdadttribute()
-    {
-        $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->m;
-        }
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->d;
-        }
-        if ($age == 0) {
-            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->h;
-        }
-        return $age;
     }
 
     public function TipoDocIdentidad()
@@ -166,6 +144,50 @@ class Postulante extends ModelBase
     public function CentroPobladoProcedencia()
     {
         return $this->belongsTo(CentroPoblado::class, 'IdCentroPobladoProcedencia');
+    }
+
+    //
+    public function scopeLikeFullName($builder, $apellidos_nombres)
+    {
+        return $builder->whereRaw("upper(ApellidoPaterno + ' ' + ApellidoMaterno + ' '
+        + COALESCE(PrimerNombre,'')+ ' '
+         + COALESCE(SegundoNombre,'')+ ' ' + COALESCE(TercerNombre,'')) like upper('%' +'" . $apellidos_nombres . "' + '%')");
+    }
+
+    public function getFullNameAttribute()
+    {
+        return strtoupper(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno, trim($this->Nombres)]));
+    }
+
+    public function getNamesAttribute()
+    {
+        $full_name = rtrim(ltrim($this->Nombres));
+        return rtrim(strtoupper($full_name));
+    }
+
+    public function getEdadAttribute()
+    {
+        return Carbon::parse($this->FechaNacimiento)->age;
+    }
+
+    public function getDiasHabilitacionAttribute()
+    {
+        return $this->IdTipoSexo == self::HOMBRE ? 90 : 120;
+    }
+
+    public function getTipoEdadttribute()
+    {
+        $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->y;
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->m;
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->d;
+        }
+        if ($age == 0) {
+            $age = Carbon::parse($this->FechaNacimiento)->diff(Carbon::now())->h;
+        }
+        return $age;
     }
 
     public function updatePaciente(array $newData)

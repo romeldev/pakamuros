@@ -9,6 +9,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Laboratorio\Models\InterLabCabecera;
 
 class Orden extends ModelBase
 {
@@ -91,6 +92,10 @@ class Orden extends ModelBase
 
     public function atencion(){
         return $this->belongsTo(Atencion::class, 'id_atencion','IdCuentaAtencion');
+    }
+
+    public function interLabCabecera(){
+        return $this->hasOne(InterLabCabecera::class, 'num_orden', 'IdOrdenLaboratorio')->withDefault();
     }
 
     public function tipoServicio()

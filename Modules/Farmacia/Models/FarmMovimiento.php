@@ -7,6 +7,7 @@ use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\Traits\HasCompositePrimaryKey;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
@@ -20,7 +21,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 
 class FarmMovimiento extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimiento";
     public $incrementing    = false;
     public $timestamps      = false;

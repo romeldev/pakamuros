@@ -81,21 +81,21 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.departamentos"
+                            <v-autocomplete :loading="form.busy" :items="meta.departamentos" @change="getProvincias()"
                                 v-model="form.IdDepartamentoDomicilio" dense outlined label="Departamento"
                                 hide-details="auto" :error-messages="form.errors.get('IdDepartamentoDomicilio')"
                                 :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
-                            <v-autocomplete :loading="form.busy" :items="meta.provincias"
+                            <v-autocomplete :loading="form.busy" :items="meta.provincias" @change="getDistritos()"
                                 v-model="form.IdProvinciaDomicilio" dense outlined label="Provincia" hide-details="auto"
                                 :error-messages="form.errors.get('IdProvinciaDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12" md="3">
                             <v-autocomplete :loading="form.busy" :items="meta.distritos" v-model="form.IdDistritoDomicilio"
-                                dense outlined label="Distrito" hide-details="auto"
+                                dense outlined label="Distrito" hide-details="auto" @change="getCentrosPoblados()"
                                 :error-messages="form.errors.get('IdDistritoDomicilio')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
@@ -145,6 +145,25 @@
                 </v-col>
             </v-row>
         </v-card-text>
+        <v-card-actions v-if="form.Info.NoAptoPerm">
+            <v-alert dense outlined type="error">
+                <strong>Alerta:</strong> El postulante no se encuentra apto para donar permanentemente
+            </v-alert>
+        </v-card-actions>
+        <v-card-actions v-if="showAlertInfo">
+            <v-row dense>
+                <v-col cols="12"><v-alert dense outlined type="warning" v-if="diasUltimaDonacion < diasHabilitacion">
+                        <strong>Alerta:</strong> El postulante tiene una donación reciente <strong>({{
+                            form.Info.FechaUltimaDonacion
+                        }})</strong>, no puede donar hasta que pasen
+                        <strong>{{ diasHabilitacion - diasUltimaDonacion }} días</strong>
+                    </v-alert></v-col>
+                <v-col cols="12"><v-alert dense outlined type="warning" v-if="diasParaHabilitacion < 0">
+                        <strong>Alerta:</strong> El postulante no se encuentra apto para donar, hasta que pasen
+                        <strong>{{ diasParaHabilitacion * -1 }} días</strong>
+                    </v-alert></v-col>
+            </v-row>
+        </v-card-actions>
         <!-- <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR PACIENTE</v-btn>
@@ -197,6 +216,7 @@ export default {
             Otros: null,
             Viajes: [],
             Historico: [],
+            Info: [],
         }),
         original: null,
         historicoHeaders: [
@@ -227,6 +247,22 @@ export default {
         historico() {
             if (!this.idSolicitud) return this.form.Historico;
             return this.form.Historico.filter(item => item.Id != this.idSolicitud);
+        },
+        diasHabilitacion() {
+            return this.form.Info.DiasHabilitacion ?? 120;
+        },
+        diasUltimaDonacion() {
+            if (!this.form.Info.FechaUltimaDonacion) return 120;
+            return this.$moment().diff(this.form.Info.FechaUltimaDonacion, 'days');
+        },
+        diasParaHabilitacion() {
+            if (!this.form.Info.FechaHabilitacion) return 0;
+            return this.$moment().diff(this.form.Info.FechaHabilitacion, 'days');
+        },
+        showAlertInfo() {
+            if (!(this.form.Info.FechaUltimaDonacion || this.form.Info.FechaHabilitacion)) return false;
+            let DiaHabilitacion = this.diasHabilitacion;
+            return this.diasUltimaDonacion < DiaHabilitacion || this.diasParaHabilitacion < 0;
         }
     },
     watch: {
@@ -284,7 +320,8 @@ export default {
             }
         },
         clearPostulante() {
-            this.valueCmp = null;
+            this.$emit('input', null);
+            // this.valueCmp = null;
             this.clearForm();
         },
         async fetchPostulante() {

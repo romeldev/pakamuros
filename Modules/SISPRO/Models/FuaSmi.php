@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
+use Modules\SISPRO\Models\Maestra\Preventivo;
 
 class FuaSmi extends ModelSISPRO {
 
@@ -40,5 +41,10 @@ class FuaSmi extends ModelSISPRO {
         $parts = $trama->getParts();
 
         return implode('|', $parts);
+    }
+
+    public function preventivo()
+    {
+        return $this->belongsTo(Preventivo::class, 'Codigo', 'Codigo')->withDefault();
     }
 }

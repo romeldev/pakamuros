@@ -29,6 +29,7 @@ use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class CommonController extends Controller
 {
@@ -326,6 +327,12 @@ class CommonController extends Controller
         $data = [];
         $data['condiciones'] = Condicion::DisplaySelect();
         $data['secciones'] = TipoSeccionDental::get();
+
+        return $data;
+    }
+
+    public function getGestanteMeta($request){
+        $data['condicionMaterna'] = CondicionMaterna::DisplaySelect();
 
         return $data;
     }

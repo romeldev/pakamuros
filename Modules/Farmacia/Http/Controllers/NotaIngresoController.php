@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Resources\NotaIngresoResource;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoNotaIngreso;
+use Modules\Farmacia\Models\Ingreso;
 
 class NotaIngresoController extends Controller
 {
@@ -16,6 +17,10 @@ class NotaIngresoController extends Controller
         $records = $this->getData($request)->paginate($request->per_page ?? 10);
 
         return NotaIngresoResource::collection($records);
+    }
+
+    public function show(Ingreso $ingreso){
+        return response()->json(NotaIngresoResource::make($ingreso));
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

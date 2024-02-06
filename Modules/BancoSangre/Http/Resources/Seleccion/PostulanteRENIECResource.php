@@ -39,6 +39,12 @@ class PostulanteRENIECResource extends JsonResource
             'Edad'                      => Carbon::parse($this->FechaNacimiento)->age,
             'Viajes'                    => [],
             'Historico'                 => [],
+            'Info'                      => [
+                'DiasHabilitacion'       => $this->IdTipoSexo == 1 ? 90 : 120,
+                'FechaUltimaDonacion'   => null,
+                'FechaHabilitacion'     => null,
+                'NoAptoPerm'            => false,
+            ]
         ];
     }
 }

@@ -158,7 +158,13 @@ class FuaShowResource extends JsonResource
             ],
 
 
-            'Smis' => $this->FuaSmis,
+            'Smis' => $this->FuaSmis->map(function($detalle) {
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'Resultado' => $detalle->Resultado,
+                    'Descripcion' => $detalle->Preventivo->Descripcion,
+                ];
+            }),
 
             'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones)
         ];

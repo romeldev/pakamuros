@@ -323,7 +323,8 @@ class OrdenLaboratorio extends Model
         $interCab->cama = "00";
         $interCab->dxCodigo = "00";
         $interCab->dx = "S/N";
-        $interCab->medicoDNI = $userMedico->DNI ?? 'S/N';
+        $interCab->medicoDNI = $userMedico->DNI ? substr($userMedico->DNI, 0, 8) : 'S/N';
+        $interCab->medicoDocIdent = $userMedico->DNI ?? 'S/N';
         $interCab->medico = $userMedico->FullName ?? 'S/N';
         $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
         $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';

@@ -62,7 +62,12 @@
                 <v-list-item-title class="error--text"
                   >Eliminar</v-list-item-title>
               </v-list-item>
+              <v-list-item @click="clickCrud('delete', item)">
+                <v-list-item-title class="text--lighten-2"
+                  >Reprogramar</v-list-item-title>
+              </v-list-item>
             </v-list>
+            
           </v-menu>
         </template>
       </v-data-table>

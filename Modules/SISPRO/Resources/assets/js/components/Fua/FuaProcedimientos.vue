@@ -3,6 +3,18 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
+            <!-- <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarProcedimientos" v-if="readonly==false">
+                Nuevo
+            </v-btn> -->
+
+            <BuscadorServMed class="ml-3"
+                :TienePaquetes="false"
+                :IdPuntoCarga="-1"
+                :IdTipoFinanciamiento="2"
+                @click:row="handleBuscarProcedimientos"
+                v-if="readonly==false"
+            />
+
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -23,7 +35,7 @@
                             'input-invalid': form.errors.has(`${formKey}.${index}.Codigo`)
                         }"
                         :title="form.errors.get(`${formKey}.${index}.Codigo`)"
-                        :readonly="true"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.CodigoCPMS`]="{ item, index }" >
@@ -33,16 +45,16 @@
                             'input-invalid': form.errors.has(`${formKey}.${index}.CodigoCPMS`)
                         }"
                         :title="form.errors.get(`${formKey}.${index}.CodigoCPMS`)"
-                        :readonly="true"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.CodigoDx`]="{ item, index }" >
                     <select v-model="item.CodigoDx"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${formKey}.${index}.NumeroDx`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CodigoDx`)
                         }"
-                        :readonly="true"
+                        :readonly="readonly"
                     >
                         <option v-for="(item, key) in diagnosticos"
                             :key="key"
@@ -62,6 +74,16 @@
                         :readonly="false"
                     />
                 </template>
+                <template v-slot:[`item.CantidadPrescrita`]="{ item, index }" >
+                    <input v-model="item.CantidadPrescrita"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.CantidadPrescrita`)
+                        }"
+                        :title="form.errors.get(`${formKey}.${index}.CantidadPrescrita`)"
+                        :readonly="readonly"
+                    />
+                </template>
                 <template v-slot:[`item.CantidadEjecutada`]="{ item, index }" >
                     <input v-model="item.CantidadEjecutada"
                         :class="{
@@ -69,8 +91,13 @@
                             'input-invalid': form.errors.has(`${formKey}.${index}.CantidadEjecutada`)
                         }"
                         :title="form.errors.get(`${formKey}.${index}.CantidadEjecutada`)"
-                        :readonly="false"
+                        :readonly="readonly"
                     />
+                </template>
+                <template v-slot:[`item.Actions`]="{ item }" >
+                    <v-btn small icon>
+                        <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
+                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -87,11 +114,13 @@ export default {
 
         form: { type: Object },
         formKey: { type: String },
+
+        readonly: { type: Boolean, default: false },
     },
 
     data() {
         return {
-            icon: 'mdi-pill',
+            icon: 'mdi-table',
             title: 'PROCEDIMIENTOS',
 
             headers: [
@@ -99,16 +128,52 @@ export default {
                 { text: 'CODIGO', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'CPMS', value: 'CodigoCPMS', align: 'center', width: 100 },
                 { text: 'DESCRIPCION', value: 'Descripcion' },
-                { text: 'IND', value: 'CantidadPrescrita' },
+                { text: 'IND', value: 'CantidadPrescrita', align: 'center', width: 80 },
                 { text: 'EJE', value: 'CantidadEjecutada', align: 'center', width: 80 },
                 { text: 'RES', value: 'Resultado', align: 'center', width: 120 },
                 { text: 'CodigoDx', value: 'CodigoDx', align: 'center' },
                 { text: 'TP', value: 'IdTipoPersonal', align: 'center' },
                 { text: 'E', value: 'IdEspecialidad', align: 'center' },
                 // { text: 'NumeroDx', value: 'NumeroDx', align: 'center', width: 100 },
+                { text: '', value: 'Actions', width: 60, align: 'center' },
             ],
         }
     },
+
+    methods: {
+        removeItem(item) {
+            const index = this.items.findIndex(x => x.Codigo == item.Codigo)
+            this.items.splice(index, 1)
+        },
+
+        openBuscarProcedimientos() {
+            this.$refs.BuscarProcedimientos.open()
+        },
+
+        handleBuscarProcedimientos({item}) {
+            const found = this.items.find(x => x.Codigo === item.Codigo)
+            if(found) {
+                this.$toast('warning', `El procedimiento ${found.Descripcion} ya esta agregado.`)
+                return
+            }
+            // console.log(this.form.Responsable)
+            this.items.push({
+                Codigo: item.CodigoCpt,
+                CantidadPrescrita: null,
+                CantidadEjecutada: null,
+                PrecioUnitario: item.Precio,
+                Descripcion: item.Nombre,
+                CodigoDx: null,
+                CodigoCPMS: item.Codigo,
+                Resultado: null,
+
+                IdTipoDocProf: this.form.Responsable.IdTipoDocumento,
+                NroDocProf: this.form.Responsable.NumeroDocumento,
+                IdTipoPersonal: this.form.Responsable.IdTipoPersonal,
+                IdEspecialidad: this.form.Responsable.IdEspecialidad,
+            })
+        },
+    }
 }
 </script>
 
@@ -116,8 +181,8 @@ export default {
     .input-cell {
         width: 100% !important;
         outline: 0 !important;
-
         text-align-last:center !important;
+        background-color: #D7D7D7 !important;
     }
 
     .input-cell:focus {

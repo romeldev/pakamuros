@@ -21,6 +21,7 @@ class CatalogoServicioResource extends JsonResource
             'Nombre' => $this->Nombre2,
             'Precio' => $precio? $precio->PrecioUnitario : 0,
             'Precios' => $this->Precios,
+            'CodigoCpt' => $this->CodigoCpt,
         ];
     }
 }
