@@ -15,10 +15,10 @@ class ServicioResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdEspecialidad'=> $this->IdEspecialidad,
+            'IdServicio'=> $this->IdServicio,
             'Nombre'=> $this->Nombre,
             'IdDepartamento'=> $this->IdDepartamento,
-            'IdTipoServicio2'=> $this->IdTipoServicio2,
+            'IdTipoServicio'=> $this->IdTipoServicio,
             'IdServicioCatalogo'=> $this->IdServicioCatalogo,
             'IdUps'=>  $this->IdUps,
             'TiempoPromedioAtencion'=>  $this->TiempoPromedioAtencion,

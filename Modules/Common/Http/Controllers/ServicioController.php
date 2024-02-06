@@ -17,18 +17,20 @@ class ServicioController extends Controller
      */
     public function index(Request $request)
     {
-        $query =  Servicio::query()
-        
-        ->when($request->IdTipoServicio2,function($query, $value){          
-            $query->where('IdTipoServicio2',$value);
+        $query =  Servicio::query()      
+        ->when($request->IdTipoServicio,function($query, $value){          
+            $query->where('IdTipoServicio',$value);
         })
         ->when($request->IdDepartamento,function($query, $value){          
             $query->where('IdDepartamento',$value);
         })
         ->when($request->IdServicioCatalogo,function($query, $value){          
             $query->where('IdServicioCatalogo',$value);
-        });
-        $query->orderBy('IdDepartamento')->orderBy('IdUps');
+        });        
+        $query
+            ->orderBy('IdDepartamento')
+            ->orderBy('Nombre');
+
         $records = $query->paginate($request->itemsPerPage);      
         return ServicioResource::collection($records);
     }

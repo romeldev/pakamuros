@@ -135,6 +135,18 @@
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
+                    <!-- IdTipoSexo -->
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined
+                            :items="meta.tiposSexo"
+                            label="Sexo"
+                            v-model="form.IdTipoSexo"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoSexo')"
+                            :error-messages="form.errors.get('IdTipoSexo')"
+                            :readonly="readonly"
+                        ></v-autocomplete>
+                    </v-col>
                     <!-- IdTipoEmpleado -->
                     <v-col cols="12" sm="4">
                         <v-autocomplete dense outlined
@@ -352,6 +364,7 @@ export default {
 
                 Firma: null,
                 Imagen: null,
+                IdTipoSexo: null,
             }),
 
             action: null,
@@ -405,6 +418,9 @@ export default {
 
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen
+                    this.form.IdTipoSexo = data.data.IdTipoSexo
+
+                    // console.log('identidad', data.data)
 
                     if(this.action=='create'){
                         this.form.Usuario = data.data.NroDocumento
