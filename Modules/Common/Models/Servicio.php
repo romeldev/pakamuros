@@ -70,7 +70,7 @@ class Servicio  extends ModelSIGH
         $this->MedicoNoMedico=$request->MedicoNoMedico;  
         $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
         $this->IdUps=$request->IdUps;                     
-        $this->IdTipoServicio2=$request->IdTipoServicio2;                     
+        $this->IdTipoServicio=$request->IdTipoServicio;                     
         $this->save();   
         return $this;
     } 

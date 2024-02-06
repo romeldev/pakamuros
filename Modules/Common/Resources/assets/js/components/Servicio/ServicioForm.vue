@@ -256,7 +256,7 @@ export default {
                 const url =
                     method == "POST"
                         ? `/common/servicio`
-                        : `/common/servicio/${this.form.IdEspecialidad}`;
+                        : `/common/servicio/${this.form.IdServicio}`;
                 const { data } = await this.form.submit(method, url);
 
                 // return
