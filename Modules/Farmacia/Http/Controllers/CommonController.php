@@ -15,6 +15,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\RelMod;
@@ -136,9 +137,20 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    public function findMovVentaDetallesCuenta($request)
+    public function findMovVentaDetallesPorCuenta($request)
     {
+        //VALIDATE REQUEST
+        $request->validate([
+            'Cuenta' => 'required|integer',
+        ]);
         $records = FarmMovimientoVentaDetalle::query()
+            ->with([
+                'venta.movimiento.destino',
+                'venta.movimiento.origen',
+                'bien',
+                'ordenBien',
+                'devoluciones'
+            ])
             ->whereHas('venta', function ($q) use ($request) {
                 $q->where('idCuentaAtencion', $request->Cuenta);
             })
@@ -147,6 +159,33 @@ class CommonController extends Controller
             })
             ->get();
 
-        return response()->json($records);
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaDetalleResource::collection($records));
+    }
+
+    public function findMovVentaPorComprobante($request)
+    {
+        //VALIDATE REQUEST
+        $request->validate([
+            'Serie' => 'required|string',
+            'Correlativo' => 'required',
+        ]);
+        $DocumentoNumero = $request->Serie . '-' . cajaDocNumeroFormat($request->Correlativo);
+        $record = FarmMovimientoVenta::query()
+            ->with([
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'detalles.bien',
+                'detalles.ordenBien',
+                'detalles.devoluciones'
+            ])
+            ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+                $q->where('idEstadoMovimiento', 1)
+                    ->where('DocumentoNumero', $DocumentoNumero);
+            })
+            ->whereNull('idCuentaAtencion')
+            ->first();
+
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::make($record));
     }
 }

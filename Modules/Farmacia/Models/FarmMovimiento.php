@@ -25,7 +25,7 @@ class FarmMovimiento extends ModelSIGH
     protected $table        = "farmMovimiento";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+    protected $primaryKey   = ["MovNumero", "MovTipo"];
     protected $dates        = ["fechaAnulacion", "fechaCreacion"];
 
     protected $fillable     = [
@@ -114,6 +114,10 @@ class FarmMovimiento extends ModelSIGH
     public function tipoDocumento(): BelongsTo
     {
         return $this->belongsTo(TipoDocumento::class, 'DocumentoIdtipo', 'idTipoDocumento');
+    }
+
+    public function ordenBien(){
+        return $this->belongsTo(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
     public static function storeVentaDirecta($request): FarmMovimiento

@@ -19,7 +19,7 @@
                 </template>
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject>
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject :disableSelectFunction="disableSelectFunction">
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -33,6 +33,7 @@ export default {
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
         disabledSearched: { type: Boolean, default: false },
+        disableSelectFunction: { default: null },
         loading: { type: Boolean, default: false },
         error: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },

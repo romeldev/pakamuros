@@ -33,4 +33,8 @@ class FactBienPago extends ModelSIGH {
         return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
     }
 
+    public function orden(){
+        return $this->belongsTo(FactOrdenBien::class, 'IdOrden', 'idOrden');
+    }
+
 }
