@@ -23,7 +23,7 @@
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
                 <v-col class="flex" md="3">
-                    <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio2"
+                    <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
             </v-row>
@@ -74,9 +74,9 @@ export default {
             title: "Gestión de Servicios",
             loading: false,
             form: new Form({
-                IdEspecialidad: null,
+                IdServicio: null,
                 IdServicioCatalogo:null,
-                IdTipoServicio2: null,
+                IdTipoServicio: null,
                 IdDepartamento:null,
                 BuscarPor: "NombreServicio",
                 BuscarTexto: null,
@@ -165,10 +165,10 @@ export default {
         updateItem({ action, item }) {
 
             if (action == 'edit') {
-                const index = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
+                const index = this.items.findIndex(x => x.IdServicio == item.IdServicio)
                 this.items.splice(index, 1, item)
             } else if (action == 'delete') {
-                const index = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
+                const index = this.items.findIndex(x => x.IdServicio == item.IdServicio)
                 this.items.splice(index, 1)
             } else {
                 this.getData()
