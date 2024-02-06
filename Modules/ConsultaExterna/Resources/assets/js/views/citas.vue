@@ -16,7 +16,8 @@
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico" item-text="ApellidosNombres"
                         label="Medico" v-model="form.IdMedico" hide-details="auto" clearable @click:clear="clearMedico()"
-                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"></v-autocomplete>
+                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')">
+                    </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="consultorioComp" item-value="IdServicio" item-text="Nombre"
@@ -32,6 +33,31 @@
                 </v-col>
                 <v-col cols="12">
                     <v-btn @click="clear" color="error" block outlined>LIMPIAR FILTROS</v-btn>
+                </v-col>
+                <v-col cols="12">
+                    <v-alert dense text type="warning">
+                        <!-- <template v-slot:prepend-inner>
+                            <v-icon>mdi-information</v-icon>
+                        </template> -->
+                        <v-row>
+                            <v-col cols="12">
+                                <template v-if="form.Fecha">
+                                    <span>FECHA: </span>{{ form.Fecha }} <br>
+                                </template>
+                                <template v-if="form.IdProgramacion">
+                                    <template v-if="!form.Fecha">
+                                        <span>FECHA: </span>{{ programacion?.Fecha }} <br>
+                                    </template>
+                                    <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
+                                    <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
+                                    <span>Medico: </span>{{ medicos.find(x => x.IdMedico ==
+                                        programacion.IdMedico)?.ApellidosNombres }} <br>
+                                    <span>Consultorio: </span>{{ servicios.find(x => x.IdServicio ==
+                                        programacion.IdServicio)?.Nombre }}
+                                </template>
+                            </v-col>
+                        </v-row>
+                    </v-alert>
                 </v-col>
             </v-row>
         </v-col>
