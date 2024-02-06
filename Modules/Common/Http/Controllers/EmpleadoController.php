@@ -112,7 +112,7 @@ class EmpleadoController extends Controller
                     'ApellidoPaterno' => $data['apellido_paterno'],
                     'ApellidoMaterno' => $data['apellido_materno'],
                     'Nombres' => $data['nombres'],
-                    'Sexo' => $data['sexo'],
+                    'IdTipoSexo' => $data['sexo']? (int) $data['sexo'] : null,
                     'FechaNacimiento' => Carbon::createFromFormat('d/m/Y', $data['fecha_naci'])->format('Y-m-d'),
                     'Imagen' => $data['imagen'],
                     'Firma' => $data['firma'],
