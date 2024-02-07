@@ -2,6 +2,7 @@
 
 namespace App\SIGH\Models\Common;
 
+use App\Models\Admision\FacturacionCuentaAtencion;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
@@ -43,6 +44,7 @@ use Modules\Emergencia\Models\Triaje;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
+use NumberFormatter;
 
 class Atencion extends ModelSIGH
 {
@@ -219,6 +221,18 @@ class Atencion extends ModelSIGH
     public function setIdTipoFinanciamientoAttribute($value)
     {
         $this->attributes['IdFormaPago'] = $value;
+    }
+    public function getConsumoServicioAttribute(){
+        $formatter = new NumberFormatter('es_PE', NumberFormatter::CURRENCY);
+        $total = 0.0;
+        foreach ($this->ordenServicioConsumo as $consumoServicio) {
+            $servicioDespacho = ServicioDespacho::where('idOrden',$consumoServicio->IdOrden)->get();
+            foreach ($servicioDespacho as $despacho) {
+                $total += floatval($despacho->Total); 
+            }
+        }
+        return $formatter->formatCurrency($total, 'PEN');
+
     }
 
     // public function getIdFuenteFinanciamientoAttribute()
@@ -453,6 +467,10 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
     }
+    public function atencionDiagnosticosEgreso(): HasMany
+    {
+        return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::EGRESO_HOSPITALIZACION_EMERGENCIA);
+    }
 
     // @alias
     public function diagnosticos()
@@ -497,6 +515,10 @@ class Atencion extends ModelSIGH
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
+    public function ordenServicioConsumo() // punto carga: consumo en servicio
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->where('IdPuntoCarga',1);
+    }
 
     public function medicoIngreso()
     {
@@ -532,6 +554,10 @@ class Atencion extends ModelSIGH
     public function estancias(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+    }
+    public function estanciasDx(): HasMany
+    {
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion')->orderBy('Secuencia');
     }
 
     public function calTiempoEstancia($format = 'hours')

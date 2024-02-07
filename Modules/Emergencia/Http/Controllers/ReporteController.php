@@ -5,7 +5,9 @@ namespace Modules\Emergencia\Http\Controllers;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\CuentaAtencion;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Carbon\Carbon;
@@ -14,7 +16,11 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Http\Response;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
+use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
+use Modules\Emergencia\Http\Resources\AtencionesExport;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
 use Modules\Emergencia\Models\Triaje;
@@ -134,5 +140,122 @@ class ReporteController extends Controller
         }else {
             return ReporteTriajeResource::collection($triajes);
         }
+    }
+
+    public function hospitalizacionIngreso(Request $request){
+        $data = $this->getRecortsHospitalizacion($request)
+                            ->paginate($request->itemsPerPage);
+
+        return AtencionDiagnosticoReportResource::collection($data);
+    }
+
+    public function getRecortsHospitalizacion($request){
+
+        $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia,IdTipoNumeracion',
+                                //'paciente.tipoNumeracion:IdTipoNumeracion,Descripcion',
+                                'condicionAlta:IdCondicionAlta,Descripcion',
+                                'tipoEdad:IdTipoEdad,Codigo',
+                                'tipoAlta:IdTipoAlta,Descripcion',
+                                'gravedad:IdTipoGravedad,Descripcion',
+                                'cuenta:IdCuentaAtencion,IdUsuarioCrea,FechaCreacion',
+                                'cuenta.usuarioCrea:IdEmpleado,Usuario,ApellidoPaterno,ApellidoMaterno,Nombres',
+                                'atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca',
+                                'paciente.sexo',
+                                'paciente.distritoDomicilio.provincia.departamento',
+                                'paciente.centroPobladoProcedencia',
+                                'fuenteFinanciamiento:IdFuenteFinanciamiento,Descripcion',
+                                'servicioIngreso:IdServicio,Nombre,Codigo',
+                                'servicioEgreso:IdServicio,Nombre,Codigo',
+                                'atencionDiagnosticosIngreso:IdAtencion,IdDiagnostico,IdClasificacionDx,IdSubclasificacionDx',
+                                'atencionDiagnosticosIngreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
+                                'atencionDiagnosticosEgreso:IdAtencion,IdDiagnostico,IdClasificacionDx,IdSubclasificacionDx',
+                                'atencionDiagnosticosEgreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
+                                'estancias',//:IdEstanciaHospitalaria,IdAtencion,IdServicio,IdDiagnostico',
+                                'estancias.servicio:IdServicio,Nombre',
+                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10'])//: '])
+                    ->where('idEstadoAtencion','!=',0)
+                    ->when($request->archivo, function($q,$value){
+                        $q->whereHas('paciente', function($q) use($value){
+                            $q->where('NroHistoriaClinica', 'LIKE', "%$value%");
+                        });
+                    })
+                    ->when($request->pacienteId, function($q,$value){
+                        $q->where('IdPaciente', $value);
+
+                    })
+                    ->when($request->tipoServicio, function($q, $value){ // H:hospitalización ; E:emergencia
+                        if($value == 'H'){
+                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION); //Hospitalización:3
+                        }if($value == 'E'){
+                            $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                        }
+                    })
+                    ->when($request->servicioId, function($q, $value){
+                        $q->where('IdServicioIngreso',$value);
+                    })
+                    ->when(!$request->servicioId, function($q) use($request){
+                        if($request->especialidadId){
+                            $q->whereHas('servicioIngreso',function($q) use($request){
+                                $q->where('IdEspecialidad',$request->especialidadId);
+                            });
+                        }elseif($request->departamentoId){
+                            $q->whereHas('servicioIngreso.especialidad',function($q) use($request){
+                                $q->where('IdDepartamento',$request->departamentoId);
+                            });
+                        }
+                    })
+                    //->where('EsPacienteExterno', '<>', 1)
+                    
+                    ->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request) {
+                        if ($request->fecha_desde && $request->fecha_hasta) {
+                            $q->whereDate('FechaIngreso', '>=', $request->fecha_desde)
+                            ->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
+                        }else if($request->desde){
+                            $q->whereDate('FechaIngreso', '>=', $request->fecha_desde);
+                        }else $q->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
+                        
+                    });
+                    
+        return $data;
+
+    }
+
+    public function hospitalizacionIngresoExport( Atencion $atencion, $formato){
+        try {
+            return $this->$formato($atencion);
+        } catch (\Exception $e) {
+            return response()->json($e->getMessage(), 500);
+        }
+        //return view('emergencia::reports.diagnostico.reportPdf', compact('atencion'));
+        return true;
+    }
+
+    public function formato($atencion)
+    {   
+        $mpdf = mpdfclass(["margin_top" => 22]);
+        $img_1 = 'img/logo/hospi.png';
+        $mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
+        $mpdf->loadView('emergencia::reports.diagnostico.reportPdf', compact('atencion'));
+        return $mpdf->stream();
+    }
+
+    public function excel(Request $request)
+    {   if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
+        if($request->tipoServicio == 'E')$archivoName = 'Emergencia.xlsx';
+        $data = $this->getRecortsHospitalizacion($request)->get();
+        $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 'fechaInicio'=> $request->fecha_desde, 'fechaFin'=> $request->fecha_hasta, 'tipoServicio'=>$request->tipoServicio]);
+        return Excel::download(new AtencionesExcelExport ($view), $archivoName);
+    }
+
+    public function buscarPaciente(Request $request){
+        $data = [];
+        if($request->data){
+            $data = Paciente::when($request->data, function($q,$value){
+                $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',PrimerNombre, ' ',SegundoNombre) LIKE ?", ["%$value%"]); 
+                })
+                ->displaySelect();
+        }
+        return $data;
+  
     }
 }

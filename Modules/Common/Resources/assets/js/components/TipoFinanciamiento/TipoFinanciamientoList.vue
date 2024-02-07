@@ -18,16 +18,8 @@
                     <v-text-field dense outlined
                         type="number"
                         placeholder="ID"
+                        label="ID"
                         v-model="form.IdTipoFinanciamiento"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Descripcion"
-                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -37,6 +29,7 @@
                         clearable
                         :items="meta.tipoVenta"
                         type="search"
+                        label="Tipo Venta"
                         placeholder="Tipo Venta"
                         v-model="form.tipoVenta"
                         hide-details
@@ -52,6 +45,16 @@
                         v-model="form.GeneraPago"
                         @change="getData()"
                     ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="3">
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Descripción"
+                        placeholder="Descripción"
+                        v-model="form.Descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
                 </v-col>
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering

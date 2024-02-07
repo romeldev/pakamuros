@@ -30,6 +30,7 @@ class Especialidad extends ModelSIGH {
             return [
                 'value' => $item->IdEspecialidad,
                 'text'  => $item->Nombre,
+                'IdDepartamento' => $item->IdDepartamento,
             ];
         });
     }

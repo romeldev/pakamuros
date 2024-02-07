@@ -14,6 +14,7 @@ use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Atencion;
 use App\Models\Paciente;
+use App\Models\Parametros;
 use Modules\ArchivoClinico\Http\Resources\AtencionHospResource;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
@@ -279,7 +280,14 @@ class MovimientoHCController extends Controller
     {   
         $formData = $request->input('formData');
         DB::beginTransaction();
+        
         try {
+            $parametro = Parametros::where('Tipo','Correlativo')
+                    ->where('Codigo','AGRUP_MOV_HC')
+                    ->first();
+            //dd($parametro->IdParametro);
+            $grupoMovimiento = $parametro->ValorInt +1;
+        //dd($grupoMovimiento);
             $cant = 0;
             foreach ($request->input('elementos') as $data) {
                 MovimientoHistoria::create([
@@ -292,12 +300,17 @@ class MovimientoHCController extends Controller
                     'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdGrupoMovimiento' => 516342,
+                    'IdGrupoMovimiento' => $grupoMovimiento,
                     'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
 
                 ]);
                 $cant++;
             }
+            /*$valor = Parametros::find($parametro->IdParametro);
+            $valor->update([
+                'ValorInt' => $grupoMovimiento,
+            ]);*/
+            //dd($valor);
             DB::commit();
             return response()->json(['message'=>true , 'cant'=> $cant]);// new MovimientoHCResource($data);
         } catch (\Exception $e) {

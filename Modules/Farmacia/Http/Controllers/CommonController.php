@@ -11,6 +11,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 
@@ -99,5 +100,10 @@ class CommonController extends Controller
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return AtencionShowResource::collection($meta);
+    }
+
+    public function metaSaldoDetallado(){
+        $meta['almacenOptions'] = Almacen::where('idEstado',1)->displaySelect();
+        return $meta;
     }
 }

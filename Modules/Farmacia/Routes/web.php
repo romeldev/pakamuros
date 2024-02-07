@@ -10,6 +10,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
         Route::get('saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
         Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+        Route::get('saldo-detallado','FarmaciaReporteController@reporteSaldoDetallado');
+        Route::get('saldo-detallado/excel','FarmaciaReporteController@reporteSaldoDetalladoExcel');
     });
 
     // Peticiones asociadas a reportes

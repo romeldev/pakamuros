@@ -80,6 +80,7 @@ class Consultorio extends ModelSIGH
                 'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
                 'IdDepartamentoId'=>$item->Especialidades->IdDepartamento,
+                'IdEspecialidad'=>$item->Especialidades->IdEspecialidad,
             ];
         });
     } 
