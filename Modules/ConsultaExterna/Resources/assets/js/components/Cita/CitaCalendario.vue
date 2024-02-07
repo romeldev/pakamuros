@@ -25,7 +25,7 @@
                                 <v-icon :color="IconColor(nroCupos)" v-if="dia.programacion">
                                     mdi-clock-time-four-outline
                                 </v-icon>
-                                <strong v-if="showNroCupos(dia)" :class="nroCupos == 0 ? 'text-danger':'text-primary'">
+                                <strong v-if="showNroCupos(dia)" :class="nroCupos == 0 ? 'text-danger' : 'text-primary'">
                                     {{ nroCupos }}
                                 </strong>
                                 <!-- <strong v-if="programacion?.Fecha == dia.fecha">{{ programacion.CuposFreeCount }}</strong> -->
@@ -101,6 +101,7 @@ export default {
         },
 
         onClick(data) {
+            if (!data.programacion) return;
             if (data.fecha === this.value) {
                 this.$emit('input', null)
             } else {

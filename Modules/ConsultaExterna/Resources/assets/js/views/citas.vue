@@ -32,7 +32,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-btn @click="clear" color="error" block outlined>LIMPIAR FILTROS</v-btn>
+                    <v-btn @click="clear()" color="error" block outlined>LIMPIAR FILTROS</v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-alert dense text type="warning">
@@ -65,7 +65,7 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :programacion="programacion" :programaciones="programacionesFiltradas"
+            <CitaCalendario :periodo="form.Periodo" :programacion="programacion" :programaciones="programacionesFiltradasWithoutFecha"
                 :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
@@ -188,7 +188,10 @@ export default {
             return this.programaciones.filter(x => x.Fecha == this.form.Fecha)
         },
         consultorioComp() {
-            let consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            let consultorios = this.servicios;
+            if (this.form.IdMedico) {
+                consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            }
             if (this.form.IdEspecialidad) {
                 let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
                 consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
@@ -226,8 +229,21 @@ export default {
             return temp;
         },
 
+        programacionesFiltradasWithoutFecha() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : medicos.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            return temp;
+        },
+
         fechasProgramadas() {
-            return this.programacionesFiltradas.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
+            return this.programacionesFiltradasWithoutFecha.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
         },
 
         programacion() {
@@ -278,6 +294,7 @@ export default {
 
         async getCitaByCuenta() {
             if (!this.form.IdCuenta) return;
+            this.clear();
             try {
                 const params = {
                     service: 'getCitaByCuenta',
