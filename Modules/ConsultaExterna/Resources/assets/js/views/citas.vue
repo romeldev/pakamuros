@@ -188,6 +188,10 @@ export default {
         },
         consultorioComp() {
             let consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
+            }
             if (this.form.Fecha) {
                 let idsFecha = this.programacionesComp.map(x => x.IdServicio);
                 idsFecha = [...new Set(idsFecha)];
@@ -304,6 +308,7 @@ export default {
                     service: 'getProgramaciones',
                     IdMedico: value,
                     periodo: this.form.Periodo,
+                    IdEspecialidad: this.form.IdEspecialidad
                 }
                 const { data } = await this.form.get('/externa/common', { params })
                 this.programaciones = data.data.programaciones.map(item => {
