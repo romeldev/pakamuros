@@ -27,7 +27,7 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
-                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto"
+                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable
                         :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
                 </v-col>
@@ -65,11 +65,11 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
+            <CitaCalendario :periodo="form.Periodo" :programaciones="programacionesFiltradas" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
                 :errorMessages="form.errors.get('IdCuenta')" />
-            <CitaList :citas="citas" />
+            <CitaList :citas="citas" :Cuenta="form.IdCuenta"/>
         </v-col>
     </v-row>
 </template>

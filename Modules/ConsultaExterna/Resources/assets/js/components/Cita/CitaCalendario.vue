@@ -16,15 +16,19 @@
                 <tbody>
                     <tr v-for="semana in calendar" :key="semana.numero">
                         <td v-for="dia in semana.dias" :key="`${semana.numero}-${dia.numero}`" height="48"
-                            class="text-center">
+                            class="text-center" :set="nroCupos = cuposFree(dia)">
 
                             <v-card tile v-if="dia.fecha != null" height="100%" @click="onClick(dia)"
                                 :color="value == dia.fecha ? 'primary lighten-3' : null">
                                 <strong>{{ dia.fecha.split('-')[2] }}</strong>
                                 <br>
-                                <v-icon color="blue" v-if="dia.programacion">
+                                <v-icon :color="IconColor(nroCupos)" v-if="dia.programacion">
                                     mdi-clock-time-four-outline
                                 </v-icon>
+                                <strong v-if="showNroCupos(dia)" :class="nroCupos == 0 ? 'text-danger':'text-primary'">
+                                    {{ nroCupos }}
+                                </strong>
+                                <!-- <strong v-if="programacion?.Fecha == dia.fecha">{{ programacion.CuposFreeCount }}</strong> -->
                             </v-card>
                             <v-card tile v-else height="100%" color="grey lighten-2">
                                 <!-- X -->
@@ -40,15 +44,10 @@
 <script>
 export default {
     props: {
-        periodo: {
-            type: String,
-            required: true
-        },
-        fechasProgramadas: {
-            type: Array,
-            default: () => []
-        },
-        value: { type: String }
+        periodo: { type: String, required: true },
+        fechasProgramadas: { type: Array, default: () => [] },
+        value: { type: String },
+        programaciones: { type: Array, default: () => [] }
     },
 
     data() {
@@ -83,6 +82,20 @@ export default {
 
         calendarItem(semana, dia) {
             return this.calendar.find(x => x.dia == dia && x.semana == semana)
+        },
+
+        IconColor(nroCupos) {
+            return nroCupos > 0 ? 'primary' : 'error'
+        },
+        showNroCupos(dia) {
+            if (this.programaciones.length === 0) return false;
+            return this.programaciones.some(x => x.Fecha == dia.fecha)
+        },
+        cuposFree(dia) {
+            if (this.programaciones.length === 0) return 0;
+            let filters = this.programaciones.filter(x => x.Fecha == dia.fecha)
+            if (filters.length === 0) return 0;
+            return filters.reduce((acc, x) => acc + x.CuposFreeCount, 0)
         },
 
         onClick(data) {

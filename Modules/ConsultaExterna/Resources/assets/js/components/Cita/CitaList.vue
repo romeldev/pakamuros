@@ -4,13 +4,13 @@
             <th class="border-bottom">HI</th>
             <th class="border-bottom">HF</th>
             <th class="border-bottom">PACIENTE</th>
-            <th class="border-bottom">HC</th>
+            <th class="border-bottom">N°ARCHIVO</th>
             <th class="border-bottom">N°CUENTA</th>
             <th class="border-bottom">FF</th>
             <th class="border-bottom">F.SOLICITUD</th>
             <th class="border-bottom">USUARIO</th>
         </tr>
-        <tr v-for="cita in citas" :key="cita.IdCita">
+        <tr v-for="cita in citas" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
             <td class="border-bottom">{{ cita.HoraInicio }}</td>
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
@@ -29,9 +29,17 @@
 export default {
     props: {
         citas: { type: Array, default: () => [] },
+        Cuenta: { type: String/Number, default: null },
     },
 
 }
 </script>
+<style>
 
-<style></style>
+tr .matched {
+    background-color: #90CAF9!important;
+}
+tr.matched > td {
+    background-color: #90CAF9!important;
+}
+</style>
