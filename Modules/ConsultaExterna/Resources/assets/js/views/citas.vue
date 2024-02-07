@@ -65,11 +65,12 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :programaciones="programacionesFiltradas" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
+            <CitaCalendario :periodo="form.Periodo" :programacion="programacion" :programaciones="programacionesFiltradas"
+                :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
                 :errorMessages="form.errors.get('IdCuenta')" />
-            <CitaList :citas="citas" :Cuenta="form.IdCuenta"/>
+            <CitaList :citas="citas" :Cuenta="form.IdCuenta" />
         </v-col>
     </v-row>
 </template>

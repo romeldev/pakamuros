@@ -47,7 +47,8 @@ export default {
         periodo: { type: String, required: true },
         fechasProgramadas: { type: Array, default: () => [] },
         value: { type: String },
-        programaciones: { type: Array, default: () => [] }
+        programaciones: { type: Array, default: () => [] },
+        programacion: { type: Object, default: () => null },
     },
 
     data() {
@@ -92,6 +93,7 @@ export default {
             return this.programaciones.some(x => x.Fecha == dia.fecha)
         },
         cuposFree(dia) {
+            if (this.programacion && this.programacion.Fecha == dia.fecha) return this.programacion.CuposFreeCount;
             if (this.programaciones.length === 0) return 0;
             let filters = this.programaciones.filter(x => x.Fecha == dia.fecha)
             if (filters.length === 0) return 0;
