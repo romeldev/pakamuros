@@ -294,7 +294,11 @@ export default {
 
         async getCitaByCuenta() {
             if (!this.form.IdCuenta) return;
+            let cuenta = this.form.IdCuenta;
+            let periodo = this.form.Periodo;
             this.clear();
+            this.form.IdCuenta = cuenta;
+            this.form.Periodo = periodo;
             try {
                 const params = {
                     service: 'getCitaByCuenta',
