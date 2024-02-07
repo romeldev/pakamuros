@@ -11,21 +11,7 @@ use Modules\General\Models\TransactionDB;
 class TransactionController extends Controller
 {
     public function index(){
-        $test = [];
-        for ($i=0; $i < 100; $i++) {
-            $test[] = new TransactionDB([
-                'IdSession' => $i,
-                'HostName' => 'localhost',
-                'LoginName' => 'admin',
-                'IdTransaction' => $i,
-                'TransactionName' => 'Test',
-                'TransactionBeginTime' => '2022-02-07 09:56:38',
-                'IdDataBase' => $i,
-                'DataBaseName' => 'TestDB',
-                'QueryText' => 'SELECT * FROM Test'
-            ]);
-        }
-        return $test;
+        return TransactionDB::all();
     }
 
     public function destroy($id){
