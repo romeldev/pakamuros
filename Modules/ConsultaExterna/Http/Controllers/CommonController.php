@@ -75,7 +75,7 @@ class CommonController extends Controller
             });
 
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
-            ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+            ->whereIn('UtilizadoEn', [2, 3, 5])->orderBy('Descripcion')
             ->with('tarifas.tipoFinanciamiento')
             ->displaySelect();
 
