@@ -17,7 +17,8 @@
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
-                :disabled="loading" @input="handlePageChange" dense></v-pagination>
+                :disabled="loading" @input="handlePageChange" dense>
+            </v-pagination>
         </v-col>
     </v-row>
 </template>
@@ -144,7 +145,7 @@ export default {
             let params = this.filtersComp.depureEmpty();
             try {
                 let { data } = await axios.get(apiResource, { params: params });
-                this.records = data.data;
+                this.records = data.data || data;
                 if (data?.data?.length === 1) {
                     this.$emit('handleItem', data.data[0])
                 }

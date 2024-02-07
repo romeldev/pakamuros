@@ -4,17 +4,19 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 use Modules\Caja\Models\FactBienPago;
+use Modules\Caja\Models\FactBienPagoView;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class FarmMovimientoVentaDetalle extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimientoVentasDetalle";
+    protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto'];
     public $incrementing    = false;
-    public $timestamps      = false;
-    protected $primaryKey   = null;
 
     protected $fillable = [
         'MovNumero',
@@ -55,17 +57,14 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
     }
 
     public function ordenBien(){
-        return $this->belongsTo(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+        return $this->hasOne(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
-    public function pagos()
-    {
-        //IF DONT LOAD THE ORDEN FIRST IT WILL RETURN NULL
-        $ordenBien = $this->ordenBien;
-        return $this->hasMany(FactBienPago::class, 'IdProducto', 'idProducto')
-            ->whereHas('orden', function ($query) use($ordenBien) {
-                $query->where('MovNumero', $ordenBien->MovNumero)
-                    ->where('MovTipo', $ordenBien->MovTipo);
-            });
+    public function ordenBienDetalle(){
+        return $this->hasOne(FactBienPagoView::class, ['MovNumero', 'MovTipo','IdProducto'], ['MovNumero', 'MovTipo','idProducto'])->withDefault();
+    }
+
+    public function bienesFinanciados(){
+        return $this->hasMany(FacturacionBienFinanciamiento::class, ['MovNumero', 'MovTipo', 'IdProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
     }
 }

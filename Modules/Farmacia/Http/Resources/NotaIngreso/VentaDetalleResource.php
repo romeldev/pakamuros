@@ -24,14 +24,9 @@ class VentaDetalleResource extends JsonResource
             'Total'         => $this->total,
             'MovNumero'     => $this->MovNumero,
             'MovTipo'       => $this->MovTipo,
-            'IdReceta'      => $this->venta->idReceta,
-            'TipoFinanciamiento'=> $this->venta->tipoFinanciamiento->Descripcion,
-            'AlmacenDestino'    => $this->venta->movimiento->destino->descripcion,
-            'AlmacenOrigen'     => $this->venta->movimiento->origen->descripcion,
-            'DocumentoNumero'   => $this->venta->movimiento->DocumentoNumero,
-            'FechaDocumento'    => $this->venta->movimiento->fechaCreacion->format('Y-m-d H:i'),
             'CantidadDevuelta'  => $this->devoluciones->sum('CantidadAdevolver'),
             'IdOrden'           => $this->ordenBien->idOrden ?? null,
+            'BienesFinanciados' => $this->BienesFinanciados,
         ];
     }
 }

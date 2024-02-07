@@ -8,9 +8,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 class FactBienPago extends ModelSIGH {
 
     protected $table = 'FacturacionBienesPagos';
-
-    protected $primaryKey = null;
-
+    protected $primaryKey = ['IdOrden', 'IdProducto'];
     public $incrementing = false;
 
     protected $fillable = [

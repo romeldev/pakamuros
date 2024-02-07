@@ -143,23 +143,24 @@ class CommonController extends Controller
         $request->validate([
             'Cuenta' => 'required|integer',
         ]);
-        $records = FarmMovimientoVentaDetalle::query()
+        $records = FarmMovimientoVenta::query()
             ->with([
-                'venta.movimiento.destino',
-                'venta.movimiento.origen',
-                'bien',
-                'ordenBien',
-                'devoluciones'
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'detalles.bien',
+                'detalles.ordenBien',
+                'detalles.ordenBienDetalle',
+                'detalles.bienesFinanciados',
+                'detalles.devoluciones'
             ])
-            ->whereHas('venta', function ($q) use ($request) {
-                $q->where('idCuentaAtencion', $request->Cuenta);
-            })
-            ->whereHas('movimiento', function ($q) use ($request) {
+            ->where('idCuentaAtencion', $request->Cuenta)
+            ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
             ->get();
 
-        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaDetalleResource::collection($records));
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
     }
 
     public function findMovVentaPorComprobante($request)
@@ -177,15 +178,18 @@ class CommonController extends Controller
                 'movimiento.origen',
                 'detalles.bien',
                 'detalles.ordenBien',
+                'detalles.ordenBienDetalle',
+                'detalles.bienesFinanciados',
                 'detalles.devoluciones'
             ])
-            ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
-                $q->where('idEstadoMovimiento', 1)
-                    ->where('DocumentoNumero', $DocumentoNumero);
-            })
+            ->whereHas('detalles.bienesFinanciados')
+            // ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+            //     $q->where('idEstadoMovimiento', 1)
+            //         ->where('DocumentoNumero', $DocumentoNumero);
+            // })
             ->whereNull('idCuentaAtencion')
-            ->first();
+            ->get();
 
-        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::make($record));
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
     }
 }

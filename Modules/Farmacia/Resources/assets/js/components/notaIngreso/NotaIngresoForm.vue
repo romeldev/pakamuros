@@ -422,7 +422,7 @@ export default {
                 let params = { service: 'findMovVentaDetallesPorCuenta' }
                 params.params = { Cuenta: this.form.Cuenta };
                 let { data } = await this.fetchCommon(params);
-                this.handleVentaDetails(data);
+                this.handleVentasWithDetails(data);
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -437,7 +437,7 @@ export default {
                 params.params.Correlativo = this.form.Correlativo;
                 let { data } = await this.fetchCommon(params);
                 this.form.RazonSocial = data.RazonSocial;
-                this.handleVentaDetails(data.Detalles);
+                this.handleVentasWithDetails(data);
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -488,15 +488,29 @@ export default {
                 await this.findMovVentaDetallesPorCuenta();
             }
         },
-        handleVentaDetails(details) {
-            for (let item of details) {
-                if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) continue;
-                let Cantidad = item.Cantidad - item.CantidadDevuelta;
-                if (Cantidad <= 0) continue;
-                let Total = Cantidad * item.Precio;
-                Total = parseFloat(Total).toFixed(2);
-                let CantidadMax = Cantidad;
-                this.form.Detalles.push({ ...item, Cantidad, Total, CantidadMax });
+        handleVentasWithDetails(ventas) {
+            this.form.Detalles = [];
+            for (let venta of ventas) {
+                for (let item of venta.Detalles) {
+                    if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) continue;
+                    let Cantidad = item.Cantidad - item.CantidadDevuelta;
+                    if (Cantidad <= 0) continue;
+                    let Total = Cantidad * item.Precio;
+                    Total = parseFloat(Total).toFixed(2);
+                    let CantidadMax = Cantidad;
+                    let DocumentoNumero = venta.DocumentoNumero;
+                    let FechaDocumento = venta.FechaDocumento;
+                    let AlmacenOrigen = venta.AlmacenOrigen;
+                    this.form.Detalles.push({
+                        ...item,
+                        Cantidad,
+                        Total,
+                        CantidadMax,
+                        DocumentoNumero,
+                        FechaDocumento,
+                        AlmacenOrigen,
+                    });
+                }
             }
         },
         changeAlmacen(value) {
