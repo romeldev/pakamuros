@@ -127,7 +127,9 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdReferencia' },
+                { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha', value: 'FechaHora' },
+                { text: 'Historia', value: 'NroHistoria' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'E.Origen', value: 'EstabOrigen' },
                 { text: 'E.Destino', value: 'EstabDestino' },
@@ -139,7 +141,7 @@ export default {
             ],
 
             form: new Form({
-                BuscarPor: null,
+                BuscarPor: 'Numero',
                 BuscarTexto: null,
             }),
 
@@ -152,8 +154,8 @@ export default {
             filtros: [
                 { text: 'Numero', value: 'Numero' },
                 { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia', value: 'NroDocumento' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                // { text: 'N° Archivo', value: 'NumeroArchivo' },
             ],
 
             sending: [],
@@ -193,10 +195,10 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdProducto == item.IdProducto)
+                const foundIndex = this.items.findIndex(x => x.IdReferencia == item.IdReferencia)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdProducto == item.IdProducto)
+                const foundIndex = this.items.findIndex(x => x.IdReferencia == item.IdReferencia)
                 this.items.splice(foundIndex, 1, item)
             }
         },

@@ -20,10 +20,12 @@
                                 :error="formSearch.errors.has(`NumeroCuenta`)"
                                 :error-messages="formSearch.errors.get(`NumeroCuenta`)"
                                 append-icon="mdi-magnify"
+                                :loading="searching"
+                                :disabled="searching || form.IdAtencion!=null"
                             >
                                 <template #append>
-                                    <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion">mdi-magnify</v-icon>
-                                    <v-icon @click="resetForm()" v-if="form.IdAtencion">mdi-delete-empty-outline</v-icon>
+                                    <v-icon @click="buscarCuenta()" v-if="!form.IdAtencion" :disabled="action!=='create'">mdi-magnify</v-icon>
+                                    <v-icon @click="resetForm()" v-if="form.IdAtencion && action=='create'">mdi-delete-empty-outline</v-icon>
                                 </template>
                             </v-text-field>
                         </div>
@@ -162,11 +164,13 @@ export default {
             IdCuenta: null,
 
             formSearch: new Form({
-                NumeroCuenta: '661853'
+                // NumeroCuenta: '661853',
+                NumeroCuenta: null,
             }),
 
             form: new Form({
                 IdAtencion: null,
+                IdCuenta: null,
 
                 Paciente: {
                     IdPaciente: null,
@@ -309,6 +313,8 @@ export default {
                 // { text: 'Anexos', value: 'tab-anexos' },
                 { text: 'Notas', value: 'tab-notas' },
             ],
+
+            searching: null,
         }
     },
 
@@ -323,14 +329,17 @@ export default {
 
         resetForm() {
             this.form.clear()
+            this.form.reset()
             this.formSearch.clear()
+            this.formSearch.reset()
             this.formSearch.NumeroCuenta = null
         },
 
         async buscarCuenta() {
             try {
                 this.searching = true
-                const {data} = await axios.get(`/refcon/referencias/buscar-cuenta/${this.formSearch.NumeroCuenta}`)
+                const {data} = await this.formSearch.get(`/refcon/referencias/buscar/cuenta?NumeroCuenta=${this.formSearch.NumeroCuenta}`)
+                this.form.fill(data.data)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
@@ -353,12 +362,18 @@ export default {
                 const {data} = await axios.get(`${this.apiResource}/${item.IdReferencia}`)
                 this.loading = false
                 this.form.fill(data.data)
+
+
+                this.formSearch.NumeroCuenta = this.form.IdCuenta
             }
         },
 
         close() {
             this.form.clear()
             this.form.reset()
+            this.formSearch.clear()
+            this.formSearch.reset()
+            this.formSearch.NumeroCuenta = null
             this.dialog = false
         },
 

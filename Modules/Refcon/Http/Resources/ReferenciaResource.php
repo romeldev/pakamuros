@@ -41,11 +41,15 @@ class ReferenciaResource extends JsonResource
             'Especialidad' => $this->Especialidad->Descripcion,
 
             'Paciente' => $this->Paciente->ApellidosNombres,
+            'NroHistoria' => $this->Paciente->NroHistoria,
             'IdEstado' => $this->IdEstado,
             'Estado' => $this->EstadoReferencia,
             'ResEnvio' => $this->ResEnvio,
             'ResConsulta' => $this->ResConsulta,
             'IdReferenciaRefcon' => $this->IdReferenciaRefcon,
+
+            'IdAtencion' => $this->Atencion->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
         ];
     }
 }

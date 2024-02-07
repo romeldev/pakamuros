@@ -40,6 +40,7 @@ class CreateRefReferenciasTable extends Migration
             $table->datetime('FechaEnvio')->nullable();
             $table->datetime('FechaConsulta')->nullable();
 
+            $table->foreignId('IdAtencion')->nullable();
         });
     }
 

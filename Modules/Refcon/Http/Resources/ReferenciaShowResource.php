@@ -16,6 +16,8 @@ class ReferenciaShowResource extends JsonResource
     {
         return [
             'IdReferencia' => $this->IdReferencia,
+            'IdAtencion' => $this->IdAtencion,
+            'IdCuenta' => $this->Atencion->IdCuenta,
             'IdEstabOrigen' => $this->IdEstabOrigen,
             'IdEstabDestino' => $this->IdEstabDestino,
             'IdServicioOrigen' => $this->IdServicioOrigen,
@@ -68,9 +70,9 @@ class ReferenciaShowResource extends JsonResource
 
             'Transportes' => $this->TiposTransporte->pluck('IdTipoTransporte'),
 
-            'ResponsableReferencia' => new ResponsableReferencia($this->ResponsableReferencia),
-            'ResponsableEstab' => new ResponsableReferencia($this->ResponsableEstab),
-            'ResponsableAcompania' => new ResponsableReferencia($this->ResponsableAcompania),
+            'ResponsableReferencia' => new ResponsableReferenciaResource($this->ResponsableReferencia),
+            'ResponsableEstab' => new ResponsableReferenciaResource($this->ResponsableEstab),
+            'ResponsableAcompania' => new ResponsableReferenciaResource($this->ResponsableAcompania),
         ];
     }
 }

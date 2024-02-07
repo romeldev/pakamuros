@@ -30,7 +30,6 @@ class BuscarPacienteResource extends JsonResource
             'Nombres' => $this->Nombres,
             'IdTipoSexo' => $this->IdTipoSexo,
             'FechaNacimiento' => $this->FechaNacimiento? $this->FechaNacimiento->format('Y-m-d'): null,
-            'NroHis' => null,
             'Direccion' => $this->DireccionDomicilio,
             'Celular' => $this->Telefono,
             

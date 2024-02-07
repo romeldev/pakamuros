@@ -2204,10 +2204,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       IdCuenta: null,
       formSearch: new Form({
-        NumeroCuenta: '661853'
+        // NumeroCuenta: '661853',
+        NumeroCuenta: null
       }),
       form: new Form({
         IdAtencion: null,
+        IdCuenta: null,
         Paciente: {
           IdPaciente: null,
           IdTipoDocumento: 1,
@@ -2350,7 +2352,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       {
         text: 'Notas',
         value: 'tab-notas'
-      }]
+      }],
+      searching: null
     };
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_7__["mapState"])({
@@ -2364,45 +2367,48 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: {
     resetForm: function resetForm() {
       this.form.clear();
+      this.form.reset();
       this.formSearch.clear();
+      this.formSearch.reset();
       this.formSearch.NumeroCuenta = null;
     },
     buscarCuenta: function buscarCuenta() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data;
+        var _yield$_this$formSear, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this.searching = true;
               _context.next = 4;
-              return axios.get("/refcon/referencias/buscar-cuenta/".concat(_this.formSearch.NumeroCuenta));
+              return _this.formSearch.get("/refcon/referencias/buscar/cuenta?NumeroCuenta=".concat(_this.formSearch.NumeroCuenta));
             case 4:
-              _yield$axios$get = _context.sent;
-              data = _yield$axios$get.data;
-              _context.next = 12;
+              _yield$_this$formSear = _context.sent;
+              data = _yield$_this$formSear.data;
+              _this.form.fill(data.data);
+              _context.next = 13;
               break;
-            case 8:
-              _context.prev = 8;
+            case 9:
+              _context.prev = 9;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this.$toast('error', 'Ocurrió un error al buscar la cuenta.');
-            case 12:
-              _context.prev = 12;
+            case 13:
+              _context.prev = 13;
               _this.searching = false;
-              return _context.finish(12);
-            case 15:
+              return _context.finish(13);
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 8, 12, 15]]);
+        }, _callee, null, [[0, 9, 13, 16]]);
       }))();
     },
     open: function open(_ref) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var action, _ref$item, item, _yield$axios$get2, data;
+        var action, _ref$item, item, _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
@@ -2422,18 +2428,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               }
               _this2.form.IdEstabOrigen = _this2.IdEstablecimiento;
               _this2.form.FechaHora = _this2.$moment().format('YYYY-MM-DD HH:mm');
-              _context2.next = 18;
+              _context2.next = 19;
               break;
             case 11:
               _this2.loading = true;
               _context2.next = 14;
               return axios.get("".concat(_this2.apiResource, "/").concat(item.IdReferencia));
             case 14:
-              _yield$axios$get2 = _context2.sent;
-              data = _yield$axios$get2.data;
+              _yield$axios$get = _context2.sent;
+              data = _yield$axios$get.data;
               _this2.loading = false;
               _this2.form.fill(data.data);
-            case 18:
+              _this2.formSearch.NumeroCuenta = _this2.form.IdCuenta;
+            case 19:
             case "end":
               return _context2.stop();
           }
@@ -2443,6 +2450,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     close: function close() {
       this.form.clear();
       this.form.reset();
+      this.formSearch.clear();
+      this.formSearch.reset();
+      this.formSearch.NumeroCuenta = null;
       this.dialog = false;
     },
     getMeta: function getMeta() {
@@ -2576,8 +2586,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'ID',
         value: 'IdReferencia'
       }, {
+        text: 'Cuenta',
+        value: 'IdCuenta'
+      }, {
         text: 'Fecha',
         value: 'FechaHora'
+      }, {
+        text: 'Historia',
+        value: 'NroHistoria'
       }, {
         text: 'Paciente',
         value: 'Paciente'
@@ -2608,7 +2624,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'right'
       }],
       form: new Form({
-        BuscarPor: null,
+        BuscarPor: 'Numero',
         BuscarTexto: null
       }),
       items: [],
@@ -2623,11 +2639,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: 'NroCuenta'
       }, {
         text: 'N° Historia',
-        value: 'NroDocumento'
-      }, {
-        text: 'N° Archivo',
-        value: 'NroHistoriaClinica'
-      }],
+        value: 'NumeroHistoria'
+      }
+      // { text: 'N° Archivo', value: 'NumeroArchivo' },
+      ],
+
       sending: [],
       querying: []
     };
@@ -2693,12 +2709,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action == 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.IdProducto == item.IdProducto;
+          return x.IdReferencia == item.IdReferencia;
         });
         this.items.splice(foundIndex, 1);
       } else if (action == 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.IdProducto == item.IdProducto;
+          return x.IdReferencia == item.IdReferencia;
         });
         this.items.splice(_foundIndex, 1, item);
       }
@@ -4859,18 +4875,23 @@ var render = function render() {
       "hide-details": "auto",
       error: _vm.formSearch.errors.has("NumeroCuenta"),
       "error-messages": _vm.formSearch.errors.get("NumeroCuenta"),
-      "append-icon": "mdi-magnify"
+      "append-icon": "mdi-magnify",
+      loading: _vm.searching,
+      disabled: _vm.searching || _vm.form.IdAtencion != null
     },
     scopedSlots: _vm._u([{
       key: "append",
       fn: function fn() {
         return [!_vm.form.IdAtencion ? _c("v-icon", {
+          attrs: {
+            disabled: _vm.action !== "create"
+          },
           on: {
             click: function click($event) {
               return _vm.buscarCuenta();
             }
           }
-        }, [_vm._v("mdi-magnify")]) : _vm._e(), _vm._v(" "), _vm.form.IdAtencion ? _c("v-icon", {
+        }, [_vm._v("mdi-magnify")]) : _vm._e(), _vm._v(" "), _vm.form.IdAtencion && _vm.action == "create" ? _c("v-icon", {
           on: {
             click: function click($event) {
               return _vm.resetForm();

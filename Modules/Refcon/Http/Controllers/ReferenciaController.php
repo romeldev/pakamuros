@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Refcon\Http\Requests\BuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ReferenciaRequest;
 use Modules\Refcon\Http\Resources\ReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaShowResource;
@@ -19,12 +20,27 @@ class ReferenciaController extends Controller
     {
         $data = Referencia::query()
             ->with([
+                'Atencion.Cuenta',
                 'EstabOrigen',
                 'EstabDestino',
                 'Especialidad',
                 'Paciente',
                 'EstadoReferencia',
+                'Paciente',
             ])
+            ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
+                $query->where('Numero', $request->BuscarTexto);
+            })
+            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use ($request){
+                $query->whereHas('Atencion', function($query) use ($request){
+                    $query->where('IdCuentaAtencion', $request->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use ($request){
+                $query->whereHas('Paciente', function($query) use ($request){
+                    $query->where('NroHistoria', $request->BuscarTexto);
+                });
+            })
             ->paginate($request->itemsPerPage?? 10);
 
         return ReferenciaResource::collection($data);
@@ -68,7 +84,7 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $deleted = $referencia->deleteData($request);
-            // return response()->json(['deleted' => $deleted]);
+            return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
@@ -153,9 +169,12 @@ class ReferenciaController extends Controller
         return response()->json($res);
     }
 
-    public function buscarCuenta(Request $IdCuenta)
+    public function buscarCuenta(BuscarCuentaRequest $request)
     {
-        return $IdCuenta;
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NumeroCuenta)->first();
+        $referencia = new Referencia();
+        $referencia->build($atencion->IdAtencion);
+        return new ReferenciaShowResource($referencia);
     }
 
     public function consultarManual(Request $request)

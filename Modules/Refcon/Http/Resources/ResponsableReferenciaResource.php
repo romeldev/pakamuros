@@ -4,7 +4,7 @@ namespace Modules\Refcon\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ResponsableReferencia extends JsonResource
+class ResponsableReferenciaResource extends JsonResource
 {
     /**
      * Transform the resource into an array.

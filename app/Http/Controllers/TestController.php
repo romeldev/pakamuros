@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\Refcon\Models\CatalogoDiagnostico;
@@ -24,9 +25,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $empleado = Empleado::where('DNI', '44477551')->first();
+        $listBarGrupos = ListBarGrupo::with('ListBarItems.ListBarGrupo')->get();
 
-        dd($empleado->Medico->toArray(), $empleado->Medico->Colegio);
+        dd($listBarGrupos->toArray());
 
     }
 

@@ -3,10 +3,13 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
-use Modules\BancoSangre\Models\Catalogo;
+use Modules\SISPRO\Traits\ReferenciaBuilder;
 
 class Referencia extends ModelBase {
+
+    use ReferenciaBuilder;
 
     protected $table = 'RefReferencias';
 
@@ -37,6 +40,8 @@ class Referencia extends ModelBase {
         'ResConsulta',
         'FechaEnvio',
         'FechaConsulta',
+
+        'IdAtencion',
     ];
 
     protected $casts = [
@@ -57,7 +62,14 @@ class Referencia extends ModelBase {
         'IdReferenciaRefcon' => 'integer',
         'FechaEnvio' => 'datetime',
         'FechaConsulta' => 'datetime',
+
+        'IdAtencion' => 'integer',
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
 
     public function cita()
     {
@@ -322,12 +334,19 @@ class Referencia extends ModelBase {
         return $data;
     }
 
+    public function deleteData()
+    {
+        $this->delete();
+        return true;
+    }
+
     public function saveData($request)
     {
         if(!$this->IdReferencia){
             $this->IdEstado = 10;
         }
 
+        $this->IdAtencion = $request->IdAtencion;
         $this->IdEstabOrigen = $request->IdEstabOrigen;
         $this->IdEstabDestino = $request->IdEstabDestino;
         $this->IdServicioOrigen = $request->IdServicioOrigen;
