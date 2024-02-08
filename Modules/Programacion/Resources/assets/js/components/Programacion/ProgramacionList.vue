@@ -58,10 +58,10 @@
               <v-list-item @click="clickCrud('edit', item)">
                 <v-list-item-title>Editar</v-list-item-title>
               </v-list-item>
-              <v-list-item @click="clickCrud('reprogramar', item)">
+              <!-- <v-list-item @click="clickCrud('reprogramar', item)">
                 <v-list-item-title class="text--lighten-2"
                   >Reprogramar</v-list-item-title>
-              </v-list-item> 
+              </v-list-item>  -->
               <v-list-item @click="clickCrud('delete', item)">
                 <v-list-item-title class="error--text"
                   >Eliminar</v-list-item-title>
