@@ -9,7 +9,7 @@ use Modules\General\Models\TransactionDB;
 class TransactionController extends Controller
 {
     public function index(){
-        return TransactionDB::orderBy('TransactionBeginTime')->orderBy('IdSession')->orderBy('IdTransaction')->get();
+        return TransactionDB::orderBy('TransactionBeginTime', 'desc')->orderBy('IdSession')->orderBy('IdTransaction')->get();
     }
 
     public function destroy($id){
