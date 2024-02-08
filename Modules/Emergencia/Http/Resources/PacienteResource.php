@@ -35,6 +35,7 @@ class PacienteResource extends JsonResource
             'NumeroHistoria' => $this->NumeroHistoria,
             'NumeroArchivo' => $this->NumeroArchivo,
             'Imagen' => $this->Imagen,
+            'Telefono' => $this->Telefono,
         ];
     }
 }

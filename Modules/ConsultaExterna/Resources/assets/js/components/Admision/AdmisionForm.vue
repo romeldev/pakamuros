@@ -481,6 +481,7 @@ export default {
                     NumeroHistoria: null,
                     NumeroArchivo: null,
                     Imagen: null,
+                    Telefono: null,
                 },
 
                 Filiacion: {
@@ -599,6 +600,19 @@ export default {
             this.form.Paciente.ApellidosNombres = null
             this.form.Paciente.FechaNacimiento = null
 
+            this.IdPaciente = null
+            this.DocIdentidad = null
+            this.IdDocIdentidad = null
+            this.NroDocumento = null
+            this.ApellidosNombres = null
+            this.FechaNacimiento = null
+            this.IdTipoSexo = null
+            this.TipoSexo = null
+            this.NumeroHistoria = null
+            this.NumeroArchivo = null
+            this.Imagen = null
+            this.Telefono = null
+
             this.form.IdTipoEdad = null
             this.form.Edad = null
 
@@ -620,6 +634,7 @@ export default {
             this.form.Paciente.NumeroHistoria = data.NumeroHistoria
             this.form.Paciente.NumeroArchivo = data.NumeroArchivo
             this.form.Paciente.Imagen = data.Imagen
+            this.form.Paciente.Telefono = data.Telefono
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
@@ -689,6 +704,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.historial = []
         },
 
 

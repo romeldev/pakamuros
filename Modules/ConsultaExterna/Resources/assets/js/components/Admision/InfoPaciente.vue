@@ -1,7 +1,7 @@
 <template>
 
     <div>
-        <v-card outlined :loading="loading">
+        <v-card outlined>
             <v-card-text class="pa-0">
                 <v-row>
                     <v-col cols="12" sm="8">
@@ -19,6 +19,11 @@
                         <v-row no-gutters class="pa-3">
                             <v-col cols="12" class="d-flex">
                                 <b>PACIENTE</b>
+                                <v-icon class="ml-3" small
+                                    title="Editar informacion del paciente"
+                                    v-if="Paciente.ApellidosNombres"
+                                    @click="openPacienteForm('edit', Paciente)"
+                                >mdi-pencil</v-icon>
 
                                 <v-spacer></v-spacer>
 
@@ -34,23 +39,27 @@
                             <v-col cols="12">
                                 {{ Paciente.ApellidosNombres }}
 
-                                <v-icon class="ml-3" small
-                                    title="Editar informacion del paciente"
-                                    v-if="Paciente.ApellidosNombres"
-                                    @click="openPacienteForm('edit', Paciente)"
-                                >mdi-pencil</v-icon>
+                                
                             </v-col>
                             <v-col cols="12" sm="6">
-                                N° Historia: {{ Paciente.NumeroHistoria }}
+                                N° Historia: <br>
+                                {{ Paciente.NumeroHistoria }}
                             </v-col>
                             <v-col cols="12" sm="6">
-                                N° Archivo: {{ Paciente.NumeroArchivo }}
+                                N° Archivo: <br>
+                                {{ Paciente.NumeroArchivo }}
                             </v-col>
                             <v-col cols="12" sm="6">
-                                Sexo: {{ Paciente.TipoSexo }}
+                                Sexo: <br>
+                                {{ Paciente.TipoSexo }}
                             </v-col>
                             <v-col cols="12" sm="6">
-                                F.Nacimiento: {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : '' }}
+                                F.Nacimiento: <br>
+                                {{ Paciente.FechaNacimiento? $moment(Paciente.FechaNacimiento).format('DD/MM/YYYY') : '' }}
+                            </v-col>
+                            <v-col cols="12" sm="6">
+                                Tel:
+                                {{ Paciente.Telefono}}
                             </v-col>
                         </v-row>
                     </v-col>
