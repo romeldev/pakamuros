@@ -11,7 +11,7 @@
       </v-card-title>
       <v-card-text class="pt-3">
         <v-row>
-          <v-col class="flex" md="3">
+          <v-col class="flex" md="3">            
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación"
@@ -67,7 +67,7 @@
                   </v-toolbar>
                   <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
                     :weekdays="weekday" color="primary" type="week" event-overlap-mode="stack" event-overlap-threshold="5"
-                    @click:date="OnClickDate" @click:event="OnEvent">
+                    @click:date="OnClickDate" @click:event="OnEvent" @mousemove:event="OnMoveEvent">
                   </v-calendar>
                 </v-sheet>
               </v-col>
@@ -119,7 +119,7 @@ export default {
         IdUps: null,
         IdDepartamento: null,
         IdTipoServicio: null,
-        Cita: [],
+        Citas: [],
         Color:null,
 
       }),
@@ -224,7 +224,7 @@ export default {
 
     OnEvent(e) {           
       if (this.action != 'create') {        
-        if (e.event.Cita.length == 0 || this.action == 'show' ) {
+        if (e.event.Citas.length == 0 || this.action == 'show' || this.action=='reprogramar' ) {
           const eventTmp = JSON.parse(JSON.stringify(e.event));
           this.form.fill(eventTmp);
           if (this.action != 'create') {
@@ -243,6 +243,12 @@ export default {
         }
       }
 
+    },
+    OnMoveEvent(e){
+      if(e.event.Citas.length>0)
+      {
+        this.$toast("success", "Ya hay citas otorgadas!");
+      }
     },
     //Método para registrar nuevas programaciones
     OnClickDate(e) {
@@ -410,7 +416,7 @@ export default {
             IdDepartamento: data[i].IdDepartamento,
             IdEspecialidad: this.form.IdEspecialidad,
             IdTipoServicio: this.form.IdTipoServicio,
-            Cita: data[i].Cita,
+            Citas: data[i].Citas,
           });
         }
       }

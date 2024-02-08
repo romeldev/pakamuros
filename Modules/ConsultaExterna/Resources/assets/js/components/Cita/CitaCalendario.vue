@@ -46,7 +46,7 @@ export default {
     props: {
         periodo: { type: String, required: true },
         fechasProgramadas: { type: Array, default: () => [] },
-        value: { type: String },
+        value: { type: undefined },
         programaciones: { type: Array, default: () => [] },
         programacion: { type: Object, default: () => null },
     },
@@ -58,8 +58,8 @@ export default {
         }
     },
 
-    computed:{
-        currentDay(){
+    computed: {
+        currentDay() {
             return this.$moment()
         }
     },
@@ -111,11 +111,12 @@ export default {
         },
 
         onClick(data) {
-            if (!data.programacion) return;
             if (data.fecha === this.value) {
                 this.$emit('input', null)
-            } else {
+            } else if (data.programacion) {
                 this.$emit('input', data.fecha)
+            } else {
+                return;
             }
             this.$emit('change', data)
         },
