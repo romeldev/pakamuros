@@ -15,6 +15,8 @@ class ProgramacionMedicaResource extends JsonResource
      */
     public function toArray($request)
     {
+       
+
         return [
             'IdProgramacion'=> $this->IdProgramacion,
             'IdMedico'=> $this->IdMedico,
@@ -26,7 +28,7 @@ class ProgramacionMedicaResource extends JsonResource
             'Descripcion'=> $this->Descripcion,
             'IdTurno'=>  $this->IdTurno,
             'IdEspecialidad'=>  $this->IdEspecialidad,
-            'Color'=>  $this->Color,
+            //'Color'=>  $this->Color,
             'IdServicio'=> $this->IdServicio,
             'IdTipoServicio'=> $this->IdTipoServicio,
             'FechaReg'=>  $this->FechaReg,
@@ -43,7 +45,7 @@ class ProgramacionMedicaResource extends JsonResource
             'IdDepartamento'=> $this->Servicios->Especialidades->DepartamentoHospital->IdDepartamento,            
             'Periodo'=> $this->PeriodoProgramacion->AnioMes,
             'NombreMedico'=>$this->Medico->DatoMedico,
-            'Cita'=>$this->Cita,
+            'Citas'=>$this->Citas,
             'Color'=>$this->Servicios->Color,
 
         ];

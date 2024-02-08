@@ -18,6 +18,7 @@ Route::prefix('programacion')->group(function() {
 
   //  Route::apiResource('calendarizacion','ProgramacionMedicaController');
     Route::apiResource('programacionMedica','ProgramacionMedicaController');
+    Route::put('programacionMedica/{programacionMedica}/reprogramar','ProgramacionMedicaController@reprogramar');
 
     Route::apiResource('programacionServicio','VwProgramacionServiciosController');
     Route::apiResource('turnos','TurnoController');

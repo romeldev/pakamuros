@@ -10,7 +10,24 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3">
+      <v-card-text class="pt-3">        
+        <!-- <v-row v-if="isReprog">
+          <v-col cols="12" sm="12" md="12">
+            <v-radio-group v-model="form.Reprogramar" column>
+              <v-row>
+                <v-col>
+                  <v-radio label="Nueva Fecha" color="red" value="red"></v-radio>
+                </v-col>
+                <v-col>
+                  <v-radio label="Reemplaza Médico" color="red darken-3" value="red darken-3"></v-radio>
+                </v-col>
+                <v-col>
+                  <v-radio label="Cambia Turno" color="indigo" value="indigo"></v-radio>
+                </v-col>
+              </v-row>
+            </v-radio-group>
+          </v-col>
+        </v-row>   -->
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
             <v-autocomplete :loading="loadingMeta" :items="_medicos" label="Profesional de la Salud" hide-details="auto"
@@ -22,8 +39,7 @@
         <v-row>
           <v-col class="d-flex" cols="6" md="6">
             <v-autocomplete :loading="loading" :items="_turnoOptions" label="Turnos" hide-details="auto"
-              v-model="form.IdTurno"               
-              dense outlined clearable :error="form.errors.has('IdTurno')"
+              v-model="form.IdTurno" dense outlined clearable :error="form.errors.has('IdTurno')"
               :error-messages="form.errors.get('IdTurno')" @change="AsignaHoras()">
             </v-autocomplete>
           </v-col>
@@ -37,9 +53,11 @@
         <v-row>
           <v-col cols="6" md="6">
             <v-row>
-              <v-col cols="12" sm="12">
-                <v-date-picker v-model="dates" :readonly="isReadonly" multiple>
+              <v-col cols="12" sm="12">                
+                <v-date-picker v-model="dates" :readonly="isReadonly" multiple v-show="isMultiple"> 
                 </v-date-picker>
+                <v-date-picker v-model="date" :readonly="isReadonly"  v-show="!isMultiple">
+                </v-date-picker> 
               </v-col>
             </v-row>
           </v-col>
@@ -64,6 +82,8 @@
           :disabled="loadingForm">Guardar</v-btn>
         <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
           :disabled="loadingForm">Actualizar</v-btn>
+        <v-btn color="warning" @click="onReprogramar()" v-if="action == 'reprogramar'" :loading="saving"
+          :disabled="loadingForm">Reprogramar</v-btn>
         <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
           :disabled="loadingForm">Eliminar</v-btn>
       </v-card-actions>
@@ -96,12 +116,13 @@ export default {
         TiempoPromedioAtencion: null,
         IdServicio: null,
         HoraFinProgramacion: null,
-
+        Color:null,
         IdEstadoRegistroProgramacion: null,
         IdUps: null,
         IdTipoServicio: null,
 
         Fechas: [],
+        Reprogramar:null,
       }),
       meta: {
         medicoOptions: [],
@@ -110,7 +131,10 @@ export default {
       },
       loadingMeta: false,
       loadedMeta: false,
+      isReadonlyTime:false,
       isReadonly: false,
+      isReprog: false,
+      isMultiple:true,      
       action: null,
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
@@ -120,29 +144,30 @@ export default {
       servicios: [],
       medicos: [],
       dates: [],
+      date:null,
       menu: true,
     };
   },
   computed: {
 
-    _medicos() {  
-      if(this.action=='create'){
-        this.medicos=this.medicos.filter(x=>x.Estado==1);  
-      }      
+    _medicos() {
+      if (this.action == 'create') {
+        this.medicos = this.medicos.filter(x => x.Estado == 1);
+      }
       return this.medicos.filter(
         (medico) => {
           return medico.MedicoEspecialidad.some((especialidad) => {
-            return especialidad.IdEspecialidad === this.form.IdEspecialidad ;
+            return especialidad.IdEspecialidad === this.form.IdEspecialidad;
           }
           )
         }
       ).map((medico) => {
-      // Modifica el formato del médico para incluir DatoMedico
-      return {        
-        value: medico.IdMedico,
-        text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta        
-      };
-    });
+        // Modifica el formato del médico para incluir DatoMedico
+        return {
+          value: medico.IdMedico,
+          text: medico.DatoMedico // Asegúrate de que la propiedad DatoMedico sea correcta        
+        };
+      });
     },
     _turnoOptions() {
       return this.meta.turnoOptions;
@@ -156,6 +181,8 @@ export default {
     async open({ action = "create", item = null }) {
       this.dates = [];
       this.isReadonly = false;
+      this.isReprog = false;
+      this.isMultiple=true;
       this.form.clear();
       this.form.reset();
       this.dialog = true;
@@ -163,12 +190,22 @@ export default {
       if (!this.loadedMeta) this.getMeta();
       const itemTemp = JSON.parse(JSON.stringify(item));
       this.form.fill(itemTemp);
+      
       this.dates[0] = this.form.Fecha;
       this.getDataTurnos();
       this.getDataServicios();
       this.getDataMedicos();
-      if (action != "create") {
-        this.isReadonly = true;
+      if (action != "create") {        
+        if(action == 'reprogramar'){          
+          //this.isReadonly = false;
+          this.date = this.form.Fecha;
+          this.isMultiple=false;
+          this.isReprog = true;
+        }else{          
+          this.isMultiple=true;
+          this.isReadonly = true;
+          this.isReprog = false;
+        }        
       }
     },
 
@@ -184,95 +221,164 @@ export default {
 
       let fechaActual = this.$moment().format('YYYY-MM-DD');
       this.form.FechaReg = fechaActual;
+      this.form.Color=-2147483643;
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(this.dates[0], 'YYYY-MM-DD');
 
-      const esmultipo=this.ValidaMultipoHora();
-      
-      if(this.form.TiempoPromedioAtencion==null || esmultipo){
-        if (fechaEvento.isSameOrAfter(fechaActual)) {       
-            this.form.Fechas = this.dates;
-            this.form.HoraFinProgramacion = this.form.HoraFin;
-            this.form.IdTipoProgramacion = 1;
-            switch (this.form.IdUps) {
-              case 3: this.form.IdTipoServicio = 1; break;
-              case 21: this.form.IdTipoServicio = 2; break;
-              case 22: this.form.IdTipoServicio = 3; break;
-            }
+      const esmultipo = this.ValidaMultipoHora();
 
-            try {
-              this.saving = true;
-              this.form.clear();
-              const method =
-                this.action == "edit"
-                  ? "PUT"
-                  : this.action == "delete"
-                    ? "DELETE"
-                    : "POST";
-              const url =
-                method == "POST"
-                  ? `/programacion/programacionMedica`
-                  : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
-              const { data } = await this.form.submit(method, url);
-
-              // return
-
-              if (this.action == "create") {
-                this.$toast("success", "Programación Registrado!");
-                this.$emit("submited", {
-                  action: this.action,
-                  item: data.data,
-                  index: this.index,
-                });
-              } else if (this.action == "edit") {
-                this.$toast("success", "Programación Actualizado!");
-                this.$emit("submited", {
-                  action: this.action,
-                  item: data.data,
-                  index: this.index,
-                });
-              } else if (this.action == "delete") {
-                this.$toast("info", "Programación Eliminado!");
-                this.$emit("submited", {
-                  action: this.action,
-                  item: this.form.data(),
-                  index: this.index,
-                });
-              }
-              this.closeForm();
-            } catch (error) {
-              if (error.response) {
-                switch (error.response.status) {
-                  case 422:
-                    const firstErrorKey = Object.keys(error.response.data.errors)[0];
-                    const errorMessage = error.response.data.errors[firstErrorKey][0];
-                    this.$toast("error", errorMessage); break;
-                  default: this.$toast("error", error.message); break;
-                }
-              }
-            } finally {
-              this.saving = false;
-            }
-
-          } else {
-            this.$store.dispatch("SWAL_MESSAGE", {
-              title: "PROGRAMACIÓN",
-              message: "Ya no es posible realizar acciones con la fecha elegida",
-              icon: "warning",
-            });
+      if (this.form.TiempoPromedioAtencion == null || esmultipo) {
+        if (fechaEvento.isSameOrAfter(fechaActual)) {
+          this.form.Fechas = this.dates;
+          this.form.HoraFinProgramacion = this.form.HoraFin;
+          this.form.IdTipoProgramacion = 1;
+          switch (this.form.IdUps) {
+            case 3: this.form.IdTipoServicio = 1; break;
+            case 21: this.form.IdTipoServicio = 2; break;
+            case 22: this.form.IdTipoServicio = 3; break;
           }
-      } else{
+
+          try {
+            this.saving = true;
+            this.form.clear();
+            const method =
+              this.action == "edit"
+                ? "PUT"
+                : this.action == "delete"
+                  ? "DELETE"
+                  : "POST";
+            const url =
+              method == "POST"
+                ? `/programacion/programacionMedica`
+                : `/programacion/programacionMedica/${this.form.IdProgramacion}`;
+            const { data } = await this.form.submit(method, url);
+
+            // return
+
+            if (this.action == "create") {
+              this.$toast("success", "Programación Registrado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: data.data,
+                index: this.index,
+              });
+            } else if (this.action == "edit") {
+              this.$toast("success", "Programación Actualizado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: data.data,
+                index: this.index,
+              });
+            } else if (this.action == "delete") {
+              this.$toast("info", "Programación Eliminado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: this.form.data(),
+                index: this.index,
+              });
+            }
+            this.closeForm();
+          } catch (error) {
+            if (error.response) {
+              switch (error.response.status) {
+                case 422:
+                  const firstErrorKey = Object.keys(error.response.data.errors)[0];
+                  const errorMessage = error.response.data.errors[firstErrorKey][0];
+                  this.$toast("error", errorMessage); break;
+                default: this.$toast("error", error.message); break;
+              }
+            }
+          } finally {
+            this.saving = false;
+          }
+
+        } else {
+          this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "Ya no es posible realizar acciones con la fecha elegida",
+            icon: "warning",
+          });
+        }
+      } else {
         this.$store.dispatch("SWAL_MESSAGE", {
-              title: "PROGRAMACIÓN",
-              message: "Los tiempos asignados no son multiplos o divisores de 60",
-              icon: "warning",
-            });
+          title: "PROGRAMACIÓN",
+          message: "Los tiempos asignados no son multiplos o divisores de 60",
+          icon: "warning",
+        });
 
-      }  
-      
+      }
 
-          
+
+
     },
+
+    async onReprogramar(){
+      let fechaActual = this.$moment().format('YYYY-MM-DD');
+      this.form.FechaReg = fechaActual;      
+      fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
+      let fechaEvento = this.$moment(this.date, 'YYYY-MM-DD');
+
+      const esmultipo = this.ValidaMultipoHora();
+
+      if (this.form.TiempoPromedioAtencion == null || esmultipo) {
+        if (fechaEvento.isSameOrAfter(fechaActual)) {
+          this.form.Fechas = [this.date];
+          this.form.HoraFinProgramacion = this.form.HoraFin;
+          this.form.IdTipoProgramacion = 1;
+          this.form.Color=-2147483643;
+          switch (this.form.IdUps) {
+            case 3: this.form.IdTipoServicio = 1; break;
+            case 21: this.form.IdTipoServicio = 2; break;
+            case 22: this.form.IdTipoServicio = 3; break;
+          }
+
+          try {
+            this.saving = true;
+            this.form.clear();
+            const method = "PUT"               
+            const url = `/programacion/programacionMedica/${this.form.IdProgramacion}/reprogramar`;
+            const { data } = await this.form.submit(method, url);
+            // return
+            if (this.action == "reprogramar") {
+              this.$toast("success", "Programación Actualizado!");
+              this.$emit("submited", {
+                action: this.action,
+                item: data.data,
+                index: this.index,
+              });
+            } 
+            this.closeForm();
+          } catch (error) {
+            if (error.response) {
+              switch (error.response.status) {
+                case 422:
+                  const firstErrorKey = Object.keys(error.response.data.errors)[0];
+                  const errorMessage = error.response.data.errors[firstErrorKey][0];
+                  this.$toast("error", errorMessage); break;
+                default: this.$toast("error", error.message); break;
+              }
+            }
+          } finally {
+            this.saving = false;
+          }
+
+        } else {
+          this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "Ya no es posible realizar acciones con la fecha elegida",
+            icon: "warning",
+          });
+        }
+      } else {
+        this.$store.dispatch("SWAL_MESSAGE", {
+          title: "PROGRAMACIÓN",
+          message: "Los tiempos asignados no son multiplos o divisores de 60",
+          icon: "warning",
+        });
+
+      }
+    },
+
     AsignaHoras() {
       // Busca el turno seleccionado
       const turnoSeleccionado = this.turnos.find(
@@ -298,24 +404,24 @@ export default {
       }
     },
 
-    ValidaMultipoHora(){
-        // Parsear las cadenas de hora a objetos de fecha
-        const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
-        const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
-        var multiplo=false;
-        // Obtener la diferencia en minutos
-        const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
-        if(this.form.TiempoPromedioAtencion<=60){
-            if(60 % this.form.TiempoPromedioAtencion==0){
-              multiplo= minutosDiferencia % this.form.TiempoPromedioAtencion === 0;        
-            }  
-        }else{
-          if(this.form.TiempoPromedioAtencion % 60==0){
-            multiplo= minutosDiferencia % 60 === 0;        
-            }
+    ValidaMultipoHora() {
+      // Parsear las cadenas de hora a objetos de fecha
+      const fechaInicio = new Date(`01/01/2000 ${this.form.HoraInicio}`);
+      const fechaFin = new Date(`01/01/2000 ${this.form.HoraFin}`);
+      var multiplo = false;
+      // Obtener la diferencia en minutos
+      const minutosDiferencia = Math.abs((fechaFin - fechaInicio) / (60 * 1000));
+      if (this.form.TiempoPromedioAtencion <= 60) {
+        if (60 % this.form.TiempoPromedioAtencion == 0) {
+          multiplo = minutosDiferencia % this.form.TiempoPromedioAtencion === 0;
         }
-        // Verificar si la diferencia es un múltiplo de 60
-        return multiplo;
+      } else {
+        if (this.form.TiempoPromedioAtencion % 60 == 0) {
+          multiplo = minutosDiferencia % 60 === 0;
+        }
+      }
+      // Verificar si la diferencia es un múltiplo de 60
+      return multiplo;
     },
 
     closeForm() {
@@ -369,14 +475,14 @@ export default {
         const { data } = await this.form.get(this.apiServicios, {
           params,
         });
-        this.servicios = data.data;      
+        this.servicios = data.data;
 
       } catch (error) {
         this.$toast("error", error.message);
       }
     },
     async getDataMedicos() {
-      try {        
+      try {
         const params = {
           ...this.form.data(),
         };
