@@ -19,7 +19,7 @@
                             class="text-center" :set="nroCupos = cuposFree(dia)">
 
                             <v-card tile v-if="dia.fecha != null" height="100%" @click="onClick(dia)"
-                                :color="value == dia.fecha ? 'primary lighten-3' : null">
+                                :color="CardColor(dia)">
                                 <strong>{{ dia.fecha.split('-')[2] }}</strong>
                                 <br>
                                 <v-icon :color="IconColor(nroCupos)" v-if="dia.programacion">
@@ -58,6 +58,11 @@ export default {
         }
     },
 
+    computed:{
+        currenDay(){
+            return parseInt(this.$moment().date())
+        }
+    },
     watch: {
         periodo: {
             handler: function (value) {
@@ -84,7 +89,12 @@ export default {
         calendarItem(semana, dia) {
             return this.calendar.find(x => x.dia == dia && x.semana == semana)
         },
-
+        CardColor(dia) {
+            if (this.value == dia.fecha) return 'primary lighten-3'
+            let tempDia = parseInt(dia.fecha.split('-')[2])
+            if (tempDia < this.currenDay) return 'grey lighten-2'
+            return null
+        },
         IconColor(nroCupos) {
             return nroCupos > 0 ? 'primary' : 'error'
         },
