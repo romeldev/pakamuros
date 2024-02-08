@@ -59,8 +59,8 @@ export default {
     },
 
     computed:{
-        currenDay(){
-            return parseInt(this.$moment().date())
+        currentDay(){
+            return this.$moment()
         }
     },
     watch: {
@@ -91,8 +91,8 @@ export default {
         },
         CardColor(dia) {
             if (this.value == dia.fecha) return 'primary lighten-3'
-            let tempDia = parseInt(dia.fecha.split('-')[2])
-            if (tempDia < this.currenDay) return 'grey lighten-2'
+            let tempDia = this.$moment(dia.fecha, 'YYYY-MM-DD')
+            if (tempDia.isBefore(this.currentDay)) return 'grey lighten-2'
             return null
         },
         IconColor(nroCupos) {
