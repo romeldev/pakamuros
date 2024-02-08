@@ -704,6 +704,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.historial = []
         },
 
 
