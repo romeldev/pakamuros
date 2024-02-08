@@ -10,24 +10,7 @@
           <v-icon>mdi-close</v-icon>
         </v-btn>
       </v-card-title>
-      <v-card-text class="pt-3">        
-        <!-- <v-row v-if="isReprog">
-          <v-col cols="12" sm="12" md="12">
-            <v-radio-group v-model="form.Reprogramar" column>
-              <v-row>
-                <v-col>
-                  <v-radio label="Nueva Fecha" color="red" value="red"></v-radio>
-                </v-col>
-                <v-col>
-                  <v-radio label="Reemplaza Médico" color="red darken-3" value="red darken-3"></v-radio>
-                </v-col>
-                <v-col>
-                  <v-radio label="Cambia Turno" color="indigo" value="indigo"></v-radio>
-                </v-col>
-              </v-row>
-            </v-radio-group>
-          </v-col>
-        </v-row>   -->
+      <v-card-text class="pt-3"> 
         <v-row>
           <v-col class="d-flex" cols="12" md="12">
             <v-autocomplete :loading="loadingMeta" :items="_medicos" label="Profesional de la Salud" hide-details="auto"

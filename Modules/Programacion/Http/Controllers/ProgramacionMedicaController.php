@@ -143,8 +143,7 @@ class ProgramacionMedicaController extends Controller
                 }
                 // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
-                return new ProgramacionMedicaResource($programacionMedica);                
-            // Validar que el servicio no esté ocupado en la fecha y hora proporcionadas            
+                return new ProgramacionMedicaResource($programacionMedica);  
 
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
