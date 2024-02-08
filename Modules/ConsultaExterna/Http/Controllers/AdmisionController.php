@@ -4,6 +4,7 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
@@ -73,6 +74,7 @@ class AdmisionController extends Controller
     {
         $data = Admision::where('IdPaciente', $paciente->IdPaciente)
             ->with('ServicioIngreso')
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('FechaEgreso', 'desc')
             ->get();
