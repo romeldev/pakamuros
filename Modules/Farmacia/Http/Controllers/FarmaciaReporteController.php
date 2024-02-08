@@ -5,7 +5,9 @@ namespace Modules\Farmacia\Http\Controllers;
 use App\Classes\MPDFClass;
 use App\Exports\IciDiarioExport;
 use App\Exports\IciMensualExport;
+use App\Exports\SaldoAlmacenDetallado;
 use App\Exports\SaldoAlmacenDetalleExport;
+use App\Exports\SaldoAlmacenDettallado;
 use App\Exports\SaldoAlmacenGeneralExport;
 use App\Http\Controllers\Controller;
 use App\Models\Facturacion\Paciente;
@@ -381,5 +383,34 @@ class FarmaciaReporteController extends Controller
         return commonExport()
             ->resources($resources, 'excel.Farmacia.SaldoAlmacenAgrupado')
             ->download('SALDO ALMACEN' . Carbon::now() . '.xlsx');
+    }
+    public function getSaldoDetallado($request){
+        $data = DB::connection("sqlsrv_sigh")->table('farmSaldoDetallado as sd')
+                            ->join('FactCatalogoBienesInsumos as cbi', 'cbi.IdProducto','=','sd.idproducto')
+                            ->join('farmAlmacen as fa','fa.idAlmacen','=','sd.idAlmacen')
+                            ->select('cbi.Codigo',
+                                    'cbi.Nombre',
+                                    'sd.Lote',
+                                    'fa.descripcion',
+                                    DB::raw('CAST(sd.Cantidad AS decimal(10, 2)) as Cantidad'),
+                                    //'sd.Cantidad',
+                                    //DB::raw("FORMAT(sd.Precio, '0.##') as Precio"),
+                                    DB::raw('CAST(sd.Precio AS decimal(10, 2)) as Precio'),
+                                    //DB::raw("FORMAT(sd.Precio, 2) as Precio"),
+                                    DB::raw("CONVERT(date,sd.FechaVencimiento, 23) as FechaVencimiento"))
+                            ->where('sd.Cantidad','<>',0)
+                            ->orderBy('fa.idAlmacen')
+                            ->orderBy('cbi.IdProducto');
+        return $data;
+    }
+
+    public function reporteSaldoDetallado(Request $request){  
+        return $this->getSaldoDetallado($request)->paginate($request->itemsPerPage);
+                        
+    }
+
+    public function reporteSaldoDetalladoExcel(Request $request){
+       $data = $this->getSaldoDetallado($request)->get();
+       return Excel::download(new SaldoAlmacenDetallado ($data), 'reporteFarmacia.xlsx');
     }
 }

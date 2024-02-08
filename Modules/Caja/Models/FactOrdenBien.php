@@ -7,10 +7,12 @@ use App\Models\Farmacia\FactCatalogoPaquete;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Facturacion\PuntoCarga;
+use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class FactOrdenBien extends ModelSIGH
 {
+    use Compoships;
     protected $table        = "FactOrdenesBienes";
     protected $primaryKey   = "idOrden";
     public $timestamps      = false;

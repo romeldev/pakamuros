@@ -17,17 +17,9 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined
                         type="number"
+                        label="ID"
                         placeholder="ID"
                         v-model="form.IdPuntoCarga"
-                        hide-details
-                        @keyup.enter="getData()"
-                    ></v-text-field>
-                </v-col>
-                <v-col cols="12" sm="3">
-                    <v-text-field dense outlined
-                        type="search"
-                        placeholder="Descripcion"
-                        v-model="form.Descripcion"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -53,6 +45,16 @@
                         v-model="form.idServicio"
                         @change="getData()"
                     ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="3">
+                    <v-text-field dense outlined
+                        type="search"
+                        label="Descripcion"
+                        placeholder="Descripcion"
+                        v-model="form.Descripcion"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
                 </v-col>
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering

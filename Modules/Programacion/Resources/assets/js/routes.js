@@ -14,4 +14,9 @@ export default [
         name: "prog.periodos",
         component: require('./views/Periodo/IndexView').default,      
     },
+    {
+        path: "/spa/prog/reporte/prog-medica",
+        name: "prog.reporte.progMedica",
+        component: require('./components/Reporte/ReporteProgramacionMedica').default,      
+    },
 ]

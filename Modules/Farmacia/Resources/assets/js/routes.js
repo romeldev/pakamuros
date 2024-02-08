@@ -58,6 +58,11 @@ export default [
                 name: "farmacia.reporte.recetas.diarias",
                 component: require('@moduleFarm/components/reports/RecetasDiarias').default,
             },
+            {
+                path: "saldos-detallado",
+                name: "farmacia.reporte.saldos.detallado",
+                component: require('@moduleFarm/components/reports/ReporteSaldoDetallado').default,
+            },
         ],
     },
 

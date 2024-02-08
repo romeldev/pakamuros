@@ -49,4 +49,9 @@ export default [
         component: require('./views/catalogo-especialidades.vue').default,
         props: { clave: "CatalogoEspecialidades" },
     },
+    {
+        path: "/spa/general/transacciones",
+        name: "general.transacciones",
+        component: require('./views/TransaccionView').default,
+    },
 ];

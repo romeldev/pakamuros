@@ -12,8 +12,8 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined v-model="form.IdCuentaAtencion"
-                        @keydown.enter="getRecords()" @change="getRecords()">
+                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined
+                        v-model="form.IdCuentaAtencion" @keydown.enter="getRecords()" @change="getRecords()">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6" md="3">
@@ -45,7 +45,8 @@
                             {{ item.Paciente?.NroDocumento }}
                         </template>
                         <template #actions="{ item }">
-                            <v-btn @click="selected(item)" x-small icon outlined color="primary">
+                            <v-btn @click="selected(item)" x-small icon outlined color="primary"
+                                :disabled="disableSelectFunction ? disableSelectFunction(item) : false">
                                 <v-icon>mdi-plus-circle-outline</v-icon>
                             </v-btn>
                         </template>
@@ -69,6 +70,7 @@ export default {
     props: {
         maxWidth: { type: String, default: "100%" },
         apiUrl: { type: String, default: "/common" },
+        disableSelectFunction: { default: null },
         returnObject: { type: Boolean, default: false },
     },
     data: () => ({
@@ -117,6 +119,7 @@ export default {
             this.$refs.dataTable.clear();
         },
         selected(data) {
+            if (this.disableSelectFunction && this.disableSelectFunction(data)) return;
             if (this.returnObject) {
                 this.$emit("selected", data);
             } else {

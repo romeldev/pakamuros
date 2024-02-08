@@ -63,6 +63,7 @@
                     chips
                     deletable-chips
                     hide-details="auto"
+                    :error="form.errors.has('IdServicio')"
                     :disabled="form.check || action=='delete'"
                 ></v-autocomplete>
               </v-col>

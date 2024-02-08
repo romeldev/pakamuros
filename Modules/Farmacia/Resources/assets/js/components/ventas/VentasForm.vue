@@ -330,7 +330,6 @@ export default {
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
-                console.log(data.EsPreventa, data);
                 if (data.EsPreventa) {
                     this.findPreventa(data.IdPreVenta);
                 }

@@ -27,12 +27,12 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
-                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto"
+                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable
                         :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-btn @click="clear" color="error" block outlined>LIMPIAR FILTROS</v-btn>
+                    <v-btn @click="clear()" color="error" block outlined>LIMPIAR FILTROS</v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-alert dense text type="warning">
@@ -65,11 +65,12 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
+            <CitaCalendario :periodo="form.Periodo" :programacion="programacion" :programaciones="programacionesFiltradasWithoutFecha"
+                :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
                 :errorMessages="form.errors.get('IdCuenta')" />
-            <CitaList :citas="citas" />
+            <CitaList :citas="citas" :Cuenta="form.IdCuenta" />
         </v-col>
     </v-row>
 </template>
@@ -187,7 +188,14 @@ export default {
             return this.programaciones.filter(x => x.Fecha == this.form.Fecha)
         },
         consultorioComp() {
-            let consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            let consultorios = this.servicios;
+            if (this.form.IdMedico) {
+                consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            }
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
+            }
             if (this.form.Fecha) {
                 let idsFecha = this.programacionesComp.map(x => x.IdServicio);
                 idsFecha = [...new Set(idsFecha)];
@@ -221,8 +229,21 @@ export default {
             return temp;
         },
 
+        programacionesFiltradasWithoutFecha() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : medicos.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            return temp;
+        },
+
         fechasProgramadas() {
-            return this.programacionesFiltradas.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
+            return this.programacionesFiltradasWithoutFecha.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
         },
 
         programacion() {
@@ -273,6 +294,11 @@ export default {
 
         async getCitaByCuenta() {
             if (!this.form.IdCuenta) return;
+            let cuenta = this.form.IdCuenta;
+            let periodo = this.form.Periodo;
+            this.clear();
+            this.form.IdCuenta = cuenta;
+            this.form.Periodo = periodo;
             try {
                 const params = {
                     service: 'getCitaByCuenta',
@@ -304,6 +330,7 @@ export default {
                     service: 'getProgramaciones',
                     IdMedico: value,
                     periodo: this.form.Periodo,
+                    IdEspecialidad: this.form.IdEspecialidad
                 }
                 const { data } = await this.form.get('/externa/common', { params })
                 this.programaciones = data.data.programaciones.map(item => {
