@@ -65,7 +65,7 @@ class ProgramacionMedica extends ModelSIGH
         return $this->belongsTo(Ups::class,'IdUps')->withDefault();
     }
 
-    public function Cita(){
+    public function Citas(){
         return $this->hasMany(Cita::class,'IdProgramacion');
     }
 
@@ -87,14 +87,13 @@ class ProgramacionMedica extends ModelSIGH
         $this->FechaReg=now();        
         $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;
         $this->HoraFinProgramacion=$request->HoraFinProgramacion;  
-        $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;
-        
+        $this->IdPeriodoProgramacion=$request->IdPeriodoProgramacion;        
         $this->save();   
         return $this;
     } 
+
     public function deleteData(){        
         return $this->delete();
     }  
-
    
 }
