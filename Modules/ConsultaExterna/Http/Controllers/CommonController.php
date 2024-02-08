@@ -249,7 +249,7 @@ class CommonController extends Controller
     {
         // ini_set('memory_limit', '-1');
         //check if $request->IdMedico is array
-        $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
+        // $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
 
         $query = ProgramacionMedica::query()
             ->with(['Servicio'])
@@ -258,10 +258,11 @@ class CommonController extends Controller
                     $q->where('IdEstado', '<>', 9);
                 });
             }])
-            ->whereIn('IdMedico', $IdMedico)
+            // ->whereIn('IdMedico', $IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
             ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
 
+        isset($request->IdMedico) && $query->where('IdMedico', $request->IdMedico);
         isset($request->IdEspecialidad) && $query->where('IdEspecialidad', $request->IdEspecialidad);
         $programaciones = $query->get();
 
