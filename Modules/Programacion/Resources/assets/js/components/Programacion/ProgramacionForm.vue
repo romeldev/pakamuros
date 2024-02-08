@@ -191,7 +191,6 @@ export default {
         }        
       }
     },
-
     close() {
       this.form.clear();
       this.form.reset();

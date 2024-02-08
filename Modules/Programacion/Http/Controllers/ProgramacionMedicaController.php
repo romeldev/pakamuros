@@ -136,11 +136,16 @@ class ProgramacionMedicaController extends Controller
                 $fechas = $request->Fechas;               
                 $fecha = $fechas[0];//                
                 $programacionMedica->saveData($request, $fecha); 
-                foreach ($programacionMedica->Citas as $cita) {                                     
-                    $cita->Fecha = $fecha; // Actualiza la fecha de la cita con la nueva fecha de la programación
-                    $cita->IdMedico=$request->IdMedico;
-                    $cita->save();
-                }
+                $programacionMedica=ProgramacionMedica::find($request->IdProgramacion);
+                $programacionMedica->Citas()->update([
+                    'Fecha'=>$fecha,
+                    'IdMedico'=>$request->IdMedico,
+                ]);
+                // foreach ($programacionMedica->Citas as $cita) {                                     
+                //     $cita->Fecha = $fecha; // Actualiza la fecha de la cita con la nueva fecha de la programación
+                //     $cita->IdMedico=$request->IdMedico;
+                //     $cita->save();
+                // }
                 // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
                 return new ProgramacionMedicaResource($programacionMedica);  
