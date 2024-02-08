@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\Medico;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SISPRO\Models\FuaDiagnostico;
 use Modules\SISPRO\Models\FuaInsumo;
@@ -13,6 +14,7 @@ use Modules\SISPRO\Models\FuaMedicamento;
 use Modules\SISPRO\Models\FuaProcedimiento;
 use Modules\SISPRO\Models\FuaResponsable;
 use Modules\SISPRO\Models\FuaSmi;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\SISPRO\Models\Maestra\Cpms;
 use Modules\SISPRO\Models\Maestra\Cpt;
 use Modules\SISPRO\Models\Maestra\Diagnostico;
@@ -62,9 +64,13 @@ trait FuaBuilder
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
+        // $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
+        $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS;
+
+
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
-        $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
+        // $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
+        $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
         $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
         $this->PrimerNombre = $this->Atencion->Paciente->PrimerNombre;
@@ -75,7 +81,15 @@ trait FuaBuilder
         $this->IdEdad = $this->Atencion->IdTipoEdad;
         $this->Edad = $this->Atencion->Edad;
         $this->IdCondicionMaterna = $this->Atencion->IdCondicionMaternaSis;
-        $this->FechaParto = null;
+
+        if($this->IdCondicionMaterna == CondicionMaterna::GESTANTE) { //Gestante
+            $this->FechaParto = $this->Atencion->FechaProbableParto? $this->Atencion->FechaProbableParto->format('Y-m-d'): null;
+        }else if($this->IdCondicionMaterna == CondicionMaterna::PUERPERA) { //Puerpera
+            $this->FechaParto = $this->Atencion->FechaParto? $this->Atencion->FechaParto->format('Y-m-d'): null;
+        }else { //Ninguna
+            $this->FechaParto = null;
+        }
+
         $this->FechaNacimiento = $this->Atencion->Paciente->FechaNacimiento->format('Y-m-d');
         $this->FechaFallecimiento = null;
         $this->AfiliacionDisa = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionDisa;
@@ -106,6 +120,8 @@ trait FuaBuilder
             $this->DestinoRefRenaes = null;
             $this->DestinoRefNumero = null;
         }
+
+        $this->Observaciones = null;
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -180,7 +196,8 @@ trait FuaBuilder
 
                 'CodigoCPMS' => $detalle->Item->Codigo, //Cpms
                 'Resultado' => null,
-                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                // 'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
                 'NroDocProf' => trim($responsable->DNI),
 
                 'IdTipoPersonal' => $IdTipoPersonal,
@@ -189,6 +206,7 @@ trait FuaBuilder
             return $x;
         });
 
+        // dd($fuaProcedimientos->toArray());
 
         // Procedimientos ejecutados en la consulta
         foreach($this->Atencion->Procedimientos as $procedimiento)
@@ -198,6 +216,7 @@ trait FuaBuilder
             $responsable = $this->Atencion->MedicoIngreso->Empleado;
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
+
 
 
             $x = new FuaProcedimiento([
@@ -212,7 +231,8 @@ trait FuaBuilder
 
                 'CodigoCPMS' => $procedimiento->Producto->Codigo, //CPMS
                 'Resultado' => null,
-                'IdTipoDocProf' => $responsable->idTipoDocumento,
+                // 'IdTipoDocProf' => $responsable->idTipoDocumento,
+                'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
                 'NroDocProf' => trim($responsable->DNI),
 
                 'IdTipoPersonal' => $IdTipoPersonal,
@@ -248,16 +268,25 @@ trait FuaBuilder
             $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
+            $IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+
+            $esEgresado = FuaResponsable::NO_EGRESADO;
+
+            if($IdEspecialidad) {
+                $esEgresado = $medicoResponsable->rne? FuaResponsable::NO_EGRESADO: FuaResponsable::EGRESADO;
+            }
+
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
             $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
             $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
-            $fuaResponsable->IdEspecialidad = null;
-            $fuaResponsable->EsEgresado = 0; // 0=Egresado, 1=No Egresado
+            $fuaResponsable->IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+            $fuaResponsable->EsEgresado = $esEgresado; // 0=Egresado, 1=No Egresado
             $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
             $fuaResponsable->Rne = $medicoResponsable->rne;
         }
         // dd('fuaResponsable', $fuaResponsable->toArray());
+
         $this->setRelation('FuaResponsable', $fuaResponsable);
 
         // dd('fua', $this->toArray());
@@ -397,7 +426,21 @@ trait FuaBuilder
                 ];
             }
 
-            return collect($data);
+            if($this->Atencion->IdCondicionMaternaSis === CondicionMaterna::GESTANTE) {
+                // 005	Edad Gestacional (en Semanas)
+                $data[] = [
+                    'Codigo' => '005',
+                    'Resultado' => $this->Atencion->EdadGestacionalSemanas
+                ];
+                // 010	Altura Uterina
+                $data[] = [
+                    'Codigo' => '010',
+                    'Resultado' => $this->Atencion->AlturaUterina
+                ];
+            }
+
+            return collect($data); 
+
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
@@ -413,7 +456,9 @@ trait FuaBuilder
     public function calMedicoResponsable()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
-            return $this->Atencion->MedicoIngreso;
+            // return $this->Atencion->MedicoIngreso;
+            $medico = Medico::find($this->Atencion->IdMedicoIngreso);
+            return $medico;
         }
 
         if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {

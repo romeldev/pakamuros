@@ -17,7 +17,8 @@
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
-                :disabled="loading" @input="handlePageChange" dense></v-pagination>
+                :disabled="loading" @input="handlePageChange" dense>
+            </v-pagination>
         </v-col>
     </v-row>
 </template>
@@ -27,46 +28,16 @@
 export default {
     props: {
         apiResource: String,
-        headers: {
-            type: Array,
-            required: false,
-        },
-        filters: {
-            type: Object,
-            required: false,
-        },
-        height: {
-            type: String,
-            required: false,
-        },
-        busy: {
-            type: Boolean,
-            default: false,
-        },
-        autoSearch: {
-            type: Boolean,
-            default: false,
-        },
-        sortBy: {
-            type: String / Array,
-            default: null,
-        },
-        sortDesc: {
-            type: Boolean / Array,
-            default: null,
-        },
-        perPage: {
-            type: Number,
-            default: 15,
-        },
-        saveQuery: {
-            type: Boolean,
-            default: false,
-        },
-        loadQuery: {
-            type: Boolean,
-            default: false,
-        },
+        headers: { type: Array, required: false, },
+        filters: { type: Object, required: false, },
+        height: { type: String, required: false, },
+        busy: { type: Boolean, default: false, },
+        autoSearch: { type: Boolean, default: false, },
+        sortBy: { type: String / Array, default: null, },
+        sortDesc: { type: Boolean / Array, default: null, },
+        perPage: { type: Number, default: 15, },
+        saveQuery: { type: Boolean, default: false, },
+        loadQuery: { type: Boolean, default: false, },
     },
     data: () => ({
         loading: false,
@@ -138,7 +109,7 @@ export default {
         this.addPerPageOption(this.perPage);
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
-            if(isNaN(parseInt(this.pagination?.per_page))){
+            if (isNaN(parseInt(this.pagination?.per_page))) {
                 this.pagination.per_page = 15;
             }
         }
@@ -166,45 +137,40 @@ export default {
             this.pagination.current_page = 1;
             this.getRecords();
         },
-        getRecords(resetPage = true) {
+        async getRecords(resetPage = true) {
             if (resetPage) this.pagination.current_page = 1;
             this.loading = true;
             let apiResource = this.apiResource;
             if (this.saveQuery) this.saveQueryFilter(this.filtersComp);
             let params = this.filtersComp.depureEmpty();
-            axios
-                .get(apiResource, {
-                    params: params,
-                })
-                .then(({ data }) => {
-                    this.records = data.data;
-                    if (data?.data?.length === 1) {
-                        this.$emit('handleItem', data.data[0])
-                    }
-                    if (data.hasOwnProperty('meta')) {
-                        let per_page = isNaN(parseInt(data.meta.per_page)) ? 15 : parseInt(data.meta.per_page);
-                        delete data.meta.path;
-                        this.pagination = data.meta;
-                        this.pagination.per_page = per_page;
-                    } else {
-                        let per_page = isNaN(parseInt(data.per_page)) ? 15 : parseInt(data.per_page);
-                        let meta = {
-                            current_page: data.current_page,
-                            from: data.from,
-                            last_page: data.last_page,
-                            per_page: per_page,
-                            to: data.to,
-                            total: data.total,
-                        };
-                        this.pagination = meta;
-                    }
-                })
-                .catch((error) => {
-                    this.$toast('error', error);
-                })
-                .finally(() => {
-                    this.loading = false;
-                })
+            try {
+                let { data } = await axios.get(apiResource, { params: params });
+                this.records = data.data || data;
+                if (data?.data?.length === 1) {
+                    this.$emit('handleItem', data.data[0])
+                }
+                if (data.hasOwnProperty('meta')) {
+                    let per_page = isNaN(parseInt(data.meta.per_page)) ? 15 : parseInt(data.meta.per_page);
+                    delete data.meta.path;
+                    this.pagination = data.meta;
+                    this.pagination.per_page = per_page;
+                } else {
+                    let per_page = isNaN(parseInt(data.per_page)) ? 15 : parseInt(data.per_page);
+                    let meta = {
+                        current_page: data.current_page,
+                        from: data.from,
+                        last_page: data.last_page,
+                        per_page: per_page,
+                        to: data.to,
+                        total: data.total,
+                    };
+                    this.pagination = meta;
+                }
+            } catch (error) {
+                this.$toast('error', error);
+            } finally {
+                this.loading = false;
+            }
         },
         download() {
             //download csv
@@ -240,7 +206,7 @@ export default {
                 this.pagination.per_page = this.perPage;
             }
         },
-        replaceRecords(records){
+        replaceRecords(records) {
             this.records = records;
         },
     },

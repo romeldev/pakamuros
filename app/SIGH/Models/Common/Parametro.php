@@ -12,6 +12,7 @@ class Parametro extends ModelSIGH {
     protected $primaryKey = 'IdParametro';
 
     protected $fillable = [
+        'IdParametro',
         'Tipo',
         'Codigo',
         'ValorTexto',

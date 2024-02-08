@@ -15,10 +15,15 @@ use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
 use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
 use Modules\Common\Http\Resources\Search\CentroPobladoResource;
 use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
+use Modules\Common\Http\Resources\Search\CpmsResource;
 use Modules\Common\Http\Resources\Search\DistritoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
 use Modules\Common\Http\Resources\Search\PacienteResource;
+use Modules\Common\Http\Resources\Search\PreventivoResource;
+use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\SISPRO\Models\Maestra\Cpms;
+use Modules\SISPRO\Models\Maestra\Preventivo;
 
 class SearchController extends Controller
 {
@@ -31,6 +36,36 @@ class SearchController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function cpms(Request $request)
+    {
+        $data = CatalogoServicio::query()
+            ->when($request->Descripcion, function($q, $value) {
+                $q->where('Nombre', 'like', "%{$value}%");
+            })
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('Codigo', 'like', "%{$value}%");
+            })
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return CpmsResource::collection($data);
+    }
+
+    public function smis(Request $request)
+    {
+        $data = Preventivo::query()
+            ->when($request->Descripcion, function($q, $value) {
+                $q->where('Descripcion', 'like', "%{$value}%");
+            })
+            ->when($request->Codigo, function($q, $value) {
+                $q->where('Codigo', 'like', "%{$value}%");
+            })
+            ->orderBy('Descripcion')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return PreventivoResource::collection($data);
     }
 
 

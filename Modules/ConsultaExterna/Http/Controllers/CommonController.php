@@ -29,6 +29,7 @@ use Modules\ConsultaExterna\Models\Odonto\NivelRiesgoCaries;
 use Modules\ConsultaExterna\Models\Odonto\Odontograma;
 use Modules\ConsultaExterna\Models\Odonto\PlantillaIndHigOralSimp;
 use Modules\ConsultaExterna\Models\Odonto\TipoSeccionDental;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class CommonController extends Controller
 {
@@ -74,7 +75,7 @@ class CommonController extends Controller
             });
 
         $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)
-            ->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+            ->whereIn('UtilizadoEn', [2, 3, 5])->orderBy('Descripcion')
             ->with('tarifas.tipoFinanciamiento')
             ->displaySelect();
 
@@ -164,14 +165,25 @@ class CommonController extends Controller
 
     public function getMetaCita($request)
     {
-        $data['servicios'] = Servicio::whereHas('Programaciones', function ($query) use ($request) {
+        $prograCallback = function ($query) use ($request) {
             $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
                 ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        })
-            ->with(['Programaciones' => function ($query) use ($request) {
-                $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-                    ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-            }])
+        };
+
+        $data['especialidades'] = Especialidad::whereHas('programacionesMedicas', $prograCallback)
+            ->with(['programacionesMedicas' => $prograCallback])
+            ->orderBy('Nombre', 'ASC')
+            ->get(['IdEspecialidad', 'Nombre'])
+            ->transform(function ($especialidad) {
+                return [
+                    'value' => $especialidad->IdEspecialidad,
+                    'text' => $especialidad->Nombre,
+                    'IdMedicos' => array_values($especialidad->programacionesMedicas->pluck('IdMedico')->unique()->toArray()),
+                ];
+            });
+
+        $data['servicios'] = Servicio::whereHas('Programaciones', $prograCallback)
+            ->with(['Programaciones' => $prograCallback])
             ->orderBy('Nombre', 'ASC')
             ->get(['IdServicio', 'IdEspecialidad', 'Nombre'])
             ->transform(function ($servicio) {
@@ -180,22 +192,19 @@ class CommonController extends Controller
                     'IdServicio' => $servicio->IdServicio,
                     'IdEspecialidad' => $servicio->IdEspecialidad,
                     'Nombre' => $servicio->Nombre,
-                    'IdMedicos' => $temp->pluck('IdMedico')->unique()->toArray(),
+                    'IdMedicos' => array_values($temp->pluck('IdMedico')->unique()->toArray()),
                 ];
             });
 
-        $data['medicos'] = Medico::whereHas('programacionesMedicas', function ($query) use ($request) {
-            $query->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-                ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
-        })->with(['Empleado', 'Servicios'])
+        $data['medicos'] = Medico::whereHas('programacionesMedicas', $prograCallback)
+            ->with(['Empleado', 'Servicios'])
             ->get()
             ->transform(function ($medico) {
                 return [
                     'IdMedico' => $medico->IdMedico,
                     'IdEmpleado' => $medico->IdEmpleado,
                     'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
-                    // 'IdServicios' => $medico->servicios->pluck('IdServicio')->unique(),
-                    'IdServicios' => $medico->servicios->pluck('IdServicio')->unique()->toArray(),
+                    'IdServicios' => array_values($medico->servicios->pluck('IdServicio')->unique()->toArray()),
                 ];
             });
 
@@ -239,21 +248,42 @@ class CommonController extends Controller
     public function getProgramaciones($request)
     {
         // ini_set('memory_limit', '-1');
+        //check if $request->IdMedico is array
+        $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
 
-        $programaciones = ProgramacionMedica::query()
+        $query = ProgramacionMedica::query()
             ->with(['Servicio'])
             ->withCount(['Citas' => function ($query) {
                 $query->whereHas('Cuenta', function ($q) {
                     $q->where('IdEstado', '<>', 9);
                 });
             }])
-            ->where('IdMedico', $request->IdMedico)
+            ->whereIn('IdMedico', $IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
-            ->get();
+            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+
+        isset($request->IdEspecialidad) && $query->where('IdEspecialidad', $request->IdEspecialidad);
+        $programaciones = $query->get();
 
 
         $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function getProgramacion($request)
+    {
+        $programacion = ProgramacionMedica::query()
+            ->with(['Servicio'])
+            ->withCount(['Citas' => function ($query) {
+                $query->whereHas('Cuenta', function ($q) {
+                    $q->where('IdEstado', '<>', 9);
+                });
+            }])
+            ->where('IdProgramacion', $request->IdProgramacion)
+            ->first();
+
+        $data['programacion'] = CitaProgramacionMedicaResource::make($programacion);
 
         return response()->json(['data' => $data]);
     }
@@ -299,6 +329,12 @@ class CommonController extends Controller
         $data = [];
         $data['condiciones'] = Condicion::DisplaySelect();
         $data['secciones'] = TipoSeccionDental::get();
+
+        return $data;
+    }
+
+    public function getGestanteMeta($request){
+        $data['condicionMaterna'] = CondicionMaterna::DisplaySelect();
 
         return $data;
     }

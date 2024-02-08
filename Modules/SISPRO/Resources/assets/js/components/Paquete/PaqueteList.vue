@@ -41,7 +41,10 @@
 
                 <template v-slot:[`item.Info`]="{ item }" >
                      <v-btn @click="$refs.InfoPaquete.open(item)" small icon title="Informacion">
-                        <v-icon small>mdi-information-outline</v-icon>
+                        <v-icon >mdi-information-outline</v-icon>
+                    </v-btn>
+                     <v-btn @click="downloadZip(item)" small icon title="Descargar ZIP" :loading="downloadingZip.includes(item.IdPaquete)">
+                        <v-icon color="orange">mdi-folder-zip</v-icon>
                     </v-btn>
                 </template>
 
@@ -121,6 +124,8 @@ export default {
             consulting: -1,
 
 
+            downloadingZip: [],
+
         }
     },
 
@@ -129,6 +134,34 @@ export default {
     },
 
     methods: {
+        async downloadZip(item) {
+            try {
+                this.downloadingZip.push(item.IdPaquete)
+                const res = await axios.post(`${this.apiResource}/${item.IdPaquete}/download-zip`, {}, {responseType: 'blob'})
+
+                // Obtiene el nombre del archivo desde el header Content-Disposition
+                const contentDisposition = res.headers['content-disposition']
+                const nombreArchivo = contentDisposition.split(';')[1].split('=')[1].replace(/"/g, '')
+                
+                // Crea un enlace temporal y simula un clic para iniciar la descarga
+                const url = window.URL.createObjectURL(new Blob([res.data]));
+                const enlace = document.createElement('a');
+                enlace.href = url;
+                enlace.setAttribute('download', nombreArchivo);
+                document.body.appendChild(enlace);
+                enlace.click();
+                document.body.removeChild(enlace);
+
+                // Libera el objeto URL creado para evitar pérdidas de memoria
+                window.URL.revokeObjectURL(url);
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al descargar el paquete')
+            } finally {
+                this.downloadingZip.splice(this.downloadingZip.indexOf(item.IdPaquete), 1)
+            }
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', { action, item, index })
         },

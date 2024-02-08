@@ -35,6 +35,6 @@ class Donante extends Model
 
     public function solicitud()
     {
-        return $this->belongsTo(Solicitudes::class, 'id_solicitudes', 'id');
+        return $this->belongsTo(Solicitud::class, 'id_solicitudes', 'id');
     }
 }

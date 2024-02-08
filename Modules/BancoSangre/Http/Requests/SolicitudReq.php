@@ -2,7 +2,9 @@
 
 namespace Modules\BancoSangre\Http\Requests;
 
+use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\BancoSangre\Models\TiposDonante;
 
 class SolicitudReq extends FormRequest
 {
@@ -13,33 +15,38 @@ class SolicitudReq extends FormRequest
      */
     public function rules()
     {
-        $postulante = $this->request->get('postulante');
-        $is_per = needle($postulante)->IdPaisDomicilio == 166;
-        $per_cond = $is_per ? 'required|numeric' : 'nullable';
         return [
-            "fechaSolicitud" => "required|date",
-            "codigoPostulante" => "integer|nullable",
-            "tipodonante_id" => "required",
-            "id_pacienteGalenhos" => "nullable",
-            "postulante.ApellidoPaterno" => 'required',
-            "postulante.ApellidoMaterno" => 'required',
-            "postulante.Nombres" => 'required',
-            "postulante.FechaNacimiento" => 'required',
-            "postulante.IdDocIdentidad" => 'required|numeric',
-            "postulante.NroDocumento" => 'required|numeric',
-            "postulante.Telefono" => 'required|numeric',
-            "postulante.IdTipoSexo" => 'required|numeric',
-           // "postulante.IdGradoInstruccion" => 'required|numeric',
-            "postulante.IdEstadoCivil" => 'required|numeric',
-            "postulante.IdTipoOcupacion" => 'required|numeric',
-            "postulante.IdPaisDomicilio" => 'required|numeric',
-            "postulante.IdDepartamentoDomicilio" => $per_cond,
-            "postulante.IdProvinciaDomicilio" => $per_cond,
-            "postulante.IdDistritoDomicilio" => $per_cond,
-            "postulante.IdCentroPobladoDomicilio" => $per_cond,
-            "postulante.DireccionDomicilio" => 'required',
-            "postulante.IdEtnia" => 'required|numeric',
+            'PostulanteId'              => 'required',
+            'FechaSolicitud'            => 'required',
+            'HoraSolicitud'             => 'required',
+            'TipoDonanteId'             => 'required',
+            'CodigoPostulante'          => 'nullable',
+            'CodigoDonante'             => 'nullable',
+            'EstadoExamenFisicoId'      => 'nullable',
+            'ObserExamenFisicoId'       => 'nullable',
+            'PrecalificacionId'         => 'nullable',
+            'CalificaDonanteId'         => 'nullable',
+            'EspecialistaExtrevId'      => 'nullable',
+            'EspecialistaValidadorId'   => 'nullable',
+            'IdPacienteGalenhos'        => 'nullable',
+            'Diferido'                  => 'required',
+            'MotivoDiferido'            => $this->Diferido ? 'required' : 'nullable',
         ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+            if ($this->TipoDonanteId) {
+                $tipoDonante = TiposDonante::find($this->TipoDonanteId);
+                if ($tipoDonante->req_paciente && !$this->IdPacienteGalenhos) {
+                    $validator->errors()->add('IdPacienteGalenhos', 'El paciente es requerido');
+                }
+            }
+            if ($this->Diferido && !$this->MotivoDiferido) {
+                $validator->errors()->add('MotivoDiferido', 'El motivo es requerido');
+            }
+        });
     }
 
     /**

@@ -7,7 +7,7 @@ export default [
     },
     {
         path: "/spa/consulta_externa/odonto",
-        name: "ce.odonto",
+        name: "ce.odonto1",
         component: require('./views/odonto/Index').default,
     },
     {

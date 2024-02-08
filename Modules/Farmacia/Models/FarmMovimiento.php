@@ -7,6 +7,7 @@ use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\Traits\HasCompositePrimaryKey;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
@@ -20,11 +21,11 @@ use Modules\Farmacia\Models\TipoDocumento;
 
 class FarmMovimiento extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimiento";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+    protected $primaryKey   = ["MovNumero", "MovTipo"];
     protected $dates        = ["fechaAnulacion", "fechaCreacion"];
 
     protected $fillable     = [
@@ -113,6 +114,10 @@ class FarmMovimiento extends ModelSIGH
     public function tipoDocumento(): BelongsTo
     {
         return $this->belongsTo(TipoDocumento::class, 'DocumentoIdtipo', 'idTipoDocumento');
+    }
+
+    public function ordenBien(){
+        return $this->belongsTo(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
     public static function storeVentaDirecta($request): FarmMovimiento
@@ -269,7 +274,7 @@ class FarmMovimiento extends ModelSIGH
 
         /**  Receta automatica debb-03/04/2012 */
         if ($request->IdReceta > 0) {
-            RecetaFarm::updateRecetaYDetalle($request->IdReceta, 0);
+            RecetaFarm::revertirDespachoRecetaYDetalle($request->IdReceta, 0);
         }
 
         return $mov;

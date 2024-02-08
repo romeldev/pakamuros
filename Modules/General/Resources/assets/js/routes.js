@@ -32,4 +32,26 @@ export default [
         component: require('./views/consultorios.vue').default,
         props: { clave: "FacturacionCatalogoServicios" },
     },
+    {
+        path: "/spa/general/tareas-programadas",
+        name: "general.tareas-programadas",
+        component: require('./views/TareaProgramadaView.vue').default,
+    },
+    {
+        path: "/spa/general/tipos-empleados",
+        name: "general.tipos-empleados",
+        component: require('./views/tipos-empleados.vue').default,
+        props: { clave: "TiposEmpleados" },
+    },
+    {
+        path: "/spa/general/catalogo-especialidades",
+        name: "general.catalogo-especialidades",
+        component: require('./views/catalogo-especialidades.vue').default,
+        props: { clave: "CatalogoEspecialidades" },
+    },
+    {
+        path: "/spa/general/transacciones",
+        name: "general.transacciones",
+        component: require('./views/TransaccionView').default,
+    },
 ];

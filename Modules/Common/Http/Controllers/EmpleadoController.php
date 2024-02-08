@@ -36,6 +36,7 @@ class EmpleadoController extends Controller
                 $search = str_replace(' ', '', $request->BuscarTexto);
                 $q->where("Nombres", "like", "%$search%");
             })
+            ->where('IdEmpleado','<>',738)
             ->orderBy('ApellidoPaterno')
             ->orderBy('ApellidoMaterno')
             ->orderBy('Nombres')
@@ -111,7 +112,7 @@ class EmpleadoController extends Controller
                     'ApellidoPaterno' => $data['apellido_paterno'],
                     'ApellidoMaterno' => $data['apellido_materno'],
                     'Nombres' => $data['nombres'],
-                    'Sexo' => $data['sexo'],
+                    'IdTipoSexo' => $data['sexo']? (int) $data['sexo'] : null,
                     'FechaNacimiento' => Carbon::createFromFormat('d/m/Y', $data['fecha_naci'])->format('Y-m-d'),
                     'Imagen' => $data['imagen'],
                     'Firma' => $data['firma'],
@@ -176,5 +177,34 @@ class EmpleadoController extends Controller
         $report->setOptions($options);
         $file = $report->make();
         return JReport::response($file.'.pdf', 'Empleados', true);
+    }
+
+    public function buscarDatos(Request $request)
+    {
+        if($request->IdTipoDocumento == DocIdentidad::DNI){
+            $res = Reniec::search($request->NroDocumento);
+            
+            if($res['status']==true){
+                $data = $res['data'];
+                $fechaNacimiento = $data['FechaNaci']? Carbon::createFromFormat('d/m/Y', $data['FechaNaci'])->format('Y-m-d') : null;
+                return response()->json(['data' => [
+                    'status' => true,
+                    'data' => [
+                        'NroDocumento' => $data['NroDocumento'],
+                        'ApellidoMaterno' => $data['ApellidoMaterno'],
+                        'ApellidoPaterno' => $data['ApellidoPaterno'],
+                        'Nombres' => $data['Nombres'],
+                        'FechaNacimiento' => $fechaNacimiento,
+                        'Imagen' => $data['Imagen'],
+                    ]
+                ]]);
+
+            }else {
+                return response()->json(['data' => [
+                    'status' => false,
+                    'message' => $res['message'],
+                ]]);
+            }
+        }
     }
 }

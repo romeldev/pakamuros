@@ -1,0 +1,2 @@
+* * * * * php /var/www/html/pakamuros/artisan websockets:serve
+0 9 * * * php /var/www/html/pakamuros/artisan schedule:run

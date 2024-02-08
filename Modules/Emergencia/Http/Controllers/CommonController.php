@@ -116,7 +116,7 @@ class CommonController extends Controller
         $data['tiposReferencia'] = TipoReferencia::displaySelect();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
-        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3, 5])->orderBy('Descripcion')
         ->with('tarifas.tipoFinanciamiento')
         ->displaySelect();
 

@@ -28,7 +28,7 @@ class ConsultorioRequest extends FormRequest
             'Nombre' => "required|unique:sigh.VConsultorios,Nombre,$id,IdConsultorio", 
             'Codigo' => "required|max:6|unique:sigh.VConsultorios,Codigo,$id,IdConsultorio", 
 
-            'UsaFua' => 'nullable|boolean',
+            'GeneraFua' => 'nullable|boolean',
             'Activo' => 'nullable|boolean',
             // 'IdProducto' => 'required',
             'EsPuntoCarga' => 'nullable|boolean',
@@ -46,7 +46,7 @@ class ConsultorioRequest extends FormRequest
             'EsTopicoEmer' => 'nullable|boolean',
             'EsObservacionEmer' => 'nullable|boolean',
             
-            'CodigoServicioRenaes' => 'required|max:6',
+            'CodigoRenaes' => 'required|max:6',
             'TiempoPromedioAtencion' => 'required|integer|gte:5',
         ];
 

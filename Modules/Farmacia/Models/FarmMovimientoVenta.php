@@ -15,6 +15,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\Traits\HasCompositePrimaryKey;
 use Carbon\Carbon;
+use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class FarmMovimientoVenta extends ModelSIGH
@@ -103,6 +104,10 @@ class FarmMovimientoVenta extends ModelSIGH
     public function receta(): BelongsTo
     {
         return $this->belongsTo(RecetaFarm::class, 'idReceta', 'IdReceta');
+    }
+
+    public function ordenBien(){
+        return $this->belongsTo(FactOrdenBien::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
     public function saveMovimiento($request): self

@@ -8,8 +8,10 @@ use App\SIGH\Models\Maestra\TipoServicio;
 /*El servio es un alias vinculado a la tabla especialidades */
 class Servicio  extends ModelSIGH
 {
-    protected $table = 'Especialidades'; 
-    protected $primaryKey = 'IdEspecialidad';
+    protected $table = 'VServicios';
+
+    protected $primaryKey = 'IdServicio';
+    
     protected $fillable = [
         'Nombre',
         'IdDepartamento',
@@ -17,15 +19,15 @@ class Servicio  extends ModelSIGH
         'MedicoNoMedico',
         'IdServicioCatalogo',
         'IdUps',        
-        'IdTipoServicio2',
+        'IdTipoServicio',
         
     ];
     protected $casts = [
-        'IdEspecialidad' => 'integer',
+        'IdServicio' => 'integer',
         'IdDepartamento'=>'integer',        
         'IdServicioCatalogo' => 'integer',
         'IdUps'=>'integer',   
-        'IdTipoServicio2' => 'integer',   
+        'IdTipoServicio' => 'integer',   
         'MedicoNoMedico' => 'integer',
         'TiempoPromedioAtencion' => 'integer',
     ];
@@ -34,10 +36,10 @@ class Servicio  extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->IdEspecialidad,
+                'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
                 'IdUps'  => $item->IdUps,
-                'IdTipoServicio2'  => $item->IdTipoServicio2,
+                'IdTipoServicio'  => $item->IdTipoServicio,
                 'IdDepartamento'=>$item->IdDepartamento,
                 
             ];
@@ -45,11 +47,11 @@ class Servicio  extends ModelSIGH
     }
 
     public function TipoServicio(){
-        return $this->belongsTo(TipoServicio::class,'IdTipoServicio2')->withDefault();
+        return $this->belongsTo(TipoServicio::class,'IdTipoServicio')->withDefault();
     }
   
     public function DepartamentoHospital(){
-        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamento')->withDefault();;
+        return $this->belongsTo(DepartamentoHospital::class,'IdDepartamento')->withDefault();
     }
 
     public function ServicioCatalogo(){
@@ -68,7 +70,7 @@ class Servicio  extends ModelSIGH
         $this->MedicoNoMedico=$request->MedicoNoMedico;  
         $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
         $this->IdUps=$request->IdUps;                     
-        $this->IdTipoServicio2=$request->IdTipoServicio2;                     
+        $this->IdTipoServicio=$request->IdTipoServicio;                     
         $this->save();   
         return $this;
     } 

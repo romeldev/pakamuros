@@ -7,6 +7,8 @@ use GuzzleHttp\Psr7\Request as GuzzleRequest;
 
 class ConsultaSis
 {
+	protected $url;
+
 	protected $usuario;
 
 	protected $clave;
@@ -18,6 +20,8 @@ class ConsultaSis
 		$this->usuario = param('CONSULTA_SIS.USUARIO');
 		$this->clave = param('CONSULTA_SIS.CLAVE');
 		$this->dni = param('CONSULTA_SIS.DNI');
+		$this->url = param('CONSULTA_SIS.URL');
+		$this->url = urlIp($this->url);
 	}
 
 	public function getSession()
@@ -41,7 +45,7 @@ class ConsultaSis
 				</soap:Body>
 			</soap:Envelope>';
 
-			$request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+			$request = new GuzzleRequest('POST', $this->url, $headers, $body);
 			$res = $client->sendAsync($request)->wait();
 
 			$code = $res->getStatusCode();
@@ -108,8 +112,7 @@ class ConsultaSis
 				</soap:Body>
 			</soap:Envelope>';
 
-			$request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
-			// $request = new GuzzleRequest('POST', 'http://192.168.27.41:5007', $headers, $body);
+			$request = new GuzzleRequest('POST', $this->url, $headers, $body);
 
 			$res = $client->sendAsync($request)->wait();
 
@@ -147,7 +150,7 @@ class ConsultaSis
         }
 	}
 
-	public function consultaContrato($disa, $tipoFormato, $nroContrato, $correlativo)
+	public function consultaContrato($disa=null, $tipoFormato, $nroContrato, $correlativo=null)
 	{
 		$dataSession = $this->getSession();
 		if($dataSession['success']===false) return $dataSession;
@@ -173,15 +176,17 @@ class ConsultaSis
 						<strDisa>'.$disa.'</strDisa>
 						<strTipoFormato>'.$tipoFormato.'</strTipoFormato>
 						<strNroContrato>'.$nroContrato.'</strNroContrato>
-						<strCorrelativo'.$correlativo.'></strCorrelativo>
+						<strCorrelativo>'.$correlativo.'></strCorrelativo>
 					</ConsultarAfiliadoFuaE>
 				</soap:Body>
 			</soap:Envelope>';
 
-			$request = new GuzzleRequest('POST', 'http://app.sis.gob.pe/sisWSAFI/Service.asmx', $headers, $body);
+
+			$request = new GuzzleRequest('POST', $this->url, $headers, $body);
 			$res = $client->sendAsync($request)->wait();
 
 			$code = $res->getStatusCode();
+
 
 			if($code==200){
 				$body = (string) $res->getBody();

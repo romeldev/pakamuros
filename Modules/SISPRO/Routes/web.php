@@ -30,6 +30,7 @@ Route::prefix('sis')->group(function() {
     Route::apiResource('paquetes', 'PaqueteController');
     Route::post('paquetes/{paquete}/enviar', 'PaqueteController@enviar');
     Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
+    Route::post('paquetes/{paquete}/download-zip', 'PaqueteController@downloadZip');
 
 
     Route::get('fuas/{fua}/report', 'FuaController@report');
@@ -52,4 +53,10 @@ Route::prefix('sis')->group(function() {
 
     Route::apiResource('fuas-observaciones', 'FuaObservacionController')
         ->parameters(['fuas-observaciones' => 'fuaObservacion']);
+
+
+    Route::get('sync-catalogo', 'SyncCatalogoController@index');
+    Route::put('sync-catalogo/{syncCatalogo}/sync', 'SyncCatalogoController@sync');
+    
+    
 });

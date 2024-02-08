@@ -1,7 +1,8 @@
 <template>
     <v-dialog
         v-model="dialog"
-        scrollable width="900"
+        scrollable
+        width="900"
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >

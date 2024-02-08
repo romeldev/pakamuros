@@ -11,29 +11,7 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- <v-col cols="12" sm="6">
-                        <v-select dense outlined
-                            :items="anios"
-                            label="Año"
-                            v-model="form.Anio"
-                            hide-details="auto"
-                            :error="form.errors.has('Anio')"
-                            :error-messages="form.errors.get('Anio')"
-                            @change="getFuas()"
-                        ></v-select>
-                    </v-col>
                     <v-col cols="12" sm="6">
-                        <v-select dense outlined
-                            :items="meses"
-                            label="Mes"
-                            v-model="form.Mes"
-                            hide-details="auto"
-                            :error="form.errors.has('Mes')"
-                            :error-messages="form.errors.get('Mes')"
-                            @change="getFuas()"
-                        ></v-select>
-                    </v-col> -->
-                    <v-col cols="12">
                         <v-select dense outlined
                             :items="meta.periodos"
                             item-value="IdPeriodo"
@@ -43,6 +21,7 @@
                             :error="form.errors.has('IdPeriodo')"
                             :error-messages="form.errors.get('IdPeriodo')"
                             :loading="loadingMeta"
+                            @change="changePeriodo"
                         >
                             <template v-slot:selection="{item}">
                                 {{ `${item.Anio} - ${item.DescripcionMes}` }}
@@ -75,12 +54,26 @@
 
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
+                            label="Correlativo"
+                            placeholder="00000"
+                            v-model="form.Correlativo"
+                            hide-details="auto"
+                            :error="form.errors.has('Correlativo')"
+                            :error-messages="form.errors.get('Correlativo')"
+                            suffix=".zip"
+                            :prefix="_prefixNombre"
+                        ></v-text-field>
+                    </v-col>
+
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
                             type="date"
                             label="Desde"
                             v-model="filtro.FechaInicio"
                             hide-details="auto"
                             :error="filtro.errors.has('FechaInicio')"
                             :error-messages="filtro.errors.get('FechaInicio')"
+                            @keyup.enter="getFuas()"
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -91,6 +84,7 @@
                             hide-details="auto"
                             :error="filtro.errors.has('FechaFin')"
                             :error-messages="filtro.errors.get('FechaFin')"
+                            @keyup.enter="getFuas()"
 
                             append-outer-icon="mdi-magnify"
                             @click:append-outer="getFuas()"
@@ -157,6 +151,7 @@
 </template>
 
 <script>
+import {mapState} from 'vuex'
 export default {
     data() {
         return {
@@ -172,9 +167,11 @@ export default {
             form: new Form({
                 IdPaquete: null,
                 IdPeriodo: null,
-                // Anio: null,
-                // Mes: null,
+                Nombre: null,
                 Fuas: [],
+                Anio: null,
+                Mes: null,
+                Correlativo: null,
             }),
 
             filtro: new Form({
@@ -225,9 +222,33 @@ export default {
                 { value: '12', text: 'Diciembre' },
             ]
         },
+
+        ...mapState({
+            CodigoEstablecimiento: state => state.system.config.CodigoEstablecimiento,
+        }),
+
+        _prefixNombre() {
+            if(this.CodigoEstablecimiento && this.form.Anio && this.form.Mes){
+
+                //completar con ceros a la izquierda a "CodigoEstablecimiento" hasta tener 8 digitos
+                const codigoEstablecimiento = this.CodigoEstablecimiento.padStart(8, '0') 
+
+
+                return `${codigoEstablecimiento}-${this.form.Anio}-${this.form.Mes}`
+            }
+        }
     },
 
     methods: {
+        changePeriodo() {
+            const periodo = this.meta.periodos.find(p => p.IdPeriodo == this.form.IdPeriodo)
+
+            if(periodo!=-1){
+                this.form.Anio = periodo.Anio
+                this.form.Mes = periodo.Mes
+            }
+        },
+
         async open({action, item}){
             this.filtro.clear()
             this.filtro.reset()

@@ -39,6 +39,7 @@ class AtencionShowResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdEstado' => $this->idEstadoAtencion,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
@@ -133,7 +134,7 @@ class AtencionShowResource extends JsonResource
 
             'Consulta' => new ConsultaResource($this),
 
-            'IdFua' => $this->Fua->IdFua?? null,
+            'IdFua' => $this->Fua->IdFua ?? null,
 
             //ESTANCIA ACTUAL
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
@@ -144,7 +145,14 @@ class AtencionShowResource extends JsonResource
                 'IdTipoServicio' => $ServicioActual->IdTipoServicio,
                 'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
                 'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
-            ]
+            ],
+            'CuentaInfo' => implode(' ', [
+                "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
+                "(" . $this->tipoFinanciamiento->Descripcion . ")",
+                "(" . $this->Cuenta->Estado->Descripcion . ")",
+                "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
+                "(" . $ServicioActual->Nombre . ")",
+            ])
         ];
     }
 }

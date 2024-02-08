@@ -55,7 +55,7 @@ class Consultorio extends ModelSIGH
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
         'Triaje' => 'boolean',
-
+        'TiempoPromedioAtencion'=>'integer',  
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',     
     ];

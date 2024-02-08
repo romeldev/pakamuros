@@ -39,6 +39,8 @@ class EmpleadoShowResource extends JsonResource
             'Imagen' => $this->Imagen,
             'Firma' => $this->Firma,
 
+            'IdTipoSexo' => $this->IdTipoSexo,
+
             'EsMedico' => $this->Medico->IdMedico != null,
 
 
@@ -49,6 +51,7 @@ class EmpleadoShowResource extends JsonResource
                 'LoteHis' => $this->Medico->LoteHIS,
                 'IdColegioHis' => $this->Medico->idColegioHIS,
                 'Egresado' => $this->Medico->egresado,
+                'IdEspecialidad' => $this->Medico->IdEspecialidad,
                 'Especialidades' => $this->Medico->Especialidades->map(function($item) {
                     return [
                         "IdEspecialidad" => $item->IdEspecialidad,

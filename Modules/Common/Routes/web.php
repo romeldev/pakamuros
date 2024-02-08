@@ -26,7 +26,7 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/receta-farms', 'RecetaFarmController');
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
-    Route::get('/receta-farms/{recetaFarm}/prescripcion2', 'RecetaFarmController@prescripcion2');
+    Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
 
 
     // INTERCONSULTAS
@@ -57,6 +57,7 @@ Route::prefix('common')->group(function() {
 
         Route::apiResource('roles', 'RolController')->parameters(['roles' => 'rol']);
         Route::apiResource('empleados', 'EmpleadoController')->parameters(['empleados' => 'empleado']);
+        Route::post('empleados/buscar/datos', 'EmpleadoController@buscarDatos');
         Route::get('empleados/reporte/general', 'EmpleadoController@reporteGeneral');
         Route::get('empleados/consulta/identidad', 'EmpleadoController@consultaIdentidad');
 
@@ -101,7 +102,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/logos','SistemaController@updateLogos');
     Route::put('/sistema/consulta-sis','SistemaController@updateConsultaSis');
     Route::put('/sistema/facturacion','SistemaController@updateFacturacion');
-    Route::put('/sistema/fua','SistemaController@updateFua');
+    Route::put('/sistema/soasis','SistemaController@updateSoasis');
     Route::put('/sistema/reniec','SistemaController@updateReniec');
 
     Route::get('/sistema/parametros','SistemaController@parametros');
@@ -110,4 +111,11 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
+
+    Route::apiResource('/tipos-empleados','TipoEmpleadoController')
+        ->parameters(['tipos-empleados' => 'tipoEmpleado']);
+
+    Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
+        ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
+
 });

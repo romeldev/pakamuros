@@ -50,6 +50,7 @@ class CajaComprobantePago extends ModelSIGH
         'idsis',
         "IdPreventa",
         "IdOrdenPago",
+        "IdReceta",
         /*"fechaEmision",
         "DNI",
         "TieneCredito"*/

@@ -1,19 +1,36 @@
 <template>
-    <FuaObservaciones
-        :IdFua="70"
-    ></FuaObservaciones>
+    <div>
+        <AdmisionForm ref="AdmisionForm" />
+    </div>
 </template>
 
 <script>
-import FuaObservaciones from '@moduleSIS/components/FuaObservacion/Index';
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 export default {
     components: {
-        FuaObservaciones
+        AdmisionForm
+    },
+
+    data() {
+        return {
+
+        }
+    },
+
+    methods: {
+        
     },
 
     mounted() {
-
-    },
+        this.$nextTick(() => {
+            this.$refs.AdmisionForm.open({
+                action: 'edit',
+                item: {
+                    IdAtencion: '631557'
+                }
+            })
+        })
+    }
 }
 </script>
 

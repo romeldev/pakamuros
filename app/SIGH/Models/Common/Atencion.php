@@ -45,6 +45,7 @@ use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use NumberFormatter;
+use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 
 class Atencion extends ModelSIGH
 {
@@ -94,6 +95,11 @@ class Atencion extends ModelSIGH
         'FyHInicioI',
         'FyHFinal',
         'idCondicionMaterna',
+        'FechaProbableParto',
+        'FechaParto',
+        'AlturaUterina',
+        'EdadGestacionalSemanas',
+        'EdadGestacionalDias',
 
         // (new)
         'IdFua',
@@ -102,6 +108,8 @@ class Atencion extends ModelSIGH
     protected $casts = [
         'FechaIngreso' => 'date',
         'FechaEgreso' => 'date',
+        'FechaProbableParto' => 'date',
+        'FechaParto' => 'date',
         'FechaEgresoAdministrativo' => 'date',
         'IdPaciente' => 'integer',
 
@@ -135,6 +143,9 @@ class Atencion extends ModelSIGH
 
         'CondEstab' => 'integer',
         'CondServ' => 'integer',
+        'EdadGestacionalSemanas' => 'integer',
+        'EdadGestacionalDias' => 'integer',
+        'AlturaUterina' => 'float',
     ];
 
     protected $appends = [
@@ -735,6 +746,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(AtencionFile::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
+    public function condicionMaterna()
+    {
+        return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
+    }
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -894,6 +910,15 @@ class Atencion extends ModelSIGH
 
     public function saveConsulta($request)
     {
+
+        $this->idCondicionMaterna = $request['Gestante.IdCondicionMaterna'] ?? null;
+        $this->AlturaUterina = $request['Gestante.AlturaUterina'] ?? null;
+        $this->EdadGestacionalSemanas = $request['Gestante.EdadGestacionalSemanas'] ?? null;
+        $this->EdadGestacionalDias = $request['Gestante.EdadGestacionalDias'] ?? null;
+        $this->FechaParto = $request['Gestante.FechaParto'] ? Carbon::parse($request['Gestante.FechaParto'])->format('d-m-Y') : null;
+        $this->FechaProbableParto = $request['Gestante.FechaProbableParto'] ? Carbon::parse($request['Gestante.FechaProbableParto'])->format('d-m-Y') : null;
+        $this->save();
+
         // GUARDAR ANTECEDENTES
         $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros'] ?? null;
         $this->Paciente->DatosAdicionales->antecedAlergico = $request['Antecedentes.Alergicos'] ?? null;

@@ -2,18 +2,36 @@
 
 namespace Modules\Farmacia\Models;
 
+use App\Models\ModelSIGH;
 use App\Models\Paciente;
-use Illuminate\Database\Eloquent\Model;
+use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 
-class FarmMovimientoNotaIngreso extends Model
+class FarmMovimientoNotaIngreso extends ModelSIGH
 {
-    use Compoships;
-    protected $connection   = "sqlsrv_sigh";
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimientoNotaIngreso";
+    protected $primaryKey   = ["MovNumero", "MovTipo"];
     public $incrementing    = false;
-    public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+
+    protected $fillable = [
+        'MovNumero',
+        'MovTipo',
+        'DocumentoFechaRecepcion',
+        'OrigenIdTipo',
+        'OrigenNumero',
+        'OrigenFecha',
+        'idProveedor',
+        'idTipoCompra',
+        'idTipoProceso',
+        'NumeroProceso',
+        'idPaciente',
+        'idCuentaAtencion',
+        'idFuenteFinanciamiento',
+        'idComprobantePago',
+        'FechaModificacion',
+        'idUsuarioModifica'
+    ];
 
     public function paciente()
     {
@@ -23,5 +41,14 @@ class FarmMovimientoNotaIngreso extends Model
     public function tipoCompra()
     {
         return $this->belongsTo(FarmTipoCompra::class,'idTipoCompra','idTipoCompra');
+    }
+
+    public function tipoProceso(){
+        return $this->belongsTo(TipoProceso::class,'idTipoProceso','idTipoProceso');
+    }
+
+    public function movimiento()
+    {
+        return $this->belongsTo(FarmMovimiento::class,['MovNumero','MovTipo'],['MovNumero','MovTipo']);
     }
 }

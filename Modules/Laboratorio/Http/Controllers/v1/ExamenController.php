@@ -55,9 +55,11 @@ class ExamenController extends Controller
         $detalles->each(function ($item, $key) use ($pruebas) {
             $pruebas->each(function ($prueba, $key) use ($item) {
                 $plantilla = $prueba->plantilla;
-                if ($plantilla->Descripcion == $item->item && $plantilla->Medida == $item->und && strlen($item->itemResultado) > 0) {
+                if ($plantilla->ClaveInterfazado == ($item->item . '-'. $item->und) && strlen($item->itemResultado) > 0) {
                     $prueba->Resultado = $item->itemResultado;
                     $prueba->save();
+                    $item->Consultado = true;
+                    $item->save();
                 }
             });
         });

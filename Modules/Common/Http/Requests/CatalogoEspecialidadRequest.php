@@ -1,0 +1,34 @@
+<?php
+
+namespace Modules\Common\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+
+class CatalogoEspecialidadRequest extends FormRequest
+{
+    /**
+     * Determina si el usuario tiene autorización
+     * @return bool
+     */
+    public function authorize()
+    {
+        return true;
+    }
+
+    /**
+     *  Reglas de validación que se aplicaran al request
+     * @return array
+     */
+    public function rules()
+    {
+        $id = ($model = $this->route('catalogoEspecialidad'))? $model->IdEspecialidad: 'NULL';
+
+        $rules = [
+            'Descripcion' => 'required|unique:CatalogoEspecialidades,Descripcion,'.$id.',IdEspecialidad',
+            'IdEspecialidadSis' => 'nullable|string|digits_between:1,2',
+            'IdEspecialidadRefcon' => 'nullable|string|digits_between:1,2',
+        ];
+
+        return $rules;
+    }
+}

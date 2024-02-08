@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -27,5 +28,11 @@ class ReportesController extends Controller
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
         $mpdf->loadView('consultaexterna::reports.atencion.formato', compact('atencion'));
         return $mpdf->stream();
+    }
+
+    // consulta historia por cuenta
+    public function historiaPc(CuentaAtencion $cuenta)
+    {
+        return $this->formato($cuenta->atencion);
     }
 }

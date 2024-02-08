@@ -28,7 +28,7 @@ export default {
     model: { prop: "value", event: "input" },
     props: {
         value: { type: [String, Number, Object] },
-        label: { type: String, default: '#HC' },
+        label: { type: String, default: '#ARCHIVO' },
         clearable: { type: Boolean, default: false },
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },

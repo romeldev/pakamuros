@@ -30,14 +30,14 @@
                                         <v-row>
                                             <!-- IdServicio -->
                                             <v-col cols="12">
-                                                <v-select dense outlined
+                                                <v-autocomplete dense outlined
                                                     :items="meta.servicios"
                                                     label="Servicio"
                                                     v-model="form.IdServicio"
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdServicio')"
                                                     :error-messages="form.errors.get('IdServicio')"
-                                                ></v-select>
+                                                ></v-autocomplete>
                                             </v-col>
                                             <!-- Codigo -->
                                             <v-col cols="12">
@@ -64,10 +64,10 @@
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
                                                     label="UsaFua"
-                                                    v-model="form.UsaFua"
+                                                    v-model="form.GeneraFua"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('UsaFua')"
-                                                    :error-messages="form.errors.get('UsaFua')"
+                                                    :error="form.errors.has('GeneraFua')"
+                                                    :error-messages="form.errors.get('GeneraFua')"
                                                     @change="handleUsaFua()"
                                                 ></v-checkbox>
                                             </v-col>
@@ -83,24 +83,36 @@
                                                 ></v-checkbox>
                                             </v-col>
                                             <!-- EsPuntoCarga -->
-                                            <v-col cols="12">
+                                            <v-col cols="12" sm="6">
                                                 <v-checkbox dense
                                                     class="custom-checkbox"
-                                                    label="El consultorio es punto de carga"
+                                                    label="Es punto de carga"
                                                     v-model="form.EsPuntoCarga"
                                                     hide-details="auto"
                                                     :error="form.errors.has('EsPuntoCarga')"
                                                     :error-messages="form.errors.get('EsPuntoCarga')"
                                                 ></v-checkbox>
+                                            </v-col>                                            
+                                            <!-- Color -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense outlined
+                                                    type="color"
+                                                    label="Color"
+                                                    v-model="form.Color"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Color')"
+                                                    :error-messages="form.errors.get('Color')"
+                                                ></v-text-field>
                                             </v-col>
+
                                             <!-- CodigoServicioRenaes -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Codigo (RENAES)"
-                                                    v-model="form.CodigoServicioRenaes"
+                                                    v-model="form.CodigoRenaes"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('CodigoServicioRenaes')"
-                                                    :error-messages="form.errors.get('CodigoServicioRenaes')"
+                                                    :error="form.errors.has('CodigoRenaes')"
+                                                    :error-messages="form.errors.get('CodigoRenaes')"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- TiempoPromedioAtencion -->
@@ -213,7 +225,7 @@
                                             </v-col>
                                             <!-- EdadMaxima -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
+                                                <v-text-field dense outlined                                                     
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
                                                     hide-details="auto"
@@ -358,7 +370,7 @@ export default {
                 IdServicio: null,
                 Nombre: null,
                 Codigo: null,
-                UsaFua: null,
+                GeneraFua: null,
                 Activo: null,
                 IdProducto: null,
                 EsPuntoCarga: null,
@@ -378,8 +390,9 @@ export default {
                 EsTopicoEmer: null,
                 EsObservacionEmer: null,
                 
-                CodigoServicioRenaes: null,
+                CodigoRenaes: null,
                 TiempoPromedioAtencion: null,
+                Color:null,
 
 
                 ServiciosSis: [],
@@ -453,7 +466,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsultorio}`
-                const {data} = await this.form.submit(method, url)
+                const {data} = await this.form.submit(method, url)                
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Consultorio registrado!')

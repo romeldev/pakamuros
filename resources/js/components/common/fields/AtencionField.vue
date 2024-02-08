@@ -19,7 +19,7 @@
                 </template>
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject>
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject :disableSelectFunction="disableSelectFunction">
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -33,6 +33,7 @@ export default {
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
         disabledSearched: { type: Boolean, default: false },
+        disableSelectFunction: { default: null },
         loading: { type: Boolean, default: false },
         error: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },
@@ -82,28 +83,24 @@ export default {
             this.show = false;
         },
         async search() {
-            if (this.searched || this.searched) return;
-            if (this.valueCmp) {
+            if (this.searched || !this.valueCmp) return;
+            try {
                 this.searching = true;
-                try {
-                    let { data } = await axios.get(this.apiUrl, {
-                        params: {
-                            service: 'getAtencionesV2',
-                            IdCuentaAtencion: this.valueCmp,
-                        }
-                    });
-                    this.searched = true;
-                    if (data.data.length > 0) {
-                        this.handleItem(data.data[0])
-                    } else {
-                        this.$toast2('warning', 'Atención no encontrada')
-                    }
-                } catch (error) {
-                    console.error(error)
-                    this.$toast2('error', 'Error al buscar atención')
-                } finally {
-                    this.searching = false;
+                let params = { service: 'getAtencionesV2' };
+                params.IdCuentaAtencion = this.valueCmp;
+                let { data } = await axios.get(this.apiUrl, { params: params });
+                this.searched = true;
+                if (data.data.length > 0) {
+                    this.handleItem(data.data[0])
+                } else {
+                    this.$toast2('warning', 'Atención no encontrada')
+                    this.valueCmp = null
                 }
+            } catch (error) {
+                console.error(error)
+                this.$toast2('error', 'Error al buscar atención')
+            } finally {
+                this.searching = false;
             }
         },
         clear() {

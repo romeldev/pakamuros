@@ -16,6 +16,6 @@ class HospitalizacionDatabaseSeeder extends Seeder
     {
         Model::unguard();
 
-        $this->call(ModulePermissionSeeder::class);
+        // $this->call([]);
     }
 }

@@ -60,11 +60,41 @@ class ExamenPreDonacion extends ModelBase
         return $this->belongsTo(Fenotipo::class);
     }
 
-    public function tomoPrueba(){
-        return $this->belongsTo(User::class, 'tomo_prueba_id','IdEmpleado');
+    public function tomoPrueba()
+    {
+        return $this->belongsTo(User::class, 'tomo_prueba_id', 'IdEmpleado');
     }
 
-    public function validoPrueba(){
+    public function validoPrueba()
+    {
         return $this->belongsTo(User::class, 'valido_prueba_id');
+    }
+
+    public function storeOrUpdate(array $data)
+    {
+        $option = needle($data);
+        $this->solicitud_id = $option->SolicitudId;
+        $this->tomo_prueba_id = $option->TomoPruebaId;
+        $this->valido_prueba_id = $option->ValidoPruebaId;
+        $this->grupo_sanguineo = $option->GrupoSanguineo;
+        $this->factor_rh = $option->FactorRh;
+        $this->titulacion = $option->Titulacion;
+        $this->score = $option->Score;
+        $this->hemoglobina = $option->Hemoglobina;
+        $this->hematocrito = $option->Hematocrito;
+        $this->fenotipo_id = $option->FenotipoId;
+        $this->save();
+
+        //update solicitud
+        $this->solicitud->diferido = $option->Diferido;
+        $this->solicitud->motivo_diferido = $option->MotivoDiferido;
+        $this->solicitud->save();
+
+        if ($option->AccesVenosoId) {
+            $this->solicitud->examenFisico->acces_venoso_id = $option->AccesVenosoId;
+            $this->solicitud->examenFisico->save();
+        }
+
+        return $this;
     }
 }

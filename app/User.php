@@ -5,7 +5,6 @@ namespace App;
 use App\Models\Authorization\Rol;
 use App\Models\Authorization\TipoCargo;
 use App\Models\Medico;
-use App\SIGH\Models\Common\Empleado;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Query\JoinClause;
 use Illuminate\Foundation\Auth\User as Authenticatable;
@@ -186,6 +185,11 @@ class User extends Authenticatable
         return $this->hasOne(Medico::class, 'IdEmpleado', 'IdEmpleado');
     }
 
+    public function empleado()
+    {
+        return $this->hasOne(Empleado::class, 'IdEmpleado', 'IdEmpleado');
+    }
+
     public function datos()
     {
         $lastAuditRec = DB::table('Auditorias')->select('FechaCreacion')
@@ -309,36 +313,7 @@ class User extends Authenticatable
     {
         //uuid name
         $text = $this->FullName;
-        $uuid = str_replace(' ', '', $text) . '.png';
-        $path = storage_path("app/public/watermark/$uuid");
-        //verifica si ya existe el archivo
-        if (file_exists($path) && !$regenerate) {
-            return asset("storage/watermark/" . $uuid);
-        }
-        // Crea una nueva imagen en blanco
-        $im = imagecreate(1000, 1500);
-
-        // Establece el color de fondo
-        $fondo = imagecolorallocate($im, 255, 255, 255);
-
-        // Establece el color del texto
-        $text_color = imagecolorallocate($im, 0, 0, 0);
-
-        //repetor una misma palabra tres veces por fila y 40 por columna
-        $text = str_repeat($text . "   ", 5);
-
-        foreach (range(1, 100) as $value) {
-            // Escribe el texto en la imagen
-            imagestring($im, 20, 10, $value * 55, $text, $text_color);
-        }
-
-        // Guarda la imagen en el servidor
-        imagepng($im, $path);
-
-        // Libera la memoria utilizada por la imagen
-        imagedestroy($im);
-
-        return asset("storage/watermark/" . $uuid);
+        return make_watermark($text, $regenerate);
     }
 }
 

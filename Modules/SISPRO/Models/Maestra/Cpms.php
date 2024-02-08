@@ -13,5 +13,10 @@ class Cpms extends ModelSISPRO
     protected $fillable = [
         'Codigo',
         'Descripcion',
+        'Activo',
+    ];
+
+    protected $casts = [
+        'Activo' => 'boolean',
     ];
 }

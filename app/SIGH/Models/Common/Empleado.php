@@ -69,8 +69,10 @@ class Empleado extends ModelSIGH {
         });
     }
 
+
     public function getApellidosNombresAttribute()
     {
+
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->Nombres]));
     }
 

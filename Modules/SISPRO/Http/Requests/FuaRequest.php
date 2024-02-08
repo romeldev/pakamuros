@@ -86,12 +86,22 @@ class FuaRequest extends FormRequest
             // 'Responsable.IdTipoDocumento' => 'required',
             // 'Responsable.NumeroDocumento' => 'required',
             // 'Responsable.IdTipoPersonal' => 'required',
-            // 'Responsable.IdEspecialidad' => 'required',
-            // 'Responsable.EsEgresado' => 'required',
-            // 'Responsable.Colegiatura' => 'required',
-            // 'Responsable.Rne' => 'required',
+            'Responsable.Colegiatura' => 'required|digits_between:4,8',
+            'Responsable.IdEspecialidad' => 'nullable|digits_between:1,2',
+            'Responsable.EsEgresado' => 'nullable|in:0,1',
+            'Responsable.Rne' => 'nullable|digits_between:4,8',
 
+            // 'Smis' => 'nullable|array|min:0',
+            // 'Smis.*.Codigo' => 'required',
+            // 'Smis.*.Resultado' => 'required',
         ];
+
+        if(isset($this->Smis[0])){
+            $rules['Smis'] = 'required|array|min:1';
+            $rules['Smis.*.Codigo'] = 'required';
+            $rules['Smis.*.Resultado'] = "required";
+        }
+
 
         if($this->IdTipoAtencion==TipoAtencion::AMBULATORIA){
             $rules['CodigoUps'] = 'required';
@@ -173,7 +183,7 @@ class FuaRequest extends FormRequest
                 $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
                 $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
                 $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
-                $rules['Procedimientos.*.CantidadEjecutada'] = 'required|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
+                $rules['Procedimientos.*.CantidadEjecutada'] = 'nullable|numeric|gte:0|lte:Procedimientos.*.CantidadPrescrita';
                 $rules['Procedimientos.*.IdTipoPersonal'] = 'required|string';
                 // $rules['Procedimientos.*.IdTipoEmpleado'] = 'required|string|length:4';
             }
@@ -197,12 +207,24 @@ class FuaRequest extends FormRequest
         return $rules;
     }
 
-    // public function withValidator($validator)
-    // {
-    //     if( !$validator->fails() ) {
-    //         $validator->after(function ($validator) {
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
 
-    //         });
-    //     }
-    // }
+
+                // $this->validarEspecialidad();
+            });
+        }
+    }
+
+    public function validarEspecialidad()
+    {
+        if($this->Responsable['IdEspecialidad']){
+            $esEgresado = trim($this->Responsable['EsEgresado'])==="0";
+            if($esEgresado==false && trim($this->Responsable['Rne'])==="" ){
+                $this->validator->errors()->add('Responsable.IdEspecialidad', 'Ingrese el RNE o Marque egresado');
+            }
+        }
+    }
 }

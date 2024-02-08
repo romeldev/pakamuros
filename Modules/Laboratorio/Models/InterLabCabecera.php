@@ -28,6 +28,7 @@ class InterLabCabecera extends Model
         'dxCodigo',
         'dx',
         'medicoDNI',
+        'medicoDocIdent',
         'medico',
         'medicoColegiatura',
         'servicioCodigo',
