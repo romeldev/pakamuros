@@ -8,18 +8,213 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\TipoEmpleado;
+use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Firma\Models\Paquete as FirmaPaquete;
+use Modules\Firma\Models\Documento as FirmaDocumento;
 use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $fua = Fua::find(31904);
 
-        dd($fua->trama);
+        $contents = file_get_contents('C:\Users\romel\OneDrive\Documentos\dummy.pdf');
+
+        $documento = FirmaDocumento::find(24);
+
+        // $documento->update(['demosdfa' => 'hoa']);
+
+        // $contents = 'uno';
+
+        $documento->updateColumn([
+            'Original' => "CONVERT(VARBINARY(MAX), \"$contents\")",
+        ]);
+
+        return;
+
+
+
+        $this->insertPdf2();
+        return;
+
+        if($request->resource=='pdf') {
+            $contents = file_get_contents('C:\Users\romel\OneDrive\Documentos\dummy.pdf'); 
+            return response()->make($contents, 200, [
+                'Content-Type' => 'application/pdf',
+                'Content-Disposition' => 'inline; filename="dummy.pdf"',
+            ]);
+        }
+
+        $documento = FirmaDocumento::find(26);
+        return response()->make($documento->Original, 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'inline; filename="dummy.pdf"',
+        ]);
+
+        $documento->updateColumn('Original', '<content>');
+        
+        
+        
+        // $contents = file_get_contents('C:\Users\romel\OneDrive\Documentos\dummy.pdf');
+
+
+        // $x = FirmaDocumento::create([
+        //     'Original' => $contents
+        // ]);
+
+        dd('aki', $documento->Original);
+
+        dd($contents);
+
+        // $x= DB::statement("
+        //     INSERT INTO FirmaDocumentos (FechaCreacion, Original)
+        //     VALUES (CURRENT_TIMESTAMP, CONVERT(VARBINARY(MAX), '$contents'))
+        // ");
+
+        $x = DB::insert("
+            INSERT INTO FirmaDocumentos (FechaCreacion, Original)
+            VALUES (CURRENT_TIMESTAMP, ?)
+        ", [$contents]);
+
+    
+
+        
+    }
+
+    public function readFile($path)
+    {
+        $pdfFilePath = "C:\\Users\\romel\\OneDrive\\Documentos\\dummy.pdf";
+
+        $pdfHandle = fopen($pdfFilePath, "rb");
+
+        if ($pdfHandle === false) {
+            die("No se pudo abrir el archivo PDF.");
+        }
+
+        // Leer el contenido binario del archivo
+        $pdfContent = fread($pdfHandle, filesize($pdfFilePath));
+
+        if ($pdfContent === false) {
+            fclose($pdfHandle);
+            die("No se pudo leer el contenido del archivo PDF.");
+        }
+        
+        // Cerrar el archivo
+        fclose($pdfHandle);
+
+        return $pdfContent;
+    }
+
+    public function insertPdf3()
+    {
+        $pdfContent = $this->readFile("C:\\Users\\romel\\OneDrive\\Documentos\\dummy.pdf");
+
+        // $x= DB::statement("INSERT INTO FirmaDocumentos (Original) VALUES (CONVERT(VARBINARY(MAX), ?))", [$pdfContent]);
+        
+
+        $x = DB::table('FirmaDocumentos')->insert([
+            'Original' => DB::raw("CONVERT(VARBINARY(MAX), ?)"),
+            'pdfContent' => $pdfContent,
+        ]);
+
+
+        // $x = DB::insert("
+        //     INSERT INTO FirmaDocumentos (Original)
+        //     VALUES ((CONVERT(VARBINARY(MAX), ?))
+        // ", [$pdfContent]);
+
+        dd($x);
+    }
+
+    public function insertPdf2()
+    {
+        $params = config('database.connections.sigh');
+
+        dd($params);
+
+        // Configuración de la conexión a la base de datos
+        $serverName = $params['host'];
+        $connectionOptions = array(
+            "Database" => $params['database'],
+            "Uid" => $params['username'],
+            "PWD" => $params['password'],
+        );
+        $conn = sqlsrv_connect($serverName, $connectionOptions);
+
+        if ($conn === false) {
+            die(print_r(sqlsrv_errors(), true));
+        }
+
+
+        $pdfContent = $this->readFile("C:\\Users\\romel\\OneDrive\\Documentos\\dummy.pdf");
+
+        // Query para insertar el archivo PDF en la base de datos
+        $sql = "INSERT INTO FirmaDocumentos (Original) VALUES (CONVERT(VARBINARY(MAX), ?))";
+        $params = array($pdfContent);
+        $stmt = sqlsrv_query($conn, $sql, $params);
+
+        if ($stmt === false) {
+            die(print_r(sqlsrv_errors(), true));
+        } else {
+            echo "Archivo PDF insertado correctamente en la base de datos.";
+        }
+
+        // Cerrar la conexión
+        sqlsrv_close($conn);
+
+    }
+
+    public function insertPdf()
+    {
+        // Configuración de la conexión a la base de datos
+        $serverName = "172.16.100.90";
+        $connectionOptions = array(
+            "Database" => "SISJAEN",
+            "Uid" => "sgh_web",
+            "PWD" => "Galenhos_1"
+        );
+        $conn = sqlsrv_connect($serverName, $connectionOptions);
+
+        if ($conn === false) {
+            die(print_r(sqlsrv_errors(), true));
+        }
+
+
+        // // Ruta del archivo PDF
+        $pdfFilePath = "C:\\Users\\romel\\OneDrive\\Documentos\\dummy.pdf";
+
+        // // Leer el contenido del archivo PDF
+        $pdfContent = file_get_contents($pdfFilePath);
+
+        // dd($pdfContent);
+
+        // // Convertir el contenido a una cadena binaria
+        $pdfBinary = base64_encode($pdfContent);
+
+        // dd($pdfBinary);
+
+        // // Query para insertar el archivo PDF en la base de datos
+        $sql = "INSERT INTO FirmaDocumentos (Original) VALUES ( CONVERT(VARBINARY(MAX), ?))";
+        $params = array($pdfBinary);
+        $stmt = sqlsrv_query($conn, $sql, $params);
+
+        if ($stmt === false) {
+            die(print_r(sqlsrv_errors(), true));
+        } else {
+            echo "Archivo PDF insertado correctamente en la base de datos.";
+        }
+
+        // // Cerrar la conexión
+        // sqlsrv_close($conn);
+    }
+
+    public function generaTramaFirmaRc()
+    {
+        
     }
 
     public function migrarUps()

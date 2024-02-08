@@ -158,6 +158,32 @@ class Fua extends ModelSISPRO {
         'IdDigitador' => 'integer',
     ];
 
+    public function generarPdf($output='inline', $format='pdf')
+    {
+        $fua = $this;
+
+        $fua->load('FuaSmis.Preventivo');
+
+        $view = view('sispro::fua.index', compact('fua'))->render();
+
+        if($format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '0');
+        $pdf->loadHTML($view);
+
+        if($output=='inline'){
+            return $pdf->inline("FUA-{$this->NroFua}.pdf");
+        }
+
+        if($output=='output') {
+            return $pdf->output();
+        }
+    }
+
     public function getPeriodoAttribute()
     {
         return $this->Anio . $this->Mes;

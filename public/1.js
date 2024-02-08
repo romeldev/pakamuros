@@ -282,7 +282,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEtnia: null,
         Otros: null,
         Viajes: [],
-        Historico: []
+        Historico: [],
+        Info: []
       }),
       original: null,
       historicoHeaders: [{
@@ -335,6 +336,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return this.form.Historico.filter(function (item) {
         return item.Id != _this.idSolicitud;
       });
+    },
+    diasHabilitacion: function diasHabilitacion() {
+      var _this$form$Info$DiasH;
+      return (_this$form$Info$DiasH = this.form.Info.DiasHabilitacion) !== null && _this$form$Info$DiasH !== void 0 ? _this$form$Info$DiasH : 120;
+    },
+    diasUltimaDonacion: function diasUltimaDonacion() {
+      if (!this.form.Info.FechaUltimaDonacion) return 120;
+      return this.$moment().diff(this.form.Info.FechaUltimaDonacion, 'days');
+    },
+    diasParaHabilitacion: function diasParaHabilitacion() {
+      if (!this.form.Info.FechaHabilitacion) return 0;
+      return this.$moment().diff(this.form.Info.FechaHabilitacion, 'days');
+    },
+    showAlertInfo: function showAlertInfo() {
+      if (!(this.form.Info.FechaUltimaDonacion || this.form.Info.FechaHabilitacion)) return false;
+      var DiaHabilitacion = this.diasHabilitacion;
+      return this.diasUltimaDonacion < DiaHabilitacion || this.diasParaHabilitacion < 0;
     }
   },
   watch: {
@@ -447,7 +465,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     clearPostulante: function clearPostulante() {
-      this.valueCmp = null;
+      this.$emit('input', null);
+      // this.valueCmp = null;
       this.clearForm();
     },
     fetchPostulante: function fetchPostulante() {
@@ -1250,6 +1269,11 @@ var render = function render() {
       "error-messages": _vm.form.errors.get("IdDepartamentoDomicilio"),
       readonly: _vm.readonly
     },
+    on: {
+      change: function change($event) {
+        return _vm.getProvincias();
+      }
+    },
     model: {
       value: _vm.form.IdDepartamentoDomicilio,
       callback: function callback($$v) {
@@ -1273,6 +1297,11 @@ var render = function render() {
       "error-messages": _vm.form.errors.get("IdProvinciaDomicilio"),
       readonly: _vm.readonly
     },
+    on: {
+      change: function change($event) {
+        return _vm.getDistritos();
+      }
+    },
     model: {
       value: _vm.form.IdProvinciaDomicilio,
       callback: function callback($$v) {
@@ -1295,6 +1324,11 @@ var render = function render() {
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("IdDistritoDomicilio"),
       readonly: _vm.readonly
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getCentrosPoblados();
+      }
     },
     model: {
       value: _vm.form.IdDistritoDomicilio,
@@ -1429,7 +1463,37 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("tables"))
     }
-  }) : _vm._e()], 1)], 1)], 1)], 1);
+  }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm.form.Info.NoAptoPerm ? _c("v-card-actions", [_c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "error"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar permanentemente\n        ")])], 1) : _vm._e(), _vm._v(" "), _vm.showAlertInfo ? _c("v-card-actions", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_vm.diasUltimaDonacion < _vm.diasHabilitacion ? _c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "warning"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante tiene una donación reciente "), _c("strong", [_vm._v("(" + _vm._s(_vm.form.Info.FechaUltimaDonacion) + ")")]), _vm._v(", no puede donar hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasHabilitacion - _vm.diasUltimaDonacion) + " días")])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_vm.diasParaHabilitacion < 0 ? _c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "warning"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
