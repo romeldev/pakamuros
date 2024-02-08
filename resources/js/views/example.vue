@@ -26,7 +26,8 @@ export default {
             this.$refs.AdmisionForm.open({
                 action: 'edit',
                 item: {
-                    IdAtencion: '631557'
+                    IdAtencion: '664643', // romel dev
+                    // IdAtencion: '667634' // prod
                 }
             })
         })

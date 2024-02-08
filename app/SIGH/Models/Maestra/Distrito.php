@@ -40,4 +40,14 @@ class Distrito extends ModelSIGH {
         return $this->hasMany(CentroPoblado::class, 'IdDistrito', 'IdDistrito');
     }
 
+
+    public function getDescripcionAttribute()
+    {
+        $value = implode(' - ', [
+            $this->Nombre,
+            $this->provincia->Nombre,
+            $this->provincia->departamento->Nombre
+        ]);
+        return $value;
+    }
 }
