@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
 use App\SIGH\Models\Common\Atencion;
@@ -11,15 +12,14 @@ use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Programacion\Models\ProgramacionMedica as ModelsProgramacionMedica;
 use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $fua = Fua::find(31904);
-
-        dd($fua->trama);
+        
     }
 
     public function migrarUps()

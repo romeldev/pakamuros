@@ -69,6 +69,11 @@ class ProgramacionMedica extends ModelSIGH
         return $this->hasMany(Cita::class,'IdProgramacion');
     }
 
+    public function Citas(){
+        return $this->hasMany(Cita::class,'IdProgramacion');
+    }
+
+
     
     public function saveData($request, $fecha){  
         

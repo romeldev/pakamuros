@@ -121,7 +121,8 @@ trait FuaBuilder
             $this->DestinoRefNumero = null;
         }
 
-        $this->Observaciones = null;
+        $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
+        $this->Observacion = $obs? substr($obs, 0, 250): null;
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -433,14 +434,14 @@ trait FuaBuilder
                     'Resultado' => $this->Atencion->EdadGestacionalSemanas
                 ];
                 // 010	Altura Uterina
-                $data[] = [
-                    'Codigo' => '010',
-                    'Resultado' => $this->Atencion->AlturaUterina
-                ];
+                if($this->Atencion->AlturaUterina){
+                    $data[] = [
+                        'Codigo' => '010',
+                        'Resultado' => $this->Atencion->AlturaUterina
+                    ];
+                }
             }
-
             return collect($data); 
-
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
