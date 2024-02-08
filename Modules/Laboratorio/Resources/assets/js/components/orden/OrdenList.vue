@@ -357,7 +357,6 @@ export default {
                     return false;
                 }
             }
-            console.log(orden)
             message = message.toUpperCase();
             switch (action) {
                 case "Registrar":
