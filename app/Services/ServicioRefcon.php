@@ -95,13 +95,12 @@ class ServicioRefcon
 
 			if($res->status()==200){
 				$data = $res->json();
-
 				$codigo = $data['codRespuesta'];
-
+				$message = $this->getError('consultaReferencia', $codigo);
 				return [
 					'success' => $codigo==='0000',
 					'code' => $codigo,
-					'message' => $this->getError('consultaReferencia', $codigo),
+					'message' => $message,
 					'data' => $data['referencia'],
 				];
 			}else{
@@ -139,11 +138,12 @@ class ServicioRefcon
 			if($res->status()==200){
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
+				$message = $this->getError('consultaReferencia', $codigo);
 
 				return [
 					'success' => $codigo==='0000',
 					'code' => $codigo,
-					'message' => $this->getError('consultaReferencia', $codigo),
+					'message' => $message,
 					'data' => $data['referencia'],
 				];
 			}else{

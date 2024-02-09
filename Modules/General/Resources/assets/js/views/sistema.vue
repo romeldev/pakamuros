@@ -17,7 +17,7 @@
         </v-col>
         <v-col cols="12" sm="6">
             <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
-            <Refcon :data-form="form.Refcon" @update="updateRefcon"/>
+            <Refcon :data-form="form.Refcon" @update="updateRefcon" class="mt-3"/>
         </v-col>
         <v-col cols="12" sm="6">
             <Parametros />
@@ -50,7 +50,7 @@ export default {
     data() {
         return {
             form: new Form({
-                Url: {},
+                General: {},
                 Reniec: {},
                 Logos: {},
                 ConsultaSis: {},

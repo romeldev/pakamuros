@@ -70,7 +70,7 @@
                         </v-btn>
                     </v-col>
                     <v-col cols="12">
-                        <v-card outlined v-for="(referencia, key) in referencias" :key="key" @click="onSelect(referencia)">
+                        <v-card outlined v-for="(referencia, key) in referencias" :key="key" class="mt-2">
                             <v-card-subtitle class="d-flex py-2">
                                 <v-icon left>mdi-pound-box</v-icon>
                                 <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
@@ -87,9 +87,17 @@
                                 <div>Estab. Origen: {{ `${referencia.DescEstabOrigen} (${referencia.CodigoEstabOrigen})` }}</div>
                                 <div>Servicio Origen: {{ `${referencia.DescUpsOrigen} (${referencia.UpsOrigen})` }}</div>
                                 <div>Servicio Destino: {{ `${referencia.DescUpsDestino} (${referencia.UpsDestino})` }}</div>
-                                <div>Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}</div>
+                                <div v-if="referencia.CodigoEspecialidad">
+                                    Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}
+                                </div>
                                 <div class="d-flex">
                                     Documento: {{ `${referencia.IdTipoDocumento} - ${referencia.NumeroDocumento}` }}
+                                    <v-spacer></v-spacer>
+
+                                    <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect">
+                                        <v-icon left>mdi-check</v-icon>
+                                        Seleccionar
+                                    </v-btn>
                                 </div>
                             </v-card-text>
                         </v-card>
@@ -107,7 +115,7 @@ export default {
     props: {
         canSelect: {
             type: Boolean,
-            default: true
+            default: false
         },
 
         closeOnSelect: {
@@ -163,18 +171,19 @@ export default {
             this.referencias = []
             if(!this.loadedMeta) await this.getMeta()
 
-            //developer
-            this.form.NumeroDocumento = '42414729'
-            this.form.CodigoEstab = '07686'
+            // por defecto el condigo del establecimiento
+            this.form.CodigoEstab = this.$store.state.system.config.CodigoEstablecimiento
 
+            //developer
+            // this.form.NumeroDocumento = '03227868'
+            // this.form.CodigoEstab = '4210'
 
             if(payload) {
-                this.form.TipoConsulta = payload.TipoConsulta
-                this.form.IdTipoDocumento = payload.IdTipoDocumento
-                this.form.NumeroDocumento = payload.NumeroDocumento
-                this.form.CodigoEstab = payload.CodigoEstab
+                this.form.TipoConsulta = payload.TipoConsulta || this.form.TipoConsulta
+                this.form.IdTipoDocumento = payload.IdTipoDocumento || this.form.IdTipoDocumento
+                this.form.NumeroDocumento = payload.NumeroDocumento || this.form.NumeroDocumento
+                this.form.CodigoEstab = payload.CodigoEstab || this.form.CodigoEstab
             }
-
         },
 
         close() {

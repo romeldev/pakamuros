@@ -16,12 +16,24 @@ class ConsultaReferenciaResource extends JsonResource
      */
     public function toArray($request)
     {
-        $codEstabOrigen = fill($this['codigoEstablecimientoOrigen'], '0', 5);
+        $codEstabOrigen = null;
+        $fechaEnvio = null;
+
+        if(isset($this['codigoEstablecimientoOrigen'])){
+            $codEstabOrigen = fill($this['codigoEstablecimientoOrigen'], '0', 5);
+        }else if(isset($this['codigoestablecimientoOrigen'])){
+            $codEstabOrigen = fill($this['codigoestablecimientoOrigen'], '0', 5);
+        }
 
         $estabOrigen = Establecimiento::where('Codigo', $codEstabOrigen)->first();
 
         // FORMATDO FECHA 20240208
-        $fechaEnvio = Carbon::createFromFormat('Ymd', $this['fechaEnvio']);
+        try {
+            $fechaEnvio = Carbon::createFromFormat('Ymd', $this['fechaEnvio']);
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+
 
         return [
             'CodigoEstado' => (int) $this['codigoEstado'],
@@ -33,16 +45,16 @@ class ConsultaReferenciaResource extends JsonResource
             'DescUpsOrigen' => $this['descUpsOrigen'],
             'UpsDestino' => $this['upsDestino'],
             'DescUpsDestino' => $this['descUpsDestino'],
-            'CodigoEstabOrigen' => $this['codigoEstablecimientoOrigen'],
+            'CodigoEstabOrigen' => $codEstabOrigen,
             'DescEstabOrigen' => $this['establecimientoOrigen'],
             'IdTipoDocumento' => (int) $this['tipoDocumento'],
             'NumeroDocumento' => $this['numeroDocumento'],
-            'CodigoEspecialidad' => $this['codigoEspecialidad'],
-            'DescEspecialidad' => $this['especialidad'],
+            'CodigoEspecialidad' => $this['codigoEspecialidad']?? null,
+            'DescEspecialidad' => $this['especialidad']?? null,
 
             'IdEstabOrigen' => $estabOrigen? $estabOrigen->IdEstablecimiento: null,
 
-            'FechaEnvio' => $fechaEnvio->format('Y-m-d'),
+            'FechaEnvio' => $fechaEnvio? $fechaEnvio->format('Y-m-d'): null,
         ];
     }
 }
