@@ -105,12 +105,13 @@ export default {
     methods: {
 
         async selectItem(item) {
-            const itemRefcon = await this.getDiagnosticoRefcon(item.CodigoSinPto)
-
-            if(itemRefcon){
-                this.$emit('click:select', {item, itemRefcon})
-                if(this.closeAfterSelect) this.close()
-            }
+            // const itemRefcon = await this.getDiagnosticoRefcon(item.CodigoSinPto)
+            // if(itemRefcon){
+            //     this.$emit('click:select', {item, itemRefcon})
+            //     if(this.closeAfterSelect) this.close()
+            // }
+            this.$emit('click:select', {item, itemRefcon: null})
+            if(this.closeAfterSelect) this.close()
         },
 
         open(IdEstab=null){

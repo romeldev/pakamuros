@@ -25,9 +25,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $listBarGrupos = ListBarGrupo::with('ListBarItems.ListBarGrupo')->get();
+        $referencia = Referencia::find(14);
 
-        dd($listBarGrupos->toArray());
+
+        return response()->json($referencia->trama);
 
     }
 

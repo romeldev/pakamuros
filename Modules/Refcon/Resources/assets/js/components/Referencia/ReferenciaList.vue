@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('CatalogoBienes', 'Agregar')"
+                v-if="$canItem('Referencias', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -58,15 +58,18 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     
-                    <v-btn @click="consultar(item.IdReferencia)" color="info" dark icon small
+                    <v-btn @click="estadoReferencia(item.IdReferencia)" color="info" dark icon small
                         :loading="querying.includes(item.IdReferencia)"
                         v-if="item.IdReferenciaRefcon"
+                        title="Consulta estado"
                     >
                         <v-icon small>mdi-reload</v-icon>
                     </v-btn>
 
                     <v-btn @click="enviar(item.IdReferencia)" color="orange" dark icon small
                         :loading="sending.includes(item.IdReferencia)"
+                        v-if="!item.IdReferenciaRefcon"
+                        title="Enviar"
                     >
                         <v-icon small>mdi-send</v-icon>
                     </v-btn>
@@ -76,19 +79,19 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('CatalogoBienes', 'Consultar') || $canItem('CatalogoBienes', 'Modificar') || $canItem('CatalogoBienes', 'Eliminar')"
+                                v-if="$canItem('Referencias', 'Consultar') || $canItem('Referencias', 'Modificar') || $canItem('Referencias', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoBienes', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Referencias', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoBienes', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Referencias', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoBienes', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Referencias', 'Eliminar') && !item.IdReferenciaRefcon">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -211,7 +214,7 @@ export default {
 
                 if(data.success) {
                     this.$toast('success', data.message)
-                    const index = this.items.find(x => x.IdReferencia == data.referencia.IdReferencia)
+                    const index = this.items.findIndex(x => x.IdReferencia == data.referencia.IdReferencia)
                     this.items.splice(index, 1, data.referencia)
                 }else {
                     this.$toast('error', data.message)
@@ -224,20 +227,20 @@ export default {
             }
         },
 
-        async consultar(IdReferencia) {
+        async estadoReferencia(IdReferencia) {
             try {
                 this.querying.push(IdReferencia)
-                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/consultar`)
+                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/estado-referencia`)
                 if(data.success) {
                     this.$toast('success', data.message)
-                    const index = this.items.find(x => x.IdReferencia == data.referencia.IdReferencia)
+                    const index = this.items.findIndex(x => x.IdReferencia == data.referencia.IdReferencia)
                     this.items.splice(index, 1, data.referencia)
                 }else {
                     this.$toast('error', data.message)
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al consultar la referencia')
+                this.$toast('error', 'Ocurrió un error al consultar el estado de la referencia')
             } finally {
                 this.querying = this.querying.filter(x => x != IdReferencia)
             }

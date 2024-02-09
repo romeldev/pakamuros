@@ -11,7 +11,6 @@
                 <v-card flat width="100%">
                     <v-card-title>
                         {{  title  }}
-
                         <div style="width: 180px" class="ml-3">
                             <v-text-field outlined dense rounded
                                 placeholder="N° Cuenta"
@@ -48,7 +47,14 @@
                         :key="key"
                         :href="`#${item.value}`"
                     >
-                        {{ item.text }}
+
+                        <span :class="hasErrors(item.value)? 'red--text': null">
+                            {{ item.text }}
+                        </span>
+                        <!-- <span>
+                            {{ item.text }}
+                            <v-icon color="error" small v-if="hasErrors(item.value)">mdi-information</v-icon>
+                        </span> -->
                     </v-tab>
                 </v-tabs>
 
@@ -56,16 +62,16 @@
 
             <v-card-text class="pa-0">
                 <v-tabs-items v-model="tab">
-                    <v-tab-item value="tab-paciente">
+                    <v-tab-item value="paciente">
                         <Paciente :meta="meta" :form="form" class="ma-5"/>
                     </v-tab-item>
-                    <v-tab-item value="tab-datos">
+                    <v-tab-item value="datos">
                         <Datos :meta="meta" :form="form" class="ma-5"/>
                     </v-tab-item>
-                    <v-tab-item value="tab-anamnesis">
+                    <v-tab-item value="anamnesis">
                         <Anamnesis :form="form" class="ma-2"/>
                     </v-tab-item>
-                    <v-tab-item value="tab-diagnostico">
+                    <v-tab-item value="diagnostico">
                         <v-row class="ma-2">
                             <v-col cols="12">
                                 <Diagnosticos :form="form" :meta="meta" />
@@ -80,17 +86,17 @@
                             </v-col>
                         </v-row>
                     </v-tab-item>
-                    <v-tab-item value="tab-apoyo-dx">
+                    <v-tab-item value="apoyo-dx">
                         <v-row class="ma-2">
                             <v-col cols="12">
                                 <Procedimientos :form="form" />
                             </v-col>
                         </v-row>
                     </v-tab-item>
-                    <v-tab-item value="tab-anexos">
+                    <v-tab-item value="anexos">
                         anexos....
                     </v-tab-item>
-                    <v-tab-item value="tab-notas">
+                    <v-tab-item value="notas">
                         <v-row class="ma-2">
                             <v-col cols="12">
                                 <Notas :form="form" />
@@ -165,7 +171,7 @@ export default {
 
             formSearch: new Form({
                 // NumeroCuenta: '661853',
-                NumeroCuenta: null,
+                NumeroCuenta: '651166',
             }),
 
             form: new Form({
@@ -209,7 +215,6 @@ export default {
                     FrecuenciaRespiratoria: null,
                 },
 
-                Transportes: [],
                 Diagnosticos: [],
                 Tratamientos: [],
                 Procedimientos: [],
@@ -221,6 +226,7 @@ export default {
 
                 // propios
                 IdReferencia: null,
+                IdTipoRegistro: 4, // SIHCE  Externos
                 IdTipoAtencion: 1, //R
                 IdTipoEnvio: 1, //R
                 FechaHora: null,
@@ -228,20 +234,15 @@ export default {
                 IdEstabDestino: null,
                 IdServicioOrigen: null,
                 IdServicioDestino: null,
-
                 IdEspecialidad: null,
-                IdCondicionPaciente: null,
-                IdTipoRegistro: 4, // SIHCE  Externos
-                
                 IdMotivoReferencia: null,
-
+                IdCondicionPaciente: null,
+                Transportes: [],
 
                 DescEstabOrigen: null,
                 DescEstabDestino: null,
                 DescServicioOrigen: null,
                 DescServicioDestino: null,
-
-                
 
                 ResponsableReferencia: {
                     IdTipoDocumento: 1,
@@ -304,14 +305,14 @@ export default {
             loadedMeta: false,
 
             tabs: [
-                { text: 'Paciente', value: 'tab-paciente' },
-                { text: 'Datos', value: 'tab-datos' },
-                // { text: 'General', value: 'tab-general' },
-                { text: 'Anamnesis', value: 'tab-anamnesis' },
-                { text: 'Diagnostico', value: 'tab-diagnostico' },
-                { text: 'Apoyo Dx', value: 'tab-apoyo-dx' },
-                // { text: 'Anexos', value: 'tab-anexos' },
-                { text: 'Notas', value: 'tab-notas' },
+                { text: 'Paciente', value: 'paciente' },
+                { text: 'Datos', value: 'datos' },
+                // { text: 'General', value: 'general' },
+                { text: 'Anamnesis', value: 'anamnesis' },
+                { text: 'Diagnostico', value: 'diagnostico' },
+                { text: 'Apoyo Dx', value: 'apoyo-dx' },
+                // { text: 'Anexos', value: 'anexos' },
+                { text: 'Notas', value: 'notas' },
             ],
 
             searching: null,
@@ -326,6 +327,65 @@ export default {
     },
 
     methods: {
+
+        hasErrors(tab) {
+            
+            
+            if(tab=='paciente') {
+                const errors = this.form.errors
+                let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
+                props.push('Paciente')
+                const hasAnyError = props.some( prop => errors.has(prop) )
+                return hasAnyError
+            }
+
+            if(tab=='anamnesis') {
+                const errors = this.form.errors
+                let props = Object.keys(this.form.Cita).map( prop => `Cita.${prop}`)
+                props.push('Cita')
+                const hasAnyError = props.some( prop => errors.has(prop) )
+                return hasAnyError
+            }
+
+            if(tab=='diagnostico') {
+                const errors = this.form.errors.all()
+                const hasAnyErrorDiagnosticos = Object.keys(errors).some( prop => prop.startsWith('Diagnosticos') )
+                const hasAnyErrorTratamientos = Object.keys(errors).some( prop => prop.startsWith('Tratamientos') )
+                return hasAnyErrorDiagnosticos || hasAnyErrorTratamientos
+            }
+
+            if(tab=='notas') {
+                const errors = this.form.errors.all()
+                const hasAnyError = Object.keys(errors).some( prop => prop.startsWith('Notas') )
+                return hasAnyError
+            }
+
+            if(tab=='datos') {
+                const errors = this.form.errors.all()
+                const hasAnyErrorRR = Object.keys(errors).some( prop => prop.startsWith('ResponsableReferencia') )
+                const hasAnyErrorRE = Object.keys(errors).some( prop => prop.startsWith('ResponsableEstab') )
+
+
+                const otherFields = [
+                    'IdEstabOrigen',
+                    'IdEstabDestino',
+                    'IdServicioOrigen',
+                    'IdServicioDestino',
+                    'IdEspecialidad',
+                    'IdMotivoReferencia',
+                    'IdCondicionPaciente',
+                    'Transportes',
+                ]
+
+                const hasAnyErrorOthers = otherFields.some(field => this.form.errors.has(field))
+
+
+
+                return hasAnyErrorRR || hasAnyErrorRE || hasAnyErrorOthers
+            }
+        },
+
+
 
         resetForm() {
             this.form.clear()

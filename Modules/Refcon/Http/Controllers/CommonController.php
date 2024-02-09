@@ -84,9 +84,9 @@ class CommonController extends Controller
     public function getMetaConsultaReferenciaForm($request)
     {
         $data['tiposConsulta'] = [
-            [ 'value' => 'consultaReferenciaPaciente', 'text' => 'Consulta Referencia Paciente' ],
             [ 'value' => 'consultaReferencia', 'text' => 'Consulta Referencia' ],
-            [ 'value' => 'estadoReferencia', 'text' => 'Estado Referencia' ],
+            [ 'value' => 'consultaReferenciaPaciente', 'text' => 'Consulta Referencia Paciente' ],
+            // [ 'value' => 'estadoReferencia', 'text' => 'Estado Referencia' ],
         ];
         $data['tiposDocumento'] = TipoDocumento::displaySelect();
         return response()->json(['data' => $data]);

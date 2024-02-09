@@ -3,18 +3,20 @@
         v-model="dialog"
         persistent
         scrollable
-        width="600"
+        width="500"
     >
-        <v-card>
-            <v-card-title>
-                <v-icon v-if="icon" left>{{ icon }}</v-icon>
-                {{ title }}
+        <v-card >
+            <v-card-title style="background: #339DBF;">
+                <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
+                
+                <span class="white--text">{{ title }}</span>
                 <v-spacer></v-spacer>
-                <v-btn @click="close()" icon>
+                <v-btn @click="close()" icon class="white--text">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-1">
+
+            <v-card-text class="pt-3">
                 <v-row>
                     <!-- TipoConsulta -->
                     <v-col cols="12">
@@ -61,16 +63,38 @@
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoEstab -->
-                    <v-col cols="12" class="text-right">
-                        <v-btn class="primary" @click="getData()" :loading="loading">Buscar</v-btn>
+                    <v-col cols="12" class="text-right py-0">
+                        <v-btn color="#339DBF" dark @click="getData()" :loading="loading" small>
+                            <v-icon left>mdi-magnify</v-icon>
+                            Buscar
+                        </v-btn>
                     </v-col>
-                    <v-col cols="12" v-if="data">
-                        <v-card outlined color="purple lighten-4" >
+                    <v-col cols="12">
+                        <v-card outlined v-for="(referencia, key) in referencias" :key="key" @click="onSelect(referencia)">
+                            <v-card-subtitle class="d-flex py-2">
+                                <v-icon left>mdi-pound-box</v-icon>
+                                <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
+                                <!-- <span class="font-weight-bold">{{ referencia.idReferencia }}</span> -->
+                                <v-chip x-small class="ml-3 mt-1">{{ referencia.DescEstado }}</v-chip>
+                                <v-spacer></v-spacer>
+
+                                <span>
+                                    <v-icon small>mdi-calendar</v-icon>
+                                    <span>{{ $moment(referencia.fechaEnvio).format('DD/MM/YYYY') }}</span>
+                                </span>
+                            </v-card-subtitle>
                             <v-card-text>
-                                <pre>{{  data }}</pre>
+                                <div>Estab. Origen: {{ `${referencia.DescEstabOrigen} (${referencia.CodigoEstabOrigen})` }}</div>
+                                <div>Servicio Origen: {{ `${referencia.DescUpsOrigen} (${referencia.UpsOrigen})` }}</div>
+                                <div>Servicio Destino: {{ `${referencia.DescUpsDestino} (${referencia.UpsDestino})` }}</div>
+                                <div>Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}</div>
+                                <div class="d-flex">
+                                    Documento: {{ `${referencia.IdTipoDocumento} - ${referencia.NumeroDocumento}` }}
+                                </div>
                             </v-card-text>
                         </v-card>
                     </v-col>
+
                 </v-row>
             </v-card-text>
         </v-card>
@@ -79,19 +103,32 @@
 
 <script>
 export default {
+
+    props: {
+        canSelect: {
+            type: Boolean,
+            default: true
+        },
+
+        closeOnSelect: {
+            type: Boolean,
+            default: true
+        },
+    },
+
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'Consultar Referencia',
-            apiResource: '/referencia/consultar',
-            apiCommon: '/referencia/common?service=getMetaConsultaReferenciaForm',
+            title: 'CONSULTA REFERENCIA',
+            apiResource: '/refcon/referencias/consulta/referencia',
+            apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
             loading: false,
             dialog: false,
             form: new Form({
-                TipoConsulta: 'consultaReferenciaPaciente',
+                TipoConsulta: 'consultaReferencia',
                 IdTipoDocumento: 1,
-                NumeroDocumento: '77037878', //demo
-                CodigoEstab: '06214', //demo
+                NumeroDocumento: null,
+                CodigoEstab: null, //demo
             }),
 
             meta: {
@@ -101,16 +138,42 @@ export default {
             loadingMeta: false,
             loadedMeta: false,
 
-            data: null,
+            referencias: [],
         }
     },
 
 
     methods: {
-        async open() {
-            this.dialog = true
+        onSelect(referencia) {
+            this.$emit('onSelect', referencia)
 
+            if(this.closeOnSelect) this.close()
+        },
+
+        fechaReferencia(fecha) {
+            // crear fecha con formado YYYYMMDD
+            const data = this.$moment(fecha, 'YYYYMMDD')
+            return data.format('DD/MM/YYYY')
+        },
+
+        async open(payload=null) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+            this.referencias = []
             if(!this.loadedMeta) await this.getMeta()
+
+            //developer
+            this.form.NumeroDocumento = '42414729'
+            this.form.CodigoEstab = '07686'
+
+
+            if(payload) {
+                this.form.TipoConsulta = payload.TipoConsulta
+                this.form.IdTipoDocumento = payload.IdTipoDocumento
+                this.form.NumeroDocumento = payload.NumeroDocumento
+                this.form.CodigoEstab = payload.CodigoEstab
+            }
 
         },
 
@@ -123,18 +186,17 @@ export default {
         async getData() {
             try {
                 this.loading = true
-                this.data = null
+                this.referencias = []
                 const params = {
                     ...this.form.data()
                 }
                 const {data} = await this.form.get(this.apiResource, {params})
 
-                const res = data.data
-
-                if(res.codRespuesta==='0000'){
-                    this.data = res.referencia
+                if(data.success){
+                    this.$toast('success', data.message)
+                    this.referencias = data.data
                 }else {
-                    this.$toast('error', `Error (${res.codRespuesta})`)
+                    this.$toast('warning', data.message)
                 }
             } catch (error) {
                 this.$toast('error', error.message)

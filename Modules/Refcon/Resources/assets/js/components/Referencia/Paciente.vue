@@ -33,13 +33,24 @@
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.Nombres -->
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         label="Nombres"
                         v-model="form.Paciente.Nombres"
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Nombres')"
                         :error-messages="form.errors.get('Paciente.Nombres')"
+                    ></v-text-field>
+                </v-col>
+                <!-- Paciente.Celular -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        type="tel"
+                        label="Celular"
+                        v-model="form.Paciente.Celular"
+                        hide-details="auto"
+                        :error="form.errors.has('Paciente.Celular')"
+                        :error-messages="form.errors.get('Paciente.Celular')"
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.ApellidoPaterno -->
@@ -150,7 +161,6 @@
                         hide-details="auto"
                         :error="form.errors.has('Paciente.Direccion')"
                         :error-messages="form.errors.get('Paciente.Direccion')"
-                        readonly
                     ></v-text-field>
                 </v-col>
                 <!-- Paciente.IdDistritoActual -->

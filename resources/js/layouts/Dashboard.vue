@@ -91,8 +91,15 @@
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
             <v-btn icon>
-                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
+                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación">
                     <span class="white--text"> <b>SIS</b></span>
+                </v-avatar>
+            </v-btn>
+
+            <ConsultaReferencia ref="ConsultaReferencia"/>
+            <v-btn icon>
+                <v-avatar color="#339DBF" size="38" @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia">
+                    <span class="white--text"> <b>RC</b></span>
                 </v-avatar>
             </v-btn>
 

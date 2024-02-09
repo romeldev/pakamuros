@@ -10,8 +10,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Refcon\Http\Requests\BuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ReferenciaRequest;
+use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaResource;
 use Modules\Refcon\Http\Resources\ReferenciaShowResource;
+use Modules\Refcon\Models\EstadoReferencia;
 use Modules\Refcon\Models\Referencia;
 
 class ReferenciaController extends Controller
@@ -41,6 +43,7 @@ class ReferenciaController extends Controller
                     $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
+            ->orderBy('IdReferencia', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
         return ReferenciaResource::collection($data);
@@ -77,6 +80,11 @@ class ReferenciaController extends Controller
     public function show(Referencia $referencia)
     {
         return new ReferenciaShowResource($referencia);
+    }
+
+    public function trama(Referencia $referencia)
+    {
+        return response()->json($referencia->trama);
     }
 
     public function destroy(Request $request, Referencia $referencia)
@@ -130,7 +138,10 @@ class ReferenciaController extends Controller
     public function enviar(Referencia $referencia)
     {
         $servicioRefcon = new ServicioRefcon();
+        // dd($referencia->trama);
+
         $res = $servicioRefcon->generaReferencia($referencia->trama);
+
 
         if($res['success']){
             $data = $res['data'];
@@ -139,6 +150,8 @@ class ReferenciaController extends Controller
             $referencia->ResEnvio = $res;
             $referencia->FechaEnvio = now();
             $referencia->save();
+            // dd($res['data'], $data['nro_referencia'], $referencia->toArray());
+
         }
 
         $res['referencia'] = new ReferenciaResource($referencia);
@@ -146,19 +159,16 @@ class ReferenciaController extends Controller
         return response()->json($res);
     }
 
-    public function consultar(Referencia $referencia)
+    public function estadoReferencia(Referencia $referencia)
     {
         $servicioRefcon = new ServicioRefcon();
       
-        $res = $servicioRefcon->consultaReferencia(
-            $referencia->EstabDestino->Codigo,
-            $referencia->Paciente->IdTipoDocumento,
-            $referencia->Paciente->NroDocumento,
-        );
+        $res = $servicioRefcon->estadoReferencia($referencia->IdReferenciaRefcon);
 
         if($res['success']){
             $data = $res['data'];
-            $referencia->IdEstado = (int) $data['codigoEstado'];
+            $estadoReferencia = EstadoReferencia::where('Descripcion', $data['estado'])->first();
+            $referencia->IdEstado = $estadoReferencia? $estadoReferencia->IdEstado: null;
             $referencia->ResConsulta = $res;
             $referencia->FechaConsulta = now();
             $referencia->save();
@@ -175,6 +185,39 @@ class ReferenciaController extends Controller
         $referencia = new Referencia();
         $referencia->build($atencion->IdAtencion);
         return new ReferenciaShowResource($referencia);
+    }
+
+    public function consultaReferencia(Request $request)
+    {
+
+        $servicioRefcon = new ServicioRefcon();
+
+        if($request->TipoConsulta==='consultaReferenciaPaciente') {
+
+            $res = $servicioRefcon->consultaReferenciaPaciente(
+                $request->CodigoEstab,
+                $request->IdTipoDocumento,
+                $request->NumeroDocumento,
+            );
+
+            $res['data'] = ConsultaReferenciaResource::collection($res['data']);
+            return response()->json($res);
+        }
+
+        if($request->TipoConsulta==='consultaReferencia') {
+
+            $res = $servicioRefcon->consultaReferencia(
+                $request->CodigoEstab,
+                $request->IdTipoDocumento,
+                $request->NumeroDocumento,
+            );
+
+            if($res['success']) $res['data'] = [$res['data']];
+
+            $res['data'] = ConsultaReferenciaResource::collection($res['data']);
+            return response()->json($res);
+        }
+
     }
 
     public function consultarManual(Request $request)

@@ -12,7 +12,7 @@
                         v-model="form.Notas"
                         hide-details="auto"
                         :error="form.errors.has('Notas')"
-                        :error-messages="form.errors.get('.Notas')"
+                        :error-messages="form.errors.get('Notas')"
                     ></v-textarea>
                 </v-col>
             </v-row>

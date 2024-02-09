@@ -1,20 +1,21 @@
 <template>
-    <div>
-        <Referencias ref="Referencias" />
-    </div>
+    <v-card class="mx-auto mt-5" width="400" flat>
+        <v-card-text class="text-center">
+            <v-btn class="info" @click="$refs.ConsultaReferencia.open()">Consultar Referencia</v-btn>
+        </v-card-text>
+
+        <ConsultaReferencia ref="ConsultaReferencia" />
+    </v-card>
 </template>
 
 <script>
-import Referencias from '@moduleRefcon/components/Referencia/Index.vue';
 export default {
-    components: {
-        Referencias
-    },
+
 
     mounted() {
-        // this.$nextTick(() => {
-        //     this.$refs.ReferenciaForm.open({action: 'create'});
-        // });
+        this.$nextTick(() => {
+            // this.$refs.ConsultaReferencia.open()
+        })
     }
 }
 </script>

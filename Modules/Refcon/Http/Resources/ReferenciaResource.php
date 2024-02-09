@@ -2,9 +2,6 @@
 
 namespace Modules\Refcon\Http\Resources;
 
-use App\Services\ConsultaReniec;
-use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Maestra\DocIdentidad;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class ReferenciaResource extends JsonResource
@@ -36,8 +33,8 @@ class ReferenciaResource extends JsonResource
             'DescServicioOrigen' => $this->DescServicioOrigen,
             'DescServicioDestino' => $this->DescServicioDestino,
 
-            'EstabOrigen' => $this->EstabOrigen->Nombre,
-            'EstabDestino' => $this->EstabDestino->Nombre,
+            'EstabOrigen' => $this->EstabOrigen->Codigo.' - '.$this->EstabOrigen->Nombre,
+            'EstabDestino' => $this->EstabDestino->Codigo.' - '.$this->EstabDestino->Nombre,
             'Especialidad' => $this->Especialidad->Descripcion,
 
             'Paciente' => $this->Paciente->ApellidosNombres,

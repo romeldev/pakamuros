@@ -23,7 +23,7 @@ class UpdateListBarItemsTable extends Migration
             'IdListGrupo' => 2009,
             'Texto' => 'Referencias',
             'Clave' => 'Referencias',
-            'Indice' => 36,
+            'Indice' => 3,
             'KeyIcon' => '',
         ]);
     }

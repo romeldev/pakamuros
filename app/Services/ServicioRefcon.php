@@ -36,37 +36,21 @@ class ServicioRefcon
 
 		$url = $this->urlIntegra.'/'.$slug;
 
-		$result = $this->http('post', $url, $data);
-
-		// dd($result->status(), $result->json());
-
-		// $result = [
-		// 	"respuesta" => [
-		// 	  "codRespuesta" => "0000",
-		// 	  "mensajeRespuesta" => "Registro satisfactorio"
-		// 	],
-		// 	"idReferencia" => "1364237",
-		// 	"nro_referencia" => "002125-0000"
-		// ];
-
-		// FAIL
-		// array:3 [
-		// 	"respuesta" => array:2 [
-		// 	  "codRespuesta" => "0101"
-		// 	  "mensajeRespuesta" => "No ha ingresado el valor de ‘numdoc’ del paciente"
-		// 	]
-		// 	"idReferencia" => null
-		// 	"nro_referencia" => null
-		// ]
-
 		try {
 			$res = $this->http('post', $url, $data);
 
 			if($res->status()==200){
 				$data = $res->json();
-
 				$codigo = $data['respuesta']['codRespuesta'];
 				$message = $data['respuesta']['mensajeRespuesta'];
+
+
+				// "respuesta": {
+				// 	"codRespuesta": "0000",
+				// 	"mensajeRespuesta": "Registro satisfactorio"
+				// },
+				// "idReferencia": "1364258",
+				// "nro_referencia": "004210-0001"
 
 				//eliminar la clave "respuesta" del array data
 				unset($data['respuesta']);
@@ -76,6 +60,49 @@ class ServicioRefcon
 					'code' => $codigo,
 					'message' => $message,
 					'data' => $data,
+				];
+			}else{
+				return [
+					'success' => false,
+					'code' => $res->status(),
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+				];
+			}
+
+		} catch (\Exception $e) {
+			return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+		}
+	}
+
+	public function consultaReferenciaPaciente($CodEstabDestino, $IdTipoDocumento, $NroDocumento)
+	{
+		$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
+
+		$url = $this->urlIntegra.'/'.$slug;
+
+		$data = [
+			'establecimientoDestino' => fill($CodEstabDestino, '0', 8),
+			'numerodocumento' => $NroDocumento,
+			'tipodocumento' => $IdTipoDocumento
+		];
+
+		try {
+			$res = $this->http('post', $url, $data);
+
+			if($res->status()==200){
+				$data = $res->json();
+
+				$codigo = $data['codRespuesta'];
+
+				return [
+					'success' => $codigo==='0000',
+					'code' => $codigo,
+					'message' => $this->getError('consultaReferencia', $codigo),
+					'data' => $data['referencia'],
 				];
 			}else{
 				return [
@@ -136,6 +163,47 @@ class ServicioRefcon
 		}
 	}
 
+	public function estadoReferencia($IdReferencia)
+	{
+		$slug = '/refcon/integracion/v1.0/referencia/estadoReferencia';
+
+		$url = $this->urlIntegra.'/'.$slug;
+
+		$data = [
+			'idReferencia' => $IdReferencia,
+		];
+
+		try {
+			$res = $this->http('get', $url, $data);
+
+			if($res->status()==200){
+				$data = $res->json();
+				$codigo = $data['codigo_respuesta'];
+				$message = $codigo==='0000'? 'Operación correcta' : ($codigo==='0001'? 'No se encontró registro' : 'Error desconocido');
+				return [
+					'success' => $codigo==='0000',
+					'code' => $codigo,
+					'message' => $message,
+					'data' => $data['referencia'],
+				];
+			}else{
+				return [
+					'success' => false,
+					'code' => $res->status(),
+					'message' => 'Error ['.$res->status().']: \n'.$res->body(),
+				];
+			}
+
+		} catch (\Exception $e) {
+			return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception '.$e->getMessage()
+			];
+		}
+	}
+
+
 	public function getError($context, $codigo)
 	{
 		$error = null;
@@ -151,7 +219,6 @@ class ServicioRefcon
 
 		return $error? $error['Descripcion'] : 'Error '.$codigo.' desconocido.';
 	}
-
 
 	public function fetchUpsByEstab($IdEstab)
 	{
