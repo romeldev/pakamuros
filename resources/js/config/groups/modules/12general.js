@@ -99,5 +99,11 @@ export default {
             to: { name: "general.tipos-empleados" },
             clave:"TiposEmpleado",
         },
+        {
+            icon: "mdi-monitor",
+            title: "Transacciones DB",
+            to: { name: "general.transacciones" },
+            clave:"Sistema",
+        },
     ],
 };

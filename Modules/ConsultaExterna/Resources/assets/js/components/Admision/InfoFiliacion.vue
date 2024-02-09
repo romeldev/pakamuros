@@ -4,8 +4,12 @@
             ID: {{ info.IdSiaSis }}<br>
             Codigo: {{ info.CodigoAsegurado }}<br>
             Estab: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
-            Ubicacion: {{ info.UbicacionEstab }}<br>
-            F.Caducidad: {{ info.FechaCaducidad? this.$moment(info.FechaCaducidad).format('DD/MM/YYYY'): '' }}<br>
+            Ubicacion: {{ info.UbicacionEstab }}
+
+            <span v-if="info.FechaCaducidad">
+                <br>
+                F.Caducidad: {{ info.FechaCaducidad? this.$moment(info.FechaCaducidad).format('DD/MM/YYYY'): '' }}
+            </span>
         </v-card-text>
     </v-card>
 </template>

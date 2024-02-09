@@ -15,6 +15,7 @@ use Modules\Common\Models\UpsDepartamentoHospital;
 use Modules\Programacion\Models\Consultorio;
 use Modules\Programacion\Models\Medico;
 use Modules\Programacion\Models\PeriodoProgramacion;
+use App\SIGH\Models\Maestra\Especialidad;
 
 
 class CommonController extends Controller
@@ -58,6 +59,12 @@ class CommonController extends Controller
         $data['turnoOptions'] = Turno::displaySelect();
         $data['medicoOptions'] = Medico::displaySelect();
         $data['consultorioOptions'] = Consultorio::displaySelect();     
+        return response()->json($data);
+    }
+    public function getMetaReporteProg($request){
+        $data['departamentos'] = DepartamentoHospital::displaySelect();
+        $data['especialidades']= Especialidad::displaySelect();
+        $data['servicios']= Consultorio::DisplaySelectPc();
         return response()->json($data);
     }
 

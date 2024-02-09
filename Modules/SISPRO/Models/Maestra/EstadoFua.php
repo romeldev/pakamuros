@@ -15,6 +15,7 @@ class EstadoFua extends ModelSISPRO
     const EMPAQUETADO = 3;
     const ENVIADO = 4;
     const OBSERVADO = 5;
+    const PENDIENTE = 6;
 
 
     protected $fillable = [

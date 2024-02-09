@@ -64,7 +64,9 @@ use App\SIGH\Models\Maestra\DietaTipo2;
 use App\SIGH\Models\Maestra\DietaTipoRacion;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\InterconsultaMotivo;
+use Modules\Common\Models\DepartamentoHospital;
 use Modules\Emergencia\Http\Resources\SelectEspecialidadMedicosResource;
+use Modules\Programacion\Models\Consultorio;
 
 class CommonController extends Controller
 {
@@ -114,7 +116,7 @@ class CommonController extends Controller
         $data['tiposReferencia'] = TipoReferencia::displaySelect();
         $data['causasEM'] = CausaExternaMorbilidad::displaySelect();
         $data['edades'] = Edad::displaySelect();
-        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3,])->orderBy('Descripcion')
+        $data['fuentesFinanciamiento'] = FuenteFinanciamiento::where('esActivo', 1)->whereIn('UtilizadoEn', [2, 3, 5])->orderBy('Descripcion')
         ->with('tarifas.tipoFinanciamiento')
         ->displaySelect();
 
@@ -561,6 +563,13 @@ class CommonController extends Controller
         $data['dietaConsistencias'] = DietaConsistencia::displaySelect();
         $data['dietaTipos1'] = DietaTipo1::displaySelect();
         $data['dietaTipos2'] = DietaTipo2::displaySelect();
+        return response()->json($data);
+    }
+
+    public function getMetaDx($request){
+        $data['departamentos'] = DepartamentoHospital::displaySelect();
+        $data['especialidades']= Especialidad::displaySelect();
+        $data['servicios']= Consultorio::DisplaySelectPc();
         return response()->json($data);
     }
 

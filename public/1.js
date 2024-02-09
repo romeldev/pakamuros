@@ -2195,6 +2195,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
+<<<<<<< HEAD
       tab: 'tab-datos',
       icon: 'mdi-table',
       title: 'REFERENCIA',
@@ -2206,6 +2207,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       formSearch: new Form({
         // NumeroCuenta: '661853',
         NumeroCuenta: null
+=======
+      url: "/bancosangre/donacion/postulante",
+      meta: [],
+      form: new Form({
+        id: null,
+        IdDocIdentidad: 1,
+        postulante_id: null,
+        Edad: null,
+        ApellidoPaterno: null,
+        ApellidoMaterno: null,
+        Nombres: null,
+        FechaNacimiento: null,
+        NroDocumento: null,
+        Telefono: null,
+        IdTipoSexo: null,
+        Email: null,
+        // IdProcendencia: null,
+        // IdGradoInstruccion: null,
+        IdEstadoCivil: null,
+        IdTipoOcupacion: null,
+        IdPaisDomicilio: null,
+        IdDepartamentoDomicilio: null,
+        IdProvinciaDomicilio: null,
+        IdDistritoDomicilio: null,
+        IdCentroPobladoDomicilio: null,
+        DireccionDomicilio: null,
+        IdEtnia: null,
+        Otros: null,
+        Viajes: [],
+        Historico: [],
+        Info: []
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5
       }),
       form: new Form({
         IdAtencion: null,
@@ -2360,8 +2393,40 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     CodigoEstablecimiento: function CodigoEstablecimiento(state) {
       return state.system.config.CodigoEstablecimiento;
     },
+<<<<<<< HEAD
     IdEstablecimiento: function IdEstablecimiento(state) {
       return state.system.config.IdEstablecimiento;
+=======
+    altered: function altered() {
+      return this.original != JSON.stringify(this.form.data());
+    },
+    isCreate: function isCreate() {
+      return this.action == "create";
+    },
+    historico: function historico() {
+      var _this = this;
+      if (!this.idSolicitud) return this.form.Historico;
+      return this.form.Historico.filter(function (item) {
+        return item.Id != _this.idSolicitud;
+      });
+    },
+    diasHabilitacion: function diasHabilitacion() {
+      var _this$form$Info$DiasH;
+      return (_this$form$Info$DiasH = this.form.Info.DiasHabilitacion) !== null && _this$form$Info$DiasH !== void 0 ? _this$form$Info$DiasH : 120;
+    },
+    diasUltimaDonacion: function diasUltimaDonacion() {
+      if (!this.form.Info.FechaUltimaDonacion) return 120;
+      return this.$moment().diff(this.form.Info.FechaUltimaDonacion, 'days');
+    },
+    diasParaHabilitacion: function diasParaHabilitacion() {
+      if (!this.form.Info.FechaHabilitacion) return 0;
+      return this.$moment().diff(this.form.Info.FechaHabilitacion, 'days');
+    },
+    showAlertInfo: function showAlertInfo() {
+      if (!(this.form.Info.FechaUltimaDonacion || this.form.Info.FechaHabilitacion)) return false;
+      var DiaHabilitacion = this.diasHabilitacion;
+      return this.diasUltimaDonacion < DiaHabilitacion || this.diasParaHabilitacion < 0;
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5
     }
   })),
   methods: {
@@ -2447,6 +2512,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee2);
       }))();
     },
+<<<<<<< HEAD
     close: function close() {
       this.form.clear();
       this.form.reset();
@@ -2454,6 +2520,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.formSearch.reset();
       this.formSearch.NumeroCuenta = null;
       this.dialog = false;
+=======
+    clearPostulante: function clearPostulante() {
+      this.$emit('input', null);
+      // this.valueCmp = null;
+      this.clearForm();
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5
     },
     getMeta: function getMeta() {
       var _this3 = this;
@@ -3068,7 +3140,436 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
+<<<<<<< HEAD
   return _c("v-row", [_c("v-col", {
+=======
+  return _c("v-card", [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "7",
+      md: "8"
+    }
+  }, [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      items: _vm.meta.tipos_doc,
+      "hide-details": "auto",
+      label: "Tip. Doc",
+      "error-messages": _vm.form.errors.get("IdDocIdentidad")
+    },
+    model: {
+      value: _vm.form.IdDocIdentidad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDocIdentidad", $$v);
+      },
+      expression: "form.IdDocIdentidad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "N° Documento",
+      clearable: _vm.isCreate,
+      "append-outer-icon": "mdi-account-search-outline",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("NroDocumento")
+    },
+    on: {
+      "click:append-outer": function clickAppendOuter($event) {
+        return _vm.fetchPostulante();
+      },
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.fetchPostulante();
+      },
+      "click:clear": function clickClear($event) {
+        return _vm.clearPostulante();
+      }
+    },
+    model: {
+      value: _vm.form.NroDocumento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "NroDocumento", $$v);
+      },
+      expression: "form.NroDocumento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Apellido Paterno",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("ApellidoPaterno")
+    },
+    model: {
+      value: _vm.form.ApellidoPaterno,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "ApellidoPaterno", $$v);
+      },
+      expression: "form.ApellidoPaterno"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Apellido Materno",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("ApellidoMaterno")
+    },
+    model: {
+      value: _vm.form.ApellidoMaterno,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "ApellidoMaterno", $$v);
+      },
+      expression: "form.ApellidoMaterno"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Nombres",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Nombres")
+    },
+    model: {
+      value: _vm.form.Nombres,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Nombres", $$v);
+      },
+      expression: "form.Nombres"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      items: _vm.meta.sexos,
+      label: "Sexo*",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdTipoSexo"),
+      "error-messages": _vm.form.errors.get("IdTipoSexo")
+    },
+    model: {
+      value: _vm.form.IdTipoSexo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipoSexo", $$v);
+      },
+      expression: "form.IdTipoSexo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      type: "date",
+      label: "Fecha Nacimiento",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("FechaNacimiento")
+    },
+    model: {
+      value: _vm.form.FechaNacimiento,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaNacimiento", $$v);
+      },
+      expression: "form.FechaNacimiento"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Edad(Años)*",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Edad"),
+      readonly: ""
+    },
+    model: {
+      value: _vm.form.Edad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Edad", $$v);
+      },
+      expression: "form.Edad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      items: _vm.meta.estados_civil,
+      label: "Estado Civil",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("IdEstadoCivil"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdEstadoCivil,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdEstadoCivil", $$v);
+      },
+      expression: "form.IdEstadoCivil"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      dense: "",
+      outlined: "",
+      items: _vm.meta.ocupaciones,
+      label: "Ocupación",
+      "hide-details": "auto",
+      readonly: _vm.readonly,
+      "error-messages": _vm.form.errors.get("IdTipoOcupacion")
+    },
+    model: {
+      value: _vm.form.IdTipoOcupacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipoOcupacion", $$v);
+      },
+      expression: "form.IdTipoOcupacion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Telefono*",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Telefono")
+    },
+    model: {
+      value: _vm.form.Telefono,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Telefono", $$v);
+      },
+      expression: "form.Telefono"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      dense: "",
+      outlined: "",
+      items: _vm.meta.etnias,
+      label: "Etnia*",
+      "hide-details": "auto",
+      readonly: _vm.readonly,
+      "error-messages": _vm.form.errors.get("IdEtnia")
+    },
+    model: {
+      value: _vm.form.IdEtnia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdEtnia", $$v);
+      },
+      expression: "form.IdEtnia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Email*",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Email")
+    },
+    model: {
+      value: _vm.form.Email,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Email", $$v);
+      },
+      expression: "form.Email"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      items: _vm.meta.departamentos,
+      dense: "",
+      outlined: "",
+      label: "Departamento",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("IdDepartamentoDomicilio"),
+      readonly: _vm.readonly
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getProvincias();
+      }
+    },
+    model: {
+      value: _vm.form.IdDepartamentoDomicilio,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDepartamentoDomicilio", $$v);
+      },
+      expression: "form.IdDepartamentoDomicilio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      items: _vm.meta.provincias,
+      dense: "",
+      outlined: "",
+      label: "Provincia",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("IdProvinciaDomicilio"),
+      readonly: _vm.readonly
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getDistritos();
+      }
+    },
+    model: {
+      value: _vm.form.IdProvinciaDomicilio,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdProvinciaDomicilio", $$v);
+      },
+      expression: "form.IdProvinciaDomicilio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      items: _vm.meta.distritos,
+      dense: "",
+      outlined: "",
+      label: "Distrito",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("IdDistritoDomicilio"),
+      readonly: _vm.readonly
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getCentrosPoblados();
+      }
+    },
+    model: {
+      value: _vm.form.IdDistritoDomicilio,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDistritoDomicilio", $$v);
+      },
+      expression: "form.IdDistritoDomicilio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      md: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      loading: _vm.form.busy,
+      items: _vm.meta.centrosPoblados,
+      dense: "",
+      outlined: "",
+      label: "Centro Poblado",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("IdCentroPobladoDomicilio"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdCentroPobladoDomicilio,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdCentroPobladoDomicilio", $$v);
+      },
+      expression: "form.IdCentroPobladoDomicilio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5
     attrs: {
       cols: "12"
     }
@@ -3160,6 +3661,7 @@ var render = function render() {
       sm: "6",
       md: "2"
     }
+<<<<<<< HEAD
   }, [_c("v-text-field", {
     attrs: {
       dense: "",
@@ -3266,6 +3768,39 @@ var render = function render() {
       expression: "form.Cita.ResumenExamenFisico"
     }
   })], 1)], 1)], 1)], 1)], 1)], 1);
+=======
+  }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _vm.form.Info.NoAptoPerm ? _c("v-card-actions", [_c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "error"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar permanentemente\n        ")])], 1) : _vm._e(), _vm._v(" "), _vm.showAlertInfo ? _c("v-card-actions", [_c("v-row", {
+    attrs: {
+      dense: ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_vm.diasUltimaDonacion < _vm.diasHabilitacion ? _c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "warning"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante tiene una donación reciente "), _c("strong", [_vm._v("(" + _vm._s(_vm.form.Info.FechaUltimaDonacion) + ")")]), _vm._v(", no puede donar hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasHabilitacion - _vm.diasUltimaDonacion) + " días")])]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_vm.diasParaHabilitacion < 0 ? _c("v-alert", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "warning"
+    }
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e()], 1);
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5
 };
 var staticRenderFns = [];
 render._withStripped = true;

@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
 use App\Services\Reniec;
@@ -15,11 +16,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
-use Modules\Refcon\Models\CatalogoDiagnostico;
-use Modules\Refcon\Models\CatalogoMedicamento;
-use Modules\Refcon\Models\CatalogoServicio;
-use Modules\Refcon\Models\Diagnostico;
-use Modules\Refcon\Models\Referencia;
+use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {

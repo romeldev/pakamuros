@@ -36,6 +36,7 @@
                                     {{ $moment(item.Fecha).format('DD/MM/YYYY HH:mm') }}
                                     <v-spacer></v-spacer>
                                     <v-chip x-small class="success" v-if="item.Atendido">Atendido</v-chip>
+                                    <!-- <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip> -->
                                 </v-list-item-subtitle>
                             </v-list-item-content>
                         </v-list-item>

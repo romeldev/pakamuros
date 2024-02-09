@@ -94,6 +94,8 @@ class FuaRequest extends FormRequest
             // 'Smis' => 'nullable|array|min:0',
             // 'Smis.*.Codigo' => 'required',
             // 'Smis.*.Resultado' => 'required',
+
+            'Observacion' => 'nullable|string|max:250',
         ];
 
         if(isset($this->Smis[0])){

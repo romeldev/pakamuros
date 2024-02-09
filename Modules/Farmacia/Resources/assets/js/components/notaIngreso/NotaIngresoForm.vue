@@ -142,13 +142,15 @@
                                         <v-col cols="2">
                                             <v-text-field label="SERIE" hide-details="auto" dense outlined
                                                 v-model="form.Serie" :loading="form.busy" v-mask="'XXXX'"
-                                                :error-messages="form.errors.get('Serie')">
+                                                :error-messages="form.errors.get('Serie')" clearable
+                                                @click:clear="clearComprobante()" @keydown.enter="searchComprobante()">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="3">
                                             <v-text-field label="CORRELATIVO" hide-details="auto" dense outlined
                                                 v-model="form.Correlativo" :loading="form.busy" v-mask="'########'"
-                                                :error-messages="form.errors.get('Correlativo')">
+                                                :error-messages="form.errors.get('Correlativo')" clearable
+                                                @click:clear="clearComprobante()" @keydown.enter="searchComprobante()">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="7">
@@ -163,25 +165,29 @@
                                             <AtencionField ref="atencionFieldRef" clearable disabledSearched
                                                 v-model="form.Cuenta" apiUrl="/farmacia/common" @handleItem="handleAtencion"
                                                 :disabled="disable.Cuenta" :loading="form.busy"
+                                                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
                                                 :errorMessages="form.errors.get('Cuenta')" @keydown:enter="searchCuenta()"
                                                 @click:clear="clearCuenta()">
                                             </AtencionField>
                                         </v-col>
                                         <v-col cols="9">
-                                            <v-textarea hide-details="auto" dense outlined v-model="form.CuentaInfo"
-                                                rows="1" :loading="form.busy"
+                                            <v-textarea hide-details="auto" dense readonly class="rm-inputline"
+                                                v-model="form.CuentaInfo" rows="1" :loading="form.busy"
+                                                background-color="yellow lighten-5"
                                                 :error-messages="form.errors.get('CuentaInfo')">
                                             </v-textarea>
                                         </v-col>
                                         <v-col cols="3">
-                                            <v-text-field label="N°ARCHIVO" hide-details="auto" dense outlined
+                                            <v-text-field label="N°ARCHIVO" hide-details="auto" dense outlined readonly
                                                 v-model="form.HC" :loading="form.busy" :disabled="disable.HC"
                                                 :error-messages="form.errors.get('HC')">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="9">
-                                            <v-text-field hide-details="auto" dense outlined v-model="form.Paciente"
-                                                :loading="form.busy" :error-messages="form.errors.get('Paciente')">
+                                            <v-text-field hide-details="auto" dense v-model="form.Paciente"
+                                                class="rm-inputline" :loading="form.busy"
+                                                background-color="yellow lighten-5"
+                                                :error-messages="form.errors.get('Paciente')">
                                             </v-text-field>
                                         </v-col>
                                     </template>
@@ -189,6 +195,40 @@
                             </fieldset>
                         </v-col>
                     </v-row>
+                </v-col>
+                <v-col cols="12">
+                    <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
+                        :readonly="readonly || disable.Detalles" :perPage="-1">
+                        <template #DocumentoNumero="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.DocumentoNumero }}</span>
+                        </template>
+                        <template #FechaDocumento="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.FechaDocumento }}</span>
+                        </template>
+                        <template #AlmacenOrigen="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.AlmacenOrigen }}</span>
+                        </template>
+                        <template #nro="{ index }">
+                            {{ index + 1 }}
+                        </template>
+                        <template #Nombre="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" readonly
+                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
+                                v-model="item.Nombre">
+                            </v-text-field>
+                        </template>
+                        <template #Cantidad="{ item }">
+                            <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
+                                append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
+                                @keyup="changeCantidad(item)" :readonly="readonly || disable.Detalles">
+                            </v-text-field>
+                        </template>
+                        <template #actions="{ item }">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" small :disable="readonly">
+                                <v-icon color="error">mdi-minus-circle-outline</v-icon>
+                            </v-btn>
+                        </template>
+                    </CSlimDataTable>
                 </v-col>
             </v-row>
         </template>
@@ -228,9 +268,15 @@ export default {
             CuentaInfo: null,
             HC: null,
             Paciente: null,
+            Detalles: [],
+            // PRODUCTOS
+            TipoPrecioNiN: null,
+            EsUnaDonacionOestrategico: null
         }),
         respHeaders: [
-            { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
+            { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
+            { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
+            { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
             { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
             { text: "NombreProducto", value: "Nombre", sortable: false },
             { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
@@ -257,6 +303,7 @@ export default {
             Forareno: true,
             HC: true,
             Cuenta: true,
+            Detalles: false,
         })
     }),
     computed: {
@@ -317,7 +364,14 @@ export default {
             this.form.CuentaInfo = null;
             this.form.HC = null;
             this.form.Paciente = null;
+            this.form.Detalles = [];
             this.disable.HC = false;
+        },
+        clearComprobante() {
+            this.form.Serie = null;
+            this.form.Correlativo = null;
+            this.form.RazonSocial = null;
+            this.form.Detalles = [];
         },
         openForm(action = 'create', data) {
             this.form.IdAlmacenDestino = this.idFarmVentaDefault;
@@ -362,13 +416,28 @@ export default {
                 this.form.busy = false;
             }
         },
-        async findMovVentaDetallesCuenta() {
+        async findMovVentaDetallesPorCuenta() {
             try {
                 this.form.busy = true;
-                let params = { service: 'findMovVentaDetallesCuenta' }
+                let params = { service: 'findMovVentaDetallesPorCuenta' }
                 params.params = { Cuenta: this.form.Cuenta };
                 let { data } = await this.fetchCommon(params);
-                console.log(data);
+                this.handleVentasWithDetails(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async searchComprobante() {
+            try {
+                this.form.busy = true;
+                let params = { service: 'findMovVentaPorComprobante' }
+                params.params = { Serie: this.form.Serie };
+                params.params.Correlativo = this.form.Correlativo;
+                let { data } = await this.fetchCommon(params);
+                this.form.RazonSocial = data.RazonSocial;
+                this.handleVentasWithDetails(data);
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -404,12 +473,45 @@ export default {
             await this.$refs.atencionFieldRef.search()
         },
         async handleAtencion(item) {
+            if (item.IdEstadoCuenta != 1) {
+                this.$toast2('warning', 'La cuenta no se encuentra ABIERTA');
+                this.form.Cuenta = null;
+                return;
+            }
             this.form.Cuenta = item.IdCuenta;
             this.form.CuentaInfo = item.CuentaInfo;
             this.form.HC = item.Paciente.NroHistoriaClinica;
             this.form.Paciente = item.Paciente.ApellidosNombres;
             this.disable.HC = true;
-            await this.findMovVentaDetallesCuenta();
+            if (this.form.IdTipoConcepto == 21) {
+                //DEVOLUCION PACIENTE
+                await this.findMovVentaDetallesPorCuenta();
+            }
+        },
+        handleVentasWithDetails(ventas) {
+            this.form.Detalles = [];
+            for (let venta of ventas) {
+                for (let item of venta.Detalles) {
+                    if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) continue;
+                    let Cantidad = item.Cantidad - item.CantidadDevuelta;
+                    if (Cantidad <= 0) continue;
+                    let Total = Cantidad * item.Precio;
+                    Total = parseFloat(Total).toFixed(2);
+                    let CantidadMax = Cantidad;
+                    let DocumentoNumero = venta.DocumentoNumero;
+                    let FechaDocumento = venta.FechaDocumento;
+                    let AlmacenOrigen = venta.AlmacenOrigen;
+                    this.form.Detalles.push({
+                        ...item,
+                        Cantidad,
+                        Total,
+                        CantidadMax,
+                        DocumentoNumero,
+                        FechaDocumento,
+                        AlmacenOrigen,
+                    });
+                }
+            }
         },
         changeAlmacen(value) {
             this.clearForm();
@@ -471,6 +573,18 @@ export default {
                 this.getAlmacenesFiltrados(item.NiFiltroAlmacenOrigen);
             }
             /**PRODUCTOS*/
+            this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
+            if (item.value == 3) {
+                //Donaciones
+                this.form.EsUnaDonacionOestrategico = 4;
+                this.disable.RUC = false;
+            } if (item.value == 8) {
+                //Estrategicos
+                this.form.EsUnaDonacionOestrategico = 2;
+            } else {
+                this.form.EsUnaDonacionOestrategico = 0;
+            }
+
 
             console.log(item);
         },

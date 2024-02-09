@@ -166,7 +166,8 @@ class FuaShowResource extends JsonResource
                 ];
             }),
 
-            'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones)
+            'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones),
+            'Observacion' => $this->Observacion,
         ];
     }
 

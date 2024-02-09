@@ -2,7 +2,7 @@
     <v-dialog v-model="dialog" width="80%">
         <v-card>
             <v-card-text>
-                <v-btn elevation="0" small @click="closeForm()" :disabled="saving" color="error" title="Cerrar" fab absolute
+                <v-btn elevation="0" small @click="closeForm()" color="error" title="Cerrar" fab absolute
                     right top style="margin-top: 1.5rem; z-index: 10000;">
                     <v-icon color="white">mdi-close</v-icon>
                 </v-btn>

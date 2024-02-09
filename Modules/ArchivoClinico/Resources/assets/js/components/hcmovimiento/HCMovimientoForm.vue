@@ -19,10 +19,6 @@
         <v-card-text class="pt-3" ref="form">        
           <v-row class="py-1">
             <v-col cols="4" class=" mt-1 pl-2">
-                <!--fieldset class="border pl-2 mt-4">
-                    <legend class="w-auto">
-                        <label class="text-subtitle-2"></label>
-                    </legend-->
               <div class="d-block">
                   <v-autocomplete dense outlined
                   clearable
@@ -44,9 +40,6 @@
                     <strong>Archivador :</strong> {{ meta.empleado.Nombres +' '+ meta.empleado.ApellidoPaterno +' '+ meta.empleado.ApellidoMaterno}}
                 </v-alert>
               </div>
-                        
-                    
-                <!--/fieldset-->
             </v-col>
             <v-col cols="8 pt-0 pl-1" v-if="action == 'create'">
                 <fieldset class="border">
@@ -60,7 +53,7 @@
                               @input = "handleInputHc()"
                               v-model="form.hc"
                               type="number"
-                              label="HC"
+                              label="Archivo Clínico"
                               hide-details="auto"
                               :error=" hcmsg ? hcmsg: form.errors.has('hc')"
                               dense
@@ -338,6 +331,7 @@
         loadingForm: false,   
         tab: 0,
         items: [],
+        IdServicioArchivo: 48, // ID FIJO DEL SERVICIO ARCHIVO
         empleadosTransporte: [],
         empleadosRecepcion: [],
         message: null,
@@ -401,7 +395,7 @@
 
         headers: [
             { text: '', value: '', align: 'center' },
-            { text: 'Nro Historia'},
+            { text: 'Nro Archivo'},
             { text: 'Apellidos y Nombre'},
             { text: 'Forma Pago'},
             { text: 'Fecha. Solicitud'},
@@ -568,6 +562,7 @@
           }
           this.closeForm();
         } catch (error) {
+          console.log(error);
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
           }
@@ -680,7 +675,7 @@
             this.origen = null
             const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
             if(data[0]){
-              this.form.servicio_origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.IdServicio : 48 // si no hay ultimo movimineto se le asigna archivo
+              this.form.servicio_origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.IdServicio : this.IdServicioArchivo // si no hay ultimo movimineto se le asigna archivo
               this.origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.Nombre : 'ARCHIVO CLÍNICO'
               this.transferencia = data[0];
             }else this.$toast("info", 'Historia clínica no existe!!');
@@ -718,7 +713,7 @@
             if (item.facturacionCuentaAtencion) { // SOLO SE FILTRA PAGO SI ES POR CE
               if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
               else return false;
-            }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == 48)) {
+            }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)) {
               return true;
             }else{
               return false;
@@ -728,12 +723,12 @@
             return true
             break;
           case 9:
-              if(item.ultimoMovimiento.IdServicioDestino == 48)   return false;
+              if(item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)   return false;
               else  return true;
             break;
         
           default: // 4,5,6,8,10
-            if(item.ultimoMovimiento !=null && item.ultimoMovimiento.IdServicioDestino != 48)   return false;
+            if(item.ultimoMovimiento !=null && item.ultimoMovimiento.IdServicioDestino != this.IdServicioArchivo)   return false;
             else  return true;
             break;
         }
@@ -741,11 +736,11 @@
       mostrarMensaje(item){
         let message = '';
         if(this.form.IdMotivo == '9'){
-          item.ultimoMovimiento.IdServicioDestino == 48  ? message = 'La Hc ya está en el Archivo' : ''
+          item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
           return message;
         } 
         if(this.form.IdMotivo == '7') return message;
-        if (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino != 48 ) {
+        if (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino != this.IdServicioArchivo ) {
           message = `La HC salió el día ${ Moment(item.ultimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.ultimoMovimiento.destino.Nombre} `;
         }
         if (item.forma_pago) {

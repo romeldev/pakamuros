@@ -105,7 +105,7 @@ class Fua extends ModelSISPRO {
         'DestinoRefRenaes',
         'DestinoRefNumero',
 
-        'Observaciones',
+        'Observacion',
         'FechaRegistro',
         'IdDigitador',
 
@@ -472,7 +472,7 @@ class Fua extends ModelSISPRO {
             $this->DestinoRefNumero = null;
         }
 
-        // $this->Observaciones = $request->Observaciones;
+        $this->Observacion = $request->Observacion;
 
         $this->save();
 
@@ -660,7 +660,7 @@ class Fua extends ModelSISPRO {
         return $detalles;
     }
 
-    public function getTramaDeprecated($periodoProd, $mesProd)
+    public function getTrama($periodoProd, $mesProd)
     {
         $codigoUdr = parametro(305);
 
@@ -929,7 +929,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(83, $this->FechaAtencion->format('d/m/Y H:i'));
 
         // 84. Observación consignada para la atención
-        $trama->setValue(84, $this->Observaciones);
+        $trama->setValue(84, $this->Observacion);
 
         // 85. Versión del aplicativo con el que se registró la atención
         $trama->setValue(85, $appVersion);
@@ -1210,7 +1210,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(83, $this->FechaAtencion->format('d/m/Y H:i'));
 
         // 84. Observación consignada para la atención
-        $trama->setValue(84, $this->Observaciones);
+        $trama->setValue(84, $this->Observacion);
 
         // 85. Versión del aplicativo con el que se registró la atención
         $trama->setValue(85, $appVersion);

@@ -12,9 +12,11 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\RelMod;
@@ -136,17 +138,63 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    public function findMovVentaDetallesCuenta($request)
+    public function findMovVentaDetallesPorCuenta($request)
     {
-        $records = FarmMovimientoVentaDetalle::query()
-            ->whereHas('venta', function ($q) use ($request) {
-                $q->where('idCuentaAtencion', $request->Cuenta);
-            })
-            ->whereHas('movimiento', function ($q) use ($request) {
+        //VALIDATE REQUEST
+        $request->validate([
+            'Cuenta' => 'required|integer',
+        ]);
+        $records = FarmMovimientoVenta::query()
+            ->with([
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'detalles.bien',
+                'detalles.ordenBien',
+                'detalles.ordenBienDetalle',
+                'detalles.bienesFinanciados',
+                'detalles.devoluciones'
+            ])
+            ->where('idCuentaAtencion', $request->Cuenta)
+            ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
             ->get();
 
-        return response()->json($records);
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
+    }
+
+    public function findMovVentaPorComprobante($request)
+    {
+        //VALIDATE REQUEST
+        $request->validate([
+            'Serie' => 'required|string',
+            'Correlativo' => 'required',
+        ]);
+        $DocumentoNumero = $request->Serie . '-' . cajaDocNumeroFormat($request->Correlativo);
+        $record = FarmMovimientoVenta::query()
+            ->with([
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'detalles.bien',
+                'detalles.ordenBien',
+                'detalles.ordenBienDetalle',
+                'detalles.bienesFinanciados',
+                'detalles.devoluciones'
+            ])
+            ->whereHas('detalles.bienesFinanciados')
+            // ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+            //     $q->where('idEstadoMovimiento', 1)
+            //         ->where('DocumentoNumero', $DocumentoNumero);
+            // })
+            ->whereNull('idCuentaAtencion')
+            ->get();
+
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
+    }
+    public function metaSaldoDetallado(){
+        $meta['almacenOptions'] = Almacen::where('idEstado',1)->displaySelect();
+        return $meta;
     }
 }

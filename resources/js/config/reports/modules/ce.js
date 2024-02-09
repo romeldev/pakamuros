@@ -22,5 +22,12 @@ export default {
             clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Disponibilidad de Citas",
+            to: { name: "prog.reporte.progMedica"},
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
     ],
 };

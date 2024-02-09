@@ -8,6 +8,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Http\Requests\ProgramacionMedicaRequest;
 use Modules\Programacion\Http\Requests\ProgramacionMedicaUpdateRequest;
+use Modules\Programacion\Http\Requests\ReprogramacionMedicaRequest;
 use Modules\Programacion\Http\Resources\ProgramacionMedicaResource;
 use Modules\Programacion\Models\ProgramacionMedica;
 
@@ -115,9 +116,8 @@ class ProgramacionMedicaController extends Controller
         try {  
                 $fechas = $request->Fechas;               
                 $fecha = $fechas[0];
-                $programacionMedica->saveData($request, $fecha);                
-
-                // return new TurnoResource($turno);
+                $programacionMedica->saveData($request, $fecha); 
+           
                 // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
                 return new ProgramacionMedicaResource($programacionMedica);                
@@ -128,6 +128,29 @@ class ProgramacionMedicaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function reprogramar(ReprogramacionMedicaRequest $request, ProgramacionMedica $programacionMedica)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {  
+                $fechas = $request->Fechas;               
+                $fecha = $fechas[0];//                
+                $programacionMedica->saveData($request, $fecha); 
+                foreach ($programacionMedica->Citas as $cita) {                                     
+                    $cita->Fecha = $fecha; // Actualiza la fecha de la cita con la nueva fecha de la programación
+                    $cita->IdMedico=$request->IdMedico;
+                    $cita->save();
+                }
+                // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+                DB::connection('sigh')->commit();
+                return new ProgramacionMedicaResource($programacionMedica);  
+
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
 
     /**
      * Remove the specified resource from storage.

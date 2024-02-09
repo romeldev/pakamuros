@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,i,o){"use strict";o.r(i);var t={components:{AdmisionForm:o("M2UX").a},data:function(){return{}},methods:{},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.AdmisionForm.open({action:"edit",item:{IdAtencion:"664643"}})}))}},e=o("KHd+"),s=Object(e.a)(t,(function(){var n=this._self._c;return n("div",[n("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);i.default=s.exports}}]);
+>>>>>>> fdfad66840ab91e55014a4edce1637ba620d69c5

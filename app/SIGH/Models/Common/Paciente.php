@@ -129,6 +129,24 @@ class Paciente extends ModelSIGH {
         'padreTipoDocumento' => 'integer',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value'  => $item->IdPaciente,
+                'text'   => $item->NombreCompleto,
+            ];
+        });
+    }
+    public function getNombreCompletoAttribute()
+    {
+        $apellidoPaterno    = $this->ApellidoPaterno ?? "";
+        $apellidoMaterno    = $this->ApellidoMaterno ?? "";
+        $primerNombre       = $this->PrimerNombre ?? "";
+        $segundoNombre      = $this->SegundoNombre ?? "";
+        $tercerNombre       = $this->TercerNombre ?? "";
+        return trim("$apellidoPaterno $apellidoMaterno $primerNombre $segundoNombre $tercerNombre");
+    }
 
     //calcular la condicion en el establecimiento
     public static function calCondEstab($IdPaciente, $Fecha=null, $IdAtencion=null)
@@ -373,6 +391,12 @@ class Paciente extends ModelSIGH {
         }
         return null;
     }
+    
+    public function getEdadDescripcionAttribute(){
+        $edad = Edad::find($this->IdTipoEdad);
+        return $edad->Codigo.'-'.$edad->Descripcion;
+    }
+    
 
     public function getIdTipoEdadAttribute()
     {
