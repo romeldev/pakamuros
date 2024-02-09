@@ -27,13 +27,12 @@ class ConsultaReferenciaResource extends JsonResource
 
         $estabOrigen = Establecimiento::where('Codigo', $codEstabOrigen)->first();
 
-        // FORMATDO FECHA 20240208
+        // FORMATDO FECHA 20240208 08-02-2024
         try {
             $fechaEnvio = Carbon::createFromFormat('Ymd', $this['fechaEnvio']);
         } catch (\Throwable $th) {
-            //throw $th;
+            $fechaEnvio = Carbon::createFromFormat('d-m-Y', $this['fechaEnvio']);
         }
-
 
         return [
             'CodigoEstado' => (int) $this['codigoEstado'],

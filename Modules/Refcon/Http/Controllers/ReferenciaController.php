@@ -201,7 +201,8 @@ class ReferenciaController extends Controller
             );
 
             if($res['success']){
-                $res['data'] = ConsultaReferenciaResource::collection($res['data']);
+                $data = collect($res['data'])->sortBy('fechaEnvio')->values();
+                $res['data'] = ConsultaReferenciaResource::collection($data);
             }
             return response()->json($res);
         }
@@ -216,7 +217,8 @@ class ReferenciaController extends Controller
 
             if($res['success']){
                 $res['data'] = [$res['data']];
-                $res['data'] = ConsultaReferenciaResource::collection($res['data']);
+                $data = collect($res['data'])->sortBy('fechaEnvio')->values();
+                $res['data'] = ConsultaReferenciaResource::collection($data);
             }
             return response()->json($res);
         }

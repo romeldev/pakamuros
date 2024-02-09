@@ -29,6 +29,17 @@
                             :error-messages="form.errors.get('TipoConsulta')"
                         ></v-select>
                     </v-col>
+                    <!-- CodigoEstab -->
+                    <v-col cols="12" sm="4">
+                        <v-text-field dense outlined
+                            :items="meta.CodigoEstab"
+                            label="Codigo EESS"
+                            v-model="form.CodigoEstab"
+                            hide-details="auto"
+                            :error="form.errors.has('CodigoEstab')"
+                            :error-messages="form.errors.get('CodigoEstab')"
+                        ></v-text-field>
+                    </v-col>
                     <!-- IdTipoDocumento -->
                     <v-col cols="12" sm="4">
                         <v-select dense outlined
@@ -50,17 +61,7 @@
                             :error="form.errors.has('NumeroDocumento')"
                             :error-messages="form.errors.get('NumeroDocumento')"
                             autofocus
-                        ></v-text-field>
-                    </v-col>
-                    <!-- CodigoEstab -->
-                    <v-col cols="12" sm="4">
-                        <v-text-field dense outlined
-                            :items="meta.CodigoEstab"
-                            label="Codigo EESS"
-                            v-model="form.CodigoEstab"
-                            hide-details="auto"
-                            :error="form.errors.has('CodigoEstab')"
-                            :error-messages="form.errors.get('CodigoEstab')"
+                            @keyup.enter="getData()"
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoEstab -->
@@ -82,7 +83,7 @@
 
                                 <span>
                                     <v-icon small>mdi-calendar</v-icon>
-                                    <span>{{ $moment(referencia.fechaEnvio).format('DD/MM/YYYY') }}</span>
+                                    <span>{{ $moment(referencia.FechaEnvio).format('DD/MM/YYYY') }}</span>
                                 </span>
                             </v-card-subtitle>
                             <v-card-text>

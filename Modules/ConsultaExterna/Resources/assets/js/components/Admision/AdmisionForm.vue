@@ -311,8 +311,7 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Numero"
-                                                    v-mask="'####-#####'"
-                                                    placeholder="0000-00000"
+                                                    placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
