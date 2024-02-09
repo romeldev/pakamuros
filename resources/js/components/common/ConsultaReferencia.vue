@@ -49,6 +49,7 @@
                             hide-details="auto"
                             :error="form.errors.has('NumeroDocumento')"
                             :error-messages="form.errors.get('NumeroDocumento')"
+                            autofocus
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoEstab -->
@@ -75,7 +76,8 @@
                                 <v-icon left>mdi-pound-box</v-icon>
                                 <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
                                 <!-- <span class="font-weight-bold">{{ referencia.idReferencia }}</span> -->
-                                <v-chip x-small class="ml-3 mt-1">{{ referencia.DescEstado }}</v-chip>
+                                <v-chip color="error" x-small class="ml-3 mt-1" v-if="referencia.DescEstado=='RECHAZADO'">{{ referencia.DescEstado }}</v-chip>
+                                <v-chip color="info" x-small class="ml-3 mt-1" v-else>{{ referencia.DescEstado }}</v-chip>
                                 <v-spacer></v-spacer>
 
                                 <span>
@@ -133,7 +135,7 @@ export default {
             loading: false,
             dialog: false,
             form: new Form({
-                TipoConsulta: 'consultaReferencia',
+                TipoConsulta: 'consultaReferenciaPaciente',
                 IdTipoDocumento: 1,
                 NumeroDocumento: null,
                 CodigoEstab: null, //demo
