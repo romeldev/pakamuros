@@ -10,13 +10,13 @@
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="especialidades" label="Servicio" v-model="form.IdEspecialidad"
                         hide-details="auto" clearable :error="form.errors.has('IdEspecialidad')"
-                        @click:clear="clearEspecialidad()"
-                        :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
+                        @change="changeEspecialidad()" :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico" item-text="ApellidosNombres"
-                        label="Medico" v-model="form.IdMedico" hide-details="auto" clearable @click:clear="clearMedico()"
-                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')">
+                        label="Medico" v-model="form.IdMedico" hide-details="auto" clearable
+                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
+                        @change="changeMedico()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
@@ -27,12 +27,12 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
-                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto"
+                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable @change="changeProgramacion()"
                         :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-btn @click="clear" color="error" block outlined>LIMPIAR FILTROS</v-btn>
+                    <v-btn @click="clear()" color="error" block outlined>LIMPIAR FILTROS</v-btn>
                 </v-col>
                 <v-col cols="12">
                     <v-alert dense text type="warning">
@@ -65,11 +65,13 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :fechasProgramadas="fechasProgramadas" v-model="form.Fecha" />
+            <CitaCalendario :periodo="form.Periodo" :programacion="programacion"
+                :programaciones="programacionesFiltradasWithoutFecha" :fechasProgramadas="fechasProgramadas"
+                v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
                 :errorMessages="form.errors.get('IdCuenta')" />
-            <CitaList :citas="citas" />
+            <CitaList :citas="citas" :Cuenta="form.IdCuenta" />
         </v-col>
     </v-row>
 </template>
@@ -106,6 +108,7 @@ export default {
 
             especialidades: [],
             programaciones: [],
+            programacionesByServicio: [],
             servicios: [],
             medicos: [],
 
@@ -119,40 +122,7 @@ export default {
     watch: {
         'form.Periodo': {
             handler: function (val, oldVal) {
-                if (this.isNotNull(val)) {
-                    this.changePeriodo()
-                }
-            },
-            deep: true
-        },
-        'form.IdEspecialidad': {
-            handler: function (val, oldVal) {
-                this.$refs.CitaCupos.clear()
-                if (this.isNotNull(val)) {
-                    this.getProgramaciones()
-                }
-            },
-            deep: true
-        },
-        'form.IdMedico': {
-            handler: function (val, oldVal) {
-                this.form.IdProgramacion = null;
-                this.form.IdServicio = null
-                this.$refs.CitaCupos.clear()
-                if (this.isNotNull(val)) {
-                    this.getProgramaciones()
-                }
-            },
-            deep: true
-        },
-        'form.IdServicio': {
-            handler: function (val, oldVal) {
-                this.form.IdProgramacion = null;
-                this.$refs.CitaCupos.clear()
-                if (this.isNotNull(val)) {
-                    this.$refs.CitaCupos.clear()
-                    // this.getCitas()
-                }
+                this.changePeriodo()
             },
             deep: true
         },
@@ -163,16 +133,10 @@ export default {
             },
             deep: true
         },
-        'form.IdProgramacion': {
-            handler: function (val, oldVal) {
-                this.$refs.CitaCupos.clear()
-                this.handleCita()
-            },
-            deep: true
-        },
         programacionesFiltradas(val) {
             if (val.length === 1) {
                 this.form.IdProgramacion = val[0].IdProgramacion
+                this.changeProgramacion()
             }
         }
     },
@@ -187,7 +151,14 @@ export default {
             return this.programaciones.filter(x => x.Fecha == this.form.Fecha)
         },
         consultorioComp() {
-            let consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            let consultorios = this.servicios;
+            if (this.form.IdMedico) {
+                consultorios = this.servicios.filter(srv => Object.values(srv.IdMedicos).includes(this.form.IdMedico));
+            }
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                consultorios = consultorios.filter(srv => especialidad.value == srv.IdEspecialidad)
+            }
             if (this.form.Fecha) {
                 let idsFecha = this.programacionesComp.map(x => x.IdServicio);
                 idsFecha = [...new Set(idsFecha)];
@@ -201,8 +172,8 @@ export default {
                 let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
                 medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
             }
-            if (this.form.Fecha) {
-                let idsFecha = this.programacionesComp.map(x => x.IdMedico);
+            if (this.form.Fecha && this.programacionesByServicio.length > 0) {
+                let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
                 idsFecha = [...new Set(idsFecha)];
                 return medicos.filter(medico => idsFecha.includes(medico.IdMedico));
             }
@@ -212,7 +183,6 @@ export default {
         programacionesFiltradas() {
             let temp = this.programaciones.filter((x) => (
                 (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : this.medicosComp.map(x => x.IdMedico).includes(x.IdMedico))
-                // (x.IdMedico == this.form.IdMedico)
                 && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
             ));
             if (this.form.Fecha) {
@@ -221,8 +191,21 @@ export default {
             return temp;
         },
 
+        programacionesFiltradasWithoutFecha() {
+            let medicos = this.medicos;
+            if (this.form.IdEspecialidad) {
+                let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
+                medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
+            }
+            let temp = this.programaciones.filter((x) => (
+                (this.form.IdMedico ? x.IdMedico == this.form.IdMedico : medicos.map(x => x.IdMedico).includes(x.IdMedico))
+                && (this.form.IdServicio !== null ? x.IdServicio == this.form.IdServicio : true)
+            ));
+            return temp;
+        },
+
         fechasProgramadas() {
-            return this.programacionesFiltradas.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
+            return this.programacionesFiltradasWithoutFecha.map(x => this.$moment(x.Fecha).format('YYYY-MM-DD'))
         },
 
         programacion() {
@@ -240,19 +223,52 @@ export default {
             this.$refs.CitaCupos.clear()
 
         },
-        handleCita() {
+        async handleCita() {
             this.$refs.CitaCupos.clear()
             if (!this.form.IdProgramacion) return;
-            this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
 
         changePeriodo() {
             this.programaciones = []
             this.servicios = []
             this.medicos = []
-            this.form.IdServicio = null
-            this.form.IdMedico = null
+            this.form.IdEspecialidad = null
+            this.changeEspecialidad()
             this.getMetaCita()
+        },
+        async changeEspecialidad() {
+            this.form.IdMedico = null
+            this.programaciones = []
+            this.programacionesByServicio = []
+            await this.changeMedico()
+            if (!this.form.IdEspecialidad) return;
+            await this.getProgramaciones()
+            this.programacionesByServicio = this.programaciones
+        },
+        async changeMedico() {
+            this.form.IdServicio = null
+            await this.changeConsultorio()
+            if (!this.form.IdMedico && this.programacionesByServicio.length != 0) {
+                this.programaciones = this.programacionesByServicio;
+            }
+            if (!this.form.IdMedico) return;
+            if (this.programacionesByServicio.length === 0) {
+                await this.getProgramaciones()
+            } else {
+                this.programaciones = this.programacionesByServicio.filter(x => x.IdMedico == this.form.IdMedico)
+            }
+        },
+        async changeConsultorio() {
+            this.form.IdProgramacion = null
+            await this.changeProgramacion();
+            if (!this.form.IdServicio) return;
+        },
+        async changeProgramacion() {
+            this.$refs.CitaCupos.clear()
+            if (!this.form.IdProgramacion) return;
+            // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.handleCita()
         },
 
         async getMetaCita() {
@@ -273,6 +289,13 @@ export default {
 
         async getCitaByCuenta() {
             if (!this.form.IdCuenta) return;
+            let cuenta = this.form.IdCuenta;
+            let periodo = this.form.Periodo;
+            this.form.reset()
+            this.form.clear()
+            this.$refs.CitaCupos.clear()
+            this.form.IdCuenta = cuenta;
+            this.form.Periodo = periodo;
             try {
                 const params = {
                     service: 'getCitaByCuenta',
@@ -280,17 +303,12 @@ export default {
                     periodo: this.form.Periodo,
                 }
                 const { data } = await this.form.get('/externa/common', { params })
-                this.form.periodo = data.periodo || this.form.periodo;
-                this.$nextTick(() => {
-                    this.form.IdMedico = data.IdMedico;
-                    this.$nextTick(() => {
-                        this.form.IdServicio = data.IdServicio;
-                        this.$nextTick(() => {
-                            this.form.IdProgramacion = data.IdProgramacion;
-                            this.form.programacion = data.Programacion;
-                        })
-                    })
-                })
+                this.form.Periodo = data.periodo || this.form.Periodo;
+                this.form.IdMedico = data.IdMedico;
+                await this.changeMedico();
+                this.form.IdProgramacion = data.IdProgramacion;
+                await this.changeProgramacion();
+                this.form.programacion = data.Programacion;
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'No se pudo cargar meta de citas')
@@ -298,12 +316,14 @@ export default {
         },
 
         async getProgramaciones() {
+            if (!this.form.IdEspecialidad && !this.form.IdMedico) return;
             try {
-                let value = this.form.IdMedico ? this.form.IdMedico : this.medicosComp.map(x => x.IdMedico);
+                // let value = this.form.IdMedico ? this.form.IdMedico : this.medicosComp.map(x => x.IdMedico);
                 const params = {
                     service: 'getProgramaciones',
-                    IdMedico: value,
+                    IdMedico: this.form.IdMedico,
                     periodo: this.form.Periodo,
+                    IdEspecialidad: this.form.IdEspecialidad
                 }
                 const { data } = await this.form.get('/externa/common', { params })
                 this.programaciones = data.data.programaciones.map(item => {
@@ -340,20 +360,23 @@ export default {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-        clearProgramaciones() {
-            this.programaciones = []
-            this.form.IdProgramacion = null
-        },
-        clearMedico() {
-            this.form.IdMedico = null
-            this.$refs.CitaCupos.clear()
-            this.clearProgramaciones()
-        },
-        clearEspecialidad() {
-            this.form.IdEspecialidad = null
-            this.form.IdServicio = null
-            this.clearMedico()
-        },
+        // clearProgramaciones() {
+        //     this.programaciones = []
+        //     this.form.IdProgramacion = null
+        // },
+        // clearMedico() {
+        //     this.form.IdMedico = null
+        //     this.$refs.CitaCupos.clear()
+        //     // this.getProgramaciones()
+        //     // this.clearProgramaciones()
+        // },
+        // clearEspecialidad() {
+        //     this.form.IdEspecialidad = null
+        //     this.form.IdServicio = null
+        //     this.programacionesByServicio = []
+        //     this.clearMedico()
+        //     this.clearProgramaciones()
+        // },
 
     }
 }

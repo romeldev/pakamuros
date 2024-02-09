@@ -122,6 +122,7 @@ export default {
     methods: {
         onSelect(data) {
             this.$emit('select', data)
+            this.$emit('click:select', data)
             this.close()
         },
 

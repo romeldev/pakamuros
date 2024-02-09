@@ -171,14 +171,14 @@ class CommonController extends Controller
         };
 
         $data['especialidades'] = Especialidad::whereHas('programacionesMedicas', $prograCallback)
-            ->with(['Medicos'])
+            ->with(['programacionesMedicas' => $prograCallback])
             ->orderBy('Nombre', 'ASC')
             ->get(['IdEspecialidad', 'Nombre'])
             ->transform(function ($especialidad) {
                 return [
                     'value' => $especialidad->IdEspecialidad,
                     'text' => $especialidad->Nombre,
-                    'IdMedicos' => $especialidad->Medicos->pluck('IdMedico')->unique()->toArray(),
+                    'IdMedicos' => array_values($especialidad->programacionesMedicas->pluck('IdMedico')->unique()->toArray()),
                 ];
             });
 
@@ -192,7 +192,7 @@ class CommonController extends Controller
                     'IdServicio' => $servicio->IdServicio,
                     'IdEspecialidad' => $servicio->IdEspecialidad,
                     'Nombre' => $servicio->Nombre,
-                    'IdMedicos' => $temp->pluck('IdMedico')->unique()->toArray(),
+                    'IdMedicos' => array_values($temp->pluck('IdMedico')->unique()->toArray()),
                 ];
             });
 
@@ -204,7 +204,7 @@ class CommonController extends Controller
                     'IdMedico' => $medico->IdMedico,
                     'IdEmpleado' => $medico->IdEmpleado,
                     'ApellidosNombres' => $medico->Empleado->ApellidosNombres,
-                    'IdServicios' => $medico->servicios->pluck('IdServicio')->unique()->toArray(),
+                    'IdServicios' => array_values($medico->servicios->pluck('IdServicio')->unique()->toArray()),
                 ];
             });
 
@@ -249,19 +249,22 @@ class CommonController extends Controller
     {
         // ini_set('memory_limit', '-1');
         //check if $request->IdMedico is array
-        $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
+        // $IdMedico = is_array($request->IdMedico) ? $request->IdMedico : [$request->IdMedico];
 
-        $programaciones = ProgramacionMedica::query()
+        $query = ProgramacionMedica::query()
             ->with(['Servicio'])
             ->withCount(['Citas' => function ($query) {
                 $query->whereHas('Cuenta', function ($q) {
                     $q->where('IdEstado', '<>', 9);
                 });
             }])
-            ->whereIn('IdMedico', $IdMedico)
+            // ->whereIn('IdMedico', $IdMedico)
             ->whereYear('Fecha', Carbon::parse($request->periodo)->year)
-            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month)
-            ->get();
+            ->whereMonth('Fecha', Carbon::parse($request->periodo)->month);
+
+        isset($request->IdMedico) && $query->where('IdMedico', $request->IdMedico);
+        isset($request->IdEspecialidad) && $query->where('IdEspecialidad', $request->IdEspecialidad);
+        $programaciones = $query->get();
 
 
         $data['programaciones'] = CitaProgramacionMedicaResource::collection($programaciones);

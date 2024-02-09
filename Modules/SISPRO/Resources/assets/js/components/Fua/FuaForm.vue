@@ -80,6 +80,7 @@
                             <v-tab>FARMACIA</v-tab>
                             <v-tab>PROCEDIMIENTOS</v-tab>
                             <v-tab>PREVENTIVOS</v-tab>
+                            <v-tab>OBSERVACIÓN</v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -133,6 +134,11 @@
                                     :items="form.Smis"
                                     :form="form"
                                     form-key="Smis"
+                                />
+                            </v-tab-item>
+                            <v-tab-item>
+                                <FuaObservacion
+                                    :form="form"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -201,6 +207,7 @@ import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 import FuaSmis from './FuaSmis.vue'
 import FuaObservaciones from './FuaObservaciones.vue'
+import FuaObservacion from './FuaObservacion.vue'
 
 export default {
     props: {
@@ -218,6 +225,7 @@ export default {
         FuaServiciosPreventivos,
         FuaSmis,
         FuaObservaciones,
+        FuaObservacion,
     },
 
     data() {
@@ -332,6 +340,7 @@ export default {
 
                 Manual: false,
                 Observaciones: [],
+                Observacion: null,
             }),
 
             meta: {

@@ -26,7 +26,7 @@ class CatalogoEspecialidadRequest extends FormRequest
         $rules = [
             'Descripcion' => 'required|unique:CatalogoEspecialidades,Descripcion,'.$id.',IdEspecialidad',
             'IdEspecialidadSis' => 'nullable|string|digits_between:1,2',
-            'IdEspecialidadRefcon' => 'nullable|string|digits_between:1,2',
+            'IdEspecialidadRefcon' => 'nullable|integer',
         ];
 
         return $rules;

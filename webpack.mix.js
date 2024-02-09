@@ -38,6 +38,7 @@ mix.webpackConfig({
             '@moduleFact': path.resolve(__dirname, 'Modules/Facturacion/Resources/assets/js'),
             '@moduleGeneral': path.resolve(__dirname, 'Modules/General/Resources/assets/js'),
             '@moduleProg':path.resolve(__dirname, 'Modules/Programacion/Resources/assets/js'),
+            '@moduleRefcon':path.resolve(__dirname, 'Modules/Refcon/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

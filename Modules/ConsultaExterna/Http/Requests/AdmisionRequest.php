@@ -41,7 +41,7 @@ class AdmisionRequest extends FormRequest
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
 
-            'FechaIngreso' => 'required|date',
+            'FechaIngreso' => 'required|date|after_or_equal:' . now()->format('Y-m-d'),
             'HoraInicio' => 'required',
             'HoraFin' => 'required',
 
@@ -74,7 +74,7 @@ class AdmisionRequest extends FormRequest
             if($this->Filiacion['CodigoEstab']!=$codigoEstab){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
                 $rules['IdEstablecimientoOrigen'] = 'required';
-                $rules['NroReferenciaOrigen'] = 'required';
+                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4}-\d{5}$/';
                 $rules['FechaReferencia'] = 'nullable|date';
             }
         }

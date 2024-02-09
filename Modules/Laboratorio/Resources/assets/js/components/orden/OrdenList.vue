@@ -62,7 +62,7 @@
                     </v-chip><br />
                     <v-chip class="ma-2 py-0 my-0" v-if="item.TipoServicio != null" label x-small
                         :color="item.TipoServicio.Color">
-                        <b>{{ item.TipoServicio.Descripcion }}</b>
+                        <b>{{ item.TipoServicio?.Descripcion }}</b>
                     </v-chip>
                 </template>
                 <template #Sexo="{ item }">

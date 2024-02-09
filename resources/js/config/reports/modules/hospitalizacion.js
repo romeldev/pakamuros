@@ -38,5 +38,14 @@ export default {
             clave: "ID_IngresosHospitalarios",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Diagnóstico Ingreso/Egreso",
+            to: {
+                name: "hospitalizacion.reporte.hospitalizacion_diagnostico",
+            },
+            clave: "ID_IngresosHospitalarios",
+            color: "",
+        },
     ],
 }

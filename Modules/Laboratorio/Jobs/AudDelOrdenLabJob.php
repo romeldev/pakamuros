@@ -62,8 +62,8 @@ class AudDelOrdenLabJob implements ShouldQueue
         DB::delete("delete from Pruebas where IdExamen in (select IdExamen from Examenes WHERE IdOrdenLaboratorio = '$id')");
         DB::delete("delete from Examenes WHERE child = 1 and IdOrdenLaboratorio = '$id'");
         DB::delete("delete from Examenes WHERE child = 0 and IdOrdenLaboratorio = '$id'");
-        DB::delete("delete from InterLabCabecera WHERE num_orden = '$id'");
         DB::delete("delete from InterLabDetalle WHERE identificador = '$identificador'");
+        DB::delete("delete from InterLabCabecera WHERE num_orden = '$id'");
         DB::delete("delete from OrdenesLaboratorio WHERE IdOrdenLaboratorio = '$id'");
         Cache::forget('OL.ExamenesPorIdOL.' . $id);
         event(new OrdenEvent($id, "Eliminar", $this->empleado_id, true, $ordenTmp));

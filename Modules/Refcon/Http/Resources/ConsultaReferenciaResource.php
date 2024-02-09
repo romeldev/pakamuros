@@ -1,0 +1,60 @@
+<?php
+
+namespace Modules\Refcon\Http\Resources;
+
+use App\SIGH\Models\Maestra\Establecimiento;
+use Carbon\Carbon;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class ConsultaReferenciaResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request  $request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        $codEstabOrigen = null;
+        $fechaEnvio = null;
+
+        if(isset($this['codigoEstablecimientoOrigen'])){
+            $codEstabOrigen = fill($this['codigoEstablecimientoOrigen'], '0', 5);
+        }else if(isset($this['codigoestablecimientoOrigen'])){
+            $codEstabOrigen = fill($this['codigoestablecimientoOrigen'], '0', 5);
+        }
+
+        $estabOrigen = Establecimiento::where('Codigo', $codEstabOrigen)->first();
+
+        // FORMATDO FECHA 20240208
+        try {
+            $fechaEnvio = Carbon::createFromFormat('Ymd', $this['fechaEnvio']);
+        } catch (\Throwable $th) {
+            //throw $th;
+        }
+
+
+        return [
+            'CodigoEstado' => (int) $this['codigoEstado'],
+            'DescEstado' => $this['estado'],
+            'IdReferencia' => $this['idReferencia'],
+            'NumeroReferencia' => $this['numeroReferencia'],
+            // 'FechaEnvio' => $this['fechaEnvio'],
+            'UpsOrigen' => $this['upsOrigen'],
+            'DescUpsOrigen' => $this['descUpsOrigen'],
+            'UpsDestino' => $this['upsDestino'],
+            'DescUpsDestino' => $this['descUpsDestino'],
+            'CodigoEstabOrigen' => $codEstabOrigen,
+            'DescEstabOrigen' => $this['establecimientoOrigen'],
+            'IdTipoDocumento' => (int) $this['tipoDocumento'],
+            'NumeroDocumento' => $this['numeroDocumento'],
+            'CodigoEspecialidad' => $this['codigoEspecialidad']?? null,
+            'DescEspecialidad' => $this['especialidad']?? null,
+
+            'IdEstabOrigen' => $estabOrigen? $estabOrigen->IdEstablecimiento: null,
+
+            'FechaEnvio' => $fechaEnvio? $fechaEnvio->format('Y-m-d'): null,
+        ];
+    }
+}

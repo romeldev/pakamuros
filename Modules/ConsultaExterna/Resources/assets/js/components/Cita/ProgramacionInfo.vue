@@ -3,7 +3,7 @@
         <v-col cols="auto">
             <v-text-field v-model="valueCmp" :loading="loading" class="rm-inputline" label="N°Cuenta"
                 background-color="primary lighten-5" v-mask="'############'" hide-details="auto" dense
-                @keydown.enter="$emit('keydown:enter')" :error-messages="errorMessages">
+                @keydown.enter="$emit('keydown:enter')" :error-messages="errorMessages" clearable>
             </v-text-field>
         </v-col>
         <v-col cols="auto">

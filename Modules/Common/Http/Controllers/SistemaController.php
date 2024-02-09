@@ -15,6 +15,7 @@ class SistemaController extends Controller
     public function show()
     {
         $sistema = new Sistema();
+
         return new SistemaResource($sistema);
     }
 
@@ -102,6 +103,21 @@ class SistemaController extends Controller
             // return response()->json(['data' => $sistema->Soasis]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $sistema->Soasis]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateRefcon(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveRefcon($request);
+            // return response()->json(['data' => $sistema->Refcon]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Refcon]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

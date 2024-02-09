@@ -18,6 +18,7 @@ Route::prefix('programacion')->group(function() {
 
   //  Route::apiResource('calendarizacion','ProgramacionMedicaController');
     Route::apiResource('programacionMedica','ProgramacionMedicaController');
+    Route::put('programacionMedica/{programacionMedica}/reprogramar','ProgramacionMedicaController@reprogramar');
 
     Route::apiResource('programacionServicio','VwProgramacionServiciosController');
     Route::apiResource('turnos','TurnoController');
@@ -29,4 +30,10 @@ Route::prefix('programacion')->group(function() {
 
   
     Route::get('/common', 'CommonController@index');
+
+    //Route::group(['prefix' => 'reporte', 'namespace' => 'Reportes'], function () {
+      Route::get('prog-medica', 'ReporteController@programacionMedica');
+      Route::get('prog-medica/excel', 'ReporteController@programacionMedicaExportExcel');
+      Route::post('buscar-medico', 'ReporteController@buscarMedico');
+    //});
 });

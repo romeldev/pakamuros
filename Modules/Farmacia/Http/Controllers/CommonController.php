@@ -12,6 +12,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
@@ -191,5 +192,9 @@ class CommonController extends Controller
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
+    }
+    public function metaSaldoDetallado(){
+        $meta['almacenOptions'] = Almacen::where('idEstado',1)->displaySelect();
+        return $meta;
     }
 }

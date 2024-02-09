@@ -60,6 +60,8 @@ class ConsultaFiliacionSisResource extends JsonResource
             'IdSiaSis' => $this->idSiasis,
             'FechaCaducidad' => $this->FechaCaducidad? $this->FechaCaducidad->format('Y-m-d') : null,
 
+            'IdTipoSeguro' => is_array($this->Payload) ? $this->Payload['TipoSeguro'] : null,
+
         ];
     }
 }

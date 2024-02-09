@@ -23,8 +23,8 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable
                         type="number"
-                        label="Hc"
-                        placeholder="Hc"
+                        label="Nro Archivo"
+                        placeholder="Nro Archivo"
                         v-model="form.nroHistoria"
                         hide-details
                         @keyup.enter="getData()"
@@ -124,7 +124,7 @@ export default {
             headers: [
                 { text: "ID", value: "IdMovimiento" },
                 { text: "Paciente", value: "pacienteNombre" },
-                { text: "Nro Historia", value: "paciente.NroHistoriaClinica" },
+                { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
                 { text: "Fecha Movimiento", value: "FechaMovimiento" },
                 { text: "Origen", value: "origen.Nombre" },
                 { text: "Destino", value: "destino.Nombre" },

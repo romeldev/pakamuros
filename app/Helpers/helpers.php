@@ -441,6 +441,14 @@ function urlIp($value)
     return str_replace($hosname, $ip, $value);
 }
 
+function fill($value, $char='0', $length=6)
+{
+    if(trim($value)==='') return $value;
+    $value = str_pad($value, $length, "0", STR_PAD_LEFT);
+
+    return substr($value, 0, $length);
+}
+
 if (! function_exists('make_watermark')) {
     /**
      * Generate watermark image path from string

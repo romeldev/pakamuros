@@ -442,7 +442,7 @@ export default {
                     let temp = this.fuentesFinanciamiento.find(
                         (elem) => elem.IdFuenteFinanciamiento == this.form.IdTipoSeguro
                     );
-                    this.form.TipoSeguro = temp.Descripcion;
+                    this.form.TipoSeguro = temp?.Descripcion;
                 }
             },
         },
