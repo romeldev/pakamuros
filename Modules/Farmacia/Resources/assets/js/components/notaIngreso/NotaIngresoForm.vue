@@ -1,5 +1,5 @@
 <template>
-    <CDataForm dialogWidth="90rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+    <CDataForm dialogWidth="110rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
         :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template #title.prepend>
             <span class="headline">
@@ -323,7 +323,7 @@ export default {
             if (this.action != 'create') {
                 headers = headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
                 headers.splice(2, 0, { text: "Lote", value: "Lote", sortable: false, "width": "5rem" });
-                headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" });
+                headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "7rem" });
                 headers.splice(4, 0, { text: "RegistroSanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
             }
             return headers;
