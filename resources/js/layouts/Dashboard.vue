@@ -80,12 +80,12 @@
             </v-toolbar-title>
             <v-spacer />
             <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
-                <v-icon left> mdi-vuejs</v-icon>
-                Dev
+                <v-icon> mdi-vuejs</v-icon>
+                <!-- Dev -->
             </v-chip>
             <v-chip class="ma-2" color="#FF2D20" outlined v-if="LaravelEnv === 'local' ? true : false">
-                <v-icon left> mdi-laravel</v-icon>
-                Dev
+                <v-icon> mdi-laravel</v-icon>
+                <!-- Dev -->
             </v-chip>
 
 
