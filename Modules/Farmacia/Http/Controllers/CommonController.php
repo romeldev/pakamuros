@@ -193,8 +193,18 @@ class CommonController extends Controller
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
     }
-    public function metaSaldoDetallado(){
-        $meta['almacenOptions'] = Almacen::where('idEstado',1)->displaySelect();
+
+    public function metaSaldoDetallado()
+    {
+        $meta['almacenOptions'] = Almacen::where('idEstado', 1)->displaySelect();
+        return $meta;
+    }
+
+    public function getListNotaIngreso()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'E');
+        })->DisplaySelect();
         return $meta;
     }
 }

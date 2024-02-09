@@ -57,6 +57,7 @@ class NotaIngresoController extends Controller
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '<=', $request->fechaInicio);
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
+        isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
         isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
         isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {

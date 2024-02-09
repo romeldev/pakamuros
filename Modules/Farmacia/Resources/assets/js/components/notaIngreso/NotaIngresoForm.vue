@@ -547,6 +547,7 @@ export default {
         },
         async changeConcepto() {
             if (!this.form.IdTipoConcepto) return;
+            if (!this.concepto) return;
             let item = this.concepto;
             this.form.DocumentoId = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
