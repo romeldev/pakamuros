@@ -18,8 +18,6 @@ class CreateRefTiposDocumentoTable extends Migration
             $table->id('IdTipoDocumento');
             $table->string('Descripcion');
         });
-
-        (new TipoDocumentoTableSeeder())->run();
     }
 
     /**
