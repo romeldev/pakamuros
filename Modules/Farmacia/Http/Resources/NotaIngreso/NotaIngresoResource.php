@@ -14,13 +14,12 @@ class NotaIngresoResource extends JsonResource
      */
     public function toArray($request)
     {
-        $firstDet = $this->detalles->first();
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
             'DocumentoNumero'       => $this->DocumentoNumero,
-            'Comprobante'           => $firstDet->DocumentoNumero ?? null,
-            'RegistroSanitario'     => $firstDet->RegistroSanitario ?? null,
+            'Comprobante'           => $this->documentoView->DocumentoNumero ?? null,
+            'RegistroSanitario'     => null,
             'FechaCreacion'         => $this->fechaCreacion,
             'Estado'                => $this->estado->Estado,
             'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'danger',

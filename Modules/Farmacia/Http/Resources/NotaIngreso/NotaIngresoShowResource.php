@@ -15,16 +15,10 @@ class NotaIngresoShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        $firstDet = $this->detalles->first();
-        $docNumero = $firstDet->DocumentoNumero;
-        $docNumParts = explode('-', $docNumero);
-        $comprobante = null;
-        if (count($docNumParts) == 2) {
-            $serie = $docNumParts[0];
-            $correlativo = $docNumParts[1];
-            $comprobante = CajaComprobantePago::where('NroSerie', $serie)->where('NroDocumento', $correlativo)->first();
-        }
         $notaIngreso = $this->notaIngreso;
+        $comprobante = $this->documentoView->comprobante;
+        $atencion = $notaIngreso->atencion;
+        $ServicioActual = $atencion->EstanciaActual->Servicio ?? $atencion->ServicioIngreso;
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
@@ -65,6 +59,13 @@ class NotaIngresoShowResource extends JsonResource
             // 'TipoPrecioNiN'         => null,
             // 'EsUnaDonacionOestrategico' => null,
             'Total'                 => $this->Total,
+            'CuentaInfo' => !isset($atencion->IdAtencion) ? '' : (implode(' ', [
+                "F.ING:" . $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
+                "(" . $atencion->tipoFinanciamiento->Descripcion . ")",
+                "(" . $atencion->Cuenta->Estado->Descripcion . ")",
+                "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
+                "(" . $ServicioActual->Nombre . ")",
+            ]))
         ];
     }
 }

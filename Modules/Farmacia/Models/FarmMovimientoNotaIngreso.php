@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
+use App\SIGH\Models\Common\Atencion;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 
@@ -67,5 +68,10 @@ class FarmMovimientoNotaIngreso extends ModelSIGH
     public function movimiento()
     {
         return $this->belongsTo(FarmMovimiento::class,['MovNumero','MovTipo'],['MovNumero','MovTipo']);
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class,'idCuentaAtencion','IdCuentaAtencion')->withDefault();
     }
 }

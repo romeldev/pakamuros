@@ -24,12 +24,13 @@ class NotaIngresoController extends Controller
     {
         $ingreso->load([
             'detalles.bien.saldos',
-            'notaIngreso',
+            'notaIngreso.atencion.cuenta',
             'estado',
             'tipoConcepto',
             'tipoDocumento',
             'origen',
             'destino',
+            'documentoView.comprobante'
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
@@ -43,7 +44,7 @@ class NotaIngresoController extends Controller
             })
             ->where('MovTipo', 'E')
             ->with([
-                'detalles',
+                'documentoView',
                 'notaIngreso',
                 'estado',
                 'tipoConcepto',

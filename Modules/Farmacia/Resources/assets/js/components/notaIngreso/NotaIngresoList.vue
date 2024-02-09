@@ -78,7 +78,6 @@ export default {
             { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
             { text: 'N°Doc', value: 'DocumentoNumero' },
             { text: 'Comprobante', value: 'Comprobante' },
-            { text: 'Reg.Sanitario', value: 'RegistroSanitario' },
             { text: 'Estado', value: 'Estado' },
             { text: 'TipoConcepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },

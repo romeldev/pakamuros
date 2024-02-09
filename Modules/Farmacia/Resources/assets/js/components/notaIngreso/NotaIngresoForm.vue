@@ -11,8 +11,7 @@
                 <template v-if="form.MovNumero">
                     <v-col cols="3">
                         <v-text-field label="N° NOTA INGRESO" hide-details="auto" dense outlined readonly
-                            v-model="form.MovNumero" :loading="form.busy"
-                            :error-messages="form.errors.get('MovNumero')">
+                            v-model="form.MovNumero" :loading="form.busy" :error-messages="form.errors.get('MovNumero')">
                         </v-text-field>
                     </v-col>
                     <v-col cols="3">
@@ -282,18 +281,6 @@ export default {
             TipoPrecioNiN: null,
             EsUnaDonacionOestrategico: null
         }),
-        respHeaders: [
-            { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
-            { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
-            { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
-            { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-            { text: "NombreProducto", value: "Nombre", sortable: false },
-            { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
-            { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-            { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
-            { text: "Total", value: "Total", sortable: false, "width": "5rem" },
-            { text: "", value: "actions", sortable: false, "width": "3rem" }
-        ],
         disable: new Form({
             IdAlmacenOrigen: false,
             IdAlmacenDestino: false,
@@ -320,6 +307,28 @@ export default {
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
+        respHeaders() {
+            let headers = [
+                { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
+                { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
+                { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
+                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
+                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
+                { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
+                { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Total", value: "Total", sortable: false, "width": "5rem" },
+                { text: "", value: "actions", sortable: false, "width": "3rem" }
+            ];
+            if (this.action != 'create') {
+                headers = headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
+                //add element in specific index without remove others
+                headers.splice(2, 0, { text: "Lote", value: "Lote", sortable: false, "width": "5rem" });
+                headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" });
+                headers.splice(4, 0, { text: "RegistroSanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
+            }
+            return headers;
+        },
         conceptos() {
             if (!this.form.IdAlmacenDestino) return [];
             let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenDestino);
@@ -380,6 +389,7 @@ export default {
             this.form.Serie = null;
             this.form.Correlativo = null;
             this.form.RazonSocial = null;
+            this.$refs.atencionFieldRef.clear();
             this.form.Detalles = [];
         },
         openForm(action = 'create', data) {
