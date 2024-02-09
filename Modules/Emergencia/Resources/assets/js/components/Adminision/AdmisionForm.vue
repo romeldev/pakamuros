@@ -264,7 +264,7 @@
                                                 <v-text-field dense outlined
                                                     label="Numero"
                                                     v-model="form.NroReferenciaOrigen"
-                                                    hide-details="auto"
+                                                    hide-details="auto"                                                    
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"

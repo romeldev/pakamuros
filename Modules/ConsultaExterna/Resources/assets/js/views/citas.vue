@@ -27,7 +27,7 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
-                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable
+                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable @change="changeProgramacion()"
                         :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
                 </v-col>
@@ -136,6 +136,7 @@ export default {
         programacionesFiltradas(val) {
             if (val.length === 1) {
                 this.form.IdProgramacion = val[0].IdProgramacion
+                this.changeProgramacion()
             }
         }
     },
@@ -222,10 +223,10 @@ export default {
             this.$refs.CitaCupos.clear()
 
         },
-        handleCita() {
+        async handleCita() {
             this.$refs.CitaCupos.clear()
             if (!this.form.IdProgramacion) return;
-            this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
 
         changePeriodo() {
@@ -240,14 +241,14 @@ export default {
             this.form.IdMedico = null
             this.programaciones = []
             this.programacionesByServicio = []
-            this.changeMedico()
+            await this.changeMedico()
             if (!this.form.IdEspecialidad) return;
             await this.getProgramaciones()
             this.programacionesByServicio = this.programaciones
         },
         async changeMedico() {
             this.form.IdServicio = null
-            this.changeConsultorio()
+            await this.changeConsultorio()
             if (!this.form.IdMedico && this.programacionesByServicio.length != 0) {
                 this.programaciones = this.programacionesByServicio;
             }
@@ -258,15 +259,16 @@ export default {
                 this.programaciones = this.programacionesByServicio.filter(x => x.IdMedico == this.form.IdMedico)
             }
         },
-        changeConsultorio() {
+        async changeConsultorio() {
             this.form.IdProgramacion = null
-            this.changeProgramacion();
+            await this.changeProgramacion();
             if (!this.form.IdServicio) return;
         },
-        changeProgramacion() {
+        async changeProgramacion() {
             this.$refs.CitaCupos.clear()
             if (!this.form.IdProgramacion) return;
-            this.handleCita()
+            // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+            await this.handleCita()
         },
 
         async getMetaCita() {
@@ -302,10 +304,10 @@ export default {
                 }
                 const { data } = await this.form.get('/externa/common', { params })
                 this.form.Periodo = data.periodo || this.form.Periodo;
-                await this.$nextTick();
                 this.form.IdMedico = data.IdMedico;
-                await this.$nextTick();
+                await this.changeMedico();
                 this.form.IdProgramacion = data.IdProgramacion;
+                await this.changeProgramacion();
                 this.form.programacion = data.Programacion;
             } catch (error) {
                 console.error(error.message)
