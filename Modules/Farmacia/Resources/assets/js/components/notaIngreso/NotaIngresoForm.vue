@@ -322,7 +322,6 @@ export default {
             ];
             if (this.action != 'create') {
                 headers = headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
-                //add element in specific index without remove others
                 headers.splice(2, 0, { text: "Lote", value: "Lote", sortable: false, "width": "5rem" });
                 headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" });
                 headers.splice(4, 0, { text: "RegistroSanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
