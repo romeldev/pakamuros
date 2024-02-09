@@ -18,6 +18,11 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-text-field label="N°Documento" v-model="form.documentoNumero" hide-details dense
+                            outlined clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -60,6 +65,8 @@ export default {
         form: new Form({
             almacenId: null,
             conceptoId: null,
+            comprobante: null,
+            documentoNumero: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -71,7 +78,6 @@ export default {
             { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
             { text: 'N°Doc', value: 'DocumentoNumero' },
             { text: 'Comprobante', value: 'Comprobante' },
-            { text: 'Reg.Sanitario', value: 'RegistroSanitario' },
             { text: 'Estado', value: 'Estado' },
             { text: 'TipoConcepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },

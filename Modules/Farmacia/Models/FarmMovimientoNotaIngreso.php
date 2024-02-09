@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
+use App\SIGH\Models\Common\Atencion;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 
@@ -33,6 +34,23 @@ class FarmMovimientoNotaIngreso extends ModelSIGH
         'idUsuarioModifica'
     ];
 
+    protected $casts = [
+        'MovNumero' => 'integer',
+        'DocumentoFechaRecepcion' => 'datetime',
+        'OrigenIdTipo' => 'integer',
+        'OrigenNumero' => 'integer',
+        'OrigenFecha' => 'date',
+        'idProveedor' => 'integer',
+        'idTipoCompra' => 'integer',
+        'idTipoProceso' => 'integer',
+        'idPaciente' => 'integer',
+        'idCuentaAtencion' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
+        'idComprobantePago' => 'integer',
+        'FechaModificacion' => 'datetime',
+        'idUsuarioModifica' => 'integer'
+    ];
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class,'idPaciente','IdPaciente');
@@ -50,5 +68,10 @@ class FarmMovimientoNotaIngreso extends ModelSIGH
     public function movimiento()
     {
         return $this->belongsTo(FarmMovimiento::class,['MovNumero','MovTipo'],['MovNumero','MovTipo']);
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class,'idCuentaAtencion','IdCuentaAtencion')->withDefault();
     }
 }

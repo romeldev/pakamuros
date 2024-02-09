@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOneThrough;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\Documento;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
@@ -118,6 +120,10 @@ class FarmMovimiento extends ModelSIGH
 
     public function ordenBien(){
         return $this->belongsTo(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
+    }
+
+    public function documentoView(){
+        return $this->hasOne(MovDocumentoView::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
     public static function storeVentaDirecta($request): FarmMovimiento

@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
@@ -54,6 +55,11 @@ class FarmMovimientoDetalle extends ModelSIGH
     public function insumo()
     {
         return $this->belongsTo(FactCatalogoBienesInsumos::class, 'idProducto', 'IdProducto');
+    }
+
+    public function bien()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
     }
 
     public function tipoSalida()

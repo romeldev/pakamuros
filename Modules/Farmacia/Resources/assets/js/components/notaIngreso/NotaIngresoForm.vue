@@ -8,21 +8,20 @@
         </template>
         <template v-slot:body>
             <v-row dense>
-                <template v-if="form.Numero">
+                <template v-if="form.MovNumero">
                     <v-col cols="3">
-                        <v-text-field label="N° NOTA INGRESO" hide-details="auto" dense outlined disabled
-                            v-model="form.DocumentoNumero" :loading="form.busy"
-                            :error-messages="form.errors.get('DocumentoNumero')">
+                        <v-text-field label="N° NOTA INGRESO" hide-details="auto" dense outlined readonly
+                            v-model="form.MovNumero" :loading="form.busy" :error-messages="form.errors.get('MovNumero')">
                         </v-text-field>
                     </v-col>
                     <v-col cols="3">
-                        <v-text-field label="F.REGISTRO" hide-details="auto" dense outlined disabled
+                        <v-text-field label="F.REGISTRO" hide-details="auto" dense outlined readonly
                             v-model="form.FechaCreacion" :loading="form.busy"
                             :error-messages="form.errors.get('FechaCreacion')">
                         </v-text-field>
                     </v-col>
                     <v-col cols="3">
-                        <v-text-field label="Estado" hide-details="auto" dense outlined disabled v-model="form.Estado"
+                        <v-text-field label="Estado" hide-details="auto" dense outlined readonly v-model="form.Estado"
                             :loading="form.busy" :error-messages="form.errors.get('Estado')">
                         </v-text-field>
                     </v-col>
@@ -30,14 +29,14 @@
                 <v-col cols="4">
                     <v-autocomplete label="FARMACIA DESTINO" hide-details="auto" dense outlined
                         :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.DestinoId" :items="almacenes" :loading="form.busy"
+                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy"
                         :error-messages="form.errors.get('IdAlmacenOrigen')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
                         :items="conceptos" :loading="form.busy" :error-messages="form.errors.get('IdTipoConcepto')"
-                        @change="changeConcepto($event)">
+                        @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -102,14 +101,14 @@
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="N°DOCUMENTO ORIGEN" hide-details="auto" dense outlined
-                                :disabled="disable.DocumentoOrigenNumero" v-model="form.DocumentoNumero"
-                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
+                                :disabled="disable.DocumentoOrigenNumero" v-model="form.DocumentoOrigenNumero"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="F.DOC. ORIGEN" hide-details="auto" dense outlined
-                                :disabled="disable.FechaDocOrigen" v-model="form.FechaCreacion" :loading="form.busy"
-                                type="date" :error-messages="form.errors.get('FechaCreacion')">
+                                :disabled="disable.FechaDocOrigen" v-model="form.FechaDocOrigen" :loading="form.busy"
+                                type="date" :error-messages="form.errors.get('FechaDocOrigen')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
@@ -119,26 +118,26 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="N°PROCESO" hide-details="auto" dense outlined v-model="form.FechaCreacion"
+                            <v-text-field label="N°PROCESO" hide-details="auto" dense outlined v-model="form.NroProceso"
                                 :disabled="disable.NroProceso" :loading="form.busy"
-                                :error-messages="form.errors.get('FechaCreacion')">
+                                :error-messages="form.errors.get('NroProceso')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <fieldset>
                                 <legend>
-                                    <v-btn class="font-custom control-label" :disabled="disable.Forareno" small text
+                                    <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()">
                                         <v-icon>
                                             {{
-                                                form.Forareno ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'
+                                                form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'
                                             }}
                                         </v-icon>
                                         PACIENTE FORÁNEO
                                     </v-btn>
                                 </legend>
                                 <v-row dense>
-                                    <template v-if="form.Forareno">
+                                    <template v-if="form.Foraneo">
                                         <v-col cols="2">
                                             <v-text-field label="SERIE" hide-details="auto" dense outlined
                                                 v-model="form.Serie" :loading="form.busy" v-mask="'XXXX'"
@@ -248,22 +247,31 @@ export default {
         form: new Form({
             MovNumero: null,
             MovTipo: null,
+            FechaCreacion: null,
+            Estado: null,
             IdAlmacenOrigen: null,
             IdAlmacenDestino: null,
+            //
             IdTipoConcepto: null,
             DocumentoId: null,
             DocumentoOrigenId: null,
-            DocumentoNumero: null,
+            TipoCompraId: null,
             Observaciones: null,
-            FechaCreacion: null,
+            //
+            DocumentoNumero: null,
+            DocumentoOrigenNumero: null,
+            TipoProcesoId: null,
             FechaRecepcion: Moment().format('YYYY-MM-DD'),
-            Estado: null,
+            FechaDocOrigen: null,
+            NroProceso: null,
             //RUC
             RUC: null,
             Proveedor: null,
-            Forareno: false,
+            Foraneo: false,
+            IdComprobantePago: null,
             Serie: null,
             Correlativo: null,
+            RazonSocial: null,
             Cuenta: null,
             CuentaInfo: null,
             HC: null,
@@ -273,18 +281,6 @@ export default {
             TipoPrecioNiN: null,
             EsUnaDonacionOestrategico: null
         }),
-        respHeaders: [
-            { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
-            { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
-            { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
-            { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-            { text: "NombreProducto", value: "Nombre", sortable: false },
-            { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
-            { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-            { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
-            { text: "Total", value: "Total", sortable: false, "width": "5rem" },
-            { text: "", value: "actions", sortable: false, "width": "3rem" }
-        ],
         disable: new Form({
             IdAlmacenOrigen: false,
             IdAlmacenDestino: false,
@@ -300,7 +296,7 @@ export default {
             TipoCompraId: true,
             NroProceso: true,
             RUC: true,
-            Forareno: true,
+            Foraneo: true,
             HC: true,
             Cuenta: true,
             Detalles: false,
@@ -311,6 +307,28 @@ export default {
             idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
+        respHeaders() {
+            let headers = [
+                { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
+                { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
+                { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
+                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
+                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
+                { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
+                { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Total", value: "Total", sortable: false, "width": "5rem" },
+                { text: "", value: "actions", sortable: false, "width": "3rem" }
+            ];
+            if (this.action != 'create') {
+                headers = headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
+                //add element in specific index without remove others
+                headers.splice(2, 0, { text: "Lote", value: "Lote", sortable: false, "width": "5rem" });
+                headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" });
+                headers.splice(4, 0, { text: "RegistroSanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
+            }
+            return headers;
+        },
         conceptos() {
             if (!this.form.IdAlmacenDestino) return [];
             let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenDestino);
@@ -371,6 +389,7 @@ export default {
             this.form.Serie = null;
             this.form.Correlativo = null;
             this.form.RazonSocial = null;
+            this.$refs.atencionFieldRef.clear();
             this.form.Detalles = [];
         },
         openForm(action = 'create', data) {
@@ -379,7 +398,7 @@ export default {
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
-                this.find(data.MovNumero, data.MovTipo);
+                this.find(data.MovNumero);
             }
         },
         closeForm() {
@@ -462,10 +481,12 @@ export default {
                 this.form.busy = false;
             }
         },
-        async find(numero, tipo) {
+        async find(numero) {
             this.form.busy = true;
             let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
             this.form.busy = false;
+            this.form.IdTipoConcepto = data.IdTipoConcepto;
+            await this.changeConcepto();
             this.form.fillMatch(data);
         },
         async searchCuenta() {
@@ -521,11 +542,11 @@ export default {
             this.form.IdAlmacenDestino = value;
         },
         changeForaneo() {
-            this.form.Forareno = !this.form.Forareno;
+            this.form.Foraneo = !this.form.Foraneo;
             this.form.RUC = null;
             this.form.Proveedor = null;
         },
-        async changeConcepto(value) {
+        async changeConcepto() {
             if (!this.form.IdTipoConcepto) return;
             let item = this.concepto;
             this.form.DocumentoId = item.DocumentoId;
@@ -556,10 +577,10 @@ export default {
             }
 
             /**ES DEVOLUCION PACIENTE*/
-            this.form.Forareno = false;
-            this.disable.Forareno = true;
+            this.form.Foraneo = false;
+            this.disable.Foraneo = true;
             let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
-            this.disable.Forareno = !NiEsDevolucionPaciente;
+            this.disable.Foraneo = !NiEsDevolucionPaciente;
             this.disable.HC = !NiEsDevolucionPaciente;
             this.disable.Cuenta = !NiEsDevolucionPaciente;
             if (NiEsDevolucionPaciente) {
@@ -567,11 +588,7 @@ export default {
                 this.disable.FechaDocOrigen = true;
                 this.disable.FechaRecepcion = false;
             }
-            if (this.isCentroSalud) {
-                this.getAlmacenesFiltrados(item.NiFiltroAlmacenOrigenCS);
-            } else {
-                this.getAlmacenesFiltrados(item.NiFiltroAlmacenOrigen);
-            }
+            await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
             this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
             if (item.value == 3) {
@@ -588,6 +605,15 @@ export default {
 
             console.log(item);
         },
+
+        async getAlmacenesByConcept() {
+            if (!this.concepto) return;
+            if (this.isCentroSalud) {
+                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigenCS);
+            } else {
+                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigen);
+            }
+        }
     },
 }
 </script>
