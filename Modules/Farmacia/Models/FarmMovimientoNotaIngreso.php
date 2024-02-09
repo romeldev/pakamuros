@@ -33,6 +33,23 @@ class FarmMovimientoNotaIngreso extends ModelSIGH
         'idUsuarioModifica'
     ];
 
+    protected $casts = [
+        'MovNumero' => 'integer',
+        'DocumentoFechaRecepcion' => 'datetime',
+        'OrigenIdTipo' => 'integer',
+        'OrigenNumero' => 'integer',
+        'OrigenFecha' => 'date',
+        'idProveedor' => 'integer',
+        'idTipoCompra' => 'integer',
+        'idTipoProceso' => 'integer',
+        'idPaciente' => 'integer',
+        'idCuentaAtencion' => 'integer',
+        'idFuenteFinanciamiento' => 'integer',
+        'idComprobantePago' => 'integer',
+        'FechaModificacion' => 'datetime',
+        'idUsuarioModifica' => 'integer'
+    ];
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class,'idPaciente','IdPaciente');

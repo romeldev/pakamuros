@@ -182,11 +182,11 @@ class CommonController extends Controller
                 'detalles.bienesFinanciados',
                 'detalles.devoluciones'
             ])
-            ->whereHas('detalles.bienesFinanciados')
-            // ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
-            //     $q->where('idEstadoMovimiento', 1)
-            //         ->where('DocumentoNumero', $DocumentoNumero);
-            // })
+            // ->whereHas('detalles.bienesFinanciados')
+            ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+                $q->where('idEstadoMovimiento', 1)
+                    ->where('DocumentoNumero', $DocumentoNumero);
+            })
             ->whereNull('idCuentaAtencion')
             ->get();
 
