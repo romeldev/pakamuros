@@ -27,7 +27,7 @@ class TriajeAtencionResource extends JsonResource
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,
             'EdadText' => $this->EdadText,
-            'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'ServicioIngreso' => $this->ServicioIngreso->Nombre ?? null,
             'IdFuenteFinanciamiento' => $this->FuenteFinanciamiento->IdFuenteFinanciamiento,
             'FuenteFinanciamiento' => $this->FuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->TipoFinanciamiento->Descripcion,
@@ -74,7 +74,7 @@ class TriajeAtencionResource extends JsonResource
     public function getFiliacion()
     {
         $sisFiliacion = $this->DatosAdicionales->SisFiliacion;
-        
+
         if($sisFiliacion->idSiasis){
             $data = [
                 'IdSiaSis' => $sisFiliacion->idSiasis,
@@ -82,11 +82,11 @@ class TriajeAtencionResource extends JsonResource
                 'CodigoEstab' => $sisFiliacion->CodigoEstab,
                 'Estado' => $sisFiliacion->Estado,
                 'FechaCaducidad' => $sisFiliacion->FechaCaducidad,
-                'DescripcionEstab' => $sisFiliacion->EstablecimientoAdscrito->Nombre,
+                'DescripcionEstab' => $sisFiliacion->EstablecimientoAdscrito->Nombre ?? null,
                 'UbicacionEstab' => implode(' - ', [
-                    $sisFiliacion->DistritoDomicilio->Nombre,
-                    $sisFiliacion->DistritoDomicilio->Provincia->Nombre,
-                    $sisFiliacion->DistritoDomicilio->Provincia->Departamento->Nombre
+                    $sisFiliacion->DistritoDomicilio->Nombre ?? null,
+                    $sisFiliacion->DistritoDomicilio->Provincia->Nombre ?? null,
+                    $sisFiliacion->DistritoDomicilio->Provincia->Departamento->Nombre ?? null
                 ]),
             ];
         }else {
