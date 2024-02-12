@@ -3242,14 +3242,15 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "ID_MovimientodeDocumentosdeEntradaySalida",
     color: ""
-  }
-  /*{
-      icon: "mdi-file-document",
-      title: "Saldos Detallado",
-      to: { name: "farmacia.reporte.saldos.detallado" },
-      clave: "id_saldos",
-      color: "",
-  },*/]
+  }, {
+    icon: "mdi-file-document",
+    title: "Saldos por Almacen Detallado",
+    to: {
+      name: "farmacia.reporte.saldos.detallado"
+    },
+    clave: "id_saldos",
+    color: ""
+  }]
 });
 
 /***/ }),
