@@ -44,7 +44,7 @@ class NotaIngresoController extends Controller
             })
             ->where('MovTipo', 'E')
             ->with([
-                'documentoView',
+                // 'documentoView',
                 'notaIngreso',
                 'estado',
                 'tipoConcepto',

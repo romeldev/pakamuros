@@ -820,7 +820,7 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                    this.$refs.PrintTicket.open(data.data.IdAtencion)
+                    this.$refs.PrintTicket.open(data.data.IdAtencion, 2)
 
                     let formData = data.data
                     formData.FechaIngreso = this.$moment(formData.FechaIngreso).format('YYYY-MM-DD')

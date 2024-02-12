@@ -20,8 +20,11 @@
     </div>
     <hr class="line">
 
-
-    <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>
+    <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>  
+    @if ($cita->EsCitaAdicional===true)
+    <div class="text-center text-bold" style="font-size: 18px;">(Adicional)</div>
+    <br>
+    @endif    
     <div class="text-bold" style="font-size: 20px;">
         Cupo: {{ $cupo }}
 
@@ -35,7 +38,7 @@
     <hr class="line">
 
     <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
-    <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
+    <div class="text-bold" >N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
     <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
     @if ($ordenPago)
         <div>N° Orden Pago: {{ $ordenPago->idOrdenPago }}</div>

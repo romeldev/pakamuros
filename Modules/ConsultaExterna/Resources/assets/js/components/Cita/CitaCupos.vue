@@ -184,16 +184,16 @@ export default {
 
     methods: {
         goTicket(item) {
-            this.$refs.PrintTicket.open(item.IdAtencion)
+            this.$refs.PrintTicket.open(item.IdAtencion, 2)
         },
 
         clickCrud(action, item) {
             this.$refs.AdmisionForm.open({ action: action, item: item })
         },
 
-        goTicket(item) {
-            window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
-        },
+        // goTicket(item) {
+        //     window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
+        // },
 
         openFormCita(cupo) {
 
