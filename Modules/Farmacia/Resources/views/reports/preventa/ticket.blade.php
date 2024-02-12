@@ -37,7 +37,7 @@
             <br>
         @endif
         <span>FECHA MOV:</span>
-        {{ $preventa->FechaCreacion }}
+        {{ $preventa->FechaCreacion->format('Y-m-d'). ' ' . $preventa->HoraCreacion }}
         <br>
     </div>
 
