@@ -59,13 +59,7 @@ class NotaIngresoShowResource extends JsonResource
             // 'TipoPrecioNiN'         => null,
             // 'EsUnaDonacionOestrategico' => null,
             'Total'                 => $this->Total,
-            'CuentaInfo' => !isset($atencion->IdAtencion) ? '' : (implode(' ', [
-                "F.ING:" . $atencion->FechaHoraIngreso->format('Y-m-d H:i'),
-                "(" . $atencion->tipoFinanciamiento->Descripcion . ")",
-                "(" . $atencion->Cuenta->Estado->Descripcion . ")",
-                "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
-                "(" . $ServicioActual->Nombre . ")",
-            ]))
+            'CuentaInfo' => !isset($atencion->IdAtencion) ? '' : $atencion->InfoText
         ];
     }
 }

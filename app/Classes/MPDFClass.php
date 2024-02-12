@@ -247,4 +247,42 @@ class MPDFClass
     {
         return $this->mpdf->writeHTML($html, $mode, $init, $close);
     }
+
+    public static function makeTicket($html, $width = 80, $baseHeight = 80, $dest = 'I')
+    {
+        $height = MPDFClass::calPageHeight($html, $width, $baseHeight);
+        $config = [
+            'format' => [$width, $height],
+            'margin_left' => 3,
+            'margin_right' => 4,
+            'margin_top' => 0,
+            'margin_bottom' => 0,
+        ];
+
+        $mpdf = new MPDFClass($config);
+        $mpdf->loadHTML($html);
+        return $mpdf->mpdf->Output('TICKET.pdf', $dest);
+    }
+
+    private static function calPageHeight($html, $width, $baseHeight)
+    {
+        $config = [
+            'format' => [$width, $baseHeight],
+            'margin_left' => 0,
+            'margin_right' => 0,
+            'margin_top' => 0,
+            'margin_bottom' => 0,
+        ];
+        $mpdf = new MPDFClass($config);
+        $mpdf->loadHTML($html);
+        $pages = $mpdf->mpdf->page;
+        // dd($pages, $baseHeight, $mpdf->mpdf->y);
+        $height = $baseHeight * $pages;
+        if ($pages > 1) {
+            $adding = $mpdf->mpdf->y + 10;
+            $height = ($baseHeight * ($pages - 1)) + $adding;
+        }
+        unset($mpdf);
+        return $height;
+    }
 }

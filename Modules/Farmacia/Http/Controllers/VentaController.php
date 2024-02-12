@@ -2,11 +2,13 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
+use App\Classes\MPDFClass;
 use Modules\Farmacia\Models\FarmMovimientoVenta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\Caja\Models\TipoComprobante;
 use Modules\Farmacia\Http\Requests\VentaDeleteRequest;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
@@ -14,6 +16,7 @@ use Modules\Farmacia\Http\Resources\VentaResource;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Farmacia\Models\SaldoDetallado;
+use Modules\Farmacia\Models\Venta;
 
 class VentaController extends Controller
 {
@@ -88,12 +91,23 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function report($id, $type='80MM'){
-        if (!is_array($ids)) {
-            $ids = explode('-', $ids);
-        }
-        $movimiento = FarmMovimientoVenta::find($ids);
-
+    public function ticket(Venta $venta, $formato='80'){
+        $venta->load([
+            "atencion",
+            "movimiento.origen",
+            "preventa",
+            "paciente",
+            "tipoFinanciamiento",
+            "detalles.bien" => function ($q) use ($venta) {
+                $q->with(['saldos' => function ($q) use ($venta) {
+                    $q->where('cantidad', '>', 0)->where('idAlmacen', $venta->movimiento->idAlmacenOrigen);
+                }]);
+            },
+        ]);
+        $tipoComprobante = TipoComprobante::UseInFarm()->first();
+        // dd($venta->toArray(), $tipoComprobante->toArray());
+        $html = view('farmacia::reports.venta.ticket', compact('venta','tipoComprobante'))->render();
+        return MPDFClass::makeTicket($html,  $formato);
     }
 
 
