@@ -7,8 +7,7 @@
                 <v-icon left>{{ icon }}</v-icon>{{ title }}
                 <v-spacer></v-spacer>
                 <v-btn color="success" class="mr-2" small rounded @click="exportExcel()">
-                    <!--v-icon left>󰈥</v-icon-->
-                    Exportar a Excel
+                    <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
                 </v-btn>
                 <v-btn color="primary" small rounded @click="getData()">
                     <v-icon left>mdi-magnify</v-icon>
@@ -19,53 +18,40 @@
         </v-card-title>
         <v-card-text class="py-1 px-0">
         <v-row class="mt-1">
+            <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
+                            label="Código Producto"
+                            placeholder="Código Producto"
+                            v-model="form.productoCodigo"
+                            :items="productos"
+                            hide-details="auto"
+                            @keyup.enter="getData()"
+                            class="input-prepend"
+                        >
+                </v-text-field>
+            </v-col>
             <v-col class="col-md-5 col-lg-4">
-                <v-autocomplete dense outlined
+                <v-autocomplete dense outlined clearable
                             type="search"
                             label="Producto"
                             placeholder="Producto"
-                            v-model="form.IdProducto"
+                            v-model="form.productoId"
+                            :items="productos"
                             hide-details="auto"
-                            :error="form.errors.has('IdProducto')"
-                            :error-messages="form.errors.get('IdProducto')"
-                            @search="getData()"
+                            @keyup="buscarProducto($event)"
                             class="input-prepend"
+                            prepend-inner-icon="mdi-table-search"
                         >
                 </v-autocomplete>
             </v-col>
             <v-col class="col-md-5 col-lg-4">
                 <v-autocomplete dense clearable outlined type="search"
                         placeholder="Almacen"
-                        v-model="form.apellidos"
+                        v-model="form.almacenId"
                         label="Almacen"
                         :items="meta.almacenOptions"
-                        @search="getData()"
                 ></v-autocomplete>
             </v-col>
-            <!--div class="col-md-3 col-lg-3">
-                <v-text-field dense outlined
-                            type="search"
-                            label="Nombres"
-                            placeholder="Nombres"
-                            v-model="form.nombres"
-                            hide-details="auto"
-                            :error="form.errors.has('nombres')"
-                            :error-messages="form.errors.get('nombres')"
-                            @search="getData()"
-                            class="input-prepend"
-                        >
-                </v-text-field>
-            </div-->
-            <!--v-col class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.fecha_desde" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                    outlined></v-text-field>
-            </v-col>
-            <v-col class="col-md-4 col-lg-2">
-                <v-text-field v-model="form.fecha_hasta" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
-                    outlined></v-text-field>
-            </v-col-->
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
@@ -92,12 +78,11 @@
         loading: false,
         apiReport: "/farmacia/reporte/saldo-detallado",
         headers: [],
-        pacientes: [],
+        productos: [],
         form : new Form({
-            tipoServicio: 'E',
-            hc: null,
-            fecha_desde : Moment().format("YYYY-MM-DD"),
-            fecha_hasta: Moment().format("YYYY-MM-DD"),
+            almacenId: null,
+            productoId: null,
+            productoCodigo: null,
         }),
         meta:{
             'almacenOptions': [],
@@ -110,15 +95,16 @@
         pageOptions: [10, 25, 50, 100],
 
         headers: [
-            
-            { text: "Codigo", value: "Codigo" },
+            //{ text: "IdProducto", value: "IdProducto" },
+            { text: "Código", value: "Codigo" },
             { text: "Producto", value: "Nombre" },
-            { text: "Farmacia", value: "descripcion" },
+            { text: "Almacén", value: "descripcion" },
             { text: "Lote", value: "Lote" },
+            { text: "Fecha Vencimiento", value: "FechaVencimiento" },
+            { text: "Registro Sanitario", value: "RegistroSanitario" },
             { text: "Stock", value: "Cantidad" },
             { text: "Precio", value: "Precio" },
-            { text: "Fecha Vencimiento", value: "FechaVencimiento" },
-            //{ text: " ", value: "actions", width: 100, align: "center" },
+            { text: "Precio Distribución", value: "PrecioDistribucion" }
         ],
     }),
     mounted() {
@@ -133,6 +119,17 @@
                 ...this.form.data(),
             });
             window.open(`/farmacia/reporte/saldo-detallado/excel?${query}`, '_blank')
+        },
+        async buscarProducto(event){
+            const dato = event.target.value.trim()
+            if (dato.length >= 4) {
+                try {
+                const {data} = await axios.get(`/farmacia/reporte/buscar-producto?data=${dato}`);
+                this.productos = data
+            } catch (error) {
+                this.$toast("error", error.message);
+            }
+            }
         },
         async getData(resetPage=true) {
             if(resetPage) this.page = 1
@@ -160,7 +157,6 @@
                 const { data } = await this.form.get("/farmacia/common", { params });
                 this.meta = data;
                 this.loadedMeta = true;
-                console.log(JSON.stringify(this.meta.almacenOptions));
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {

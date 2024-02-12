@@ -148,7 +148,8 @@
 
         headers: [
             
-            { text: "Archivo", value: "paciente.NroHistoriaClinica" },
+            { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
+            { text: "Nro Historia", value: "paciente.NroDocumento" },
             { text: "Paciente", value: "ApellidosNombre" },
             //{ text: "Sexo", value: "Sexo" },
             //{ text: "Edad", value: "Edad" },
@@ -199,13 +200,13 @@
             const dato = event.target.value
             if (dato.length >= 3) {
                 try {
-                const {data} = await axios.post('/emergencia/buscar-paciente',{
-                    data : event.target.value
-                });
-                this.pacientes = data
-            } catch (error) {
-                this.$toast("error", error.message);
-            }
+                    const {data} = await axios.post('/emergencia/buscar-paciente',{
+                        data : event.target.value
+                    });
+                    this.pacientes = data
+                } catch (error) {
+                    this.$toast("error", error.message);
+                }
             }
             
         },
@@ -214,9 +215,6 @@
             let query = QueryString.stringify({
                 ...this.form.data(),
             });
-            /*const {data} = this.form.get("/emergencia/excel",{
-                params: {...this.form.data()}
-            })*/
             window.open(`/emergencia/excel?${query}`, '_blank')
         },
         async getData(resetPage=true) {
@@ -232,7 +230,6 @@
                 this.items = data.data
                 this.totalItems = data.meta.total;        
                 this.pageCount = data.meta.last_page;
-                console.log('data::'+JSON.stringify(data.data));
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -259,24 +256,5 @@
   </script>
   
   <style scoped>
-    .v-input__append-inner .v-input__icon.v-input__icon--append {
-        display: none;
-    }
-    .v-menu__content theme--light menuable__content__active v-autocomplete__content{
-        left: 1474px;
-    }
-    .custom-autocomplete .v-menu__content,
-    .custom-autocomplete .v-autocomplete__content {
-        left: 1474px !important;
-    }
-    .v-menu__content theme--light menuable__content__active v-autocomplete__content{
-        left: 1474px !important;
-    }
-    .centered-autocomplete .v-menu__content {
-        left: auto;
-        right: 0;
-        transform: translateX(-50%);
-    }
-
   </style>
   

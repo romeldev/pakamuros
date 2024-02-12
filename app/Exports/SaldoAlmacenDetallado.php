@@ -26,11 +26,13 @@ class SaldoAlmacenDetallado implements FromCollection,WithEvents
         $rpta[] = collect([
             "codigo"            =>  "CODIGO",
             "producto"          =>  "PRODUCTO",
-            "farmacia"          =>  "FARMACIA",
+            "farmacia"          =>  "ALMACÉN",
             "lote"              =>  "LOTE",
+            "fecha_vencimiento" =>  "FECHA VENCIMIENTO",
+            "registro_sanitario"=>  "REGISTRO SANITARIO",
             "stock"             =>  "STOCK",
             "precio"            =>  "PRECIO",
-            "fecha_vencimiento" =>  "FECHA VENCIMIENTO",
+            
         ]);
 
         foreach ($this->data as $data)
@@ -40,9 +42,11 @@ class SaldoAlmacenDetallado implements FromCollection,WithEvents
                 "producto"          =>  $data->Nombre,
                 "farmacia"          =>  $data->descripcion,
                 "lote"              =>  $data->Lote,
+                "fecha_vencimiento" =>  $data->FechaVencimiento,
+                "registro_sanitario"=>  $data->RegistroSanitario,
                 "stock"             =>  $data->Cantidad,
                 "precio"            =>  $data->Precio,
-                "fecha_vencimiento" =>  $data->FechaVencimiento,
+                
             ]);
         }
         return collect($rpta);
@@ -51,7 +55,7 @@ class SaldoAlmacenDetallado implements FromCollection,WithEvents
     {
         return [
             AfterSheet::class => function (AfterSheet $event) {
-                $event->sheet->getStyle('A2:G2')->applyFromArray([
+                $event->sheet->getStyle('A2:H2')->applyFromArray([
                     'font' => [
                         'bold' => true,
                         'color' => ['rgb' => '212529'],
@@ -72,12 +76,12 @@ class SaldoAlmacenDetallado implements FromCollection,WithEvents
                     ],
                 ]);
                 //$event->sheet->getDelegate()->getColumnDimension('A')->setWidth(5);
-                foreach (range('A', 'G') as $column) {
+                foreach (range('A', 'H') as $column) {
                     $event->sheet->getDelegate()->getColumnDimension($column)->setAutoSize(true);
                 }
                 $event->sheet->getRowDimension(2)->setRowHeight(30);
-                $event->sheet->mergeCells('A1:G1');
-                $event->sheet->getStyle('A1:G1')->applyFromArray([
+                $event->sheet->mergeCells('A1:H1');
+                $event->sheet->getStyle('A1:H1')->applyFromArray([
                     'alignment' => [
                         'horizontal' => \PhpOffice\PhpSpreadsheet\Style\Alignment::HORIZONTAL_CENTER,
                         'vertical' => \PhpOffice\PhpSpreadsheet\Style\Alignment::VERTICAL_CENTER,

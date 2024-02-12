@@ -248,12 +248,13 @@
         },
         async buscarMedico(event){
             const dato = event.target.value
-            if (dato.length >= 3) {
+            if (dato.length >= 4) {
                 try {
                 const {data} = await axios.post('/programacion/buscar-medico',{
                     data : event.target.value
                 });
                 this.medicos = data
+                console.log('data::'+JSON.stringify(data));
             } catch (error) {
                 this.$toast("error", error.message);
             }

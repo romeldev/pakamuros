@@ -74,8 +74,7 @@ class ReporteController extends Controller
             })
             ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '>=', $desdeFecha->format('d-m-Y H:i'))
             ->where( DB::raw("(FechaIngreso + cast(HoraIngreso as time))"), '<=', $hastaFecha->format('d-m-Y H:i'))
-            ->get()
-            ;
+            ->get();
 
         return ReporteAtencionServicioIngreso::collection($data);
     }
@@ -143,16 +142,14 @@ class ReporteController extends Controller
     }
 
     public function hospitalizacionIngreso(Request $request){
-        $data = $this->getRecortsHospitalizacion($request)
-                            ->paginate($request->itemsPerPage);
+        $data = $this->getRecortsHospitalizacion($request)->paginate($request->itemsPerPage);
 
         return AtencionDiagnosticoReportResource::collection($data);
     }
 
     public function getRecortsHospitalizacion($request){
 
-        $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia,IdTipoNumeracion',
-                                //'paciente.tipoNumeracion:IdTipoNumeracion,Descripcion',
+        $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia',
                                 'condicionAlta:IdCondicionAlta,Descripcion',
                                 'tipoEdad:IdTipoEdad,Codigo',
                                 'tipoAlta:IdTipoAlta,Descripcion',
@@ -170,9 +167,9 @@ class ReporteController extends Controller
                                 'atencionDiagnosticosIngreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
                                 'atencionDiagnosticosEgreso:IdAtencion,IdDiagnostico,IdClasificacionDx,IdSubclasificacionDx',
                                 'atencionDiagnosticosEgreso.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10',
-                                'estancias',//:IdEstanciaHospitalaria,IdAtencion,IdServicio,IdDiagnostico',
+                                'estancias',
                                 'estancias.servicio:IdServicio,Nombre',
-                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10'])//: '])
+                                'estancias.diagnostico:IdDiagnostico,Descripcion,CodigoCIE10'])
                     ->where('idEstadoAtencion','!=',0)
                     ->when($request->archivo, function($q,$value){
                         $q->whereHas('paciente', function($q) use($value){
@@ -215,6 +212,8 @@ class ReporteController extends Controller
                         }else $q->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
                         
                     });
+        
+                   // dd($data->toSql());
                     
         return $data;
 

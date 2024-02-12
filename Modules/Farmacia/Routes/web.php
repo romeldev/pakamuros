@@ -12,6 +12,7 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
         Route::get('saldo-detallado','FarmaciaReporteController@reporteSaldoDetallado');
         Route::get('saldo-detallado/excel','FarmaciaReporteController@reporteSaldoDetalladoExcel');
+        Route::get('buscar-producto','FarmaciaReporteController@buscarProducto');
     });
 
     // Peticiones asociadas a reportes

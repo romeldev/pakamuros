@@ -11,9 +11,11 @@ use App\Exports\SaldoAlmacenDettallado;
 use App\Exports\SaldoAlmacenGeneralExport;
 use App\Http\Controllers\Controller;
 use App\Models\Facturacion\Paciente;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\Farmacia\FactCatalogoPaquete;
 use App\Models\Farmacia\IciDiario;
 use App\Models\Farmacia\IciMensual;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -388,23 +390,45 @@ class FarmaciaReporteController extends Controller
         $data = DB::connection("sqlsrv_sigh")->table('farmSaldoDetallado as sd')
                             ->join('FactCatalogoBienesInsumos as cbi', 'cbi.IdProducto','=','sd.idproducto')
                             ->join('farmAlmacen as fa','fa.idAlmacen','=','sd.idAlmacen')
-                            ->select('cbi.Codigo',
+                            ->select('cbi.IdProducto',
+                                    'cbi.Codigo',
                                     'cbi.Nombre',
                                     'sd.Lote',
+                                    DB::raw("STUFF(
+                                        (
+                                            SELECT DISTINCT '; ' + REPLACE(RegistroSanitario, ' ', '')
+                                            FROM farmMovimientoDetalle 
+                                            WHERE idProducto = sd.idProducto 
+                                                AND Lote = sd.Lote
+                                                AND FechaVencimiento = sd.FechaVencimiento
+                                                AND IdTipoSalidaBienInsumo = sd.IdTipoSalidaBienInsumo
+                                                AND MovTipo = 'E'
+                                                AND RegistroSanitario IS NOT NULL 
+                                                AND RegistroSanitario <> 'null'
+                                            FOR XML PATH(''), TYPE
+                                        ).value('.', 'NVARCHAR(MAX)'), 1, 2, '') as RegistroSanitario"),
                                     'fa.descripcion',
                                     DB::raw('CAST(sd.Cantidad AS decimal(10, 2)) as Cantidad'),
-                                    //'sd.Cantidad',
-                                    //DB::raw("FORMAT(sd.Precio, '0.##') as Precio"),
-                                    DB::raw('CAST(sd.Precio AS decimal(10, 2)) as Precio'),
-                                    //DB::raw("FORMAT(sd.Precio, 2) as Precio"),
+                                    DB::raw("REPLACE(FORMAT(sd.Precio, '0.##'), ',', '.') as Precio"),
+                                    DB::raw("REPLACE(FORMAT(cbi.PrecioDistribucion, '0.##'), ',', '.') as PrecioDistribucion"),
                                     DB::raw("CONVERT(date,sd.FechaVencimiento, 23) as FechaVencimiento"))
                             ->where('sd.Cantidad','<>',0)
+                            ->when($request->productoCodigo, function($q, $value){
+                                //$q->where('cbi.Codigo','LIKE',"%$value%");
+                                $q->where('cbi.Codigo',$value);
+                            })
+                            ->when($request->almacenId != null, function($q) use($request){
+                                $q->where('sd.idAlmacen',$request->almacenId);
+                            })
+                            ->when($request->productoId, function($q,$value){
+                                $q->where('sd.idproducto',$value);
+                            })
                             ->orderBy('fa.idAlmacen')
                             ->orderBy('cbi.IdProducto');
         return $data;
     }
 
-    public function reporteSaldoDetallado(Request $request){  
+    public function reporteSaldoDetallado(Request $request){
         return $this->getSaldoDetallado($request)->paginate($request->itemsPerPage);
                         
     }
@@ -412,5 +436,10 @@ class FarmaciaReporteController extends Controller
     public function reporteSaldoDetalladoExcel(Request $request){
        $data = $this->getSaldoDetallado($request)->get();
        return Excel::download(new SaldoAlmacenDetallado ($data), 'reporteFarmacia.xlsx');
+    }
+    public function buscarProducto(Request $request){
+        $dato = $request->data;
+        $data = CatalogoBienInsumo::where('Nombre','LIKE',"%$dato%")->displaySelect();
+        return $data;
     }
 }

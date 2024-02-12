@@ -15,9 +15,9 @@ class AtencionDiagnosticoReportResource extends JsonResource
      */
     public function toArray($request = null)
     {   
-        $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('Y-m-d');
+        $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('d-m-Y');
         $HoraIngreso           = Carbon::parse($this->HoraIngreso)->format('H:i:s');
-        $FechaEgreso           = Carbon::parse($this->FechaIngreso)->format('Y-m-d');
+        $FechaEgreso           = Carbon::parse($this->FechaIngreso)->format('d-m-Y');
         $HoraEgreso            = Carbon::parse($this->HoraEgreso)->format('H:i:s');
         return [
             'IdAtencion'            => $this->IdAtencion,
