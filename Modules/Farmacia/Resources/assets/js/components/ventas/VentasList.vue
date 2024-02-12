@@ -46,7 +46,7 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
-                :filters="form">
+                :filters="form" @dblclick:row="ticket">
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice
                     </v-icon>
@@ -65,6 +65,7 @@
                     </CDataActionsDial>
                 </template>
             </CDataTable>
+            <CPrintTicket ref="PrintTicket" />
         </v-card-text>
     </v-card>
 </template>
@@ -150,7 +151,8 @@ export default {
             });
         },
         ticket(item) {
-            window.open(`${this.apiUrl}/${item.EsPreventa ? item.IdPreVenta : item.MovNumero}/ticket`, '_blank')
+            let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
+            this.$refs.PrintTicket.open(url)
         },
     },
 };

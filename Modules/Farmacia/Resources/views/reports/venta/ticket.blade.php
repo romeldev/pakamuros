@@ -27,6 +27,8 @@
             <span>PACIENTE:</span>
             {{ implode(' ', [$venta->paciente->NroHistoriaClinica, $venta->paciente->FullName]) }}
             <br>
+        @endif
+        @if ($venta->diagnostico)
             <span>DIAGNOSTICO:</span>
             {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
             <br>

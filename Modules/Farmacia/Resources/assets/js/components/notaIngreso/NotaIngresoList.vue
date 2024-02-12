@@ -10,8 +10,8 @@
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
-                        <v-autocomplete label="Concepto" :items="meta.conceptos" v-model="form.conceptoId" hide-details dense
-                            outlined clearable></v-autocomplete>
+                        <v-autocomplete label="Concepto" :items="meta.conceptos" v-model="form.conceptoId" hide-details
+                            dense outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense outlined clearable
@@ -55,6 +55,7 @@
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions" />
                 </template>
             </CDataTable>
+            <CPrintTicket ref="PrintTicket" />
         </v-card-text>
     </v-card>
 </template>
@@ -140,6 +141,10 @@ export default {
                 this.form.busy = false;
             }
         },
+        // ticket(item) {
+        //     let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
+        //     this.$refs.PrintTicket.open(url)
+        // },
     },
 };
 </script>
