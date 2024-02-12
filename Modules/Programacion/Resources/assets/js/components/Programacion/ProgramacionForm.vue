@@ -173,7 +173,7 @@ export default {
       if (!this.loadedMeta) this.getMeta();
       const itemTemp = JSON.parse(JSON.stringify(item));
       this.form.fill(itemTemp);
-      
+      console.log(itemTemp);
       this.dates[0] = this.form.Fecha;
       this.getDataTurnos();
       this.getDataServicios();
@@ -257,6 +257,13 @@ export default {
                 action: this.action,
                 item: this.form.data(),
                 index: this.index,
+              });              
+            } else if (this.action == "reprogramar") {
+              this.$toast("info", "Reprogramación Realizada!");
+              this.$emit("submited", {
+                action: this.action,
+                item: this.form.data(),
+                index: this.index,
               });
             }
             this.closeForm();
@@ -299,7 +306,7 @@ export default {
       this.form.FechaReg = fechaActual;      
       fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
       let fechaEvento = this.$moment(this.date, 'YYYY-MM-DD');
-
+      this.AsignaTiempoPromedio();
       const esmultipo = this.ValidaMultipoHora();
 
       if (this.form.TiempoPromedioAtencion == null || esmultipo) {

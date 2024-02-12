@@ -2,10 +2,13 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
+use App\SIGH\Models\Common\Cita;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
 use Modules\Programacion\Http\Requests\ProgramacionMedicaRequest;
 use Modules\Programacion\Http\Requests\ProgramacionMedicaUpdateRequest;
 use Modules\Programacion\Http\Requests\ReprogramacionMedicaRequest;
@@ -20,28 +23,22 @@ class ProgramacionMedicaController extends Controller
      */
     public function index(Request $request)
     {
-        $query = ProgramacionMedica::query()
-            ->join('Servicios', 'Servicios.IdServicio', '=', 'ProgramacionMedica.IdServicio')
-            ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
-            ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')
-            ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
+        
+        $query = ProgramacionMedica::query()         
             ->with([
                 'Servicios.Especialidades',
                 'Servicios.Especialidades.Ups',
                 'Servicios.Especialidades.DepartamentoHospital'
             ]);
 
-        if ($request->has('IdPeriodo')) {
-            $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
+        if ($request->has('IdPeriodoProgramacion')) {
+            $query->where('IdPeriodoProgramacion', $request->IdPeriodoProgramacion);
         }
 
         if ($request->has('IdEspecialidad')) {
-            $query->where('Especialidades.IdEspecialidad', $request->IdEspecialidad);
+            $query->where('IdEspecialidad', $request->IdEspecialidad);
         }
-        $records = $query->get();
-
-
-
+        $records = $query->select('ProgramacionMedica.*')->get();     
         return ProgramacionMedicaResource::collection($records);
     }
 
@@ -66,7 +63,7 @@ class ProgramacionMedicaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {       
             $fechas = $request->Fechas;
-            $count = count($fechas);
+            $count = count($fechas);           
             for ($i=0; $i<$count;$i++) {
                 $fecha = $fechas[$i];
                 $programacion = (new  ProgramacionMedica())->saveData($request, $fecha);
@@ -134,19 +131,30 @@ class ProgramacionMedicaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {  
                 $fechas = $request->Fechas;               
-                $fecha = $fechas[0];//                
+                $fecha = $fechas[0];//  
+                dd($request->all());
                 $programacionMedica->saveData($request, $fecha); 
-                $programacionMedica=ProgramacionMedica::find($request->IdProgramacion);
-                $programacionMedica->Citas()->update([
-                    'Fecha'=>$fecha,
+                $programacionMedica=ProgramacionMedica::find($request->IdProgramacion);                
+
+                $citas= Cita::where('IdProgramacion',$request->IdProgramacion)->get();
+                
+                foreach ($citas as $cita) {                   
+                    $atencion = $cita->atencion();
+                    if ($atencion) {                       
+                        $atencion->update([
+                            'FechaIngreso' => Carbon::parse($fecha)->format('d-m-Y'),
+                            'HoraIngreso'=>$cita->HoraInicio,
+                            'IdMedicoIngreso'=>$request->IdMedico,
+                            // 
+                        ]);
+                    }
+                } 
+                $programacionMedica->Citas()->update([                    
+                    'Fecha'=>Carbon::parse($fecha)->format('d-m-Y'),
                     'IdMedico'=>$request->IdMedico,
                 ]);
-                // foreach ($programacionMedica->Citas as $cita) {                                     
-                //     $cita->Fecha = $fecha; // Actualiza la fecha de la cita con la nueva fecha de la programación
-                //     $cita->IdMedico=$request->IdMedico;
-                //     $cita->save();
-                // }
-                // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+
+              // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
                 return new ProgramacionMedicaResource($programacionMedica);  
 

@@ -103611,6 +103611,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               if (!_this3.loadedMeta) _this3.getMeta();
               itemTemp = JSON.parse(JSON.stringify(item));
               _this3.form.fill(itemTemp);
+              console.log(itemTemp);
               _this3.dates[0] = _this3.form.Fecha;
               _this3.getDataTurnos();
               _this3.getDataServicios();
@@ -103627,7 +103628,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this3.isReprog = false;
                 }
               }
-            case 17:
+            case 18:
             case "end":
               return _context.stop();
           }
@@ -103711,6 +103712,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   item: _this4.form.data(),
                   index: _this4.index
                 });
+              } else if (_this4.action == "reprogramar") {
+                _this4.$toast("info", "Reprogramación Realizada!");
+                _this4.$emit("submited", {
+                  action: _this4.action,
+                  item: _this4.form.data(),
+                  index: _this4.index
+                });
               }
               _this4.closeForm();
               _context2.next = 45;
@@ -103773,13 +103781,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this5.form.FechaReg = fechaActual;
               fechaActual = _this5.$moment(fechaActual, 'YYYY-MM-DD');
               fechaEvento = _this5.$moment(_this5.date, 'YYYY-MM-DD');
+              _this5.AsignaTiempoPromedio();
               esmultipo = _this5.ValidaMultipoHora();
               if (!(_this5.form.TiempoPromedioAtencion == null || esmultipo)) {
-                _context3.next = 53;
+                _context3.next = 54;
                 break;
               }
               if (!fechaEvento.isSameOrAfter(fechaActual)) {
-                _context3.next = 50;
+                _context3.next = 51;
                 break;
               }
               _this5.form.Fechas = [_this5.date];
@@ -103787,26 +103796,26 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this5.form.IdTipoProgramacion = 1;
               _this5.form.Color = -2147483643;
               _context3.t0 = _this5.form.IdUps;
-              _context3.next = _context3.t0 === 3 ? 14 : _context3.t0 === 21 ? 16 : _context3.t0 === 22 ? 18 : 20;
+              _context3.next = _context3.t0 === 3 ? 15 : _context3.t0 === 21 ? 17 : _context3.t0 === 22 ? 19 : 21;
               break;
-            case 14:
+            case 15:
               _this5.form.IdTipoServicio = 1;
-              return _context3.abrupt("break", 20);
-            case 16:
+              return _context3.abrupt("break", 21);
+            case 17:
               _this5.form.IdTipoServicio = 2;
-              return _context3.abrupt("break", 20);
-            case 18:
+              return _context3.abrupt("break", 21);
+            case 19:
               _this5.form.IdTipoServicio = 3;
-              return _context3.abrupt("break", 20);
-            case 20:
-              _context3.prev = 20;
+              return _context3.abrupt("break", 21);
+            case 21:
+              _context3.prev = 21;
               _this5.saving = true;
               _this5.form.clear();
               method = "PUT";
               url = "/programacion/programacionMedica/".concat(_this5.form.IdProgramacion, "/reprogramar");
-              _context3.next = 27;
+              _context3.next = 28;
               return _this5.form.submit(method, url);
-            case 27:
+            case 28:
               _yield$_this5$form$su = _context3.sent;
               data = _yield$_this5$form$su.data;
               // return
@@ -103819,53 +103828,53 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 });
               }
               _this5.closeForm();
-              _context3.next = 45;
+              _context3.next = 46;
               break;
-            case 33:
-              _context3.prev = 33;
-              _context3.t1 = _context3["catch"](20);
+            case 34:
+              _context3.prev = 34;
+              _context3.t1 = _context3["catch"](21);
               if (!_context3.t1.response) {
-                _context3.next = 45;
+                _context3.next = 46;
                 break;
               }
               _context3.t2 = _context3.t1.response.status;
-              _context3.next = _context3.t2 === 422 ? 39 : 43;
+              _context3.next = _context3.t2 === 422 ? 40 : 44;
               break;
-            case 39:
+            case 40:
               firstErrorKey = Object.keys(_context3.t1.response.data.errors)[0];
               errorMessage = _context3.t1.response.data.errors[firstErrorKey][0];
               _this5.$toast("error", errorMessage);
-              return _context3.abrupt("break", 45);
-            case 43:
+              return _context3.abrupt("break", 46);
+            case 44:
               _this5.$toast("error", _context3.t1.message);
-              return _context3.abrupt("break", 45);
-            case 45:
-              _context3.prev = 45;
+              return _context3.abrupt("break", 46);
+            case 46:
+              _context3.prev = 46;
               _this5.saving = false;
-              return _context3.finish(45);
-            case 48:
-              _context3.next = 51;
+              return _context3.finish(46);
+            case 49:
+              _context3.next = 52;
               break;
-            case 50:
+            case 51:
               _this5.$store.dispatch("SWAL_MESSAGE", {
                 title: "PROGRAMACIÓN",
                 message: "Ya no es posible realizar acciones con la fecha elegida",
                 icon: "warning"
               });
-            case 51:
-              _context3.next = 54;
+            case 52:
+              _context3.next = 55;
               break;
-            case 53:
+            case 54:
               _this5.$store.dispatch("SWAL_MESSAGE", {
                 title: "PROGRAMACIÓN",
                 message: "Los tiempos asignados no son multiplos o divisores de 60",
                 icon: "warning"
               });
-            case 54:
+            case 55:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[20, 33, 45, 48]]);
+        }, _callee3, null, [[21, 34, 46, 49]]);
       }))();
     },
     AsignaHoras: function AsignaHoras() {
@@ -205635,6 +205644,14 @@ var render = function render() {
             }
           }
         }, [_c("v-list-item-title", [_vm._v("Editar")])], 1), _vm._v(" "), _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("reprogramar", item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "text--lighten-2"
+        }, [_vm._v("Reprogramar")])], 1), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item);
