@@ -39,7 +39,7 @@ class PreventaController extends Controller
         return response()->json(new PreventaResource($preventa));
     }
 
-    public function ticket(FarmPreVenta $preventa, $formato = '80')
+    public function ticket(FarmPreVenta $preventa)
     {
         $preventa->load([
             "almacen",
@@ -50,7 +50,7 @@ class PreventaController extends Controller
             "detalles.bien",
         ]);
         $html = view('farmacia::reports.preventa.ticket', compact('preventa'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        return MPDFClass::makeTicket($html,  70);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

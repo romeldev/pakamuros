@@ -91,7 +91,7 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(Venta $venta, $formato = '80')
+    public function ticket(Venta $venta, $formato = '70')
     {
         $venta->load([
             "atencion",

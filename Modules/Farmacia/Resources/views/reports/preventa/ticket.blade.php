@@ -9,7 +9,7 @@
     <table width="100%">
         <tr>
             <td class="text-center">
-                <strong class="font-size-12">
+                <strong class="font-size-15">
                     PREVENTA N°:{{ $preventa->idPreventa }}F</strong> <br>
             </td>
         </tr>

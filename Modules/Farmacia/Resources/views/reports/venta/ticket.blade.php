@@ -9,7 +9,7 @@
     <table width="100%">
         <tr>
             <td class="text-center">
-                <strong class="font-size-12">{{ $tipoComprobante->Descripcion }}:
+                <strong class="font-size-15">{{ $tipoComprobante->Descripcion }}:
                     {{ $venta->movimiento->DocumentoNumero }}</strong> <br>
             </td>
         </tr>

@@ -248,7 +248,7 @@ class MPDFClass
         return $this->mpdf->writeHTML($html, $mode, $init, $close);
     }
 
-    public static function makeTicket($html, $width = 80, $baseHeight = 80, $dest = 'I')
+    public static function makeTicket($html, $width = 80, $baseHeight = 80, $ml = 0, $mr = 0, $dest = 'I')
     {
         $height = MPDFClass::calPageHeight($html, $width, $baseHeight);
         $config = [
