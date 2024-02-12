@@ -15,7 +15,7 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense outlined clearable
-                            @keydown.enter="getData()">
+                            @keydown.enter="getData()" placeholder="B001-000000">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -85,7 +85,7 @@ export default {
             { text: 'Destino', value: 'AlmacenDestino' },
             { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
             { text: 'N°Doc', value: 'DocumentoNumero' },
-            { text: 'Comprobante', value: 'Comprobante' },
+            // { text: 'Comprobante', value: 'Comprobante' },
             { text: 'Estado', value: 'Estado' },
             { text: 'TipoConcepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },
