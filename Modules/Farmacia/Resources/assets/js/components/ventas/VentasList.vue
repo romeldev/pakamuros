@@ -48,7 +48,8 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
                 :filters="form">
                 <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice </v-icon>
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice
+                    </v-icon>
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
@@ -149,8 +150,7 @@ export default {
             });
         },
         ticket(item) {
-            console.log(item);
-            window.open(`${this.apiUrl}/${item.MovNumero}/ticket`, '_blank')
+            window.open(`${this.apiUrl}/${item.EsPreventa ? item.IdPreVenta : item.MovNumero}/ticket`, '_blank')
         },
     },
 };

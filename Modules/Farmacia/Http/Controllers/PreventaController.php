@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
@@ -36,6 +37,20 @@ class PreventaController extends Controller
         ]);
 
         return response()->json(new PreventaResource($preventa));
+    }
+
+    public function ticket(FarmPreVenta $preventa, $formato = '80')
+    {
+        $preventa->load([
+            "almacen",
+            "paciente",
+            "vendedor",
+            "estado",
+            "tipoFinanciamiento",
+            "detalles.bien",
+        ]);
+        $html = view('farmacia::reports.preventa.ticket', compact('preventa'))->render();
+        return MPDFClass::makeTicket($html,  $formato);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

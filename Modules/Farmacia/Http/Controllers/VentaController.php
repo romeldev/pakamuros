@@ -22,7 +22,7 @@ class VentaController extends Controller
 {
     public function __construct()
     {
-        $this->middleware('farm.input.request:venta,api', ['only' => ['store','destroy']]);
+        $this->middleware('farm.input.request:venta,api', ['only' => ['store', 'destroy']]);
     }
 
     public function index(Request $request)
@@ -59,9 +59,9 @@ class VentaController extends Controller
         $tipoVenta = $request->TipoVenta;
         DB::connection('sigh')->beginTransaction();
         try {
-            if ($tipoVenta === 'P'){
+            if ($tipoVenta === 'P') {
                 $preventa = FarmPreVenta::storePreVenta($request);
-            }else{
+            } else {
                 $mov = FarmMovimiento::storeVentaDirecta($request);
             }
             DB::connection('sigh')->commit();
@@ -91,21 +91,17 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(Venta $venta, $formato='80'){
+    public function ticket(Venta $venta, $formato = '80')
+    {
         $venta->load([
             "atencion",
             "movimiento.origen",
-            "preventa",
             "paciente",
             "tipoFinanciamiento",
-            "detalles.bien" => function ($q) use ($venta) {
-                $q->with(['saldos' => function ($q) use ($venta) {
-                    $q->where('cantidad', '>', 0)->where('idAlmacen', $venta->movimiento->idAlmacenOrigen);
-                }]);
-            },
+            "detalles.bien",
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
-        $html = view('farmacia::reports.venta.ticket', compact('venta','tipoComprobante'))->render();
+        $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
     }
 

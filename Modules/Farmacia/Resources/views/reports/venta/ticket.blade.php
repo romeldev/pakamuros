@@ -18,12 +18,17 @@
         <span>ALM.ORIGEN:</span>
         {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . $venta->movimiento->origen->descripcion }}
         <br>
-        <span>PREVENTA:</span>
-        {{ $venta->idPreVenta }}
-        <br>
+        @if ($venta->idPreVenta > 0)
+            <span>PREVENTA:</span>
+            {{ $venta->idPreVenta }}
+            <br>
+        @endif
         @if ($venta->paciente)
             <span>PACIENTE:</span>
             {{ implode(' ', [$venta->paciente->NroHistoriaClinica, $venta->paciente->FullName]) }}
+            <br>
+            <span>DIAGNOSTICO:</span>
+            {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
             <br>
         @endif
         <span>VENDEDOR:</span>
