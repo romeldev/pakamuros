@@ -18,17 +18,13 @@
         </v-card-title>
         <v-card-text class="py-1 px-0">
         <v-row class="mt-1">
-            <v-col class="col-md-2 col-lg-2">
-                <v-text-field dense outlined clearable
-                            label="Código Producto"
-                            placeholder="Código Producto"
-                            v-model="form.productoCodigo"
-                            :items="productos"
-                            hide-details="auto"
-                            @keyup.enter="getData()"
-                            class="input-prepend"
-                        >
-                </v-text-field>
+            <v-col class="col-md-3 col-lg-3">
+                <v-autocomplete dense clearable outlined type="search"
+                        placeholder="Almacen"
+                        v-model="form.almacenId"
+                        label="Almacen"
+                        :items="meta.almacenOptions"
+                ></v-autocomplete>
             </v-col>
             <v-col class="col-md-5 col-lg-4">
                 <v-autocomplete dense outlined clearable
@@ -44,14 +40,30 @@
                         >
                 </v-autocomplete>
             </v-col>
-            <v-col class="col-md-5 col-lg-4">
-                <v-autocomplete dense clearable outlined type="search"
-                        placeholder="Almacen"
-                        v-model="form.almacenId"
-                        label="Almacen"
-                        :items="meta.almacenOptions"
-                ></v-autocomplete>
+            <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
+                            label="Código Producto"
+                            placeholder="Código Producto"
+                            v-model="form.productoCodigo"
+                            hide-details="auto"
+                            @keyup.enter="getData()"
+                            class="input-prepend"
+                        >
+                </v-text-field>
             </v-col>
+            <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
+                            label="Lote"
+                            placeholder="Lote"
+                            v-model="form.lote"
+                            hide-details="auto"
+                            @keyup.enter="getData()"
+                            class="input-prepend"
+                        >
+                </v-text-field>
+            </v-col>
+            
+            
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
@@ -83,6 +95,7 @@
             almacenId: null,
             productoId: null,
             productoCodigo: null,
+            lote: null,
         }),
         meta:{
             'almacenOptions': [],

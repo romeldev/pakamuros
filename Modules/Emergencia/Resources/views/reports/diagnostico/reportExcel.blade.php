@@ -94,8 +94,8 @@
                     <td>{{ $atencion->fuenteFinanciamiento->Descripcion }}</td>
                     <td>{{ Carbon::parse($atencion->FechaIngreso)->format('d-m-Y') }}</td>
                     <td>{{ Carbon::parse($atencion->HoraIngreso)->format('H:i:s') }}</td>
-                    <td>{{ Carbon::parse($atencion->FechaEgreso)->format('d-m-Y') }}</td>
-                    <td>{{ Carbon::parse($atencion->HoraEgreso)->format('H:i:s') }}</td>
+                    <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->FechaEgreso)->format('d-m-Y') : '' }}</td>
+                    <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->HoraEgreso)->format('H:i:s') : '' }}</td>
                     <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
                     <td>{{ $atencion->servicioIngreso->Nombre }}</td>
                     <td>{{ $atencion->servicioEgreso->Nombre }}</td>

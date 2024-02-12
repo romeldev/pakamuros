@@ -416,6 +416,9 @@ class FarmaciaReporteController extends Controller
                             ->when($request->productoCodigo, function($q, $value){
                                 $q->where('cbi.Codigo',$value);
                             })
+                            ->when($request->lote, function($q, $value){
+                                $q->where('sd.Lote',$value);
+                            })
                             ->when($request->almacenId != null, function($q) use($request){
                                 $q->where('sd.idAlmacen',$request->almacenId);
                             })
