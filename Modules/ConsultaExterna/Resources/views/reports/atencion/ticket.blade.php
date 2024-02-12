@@ -35,7 +35,7 @@
     <hr class="line">
 
     <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
-    <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
+    <div class="text-bold" >N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
     <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
     @if ($ordenPago)
         <div>N° Orden Pago: {{ $ordenPago->idOrdenPago }}</div>
