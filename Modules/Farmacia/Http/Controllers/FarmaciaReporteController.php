@@ -411,10 +411,9 @@ class FarmaciaReporteController extends Controller
                                     DB::raw('CAST(sd.Cantidad AS decimal(10, 2)) as Cantidad'),
                                     DB::raw("REPLACE(FORMAT(sd.Precio, '0.##'), ',', '.') as Precio"),
                                     DB::raw("REPLACE(FORMAT(cbi.PrecioDistribucion, '0.##'), ',', '.') as PrecioDistribucion"),
-                                    DB::raw("CONVERT(date,sd.FechaVencimiento, 23) as FechaVencimiento"))
+                                    DB::raw("CONVERT(varchar,sd.FechaVencimiento, 105) as FechaVencimiento"))
                             ->where('sd.Cantidad','<>',0)
                             ->when($request->productoCodigo, function($q, $value){
-                                //$q->where('cbi.Codigo','LIKE',"%$value%");
                                 $q->where('cbi.Codigo',$value);
                             })
                             ->when($request->almacenId != null, function($q) use($request){
