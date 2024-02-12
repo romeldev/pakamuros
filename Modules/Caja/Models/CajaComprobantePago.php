@@ -2,6 +2,7 @@
 
 namespace Modules\Caja\Models;
 
+use App\Classes\MPDFClass;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\ModelSIGH;
@@ -293,33 +294,9 @@ class CajaComprobantePago extends ModelSIGH
     {
         /*boost the memory limit if it's low */
         ini_set('memory_limit', '256M');
-        $init_height = 200;
-        $config = [
-            'format' => [$format, $init_height],
-            'margin_left' => 3,
-            'margin_right' => 4,
-            'margin_top' => 0,
-            'margin_bottom' => 0,
-        ];
-        if ($height) {
-            $config['format'] = [$format, $height];
-            $pdf = mpdfclass($config);
-        } else {
-            $pdf = mpdfclass($config);
-        }
-        /*retrieve data from model or just static date*/
         $data['document'] = $this;
-        $pdf->loadView("caja::pdf.ticket", $data);
-        $pageTotal = optional($pdf->getMpdf())->page;
-        /*change height of page*/
-        if ($pageTotal > 1) {
-            if ($height) {
-                $init_height = $height;
-            }
-            $new_height = ($init_height * ($pageTotal - 1))  + optional($pdf->getMpdf())->y;
-            $this->getTicket($format, $new_height);
-        }
-        return $pdf->stream('COMPROBANTE DE PAGO.pdf');
+        $html = view("caja::pdf.ticket", $data)->render();
+        return MPDFClass::makeTicket($html, $format) ;
     }
 
     public function detallesPorServicios()

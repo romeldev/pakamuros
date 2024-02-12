@@ -34,9 +34,9 @@ class VentaInput
         }
         $inputs['Parametros'] = Parametros::getValues([
             220,
-            225,
-            226,
-            227,
+            225, // IdCaja (Id en CajaCaja para emisión de TICKETS en VENTA-DIRECTA (sis/soat/convenios/creditos....))
+            226, // IdTipoComprobante (Id en CajaTiposComprobante para emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))
+            227, // IdTipoDocumento (Id en FarmTipoDocumentos emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))
             245,
             247, //MAX_ITEM_TICKET (número maximo de lineas en un TICKET  (Algun tipo se Seguro en Farmacia))
             249, //TIPO_VENTA (S<-- Habilita Tipo Venta: Exoneraciones, Defensa Nacional, credito personal)

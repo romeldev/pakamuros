@@ -48,14 +48,20 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
                 :filters="form">
                 <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice </v-icon>
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
-                        :hiddeDelete="!item.CanDelete" :permissions="permissions"/>
+                        :hiddeDelete="!item.CanDelete" :permissions="permissions">
+                        <template #body.preprend>
+                            <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
+                                <v-icon>mdi-file-document </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
                 </template>
             </CDataTable>
         </v-card-text>
@@ -141,6 +147,10 @@ export default {
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
+        },
+        ticket(item) {
+            console.log(item);
+            window.open(`${this.apiUrl}/${item.MovNumero}/ticket`, '_blank')
         },
     },
 };
