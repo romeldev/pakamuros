@@ -279,9 +279,9 @@ class MPDFClass
         // dd($pages, $baseHeight, $mpdf->mpdf->y);
         $height = $baseHeight * $pages;
         if ($pages > 1) {
-            // $adding = $mpdf->mpdf->y + 5;
-            // $height = ($baseHeight * ($pages - 1)) + $adding;
-            $height = ($baseHeight * $pages);
+            // $height = ($baseHeight * $pages);
+            $adding = $mpdf->mpdf->y + 10;
+            $height = ($baseHeight * ($pages - 1)) + $adding;
         }
         unset($mpdf);
         return $height;
