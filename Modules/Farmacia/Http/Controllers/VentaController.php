@@ -105,7 +105,6 @@ class VentaController extends Controller
             },
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
-        // dd($venta->toArray(), $tipoComprobante->toArray());
         $html = view('farmacia::reports.venta.ticket', compact('venta','tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
     }

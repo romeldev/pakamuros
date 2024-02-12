@@ -9,8 +9,8 @@
     <table width="100%">
         <tr>
             <td class="text-center">
-                <span class="font-size-10">{{ $tipoComprobante->Descripcion }}</span> <br>
-                <strong class="font-size-12">{{ $venta->movimiento->DocumentoNumero }}</strong> <br>
+                <strong class="font-size-12">{{ $tipoComprobante->Descripcion }}:
+                    {{ $venta->movimiento->DocumentoNumero }}</strong> <br>
             </td>
         </tr>
     </table>
@@ -73,35 +73,11 @@
                 </td>
             </tr>
         </tbody>
-        {{-- <tbody>
-            <tr>
-                <td colspan="3" class="text-right border-top pr-2">SUBTOTAL</td>
-                <td class="text-left border-top">{{ $resource->SubTotal }}</td>
-            </tr>
-            <tr>
-                <td colspan="3" class="text-right pr-2">IGV</td>
-                <td class="text-left">{{ $resource->IGV }}</td>
-            </tr>
-            <tr>
-                <td colspan="3" class="text-right pr-2">Adelantos</td>
-                <td class="text-left">{{ $resource->Adelantos }}</td>
-            </tr>
-            <tr>
-                <td colspan="3" class="text-right border-bottom pr-2">Exoneraciones</td>
-                <td class="text-left border-bottom">{{ $resource->Exoneraciones }}</td>
-            </tr>
-            <tr>
-                <td colspan="3" class="text-right pr-2">TOTAL</td>
-                <td class="text-left">S/ {{ $resource->Total }}</td>
-            </tr>
-        </tbody>
-        <tbody>
-            <tr>
-                <td colspan="4" class="text-center border-top">SON:
-                    {{ formatMoneyToLetter(sunatMoney($resource->Total)) }} SOLES</td>
-            </tr>
-        </tbody> --}}
     </table>
+    <div class="mt-5">
+        IMPRESO:
+        {{ getUserAuth()->ApellidosNombres ?? '' }}
+    </div>
 </body>
 <style>
     .style-detalles {
