@@ -2,8 +2,6 @@
 
 namespace Modules\General\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\General\Models\TransactionDB;
@@ -11,7 +9,7 @@ use Modules\General\Models\TransactionDB;
 class TransactionController extends Controller
 {
     public function index(){
-        return TransactionDB::all();
+        return TransactionDB::orderBy('TransactionBeginTime', 'desc')->orderBy('IdSession')->orderBy('IdTransaction')->get();
     }
 
     public function destroy($id){

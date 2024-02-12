@@ -48,6 +48,7 @@ class Cita extends ModelSIGH {
 
     public function getCupoAttribute()
     {
+        // dd('aki');
         $cupos = $this->Programacion->Cupos;
         $index = 0;
         foreach($cupos as $key => $cupo)

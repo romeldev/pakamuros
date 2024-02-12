@@ -42,7 +42,8 @@ class Empleado extends ModelSIGH {
     ];
 
     protected $casts = [
-        'idTipoDocumento' => 'integer'
+        'idTipoDocumento' => 'integer',
+        'FechaNacimiento' => 'date',
     ];
 
 

@@ -63,4 +63,9 @@ class Medico extends ModelSIGH {
     {
         return $this->belongsTo(CatalogoEspecialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
+
+    public function colegio()
+    {
+        return $this->belongsTo(HisColegio::class, 'idColegioHIS', 'IdColegio')->withDefault();
+    }
 }

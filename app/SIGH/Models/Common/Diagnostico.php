@@ -37,6 +37,7 @@ class Diagnostico extends ModelSIGH {
         'CodigoSis',
         'Validado',
         'ValidadoEdad',
+        'CodigoSinPto',
     ];
 
     protected $casts = [

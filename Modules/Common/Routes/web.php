@@ -104,6 +104,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/facturacion','SistemaController@updateFacturacion');
     Route::put('/sistema/soasis','SistemaController@updateSoasis');
     Route::put('/sistema/reniec','SistemaController@updateReniec');
+    Route::put('/sistema/refcon','SistemaController@updateRefcon');
 
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');

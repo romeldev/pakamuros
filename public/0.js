@@ -1045,21 +1045,13 @@ var render = function render() {
       color: "#3FB27F",
       outlined: ""
     }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(" mdi-vuejs")]), _vm._v("\n            Dev\n        ")], 1) : _vm._e(), _vm._v(" "), (_vm.LaravelEnv === "local" ? true : false) ? _c("v-chip", {
+  }, [_c("v-icon", [_vm._v(" mdi-vuejs")])], 1) : _vm._e(), _vm._v(" "), (_vm.LaravelEnv === "local" ? true : false) ? _c("v-chip", {
     staticClass: "ma-2",
     attrs: {
       color: "#FF2D20",
       outlined: ""
     }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(" mdi-laravel")]), _vm._v("\n            Dev\n        ")], 1) : _vm._e(), _vm._v(" "), _c("ConsultaFiliacionSis", {
+  }, [_c("v-icon", [_vm._v(" mdi-laravel")])], 1) : _vm._e(), _vm._v(" "), _c("ConsultaFiliacionSis", {
     ref: "ConsultaFiliacion",
     attrs: {
       "show-open-btn": false,
@@ -1072,7 +1064,8 @@ var render = function render() {
   }, [_c("v-avatar", {
     attrs: {
       color: "#00609A",
-      size: "38"
+      size: "38",
+      title: "Buscar Filiación"
     },
     on: {
       click: function click($event) {
@@ -1081,7 +1074,26 @@ var render = function render() {
     }
   }, [_c("span", {
     staticClass: "white--text"
-  }, [_c("b", [_vm._v("SIS")])])])], 1), _vm._v(" "), _c("v-btn", {
+  }, [_c("b", [_vm._v("SIS")])])])], 1), _vm._v(" "), _c("ConsultaReferencia", {
+    ref: "ConsultaReferencia"
+  }), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: ""
+    }
+  }, [_c("v-avatar", {
+    attrs: {
+      color: "#339DBF",
+      size: "38",
+      title: "Buscar Referencia"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.$refs.ConsultaReferencia.open();
+      }
+    }
+  }, [_c("span", {
+    staticClass: "white--text"
+  }, [_c("b", [_vm._v("RC")])])])], 1), _vm._v(" "), _c("v-btn", {
     attrs: {
       fab: "",
       dark: "",
@@ -1818,6 +1830,7 @@ var groupsLeft = dataset;
 var map = {
 	"./01consultaExterna.js": "./resources/js/config/groups/modules/01consultaExterna.js",
 	"./02emergencia.js": "./resources/js/config/groups/modules/02emergencia.js",
+	"./031Refcon.js": "./resources/js/config/groups/modules/031Refcon.js",
 	"./03hospitalizacion.js": "./resources/js/config/groups/modules/03hospitalizacion.js",
 	"./04centroQuirurgico.js": "./resources/js/config/groups/modules/04centroQuirurgico.js",
 	"./05laboratorio.js": "./resources/js/config/groups/modules/05laboratorio.js",
@@ -1963,6 +1976,38 @@ __webpack_require__.r(__webpack_exports__);
   //     clave: "RecetasE",
   // },
   ]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/groups/modules/031Refcon.js":
+/*!*********************************************************!*\
+  !*** ./resources/js/config/groups/modules/031Refcon.js ***!
+  \*********************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-alpha-r-circle",
+  clave: "RC",
+  title: "Refcon",
+  items: [{
+    icon: "mdi-cloud-arrow-up",
+    title: "Referencias",
+    to: {
+      name: "refcon.referencias"
+    },
+    clave: "Referencias"
+  }, {
+    icon: "mdi-cloud-arrow-down",
+    title: "Contrareferencias",
+    to: {
+      name: "refcon.contrareferencias"
+    },
+    clave: "Contrareferencias"
+  }]
 });
 
 /***/ }),

@@ -2,6 +2,7 @@
 
 namespace App;
 
+use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Database\Eloquent\Model;
 use Modules\Common\Models\Parametro;
 
@@ -9,6 +10,8 @@ class System extends Model
 {
     public static function config()
     {
+        $estab = Establecimiento::where('Codigo', Parametro::findKey('DATOS_GENERALES.CODIGO'))->first();
+
         return [
             'AppName' => config('app.name'),
             'AppVersion' => config('app.version'),
@@ -16,8 +19,8 @@ class System extends Model
             'Author' => 'developer',
             'PrinterPulling' => config('printserver.polling'),
             'EmerImprimeFua' => Parametro::findKey('SIS.EMER_IMPRIME_FUA')=='S',
-            'CodigoEstablecimiento' => Parametro::findKey('DATOS_GENERALES.CODIGO'),
-
+            'IdEstablecimiento' => $estab? $estab->IdEstablecimiento: null,
+            'CodigoEstablecimiento' => $estab? $estab->Codigo: null,
             'AtencionCeFechaExacta' => Parametro::findKey('CE_ATENCION.FECHA_EXACTA'),
         ];
     }

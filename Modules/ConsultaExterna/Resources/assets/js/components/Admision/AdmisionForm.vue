@@ -311,6 +311,7 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Numero"
+                                                    placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
@@ -704,6 +705,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.historial = []
         },
 
 

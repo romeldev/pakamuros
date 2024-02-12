@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(t,n,e){"use strict";e.r(n);var a={mounted:function(){this.$nextTick((function(){}))}},s=e("KHd+"),c=Object(s.a)(a,(function(){var t=this,n=t._self._c;return n("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"400",flat:""}},[n("v-card-text",{staticClass:"text-center"},[n("v-btn",{staticClass:"info",on:{click:function(n){return t.$refs.ConsultaReferencia.open()}}},[t._v("Consultar Referencia")])],1),t._v(" "),n("ConsultaReferencia",{ref:"ConsultaReferencia"})],1)}),[],!1,null,null,null);n.default=c.exports}}]);
+>>>>>>> 0547cc3922120269ee18e9e8d169f9cd77cf353b

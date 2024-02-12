@@ -781,6 +781,24 @@ class Atencion extends ModelSIGH
         return null;
     }
 
+    public function getEdadTextDetailAttribute()
+    {
+        $fechaNacimiento = $this->Paciente->FechaNacimiento;
+        $fechaIngreso = $this->FechaIngreso;
+        $edad = $fechaNacimiento->diff($fechaIngreso);
+        $edadText = '';
+        if ($edad->y > 0) {
+            $edadText .= $edad->y . ' Año(s) ';
+        }
+        if ($edad->m > 0) {
+            $edadText .= $edad->m . ' Mes(es) ';
+        }
+        if ($edad->d > 0) {
+            $edadText .= $edad->d . ' día(s) ';
+        }
+        return $edadText;
+    }
+
     public function getFechaHoraEgresoAdministrativoAttribute()
     {
         if ($this->FechaEgresoAdministrativo) {

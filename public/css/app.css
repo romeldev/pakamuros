@@ -47172,6 +47172,7 @@ button.toast-close-button {
 var map = {
 	"./01consultaExterna.js": "./resources/js/config/groups/modules/01consultaExterna.js",
 	"./02emergencia.js": "./resources/js/config/groups/modules/02emergencia.js",
+	"./031Refcon.js": "./resources/js/config/groups/modules/031Refcon.js",
 	"./03hospitalizacion.js": "./resources/js/config/groups/modules/03hospitalizacion.js",
 	"./04centroQuirurgico.js": "./resources/js/config/groups/modules/04centroQuirurgico.js",
 	"./05laboratorio.js": "./resources/js/config/groups/modules/05laboratorio.js",
