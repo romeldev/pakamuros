@@ -134,4 +134,32 @@ class AtencionCe extends ModelEXT {
     {
         return $this->delete();
     }
+
+    public function getAnamnesisAttribute() {
+        $motivo = (array) $this->CitaMotivoJson;
+
+        $value = "";
+        if(trim($motivo['MotivoConsulta']?? null)!==""){
+            $value .= "MOTIVO DE CONSULTA: ".trim($motivo['MotivoConsulta']).".\n";
+        }
+        if(trim($motivo['TiempoEnfermedad']?? null)!==""){
+            $value .= "TEMPO DE ENFEMEDAD: ".trim($motivo['TiempoEnfermedad']).".\n";
+        }
+        if(trim($motivo['Relato']?? null)!==""){
+            $value .= "RELATO: ".trim($motivo['Relato']).'.';
+        }
+        return trim($value);
+    }
+
+    public function getExamenFisicoAttribute() {
+        $data = (array) $this->CitaExamenClinicoJson;
+        $value = "";
+        foreach(array_keys($data) as $key)
+        {
+            if(trim($data[$key])!==""){
+                $value .= $key.": ".trim($data[$key]).".\n";
+            }
+        }
+        return trim($value);
+    }
 }

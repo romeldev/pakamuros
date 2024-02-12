@@ -4,22 +4,29 @@ namespace App\Http\Controllers;
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
+use App\Services\Reniec;
+use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
+use Modules\Common\Models\Empleado;
+use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
-use Modules\Programacion\Models\ProgramacionMedica as ModelsProgramacionMedica;
 use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        
+        $referencia = Referencia::find(14);
+
+
+        return response()->json($referencia->trama);
+
     }
 
     public function migrarUps()

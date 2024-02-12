@@ -17,7 +17,7 @@ class InsertEstadosFuaTable extends Migration
         DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.EstadoFua::tableName().' ON');
         EstadoFua::insert([
             'IdEstado' => 6,
-            'Descripcion' => 'Pediente',
+            'Descripcion' => 'Pendiente',
             'Color' => '#BA68C8',
         ]);
         DB::connection('sispro')->unprepared('SET IDENTITY_INSERT '.EstadoFua::tableName().' OFF');

@@ -127,12 +127,13 @@ export default {
             localStorage.setItem('cita.IdPrinterTicket', this.form.IdPrinterTicket)
         },
 
-        open(IdAtencion) {
+        open(IdAtencion, copies = 1) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
 
             this.form.Reportes[0].url = `${window.location.protocol}//${window.location.host}/externa/atenciones/${IdAtencion}/ticket?user=${this.$user().IdEmpleado}`
+            this.form.Reportes[0].copies = copies
             if(localStorage.getItem('cita.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
             }

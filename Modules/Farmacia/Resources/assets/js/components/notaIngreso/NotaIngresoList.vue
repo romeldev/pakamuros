@@ -2,19 +2,30 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
-                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')" @click:create="$emit('click:crud')">
+                @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
+                @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
-                        <v-autocomplete label="Concepto" :items="conceptos" v-model="form.conceptoId" hide-details
-                            dense outlined clearable></v-autocomplete>
+                        <v-autocomplete label="Concepto" :items="meta.conceptos" v-model="form.conceptoId" hide-details dense
+                            outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense
-                            outlined clearable @keydown.enter="getData()">
+                        <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense outlined clearable
+                            @keydown.enter="getData()" placeholder="B001-000000">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="MovNumero" v-model="form.movNumero" hide-details dense
+                            v-mask="'################'" outlined clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°Documento" v-model="form.documentoNumero" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -60,9 +71,13 @@ export default {
         form: new Form({
             almacenId: null,
             conceptoId: null,
+            comprobante: null,
+            movNumero: null,
+            documentoNumero: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
+        meta: [],
         headers: [
             { text: 'Numero', value: 'MovNumero' },
             { text: 'Tipo', value: 'MovTipo' },
@@ -70,8 +85,7 @@ export default {
             { text: 'Destino', value: 'AlmacenDestino' },
             { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
             { text: 'N°Doc', value: 'DocumentoNumero' },
-            { text: 'Comprobante', value: 'Comprobante' },
-            { text: 'Reg.Sanitario', value: 'RegistroSanitario' },
+            // { text: 'Comprobante', value: 'Comprobante' },
             { text: 'Estado', value: 'Estado' },
             { text: 'TipoConcepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },
@@ -83,7 +97,6 @@ export default {
     computed: {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-            conceptosCmp: state => state.farmacia.maestras.meta.conceptos || [],
         }),
         headersComp() {
             let headers = this.headers;
@@ -92,7 +105,7 @@ export default {
             }
             return headers;
         },
-        conceptos(){
+        conceptos() {
             return this.conceptosCmp.filter(x => x.TipoMov === 'E');
         }
     },
@@ -100,10 +113,12 @@ export default {
         let temp = this.loadQueryFilter(this.form);
         this.form = temp
         this.getMaestras();
+        this.getResources();
     },
     methods: {
         ...mapActions({
             getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
+            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         clearForm() {
             this.form.reset();
@@ -113,6 +128,17 @@ export default {
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
+        },
+        async getResources() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('getListNotaIngreso');
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
         },
     },
 };

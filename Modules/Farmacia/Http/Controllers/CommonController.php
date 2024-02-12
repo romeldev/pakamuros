@@ -183,18 +183,28 @@ class CommonController extends Controller
                 'detalles.bienesFinanciados',
                 'detalles.devoluciones'
             ])
-            ->whereHas('detalles.bienesFinanciados')
-            // ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
-            //     $q->where('idEstadoMovimiento', 1)
-            //         ->where('DocumentoNumero', $DocumentoNumero);
-            // })
+            // ->whereHas('detalles.bienesFinanciados')
+            ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+                $q->where('idEstadoMovimiento', 1)
+                    ->where('DocumentoNumero', $DocumentoNumero);
+            })
             ->whereNull('idCuentaAtencion')
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
     }
-    public function metaSaldoDetallado(){
-        $meta['almacenOptions'] = Almacen::where('idEstado',1)->displaySelect();
+
+    public function metaSaldoDetallado()
+    {
+        $meta['almacenOptions'] = Almacen::where('idEstado', 1)->displaySelect();
+        return $meta;
+    }
+
+    public function getListNotaIngreso()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'E');
+        })->DisplaySelect();
         return $meta;
     }
 }

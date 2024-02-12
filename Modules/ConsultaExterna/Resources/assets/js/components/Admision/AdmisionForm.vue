@@ -311,8 +311,7 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Numero"
-                                                    v-mask="'####-#####'"
-                                                    placeholder="0000-00000"
+                                                    placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
@@ -821,7 +820,7 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                    this.$refs.PrintTicket.open(data.data.IdAtencion)
+                    this.$refs.PrintTicket.open(data.data.IdAtencion, 2)
 
                     let formData = data.data
                     formData.FechaIngreso = this.$moment(formData.FechaIngreso).format('YYYY-MM-DD')
