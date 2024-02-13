@@ -421,12 +421,72 @@ class Paquete extends ModelSISPRO {
     {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->consultaPaquete(explode('.', $this->Nombre)[0]);
+        if($res['success']) $this->guardarRespuestaConsulta($res['data']);
+        return $res;
+    }
 
-        if($res['status']) $this->guardarRespuestaConsulta($res['data']);
+    public function consultarOld()
+    {
+        $servicioSoasis = new ServicioSoasis();
+        $res = $servicioSoasis->consultaPaqueteOld(explode('.', $this->Nombre)[0]);
+
+        if($res['status']) $this->guardarRespuestaConsultaOld($res['data']);
         return $res;
     }
 
     public function guardarRespuestaConsulta($data)
+    {
+        $carga = $data['carga'];
+        $observaciones = $data['observaciones'];
+
+        $pasoId = $data['proceso']['codigo'];
+        $pasoDescripcion = $data['proceso']['descripcion'];
+        $pasoEstado = $data['proceso']['estado'];
+        $paqueteEstado = $data['estado'];
+        // "recepcionada" => 163
+        // "consolidada" => 163
+        // "produccion" => 158
+        // "observada" => 5
+        // "duplicada" => 0
+        // "observadaDup" => 0
+        // "observadaRc" => 5
+        // "observadaCat" => 0
+
+        $this->PasoId = $pasoId;
+        $this->PasoDescripcion = $pasoDescripcion;
+        $this->PasoEstado = $pasoEstado;
+        $this->AteCargadas = $carga['recepcionada']?? null;
+        $this->AteDuplicadas = $carga['duplicada']?? null;
+        $this->AteConsolidadas = $carga['consolidada']?? null;
+        $this->AteObservadas = $carga['observada']?? null;
+        $this->AteProduccion = $carga['produccion']?? null;
+        $this->Observaciones = $data['observaciones']?? null;
+
+        $this->RespuestaConsulta = $data;
+        $this->FechaConsulta = now();
+
+        switch($paqueteEstado){
+            case 'No encontrado':
+                $this->IdEstado = EstadoPaquete::NO_ENCONTRADO;
+                break;
+            case 'Procesando':
+                $this->IdEstado = EstadoPaquete::PROCESANDO;
+                break;
+            case 'Error':
+                $this->IdEstado = EstadoPaquete::ERROR;
+                break;
+            case 'Finalizado':
+                $this->IdEstado = EstadoPaquete::FINALIZADO;
+                break;
+        }
+        $this->save();
+        // dd('array', $this->toArray());
+        // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
+
+        $this->actualizaEstadoFuasObservados();
+    }
+    
+    public function guardarRespuestaConsultaOld($data)
     {
         $pasoId = $data['pasoDescripcion']? explode('.', $data['pasoDescripcion'])[0]?? null: null;
         $this->PasoId = $pasoId;
@@ -460,9 +520,8 @@ class Paquete extends ModelSISPRO {
         $this->save();
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
 
-        // $this->actualizaEstadoFuasObservados();
+        // $this->actualizaEstadoFuasObservadosOld();
     }
-
 
     public function guardarRespuestaEnvio($data)
     {
@@ -476,8 +535,42 @@ class Paquete extends ModelSISPRO {
         }
     }
 
-    //actualiza el estado de observados despues de consultar el paquete
     public function actualizaEstadoFuasObservados()
+    {
+        dd($this->Observaciones);
+
+
+
+        $observacionesFua = [];
+
+        foreach($this->Observaciones as $observacion){
+            $key = $observacion['fua']?? null;
+            if(!$key) continue;
+            $observacionesFua[$observacion['fua']][] = $observacion['mensaje'];
+        }
+
+        foreach($observacionesFua as $nroFua => $observacionFua)
+        {
+            $parts = explode('-', $nroFua);
+            $ipress = substr($parts[0], -5);
+            $lote = $parts[1];
+            $correlativo = $parts[2];
+
+            $fua = Fua::where([
+                'IpressRenaes' => $ipress,
+                'Lote' => $lote,
+                'Correlativo' => $correlativo
+            ])->first();
+
+            if($fua){
+                $fua->IdEstado = EstadoFua::OBSERVADO;
+                $fua->EstadoObservaciones = $observacionFua;
+                $fua->save();
+            }
+        }
+    }
+
+    public function actualizaEstadoFuasObservadosOld()
     {
         $observacionesFua = [];
 

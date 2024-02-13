@@ -8,6 +8,7 @@ use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -184,6 +185,16 @@ class Admision extends Atencion
         $this->DatosAdicionales->NroExpediente = $request->NroExpediente;
         $this->DatosAdicionales->IdSiaSis = $request['Filiacion.IdSiaSis']?? null;
         $this->DatosAdicionales->SisCodigo = $this->DatosAdicionales->SisFiliacion->Codigo;
+
+        // TODO: agregar el codigo prestacional del fua aqui
+        $consultorio = Consultorio::find($this->IdServicioIngreso);
+        if($consultorio) {
+            $servicioSis = $consultorio->serviciosSis()->first();
+            if($servicioSis) {
+                $this->DatosAdicionales->FuaCodigoPrestacion = $servicioSis->IdServicio;
+            }
+        }
+
         $this->DatosAdicionales->save();
         // dd('DatosAdicionales', $this->DatosAdicionales->toArray());
     }
