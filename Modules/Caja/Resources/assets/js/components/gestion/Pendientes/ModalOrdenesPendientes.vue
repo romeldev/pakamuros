@@ -1,6 +1,10 @@
 <template>
     <v-dialog v-model="showModal" persistent width="70rem">
         <v-card>
+            <v-btn elevation="0" x-small @click="close()" color="error" title="Cerrar" fab absolute right
+                style="right: 1px;top: 1px;">
+                <v-icon color="white">mdi-close</v-icon>
+            </v-btn>
             <v-card-title>
                 <v-row>
                     <v-col cols="12" md="3">
@@ -10,18 +14,18 @@
                     <v-col cols="12" md="2">
                         <v-text-field v-model="filters.historiaClinica" label="N°HC" dense outlined clearable
                             append-icon="mdi-magnify" hide-details @keypress.enter="searchPaciente"
-                            @click:append="searchPaciente"></v-text-field>
+                            @click:append="search()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-text-field v-model="filters.date_start" label="Fecha Inicio" dense hide-details outlined @keydown.enter="search"
-                            type="date"></v-text-field>
+                        <v-text-field v-model="filters.date_start" label="Fecha Inicio" dense hide-details outlined
+                            @keydown.enter="search()" type="date"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
-                        <v-text-field v-model="filters.date_end" label="Fecha Fin" dense hide-details outlined @keydown.enter="search"
-                            type="date"></v-text-field>
+                        <v-text-field v-model="filters.date_end" label="Fecha Fin" dense hide-details outlined
+                            @keydown.enter="search()" type="date"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="1">
-                        <v-btn color="primary" small fab @click="search">
+                        <v-btn color="primary" small fab @click="search()">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
                     </v-col>
@@ -34,19 +38,15 @@
             <v-tabs-items v-model="tab">
                 <v-tab-item>
                     <v-card>
-                        <PendientePagoFarm :filters="filters" ref="pendientePagoFarmRef"
+                        <PendientePagoFarm eager :filters="filters" ref="pendientePagoFarmRef"
                             @click:row="readData($event, 'F')" />
                     </v-card>
                 </v-tab-item>
                 <v-tab-item>
-                    <PendientePagoService :filters="filters" ref="pendientePagoFarmServiceRef"
+                    <PendientePagoService eager :filters="filters" ref="pendientePagoFarmServiceRef"
                         @click:row="readData($event, 'S')" />
                 </v-tab-item>
             </v-tabs-items>
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="error" text @click="close">Cerrar</v-btn>
-            </v-card-actions>
         </v-card>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
     </v-dialog>
@@ -72,11 +72,16 @@ export default {
         }),
     }),
     methods: {
-        open(data) {
+        async open(data) {
             this.showModal = true;
-            this.search();
+            await this.$nextTick();
+            await this.search();
         },
         close() {
+            this.filters.clear();
+            this.filters.reset()
+            this.$refs.pendientePagoFarmRef?.clear();
+            this.$refs.pendientePagoFarmServiceRef?.clear();
             this.showModal = false;
         },
         readData(data, tipo) {
@@ -98,9 +103,10 @@ export default {
             this.filters.historiaClinica = data.NroHistoriaClinica;
             this.filters.nroDocumento = data.NroDocumento;
         },
-        search() {
-            this.$refs.pendientePagoFarmRef?.search();
-            this.$refs.pendientePagoFarmServiceRef?.search();
+        async search() {
+            console.log(this.$refs)
+            await this.$refs.pendientePagoFarmRef?.search();
+            await this.$refs.pendientePagoFarmServiceRef?.search();
         },
     },
 };

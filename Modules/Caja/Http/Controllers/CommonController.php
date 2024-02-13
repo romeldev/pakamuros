@@ -145,13 +145,19 @@ class CommonController extends Controller
     public function getRecetasPedientesPago(Request $request)
     {
         //SOLO PARA RECETAS QUE NO SON DE FARMACIA
-        $query = RecetaServ::where('IdPuntoCarga', '!=', 5)->where('idEstado', 1)
-            ->whereDate('FechaReceta', '>=', $request->date_start)
-            ->whereDate('FechaReceta', '<=', $request->date_end)
-            ->with(['estado', 'puntoCarga', 'atencion.paciente', 'detalles' => function ($q) {
-                $q->where('idEstadoDetalle', 1)->with('item');
-            }])->orderBy('FechaReceta', 'desc');
+        $query = RecetaServ::where('IdPuntoCarga', '!=', 5)
+            ->where('idEstado', 1)
+            ->with([
+                'estado',
+                'puntoCarga',
+                'atencion.paciente',
+                'detalles' => function ($q) {
+                    $q->where('idEstadoDetalle', 1)->with('item');
+                }
+            ])->orderBy('FechaReceta', 'desc');
 
+        isset($request->date_start) && $query->whereDate('FechaReceta', '>=', $request->date_start);
+        isset($request->date_end) && $query->whereDate('FechaReceta', '<=', $request->date_end);
         isset($request->historiaClinica) && $query->whereHas('atencion.paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->historiaClinica);
         });

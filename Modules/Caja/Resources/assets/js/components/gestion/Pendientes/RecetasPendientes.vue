@@ -1,6 +1,9 @@
 <template>
     <v-dialog v-model="showModal" persistent width="70rem">
         <v-card>
+            <v-btn elevation="0" x-small @click="close()" color="error" title="Cerrar" fab absolute right style="right: 1px;top: 1px;">
+                <v-icon color="white">mdi-close</v-icon>
+            </v-btn>
             <v-card-title>
                 <v-row>
                     <v-col cols="12" md="3">
@@ -8,17 +11,17 @@
                             hide-details></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field v-model="filters.historiaClinica" label="N°HC" dense outlined clearable
+                        <v-text-field v-model="filters.historiaClinica" label="N°Archivo" dense outlined clearable
                             append-icon="mdi-magnify" hide-details @keypress.enter="searchPaciente"
                             @click:append="searchPaciente"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
                         <v-text-field v-model="filters.date_start" label="Fecha Inicio" dense hide-details outlined
-                            @keydown.enter="search" type="date"></v-text-field>
+                            type="date" clearable @change="search()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="3">
                         <v-text-field v-model="filters.date_end" label="Fecha Fin" dense hide-details outlined
-                            @keydown.enter="search" type="date"></v-text-field>
+                            @change="search()" type="date" clearable></v-text-field>
                     </v-col>
                     <v-col cols="12" md="1">
                         <v-btn color="primary" small fab @click="search">
@@ -28,19 +31,15 @@
                 </v-row>
             </v-card-title>
             <v-card-text>
-                <CSimpleDataTable :alterApiResource="apiResource" :headers="headers" :filters="filters"
-                    @dblclick:row="selected" ref="dataTableRef">
+                <CDataTable :apiResource="apiResource" :headers="headers" :filters="filters" @dblclick:row="selected"
+                    ref="dataTableRef">
                     <template slot="actions" slot-scope="{ item }">
                         <v-btn icon small @click="selected(item)">
                             <v-icon color="primary"> mdi-plus-circle-outline </v-icon>
                         </v-btn>
                     </template>
-                </CSimpleDataTable>
+                </CDataTable>
             </v-card-text>
-            <v-card-actions>
-                <v-spacer></v-spacer>
-                <v-btn color="error" text @click="close">Cerrar</v-btn>
-            </v-card-actions>
         </v-card>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
     </v-dialog>
@@ -76,16 +75,20 @@ export default {
         ]
     },
     methods: {
-        open(data) {
+        async open(data) {
             this.showModal = true;
-            this.search();
+            await this.$nextTick();
+            await this.search();
         },
         close() {
+            this.filters.clear();
+            this.filters.reset()
+            this.$refs.dataTableRef?.clear();
             this.showModal = false;
         },
         selected(data) {
             this.$emit("click:row", data);
-            this.showModal = false;
+            this.close();
         },
         searchPaciente() {
             let value = this.filters.historiaClinica;
@@ -102,8 +105,8 @@ export default {
             this.filters.historiaClinica = data.NroHistoriaClinica;
             this.filters.nroDocumento = data.NroDocumento;
         },
-        search() {
-            this.$refs.dataTableRef?.getRecordsByFilter();
+        async search(reset = true) {
+            await this.$refs.dataTableRef?.getRecords(reset);
         },
     },
 };

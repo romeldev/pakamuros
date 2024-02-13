@@ -12,7 +12,7 @@
                     <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small fab @click="close" color="error" title="Cerrar">
+                <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar" style="right: 1px;top: 1px;">
                     <v-icon color="white">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -55,7 +55,7 @@
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
-                                    :disabled="disables.receta" label="N°Receta" dense hide-details clearable
+                                    :disabled="disables.receta" label="N°Receta (Rx, Laboratorio)" dense hide-details clearable
                                     append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>
@@ -479,10 +479,10 @@ export default {
                 { text: "Descripción", value: "Nombre", sortable: false },
                 { text: "Cantidad", value: "Cantidad", width: "5rem", sortable: false },
                 { text: "Precio", value: "PrecioUnitario", width: "5rem", sortable: false },
-                { text: "Total", value: "Total", width: "5rem", sortable: false }
+                { text: "Total", value: "Total", width: "6rem", sortable: false }
             ]
             if (!this.disables.rmItems) {
-                headers.push({ text: "", value: "actions", sortable: false })
+                headers.push({ text: "", value: "actions", width: "1rem", sortable: false })
             }
             return headers;
         },
