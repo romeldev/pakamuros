@@ -245,8 +245,15 @@ class BuscarV2Controller extends Controller
 
 
         $data = CatalogoServicio::query()
-        ->whereHas('puntos', function($query) use($IdPuntoCarga) {
-            return $query->whereIn('idPuntoCarga', $IdPuntoCarga);
+        
+        ->when($request->IdPuntoCarga=='-2', function($query) {
+            $query->whereHas('puntos', function($query) {
+                return $query->where('idPuntoCarga', '<>', PuntoCarga::FARMACIA);
+            });
+        }, function($query) use($IdPuntoCarga) {
+            $query->whereHas('puntos', function($query) use($IdPuntoCarga) {
+                return $query->whereIn('idPuntoCarga', $IdPuntoCarga);
+            });
         })
         ->when($request->search, function($query, $search) {
             return $query->where(function($query) use($search){
