@@ -429,7 +429,6 @@ class Paquete extends ModelSISPRO {
     {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->consultaPaqueteOld(explode('.', $this->Nombre)[0]);
-
         if($res['status']) $this->guardarRespuestaConsultaOld($res['data']);
         return $res;
     }
@@ -537,21 +536,9 @@ class Paquete extends ModelSISPRO {
 
     public function actualizaEstadoFuasObservados()
     {
-        dd($this->Observaciones);
-
-
-
-        $observacionesFua = [];
-
-        foreach($this->Observaciones as $observacion){
-            $key = $observacion['fua']?? null;
-            if(!$key) continue;
-            $observacionesFua[$observacion['fua']][] = $observacion['mensaje'];
-        }
-
-        foreach($observacionesFua as $nroFua => $observacionFua)
+        foreach($this->Observaciones as $observacion)
         {
-            $parts = explode('-', $nroFua);
+            $parts = explode('-', $observacion['fua']);
             $ipress = substr($parts[0], -5);
             $lote = $parts[1];
             $correlativo = $parts[2];
@@ -564,8 +551,10 @@ class Paquete extends ModelSISPRO {
 
             if($fua){
                 $fua->IdEstado = EstadoFua::OBSERVADO;
-                $fua->EstadoObservaciones = $observacionFua;
+                $fua->EstadoObservaciones = $observacion['errores'];
                 $fua->save();
+
+                dd($fua->toArray());
             }
         }
     }

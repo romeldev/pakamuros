@@ -94,7 +94,7 @@ class PaqueteController extends Controller
     {
         DB::connection('sispro')->beginTransaction();
         try {
-            $consulta = $paquete->consultarOLd();
+            $consulta = $paquete->consultar();
             $data = [
                 'consulta' => $consulta,
                 'paquete' => new PaqueteResource($paquete)
