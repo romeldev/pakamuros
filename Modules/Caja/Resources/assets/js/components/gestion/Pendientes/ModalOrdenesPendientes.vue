@@ -104,7 +104,6 @@ export default {
             this.filters.nroDocumento = data.NroDocumento;
         },
         async search() {
-            console.log(this.$refs)
             await this.$refs.pendientePagoFarmRef?.search();
             await this.$refs.pendientePagoFarmServiceRef?.search();
         },
