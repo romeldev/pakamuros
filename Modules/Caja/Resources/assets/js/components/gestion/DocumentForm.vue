@@ -34,7 +34,7 @@
                         <v-row>
                             <v-col cols="12" md="4">
                                 <v-text-field v-model="params.orden" :disabled="disables.orden"
-                                    @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden (Citas,Admision)" dense hide-details
+                                    @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden (Cita, Admisión, Farmacia)" dense hide-details
                                     clearable></v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
@@ -55,7 +55,7 @@
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
-                                    :disabled="disables.receta" label="N°Recta/Orden (Rx, Laboratorio)" dense hide-details clearable
+                                    :disabled="disables.receta" label="N°Receta/Orden (Rx, Laboratorio)" dense hide-details clearable
                                     append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>
