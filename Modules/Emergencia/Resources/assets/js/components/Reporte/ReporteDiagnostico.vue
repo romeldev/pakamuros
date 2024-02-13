@@ -93,6 +93,11 @@
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+            <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
+                <v-chip x-small dark
+                    :color="item.CuentaColor"
+                >{{item.CuentaDescripcion}}</v-chip>
+            </template>
         </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -151,8 +156,8 @@
             { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
             { text: "Nro Historia", value: "paciente.NroDocumento" },
             { text: "Paciente", value: "ApellidosNombre" },
-            //{ text: "Sexo", value: "Sexo" },
-            //{ text: "Edad", value: "Edad" },
+            { text: "Plan", value: "fuenteFinanciamiento.Descripcion" },
+            { text: "Estado", value: "CuentaDescripcion", align: 'center' },
             { text: "Departamento", value: "paciente.distrito_domicilio.provincia.departamento.Nombre" },
             { text: "Provincia", value: "paciente.distrito_domicilio.provincia.Nombre" },
             { text: "Distrito", value: "paciente.distrito_domicilio.Nombre" },
@@ -208,7 +213,7 @@
                     this.$toast("error", error.message);
                 }
             }
-            
+  
         },
         exportExcel(){
 
