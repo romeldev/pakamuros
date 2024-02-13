@@ -55,7 +55,7 @@
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
-                                    :disabled="disables.receta" label="N°Receta/Orden (Rx, Laboratorio)" dense hide-details clearable
+                                    :disabled="disables.receta" label="N°Receta/Orden (Rx, Eco, Laboratorio)" dense hide-details clearable
                                     append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>

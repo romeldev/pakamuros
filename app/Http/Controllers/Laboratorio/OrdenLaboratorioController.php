@@ -170,16 +170,16 @@ class OrdenLaboratorioController extends Controller
         $onlyview = (bool)$request->onlyview ?? false;
         $canSeeCondifencial = $user->canCargo("Ver examenes confidenciales (Laboratorio)");
         $idOrden = $orden->IdOrdenLaboratorio;
-        $query =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['Examenes.examen_id', '=', null], ['Examenes.custom_view', '=', NULL]])
+        $query =   Examen::where('IdOrdenLaboratorio', $idOrden)
+            ->whereNull('Examenes.examen_id')
+            ->whereNull('Examenes.custom_view')
             ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
                 $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
             }]);
         if (!$canSeeCondifencial) {
             $query = $query->ExcludeConfidenciales();
         }
-        $items = $query->get()
-            ->groupBy('areaLaboratorio.Nombre');
-
+        $items = $query->get()->groupBy('areaLaboratorio.Nombre');
 
         $pdf = new MPDFClass();
         if ($onlyview) {
@@ -195,10 +195,18 @@ class OrdenLaboratorioController extends Controller
         if ($cantSinPlantilla > 0) {
             $pdf->loadView('pdf.laboratorio.exportarResultadoPorAreaMPDF', compact('orden', 'items'));
         }
-        $items =   Examen::where([['IdOrdenLaboratorio', $idOrden], ['examen_id', '=', null], ['custom_view', '!=', NULL]])
-            ->with(['pruebas', 'areaLaboratorio', 'empleadoValido' => function ($query) {
-                $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
-            }])->get()->groupBy('areaLaboratorio.Nombre', true);
+        $items =   Examen::where('IdOrdenLaboratorio', $idOrden)
+            ->whereNull('examen_id')
+            ->whereNotNull('custom_view')
+            ->with([
+                'pruebas',
+                'areaLaboratorio',
+                'empleadoValido' => function ($query) {
+                    $query->select('IdEmpleado', 'ApellidoPaterno', 'ApellidoMaterno', 'Nombres');
+                }
+            ])
+            ->get()
+            ->groupBy('areaLaboratorio.Nombre', true);
 
         $p_area = null;
         $num = 0;
