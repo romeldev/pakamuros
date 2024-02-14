@@ -38,7 +38,7 @@ class OrdenListResources extends JsonResource
                     'IdAreaLaboratorio' => $area->IdAreaLaboratorio,
                     'Nombre'            => $area->Nombre,
                 ];
-            })->unique('IdAreaLaboratorio')->sortBy('Nombre'),
+            })->unique('IdAreaLaboratorio')->sortBy('Nombre')->toArray(),
         ];
     }
 }

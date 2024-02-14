@@ -50,11 +50,27 @@
                     </v-chip>
                 </template>
                 <template #Areas="{ item }">
-                    <div v-for="(area, i) in item.Areas" :key="i" class="py-0 my-0 font-weight-bold">
-                        <span style="font-size: 0.6rem" class="py-0 my-0">{{
-                            area.Nombre
-                        }}</span>
-                    </div>
+                    <!-- <div :set="areasGroups = item.Areas.divide()">
+                        <table width="100%">
+                            <tr>
+                                <td v-for="(group, g) in areasGroups" :key="g"
+                                    :width="areasGroups.length > 1 ? '50%' : '100%'" class="align-top">
+                                    <table>
+                                        <tr v-for="(row, r) in group" :key="r">
+                                            <td>
+                                                <span style="font-size: 0.6rem" class="py-0 my-0">{{ row.Nombre }}</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div> -->
+                    <ul class="p-0 m-0">
+                        <li v-for="(area, i) in item.Areas" :key="i" class="p-0 m-0 font-weight-bold">
+                            <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
+                        </li>
+                    </ul>
                 </template>
                 <template #DescripcionServicio="{ item }">
                     <v-chip class="ma-2 py-0 my-0 font-weight-bold" label outlined x-small
@@ -66,14 +82,13 @@
                     </v-chip>
                 </template>
                 <template #Sexo="{ item }">
-                    <ul>
-                        <li>
-                            <span>{{ item.Sexo }}</span>
-                        </li>
-                        <li>
-                            <span>{{ item.Edad }}</span>
-                        </li>
-                    </ul>
+                    <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.Sexo != 'Femenino')"
+                        :color="isMen ? 'primary' : 'error'">
+                        <v-icon left>
+                            {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
+                        </v-icon>
+                        <b>{{ item.Edad }}</b>
+                    </v-chip>
                 </template>
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
@@ -178,9 +193,9 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
+            { text: "N° Orden", value: "IdOrdenLaboratorio", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", width: "4rem", value: "IdCuenta" },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
             { text: "N° Doc.", value: "NroDocumento", sortable: false },
             { text: "N° H.C.", value: "NroHistoriaClinica", sortable: false },
             { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
