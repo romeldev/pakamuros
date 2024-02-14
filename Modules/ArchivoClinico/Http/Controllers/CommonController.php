@@ -140,6 +140,7 @@ class CommonController extends Controller
             'RecetasFarm.Detalles.Item',
 
             'RecetasServ',
+            'RecetasServ.OrdenLab',
             'RecetasServ.Estado',
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
@@ -162,7 +163,7 @@ class CommonController extends Controller
                                             'EmpleadoNombres' => auth()->user()->Nombres .' '.auth()->user()->ApellidoPaterno .' '.auth()->user()->ApellidoMaterno,
                                             'Usuario' => auth()->user()->Usuario,
                                         ];
-        
+
 
 
         return response()->json($meta);
@@ -170,7 +171,7 @@ class CommonController extends Controller
 
    public function getMetaArchiveroHCForm(){
         $meta['servicioOptions']               = Consultorio::where('idEstado',1)->displaySelect();
-        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();      
+        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();
         return response()->json($meta);
     }
 

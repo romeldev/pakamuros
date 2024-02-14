@@ -62,6 +62,7 @@ class OrdenLaboratorio extends Model
         'NumeroImpresion',
         'id_atencion',
         'empleado_id',
+        'IdReceta',
     ];
 
     /**
@@ -73,6 +74,7 @@ class OrdenLaboratorio extends Model
         'TriajeCovic' => 'boolean',
         'EsPrograma' => 'boolean',
         'NumeroImpresion' => 'Integer',
+        'IdReceta' => 'Integer',
         'FechaCreacion' => 'datetime:d-m-Y h:i A'
     ];
 

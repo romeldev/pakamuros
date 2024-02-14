@@ -3,10 +3,12 @@
 namespace App\Http\Requests;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaServ;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Models\v1\Orden;
 
 class OrdenLaboratorioStoreRequest extends FormRequest
@@ -127,25 +129,34 @@ class OrdenLaboratorioStoreRequest extends FormRequest
     {
         if (!$validator->fails()) {
             $validator->after(function ($validator) {
-                $IdCuenta = $this->id_atencion;
-                $Examenes = $this->examenes;
-                $IdsExamenes = array_column($Examenes, 'IdExamenPlantilla');
-                $orden = Orden::where('id_atencion', $IdCuenta)->with(['examenes' => function ($query) use ($IdsExamenes) {
-                    $query->whereIn('clave_e', $IdsExamenes);
-                }])->first();
-                if ($orden && $orden->examenes->count() == count($Examenes) && !$this->EsNueva) {
-                    $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
-                    $diff = array_diff($IdsExamenes, $IdsExams);
-                    if (empty($diff)) {
-                        $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes, confirme "REGISTRAR NUEVA ORDEN" si desea continuar');
-                        return;
-                    }
-                }
+                $this->validateDuplicados($validator);
+                $this->validateCuenta($validator);
+                $this->validateReferencia($validator);
             });
         }
     }
 
-    private function validateCuenta($validator){
+    private function validateDuplicados($validator)
+    {
+        $IdCuenta = $this->id_atencion;
+        $Examenes = $this->examenes;
+        $IdsExamenes = array_column($Examenes, 'IdExamenPlantilla');
+        $orden = Orden::where('id_atencion', $IdCuenta)
+            ->with(['examenes' => function ($query) use ($IdsExamenes) {
+                $query->whereIn('clave_e', $IdsExamenes);
+            }])->first();
+        if ($orden && $orden->examenes->count() == count($Examenes) && !$this->EsNueva) {
+            $IdsExams = $orden->examenes->pluck('clave_e')->toArray();
+            $diff = array_diff($IdsExamenes, $IdsExams);
+            if (empty($diff)) {
+                $validator->errors()->add('id_atencion', 'Ya existe una orden de laboratorio con esta cuenta que contiene los mismos examenes, confirme "REGISTRAR NUEVA ORDEN" si desea continuar');
+                return;
+            }
+        }
+    }
+
+    private function validateCuenta($validator)
+    {
         $CuentaId = $this->id_atencion;
         if ($CuentaId > 0) {
             $cuenta = Atencion::where('IdCuentaAtencion', $CuentaId)->first();
@@ -158,6 +169,50 @@ class OrdenLaboratorioStoreRequest extends FormRequest
                 return;
             }
         }
+    }
+
+    private function validateReferencia($validator)
+    {
+        $tipo = $this->TipoReferencia;
+        $codigo = $this->CodigoReferencia;
+        //unique
+        if ($tipo == 'N° Orden') {
+            if (!ctype_digit($codigo)) {
+                $validator->errors()->add('CodigoReferencia', 'formato N° Orden incorrecto');
+                return;
+            }
+            $exits = RecetaServ::firstWhere('idReceta', $codigo);
+            if (!$exits) {
+                $validator->errors()->add('CodigoReferencia', 'N° Orden no existe');
+                return;
+            }
+        }
+        // $unique = Orden::where('TipoReferencia', $tipo)
+        //     ->where('CodigoReferencia', $codigo)
+        //     ->whereNotNull('CodigoReferencia')
+        //     ->first();
+        // if ($unique) {
+        //     $validator->errors()->add('CodigoReferencia', 'Esta referencia ya ah sido registrada');
+        //     return;
+        // }
+        // $validateFmt = function ($codigo){
+        //     return count(explode("-", $codigo)) == 2;
+        // };
+        // if ($tipo == 'N° Boleta') {
+        //     if (!$validateFmt($codigo)) {
+        //         $validator->errors()->add('CodigoReferencia', 'Formato debe ser SERIE-CORRELATIVO Ejemplo:"B002-000666"');
+        //         return;
+        //     }
+        //     $values = explode("-", $codigo);
+        //     $comprobante = CajaComprobantePago::where('NroSerie', $values[0])
+        //         ->where('NroDocumento', $values[1])
+        //         ->first();
+        //     if (!$comprobante) {
+        //         $validator->errors()->add('CodigoReferencia', 'Comprobante no registrado en caja');
+        //         return;
+        //     }
+
+        // }
     }
 
     public function attributes()
