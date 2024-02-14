@@ -3,7 +3,6 @@
       <v-card-title class="pb-1">
         <v-row>
             <v-col cols="12" class="d-flex">
-                
                 <v-icon left>{{ icon }}</v-icon>{{ title }}
                 <v-spacer></v-spacer>
                 <v-btn color="success" class="mr-2" small rounded @click="exportExcel()">

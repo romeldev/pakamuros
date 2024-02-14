@@ -25,7 +25,7 @@
             </tr>
             <tr>
                 <th><strong>#</strong></th>
-                <th><strong>Cuenta Atención</strong></th>
+                <th><strong>Nro Cuenta</strong></th>
                 <th><strong>Nro Archivo</strong></th>
                 <th><strong>Nro Historia</strong></th>
                 <th><strong>Apellido Paterno</strong></th>
@@ -38,7 +38,7 @@
                 <th><strong>Provincia</strong></th>
                 <th><strong>Distrito</strong></th>
                 <th><strong>Centro Poblado</strong></th>
-                <th><strong>Tipo Seguro</strong></th>
+                <th><strong>Fuente Financiamiento</strong></th>
                 <th><strong>Fecha Ingreso</strong></th>
                 <th><strong>Hora Ingreso</strong></th>
                 <th><strong>Fecha Egreso</strong></th>
@@ -98,7 +98,7 @@
                     <td>{{ $atencion->FechaEgreso ? Carbon::parse($atencion->HoraEgreso)->format('H:i:s') : '' }}</td>
                     <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
                     <td>{{ $atencion->servicioIngreso->Nombre }}</td>
-                    <td>{{ $atencion->servicioEgreso->Nombre }}</td>
+                    <td>{{ $atencion->FechaEgreso ? $atencion->servicioEgreso->Nombre : '' }}</td>
                     <td>{{ $atencion->tipoAlta->Descripcion }}</td>
                     <td>{{ $atencion->cuenta->usuarioCrea->ApellidoPaterno }} {{ $atencion->cuenta->usuarioCrea->ApellidoMaterno }} {{ $atencion->cuenta->usuarioCrea->Nombres }}</td>
                     <td>{{ Carbon::parse($atencion->cuenta->FechaCreacion)->format('d-m-Y H:i:s') }}</td>

@@ -177,8 +177,17 @@ class ReporteController extends Controller
                             $q->where('NroHistoriaClinica', 'LIKE', "%$value%");
                         });
                     })
+                    ->when($request->cuentaAtencion, function($q,$value){
+                        $q->where('IdCuentaAtencion',$value);
+                    })
                     ->when($request->pacienteId, function($q,$value){
                         $q->where('IdPaciente', $value);
+
+                    })
+                    ->when($request->historia, function($q) use($request){
+                        $q->whereHas('paciente',function($q) use($request){
+                            $q->where('NroDocumento',$request->historia);
+                        });
 
                     })
                     ->when($request->tipoServicio, function($q, $value){ // H:hospitalización ; E:emergencia
