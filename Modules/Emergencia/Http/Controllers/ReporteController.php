@@ -2,6 +2,7 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
+use App\Exports\AtencionDiagnosticoExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
@@ -222,8 +223,6 @@ class ReporteController extends Controller
                         }else $q->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
                         
                     });
-        
-                   // dd($data->toSql());
                     
         return $data;
 
@@ -254,6 +253,7 @@ class ReporteController extends Controller
         $data = $this->getRecortsHospitalizacion($request)->get();
         $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 'fechaInicio'=> $request->fecha_desde, 'fechaFin'=> $request->fecha_hasta, 'tipoServicio'=>$request->tipoServicio]);
         return Excel::download(new AtencionesExcelExport ($view), $archivoName);
+        //return Excel::download(new AtencionDiagnosticoExport ($data,$request->fecha_desde,$request->fecha_hasta,$request->tipoServicio), $archivoName);
     }
 
     public function buscarPaciente(Request $request){

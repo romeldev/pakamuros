@@ -279,7 +279,8 @@ class AtencionController extends Controller
         $mensajeTriaje = ModelsParametro::findKey('TICKET.Pie_Ticket');
 
         $usuarioImprime = $request->user? Empleado::find($request->user): null;
-        $usuarioImprime = $usuarioImprime? $usuarioImprime->Usuario: 'Desconocido';
+        //$usuarioImprime = $usuarioImprime? $usuarioImprime->Usuario: 'Desconocido';
+        $usuarioImprime = $usuarioImprime? $usuarioImprime->Nombres.' '.$usuarioImprime->ApellidoPaterno: 'Desconocido';
 
         $ordenPago = null;
 
@@ -289,7 +290,7 @@ class AtencionController extends Controller
             // dd($ordenPago->toArray());
         }
 
-        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
+        $view = view('consultaexterna::reports.atencion.ticket2', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
 
         if($request->format=='html') {
             return $view;
