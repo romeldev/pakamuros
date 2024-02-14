@@ -22,15 +22,25 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $records = Orden::where('TipoReferencia', 'N° Orden')->whereNull('IdReceta')->get();
+        $records = Orden::with('receta')
+        ->where('TipoReferencia', 'N° Orden')
+        ->whereHas('receta', function ($q) {
+            $q->where('idEstado', 1);
+        })
+        ->whereNotNull('IdReceta')
+        // ->limit(200)
+        ->orderBy('IdOrdenLaboratorio', 'desc')
+        ->get();
         $errors = collect();
         foreach ($records as $key => $row) {
-            if (ctype_digit($row->CodigoReferencia)) {
-                $row->IdReceta = $row->CodigoReferencia;
-                $row->save();
-            }else{
-                $errors->push($row);
-            }
+
+            $row->despacharReceta();
+            // if (ctype_digit($row->CodigoReferencia)) {
+            //     $row->IdReceta = $row->CodigoReferencia;
+            //     $row->save();
+            // }else{
+            //     $errors->push($row);
+            // }
         }
         return response()->json([
             'message' => 'Registros actualizados',
