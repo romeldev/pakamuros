@@ -4,7 +4,8 @@ namespace Modules\Laboratorio\Http\Controllers;
 
 use App\Models\Auditoria;
 use App\Models\ExamenPlantilla;
-use App\Models\Paciente;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Database\Query\JoinClause;
@@ -26,39 +27,51 @@ class LaboratorioController extends Controller
         $groups = $resultado->groupBy('idOrdenPago');
         $comprobante = $groups->mapWithKeys(function ($group, $key) {
             $value = $group[0];
-            $full_name = $value->ApellidoPaterno . " " . $value->ApellidoMaterno . " " . $value->PrimerNombre;
             $fecha = "";
             $paciente = null;
             $edad = null;
             $sexo = null;
             $DireccionDomicilio = null;
-            if ($value->NroHistoriaClinica != null) {
+            $IdTipoSexo = 1;
+            $NroHistoriaClinica = 0;
+            $IdPaciente = 0;
+            $ApellidosNombres = null;
+            $NroDocumento = strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->RUC;
+            if ($value->IdCuentaAtencion > 0) {
+                $atencion = Atencion::where('IdCuentaAtencion', $value->IdCuentaAtencion)->first();
+                $paciente = $atencion->paciente;
+            } else if ($value->NroHistoriaClinica > 0) {
                 $paciente = Paciente::firstWhere('NroHistoriaClinica', $value->NroHistoriaClinica);
-                $fecha = $paciente->FechaNacimiento;
+            }
+            if ($paciente) {
+                $fecha = $paciente->FechaNacimiento->format('Y-m-d');
                 $edad = $paciente->EdadText;
-                $full_name .= $paciente->SegundoNombre != null ? " $paciente->SegundoNombre" : '';
-                $full_name .= $paciente->TercerNombre != null ? " $paciente->TercerNombre" : '';
-                $fecha = Carbon::parse($fecha)->format('Y-m-d');
-                $sexo = needle($paciente->TipoSexo)->Descripcion;
+                $ApellidosNombres = $paciente->ApellidosNombres;
+                $sexo = needle($paciente->sexo)->Descripcion;
                 $DireccionDomicilio = $paciente->DireccionDomicilio;
+                $IdTipoSexo = $paciente->IdTipoSexo == 2 ? 0 : 1;
+                $NroHistoriaClinica = $paciente->NroHistoriaClinica;
+                $IdPaciente = $paciente->IdPaciente;
+            } else {
+                $ApellidosNombres = !$value->ApellidoPaterno ? $value->RazonSocial : $value->ApellidoPaterno . " " . $value->ApellidoMaterno . " " . $value->PrimerNombre;
             }
             return [
                 [
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
-                    'NroDocumento'       => strlen($value->DniPaciente) > 1 ? $value->DniPaciente : $value->RUC,
-                    'IdPaciente'         => $value->IdPaciente ?? 0,
-                    'NroHistoriaClinica' => $value->NroHistoriaClinica ?? 0,
+                    'NroDocumento'       => trim($NroDocumento),
+                    'IdPaciente'         => $IdPaciente,
+                    'NroHistoriaClinica' => $NroHistoriaClinica,
                     'IdCuentaAtencion'   => $value->IdCuentaAtencion,
                     'IdAtencion'         => $value->IdCuentaAtencion,
                     'FechaNacimiento'    => $fecha,
                     'Edad'               => $edad,
-                    'IdTipoSexo'         => $value->NroHistoriaClinica != null ? ($paciente->IdTipoSexo == 2 ? 0 : 1) : 1,
+                    'IdTipoSexo'         => $IdTipoSexo,
                     'Sexo'               => $sexo,
                     'serie'              => $value->NroSerie,
-                    'nro_doc'            => $value->NroDocumento,
+                    'nro_doc'            => trim($value->NroDocumento),
                     'IdTipoSeguro'       => 1,
                     'DireccionDomicilio' => $DireccionDomicilio,
-                    'ApellidosNombres'   => $value->ApellidoPaterno != null ? $full_name : $value->RazonSocial,
+                    'ApellidosNombres'   => $ApellidosNombres,
                     'detalles'           => $group
                 ]
             ];
@@ -85,9 +98,9 @@ class LaboratorioController extends Controller
         $delete = Auditoria::selectRaw("Auditorias.* , 'D' AS Descripcion, 'two' AS pass")
             ->Where(function ($query) use ($json_search, $orden) {
                 $query->where('Auditorias.Tabla', 'Examenes')
-                    ->where('Accion','like', 'Eliminar%')
+                    ->where('Accion', 'like', 'Eliminar%')
                     ->where('Auditorias.Detalle', 'like', '%' . $json_search . '%');
-                    //->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
+                //->whereRaw("Auditorias.FechaCreacion >= DATEADD(MINUTE, -1, '$orden->FechaCreacion') ");
             });
 
         $data = Auditoria::select('Auditorias.*', 'exam.Descripcion', DB::raw("'three' AS pass"))
@@ -104,7 +117,7 @@ class LaboratorioController extends Controller
             ->get();
 
         $data->append('abreviatura')->append('color')->append('full_name_user');
-        $data = $data->filter(function ($item) use($created_date) {
+        $data = $data->filter(function ($item) use ($created_date) {
             return $item->FechaCreacion >= $created_date;
         })->values();
 
@@ -173,7 +186,7 @@ class LaboratorioController extends Controller
                 DB::raw("ol.Estado"),
                 DB::raw("CAST(ate.FechaApertura as date) AS Fecha")
             )
-            ->LeftJoin(DB::raw("SIGH.dbo.FacturacionCuentasAtencion AS ate"), 'ate.IdCuentaAtencion','=','ol.id_atencion')
+            ->LeftJoin(DB::raw("SIGH.dbo.FacturacionCuentasAtencion AS ate"), 'ate.IdCuentaAtencion', '=', 'ol.id_atencion')
             ->groupByRaw("ol.IdPaciente,ol.NroHistoriaClinica,ol.NroDocumento,ol.
             ApellidosNombres,ol.DescripcionServicio,ol.id_atencion, ol.Estado, ate.FechaApertura")
             ->orderBy('ol.ApellidosNombres')
@@ -204,7 +217,7 @@ class LaboratorioController extends Controller
 
     public static function generateCustomWatermark($text, $font, $fontSize, $fontColor, $angle, $opacity, $x, $y)
     {
-        $uuid = Uuid::uuid4().'.png';
+        $uuid = Uuid::uuid4() . '.png';
         $path = storage_path("app/public/watermark/$uuid");
         $image = imagecreatefrompng('watermark.png');
         $color = imagecolorallocatealpha($image, $fontColor[0], $fontColor[1], $fontColor[2], $opacity);
