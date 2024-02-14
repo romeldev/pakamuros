@@ -3,6 +3,7 @@
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\SIGH\Models\Common\Atencion;
+use Hamcrest\Type\IsNumeric;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -21,11 +22,20 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $data = Orden::find(219625);
-        $data->despacharReceta();
-        dd($data->toArray());
-
-        return OrdenListResources::collection($data);
+        $records = Orden::where('TipoReferencia', 'N° Orden')->whereNull('IdReceta')->get();
+        $errors = collect();
+        foreach ($records as $key => $row) {
+            if (ctype_digit($row->CodigoReferencia)) {
+                $row->IdReceta = $row->CodigoReferencia;
+                $row->save();
+            }else{
+                $errors->push($row);
+            }
+        }
+        return response()->json([
+            'message' => 'Registros actualizados',
+            'errors' => $errors->toArray()
+        ]);
     }
 
     public function fix()

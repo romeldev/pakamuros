@@ -54593,6 +54593,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
+      prevRoute: null,
       menus: [{
         text: 'FILIACIÓN',
         path: 'archivo.informatizado.filiacion',
@@ -54615,7 +54616,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     paciente: function paciente(state) {
       return state.archivo.atencion.paciente;
     }
-  }))
+  })),
+  beforeRouteEnter: function beforeRouteEnter(to, from, next) {
+    next(function (vm) {
+      vm.prevRoute = from;
+    });
+  },
+  methods: {
+    back: function back() {
+      this.prevRoute.name === null ? this.$router.push({
+        name: 'archivo.informatizado'
+      }) : this.$router.back();
+    }
+  }
 });
 
 /***/ }),
@@ -70168,6 +70181,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'Estado',
         align: 'center'
       }, {
+        text: 'Seguimiento',
+        value: 'Seguimiento',
+        align: 'center'
+      }, {
         text: 'Punto',
         value: 'PuntoCarga'
       }, {
@@ -78864,29 +78881,31 @@ __webpack_require__.r(__webpack_exports__);
       align: "start",
       sortable: false,
       value: "Recetas"
+    }, {
+      text: "",
+      align: "start",
+      sortable: false,
+      value: "actions",
+      "with": "2rem"
     }];
   },
   methods: {
     getData: function getData() {
       this.$refs.dataRef.getRecordsByFilter(true);
     },
-    print: function print(orden) {
-      window.open("/".concat(this.apiResource, "/print/").concat(orden.id), "_blank");
-    },
-    edit: function edit(item) {
-      var data = {
-        action: "edit",
-        item: item
-      };
-      this.$refs.frmRef.openForm(data);
-    },
     handlePaciente: function handlePaciente(data) {
-      console.log(data);
-      console.log(data.NroHistoriaClinica);
       this.filters.hc = data.NroHistoriaClinica;
     },
     clearPaciente: function clearPaciente() {
       this.filters.hc = null;
+    },
+    openCuenta: function openCuenta(cuenta) {
+      this.$router.push({
+        name: "archivo.informatizado.registro",
+        params: {
+          id: cuenta.IdCuentaAtencion
+        }
+      });
     }
   }
 });
@@ -146728,9 +146747,7 @@ var render = function render() {
     },
     on: {
       "click:exit": function clickExit($event) {
-        return _vm.$router.push({
-          name: "archivo.informatizado"
-        });
+        return _vm.back();
       }
     }
   });
@@ -165763,13 +165780,25 @@ var render = function render() {
             outlined: "",
             color: item.EstadoColor
           }
-        }, [_vm._v(_vm._s(item.Estado))])];
+        }, [_vm._v("\n                    " + _vm._s(item.Estado) + "\n                ")])];
+      }
+    }, {
+      key: "item.Seguimiento",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [item.Seguimiento ? _c("v-chip", {
+          attrs: {
+            "x-small": "",
+            outlined: "",
+            color: item.SeguimientoColor
+          }
+        }, [_vm._v("\n                    " + _vm._s(item.Seguimiento) + "\n                ")]) : _vm._e()];
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref5) {
-        var item = _ref5.item,
-          index = _ref5.index;
+      fn: function fn(_ref6) {
+        var item = _ref6.item,
+          index = _ref6.index;
         return [_c("v-menu", {
           attrs: {
             "offset-y": "",
@@ -165777,9 +165806,9 @@ var render = function render() {
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref6) {
-              var on = _ref6.on,
-                attrs = _ref6.attrs;
+            fn: function fn(_ref7) {
+              var on = _ref7.on,
+                attrs = _ref7.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -177020,62 +177049,18 @@ var render = function render() {
       key: "actions",
       fn: function fn(_ref3) {
         var item = _ref3.item;
-        return [_c("v-menu", {
+        return [_c("v-btn", {
           attrs: {
-            bottom: "",
-            "offset-y": ""
-          },
-          scopedSlots: _vm._u([{
-            key: "activator",
-            fn: function fn(_ref4) {
-              var on = _ref4.on,
-                attrs = _ref4.attrs;
-              return [_c("v-btn", _vm._g(_vm._b({
-                staticClass: "ma-0",
-                attrs: {
-                  color: "primary",
-                  "x-small": ""
-                }
-              }, "v-btn", attrs, false), on), [_vm._v("\n                            ACCIONES\n                            "), _c("v-icon", {
-                attrs: {
-                  right: ""
-                }
-              }, [_vm._v("\n                                mdi-arrow-down-drop-circle-outline\n                            ")])], 1)];
-            }
-          }], null, true)
-        }, [_vm._v(" "), _c("v-list", {
-          attrs: {
-            dense: ""
-          }
-        }, [_c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.print(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "error--text"
-        }, [_c("v-icon", {
-          attrs: {
-            left: "",
-            "x-small": "",
-            color: "error"
-          }
-        }, [_vm._v(" mdi-printer ")]), _vm._v("\n                                GENERAR PDF\n                            ")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.edit(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "primary--text"
-        }, [_c("v-icon", {
-          attrs: {
-            left: "",
-            "x-small": "",
+            icon: "",
+            small: "",
             color: "primary"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.openCuenta(item);
+            }
           }
-        }, [_vm._v(" mdi-pencil ")]), _vm._v("\n                                EDITAR\n                            ")], 1)], 1)], 1)], 1)];
+        }, [_c("v-icon", [_vm._v(" mdi-arrow-right-drop-circle ")])], 1)];
       }
     }])
   })], 1)], 1);

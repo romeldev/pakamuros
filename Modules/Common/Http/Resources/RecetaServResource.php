@@ -32,6 +32,13 @@ class RecetaServResource extends JsonResource
             'Estado' => $this->Estado->Estado,
             'EstadoColor' => $this->Estado->Color,
             'PuntoCarga' => $this->PuntoCarga->Descripcion,
+            //OrdenLab
+            // 'OrdenLab' => [
+            //     'IdOrdenLaboratorio' => $this->OrdenLab->IdOrdenLaboratorio,
+            //     'Estado'            => $this->OrdenLab->Estado,
+            // ],
+            'Seguimiento' => $this->OrdenLab->Estado,
+            'SeguimientoColor' => $this->OrdenLab->EstadoColorText,
 
             'Detalles' => $this->Detalles->map(function($detalle){
                 return [

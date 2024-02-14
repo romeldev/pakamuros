@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Common;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Maestra\RecetaEstado;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class Receta extends ModelSIGH {
 
@@ -108,6 +109,11 @@ class Receta extends ModelSIGH {
             'idCuentaAtencion',
             'IdPaciente'
         );
+    }
+
+    public function ordenLab()
+    {
+        return $this->hasOne(Orden::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
 }

@@ -14,7 +14,7 @@ use Modules\Laboratorio\Models\InterLabCabecera;
 class Orden extends ModelBase
 {
 
-    protected $table      = 'OrdenesLaboratorio';
+    protected $table      = 'SISJAEN.dbo.OrdenesLaboratorio';
     protected $primaryKey = 'IdOrdenLaboratorio';
     public $timestamps = false;
 
@@ -52,6 +52,7 @@ class Orden extends ModelBase
         'NumeroImpresion',
         'id_atencion',
         'empleado_id',
+        'IdReceta',
     ];
 
     protected $casts = [
@@ -108,6 +109,15 @@ class Orden extends ModelBase
             'IdServicio',
             'IdTipoServicio' // Local key on tipo servicio table...
         );
+    }
+
+    public function getEstadoColorTextAttribute(){
+        $data = [
+            'Procesando' => 'warning',
+            'Completado' => 'success',
+            'Ingresado' => 'primary',
+        ];
+        return $this->Estado ? $data[$this->Estado] : 'error';
     }
 
     public function updateEstado(){
