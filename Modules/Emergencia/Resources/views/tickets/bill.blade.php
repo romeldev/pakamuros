@@ -1,7 +1,7 @@
 @extends('emergencia::layouts.ticket')
 
 @section('content')
-    @include('emergencia::tickets.header')
+
     @php
         $footerNote = parametro(346);
     @endphp

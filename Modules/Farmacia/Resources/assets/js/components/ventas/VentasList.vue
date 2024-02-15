@@ -57,7 +57,7 @@
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions">
-                        <template #body.preprend>
+                        <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>

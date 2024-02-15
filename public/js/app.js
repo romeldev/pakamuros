@@ -55257,6 +55257,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sortable: false,
         value: "codigoDonante"
       }, {
+        text: "N°Doc",
+        sortable: false,
+        value: "nroDocumento"
+      }, {
         text: "Postulante",
         sortable: false,
         value: "postulante"
@@ -55283,11 +55287,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: "",
         sortable: false,
-        value: "actions"
+        value: "actions",
+        width: "2rem"
       }]
     };
   },
-  mounted: function mounted() {
+  created: function created() {
+    var temp = this.loadQueryFilter(this.form);
+    this.form = temp;
     this.connectSocket();
   },
   beforeDestroy: function beforeDestroy() {
@@ -121143,20 +121150,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   },
   created: function created() {
-    if (this.perPage) {
-      this.pagination.per_page = this.perPage;
-    }
-    this.addPerPageOption(this.perPage);
-    if (this.loadQuery) {
+    var _this = this;
+    return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
       var _this$pagination;
-      this.pagination = this.loadQueryFilter(this.pagination);
-      if (isNaN(parseInt((_this$pagination = this.pagination) === null || _this$pagination === void 0 ? void 0 : _this$pagination.per_page))) {
-        this.pagination.per_page = 15;
-      }
-    }
-    if (this.autoSearch) {
-      this.getRecords(false);
-    }
+      return _regeneratorRuntime().wrap(function _callee$(_context) {
+        while (1) switch (_context.prev = _context.next) {
+          case 0:
+            if (_this.perPage) {
+              _this.pagination.per_page = _this.perPage;
+            }
+            _this.addPerPageOption(_this.perPage);
+            _context.next = 4;
+            return _this.$nextTick();
+          case 4:
+            if (_this.loadQuery) {
+              _this.pagination = _this.loadQueryFilter(_this.pagination);
+              if (isNaN(parseInt((_this$pagination = _this.pagination) === null || _this$pagination === void 0 ? void 0 : _this$pagination.per_page))) {
+                _this.pagination.per_page = 15;
+              }
+            }
+            if (_this.autoSearch) {
+              _this.getRecords(false);
+            }
+          case 6:
+          case "end":
+            return _context.stop();
+        }
+      }, _callee);
+    }))();
   },
   methods: {
     addPerPageOption: function addPerPageOption(option) {
@@ -121183,35 +121204,35 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     getRecords: function getRecords() {
       var _arguments = arguments,
-        _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var resetPage, apiResource, params, _data$data, _yield$axios$get, data, per_page, _per_page, meta;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
               resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
-              if (resetPage) _this.pagination.current_page = 1;
-              _this.loading = true;
-              apiResource = _this.apiResource;
-              if (_this.saveQuery) _this.saveQueryFilter(_this.filtersComp);
-              params = _this.filtersComp.depureEmpty();
-              _context.prev = 6;
-              _context.next = 9;
+              if (resetPage) _this2.pagination.current_page = 1;
+              _this2.loading = true;
+              apiResource = _this2.apiResource;
+              if (_this2.saveQuery) _this2.saveQueryFilter(_this2.filtersComp);
+              params = _this2.filtersComp.depureEmpty();
+              _context2.prev = 6;
+              _context2.next = 9;
               return axios.get(apiResource, {
                 params: params
               });
             case 9:
-              _yield$axios$get = _context.sent;
+              _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this.records = data.data || data;
+              _this2.records = data.data || data;
               if ((data === null || data === void 0 || (_data$data = data.data) === null || _data$data === void 0 ? void 0 : _data$data.length) === 1) {
-                _this.$emit('handleItem', data.data[0]);
+                _this2.$emit('handleItem', data.data[0]);
               }
               if (data.hasOwnProperty('meta')) {
                 per_page = isNaN(parseInt(data.meta.per_page)) ? 15 : parseInt(data.meta.per_page);
                 delete data.meta.path;
-                _this.pagination = data.meta;
-                _this.pagination.per_page = per_page;
+                _this2.pagination = data.meta;
+                _this2.pagination.per_page = per_page;
               } else {
                 _per_page = isNaN(parseInt(data.per_page)) ? 15 : parseInt(data.per_page);
                 meta = {
@@ -121222,27 +121243,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   to: data.to,
                   total: data.total
                 };
-                _this.pagination = meta;
+                _this2.pagination = meta;
               }
-              _context.next = 19;
+              _context2.next = 19;
               break;
             case 16:
-              _context.prev = 16;
-              _context.t0 = _context["catch"](6);
-              _this.$toast('error', _context.t0);
+              _context2.prev = 16;
+              _context2.t0 = _context2["catch"](6);
+              _this2.$toast('error', _context2.t0);
             case 19:
-              _context.prev = 19;
-              _this.loading = false;
-              return _context.finish(19);
+              _context2.prev = 19;
+              _this2.loading = false;
+              return _context2.finish(19);
             case 22:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[6, 16, 19, 22]]);
+        }, _callee2, null, [[6, 16, 19, 22]]);
       }))();
     },
     download: function download() {
-      var _this2 = this;
+      var _this3 = this;
       //download csv
       this.loading = true;
       var apiResource = this.apiResource + '/download';
@@ -121258,9 +121279,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         document.body.appendChild(link);
         link.click();
       })["catch"](function (error) {
-        _this2.$toast('error', error);
+        _this3.$toast('error', error);
       })["finally"](function () {
-        _this2.loading = false;
+        _this3.loading = false;
       });
     },
     dblclick: function dblclick(target, _ref2) {
@@ -147554,9 +147575,28 @@ var render = function render() {
         })];
       }
     }, {
-      key: "precalificacion",
+      key: "edad_postulante_anos",
       fn: function fn(_ref2) {
         var item = _ref2.item;
+        return [_c("v-chip", {
+          staticClass: "ma-2 py-0 my-0",
+          attrs: {
+            label: "",
+            small: "",
+            outlined: "",
+            set: _vm.isMen = item.idTipoSexo == 1,
+            color: _vm.isMen ? "primary" : "error"
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("\n                        " + _vm._s(_vm.isMen ? "mdi-face-man" : "mdi-face-woman") + "\n                    ")]), _vm._v(" "), _c("b", [_vm._v(_vm._s(item.edad_postulante_anos))])], 1)];
+      }
+    }, {
+      key: "precalificacion",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_c("CState", {
           attrs: {
             values: item.precalificacion,
@@ -147566,56 +147606,57 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
-        return [_c("CEmptyActionsBtn", [_c("template", {
-          slot: "appends"
-        }, [_vm.barItem("bs.seleccion", "Modificar") ? _c("v-list-item", {
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_c("CDataActionsDial", {
           attrs: {
-            disabled: !item.show_btns.edit
+            hiddeWatch: "",
+            permissions: "bs.seleccion"
           },
           on: {
             click: function click($event) {
-              return _vm.$emit("click:crud", "edit", item);
+              return _vm.$emit("click:crud", $event, item);
             }
-          }
-        }, [_c("v-list-item-title", {
-          "class": item.show_btns.edit ? "blue--text" : ""
-        }, [_c("v-icon", {
-          attrs: {
-            color: "blue",
-            left: "",
-            dark: ""
-          }
-        }, [_vm._v(" mdi-pencil-outline ")]), _vm._v("\n                                EDITAR")], 1)], 1) : _vm._e(), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.generateDoc(item.id);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "success--text"
-        }, [_c("v-icon", {
-          attrs: {
-            color: "success",
-            left: "",
-            dark: ""
-          }
-        }, [_vm._v(" mdi-file-document ")]), _vm._v("\n                                GENERAR DOCUMENTO")], 1)], 1), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.eliminar(item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "error--text"
-        }, [_c("v-icon", {
-          attrs: {
-            color: "error",
-            left: "",
-            dark: ""
-          }
-        }, [_vm._v(" mdi-trash-can-outline ")]), _vm._v("\n                                ELIMINAR")], 1)], 1)], 1)], 2)];
+          },
+          scopedSlots: _vm._u([{
+            key: "opt.delete",
+            fn: function fn() {
+              return [_c("v-btn", {
+                attrs: {
+                  disabled: !_vm.$can("bs.seleccion", "E"),
+                  fab: "",
+                  "x-small": "",
+                  color: "error",
+                  title: "ELIMINAR"
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.eliminar(item);
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)];
+            },
+            proxy: true
+          }, {
+            key: "body.append",
+            fn: function fn() {
+              return [_c("v-btn", {
+                attrs: {
+                  fab: "",
+                  "x-small": "",
+                  color: "warning",
+                  title: "TICKET"
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.generateDoc(item.id);
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1)];
+            },
+            proxy: true
+          }], null, true)
+        })];
       }
     }])
   })], 1)], 1);
@@ -196995,7 +197036,7 @@ var render = function render() {
             }
           },
           scopedSlots: _vm._u([{
-            key: "body.preprend",
+            key: "body.prepend",
             fn: function fn() {
               return [_c("v-btn", {
                 attrs: {
@@ -222444,7 +222485,7 @@ var render = function render() {
             }
           },
           scopedSlots: _vm._u([{
-            key: "body.preprend",
+            key: "body.prepend",
             fn: function fn() {
               return [_c("v-btn", {
                 attrs: {
@@ -228548,22 +228589,24 @@ var render = function render() {
       expression: "fab"
     }
   }, [_vm._v(" "), _vm._t("body", function () {
-    return [_vm._t("body.append"), _vm._v(" "), _c("v-btn", {
-      attrs: {
-        disabled: _vm.hiddeWatch && _vm.can("C"),
-        fab: "",
-        "x-small": "",
-        color: "primary",
-        title: "VISUALIZAR"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.$emit("click", "read");
+    return [_vm._t("body.append"), _vm._v(" "), _vm._t("opt.watch", function () {
+      return [_c("v-btn", {
+        attrs: {
+          disabled: _vm.hiddeWatch || !_vm.can("C"),
+          fab: "",
+          "x-small": "",
+          color: "primary",
+          title: "VISUALIZAR"
+        },
+        on: {
+          click: function click($event) {
+            return _vm.$emit("click", "read");
+          }
         }
-      }
-    }, [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-btn", {
+      }, [_c("v-icon", [_vm._v("mdi-eye")])], 1)];
+    }), _vm._v(" "), _c("v-btn", {
       attrs: {
-        disabled: _vm.hiddeEdit && _vm.can("M"),
+        disabled: _vm.hiddeEdit || !_vm.can("M"),
         fab: "",
         "x-small": "",
         color: "success",
@@ -228574,20 +228617,22 @@ var render = function render() {
           return _vm.$emit("click", "edit");
         }
       }
-    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-btn", {
-      attrs: {
-        disabled: _vm.hiddeDelete && _vm.can("E"),
-        fab: "",
-        "x-small": "",
-        color: "error",
-        title: "ELIMINAR"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.$emit("click", "delete");
+    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _vm._t("opt.delete", function () {
+      return [_c("v-btn", {
+        attrs: {
+          disabled: _vm.hiddeDelete || !_vm.can("E"),
+          fab: "",
+          "x-small": "",
+          color: "error",
+          title: "ELIMINAR"
+        },
+        on: {
+          click: function click($event) {
+            return _vm.$emit("click", "delete");
+          }
         }
-      }
-    }, [_c("v-icon", [_vm._v("mdi-delete")])], 1), _vm._v(" "), _vm._t("body.preprend")];
+      }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)];
+    }), _vm._v(" "), _vm._t("body.prepend")];
   })], 2);
 };
 var staticRenderFns = [];

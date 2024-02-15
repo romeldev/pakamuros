@@ -43,7 +43,7 @@
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)">
-                        <template #body.preprend>
+                        <template #body.prepend>
                             <v-btn @click="test(item.IdImpresora)" :disabled="hiddeWatch && can('C')" fab x-small color="primary"
                                 title="IMPRESIÓN DE PRUEBA">
                                 <v-icon>mdi-printer-pos-play-outline</v-icon>

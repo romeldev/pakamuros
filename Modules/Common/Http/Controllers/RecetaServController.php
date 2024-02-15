@@ -7,10 +7,12 @@ use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaServ;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Requests\RecetaServRequest;
+use Modules\Common\Models\Empleado;
 
 class RecetaServController extends Controller
 {
@@ -93,8 +95,7 @@ class RecetaServController extends Controller
         $receta = $recetaServ;
 
         $receta->load(['Diagnosticos', 'Detalles.Item']);
-
-        $view = view('emergencia::tickets.receta-serv', compact('receta'))->render();
+        $view = view('emergencia::tickets.receta-serv2', compact('receta'))->render();
 
         if($request->format=='html'){
             return $view;

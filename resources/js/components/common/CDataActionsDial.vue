@@ -12,19 +12,23 @@
         </template>
         <slot name="body">
             <slot name="body.append"></slot>
-            <v-btn @click="$emit('click', 'read')" :disabled="hiddeWatch && can('C')" fab x-small color="primary"
-                title="VISUALIZAR">
-                <v-icon>mdi-eye</v-icon>
-            </v-btn>
-            <v-btn @click="$emit('click', 'edit')" :disabled="hiddeEdit && can('M')" fab x-small color="success"
+            <slot name="opt.watch">
+                <v-btn @click="$emit('click', 'read')" :disabled="hiddeWatch || !can('C')" fab x-small color="primary"
+                    title="VISUALIZAR">
+                    <v-icon>mdi-eye</v-icon>
+                </v-btn>
+            </slot>
+            <v-btn @click="$emit('click', 'edit')" :disabled="hiddeEdit || !can('M')" fab x-small color="success"
                 title="EDITAR">
                 <v-icon>mdi-pencil</v-icon>
             </v-btn>
-            <v-btn @click="$emit('click', 'delete')" :disabled="hiddeDelete && can('E')" fab x-small color="error"
-                title="ELIMINAR">
-                <v-icon>mdi-delete</v-icon>
-            </v-btn>
-            <slot name="body.preprend"></slot>
+            <slot name="opt.delete">
+                <v-btn @click="$emit('click', 'delete')" :disabled="hiddeDelete || !can('E')" fab x-small color="error"
+                    title="ELIMINAR">
+                    <v-icon>mdi-delete</v-icon>
+                </v-btn>
+            </slot>
+            <slot name="body.prepend"></slot>
         </slot>
     </v-speed-dial>
 </template>

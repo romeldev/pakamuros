@@ -29,7 +29,7 @@ class PostulanteRENIECResource extends JsonResource
             'IdEstadoCivil'             => null,
             'IdDocIdentidad'            => $this->IdDocIdentidad,
             'IdTipoOcupacion'           => null,
-            'IdPaisDomicilio'           => $this->IdPaisDomicilio,
+            'IdPaisDomicilio'           => $this->IdPaisDomicilio ?? 166,
             'IdDepartamentoDomicilio'   => $this->IdDepartamentoDomicilio,
             'IdProvinciaDomicilio'      => $this->IdProvinciaDomicilio,
             'IdDistritoDomicilio'       => $this->IdDistritoDomicilio,

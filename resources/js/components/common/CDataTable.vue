@@ -101,12 +101,13 @@ export default {
             this.$emit('update:busy', val);
         }
     },
-    created() {
+    async created() {
 
         if (this.perPage) {
             this.pagination.per_page = this.perPage;
         }
         this.addPerPageOption(this.perPage);
+        await this.$nextTick();
         if (this.loadQuery) {
             this.pagination = this.loadQueryFilter(this.pagination);
             if (isNaN(parseInt(this.pagination?.per_page))) {
