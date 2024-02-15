@@ -9,8 +9,8 @@
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N°DOCUMENTO POSTULANTE" v-model="form.nroDocumento" hide-details dense
-                            outlined clearable @keydown.enter="getData()">
+                        <v-text-field label="N°DOCUMENTO POSTULANTE" v-model="form.nroDocumento" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -33,11 +33,33 @@
                 <template #estadoexamenfisico="{ item }">
                     <CState :values="item.estadoexamenfisico" xsmall></CState>
                 </template>
+                <template #edad_postulante_anos="{ item }">
+                    <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.idTipoSexo == 1)"
+                        :color="isMen ? 'primary' : 'error'">
+                        <v-icon left>
+                            {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
+                        </v-icon>
+                        <b>{{ item.edad_postulante_anos }}</b>
+                    </v-chip>
+                </template>
                 <template #precalificacion="{ item }">
                     <CState :values="item.precalificacion" xsmall></CState>
                 </template>
                 <template #actions="{ item }">
-                    <CEmptyActionsBtn>
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeWatch permissions="bs.seleccion">
+                        <template #opt.delete>
+                            <v-btn @click="eliminar(item)" :disabled="!$can('bs.seleccion', 'E')" fab x-small
+                                color="error" title="ELIMINAR">
+                                <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                        </template>
+                        <template #body.append>
+                            <v-btn fab x-small color="warning" title="TICKET" @click="generateDoc(item.id)">
+                                <v-icon>mdi-file-document </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
+                    <!-- <CEmptyActionsBtn>
                         <template slot="appends">
                             <v-list-item :disabled="!item.show_btns.edit" v-if="barItem('bs.seleccion', 'Modificar')"
                                 @click="$emit('click:crud', 'edit', item)">
@@ -56,7 +78,7 @@
                                     ELIMINAR</v-list-item-title>
                             </v-list-item>
                         </template>
-                    </CEmptyActionsBtn>
+                    </CEmptyActionsBtn> -->
                 </template>
             </CDataTable>
         </v-card-text>
@@ -81,13 +103,14 @@ export default {
             { text: "F. Solicitud", sortable: false, value: "fechaSolicitud" },
             { text: "Codigo Post.", sortable: false, value: "codigoPostulante" },
             { text: "Codigo Donan.", sortable: false, value: "codigoDonante" },
+            { text: "N°Doc", sortable: false, value: "nroDocumento" },
             { text: "Postulante", sortable: false, value: "postulante" },
             { text: "E.Años", sortable: false, value: "edad_postulante_anos", },
             { text: "Tip. Don.", sortable: false, value: "tipodonante_text", },
             { text: "Diferido", sortable: false, value: "motivo_diferido", },
             { text: "Exam. Fisico", sortable: false, value: "estadoexamenfisico", },
             { text: "Precalificación", sortable: false, value: "precalificacion", },
-            { text: "", sortable: false, value: "actions", },
+            { text: "", sortable: false, value: "actions", width: "2rem"},
         ]
     }),
     mounted() {

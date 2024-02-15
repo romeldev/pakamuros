@@ -164,6 +164,7 @@
                     </v-alert></v-col>
             </v-row>
         </v-card-actions>
+        <PDFDialog ref="pdfDialog"></PDFDialog>
         <!-- <v-card-actions>
             <v-spacer></v-spacer>
             <v-btn color="primary" outlined @click="save()" v-if="isNull(form.id) || altered"> GUARDAR PACIENTE</v-btn>
@@ -421,8 +422,10 @@ export default {
             await this.getCentrosPoblados();
         },
         openSolicitud(id) {
-            const routeData = this.$router.resolve({ name: 'bs.seleccion.form', params: { id: id } });
-            window.open(routeData.href, '_blank');
+            // const routeData = this.$router.resolve({ name: 'bs.seleccion.form', params: { id: id } });
+            // window.open(routeData.href, '_blank');
+            let url = "/bancosangre/donacion/seleccion/print/"+id;
+            this.$refs.pdfDialog.openForm(url);
         }
     }
 }
