@@ -15,7 +15,7 @@ class SolicitudRespuestasShowResource extends JsonResource
     public function toArray($request)
     {
         $this->load('respuestasExaminador.preguntavf');
-        $respuestas = $this->respuestasExaminador->sortBy('preguntavf.orden_pregunta', 'desc');
+        $respuestas = $this->respuestasExaminador->sortByDesc('preguntavf.orden_pregunta');
         return [
             'SolicitudId' => $this->id,
             'IdTipoSexo' => $this->postulante->IdTipoSexo,
