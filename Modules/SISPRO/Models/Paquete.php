@@ -421,6 +421,7 @@ class Paquete extends ModelSISPRO {
     {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->consultaPaquete(explode('.', $this->Nombre)[0]);
+        // dd($res);
         if($res['success']) $this->guardarRespuestaConsulta($res['data']);
         return $res;
     }
@@ -437,8 +438,6 @@ class Paquete extends ModelSISPRO {
     public function guardarRespuestaConsulta($data)
     {
         $carga = $data['carga'];
-        $observaciones = $data['observaciones'];
-
         $pasoId = $data['proceso']['codigo'];
         $pasoDescripcion = $data['proceso']['descripcion'];
         $pasoEstado = $data['proceso']['estado'];
@@ -460,7 +459,7 @@ class Paquete extends ModelSISPRO {
         $this->AteConsolidadas = $carga['consolidada']?? null;
         $this->AteObservadas = $carga['observada']?? null;
         $this->AteProduccion = $carga['produccion']?? null;
-        $this->Observaciones = $data['observaciones']?? null;
+        $this->Observaciones = $data['observaciones'];
 
         $this->RespuestaConsulta = $data;
         $this->FechaConsulta = now();
@@ -537,21 +536,9 @@ class Paquete extends ModelSISPRO {
 
     public function actualizaEstadoFuasObservados()
     {
-        dd($this->Observaciones);
-
-
-
-        $observacionesFua = [];
-
         foreach($this->Observaciones as $observacion){
-            $key = $observacion['fua']?? null;
-            if(!$key) continue;
-            $observacionesFua[$observacion['fua']][] = $observacion['mensaje'];
-        }
 
-        foreach($observacionesFua as $nroFua => $observacionFua)
-        {
-            $parts = explode('-', $nroFua);
+            $parts = explode('-', $observacion['fua']);
             $ipress = substr($parts[0], -5);
             $lote = $parts[1];
             $correlativo = $parts[2];
@@ -564,7 +551,7 @@ class Paquete extends ModelSISPRO {
 
             if($fua){
                 $fua->IdEstado = EstadoFua::OBSERVADO;
-                $fua->EstadoObservaciones = $observacionFua;
+                $fua->EstadoObservaciones = $observacion['errores'];
                 $fua->save();
             }
         }
