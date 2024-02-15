@@ -47,8 +47,7 @@ class ServicioSoasis
     			->withBasicAuth('00004210', 'kAES6pPT')
                 ->get($url);
 
-
-            
+            dd($res->status());
                 
             if($res->status()==200){
                 $data = $res->json();

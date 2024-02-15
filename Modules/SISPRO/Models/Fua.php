@@ -109,7 +109,7 @@ class Fua extends ModelSISPRO {
         'FechaRegistro',
         'IdDigitador',
 
-        'EstadoObservaciones'
+        'EstadoObservaciones',
     ];
 
     protected $casts = [

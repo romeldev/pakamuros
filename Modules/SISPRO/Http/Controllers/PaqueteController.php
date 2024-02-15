@@ -99,8 +99,7 @@ class PaqueteController extends Controller
                 'consulta' => $consulta,
                 'paquete' => new PaqueteResource($paquete)
             ];
-            return response()->json(['data' => $data]);
-
+            // return response()->json(['data' => $data]);
             DB::connection('sispro')->commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {

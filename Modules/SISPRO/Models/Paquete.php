@@ -482,6 +482,8 @@ class Paquete extends ModelSISPRO {
         // dd('array', $this->toArray());
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
 
+        dd('aki');
+
         $this->actualizaEstadoFuasObservados();
     }
     
@@ -553,8 +555,6 @@ class Paquete extends ModelSISPRO {
                 $fua->IdEstado = EstadoFua::OBSERVADO;
                 $fua->EstadoObservaciones = $observacion['errores'];
                 $fua->save();
-
-                dd($fua->toArray());
             }
         }
     }

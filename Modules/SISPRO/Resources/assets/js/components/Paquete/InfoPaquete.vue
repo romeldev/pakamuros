@@ -84,6 +84,11 @@
                                         :color="`#${item.Estado.Color}`"
                                     >{{item.Estado.Descripcion}}</v-chip>
                                 </template>
+                                <template v-slot:[`item.actions`]="{ item }" >
+                                    <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-btn>
+                                </template>
                             </v-data-table>
                         </v-card>
                     </v-col>
@@ -114,11 +119,18 @@
                 Total Fuas: {{form.Fuas.length}}
             </v-card-actions>
         </v-card>
+
+        <FuaForm ref="FuaForm" />
     </v-dialog>
 </template>
 
 <script>
+import FuaForm from './../Fua/FuaForm.vue'
+
 export default {
+    components: {
+        FuaForm
+    },
     data() {
         return {
             toggleObservaciones: false,
@@ -165,7 +177,7 @@ export default {
                 { text: 'SERVICIO', value: 'Servicio' },
                 { text: 'PERIODO', value: 'Periodo' },
                 { text: 'ESTADO', value: 'Estado' },
-                { text: 'OPCIONES', value: '' },
+                { text: 'OPCIONES', value: 'actions', align: 'right' },
             ],
 
             obsHeaders: [
