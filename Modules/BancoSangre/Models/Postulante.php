@@ -227,7 +227,7 @@ class Postulante extends ModelBase
         $this->IdEstadoCivil = $option->IdEstadoCivil;
         $this->IdDocIdentidad = $option->IdDocIdentidad;
         $this->IdTipoOcupacion = $option->IdTipoOcupacion;
-        $this->IdPaisDomicilio = $option->IdPaisDomicilio;
+        $this->IdPaisDomicilio = $option->IdPaisDomicilio ?? 166;
         $this->IdDepartamentoDomicilio = $option->IdDepartamentoDomicilio;
         $this->IdProvinciaDomicilio = $option->IdProvinciaDomicilio;
         $this->IdDistritoDomicilio = $option->IdDistritoDomicilio;

@@ -30,7 +30,7 @@ class PostulanteReq extends FormRequest
             // 'IdProcendencia'           => 'required',
             'IdEstadoCivil'            => 'required',
             'IdTipoOcupacion'          => 'required',
-            'IdPaisDomicilio'          => 'required',
+            'IdPaisDomicilio'          => 'nullable',
             'IdDepartamentoDomicilio'  => $per_cond,
             'IdProvinciaDomicilio'     => $per_cond,
             'IdDistritoDomicilio'      => $per_cond,
