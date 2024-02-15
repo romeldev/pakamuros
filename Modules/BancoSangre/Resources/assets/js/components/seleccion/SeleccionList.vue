@@ -113,7 +113,9 @@ export default {
             { text: "", sortable: false, value: "actions", width: "2rem"},
         ]
     }),
-    mounted() {
+    created() {
+        let temp = this.loadQueryFilter(this.form);
+        this.form = temp
         this.connectSocket();
     },
     beforeDestroy() {
