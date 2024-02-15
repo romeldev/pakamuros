@@ -9,7 +9,83 @@ use GuzzleHttp\Psr7\Request;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 
-class SISFiliacionService {
+class ConsultaSis2 {
+
+    public $usuario;
+    public $clave;
+    public $dni;
+    public $url;
+
+    function __construct()
+	{
+		$this->usuario = param('CONSULTA_SIS.USUARIO');
+		$this->clave = param('CONSULTA_SIS.CLAVE');
+		$this->dni = param('CONSULTA_SIS.DNI');
+		$this->url = param('CONSULTA_SIS.URL');
+		// $this->url = urlIp($this->url);
+	}
+
+    public function consultaDocumento($tipoDocumento, $nroDocumento)
+	{
+		$session = $this->getAutorization($this->usuario, $this->clave);
+
+        $body =
+        '<?xml version="1.0" encoding="utf-8"?>
+			<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+				xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+				<soap:Body>
+					<ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
+						<intOpcion>1</intOpcion>
+						<strAutorizacion>'.$session.'</strAutorizacion>
+						<strDni>'.$this->dni.'</strDni>
+						<strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
+						<strNroDocumento>'.$nroDocumento.'</strNroDocumento>
+					</ConsultarAfiliadoFuaE>
+				</soap:Body>
+        </soap:Envelope>';
+
+        $fetchService = config('sis.bridge');
+
+        $response = Http::withHeaders([
+            'User-Agent' => getUserAgent(),
+        ])->post($fetchService, [
+            'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
+            'method' => 'POST',
+            'body' => $body,
+            'headers' => [
+                'content-type' => 'text/xml; charset=utf-8',
+                "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+            ]
+        ]);
+
+        try {
+            $xml = json_decode($response->body());
+
+            $xml = str_replace('soap:', '', $xml);
+            $xml = simplexml_load_string($xml);
+
+            $data = (array) $xml->Body->ConsultarAfiliadoFuaEResponse->ConsultarAfiliadoFuaEResult?? null;
+
+            if($data['IdError']==='0') {
+                return [
+                    'success' => true,
+                    'data' => $data,
+                ];
+            }else {
+                return [
+                    'success' => false,
+                    'message' => "Error: (IdError: {$data['IdError']}) {$data['Resultado']}",
+                ];
+            }
+        } catch (\Exception $e) {
+            return [
+                'success' => false,
+                'error' => $e->getMessage(),
+            ];
+        }
+		
+	}
+
     public static function consulta(int $opcion, array $params)
     {
         // TipoDocumento
