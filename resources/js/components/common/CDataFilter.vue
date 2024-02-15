@@ -8,9 +8,9 @@
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
-                        <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'"
+                        <v-btn class="font-weight-bold font-custom control-label" :color="seeMoreCmp ? 'error' : 'primary'"
                             small text @click="clickSeeMore">
-                            <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
+                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
                         </v-btn>
                     </template>
@@ -38,7 +38,7 @@
 
             </v-row>
         </legend>
-        <template v-if="see_more">
+        <template v-if="seeMoreCmp">
             <v-row class="mt-2" dense>
                 <!-- <slot name="body.prepend">
                 </slot> -->
@@ -59,19 +59,31 @@
 <script>
 export default {
     props: {
-        iconTag: { type: String, required: true, },
-        iconColor: { type: String, default: null },
-        textTag: { type: String, required: true, },
-        filter: { type: Boolean, default: false, },
-        crud: { type: Boolean, default: false, },
         clearable: { type: Boolean, default: false, },
+        crud: { type: Boolean, default: false, },
+        filter: { type: Boolean, default: false, },
+        iconColor: { type: String, default: null },
+        iconTag: { type: String, required: true, },
+        textTag: { type: String, required: true, },
+        value: { type: Boolean, default: null },
     },
     data: () => ({
-        see_more: false,
+        seeMore: false,
     }),
+    computed:{
+        seeMoreCmp: {
+            get() {
+                return this.isNotNull(this.value) ? this.value : this.seeMore;
+            },
+            set(value) {
+                this.seeMore = value;
+                this.$emit('input', value);
+            }
+        }
+    },
     methods: {
         clickSeeMore() {
-            this.see_more = !this.see_more;
+            this.seeMoreCmp = !this.seeMoreCmp;
         },
     },
 }

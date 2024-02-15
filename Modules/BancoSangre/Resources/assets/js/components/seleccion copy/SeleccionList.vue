@@ -23,7 +23,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery loadQuery
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryOpt
                 :filters="form">
                 <template #estadoexamenfisico="{ item }">
                     <CState :values="item.estadoexamenfisico" xsmall></CState>
