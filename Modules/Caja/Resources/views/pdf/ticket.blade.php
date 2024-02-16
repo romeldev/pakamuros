@@ -17,7 +17,7 @@
         </tr>
     </table>
     <hr class="line" style="margin: 4px">
-    <table width="100%">
+    <table width="100%" style="margin-bottom: 2px">
         <tr>
             <td colspan="2">
                 <span class="font-size-9">Fecha Emisión:
@@ -33,12 +33,12 @@
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">Cliente: {{ ucwords(strtolower($resource->razon_social_receptor)) }}</span>
+                <span class="font-size-9">Cliente: {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">Paciente: {{ ucwords(strtolower($resource->paciente_text ?? $resource->RazonSocial)) }}</span>
+                <span class="font-size-9">Paciente: {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial,MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)

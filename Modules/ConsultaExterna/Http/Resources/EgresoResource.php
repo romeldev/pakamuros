@@ -25,6 +25,7 @@ class EgresoResource extends JsonResource
                 ? $this->DatosAdicionales->IdEstablecimientoDestino
                 : $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino,
             'NroReferencia' => $this->DatosAdicionales->NroReferenciaDestino,
+            'ProximaCita'=>$this->DatosAdicionales->ProximaCita,
 
             'Observaciones' => $this->AtencionCe->CitaObservaciones,
         ];

@@ -41,9 +41,9 @@
     <hr class="line">
     <div style="font-size: 14px">
         <div>Creado Por: @yield('creadoPor')</div>
-        <div style="margin-left: 90px">@yield('fechaCrea')</div>
+        <div style="margin-left: 79px">@yield('fechaCrea')</div>
         <div>Impreso Por: {{ ucwords(strtolower($usuarioImprime)) }}</div>
-        <div style="margin-left: 95px">{{ now()->format('d/m/Y h:i A') }}</div>
+        <div style="margin-left: 83px">{{ now()->format('d/m/Y h:i A') }}</div>
     </div>
     <div class="text-center text-bold" style="margin: 20px 0;">
         @yield('mensaje')

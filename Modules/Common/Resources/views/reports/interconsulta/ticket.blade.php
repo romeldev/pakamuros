@@ -9,9 +9,9 @@
 @endsection
 @section('fecha',$atencion->FechaHoraIngreso->format('d/m/Y'))
 @section('hora',$atencion->FechaHoraIngreso->format('h:i A'))
-@section('consultorio', ucwords(strtolower($atencion->ServicioIngreso->Nombre)))
-@section('medico', ucwords(strtolower($atencion->MedicoIngreso->Empleado->ApellidosNombres)))
-@section('paciente',ucwords(strtolower($atencion->Paciente->ApellidosNombres)))
+@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre,MB_CASE_LOWER, "UTF-8")))
+@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
+@section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('edad', $atencion->EdadText)
 @section('historia',$atencion->Paciente->NumeroHistoria)
 @section('cuenta',$atencion->IdCuenta)
@@ -22,7 +22,7 @@
 @section('bottom')
 <div>
     Especialidad : 
-    <span>{{ ucwords(strtolower($interconsulta->EspecialidadSolicitada->Nombre)) }}</span>
+    <span>{{ ucwords(mb_convert_case($interconsulta->EspecialidadSolicitada->Nombre,MB_CASE_LOWER, "UTF-8")) }}</span>
 </div>
 <hr class="line">
 <div>

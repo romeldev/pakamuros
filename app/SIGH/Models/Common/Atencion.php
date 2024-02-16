@@ -909,6 +909,7 @@ class Atencion extends ModelSIGH
             $this->DatosAdicionales->IdEstablecimientoDestino = null;
             $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
             $this->DatosAdicionales->NroReferenciaDestino = null;
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
         }
         $this->DatosAdicionales->save();
 

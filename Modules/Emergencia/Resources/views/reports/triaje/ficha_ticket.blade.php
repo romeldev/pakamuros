@@ -59,7 +59,7 @@
                 <td class="text-bold" style="padding-top: 10px;">1. DATOS DEL PACIENTE</td>
             </tr>
             <tr>
-                <td>{{ucwords(strtolower($ingreso->NombresApellidos))}}</td>
+                <td>{{ucwords(mb_convert_case($ingreso->NombresApellidos, MB_CASE_LOWER, "UTF-8"))}}</td>
             </tr>
             <tr>
                 <td>F.Nacimiento: {{ $ingreso->FechaNacimiento? $ingreso->FechaNacimiento->format('d/m/Y'): null }}</td>
@@ -133,7 +133,7 @@
                 <td class="text-bold" style="padding-top: 10px;">7. SERVICIO DE ATENCION</td>
             </tr>
             <tr>
-                <td>{{ ucwords(strtolower($triaje->servicio->Nombre)) }}</td>
+                <td>{{ ucwords(mb_convert_case($triaje->servicio->Nombre, MB_CASE_LOWER, "UTF-8")) }}</td>
             </tr>
             <tr class="text-right text-italic">
                 <td>Fecha: {{ $triaje->FechaCreacion->format('d/m/Y') }}</td>
