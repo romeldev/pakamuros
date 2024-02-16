@@ -210,11 +210,6 @@ export default {
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;
             }
-            if (!this.queryActions) return;
-            this.$router.replace({
-                name: this.$route.name,
-                query: {},
-            })
         },
         replaceRecords(records) {
             this.records = records;
