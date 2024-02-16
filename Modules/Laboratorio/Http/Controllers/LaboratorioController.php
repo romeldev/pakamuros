@@ -12,6 +12,7 @@ use Illuminate\Database\Query\JoinClause;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\CajaComprobantePago;
 use Ramsey\Uuid\Uuid;
 
 class LaboratorioController extends Controller
@@ -21,11 +22,12 @@ class LaboratorioController extends Controller
     {
         $serie = $request->serie;
         $correlativo    = str_pad($request->nro_doc, 6, "0", STR_PAD_LEFT);
+        $bill = CajaComprobantePago::where('NroSerie', $serie)->whereRaw("CAST(NroDocumento AS INTEGER) = $correlativo")->first();
         //$correlativo = $request->nro_doc;
         $resultado = DB::connection("sqlsrv_sigh")->select("EXEC CajaComprobantePagoServiciosPorNroSerieNroDocumentoConexion ?,?", [$serie, $correlativo]);
         $resultado = collect($resultado);
         $groups = $resultado->groupBy('idOrdenPago');
-        $comprobante = $groups->mapWithKeys(function ($group, $key) {
+        $comprobante = $groups->mapWithKeys(function ($group, $key) use ($bill) {
             $value = $group[0];
             $fecha = "";
             $paciente = null;
@@ -57,6 +59,7 @@ class LaboratorioController extends Controller
             }
             return [
                 [
+                    'IdReceta'           => $bill->IdReceta,
                     'idOrdenPago'        => $key, // $key is what we grouped by, it'll be constant by each  group of rows
                     'NroDocumento'       => trim($NroDocumento),
                     'IdPaciente'         => $IdPaciente,
