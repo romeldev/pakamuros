@@ -154,11 +154,12 @@
     @php
         /*ORDENES MEDICAS*/
         $solicitudes = $atencion->RecetasServ;
+        // dd($solicitudes->toArray());
         $procedimientos = $atencion->procedimientos->map(function ($item) {
             $item->Detalles = implode('', ['(', $item->producto->Codigo, ' - ', $item->producto->Nombre, ')']);
             return $item;
         });
-        $labSol = $solicitudes->whereIn('IdPuntoCarga', [2, 3, 11]);
+        $labSol = $solicitudes->whereIn('IdPuntoCarga', [2, 3]);
         $callback = function ($item) {
             $item->Detalles = $item->Detalles
                 ->map(function ($diag) {
@@ -172,7 +173,7 @@
         $labImgs = $labImgs->map($callback);
 
         /*OTRAS ORDENES*/
-        $otrasSol = $solicitudes->whereNotIn('IdPuntoCarga', [2, 3, 4, 11, 20, 21, 22, 23]);
+        $otrasSol = $solicitudes->whereNotIn('IdPuntoCarga', [2, 3, 4, 20, 21, 22, 23]);
         $otrasSol = $otrasSol->map($callback);
 
         /*RECETAS*/
