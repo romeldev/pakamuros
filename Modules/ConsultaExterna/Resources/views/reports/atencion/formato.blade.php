@@ -297,11 +297,8 @@
                 <br>
                 <div class="col-12">
                     <div class="col-3">
-                        <span>FECHA: {{$atencion->DatosAdicionales->ProximaCita ? $atencion->DatosAdicionales->ProximaCita->format('d/m/Y'):'' }}</span>                       
-                    </div>
-                    <div class="col-3">
-                        <span>HORA: </span>
-                    </div>
+                        <span>PRÓXIMA CITA: {{$atencion->DatosAdicionales->ProximaCita ? $atencion->DatosAdicionales->ProximaCita->format('d/m/Y'):'' }}</span>                       
+                    </div>                    
                 </div>
                 <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN:</span>
             </div>
