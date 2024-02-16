@@ -497,7 +497,8 @@ if (! function_exists('make_watermark')) {
 if (! function_exists('getUserAuth')) {
     function getUserAuth()
     {
-        $user = auth()->user() ?? User::firstWhere('session_id',request()->session);
+        $user = auth()->user();
+        $user = auth()->user() ?? User::whereNotNull('session_id')->firstWhere('session_id',request()->session);
         return $user;
     }
 }

@@ -71,6 +71,8 @@ class SolicitudProcedimientoController extends Controller
         if($request->format=='html'){
             return $view;
         }
+        // dd(auth()->user());
+        dd(getUserAuth());
         return TicketGenerator::make($view, 80, 90);
     }
 }

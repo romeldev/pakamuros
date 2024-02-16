@@ -9,7 +9,7 @@ use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoShowResource;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoNotaIngreso;
-use Modules\Farmacia\Models\Ingreso;
+use Modules\Farmacia\Models\NotaIngreso;
 
 class NotaIngresoController extends Controller
 {
@@ -20,7 +20,7 @@ class NotaIngresoController extends Controller
         return NotaIngresoResource::collection($records);
     }
 
-    public function show(Ingreso $ingreso)
+    public function show(NotaIngreso $ingreso)
     {
         $ingreso->load([
             'detalles.bien.saldos',

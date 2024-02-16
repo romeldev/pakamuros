@@ -2,7 +2,7 @@
 
 namespace Modules\Farmacia\Models;
 
-class Ingreso extends FarmMovimiento
+class NotaIngreso extends FarmMovimiento
 {
     protected $primaryKey   = "MovNumero";
 
