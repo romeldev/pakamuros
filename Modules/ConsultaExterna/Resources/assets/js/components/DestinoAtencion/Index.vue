@@ -29,6 +29,17 @@
                         @change="changeDestino"
                         :readonly="readonly"
                     ></v-select>
+                </v-col>               
+                <v-col cols="12" sm="6" v-if="form.IdDestinoAtencion===60">
+                    <v-text-field dense outlined
+                        type="date"
+                        label="Proxima Cita"
+                        v-model="form.ProximaCita"
+                        hide-details="auto"
+                        :error="form.errors.has('ProximaCita')"
+                        :error-messages="form.errors.get('ProximaCita')"
+                        :readonly="readonly"
+                    ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-select dense outlined clearable
@@ -54,7 +65,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" sm="6">
                     <select-establecimiento dense outlined
                         ref="SelectEstablecimiento"
                         :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`"
@@ -144,6 +155,7 @@ export default {
                 IdEstablecimiento: null,
                 NroReferencia: null,
                 Observaciones: null,
+                ProximaCita: null,
             }),
 
             tiposReferencia: [
@@ -169,6 +181,10 @@ export default {
                     }else {
                         data.FechaHoraEgreso = this.$moment().format('YYYY-MM-DDTHH:mm')
                     }
+                    if(data.ProximaCita){
+                        data.ProximaCita=this.$moment(data.ProximaCita).format('YYYY-MM-DD')
+                    }
+                    
                     this.form.fill(data)
 
 
