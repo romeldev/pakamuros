@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+            <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
@@ -38,7 +38,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery loadQuery
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
@@ -191,6 +191,7 @@ export default {
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
+            seeMore: false,
         }),
         headers: [
             { text: "N° Orden", value: "IdOrdenLaboratorio", width: "4rem" },
@@ -223,8 +224,6 @@ export default {
         },
     },
     created() {
-        let temp = this.loadQueryFilter(this.form);
-        this.form = temp
         this.geMeta();
         this.connectSocket();
     },

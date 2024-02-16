@@ -45,7 +45,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
                 :filters="form" @dblclick:row="ticket">
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice
@@ -127,8 +127,6 @@ export default {
         },
     },
     created() {
-        let temp = this.loadQueryFilter(this.form);
-        this.form = temp
         this.getMaestras();
     },
     methods: {
