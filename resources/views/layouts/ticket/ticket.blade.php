@@ -1,8 +1,5 @@
 @php
-use Modules\Common\Models\Empleado;
-    $userId = Auth::user()->IdEmpleado;
-    $usuarioImprime = $userId ? Empleado::find($userId): null;
-    $usuarioImprime = $usuarioImprime? $usuarioImprime->Nombres.' '.$usuarioImprime->ApellidoPaterno: 'Desconocido';
+    $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -14,15 +11,18 @@ use Modules\Common\Models\Empleado;
     <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
 </head>
 <body>
-    @include('consultaexterna::reports.atencion.encabezado')
+    @include('layouts.ticket.encabezado')
     <hr class="line">
     <div class="text-center text-bold" style="font-size: 22px;">
         @yield('documento')
+        <div style="padding-bottom:5px">@yield('documentoSc')</div>
         <div>@yield('puntoCarga')</div>
         <div style="font-size:18px;">@yield('adicional')</div>
         <div style="font-size:26px; padding-bottom:5px">@yield('cupo')</div>
+
     </div>
     <div><!-- cuerpo -->
+        @yield('top')
         <div>
             Fecha: @yield('fecha')
             <span style="margin-left: 80px;">Hora: @yield('hora')</span>
@@ -30,21 +30,21 @@ use Modules\Common\Models\Empleado;
         <div>Consultorio: @yield('consultorio')</div>
         <div>Médico: @yield('medico')</div>
         <hr class="line">
+        <div class="text-bold" >N° Archivo: @yield('archivo')</div>
         <div>Paciente: @yield('paciente')</div>
         <div>Edad: @yield('edad')</div>
         <div>N° Historia Clínica: @yield('historia')</div>
         <div>N° Cuenta: @yield('cuenta')</div>
-        <div class="text-bold" >N° Archivo: @yield('archivo')</div>
         <div>Tipo Financiamiento: @yield('financiamiento')</div>
-        @yield('otros')
+        @yield('bottom')
     </div><!-- fin cuerpo -->
     <hr class="line">
-    <div>
+    <div style="font-size: 14px">
         <div>Creado Por: @yield('creadoPor')</div>
         <div style="margin-left: 90px">@yield('fechaCrea')</div>
         <div>Impreso Por: {{ ucwords(strtolower($usuarioImprime)) }}</div>
         <div style="margin-left: 95px">{{ now()->format('d/m/Y h:i A') }}</div>
-        </div>
+    </div>
     <div class="text-center text-bold" style="margin: 20px 0;">
         @yield('mensaje')
     </div>

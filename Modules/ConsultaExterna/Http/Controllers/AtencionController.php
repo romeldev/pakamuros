@@ -290,7 +290,7 @@ class AtencionController extends Controller
             // dd($ordenPago->toArray());
         }
 
-        $view = view('consultaexterna::reports.atencion.ticket2', compact('atencion', 'mensajeTriaje', 'ordenPago'/*, 'usuarioImprime'*/))->render();
+        $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago'/*, 'usuarioImprime'*/))->render();
 
         if($request->format=='html') {
             return $view;

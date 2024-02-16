@@ -95,7 +95,7 @@ class RecetaServController extends Controller
         $receta = $recetaServ;
 
         $receta->load(['Diagnosticos', 'Detalles.Item']);
-        $view = view('emergencia::tickets.receta-serv2', compact('receta'))->render();
+        $view = view('emergencia::tickets.receta-serv', compact('receta'))->render();
 
         if($request->format=='html'){
             return $view;

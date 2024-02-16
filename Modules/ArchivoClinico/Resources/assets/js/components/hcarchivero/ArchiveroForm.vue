@@ -86,7 +86,6 @@
             hide-details="auto"
             dense
             outlined 
-            :readonly="action!='create'"
             append-icon="mdi-magnify"
             @keyup.enter="getData()"
           >

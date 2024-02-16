@@ -145305,7 +145305,6 @@ var render = function render() {
       "hide-details": "auto",
       dense: "",
       outlined: "",
-      readonly: _vm.action != "create",
       "append-icon": "mdi-magnify"
     },
     on: {

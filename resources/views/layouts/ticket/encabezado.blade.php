@@ -16,14 +16,11 @@
     //     'direccion' => $direccion,
     //     'telefono' => $telefono,
     // ]);
+    //dd($logoHospital)
 @endphp
 
 <div class="text-center">
-
-    @if ($logoHospital)
-        <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
-    @endif
-
+    <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="width: 100px; height: 100px;padding-bottom:0px; margin-bottom:0px">
     <div class="text-bold">{{ $nombre }}</div>
     <div style="font-size: 12px;">RUC: {{ $ruc }}</div>
     <div style="font-size: 12px;">{{ $direccion }}</div>

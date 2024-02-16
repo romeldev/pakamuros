@@ -122,7 +122,7 @@ class AdmisionController extends Controller
     public function bill(Atencion $atencion)
     {
         $data['atencion'] = $atencion;
-        $view = view('emergencia::tickets.bill2', compact('atencion'));
+        $view = view('emergencia::tickets.bill', compact('atencion'));
         // return $view;
 
         $factor = 2.845;

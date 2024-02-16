@@ -1,51 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
-</head>
-<body>
-    @php
-        $atencion = $receta->Atencion;
-        $paciente = $atencion->Paciente;
+@extends('layouts.ticket.ticket')
+@php
+    $atencion = $receta->Atencion;
+    $paciente = $atencion->Paciente;
+    $diagnosticos = $receta->Diagnosticos;
+    $formatCant = function($cant) {
+        //formatear a dos digitos, llenar de ceros a la izquierda si es necesario
+        return str_pad($cant, 2, '0', STR_PAD_LEFT);
+    };
 
-        $diagnosticos = $receta->Diagnosticos;
-
-        // dd($diagnosticos->toArray());
-
-        $formatCant = function($cant) {
-
-            //formatear a dos digitos, llenar de ceros a la izquierda si es necesario
-            return str_pad($cant, 2, '0', STR_PAD_LEFT);
-        };
-
-    @endphp
-
-    <div>
-        @include('consultaexterna::reports.atencion.encabezado')
-    </div>
-    <hr class="line">
-
-    <div class="text-center text-bold" style="font-size: 22px;">SOLICITUD MÉDICA</div>
-    <div class="text-center text-bold" style="font-size: 22px;">{{ strtoupper($receta->PuntoCarga->Descripcion) }}</div>
-    <br>
-
-    <div>Fecha: {{ $receta->FechaReceta? $receta->FechaReceta->format('d/m/Y h:i A'): null }}</div>
-    <div>Consultorio: {{ $atencion->ServicioIngreso->Nombre }}</div>
-    <div>Prof.Salud: {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</div>
-    <hr class="line">
-
-    <div><b>N° ORDEN: {{ $receta->idReceta }}</b></div>
-    <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
-    <div>N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
-    <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
-    <div>Paciente: {{ $atencion->Paciente->ApellidosNombres }}</div>
-    <div>Financiamiento: {{ $atencion->TipoFinanciamiento->Descripcion }}</div>
-    <div>Edad: {{ $atencion->EdadText }}</div>
-
+@endphp
+@section('documento','SOLICITUD MÉDICA')
+@section('puntoCarga',strtoupper($receta->PuntoCarga->Descripcion))
+@section('cupo',$receta->idReceta)
+@section('fecha',$receta->FechaReceta ? $receta->FechaReceta->format('d/m/Y'): null)
+@section('hora',$receta->FechaReceta ? $receta->FechaReceta->format('h:i A'): null)
+@section('consultorio', ucwords(strtolower($atencion->ServicioIngreso->Nombre)))
+@section('medico', ucwords(strtolower($atencion->MedicoIngreso->Empleado->ApellidosNombres)))
+@section('paciente',ucwords(strtolower($atencion->Paciente->ApellidosNombres)))
+@section('edad', $atencion->EdadText)
+@section('historia',$atencion->Paciente->NumeroHistoria)
+@section('cuenta',$atencion->IdCuenta)
+@section('archivo',$atencion->Paciente->NumeroArchivo)
+@section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
+@section('bottom')
     <div>
         <b>Diagnosticos:</b> <br>
         <div style="margin-left: 10px;">
@@ -54,9 +31,7 @@
             @endforeach
         </div>
     </div>
-
     <hr class="line">
-
     <div>
         <table class="table table-bordered">
             <thead>
@@ -77,12 +52,7 @@
             </tbody>
         </table>
     </div>
-    <hr class="line">
-    <div class="text-italic text-right">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
-
-    <br> <br>
-    <div class="text-center">
-        <b>Conserve su TIKET-CENTRAL</b>
-    </div>
-</body>
-</html>
+@endsection
+@section('creadoPor',$atencion->cuenta->UsuarioCrea->Nombres.' '.$atencion->cuenta->UsuarioCrea->ApellidoPaterno)
+@section('fechaCrea',$atencion->cuenta->FechaCreacion->format('d/m/Y h:i A'))
+@section('mensaje','Conserve su TIKET-CENTRAL')
