@@ -1,7 +1,7 @@
 @extends('layouts.pdf')
 
 @section('content')
-    @php
+    @php        
         $datAdic = $atencion->paciente->DatosAdicionales;
         $consulta = $atencion->atencionCe;
         $callbackValStr = function ($item, $len = 80) {
@@ -297,10 +297,10 @@
                 <br>
                 <div class="col-12">
                     <div class="col-3">
-                        <span>FECHA:</span>
+                        <span>FECHA: {{$atencion->DatosAdicionales->ProximaCita ? $atencion->DatosAdicionales->ProximaCita->format('d/m/Y'):'' }}</span>                       
                     </div>
                     <div class="col-3">
-                        <span>HORA:</span>
+                        <span>HORA: </span>
                     </div>
                 </div>
                 <span>CONTRAREFERENCIA AL ESTABLECIMIENTO DE ORIGEN:</span>
