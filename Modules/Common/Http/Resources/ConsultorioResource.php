@@ -32,7 +32,7 @@ class ConsultorioResource extends JsonResource
             'EdadMaxima' => $this->EdadMaxima,
             
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
-            'CostoCeroCe' => $this->CostoCeroCe,
+            'CostoCeroCe' => $this->CostoCeroCE==='S',
             'RequiereTriaje' => $this->RequiereTriaje,
             
             'UsaModuloNinoSano' => $this->UsaModuloNinoSano,

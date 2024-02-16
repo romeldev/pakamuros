@@ -67,9 +67,10 @@ class OrdenLaboratorioController extends Controller
         try {
             DB::beginTransaction();
             $IdEmpleado = $request->IdEmpleado;
+            $IdReceta = $request->IdReceta ?? ($request->TipoReferencia === 'N° Orden' ? $request->CodigoReferencia : null);
             $request->merge([
                 'empleado_id'        => $IdEmpleado,
-                'IdReceta' => $request->TipoReferencia === 'N° Orden' ? $request->CodigoReferencia : null,
+                'IdReceta' => $IdReceta,
             ]);
             $orden = OrdenLaboratorio::create($request->all());
             $IdOrdenLaboratorio = $orden->IdOrdenLaboratorio;

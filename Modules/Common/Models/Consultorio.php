@@ -28,7 +28,7 @@ class Consultorio  extends ModelSIGH
         'EdadMaxima',
         
         'GeneraFuaEnCita',
-        'CostoCeroCe',
+        'CostoCeroCE',
         'RequiereTriaje',
         
         'UsaModuloNinoSano',
@@ -56,7 +56,7 @@ class Consultorio  extends ModelSIGH
         'EdadMaxima' => 'integer',
         
         'GeneraFuaEnCita' => 'boolean',
-        'CostoCeroCe' => 'boolean',
+        // 'CostoCeroCE' => 'boolean',
         'RequiereTriaje' => 'boolean',
         
         'UsaModuloNinoSano' => 'boolean',
@@ -101,7 +101,7 @@ class Consultorio  extends ModelSIGH
         $this->EdadMaxima = $request->IdTipoEdad? $request->EdadMaxima: null;
         
         $this->GeneraFuaEnCita = $request->GeneraFuaEnCita?? null;
-        $this->CostoCeroCe = $request->CostoCeroCe?? null;
+        $this->CostoCeroCE = $request->CostoCeroCe? 'S': null;
         $this->RequiereTriaje = $request->RequiereTriaje?? null;
         $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
         $this->UsaModuloMaterno = $request->UsaModuloMaterno?? null;

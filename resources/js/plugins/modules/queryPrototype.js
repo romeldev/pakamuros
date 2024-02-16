@@ -49,17 +49,19 @@ Object.defineProperty(Object.prototype, 'toQuery', {
 Object.defineProperty(Object.prototype, 'formatQuery', {
     value: function () {
         let that = this;
+        // console.log('init', that)
         for (let key in that) {
             if (that[key] == null) continue;
             if (typeof that[key] == 'string') {
                 let format = that[key].tryToFormat();
-                console.log(typeof format)
-                that[key] = that[key].tryToFormat();
+                // console.log(that[key], format, typeof format)
+                that[key] = format;
             }
             if (Array.isArray(that[key])) {
                 that[key] = that[key].formatQuery();
             }
         }
+        // console.log('end', that)
         return that
     }
 })
@@ -205,7 +207,6 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
         if (that == '') return '';
         if (that == null || that == undefined) return null;
         number = Number(that);
-        // if (isNaN(number)) return this.toString();
         if (isNaN(number)) return that.toString();
         return number;
     }
@@ -214,8 +215,7 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
 Object.defineProperty(String.prototype, 'tryToBoolean', {
     value: function () {
         let that = this;
-        if (that == '') return '';
-        if (that == null || that == undefined) return null;
+        // if (that == null || that == undefined) return null;
         isBool = that.toLowerCase() == 'true' || that.toLowerCase() == 'false';
         if (!isBool) return that.toString();
         return that.toLowerCase() == 'true';
@@ -225,10 +225,13 @@ Object.defineProperty(String.prototype, 'tryToBoolean', {
 Object.defineProperty(String.prototype, 'tryToFormat', {
     value: function () {
         let that = this;
+        let nullval = that.depureEmpty();
+        if (nullval === null) return null;
         let number = that.tryToNumber();
-        if(typeof number == 'number') return number;
+        if (typeof number == 'number') return number;
         let boolean = that.tryToBoolean();
-        if(typeof boolean == 'boolean') return boolean;
+        if (typeof boolean == 'boolean') return boolean;
+        // if (that === '') return null;
         return that.toString();
     }
 })
@@ -248,13 +251,12 @@ Object.defineProperty(String.prototype, 'tryToFormat', {
  * // filledObj es { name: 'John', age: 30, city: 'New York' }
  */
 Object.defineProperty(Object.prototype, 'fillMatch', {
-    value: function (value) {
-        // let that = { ...this };
+    value: function (value, ignoreVoid = false) {
         for (let key in this) {
             if (this.hasOwnProperty(key)
                 && value.hasOwnProperty(key)
-                && value[key] !== undefined
-                && value[key] !== null) {
+                && (ignoreVoid ? (value[key] !== null && value[key] !== undefined) : true)
+                ) {
                 this[key] = value[key];
             }
         }
@@ -285,3 +287,11 @@ Object.defineProperty(Object.prototype, 'depureEmpty', {
         return that;
     }
 });
+
+Object.defineProperty(String.prototype, 'depureEmpty', {
+    value: function () {
+        let that = this;
+        if (that.length === 0 || that === null || that === undefined) return null;
+        return that.toString();
+    }
+})

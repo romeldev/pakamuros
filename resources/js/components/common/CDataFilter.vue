@@ -4,7 +4,7 @@
             <v-row dense no-gutters justify="space-between">
                 <v-col cols="auto">
                     <v-chip small label outlined>
-                        <VueIcon :icon="iconTag" :color="iconColor"/>
+                        <VueIcon :icon="iconTag" :color="iconColor" />
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
@@ -18,8 +18,8 @@
                         <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                        <v-btn v-if="clearable" color="error" @click="$emit('click:clean')" fab x-small
-                            title="LIMPIAR FILTROS" outlined>
+                        <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
+                            outlined>
                             <v-icon>mdi-broom</v-icon>
                         </v-btn>
                     </template>
@@ -70,7 +70,7 @@ export default {
     data: () => ({
         seeMore: false,
     }),
-    computed:{
+    computed: {
         seeMoreCmp: {
             get() {
                 return this.isNotNull(this.value) ? this.value : this.seeMore;
@@ -85,6 +85,13 @@ export default {
         clickSeeMore() {
             this.seeMoreCmp = !this.seeMoreCmp;
         },
+        clickClean() {
+            this.$router.replace({
+                name: this.$route.name,
+                query: {},
+            })
+            this.$emit('click:clean');
+        }
     },
 }
 </script>

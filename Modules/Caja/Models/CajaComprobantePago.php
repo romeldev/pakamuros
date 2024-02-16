@@ -58,29 +58,30 @@ class CajaComprobantePago extends ModelSIGH
     ];
 
     protected $casts = [
-        'IdComprobantePago' => 'integer',
-        'SubTotal' => 'float',
-        'IGV' => 'float',
-        'Total' => 'float',
-        'TipoCambio' => 'float',
-        'IdTipoComprobante' => 'integer',
-        'IdCuentaAtencion' => 'integer',
-        'IdEstadoComprobante' => 'integer',
-        'IdGestionCaja' => 'integer',
-        'IdTipoPago' => 'integer',
-        'IdTipoOrden' => 'integer',
-        'Dctos' => 'float',
-        'IdPaciente' => 'integer',
-        'IdCajero' => 'integer',
-        'idTurno' => 'integer',
-        'idCaja' => 'integer',
-        'idFormaPago' => 'integer',
-        'idFarmacia' => 'integer',
-        'Exoneraciones' => 'float',
-        'Adelantos' => 'float',
-        'idTipoFinanciamiento' => 'integer',
-        'fechaEmision' => 'date',
-        'TieneCredito' => 'boolean',
+        'IdComprobantePago'     => 'integer',
+        'SubTotal'              => 'float',
+        'IGV'                   => 'float',
+        'Total'                 => 'float',
+        'TipoCambio'            => 'float',
+        'IdTipoComprobante'     => 'integer',
+        'IdCuentaAtencion'      => 'integer',
+        'IdEstadoComprobante'   => 'integer',
+        'IdGestionCaja'         => 'integer',
+        'IdTipoPago'            => 'integer',
+        'IdTipoOrden'           => 'integer',
+        'Dctos'                 => 'float',
+        'IdPaciente'            => 'integer',
+        'IdCajero'              => 'integer',
+        'idTurno'               => 'integer',
+        'idCaja'                => 'integer',
+        'idFormaPago'           => 'integer',
+        'idFarmacia'            => 'integer',
+        'Exoneraciones'         => 'float',
+        'Adelantos'             => 'float',
+        'idTipoFinanciamiento'  => 'integer',
+        'fechaEmision'          => 'date',
+        'TieneCredito'          => 'boolean',
+        'IdReceta'              => 'integer',
     ];
 
     public function scopeWhereSerie($query, $serie)
@@ -288,6 +289,10 @@ class CajaComprobantePago extends ModelSIGH
     public function devoluciones()
     {
         return $this->hasMany(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
+    public function ordenSrvPago(){
+        return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }
 
     public function getTicket($format = 80, $height = null)

@@ -203,6 +203,9 @@ export default {
         },
         clear() {
             this.records = [];
+            this.clearFilters();
+        },
+        clearFilters() {
             this.pagination = { per_page: 15 };
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;

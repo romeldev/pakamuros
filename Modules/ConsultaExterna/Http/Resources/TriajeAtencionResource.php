@@ -40,7 +40,9 @@ class TriajeAtencionResource extends JsonResource
             'Filiacion' => $this->getFiliacion(),
 
             'GeneraPago' => $generaPago,
-            'OrdenPago' => $this->getOrdenPago($generaPago)
+            'OrdenPago' => $this->getOrdenPago($generaPago),
+
+            'CostoCeroCe' => $this->ServicioIngreso->CostoCeroCE==='S',
         ];
     }
 

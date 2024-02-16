@@ -74595,7 +74595,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     _faltaPagarConsulta: function _faltaPagarConsulta() {
       var _this$atencion, _this$atencion2, _this$atencion3;
-      return this.atencion && ((_this$atencion = this.atencion) === null || _this$atencion === void 0 ? void 0 : _this$atencion.GeneraPago) === true && ((_this$atencion2 = this.atencion) === null || _this$atencion2 === void 0 || (_this$atencion2 = _this$atencion2.OrdenPago) === null || _this$atencion2 === void 0 ? void 0 : _this$atencion2.EstadoFacturacion.IdEstadoFacturacion) !== 4 && ((_this$atencion3 = this.atencion) === null || _this$atencion3 === void 0 || (_this$atencion3 = _this$atencion3.OrdenPago) === null || _this$atencion3 === void 0 ? void 0 : _this$atencion3.OrdenPagoTotal) > 0;
+      return this.atencion && ((_this$atencion = this.atencion) === null || _this$atencion === void 0 ? void 0 : _this$atencion.GeneraPago) === true && ((_this$atencion2 = this.atencion) === null || _this$atencion2 === void 0 || (_this$atencion2 = _this$atencion2.OrdenPago) === null || _this$atencion2 === void 0 ? void 0 : _this$atencion2.EstadoFacturacion.IdEstadoFacturacion) !== 4 && ((_this$atencion3 = this.atencion) === null || _this$atencion3 === void 0 ? void 0 : _this$atencion3.CostoCeroCe) === false;
     }
   }),
   methods: {
@@ -95881,6 +95881,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       icon: "gif-jeringuilla",
       permissions: "Ventas",
       form: new Form({
+        SeeMore: false,
         hc: null,
         preventa: false,
         almacenId: null,
@@ -103467,6 +103468,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.atencion.fuenteFinanciamientoText = "PRIVADO";
       this.form.TipoReferencia = "N° Boleta";
       this.form.CodigoReferencia = data.serie + "-" + data.nro_doc;
+      this.form.IdReceta = data.IdReceta;
     },
     save: function save() {
       var _this13 = this;
@@ -103708,6 +103710,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     clearForm: function clearForm() {
       this.form.reset();
+      this.$refs.dataTable.clearFilters();
       this.getData();
     },
     geMeta: function geMeta() {
@@ -120968,6 +120971,13 @@ __webpack_require__.r(__webpack_exports__);
   methods: {
     clickSeeMore: function clickSeeMore() {
       this.seeMoreCmp = !this.seeMoreCmp;
+    },
+    clickClean: function clickClean() {
+      this.$router.replace({
+        name: this.$route.name,
+        query: {}
+      });
+      this.$emit('click:clean');
     }
   }
 });
@@ -121333,6 +121343,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     clear: function clear() {
       this.records = [];
+      this.clearFilters();
+    },
+    clearFilters: function clearFilters() {
       this.pagination = {
         per_page: 15
       };
@@ -197034,7 +197047,14 @@ var render = function render() {
         })], 1), _vm._v(" "), _c("v-spacer")];
       },
       proxy: true
-    }])
+    }]),
+    model: {
+      value: _vm.form.SeeMore,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SeeMore", $$v);
+      },
+      expression: "form.SeeMore"
+    }
   })], 1), _vm._v(" "), _c("v-card-text", [_c("CDataTable", {
     ref: "dataTable",
     attrs: {
@@ -228787,7 +228807,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.$emit("click:clean");
+        return _vm.clickClean();
       }
     }
   }, [_c("v-icon", [_vm._v("mdi-broom")])], 1) : _vm._e()]], 2), _vm._v(" "), _vm.crud ? [_vm._t("crud", function () {
@@ -483671,8 +483691,9 @@ var Form = /*#__PURE__*/function (_BaseForm) {
   }, {
     key: "fillMatch",
     value: function fillMatch(value) {
+      var ignoreVoid = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
       for (var key in this.data()) {
-        if (value[key] != null) {
+        if (this.hasOwnProperty(key) && value.hasOwnProperty(key) && (ignoreVoid ? value[key] !== null && value[key] !== undefined : true)) {
           this[key] = value[key];
         }
       }
@@ -483840,12 +483861,12 @@ if (token) {
 /*! no static exports found */
 /***/ (function(module, exports) {
 
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 /**
  * Convierte un objeto en una cadena de consulta URL codificada.
  *
@@ -483894,17 +483915,19 @@ Object.defineProperty(Object.prototype, 'toQuery', {
 Object.defineProperty(Object.prototype, 'formatQuery', {
   value: function value() {
     var that = this;
+    // console.log('init', that)
     for (var key in that) {
       if (that[key] == null) continue;
       if (typeof that[key] == 'string') {
         var format = that[key].tryToFormat();
-        console.log(_typeof(format));
-        that[key] = that[key].tryToFormat();
+        // console.log(that[key], format, typeof format)
+        that[key] = format;
       }
       if (Array.isArray(that[key])) {
         that[key] = that[key].formatQuery();
       }
     }
+    // console.log('end', that)
     return that;
   }
 });
@@ -484052,7 +484075,6 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
     if (that == '') return '';
     if (that == null || that == undefined) return null;
     number = Number(that);
-    // if (isNaN(number)) return this.toString();
     if (isNaN(number)) return that.toString();
     return number;
   }
@@ -484060,8 +484082,7 @@ Object.defineProperty(String.prototype, 'tryToNumber', {
 Object.defineProperty(String.prototype, 'tryToBoolean', {
   value: function value() {
     var that = this;
-    if (that == '') return '';
-    if (that == null || that == undefined) return null;
+    // if (that == null || that == undefined) return null;
     isBool = that.toLowerCase() == 'true' || that.toLowerCase() == 'false';
     if (!isBool) return that.toString();
     return that.toLowerCase() == 'true';
@@ -484070,10 +484091,13 @@ Object.defineProperty(String.prototype, 'tryToBoolean', {
 Object.defineProperty(String.prototype, 'tryToFormat', {
   value: function value() {
     var that = this;
+    var nullval = that.depureEmpty();
+    if (nullval === null) return null;
     var number = that.tryToNumber();
     if (typeof number == 'number') return number;
     var _boolean = that.tryToBoolean();
     if (typeof _boolean == 'boolean') return _boolean;
+    // if (that === '') return null;
     return that.toString();
   }
 });
@@ -484094,9 +484118,9 @@ Object.defineProperty(String.prototype, 'tryToFormat', {
  */
 Object.defineProperty(Object.prototype, 'fillMatch', {
   value: function value(_value) {
-    // let that = { ...this };
+    var ignoreVoid = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : false;
     for (var key in this) {
-      if (this.hasOwnProperty(key) && _value.hasOwnProperty(key) && _value[key] !== undefined && _value[key] !== null) {
+      if (this.hasOwnProperty(key) && _value.hasOwnProperty(key) && (ignoreVoid ? _value[key] !== null && _value[key] !== undefined : true)) {
         this[key] = _value[key];
       }
     }
@@ -484121,6 +484145,13 @@ Object.defineProperty(Object.prototype, 'depureEmpty', {
       }
     }
     return that;
+  }
+});
+Object.defineProperty(String.prototype, 'depureEmpty', {
+  value: function value() {
+    var that = this;
+    if (that.length === 0 || that === null || that === undefined) return null;
+    return that.toString();
   }
 });
 

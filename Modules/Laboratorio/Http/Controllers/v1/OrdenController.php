@@ -28,7 +28,6 @@ class OrdenController extends Controller
             $q->where('idEstado', 1);
         })
         ->whereNotNull('IdReceta')
-        // ->limit(200)
         ->orderBy('IdOrdenLaboratorio', 'desc')
         ->get();
         $errors = collect();

@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\ArchivoClinico\Jobs\CitaAsignadaJob;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionResource;
 use Modules\ConsultaExterna\Http\Requests\AdmisionRequest;
@@ -22,6 +23,7 @@ class AdmisionController extends Controller
             $admision = (new Admision())->saveAdmision($request);
 
             $cita = $admision->Cita->load('Atencion');
+            CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
 
             // return new AdmisionResource($admision);

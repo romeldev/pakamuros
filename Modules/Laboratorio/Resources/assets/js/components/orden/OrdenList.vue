@@ -241,6 +241,7 @@ export default {
         },
         clearForm() {
             this.form.reset();
+            this.$refs.dataTable.clearFilters();
             this.getData();
         },
         async geMeta() {
