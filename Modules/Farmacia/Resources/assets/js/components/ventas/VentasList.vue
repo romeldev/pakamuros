@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
@@ -79,6 +79,7 @@ export default {
         icon: "gif-jeringuilla",
         permissions: "Ventas",
         form: new Form({
+            SeeMore: false,
             hc: null,
             preventa: false,
             almacenId: null,
