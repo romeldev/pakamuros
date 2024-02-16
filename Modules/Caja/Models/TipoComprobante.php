@@ -3,6 +3,7 @@
 namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
+use Modules\Common\Models\Parametro;
 
 class TipoComprobante extends ModelSIGH
 {
@@ -23,6 +24,12 @@ class TipoComprobante extends ModelSIGH
                     'text' => $row->Descripcion
                 ];
             });
+    }
+
+    public function scopeUseInFarm($query)
+    {
+        $value = Parametro::firstWhere('IdParametro', 226)->ValorTexto;
+        return $query->where('IdTipoComprobante', $value);
     }
 
     public function getDescripcionAttribute($value)

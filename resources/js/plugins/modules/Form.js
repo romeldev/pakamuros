@@ -30,9 +30,12 @@ class Form extends BaseForm {
         super.fill(that);
     }
 
-    fillMatch(value){
-        for(let key in this.data()){
-            if (value[key] != null) {
+    fillMatch(value, ignoreVoid = false) {
+        for (let key in this.data()) {
+            if (this.hasOwnProperty(key)
+                && value.hasOwnProperty(key)
+                && (ignoreVoid ? (value[key] !== null && value[key] !== undefined) : true)
+            ) {
                 this[key] = value[key]
             }
         }

@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+            <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
@@ -38,7 +38,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery loadQuery
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
@@ -50,11 +50,27 @@
                     </v-chip>
                 </template>
                 <template #Areas="{ item }">
-                    <div v-for="(area, i) in item.Areas" :key="i" class="py-0 my-0 font-weight-bold">
-                        <span style="font-size: 0.6rem" class="py-0 my-0">{{
-                            area.Nombre
-                        }}</span>
-                    </div>
+                    <!-- <div :set="areasGroups = item.Areas.divide()">
+                        <table width="100%">
+                            <tr>
+                                <td v-for="(group, g) in areasGroups" :key="g"
+                                    :width="areasGroups.length > 1 ? '50%' : '100%'" class="align-top">
+                                    <table>
+                                        <tr v-for="(row, r) in group" :key="r">
+                                            <td>
+                                                <span style="font-size: 0.6rem" class="py-0 my-0">{{ row.Nombre }}</span>
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                    </div> -->
+                    <ul class="p-0 m-0">
+                        <li v-for="(area, i) in item.Areas" :key="i" class="p-0 m-0 font-weight-bold">
+                            <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
+                        </li>
+                    </ul>
                 </template>
                 <template #DescripcionServicio="{ item }">
                     <v-chip class="ma-2 py-0 my-0 font-weight-bold" label outlined x-small
@@ -66,14 +82,13 @@
                     </v-chip>
                 </template>
                 <template #Sexo="{ item }">
-                    <ul>
-                        <li>
-                            <span>{{ item.Sexo }}</span>
-                        </li>
-                        <li>
-                            <span>{{ item.Edad }}</span>
-                        </li>
-                    </ul>
+                    <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.Sexo != 'Femenino')"
+                        :color="isMen ? 'primary' : 'error'">
+                        <v-icon left>
+                            {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
+                        </v-icon>
+                        <b>{{ item.Edad }}</b>
+                    </v-chip>
                 </template>
                 <template #actions="{ item }">
                     <v-menu bottom offset-y>
@@ -176,11 +191,12 @@ export default {
             Estado: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
+            seeMore: false,
         }),
         headers: [
-            { text: "N° Orden", width: "4rem", value: "IdOrdenLaboratorio" },
+            { text: "N° Orden", value: "IdOrdenLaboratorio", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", width: "4rem", value: "IdCuenta" },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
             { text: "N° Doc.", value: "NroDocumento", sortable: false },
             { text: "N° H.C.", value: "NroHistoriaClinica", sortable: false },
             { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
@@ -208,8 +224,6 @@ export default {
         },
     },
     created() {
-        let temp = this.loadQueryFilter(this.form);
-        this.form = temp
         this.geMeta();
         this.connectSocket();
     },
@@ -227,6 +241,7 @@ export default {
         },
         clearForm() {
             this.form.reset();
+            this.$refs.dataTable.clearFilters();
             this.getData();
         },
         async geMeta() {

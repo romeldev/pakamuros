@@ -111,7 +111,7 @@ const mixin = {
                 if (filters.hasOwnProperty('originalData')) {
                     filters.fillMatch(query);
                 } else {
-                    filters = filters.fillMatch(query);
+                    filters.fillMatch(query);
                 }
             }
             return filters;

@@ -52,6 +52,7 @@
                     v-model="form.servicioId"
                     hide-details="auto"
                     class="input-prepend"
+                    @change="getData()"
                     >
                 </v-autocomplete>
             </v-col>
@@ -71,6 +72,17 @@
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field dense outlined clearable
+                    label="Nro Cuenta"
+                    placeholder="Nro Cuenta"
+                    v-model="form.cuentaAtencion"
+                    hide-details="auto"
+                    class="input-prepend"
+                    @keyup.enter="getData()"
+                >
+                </v-text-field>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
                     label="Nro Archivo"
                     placeholder="Nro Archivo"
                     v-model="form.archivo"
@@ -81,9 +93,25 @@
                 </v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
+                    label="Nro Historia"
+                    placeholder="Nro Historia"
+                    v-model="form.historia"
+                    hide-details="auto"
+                    class="input-prepend"
+                    @keyup.enter="getData()"
+                >
+                </v-text-field>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_desde" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                    outlined></v-text-field>
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Inicio" 
+                    hide-details dense
+                    outlined
+                    @keyup.enter="getData()"
+                    ></v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_hasta" type="date" clearable
@@ -93,6 +121,11 @@
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+            <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
+                <v-chip x-small dark
+                    :color="item.CuentaColor"
+                >{{item.CuentaDescripcion}}</v-chip>
+            </template>
         </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -147,24 +180,21 @@
         pageOptions: [10, 25, 50, 100],
 
         headers: [
-            
-            { text: "Archivo", value: "paciente.NroHistoriaClinica" },
+            { text: "Nro Cuenta", value: "IdCuentaAtencion" },
+            { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
+            { text: "Nro Historia", value: "paciente.NroDocumento" },
             { text: "Paciente", value: "ApellidosNombre" },
-            //{ text: "Sexo", value: "Sexo" },
-            //{ text: "Edad", value: "Edad" },
-            { text: "Departamento", value: "paciente.distrito_domicilio.provincia.departamento.Nombre" },
-            { text: "Provincia", value: "paciente.distrito_domicilio.provincia.Nombre" },
-            { text: "Distrito", value: "paciente.distrito_domicilio.Nombre" },
-            //{ text: "Centro Poblado", value: "centroPobladoProcedencia" },
+            { text: "Fuente Financiamiento", value: "fuenteFinanciamiento.Descripcion" },
+            { text: "Estado", value: "CuentaDescripcion", align: 'center' },
             { text: "Fecha Ingreso", value: "FechaIngreso" },
-            { text: "Fecha Egreso", value: "FechaEgreso" },
-            { text: "Condición Alta", value: "CondicionAlta.Descripcion" },
             { text: "Servicio Ingreso", value: "ServicioIngreso.Nombre" },
-            { text: "Servicio Egreso", value: "ServicioEgreso.Nombre" },
-            { text: "Tipo Alta", value: "TipoAlta.Descripcion" },
-            { text: "Gravedad", value: "Gravedad.Descripcion" },
             { text: "DX Ingreso", value: "DXIngreso" },
+            { text: "Gravedad", value: "Gravedad.Descripcion" },
+            { text: "Fecha Egreso", value: "FechaEgreso" },
+            { text: "Servicio Egreso", value: "ServicioEgreso.Nombre" },
             { text: "DX Egreso", value: "DXEgreso" },
+            { text: "Tipo Alta", value: "TipoAlta.Descripcion" },
+            { text: "Condición Alta", value: "CondicionAlta.Descripcion" },
         ],
     }),
     mounted() {
@@ -176,6 +206,7 @@
     },
     methods: {
         departamentoChange(){
+            this.getData()
             this.servicios = []
             this.form.especialidadId = null
             this.form.servicioId = null
@@ -183,6 +214,7 @@
             
         },
         especialidadChange(){
+            this.getData()
             this.form.servicioId = null
             this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
         },
@@ -190,6 +222,7 @@
             window.open(`/emergencia/reportes/${item.IdAtencion}/formato`, '_blank')
         },
         pacienteChange(){
+            this.getData()
             if (!this.form.pacienteId) {
                 this.pacientes = []
             }
@@ -199,24 +232,21 @@
             const dato = event.target.value
             if (dato.length >= 3) {
                 try {
-                const {data} = await axios.post('/emergencia/buscar-paciente',{
-                    data : event.target.value
-                });
-                this.pacientes = data
-            } catch (error) {
-                this.$toast("error", error.message);
+                    const {data} = await axios.post('/emergencia/buscar-paciente',{
+                        data : event.target.value
+                    });
+                    this.pacientes = data
+                } catch (error) {
+                    this.$toast("error", error.message);
+                }
             }
-            }
-            
+  
         },
         exportExcel(){
 
             let query = QueryString.stringify({
                 ...this.form.data(),
             });
-            /*const {data} = this.form.get("/emergencia/excel",{
-                params: {...this.form.data()}
-            })*/
             window.open(`/emergencia/excel?${query}`, '_blank')
         },
         async getData(resetPage=true) {
@@ -232,7 +262,6 @@
                 this.items = data.data
                 this.totalItems = data.meta.total;        
                 this.pageCount = data.meta.last_page;
-                console.log('data::'+JSON.stringify(data.data));
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -259,24 +288,5 @@
   </script>
   
   <style scoped>
-    .v-input__append-inner .v-input__icon.v-input__icon--append {
-        display: none;
-    }
-    .v-menu__content theme--light menuable__content__active v-autocomplete__content{
-        left: 1474px;
-    }
-    .custom-autocomplete .v-menu__content,
-    .custom-autocomplete .v-autocomplete__content {
-        left: 1474px !important;
-    }
-    .v-menu__content theme--light menuable__content__active v-autocomplete__content{
-        left: 1474px !important;
-    }
-    .centered-autocomplete .v-menu__content {
-        left: auto;
-        right: 0;
-        transform: translateX(-50%);
-    }
-
   </style>
   

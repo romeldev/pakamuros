@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Controllers;
 
+use App\Classes\MPDFClass;
 use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Medico;

@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use phpDocumentor\Reflection\Types\This;
 
 class AtencionDiagnosticoReportResource extends JsonResource
 {
@@ -15,12 +16,13 @@ class AtencionDiagnosticoReportResource extends JsonResource
      */
     public function toArray($request = null)
     {   
-        $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('Y-m-d');
+        $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('d-m-Y');
         $HoraIngreso           = Carbon::parse($this->HoraIngreso)->format('H:i:s');
-        $FechaEgreso           = Carbon::parse($this->FechaIngreso)->format('Y-m-d');
-        $HoraEgreso            = Carbon::parse($this->HoraEgreso)->format('H:i:s');
+        $FechaEgreso           = $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d-m-Y') : null;
+        $HoraEgreso            = $this->FechaEgreso ? Carbon::parse($this->HoraEgreso)->format('H:i:s'): null;
         return [
             'IdAtencion'            => $this->IdAtencion,
+            'IdCuentaAtencion'      => $this->IdCuentaAtencion,
             'paciente'              => $this->paciente,
             'ApellidosNombre'       => $this->paciente->ApellidoPaterno .' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             'Sexo'                  => $this->paciente->sexo->Descripcion,
@@ -35,10 +37,10 @@ class AtencionDiagnosticoReportResource extends JsonResource
             'HoraEgreso'            => $HoraEgreso,
             'CondicionAlta'         => $this->condicionAlta,
             'ServicioIngreso'       => $this->servicioIngreso,
-            'ServicioEgreso'        => $this->servicioEgreso,
+            'ServicioEgreso'        => $FechaEgreso ? $this->servicioEgreso : null,
             'TipoAlta'              => $this->tipoAlta,
-            //'consumo'               => $this->consumoServicio,
-            'Cuenta'                => $this->cuenta,
+            'CuentaDescripcion'     => $this->cuenta->estado->Descripcion,
+            'CuentaColor'           => $this->cuenta->estado->Color,
             'Gravedad'              => $this->gravedad,
             'DiagnosticosIngreso'   => $this->atencionDiagnosticosIngreso,
             'DXIngreso'             => isset($this->atencionDiagnosticosIngreso[0]) ?  $this->atencionDiagnosticosIngreso[0]->diagnostico->Descripcion : '',

@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
@@ -45,19 +45,27 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch saveQuery loadQuery
-                :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
+                :filters="form" @dblclick:row="ticket">
                 <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice
+                    </v-icon>
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
-                        :hiddeDelete="!item.CanDelete" :permissions="permissions"/>
+                        :hiddeDelete="!item.CanDelete" :permissions="permissions">
+                        <template #body.prepend>
+                            <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">
+                                <v-icon>mdi-file-document </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
                 </template>
             </CDataTable>
+            <CPrintTicket ref="PrintTicket" />
         </v-card-text>
     </v-card>
 </template>
@@ -71,6 +79,7 @@ export default {
         icon: "gif-jeringuilla",
         permissions: "Ventas",
         form: new Form({
+            SeeMore: false,
             hc: null,
             preventa: false,
             almacenId: null,
@@ -119,8 +128,6 @@ export default {
         },
     },
     created() {
-        let temp = this.loadQueryFilter(this.form);
-        this.form = temp
         this.getMaestras();
     },
     methods: {
@@ -141,6 +148,10 @@ export default {
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
+        },
+        ticket(item) {
+            let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
+            this.$refs.PrintTicket.open(url)
         },
     },
 };

@@ -233,17 +233,17 @@ class Atencion extends ModelSIGH
     {
         $this->attributes['IdFormaPago'] = $value;
     }
-    public function getConsumoServicioAttribute(){
+    public function getConsumoServicioAttribute()
+    {
         $formatter = new NumberFormatter('es_PE', NumberFormatter::CURRENCY);
         $total = 0.0;
         foreach ($this->ordenServicioConsumo as $consumoServicio) {
-            $servicioDespacho = ServicioDespacho::where('idOrden',$consumoServicio->IdOrden)->get();
+            $servicioDespacho = ServicioDespacho::where('idOrden', $consumoServicio->IdOrden)->get();
             foreach ($servicioDespacho as $despacho) {
-                $total += floatval($despacho->Total); 
+                $total += floatval($despacho->Total);
             }
         }
         return $formatter->formatCurrency($total, 'PEN');
-
     }
 
     // public function getIdFuenteFinanciamientoAttribute()
@@ -528,7 +528,7 @@ class Atencion extends ModelSIGH
 
     public function ordenServicioConsumo() // punto carga: consumo en servicio
     {
-        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->where('IdPuntoCarga',1);
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')->where('IdPuntoCarga', 1);
     }
 
     public function medicoIngreso()
@@ -811,6 +811,18 @@ class Atencion extends ModelSIGH
         return null;
     }
 
+    public function getInfoTextAttribute()
+    {
+        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
+        return implode([
+            "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
+            "(" . $this->tipoFinanciamiento->Descripcion . ")",
+            "(" . $this->Cuenta->Estado->Descripcion . ")",
+            "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
+            "(" . $ServicioActual->Nombre . ")",
+        ]);
+    }
+
 
     public function revertirAlta2($Motivo, $IdUsuario)
     {
@@ -897,6 +909,7 @@ class Atencion extends ModelSIGH
             $this->DatosAdicionales->IdEstablecimientoDestino = null;
             $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
             $this->DatosAdicionales->NroReferenciaDestino = null;
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
         }
         $this->DatosAdicionales->save();
 

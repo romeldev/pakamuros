@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\RecetaFarm;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
@@ -108,6 +109,10 @@ class FarmMovimientoVenta extends ModelSIGH
 
     public function ordenBien(){
         return $this->belongsTo(FactOrdenBien::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo'])->withDefault();
+    }
+
+    public function diagnostico(){
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
     }
 
     public function saveMovimiento($request): self

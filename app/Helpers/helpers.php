@@ -8,6 +8,7 @@ use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
 use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
 use App\SIGH\Models\Common\Parametro;
+use App\User;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Carbon;
@@ -490,5 +491,13 @@ if (! function_exists('make_watermark')) {
         imagedestroy($im);
 
         return asset("storage/watermark/" . $uuid);
+    }
+}
+
+if (! function_exists('getUserAuth')) {
+    function getUserAuth()
+    {
+        $user = auth()->user() ?? User::whereNotNull('session_id')->firstWhere('session_id',request()->session);
+        return $user;
     }
 }

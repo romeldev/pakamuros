@@ -4,13 +4,13 @@
             <v-row dense no-gutters justify="space-between">
                 <v-col cols="auto">
                     <v-chip small label outlined>
-                        <VueIcon :icon="iconTag" :color="iconColor"/>
+                        <VueIcon :icon="iconTag" :color="iconColor" />
                         {{ textTag }}
                     </v-chip>
                     <template v-if="filter">
-                        <v-btn class="font-weight-bold font-custom control-label" :color="see_more ? 'error' : 'primary'"
+                        <v-btn class="font-weight-bold font-custom control-label" :color="seeMoreCmp ? 'error' : 'primary'"
                             small text @click="clickSeeMore">
-                            <strong> {{ see_more ? "- Ocultar" : "+ Ver filtros" }}
+                            <strong> {{ seeMoreCmp ? "- Ocultar" : "+ Ver filtros" }}
                             </strong>
                         </v-btn>
                     </template>
@@ -18,8 +18,8 @@
                         <v-btn color="primary" @click="$emit('click:search')" fab x-small title="BUSCAR">
                             <v-icon>mdi-magnify</v-icon>
                         </v-btn>
-                        <v-btn v-if="clearable" color="error" @click="$emit('click:clean')" fab x-small
-                            title="LIMPIAR FILTROS" outlined>
+                        <v-btn v-if="clearable" color="error" @click="clickClean()" fab x-small title="LIMPIAR FILTROS"
+                            outlined>
                             <v-icon>mdi-broom</v-icon>
                         </v-btn>
                     </template>
@@ -38,7 +38,7 @@
 
             </v-row>
         </legend>
-        <template v-if="see_more">
+        <template v-if="seeMoreCmp">
             <v-row class="mt-2" dense>
                 <!-- <slot name="body.prepend">
                 </slot> -->
@@ -59,20 +59,39 @@
 <script>
 export default {
     props: {
-        iconTag: { type: String, required: true, },
-        iconColor: { type: String, default: null },
-        textTag: { type: String, required: true, },
-        filter: { type: Boolean, default: false, },
-        crud: { type: Boolean, default: false, },
         clearable: { type: Boolean, default: false, },
+        crud: { type: Boolean, default: false, },
+        filter: { type: Boolean, default: false, },
+        iconColor: { type: String, default: null },
+        iconTag: { type: String, required: true, },
+        textTag: { type: String, required: true, },
+        value: { type: Boolean, default: null },
     },
     data: () => ({
-        see_more: false,
+        seeMore: false,
     }),
+    computed: {
+        seeMoreCmp: {
+            get() {
+                return this.isNotNull(this.value) ? this.value : this.seeMore;
+            },
+            set(value) {
+                this.seeMore = value;
+                this.$emit('input', value);
+            }
+        }
+    },
     methods: {
         clickSeeMore() {
-            this.see_more = !this.see_more;
+            this.seeMoreCmp = !this.seeMoreCmp;
         },
+        clickClean() {
+            this.$router.replace({
+                name: this.$route.name,
+                query: {},
+            })
+            this.$emit('click:clean');
+        }
     },
 }
 </script>

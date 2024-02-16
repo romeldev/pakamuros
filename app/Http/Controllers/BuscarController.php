@@ -12,6 +12,7 @@ use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\ConsultaSis;
+use App\Services\ConsultaSis2;
 use App\Services\Identidad;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
@@ -719,7 +720,7 @@ class BuscarController extends Controller
         $success = false;
         $message = false;
 
-        $consultaSis = new ConsultaSis();
+        $consultaSis = new ConsultaSis2();
 
 
         if($request->TipoBusqueda=='PorDocumento'){
