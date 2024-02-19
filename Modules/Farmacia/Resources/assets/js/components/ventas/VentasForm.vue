@@ -334,7 +334,7 @@ export default {
                     this.findPreventa(data.IdPreVenta);
                 }
                 else {
-                    this.findVenta(data.MovNumero, data.MovTipo);
+                    this.findVenta(data.MovNumero);
                 }
             }
         },
@@ -367,7 +367,7 @@ export default {
         },
         async findVenta(movNumero, type) {
             this.form.busy = true;
-            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}-${type}`);
+            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
         },

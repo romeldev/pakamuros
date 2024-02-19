@@ -23,39 +23,22 @@ class TestOrdenController extends Controller
     public function test(Request $request)
     {
         $records = Orden::with('atencion')
-        ->where('id_atencion','>', 0)
-        ->where('IdPaciente', 0)
-        // ->whereNotIn('id_atencion',[635726, 560993, 512849, 483682, 422409])
-        ->orderBy('IdOrdenLaboratorio', 'desc')
-        ->get();
+            ->whereHas('atencion')
+            ->where('id_atencion', '>', 0)
+            ->where('NroHistoriaClinica', 0)
+            ->orderBy('IdOrdenLaboratorio', 'desc')
+            // ->limit(5)
+            ->get();
         $errors = collect();
+        // dd($records->toArray());
         foreach ($records as $key => $row) {
-            $err = [
-                'Id' => $row->IdOrdenLaboratorio,
-                'IdCuenta' => $row->id_atencion,
-                'Tipo' => $row->TipoReferencia,
-                'FullName' => $row->ApellidosNombres,
-                'NewName' => null,
-                'Date' => $row->FechaCreacion
-            ];
             $cuenta = $row->atencion;
-            if (!isset($cuenta->Paciente)) {
-                $cuenta = Atencion::find($row->id_atencion);
+            $fullname = $row->ApellidosNombres;
+            $temp = $row->atencion->paciente->ApellidosNombres;
+            if ($fullname === $temp) {
+                $row->NroHistoriaClinica = $cuenta->paciente->NroHistoriaClinica;
+                $row->save();
             }
-            if (!isset($cuenta->Paciente)) {
-                $err['NewName'] = 'S/N';
-                $errors->push($err);
-                continue;
-            }
-            $fullname = $cuenta->Paciente->ApellidosNombres;
-            // dd($fullname, $row->ApellidosNombres, $cuenta);
-            if (str_replace(" ", "", $fullname) != str_replace(' ','',$row->ApellidosNombres)) {
-                $err['NewName'] = $fullname;
-                $errors->push($err);
-                continue;
-            }
-            $row->IdPaciente = $cuenta->IdPaciente;
-            $row->save();
         }
         dd($errors->toArray());
         return response()->json([
@@ -63,16 +46,104 @@ class TestOrdenController extends Controller
             'errors' => $errors->toArray()
         ]);
     }
+    public function fixReceta2(Request $request)
+    {
+        $records = Orden::with([
+            'examenes.plantilla', 'atencion' => function ($q) {
+                $q->with(['RecetasServ' => function ($q) {
+                    $q->whereIn('IdPuntoCarga', [2, 3, 32])
+                        ->with('Detalles.Item');
+                }]);
+            }
+        ])
+            ->whereHas('atencion', function ($q) {
+                $q->whereHas('RecetasServ', function ($q) {
+                    $q->whereIn('IdPuntoCarga', [2, 3, 32]);
+                });
+            })
+            ->where('id_atencion', '>', 0)
+            ->where('TipoReferencia', 'N° Boleta')
+            ->whereNull('IdReceta')
+            // ->where('IdPaciente', 0)
+            // ->whereNotIn('id_atencion',[635726, 560993, 512849, 483682, 422409])
+            ->whereDate('FechaCreacion', '>=', '2024-01-01')
+            ->orderBy('IdOrdenLaboratorio', 'desc')
+            // ->limit(5)
+            ->get();
+        $errors = collect();
+        // dd($records->toArray());
+        foreach ($records as $key => $row) {
+            $err = [
+                'Id' => $row->IdOrdenLaboratorio,
+                'IdCuenta' => $row->id_atencion,
+                'Tipo' => $row->TipoReferencia,
+                'FullName' => $row->ApellidosNombres,
+                'NewName' => null,
+                'Date' => $row->FechaCreacion,
+                'CptExams' => [],
+                'CptReceta' => []
+            ];
+            $cuenta = $row->atencion;
+            $cpt_exams = $row->examenes->map(function ($row) {
+                return $row->plantilla->codigo;
+            })->toArray();
+            //remove null
+            $cpt_exams = array_filter($cpt_exams);
+            $cpt_exams = array_unique($cpt_exams);
+            $cpt_exams = array_values($cpt_exams);
+            $receta = $cuenta->RecetasServ->whereIn('IdPuntoCarga', 2)->first();
+            $values = $cuenta->RecetasServ->map(function ($row) {
+                return $row->Detalles->map(function ($row) {
+                    return $row->Item->Codigo;
+                })->toArray();
+            })->toArray();
+            $temp_Values = [];
+            foreach ($values as $key => $value) {
+                $temp_Values = array_merge($temp_Values, $value);
+            }
+            $values = array_unique($temp_Values);
+            $err['CptExams'] = $cpt_exams;
+            $err['CptReceta'] = $values;
+            // dd($values);
+
+            if ($receta) {
+                $cpt = $receta->Detalles->map(function ($row) {
+                    return $row->Item->Codigo;
+                })->toArray();
+                $cpt = array_unique($cpt);
+                // dd($cpt, $cpt_exams);
+                //check if theis are equals
+                if (
+                    count($cpt) > 0 && count($cpt_exams) > 0 &&
+                    count($cpt) == count($cpt_exams)
+                    && count(array_diff($cpt, $cpt_exams)) == 0
+                ) {
+                    $row->IdReceta = $receta->idReceta;
+                    $row->save();
+                } else {
+                    $errors->push($err);
+                }
+            } else {
+                $errors->push($err);
+            }
+        }
+        dd($errors->toArray());
+        return response()->json([
+            'message' => 'Registros actualizados',
+            'errors' => $errors->toArray()
+        ]);
+    }
+
     public function fixRecetas(Request $request)
     {
         $records = Orden::with('receta')
-        ->where('TipoReferencia', 'N° Orden')
-        ->whereHas('receta', function ($q) {
-            $q->where('idEstado', 1);
-        })
-        ->whereNotNull('IdReceta')
-        ->orderBy('IdOrdenLaboratorio', 'desc')
-        ->get();
+            ->where('TipoReferencia', 'N° Orden')
+            ->whereHas('receta', function ($q) {
+                $q->where('idEstado', 1);
+            })
+            ->whereNotNull('IdReceta')
+            ->orderBy('IdOrdenLaboratorio', 'desc')
+            ->get();
         $errors = collect();
         foreach ($records as $key => $row) {
 

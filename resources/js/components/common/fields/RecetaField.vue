@@ -105,7 +105,7 @@ export default {
                     }
                 } catch (error) {
                     console.error(error)
-                    this.$toast2('error', 'Error al buscar receta')
+                    this.$toast2('error', error)
                 } finally {
                     this.searching = false;
                 }

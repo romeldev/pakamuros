@@ -48,7 +48,7 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
 
     public function venta()
     {
-        return $this->belongsTo(FarmMovimientoVenta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+        return $this->belongsTo(Venta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
     }
 
     public function devoluciones()

@@ -16,7 +16,7 @@ use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Farmacia\Models\FarmMovimientoVenta;
+use Modules\Farmacia\Models\Venta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\RelMod;
@@ -144,7 +144,7 @@ class CommonController extends Controller
         $request->validate([
             'Cuenta' => 'required|integer',
         ]);
-        $records = FarmMovimientoVenta::query()
+        $records = Venta::query()
             ->with([
                 'ordenBien.comprobantePago',
                 'movimiento.destino',
@@ -172,7 +172,7 @@ class CommonController extends Controller
             'Correlativo' => 'required',
         ]);
         $DocumentoNumero = $request->Serie . '-' . cajaDocNumeroFormat($request->Correlativo);
-        $record = FarmMovimientoVenta::query()
+        $record = Venta::query()
             ->with([
                 'ordenBien.comprobantePago',
                 'movimiento.destino',
