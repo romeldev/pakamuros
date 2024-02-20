@@ -99,6 +99,14 @@
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
 
+                <template v-slot:[`item.Paciente`]="{ item }" >
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.ServicioActual`]="{ item }" >
+                    {{ item.ServicioActual | capitalize }}
+                </template>
+
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
                     <v-icon color="green" v-if="item.LlegoAlServicio" small>mdi-check</v-icon>
                 </template>
@@ -227,23 +235,23 @@ export default {
             itemsPerPage: 10,
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
-                { text: 'Apellidos', value: 'ApellidosNombres' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
 
             headers: [
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
-                { text: 'Plan', value: 'Plan' },
-                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'A.Estado', value: 'Estado', align: 'center' },
+                { text: 'Tipo Financiamiento', value: 'Plan' },
+                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],

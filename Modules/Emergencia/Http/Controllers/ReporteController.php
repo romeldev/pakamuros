@@ -106,7 +106,7 @@ class ReporteController extends Controller
     }
 
     public function ingresos(Request $request)
-    {
+    {   
         $validator = Validator::make($request->all(), [
             'desdeFecha' => 'required|date',
             'hastaFecha' => 'required|date',
@@ -117,7 +117,7 @@ class ReporteController extends Controller
         $hastaFecha = Carbon::parse($request->hastaFecha);
 
         $triajes = Triaje::with([
-            'Ingreso.Atencion.Paciente',
+            'Atencion.Paciente',
             'Ingreso.Usuario',
             'Ingreso.SisFiliacion',
             'Servicio',

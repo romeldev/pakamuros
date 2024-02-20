@@ -50,7 +50,7 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
                                 type="search"
-                                label="N° Documento"
+                                label="N° Historia Clínica"
                                 v-model="form.NroDocumento"
                                 hide-details="auto"
                                 :error="form.errors.has('NroDocumento')"
@@ -65,7 +65,7 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
                                 type="search"
-                                label="N° Historia"
+                                label="N° Archivo"
                                 v-model="form.NroHistoriaClinica"
                                 hide-details="auto"
                                 :error="form.errors.has('NroHistoriaClinica')"
@@ -105,6 +105,11 @@
                 <template v-slot:[`item.FechaNacimiento`]="{ item }" >
                     {{ item.FechaNacimiento | moment('DD/MM/YYYY') }}
                 </template>
+
+                <template v-slot:[`item.ApellidosNombres`]="{ item }" >
+                    {{ item.ApellidosNombres | capitalize }}
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small>
                         <v-icon small>mdi-pencil</v-icon>
@@ -167,12 +172,12 @@ export default {
             ],
 
             headers: [
-                { text: 'Historia', value: 'NroHistoriaClinica' },
+                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Doc.ID', value: 'DocIdentidad' },
-                { text: 'N° Documento', value: 'NroDocumento' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
                 // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
-                { text: 'F.Nacimiento', value: 'FechaNacimiento' },
+                { text: 'Fecha Nacimiento', value: 'FechaNacimiento' },
                 // { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
             ],
 

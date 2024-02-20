@@ -14,6 +14,7 @@ use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
+use App\Services\Reniec as ServicesReniec;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
@@ -711,6 +712,39 @@ class BuscarController extends Controller
         }
 
         return response()->json(['data' => $items]);
+    }
+
+    public function consultaReniec(Request $request){
+        //dd($request->all());
+        $validator = Validator::make($request->all(), [
+            'NroDocumento' => 'required|digits_between:8,12',
+            'TipoDocumento' => 'required|in:1,2',
+        ]);
+
+        if($validator->fails()) return response()->json($validator->errors(), 422);
+
+        if($request->TipoDocumento == 1) { //consulta reniec
+            $result = ServicesReniec::consulta($request->NroDocumento);
+            if($result['success'] == true){
+                $data = $result['data'];
+                return response()->json([
+                    'success' => true,
+                    'data' => $data,
+                ]);
+            }else {
+                return response()->json([
+                    'success' => false,
+                    'message' => $result['message'],
+                ]);
+            }
+        }
+
+        if($request->TipoDocumento == 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Servicio de consulta no disponible',
+            ]);
+        }
     }
 
 

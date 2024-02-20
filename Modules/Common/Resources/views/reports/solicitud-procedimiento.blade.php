@@ -33,5 +33,5 @@
     </div>
 @endsection
 
-@section('creadoPor',$atencion->cuenta->UsuarioCrea->Nombres.' '.$atencion->cuenta->UsuarioCrea->ApellidoPaterno )
+@section('creadoPor',ucwords(mb_convert_case($atencion->cuenta->UsuarioCrea->Nombres.' '.$atencion->cuenta->UsuarioCrea->ApellidoPaterno,MB_CASE_LOWER, "UTF-8")) )
 @section('fechaCrea',$atencion->cuenta->FechaCreacion->format('d/m/Y h:i A'))
