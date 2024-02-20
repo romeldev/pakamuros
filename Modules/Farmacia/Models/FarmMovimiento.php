@@ -9,6 +9,7 @@ use App\Traits\HasCompositePrimaryKey;
 use App\User;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Modules\Caja\Models\FactOrdenBien;
@@ -79,7 +80,7 @@ class FarmMovimiento extends ModelSIGH
 
     public function notaIngreso()
     {
-        return $this->belongsTo(FarmMovimientoNotaIngreso::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+        return $this->belongsTo(NotaIngreso::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function tipoConcepto()
@@ -118,5 +119,39 @@ class FarmMovimiento extends ModelSIGH
 
     public function documentoView(){
         return $this->hasOne(MovDocumentoView::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
+    }
+
+    public function getAuditTablaAttribute()
+    {
+        return "FarmMovimiento/$this->MovTipo/$this->MovNumero";
+    }
+
+    public function saveData($request)
+    {
+        $action = 'A';
+        $this->idAlmacenOrigen = $request->IdAlmacenOrigen;
+        $this->idAlmacenDestino = $request->IdAlmacenDestino;
+        $this->idTipoConcepto = $request->IdTipoConcepto;
+        $this->DocumentoIdtipo = $request->DocumentoIdTipo;
+        $this->DocumentoNumero = $request->DocumentoNumero;
+        $this->Observaciones = $request->Observaciones;
+        $this->Total = $request->Total;
+        if (isset($this->MovNumero) && isset($this->MovTipo)) {
+            //EDIT ACTIONS
+            $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
+            $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
+            $this->fechaAnulacion = $request->FechaAnulacion;
+            $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
+            $action = 'M';
+        } else {
+            $this->MovNumero = $request->MovNumero;
+            $this->MovTipo = $request->MovTipo;
+            $this->fechaCreacion = Carbon::now()->format('Y-m-d H:i:s');
+            $this->idUsuario = auth()->id();
+            $this->idEstadoMovimiento = 1;
+        }
+        $this->save();
+        auditSIGH($this->AuditTabla, $action, 0);
+        return $this;
     }
 }

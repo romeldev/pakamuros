@@ -18,163 +18,163 @@ class MovSalida extends FarmMovimiento
         });
     }
 
-    public static function storeVentaDirecta($request): MovSalida
-    {
-        //HGJ-PENDIENTE POR IMPLEMENTAR
-        // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
+    // public static function storeVentaDirecta($request): MovSalida
+    // {
+    //     //HGJ-PENDIENTE POR IMPLEMENTAR
+    //     // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
 
-        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
-        $params = $request->Parametros;
-        $param220 = $params->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
-        $detalles = $request->Detalles;
+    //     $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
+    //     $params = $request->Parametros;
+    //     $param220 = $params->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
+    //     $detalles = $request->Detalles;
 
-        /*graba tabla correlativos farmTipoDocumentos*/
-        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
+    //     /*graba tabla correlativos farmTipoDocumentos*/
+    //     $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
 
-        /*graba tabla correlativos CajaNroDocumento (Devuelve Ticket=serie+correlativo)*/
-        $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
-        $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
-        $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
-        $documentoLocked->incrementarNroDocumento();
-        $request->DocumentoNumero = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
+    //     /*graba tabla correlativos CajaNroDocumento (Devuelve Ticket=serie+correlativo)*/
+    //     $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
+    //     $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
+    //     $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
+    //     $documentoLocked->incrementarNroDocumento();
+    //     $request->DocumentoNumero = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
 
-        /*graba tabla Movimientos*/
-        $request->MovTipo = 'S';
-        $request->DocumentoIdtipo = $params->where('IdParametro', 227)->first()->ValorTexto;
-        $request->IdTipoConcepto = $tipoFinanciamiento->idTipoConcepto;
-        $request->IdAlmacenOrigen = $request->IdAlmacen;
-        $request->IdAlmacenDestino = 0;
-        $request->Total = collect($detalles)->sum('Total');
-        $farmMov = new MovSalida();
-        $farmMov->saveVentaDirecta($request);
+    //     /*graba tabla Movimientos*/
+    //     $request->MovTipo = 'S';
+    //     $request->DocumentoIdTipo = $params->where('IdParametro', 227)->first()->ValorTexto;
+    //     $request->IdTipoConcepto = $tipoFinanciamiento->idTipoConcepto;
+    //     $request->IdAlmacenOrigen = $request->IdAlmacen;
+    //     $request->IdAlmacenDestino = 0;
+    //     $request->Total = collect($detalles)->sum('Total');
+    //     $farmMov = new MovSalida();
+    //     $farmMov->saveMovimiento($request);
 
-        /* graba tabla MovimientosVentas */
-        $farmMovVta = new Venta();
-        $farmMovVta->saveMovimiento($request);
+    //     /* graba tabla MovimientosVentas */
+    //     $farmMovVta = new Venta();
+    //     $farmMovVta->saveMovimiento($request);
 
-        /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $farmMov->storeDetalles($detalles, $param220);
+    //     /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
+    //     $farmMov->storeDetalles($detalles, $param220);
 
-        $request->GeneraPago = $tipoFinanciamiento->GeneraReciboPago;
-        $request->EsPlanAtencion = false;
-        if ($tipoFinanciamiento->esFuenteFinanciamiento) {
-            $request->EsPlanAtencion = true;
-        } else {
-            //Servicio Social genera datos en tablas de FACTURACION
-            if ($tipoFinanciamiento->IdTipoFinanciamiento == 9) {
-                $request->EsPlanAtencion = true;
-                $request->GeneraPago = false;
-            }
-        }
+    //     $request->GeneraPago = $tipoFinanciamiento->GeneraReciboPago;
+    //     $request->EsPlanAtencion = false;
+    //     if ($tipoFinanciamiento->esFuenteFinanciamiento) {
+    //         $request->EsPlanAtencion = true;
+    //     } else {
+    //         //Servicio Social genera datos en tablas de FACTURACION
+    //         if ($tipoFinanciamiento->IdTipoFinanciamiento == 9) {
+    //             $request->EsPlanAtencion = true;
+    //             $request->GeneraPago = false;
+    //         }
+    //     }
 
-        if ($request->GeneraPago) {
-            $ordenBien = new FactOrdenBien();
-            $request->IdEstadoFacturacion  = 1; //registrado
-            $request->IdPreventa = 0;
-            $request->IdPuntoCarga  = 5; //Farmacia
-            $ordenBien->saveOrden($request);
-        }
+    //     if ($request->GeneraPago) {
+    //         $ordenBien = new FactOrdenBien();
+    //         $request->IdEstadoFacturacion  = 1; //registrado
+    //         $request->IdPreventa = 0;
+    //         $request->IdPuntoCarga  = 5; //Farmacia
+    //         $ordenBien->saveOrden($request);
+    //     }
 
-        /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
-        $farmMovVta->storeDetalles($detalles);
+    //     /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
+    //     $farmMovVta->storeDetalles($detalles);
 
-        if (!$request->GeneraPago && $request->EsPlanAtencion) {
-            $farmMovVta->storeFactBienesFinanciamientos($detalles);
-        }
+    //     if (!$request->GeneraPago && $request->EsPlanAtencion) {
+    //         $farmMovVta->storeFactBienesFinanciamientos($detalles);
+    //     }
 
-        /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
-        if ($request->GeneraPago && $request->EsPlanAtencion) {
-            $ordenBien->storeDetalles($detalles);
-        }
+    //     /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
+    //     if ($request->GeneraPago && $request->EsPlanAtencion) {
+    //         $ordenBien->storeDetalles($detalles);
+    //     }
 
-        /** Receta automatica debb-03/04/2012 */
-        if ($request->IdReceta > 0) {
-            $receta = RecetaFarm::find($request->IdReceta);
-            $receta->idEstado = 2; //Atendido
-            $receta->save();
-            auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
-            $receta->saveDespacho($detalles, $request->DocumentoNumero);
-        }
+    //     /** Receta automatica debb-03/04/2012 */
+    //     if ($request->IdReceta > 0) {
+    //         $receta = RecetaFarm::find($request->IdReceta);
+    //         $receta->idEstado = 2; //Atendido
+    //         $receta->save();
+    //         auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
+    //         $receta->saveDespacho($detalles, $request->DocumentoNumero);
+    //     }
 
-        if ($request->IdCuenta > 0) {
-            /*HGJ-PENDIENTE POR IMPLEMENTAR
-            FacturacionCuentasAtencionPtosActualizar
-            FuaActualizaDespachosEnFarmacia
-            */
-        }
+    //     if ($request->IdCuenta > 0) {
+    //         /*HGJ-PENDIENTE POR IMPLEMENTAR
+    //         FacturacionCuentasAtencionPtosActualizar
+    //         FuaActualizaDespachosEnFarmacia
+    //         */
+    //     }
 
-        return $farmMov;
-    }
+    //     return $farmMov;
+    // }
 
-    public function saveVentaDirecta($request)
-    {
-        $action = 'A';
-        $this->idAlmacenOrigen = $request->IdAlmacenOrigen;
-        $this->idAlmacenDestino = $request->IdAlmacenDestino;
-        $this->idTipoConcepto = $request->IdTipoConcepto;
-        $this->DocumentoIdtipo = $request->DocumentoIdtipo;
-        $this->DocumentoNumero = $request->DocumentoNumero;
-        $this->Observaciones = $request->Observaciones;
-        $this->Total = $request->Total;
-        if (isset($this->MovNumero) && isset($this->MovTipo)) {
-            //EDIT ACTIONS
-            $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
-            $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
-            $this->fechaAnulacion = $request->FechaAnulacion;
-            $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
-            $action = 'M';
-        } else {
-            $this->MovNumero = $request->MovNumero;
-            $this->MovTipo = $request->MovTipo;
-            $this->fechaCreacion = Carbon::now()->format('Y-m-d H:i:s');
-            $this->idUsuario = auth()->id();
-            $this->idEstadoMovimiento = 1;
-        }
-        $this->save();
-        auditSIGH("FarmMovimiento/S/$this->MovNumero", $action, 0);
-        return $this;
-    }
+    // public function saveVentaDirecta($request)
+    // {
+    //     $action = 'A';
+    //     $this->idAlmacenOrigen = $request->IdAlmacenOrigen;
+    //     $this->idAlmacenDestino = $request->IdAlmacenDestino;
+    //     $this->idTipoConcepto = $request->IdTipoConcepto;
+    //     $this->DocumentoIdtipo = $request->DocumentoIdtipo;
+    //     $this->DocumentoNumero = $request->DocumentoNumero;
+    //     $this->Observaciones = $request->Observaciones;
+    //     $this->Total = $request->Total;
+    //     if (isset($this->MovNumero) && isset($this->MovTipo)) {
+    //         //EDIT ACTIONS
+    //         $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
+    //         $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
+    //         $this->fechaAnulacion = $request->FechaAnulacion;
+    //         $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
+    //         $action = 'M';
+    //     } else {
+    //         $this->MovNumero = $request->MovNumero;
+    //         $this->MovTipo = $request->MovTipo;
+    //         $this->fechaCreacion = Carbon::now()->format('Y-m-d H:i:s');
+    //         $this->idUsuario = auth()->id();
+    //         $this->idEstadoMovimiento = 1;
+    //     }
+    //     $this->save();
+    //     auditSIGH("FarmMovimiento/S/$this->MovNumero", $action, 0);
+    //     return $this;
+    // }
 
-    public static function anularVenta($request)
-    {
-        $mov = MovSalida::firstWhere('MovNumero', $request->MovNumero);
-        if (!$mov) {
-            throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
-        }
-        if ($mov->idEstadoMovimiento == 0) {
-            throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
-        }
-        $date = Carbon::now();
+    // public static function anularVenta($request)
+    // {
+    //     $mov = MovSalida::firstWhere('MovNumero', $request->MovNumero);
+    //     if (!$mov) {
+    //         throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
+    //     }
+    //     if ($mov->idEstadoMovimiento == 0) {
+    //         throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
+    //     }
+    //     $date = Carbon::now();
 
-        $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');
-        $mov->idUsuarioAnulacion = auth()->id();
-        $mov->idEstadoMovimiento = 0;
-        $mov->save();
-        auditSIGH("FarmMovimiento/S/$request->MovNumero", 'E', 0);
+    //     $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');
+    //     $mov->idUsuarioAnulacion = auth()->id();
+    //     $mov->idEstadoMovimiento = 0;
+    //     $mov->save();
+    //     auditSIGH("FarmMovimiento/S/$request->MovNumero", 'E', 0);
 
-        /** anula tabla FactOrdenesBienes  */
-        $ordenBien = FactOrdenBien::where('MovNumero', $request->MovNumero)
-            ->where('MovTipo', $request->MovTipo)
-            ->first();
-        if ($ordenBien && $ordenBien->idEstadoFacturacion == 1) {
-            $ordenBien->idEstadoFacturacion = 9; //Anulado
-            $ordenBien->save();
-        }
+    //     /** anula tabla FactOrdenesBienes  */
+    //     $ordenBien = FactOrdenBien::where('MovNumero', $request->MovNumero)
+    //         ->where('MovTipo', $request->MovTipo)
+    //         ->first();
+    //     if ($ordenBien && $ordenBien->idEstadoFacturacion == 1) {
+    //         $ordenBien->idEstadoFacturacion = 9; //Anulado
+    //         $ordenBien->save();
+    //     }
 
-        FacturacionBienFinanciamiento::where('MovNumero', $request->MovNumero)
-            ->where('MovTipo', $request->MovTipo)
-            ->update(['idEstadoFacturacion' => 9]);
+    //     FacturacionBienFinanciamiento::where('MovNumero', $request->MovNumero)
+    //         ->where('MovTipo', $request->MovTipo)
+    //         ->update(['idEstadoFacturacion' => 9]);
 
-        /**  devuelve saldos de farmSaldo,farmSaldoDetalle  */
-        $mov->anularDetalle();
+    //     /**  devuelve saldos de farmSaldo,farmSaldoDetalle  */
+    //     $mov->anularDetalle();
 
-        /**  Receta automatica debb-03/04/2012 */
-        if ($request->IdReceta > 0) {
-            RecetaFarm::revertirDespachoRecetaYDetalle($request->IdReceta, 0);
-        }
+    //     /**  Receta automatica debb-03/04/2012 */
+    //     if ($request->IdReceta > 0) {
+    //         RecetaFarm::revertirDespachoRecetaYDetalle($request->IdReceta, 0);
+    //     }
 
-        return $mov;
-    }
+    //     return $mov;
+    // }
 
     public function storeDetalles($detalles, int $param220)
     {
@@ -269,7 +269,7 @@ class MovSalida extends FarmMovimiento
         }
     }
 
-    public function anularDetalle()
+    public function anularDetalles()
     {
         $detalles = $this->detalles;
         $current = Carbon::now()->format('d-m-Y H:i:s');

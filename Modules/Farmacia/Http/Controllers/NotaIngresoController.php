@@ -8,8 +8,7 @@ use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoShowResource;
 use Modules\Farmacia\Models\FarmMovimiento;
-use Modules\Farmacia\Models\FarmMovimientoNotaIngreso;
-use Modules\Farmacia\Models\NotaIngreso;
+use Modules\Farmacia\Models\MovIngreso;
 
 class NotaIngresoController extends Controller
 {
@@ -20,7 +19,7 @@ class NotaIngresoController extends Controller
         return NotaIngresoResource::collection($records);
     }
 
-    public function show(NotaIngreso $ingreso)
+    public function show(MovIngreso $ingreso)
     {
         $ingreso->load([
             'detalles.bien.saldos',
@@ -33,6 +32,11 @@ class NotaIngresoController extends Controller
             'documentoView.comprobante'
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
+    }
+
+    public function store(Request $request)
+    {
+        $ingreso = MovIngreso::store($request);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

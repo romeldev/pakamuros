@@ -13,7 +13,6 @@ use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
-use Modules\Farmacia\Models\MovSalida;
 
 class VentaController extends Controller
 {
@@ -55,7 +54,7 @@ class VentaController extends Controller
             if ($tipoVenta === 'P') {
                 $preventa = FarmPreVenta::storePreVenta($request);
             } else {
-                $mov = MovSalida::storeVentaDirecta($request);
+                $mov = Venta::storeVentaDirecta($request);
             }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
@@ -72,7 +71,7 @@ class VentaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->Despachado) {
-                $mov = MovSalida::anularVenta($request);
+                $mov = Venta::anularVenta($request);
             } else {
                 $preventa = FarmPreVenta::anularPreVenta($request);
             }

@@ -18,6 +18,7 @@ use Modules\Farmacia\Models\FarmPreVenta;
 use Carbon\Carbon;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
+use Modules\Caja\Models\Documento;
 
 class Venta extends ModelSIGH
 {
@@ -114,15 +115,17 @@ class Venta extends ModelSIGH
         return $this->belongsTo(RecetaFarm::class, 'idReceta', 'IdReceta');
     }
 
-    public function ordenBien(){
+    public function ordenBien()
+    {
         return $this->belongsTo(FactOrdenBien::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
-    public function diagnostico(){
+    public function diagnostico()
+    {
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico');
     }
 
-    public function saveMovimiento($request): self
+    public function saveData($request): Venta
     {
         $this->tipoVenta = $request->TipoVenta;
         $this->idPreVenta = $request->IdPreVenta;
@@ -191,5 +194,134 @@ class Venta extends ModelSIGH
             ]);
         }
         $this->FactBienesFinanciamientos()->saveMany($many);
+    }
+
+    public static function storeVentaDirecta($request): MovSalida
+    {
+        //HGJ-PENDIENTE POR IMPLEMENTAR
+        // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
+
+        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
+        $params = $request->Parametros;
+        $param220 = $params->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
+        $detalles = $request->Detalles;
+
+        /*graba tabla correlativos farmTipoDocumentos*/
+        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
+
+        /*graba tabla correlativos CajaNroDocumento (Devuelve Ticket=serie+correlativo)*/
+        $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
+        $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
+        $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
+        $documentoLocked->incrementarNroDocumento();
+        $request->DocumentoNumero = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
+
+        /*graba tabla Movimientos*/
+        $request->MovTipo = 'S';
+        $request->DocumentoIdTipo = $params->where('IdParametro', 227)->first()->ValorTexto;
+        $request->IdTipoConcepto = $tipoFinanciamiento->idTipoConcepto;
+        $request->IdAlmacenOrigen = $request->IdAlmacen;
+        $request->IdAlmacenDestino = 0;
+        $request->Total = collect($detalles)->sum('Total');
+        $farmMov = new MovSalida();
+        $farmMov->saveData($request);
+
+        /* graba tabla MovimientosVentas */
+        $farmMovVta = new Venta();
+        $farmMovVta->saveData($request);
+
+        /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
+        $farmMov->storeDetalles($detalles, $param220);
+
+        $request->GeneraPago = $tipoFinanciamiento->GeneraReciboPago;
+        $request->EsPlanAtencion = false;
+        if ($tipoFinanciamiento->esFuenteFinanciamiento) {
+            $request->EsPlanAtencion = true;
+        } else {
+            //Servicio Social genera datos en tablas de FACTURACION
+            if ($tipoFinanciamiento->IdTipoFinanciamiento == 9) {
+                $request->EsPlanAtencion = true;
+                $request->GeneraPago = false;
+            }
+        }
+
+        if ($request->GeneraPago) {
+            $ordenBien = new FactOrdenBien();
+            $request->IdEstadoFacturacion  = 1; //registrado
+            $request->IdPreventa = 0;
+            $request->IdPuntoCarga  = 5; //Farmacia
+            $ordenBien->saveOrden($request);
+        }
+
+        /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
+        $farmMovVta->storeDetalles($detalles);
+
+        if (!$request->GeneraPago && $request->EsPlanAtencion) {
+            $farmMovVta->storeFactBienesFinanciamientos($detalles);
+        }
+
+        /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
+        if ($request->GeneraPago && $request->EsPlanAtencion) {
+            $ordenBien->storeDetalles($detalles);
+        }
+
+        /** Receta automatica debb-03/04/2012 */
+        if ($request->IdReceta > 0) {
+            $receta = RecetaFarm::find($request->IdReceta);
+            $receta->idEstado = 2; //Atendido
+            $receta->save();
+            auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
+            $receta->saveDespacho($detalles, $request->DocumentoNumero);
+        }
+
+        if ($request->IdCuenta > 0) {
+            /*HGJ-PENDIENTE POR IMPLEMENTAR
+            FacturacionCuentasAtencionPtosActualizar
+            FuaActualizaDespachosEnFarmacia
+            */
+        }
+
+        return $farmMov;
+    }
+
+    public static function anularVenta($request)
+    {
+        $mov = MovSalida::firstWhere('MovNumero', $request->MovNumero);
+        if (!$mov) {
+            throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
+        }
+        if ($mov->idEstadoMovimiento == 0) {
+            throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
+        }
+        $date = Carbon::now();
+
+        $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');
+        $mov->idUsuarioAnulacion = auth()->id();
+        $mov->idEstadoMovimiento = 0;
+        $mov->save();
+        auditSIGH("FarmMovimiento/S/$request->MovNumero", 'E', 0);
+
+        /** anula tabla FactOrdenesBienes  */
+        $ordenBien = FactOrdenBien::where('MovNumero', $request->MovNumero)
+            ->where('MovTipo', $request->MovTipo)
+            ->first();
+        if ($ordenBien && $ordenBien->idEstadoFacturacion == 1) {
+            $ordenBien->idEstadoFacturacion = 9; //Anulado
+            $ordenBien->save();
+        }
+
+        FacturacionBienFinanciamiento::where('MovNumero', $request->MovNumero)
+            ->where('MovTipo', $request->MovTipo)
+            ->update(['idEstadoFacturacion' => 9]);
+
+        /**  devuelve saldos de farmSaldo,farmSaldoDetalle  */
+        $mov->anularDetalles();
+
+        /**  Receta automatica debb-03/04/2012 */
+        if ($request->IdReceta > 0) {
+            RecetaFarm::revertirDespachoRecetaYDetalle($request->IdReceta, 0);
+        }
+
+        return $mov;
     }
 }

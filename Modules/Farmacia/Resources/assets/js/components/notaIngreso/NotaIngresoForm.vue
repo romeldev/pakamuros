@@ -49,8 +49,8 @@
                     <v-row dense>
                         <v-col cols="12">
                             <v-autocomplete label="TIPO DOCUMENTO" hide-details="auto" dense outlined
-                                :disabled="disable.DocumentoId" v-model="form.DocumentoId" :items="meta['documentos']"
-                                :loading="form.busy" :error-messages="form.errors.get('DocumentoId')">
+                                :disabled="disable.DocumentoIdTipo" v-model="form.DocumentoIdTipo" :items="meta['documentos']"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12">
@@ -253,7 +253,7 @@ export default {
             IdAlmacenDestino: null,
             //
             IdTipoConcepto: null,
-            DocumentoId: null,
+            DocumentoIdTipo: null,
             DocumentoOrigenId: null,
             TipoCompraId: null,
             Observaciones: null,
@@ -285,7 +285,7 @@ export default {
             IdAlmacenOrigen: false,
             IdAlmacenDestino: false,
             IdTipoConcepto: false,
-            DocumentoId: true,
+            DocumentoIdTipo: true,
             DocumentoOrigenId: true,
             DocumentoNumero: true,
             FechaRecepcion: true,
@@ -549,7 +549,7 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            this.form.DocumentoId = item.DocumentoId;
+            this.form.DocumentoIdTipo = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
 
             /**NINGUN DOCUMENTO */

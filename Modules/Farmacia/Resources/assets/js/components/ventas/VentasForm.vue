@@ -40,8 +40,8 @@
                         </v-col>
                         <v-col cols="3">
                             <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
-                                v-model="form.DocumentoIdtipo" :items="tiposDocumento" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoIdtipo')">
+                                v-model="form.DocumentoIdTipo" :items="tiposDocumento" :loading="form.busy"
+                                :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-select>
                         </v-col>
                         <v-col cols="3">
@@ -228,7 +228,7 @@ export default {
             IAFANoCubre: false,
             /*FarmMovimiento*/
             DocumentoNumero: null,
-            DocumentoIdtipo: null,
+            DocumentoIdTipo: null,
             FechaCreacion: null,
             IdAlmacen: null,
             Estado: null,

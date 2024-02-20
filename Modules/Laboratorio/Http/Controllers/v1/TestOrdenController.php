@@ -20,7 +20,7 @@ class TestOrdenController extends Controller
         return OrdenListResources::collection($data);
     }
 
-    public function test(Request $request)
+    public function fixHistoria(Request $request)
     {
         $records = Orden::with('atencion')
             ->whereHas('atencion')
@@ -46,10 +46,10 @@ class TestOrdenController extends Controller
             'errors' => $errors->toArray()
         ]);
     }
-    public function fixReceta2(Request $request)
+    public function test(Request $request)
     {
         $records = Orden::with([
-            'examenes.plantilla', 'atencion' => function ($q) {
+            'atencion' => function ($q) {
                 $q->with(['RecetasServ' => function ($q) {
                     $q->whereIn('IdPuntoCarga', [2, 3, 32])
                         ->with('Detalles.Item');
@@ -61,17 +61,16 @@ class TestOrdenController extends Controller
                     $q->whereIn('IdPuntoCarga', [2, 3, 32]);
                 });
             })
-            ->where('id_atencion', '>', 0)
             ->where('TipoReferencia', 'N° Boleta')
             ->whereNull('IdReceta')
             // ->where('IdPaciente', 0)
             // ->whereNotIn('id_atencion',[635726, 560993, 512849, 483682, 422409])
-            ->whereDate('FechaCreacion', '>=', '2024-01-01')
+            ->whereDate('FechaCreacion', '>=', '2024-02-01')
             ->orderBy('IdOrdenLaboratorio', 'desc')
             // ->limit(5)
             ->get();
         $errors = collect();
-        // dd($records->toArray());
+        dd($records->toArray());
         foreach ($records as $key => $row) {
             $err = [
                 'Id' => $row->IdOrdenLaboratorio,

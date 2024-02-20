@@ -24,7 +24,7 @@ class VentaStoreRequest extends FormRequest
         $rules = [
             // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
-            'DocumentoIdtipo'         => 'nullable',
+            'DocumentoIdTipo'         => 'nullable',
             'EsPreventa'              => 'nullable',
             'Estado'                  => 'nullable',
             'FechaCreacion'           => 'nullable',
