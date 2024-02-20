@@ -36,11 +36,15 @@ class FuaController extends Controller
         })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
+  
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
         })
         ->when($request->FechaFin, function($query){
             $query->whereDate('FechaAtencion', '<=', request()->FechaFin);
+        })
+        ->when($request->BuscarPor=='IdFua' && $request->BuscarTexto, function($query){
+            $query->where('IdFua', request()->BuscarTexto);
         })
         ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query){
             $query->whereHas('Atenciones', function($query){

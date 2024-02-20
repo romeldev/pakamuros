@@ -716,13 +716,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     openSolicitud: function openSolicitud(id) {
-      var routeData = this.$router.resolve({
-        name: 'bs.seleccion.form',
-        params: {
-          id: id
-        }
-      });
-      window.open(routeData.href, '_blank');
+      // const routeData = this.$router.resolve({ name: 'bs.seleccion.form', params: { id: id } });
+      // window.open(routeData.href, '_blank');
+      var url = "/bancosangre/donacion/seleccion/print/" + id;
+      this.$refs.pdfDialog.openForm(url);
     }
   })
 });
@@ -1493,7 +1490,9 @@ var render = function render() {
       outlined: "",
       type: "warning"
     }
-  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e()], 1);
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("PDFDialog", {
+    ref: "pdfDialog"
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
