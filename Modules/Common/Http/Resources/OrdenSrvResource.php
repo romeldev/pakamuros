@@ -14,7 +14,6 @@ class OrdenSrvResource extends JsonResource
      */
     public function toArray($request)
     {
-        dd($this);
         return [
             'IdOrden' => $this->IdOrden,
             'IdOrdenPago' => $this->OrdenServicioPago->idOrdenPago ?? null,
