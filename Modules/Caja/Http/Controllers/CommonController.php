@@ -364,8 +364,10 @@ class CommonController extends Controller
             // ->where('idFuenteFinanciamiento', 1)
             ->where('IdCuentaAtencion', $cuenta)
             ->first();
-            // dd($atencion);
-        // dd(AtencionConsumoResource::make($atencion)->resolve());
+        if (!$atencion) {
+            throw new \Exception("No se encontró atención asociada a este N° Cuenta.");
+        }
+
         return response()->json(AtencionConsumoResource::make($atencion));
     }
 }
