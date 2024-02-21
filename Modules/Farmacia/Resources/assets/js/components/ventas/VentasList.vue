@@ -5,7 +5,7 @@
                 clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
-                        <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
+                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -13,25 +13,25 @@
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N°DOCUMENTO" v-model="form.docNumero" hide-details dense outlined clearable
+                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2" v-if="!form.preventa">
-                        <v-select label="FINANCIAMIENTO" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
+                        <v-select label="Tipo Financiamiento" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
                             item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
@@ -47,8 +47,21 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
                 :filters="form" @dblclick:row="ticket">
+
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize}}
+                </template>
+
+                <template slot="Usuario" slot-scope="{ item }">
+                    {{ item.Usuario | capitalize}}
+                </template>
+
+                <template slot="FarmaciaOrigen" slot-scope="{ item }">
+                    {{ item.FarmaciaOrigen | capitalize}}
+                </template>
+
                 <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }} <v-icon>mdi-invoice
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }} <v-icon>mdi-invoice
                     </v-icon>
                 </template>
                 <template #Estado="{ item }">
@@ -91,16 +104,16 @@ export default {
         }),
         headers: [
             { text: 'Fecha', value: 'FechaCreacion' },
-            { text: 'N°', value: 'DocumentoNumero' },
+            { text: 'N° Comprobante', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
-            { text: 'Producto/Plan', value: 'TipoFinanciamiento' },
-            { text: 'N°Cuenta', value: 'IdCuenta' },
+            { text: 'Tipo Financiamiento', value: 'TipoFinanciamiento' },
+            { text: 'N° Cuenta', value: 'IdCuenta' },
             { text: 'Total', value: 'Total' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'HC', value: 'NroHistoriaClinica' },
+            { text: 'N° Archivo', value: 'NroHistoriaClinica' },
             { text: 'IdPreVenta', value: 'IdPreVenta' },
             { text: 'Usuario', value: 'Usuario' },
-            { text: 'FarmaciaOrigen', value: 'FarmaciaOrigen' },
+            { text: 'Farmacia Origen', value: 'FarmaciaOrigen' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),

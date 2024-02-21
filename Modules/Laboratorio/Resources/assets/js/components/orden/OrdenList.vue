@@ -9,12 +9,12 @@
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="APELLIDOS Y NOMBRES" v-model="form.ApellidosNombres" hide-details dense
+                        <v-text-field label="Apellidos y Nombres" v-model="form.ApellidosNombres" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-select label="AREA" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
+                        <v-select label="Área" :items="meta['areas']" v-model="form.IdArea" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
@@ -24,12 +24,12 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                        <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
@@ -40,6 +40,9 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+                <template slot="ApellidosNombres" slot-scope="{ item }">
+                    {{ item.ApellidosNombres | capitalize}}
+                </template>
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
                 </template>
@@ -196,10 +199,10 @@ export default {
         headers: [
             { text: "N° Orden", value: "IdOrdenLaboratorio", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
-            { text: "N° Doc.", value: "NroDocumento", sortable: false },
-            { text: "N° H.C.", value: "NroHistoriaClinica", sortable: false },
-            { text: "Apell. y Nomb.", value: "ApellidosNombres", sortable: false },
+            { text: "N° Cuenta", value: "IdCuenta", width: "4rem" },
+            { text: "N° Historia Clínica", value: "NroDocumento", sortable: false },
+            { text: "N° Archivo", value: "NroHistoriaClinica", sortable: false },
+            { text: "Paciente", value: "ApellidosNombres", sortable: false },
             { text: "Sexo/Edad", value: "Sexo", sortable: false },
             { text: "Servicio", value: "DescripcionServicio", sortable: false },
             { text: "Areas", value: "Areas", sortable: false },

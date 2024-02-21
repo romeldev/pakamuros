@@ -16,7 +16,7 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Buscar filtro"
+                        placeholder="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -53,6 +53,14 @@
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.Paciente`]="{ item }">
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.Medico`]="{ item }">
+                    {{ item.Medico | capitalize }}
                 </template>
 
                 <template v-slot:[`item.EstadoText`]="{ item }" >
@@ -124,20 +132,20 @@ export default {
             }),
 
             filtros: [
-                { text: 'Orden', value: 'NroOrden' },
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'N° Orden', value: 'NroOrden' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
             ],
 
             headers: [
-                { text: 'Orden', value: 'IdOrdenTerapia' },
-                { text: 'Cuenta', value: 'IdCuenta' },
-                { text: 'F.Registro', value: 'Fecha' },
+                { text: 'N° Orden', value: 'IdOrdenTerapia' },
+                { text: 'N° Cuenta', value: 'IdCuenta' },
+                { text: 'Fecha Registro', value: 'Fecha' },
                 { text: 'Terapia', value: 'Terapia' },
                 { text: 'Progreso', value: 'Progreso', align: 'center' },
                 { text: 'Estado', value: 'EstadoText', align: 'center' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'Medico', value: 'Medico' },
+                { text: 'Médico', value: 'Medico' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 

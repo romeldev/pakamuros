@@ -715,10 +715,9 @@ class BuscarController extends Controller
     }
 
     public function consultaReniec(Request $request){
-        //dd($request->all());
         $validator = Validator::make($request->all(), [
             'NroDocumento' => 'required|digits_between:8,12',
-            'TipoDocumento' => 'required|in:1,2',
+            'TipoDocumento' => 'required',
         ]);
 
         if($validator->fails()) return response()->json($validator->errors(), 422);
@@ -737,14 +736,19 @@ class BuscarController extends Controller
                     'message' => $result['message'],
                 ]);
             }
-        }
-
-        if($request->TipoDocumento == 2) {
+        }else{
             return response()->json([
                 'success' => false,
                 'message' => 'Servicio de consulta no disponible',
             ]);
         }
+
+        /*if($request->TipoDocumento == 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Servicio de consulta no disponible',
+            ]);
+        }*/
     }
 
 

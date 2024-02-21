@@ -16,7 +16,7 @@
     </table>
     <hr class="line" style="margin: 4px">
     <div class="font-size-9" style="margin-bottom: 2px">
-        <span>Fecha Moviminento:</span>
+        <span>Fecha Movimiento:</span>
         {{ $venta->movimiento->fechaCreacion }}
         <br>
         <span>Almacén Origen:</span>

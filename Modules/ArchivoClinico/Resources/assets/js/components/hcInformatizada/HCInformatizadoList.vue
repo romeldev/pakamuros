@@ -9,31 +9,31 @@
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="CUENTA" v-model="form.idCuenta" hide-details dense outlined clearable
+                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.medicoId" label="MEDICO" outlined :items="medicos"
+                        <v-autocomplete dense hide-details v-model="form.medicoId" label="Médico" outlined :items="medicos"
                             item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="ESPECIALIDAD" outlined
+                        <v-autocomplete dense hide-details v-model="form.especialidadId" label="Especialidad" outlined
                             :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.servicioId" label="SERVICIO" outlined
+                        <v-autocomplete dense hide-details v-model="form.servicioId" label="Servicio" outlined
                             :items="servicios" clearable @change="getData()" @keydown.enter="getData()">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
@@ -43,6 +43,19 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
+
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize}}
+                </template>
+
+                <template slot="MedicoIngreso" slot-scope="{ item }">
+                    {{ item.MedicoIngreso | capitalize}}
+                </template>
+
+                <template slot="Especialidad" slot-scope="{ item }">
+                    {{ item.Especialidad | capitalize}}
+                </template>
+
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
                     <v-btn fab x-small outlined color="success" title="Visualizar"
@@ -77,14 +90,14 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: '#HC', value: 'HC' },
-            { text: 'F.Ingreso', value: 'FechaIngreso' },
-            { text: '#Cuenta', value: 'Cuenta' },
+            { text: 'N° Archivo', value: 'HC' },
+            { text: 'Fecha Ingreso', value: 'FechaIngreso' },
+            { text: 'N° Cuenta', value: 'Cuenta' },
             { text: 'Paciente', value: 'Paciente' },
-            { text: 'MedicoIngreso', value: 'MedicoIngreso' },
-            { text: 'ServicioIngreso', value: 'ServicioIngreso' },
+            { text: 'Medico Ingreso', value: 'MedicoIngreso' },
+            { text: 'Servicio Ingreso', value: 'ServicioIngreso' },
             { text: 'Especialidad', value: 'Especialidad' },
-            { text: 'F.Egreso', value: 'FechaEgreso' },
+            { text: 'Fecha Egreso', value: 'FechaEgreso' },
             { text: '', value: 'actions', sortable: false, "width": "5rem" },
         ],
     }),

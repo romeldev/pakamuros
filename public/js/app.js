@@ -51544,7 +51544,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Nombres'
       }],
       headers: [{
-        text: 'Historia',
+        text: 'N° Archivo',
         value: 'NroHistoriaClinica'
       }, {
         text: 'Paciente',
@@ -51553,12 +51553,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Doc.ID',
         value: 'DocIdentidad'
       }, {
-        text: 'N° Documento',
+        text: 'N° Historia Clínica',
         value: 'NroDocumento'
       },
       // { text: 'Ficha Familiar', value: 'FichaFamiliar' },
       {
-        text: 'F.Nacimiento',
+        text: 'Fecha Nacimiento',
         value: 'FechaNacimiento'
       }
       // { text: 'Tipo', value: 'DescripcionTipoNumeracion' },
@@ -52023,14 +52023,14 @@ __webpack_require__.r(__webpack_exports__);
         text: 'Usuario',
         value: 'empleado'
       }, {
-        text: 'Digitos Asignados',
+        text: 'Dígitos Asignados',
         value: 'digitos_asignados'
       }, {
-        text: 'F.Creación',
+        text: 'Fecha Creación',
         value: 'created_at',
         'width': '15rem'
       }, {
-        text: 'F.Actualización',
+        text: 'Fecha Actualización',
         value: 'updated_at',
         'width': '15rem'
       }, {
@@ -52096,19 +52096,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         turno: null
       }),
       headers: [{
-        text: 'Ubicacion',
+        text: 'Ubicación',
         value: 'ubicacion',
         'sortable': true
       }, {
-        text: 'N°Cuenta',
+        text: 'N° Cuenta',
         value: 'atencion_cuenta_id',
         'sortable': true
       }, {
-        text: 'H.C',
+        text: 'N° Archivo',
         value: 'hc',
         'sortable': true
       }, {
-        text: 'Digito',
+        text: 'Dígito',
         value: 'digito_hc',
         'sortable': true
       }, {
@@ -52124,7 +52124,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'empleado',
         'sortable': true
       }, {
-        text: 'F.Cita',
+        text: 'Fecha Cita',
         value: 'fecha_cita',
         'sortable': true
       }, {
@@ -52136,7 +52136,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'estado_busqueda',
         'sortable': true
       }, {
-        text: 'F.Actualización',
+        text: 'Fecha Actualización',
         value: 'updated_at'
       }, {
         text: 'Acciones',
@@ -53003,28 +53003,28 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
       }),
       headers: [{
-        text: '#HC',
+        text: 'N° Archivo',
         value: 'HC'
       }, {
-        text: 'F.Ingreso',
+        text: 'Fecha Ingreso',
         value: 'FechaIngreso'
       }, {
-        text: '#Cuenta',
+        text: 'N° Cuenta',
         value: 'Cuenta'
       }, {
         text: 'Paciente',
         value: 'Paciente'
       }, {
-        text: 'MedicoIngreso',
+        text: 'Medico Ingreso',
         value: 'MedicoIngreso'
       }, {
-        text: 'ServicioIngreso',
+        text: 'Servicio Ingreso',
         value: 'ServicioIngreso'
       }, {
         text: 'Especialidad',
         value: 'Especialidad'
       }, {
-        text: 'F.Egreso',
+        text: 'Fecha Egreso',
         value: 'FechaEgreso'
       }, {
         text: '',
@@ -55246,19 +55246,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         see_more: false
       }),
       headers: [{
-        text: "F. Solicitud",
+        text: "Fecha Solicitud",
         sortable: false,
         value: "fechaSolicitud"
       }, {
-        text: "Codigo Post.",
+        text: "Código Postulante",
         sortable: false,
         value: "codigoPostulante"
       }, {
-        text: "Codigo Donan.",
+        text: "Código Donante",
         sortable: false,
         value: "codigoDonante"
       }, {
-        text: "N°Doc",
+        text: "N° Documento",
         sortable: false,
         value: "nroDocumento"
       }, {
@@ -55266,11 +55266,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sortable: false,
         value: "postulante"
       }, {
-        text: "E.Años",
+        text: "Edad Años",
         sortable: false,
         value: "edad_postulante_anos"
       }, {
-        text: "Tip. Don.",
+        text: "Tipo Donante",
         sortable: false,
         value: "tipodonante_text"
       }, {
@@ -55278,7 +55278,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sortable: false,
         value: "motivo_diferido"
       }, {
-        text: "Exam. Fisico",
+        text: "Exámen Fisico",
         sortable: false,
         value: "estadoexamenfisico"
       }, {
@@ -57603,10 +57603,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   created: function created() {
     this.fetchApertura();
     this.headers = [{
-      text: "N°Serie",
+      text: "N° Serie",
       value: "NroSerie"
     }, {
-      text: "N°Doc",
+      text: "N° Documento",
       value: "NroDocumento"
     }, {
       text: "Total",
@@ -57615,7 +57615,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       text: "Paciente",
       value: "RazonSocial"
     }, {
-      text: "Raz.Social",
+      text: "Razón Social",
       value: "razon_social_receptor"
     }, {
       text: "Turno",
@@ -57627,19 +57627,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       text: "Cajero",
       value: "cajero_text"
     }, {
-      text: "Form.Pago",
+      text: "Forma Pago",
       value: "formaPago_text"
     }, {
       text: "Paciente",
       value: "paciente_text"
     }, {
-      text: "H.C.",
+      text: "N° Archivo",
       value: "NroHistoriaClinica"
     }, {
-      text: "N°Cuenta",
+      text: "N° Cuenta",
       value: "IdCuentaAtencion"
     }, {
-      text: "F.Emision",
+      text: "Fecha Emisión",
       value: "FechaCobranza"
     }, {
       text: "Estado",
@@ -57788,12 +57788,12 @@ __webpack_require__.r(__webpack_exports__);
   },
   created: function created() {
     this.headers = [{
-      text: "CodigoCPT",
+      text: "Código CPT",
       align: "start",
       sortable: false,
       value: "CodigoCPT"
     }, {
-      text: "Codigo",
+      text: "Código",
       align: "start",
       sortable: false,
       value: "Codigo"
@@ -57818,17 +57818,17 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false,
       value: "NroDocumento"
     }, {
-      text: "RazonSocial",
+      text: "Razón Social",
       align: "start",
       sortable: false,
       value: "RazonSocial"
     }, {
-      text: "N°DocIden",
+      text: "N° DocIden",
       align: "start",
       sortable: false,
       value: "RUC"
     }, {
-      text: "FechaCobranza",
+      text: "Fecha Cobranza",
       align: "start",
       sortable: false,
       value: "FechaCobranza"
@@ -62427,7 +62427,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this3.loading = true;
                   itemTemp = JSON.parse(JSON.stringify(item));
                   _this3.form.fill(itemTemp);
-                  console.log('form::' + JSON.stringify(_this3.form));
                 } catch (error) {
                   _this3.toast('error', 'No se pudo recuperar la informacion!!.');
                 } finally {
@@ -88510,13 +88509,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         page: 1
       }),
       filtros: [{
-        text: 'Cuenta',
+        text: 'N° Cuenta',
         value: 'NroCuenta'
       }, {
-        text: 'Documento',
+        text: 'N° Historia Clínica',
         value: 'NroDocumento'
       }, {
-        text: 'Historia',
+        text: 'N° Archivo',
         value: 'NroHistoriaClinica'
       }, {
         text: 'Apellidos',
@@ -88525,25 +88524,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       headers: [
       // { text: 'ID', value: 'IdAtencion' },
       {
-        text: 'Cuenta',
+        text: 'N° Cuenta',
         value: 'IdCuentaAtencion'
       }, {
-        text: 'F.Ingreso',
+        text: 'Fecha Ingreso',
         value: 'FechaHoraIngreso'
       }, {
         text: 'Paciente',
         value: 'Paciente'
       }, {
-        text: 'Historia',
+        text: 'N° Archivo',
         value: 'NroHistoriaClinica'
       }, {
-        text: 'Documento',
+        text: 'N° Historia Clínica',
         value: 'NroDocumento'
       }, {
         text: 'Servicio Actual',
         value: 'ServicioActual'
       }, {
-        text: 'Llego AS',
+        text: 'Llegó AS',
         value: 'LlegoAlServicio',
         align: 'center'
       },
@@ -88551,11 +88550,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // { text: 'Tipo Numeracion', value: 'TipoNumeracion' },
       // { text: 'F.Egreso Adm', value: 'FechaEgresoAdministrativo' },
       {
-        text: 'C.Estado',
+        text: 'Estado Cuenta',
         value: 'EstadoCuenta',
         align: 'center'
       }, {
-        text: 'Plan',
+        text: 'Tipo Financiamiento',
         value: 'Plan'
       },
       // { text: 'Usuario', value: 'text' },
@@ -92419,7 +92418,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   })), {}, {
     respHeaders: function respHeaders() {
       var headers = [{
-        text: "N°Doc.",
+        text: "N° Doc.",
         value: "DocumentoNumero",
         sortable: false,
         "width": "5rem"
@@ -92434,12 +92433,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         sortable: false,
         "width": "10rem"
       }, {
-        text: "Codigo",
+        text: "Código",
         value: "Codigo",
         sortable: false,
         "width": "5rem"
       }, {
-        text: "NombreProducto",
+        text: "Nombre Producto",
         value: "Nombre",
         sortable: false
       }, {
@@ -92453,7 +92452,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         sortable: false,
         "width": "5rem"
       }, {
-        text: "PrecioVenta",
+        text: "Precio Venta",
         value: "Precio",
         sortable: false,
         "width": "5rem"
@@ -92479,13 +92478,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           "width": "5rem"
         });
         headers.splice(3, 0, {
-          text: "Venc.",
+          text: "Fecha Vencimiento",
           value: "FechaVencimiento",
           sortable: false,
           "width": "7rem"
         });
         headers.splice(4, 0, {
-          text: "RegistroSanitario",
+          text: "Registro Sanitario",
           value: "RegistroSanitario",
           sortable: false,
           "width": "5rem"
@@ -93087,7 +93086,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }),
       meta: [],
       headers: [{
-        text: 'Numero',
+        text: 'N° Movimiento',
         value: 'MovNumero'
       }, {
         text: 'Tipo',
@@ -93099,10 +93098,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Destino',
         value: 'AlmacenDestino'
       }, {
-        text: 'TipoDoc',
+        text: 'Tipo Doc.',
         value: 'TipoDocAbreviatura'
       }, {
-        text: 'N°Doc',
+        text: 'N° Documento',
         value: 'DocumentoNumero'
       },
       // { text: 'Comprobante', value: 'Comprobante' },
@@ -93110,13 +93109,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Estado',
         value: 'Estado'
       }, {
-        text: 'TipoConcepto',
+        text: 'Concepto',
         value: 'TipoConcepto'
       }, {
         text: 'Total',
         value: 'Total'
       }, {
-        text: 'N°Cuenta',
+        text: 'N° Cuenta',
         value: 'Cuenta'
       }, {
         text: 'Fecha',
@@ -95903,16 +95902,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Fecha',
         value: 'FechaCreacion'
       }, {
-        text: 'N°',
+        text: 'N° Comprobante',
         value: 'DocumentoNumero'
       }, {
         text: 'Estado',
         value: 'Estado'
       }, {
-        text: 'Producto/Plan',
+        text: 'Tipo Financiamiento',
         value: 'TipoFinanciamiento'
       }, {
-        text: 'N°Cuenta',
+        text: 'N° Cuenta',
         value: 'IdCuenta'
       }, {
         text: 'Total',
@@ -95921,7 +95920,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Paciente',
         value: 'Paciente'
       }, {
-        text: 'HC',
+        text: 'N° Archivo',
         value: 'NroHistoriaClinica'
       }, {
         text: 'IdPreVenta',
@@ -95930,7 +95929,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Usuario',
         value: 'Usuario'
       }, {
-        text: 'FarmaciaOrigen',
+        text: 'Farmacia Origen',
         value: 'FarmaciaOrigen'
       }, {
         text: '',
@@ -101234,19 +101233,19 @@ __webpack_require__.r(__webpack_exports__);
         text: "Estado",
         value: "estado_cama.Descripcion"
       }, {
-        text: "Ape. Paterno",
+        text: "Apellido Paterno",
         value: "paciente.ApellidoPaterno"
       }, {
-        text: "Ape. Materno",
+        text: "Apellido Materno",
         value: "paciente.ApellidoMaterno"
       }, {
-        text: "1° Nombre",
+        text: "Primer Nombre",
         value: "paciente.PrimerNombre"
       }, {
-        text: "2° Nombre",
+        text: "Segundo Nombre",
         value: "paciente.SegundoNombre"
       }, {
-        text: "N° HC",
+        text: "N° Historia Clínica",
         value: "paciente.NroHistoriaClinica"
       }, {
         text: "Servicio Actual",
@@ -103641,19 +103640,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         width: "5rem",
         sortable: false
       }, {
-        text: "N°Cuenta",
+        text: "N° Cuenta",
         value: "IdCuenta",
         width: "4rem"
       }, {
-        text: "N° Doc.",
+        text: "N° Historia Clínica",
         value: "NroDocumento",
         sortable: false
       }, {
-        text: "N° H.C.",
+        text: "N° Archivo",
         value: "NroHistoriaClinica",
         sortable: false
       }, {
-        text: "Apell. y Nomb.",
+        text: "Paciente",
         value: "ApellidosNombres",
         sortable: false
       }, {
@@ -110562,23 +110561,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         page: 1
       }),
       filtros: [{
-        text: 'Orden',
+        text: 'N° Orden',
         value: 'NroOrden'
       }, {
-        text: 'Cuenta',
+        text: 'N° Cuenta',
         value: 'NroCuenta'
       }, {
-        text: 'Documento',
+        text: 'N° Historia Clínica',
         value: 'NroDocumento'
       }],
       headers: [{
-        text: 'Orden',
+        text: 'N° Orden',
         value: 'IdOrdenTerapia'
       }, {
-        text: 'Cuenta',
+        text: 'N° Cuenta',
         value: 'IdCuenta'
       }, {
-        text: 'F.Registro',
+        text: 'Fecha Registro',
         value: 'Fecha'
       }, {
         text: 'Terapia',
@@ -110595,7 +110594,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Paciente',
         value: 'Paciente'
       }, {
-        text: 'Medico',
+        text: 'Médico',
         value: 'Medico'
       }, {
         text: '',
@@ -122071,10 +122070,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // Combo
     this.tiposBusquedasPac = [{
       id: "NroHistoriaClinica",
-      nombre: "Historia Clínica"
+      nombre: "N° Archivo"
     }, {
       id: "NroDocumento",
-      nombre: "N° Documento"
+      nombre: "N° Historia Clínica"
     }, {
       id: "ApeNom",
       nombre: "Apellidos y nombres"
@@ -122096,10 +122095,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       text: "Apellidos y Nombres",
       value: "ApellidosNombres"
     }, {
-      text: "N° Documento",
+      text: "N° Historia Clínica",
       value: "NroDocumento"
     }, {
-      text: "N° Historia",
+      text: "N° Archivo",
       value: "NroHistoriaClinica"
     }, {
       text: "",
@@ -123796,26 +123795,17 @@ function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyri
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    ShowOpenBtn: {
-      type: Boolean,
-      "default": false
-    },
-    HideButtonAccept: {
-      type: Boolean,
-      "default": false
-    }
-  },
   data: function data() {
     return {
       icon: 'mdi-card-account-details',
       title: 'CONSULTA RENIEC',
       loading: false,
       dialog: false,
-      data: [],
+      data: {
+        success: false,
+        data: null
+      },
       form: new Form({
-        TipoBusqueda: 'PorDocumento',
-        // PorFiliacion
         TipoDocumento: 1,
         //DNI
         NroDocumento: null
@@ -123835,48 +123825,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {
     // this.openForm()
   },
-  computed: {
-    /* _filiacion() {
-         if(this.sisData.status){
-             const filiacion = this.sisData.filiacion
-             return {
-                 'Apellido Paterno': filiacion.Paterno,
-                 'Apellido Materno': filiacion.Materno,
-                 'Nombres': [filiacion.Pnombre, filiacion.Onombres].join(' ').trim(),
-                 'Fecha Nacimiento': this.$moment(filiacion.Fnacimiento).format('DD/MM/YYYY'),
-                 'Sexo': filiacion.Genero==1? 'Masculino': 'Femenino',
-                 'Establecimiento': [filiacion.DescEESSUbigeo, '-', filiacion.CodigoEstablAdscripcion].join(' '),
-                 'Seguro': [filiacion.AfiliacionDisa, filiacion.AfiliacionTipoFormato, filiacion.AfiliacionNroFormato].join(' - '),
-                 'IdSiasis': filiacion.idSiasis,
-                 'Codigo': filiacion.Codigo,
-                 'Fecha Afiliacion': this.$moment(filiacion.AfiliacionFecha).format('DD/MM/YYYY'),
-             }
-         }else{
-             return {}
-         }
-     },
-       hasFiliacion() {
-         return !!this._filiacion.IdSiasis
-     }*/
-  },
   methods: {
-    clickAccept: function clickAccept() {
-      this.$emit('click:accept', this.sisData.data());
-    },
-    changeTipoBusqueda: function changeTipoBusqueda() {
-      var TipoBusquedaTmp = this.form.TipoBusqueda;
-      this.form.reset();
-      this.form.clear();
-      this.form.TipoBusqueda = TipoBusquedaTmp;
-    },
-    // deprecated
-    openForm: function openForm() {
-      this.open();
-    },
-    // deprecated
-    closeForm: function closeForm() {
-      this.close();
-    },
     open: function open() {
       this.form.clear();
       this.form.reset();
@@ -123889,7 +123838,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.clear();
       this.form.reset();
       this.sisData.reset();
-      this.seguro = {};
+      this.data = {};
     },
     getMeta: function getMeta() {
       var _this = this;
@@ -123936,34 +123885,35 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context2.prev = 0;
+              _this2.data = {};
+              _context2.prev = 1;
               _this2.sisData.status = false;
               _this2.sisData.filiacion = null;
               _this2.form.clear();
               _this2.loading = true;
               params = _objectSpread({}, _this2.form.data());
-              _context2.next = 8;
+              _context2.next = 9;
               return _this2.form.get('/buscar/consulta-reniec', {
                 params: params
               });
-            case 8:
+            case 9:
               _yield$_this2$form$ge = _context2.sent;
               data = _yield$_this2$form$ge.data;
-              console.log(JSON.stringify(data.data));
-              //this.sisData.fill(data)
               if (data.success) {
-                _this2.data = data.data;
+                _this2.data = data;
+                _this2.loading = false;
               } else {
+                console.log(JSON.stringify(data));
                 _this2.$toast('warning', data.message);
               }
-
-              //return data.status? data.filiacion: null*/
               _context2.next = 18;
               break;
             case 14:
               _context2.prev = 14;
-              _context2.t0 = _context2["catch"](0);
-              _this2.$toast('error', _context2.t0.message);
+              _context2.t0 = _context2["catch"](1);
+              if (_context2.t0.response && _context2.t0.response.status != 422) {
+                _this2.$toast("error", _context2.t0.message);
+              }
               return _context2.abrupt("return", null);
             case 18:
               _context2.prev = 18;
@@ -123973,7 +123923,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 14, 18, 21]]);
+        }, _callee2, null, [[1, 14, 18, 21]]);
       }))();
     }
   }
@@ -125012,15 +124962,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdCuentaAtencion: null
       }),
       headers: [{
-        text: "#Cuenta",
+        text: "N° Cuenta",
         align: "start",
         sortable: false,
         value: "IdCuentaAtencion"
       }, {
-        text: "F.Ingreso",
+        text: "Fecha Ingreso",
         value: "FechaHoraIngreso"
       }, {
-        text: "F.F",
+        text: "Tipo Financiamiento",
         value: "FuenteFinanciamiento"
       }, {
         text: "Estado",
@@ -125029,16 +124979,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: "Servicio",
         value: "ServicioIngreso"
       }, {
-        text: "Medico",
+        text: "Médico",
         value: "MedicoIngreso"
       }, {
         text: "Paciente",
         value: "Paciente"
       }, {
-        text: "#HC",
+        text: "N° Archivo",
         value: "NroHistoriaClinica"
       }, {
-        text: "#DOC",
+        text: "N° Historia Clínica",
         value: "NroDocumento"
       }, {
         text: "",
@@ -125788,10 +125738,10 @@ __webpack_require__.r(__webpack_exports__);
         text: "Apellidos y Nombres",
         value: "ApellidosNombres"
       }, {
-        text: "# DOC",
+        text: "N° Historia Clínica",
         value: "NroDocumento"
       }, {
-        text: "# HC",
+        text: "N° Archivo",
         value: "NroHistoriaClinica"
       }, {
         text: "",
@@ -126998,7 +126948,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     label: {
       type: String,
-      "default": '#ARCHIVO'
+      "default": 'N° Archivo'
     },
     clearable: {
       type: Boolean,
@@ -142879,7 +142829,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "search",
-      label: "N° Documento",
+      label: "N° Historia Clínica",
       "hide-details": "auto",
       error: _vm.form.errors.has("NroDocumento"),
       "error-messages": _vm.form.errors.get("NroDocumento"),
@@ -142908,7 +142858,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "search",
-      label: "N° Historia",
+      label: "N° Archivo",
       "hide-details": "auto",
       error: _vm.form.errors.has("NroHistoriaClinica"),
       "error-messages": _vm.form.errors.get("NroHistoriaClinica")
@@ -142967,16 +142917,22 @@ var render = function render() {
       "mobile-breakpoint": "0"
     },
     scopedSlots: _vm._u([{
-      key: "item.FechaNacimiento",
+      key: "item.ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v(" \n                " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n            ")];
+      }
+    }, {
+      key: "item.FechaNacimiento",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.FechaNacimiento, "DD/MM/YYYY")) + "\n            ")];
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
+      fn: function fn(_ref3) {
+        var item = _ref3.item,
+          index = _ref3.index;
         return [_c("v-btn", {
           attrs: {
             icon: "",
@@ -143009,8 +142965,8 @@ var render = function render() {
       }
     }, {
       key: "item.selector",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-btn", {
           attrs: {
             icon: "",
@@ -143811,7 +143767,7 @@ var render = function render() {
           attrs: {
             dense: "",
             "hide-details": "auto",
-            label: "USUARIO",
+            label: "Usuario",
             items: _vm.meta["usuarios"],
             "error-messages": _vm.form.errors.get("empleado_id"),
             clearable: !_vm.readonly,
@@ -143988,9 +143944,27 @@ var render = function render() {
       autoSearch: ""
     },
     scopedSlots: _vm._u([{
-      key: "actions",
+      key: "empleado",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.empleado)) + "\n            ")];
+      }
+    }, {
+      key: "created_at",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.created_at).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "updated_at",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.updated_at).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("CDataActions", {
           on: {
             click: function click($event) {
@@ -144309,9 +144283,39 @@ var render = function render() {
       "sort-desc": ""
     },
     scopedSlots: _vm._u([{
-      key: "estado_busqueda",
+      key: "ubicacion",
       fn: function fn(_ref3) {
         var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.ubicacion)) + "\n            ")];
+      }
+    }, {
+      key: "servicio",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.servicio)) + "\n            ")];
+      }
+    }, {
+      key: "paciente",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.paciente)) + "\n            ")];
+      }
+    }, {
+      key: "fecha_cita",
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.fecha_cita, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "updated_at",
+      fn: function fn(_ref7) {
+        var item = _ref7.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.updated_at).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "estado_busqueda",
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("v-chip", {
           attrs: {
             "x-small": "",
@@ -144321,8 +144325,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref9) {
+        var item = _ref9.item;
         return [_vm.haveGestion ? _c("v-menu", {
           attrs: {
             bottom: "",
@@ -144330,9 +144334,9 @@ var render = function render() {
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref5) {
-              var on = _ref5.on,
-                attrs = _ref5.attrs;
+            fn: function fn(_ref10) {
+              var on = _ref10.on,
+                attrs = _ref10.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 staticClass: "ma-0",
                 attrs: {
@@ -145127,7 +145131,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "CUENTA",
+            label: "N° Cuenta",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -145158,7 +145162,7 @@ var render = function render() {
           attrs: {
             dense: "",
             "hide-details": "",
-            label: "MEDICO",
+            label: "Médico",
             outlined: "",
             items: _vm.medicos,
             "item-value": "IdMedico",
@@ -145189,7 +145193,7 @@ var render = function render() {
           attrs: {
             dense: "",
             "hide-details": "",
-            label: "ESPECIALIDAD",
+            label: "Especialidad",
             outlined: "",
             items: _vm.especialidades,
             clearable: ""
@@ -145219,7 +145223,7 @@ var render = function render() {
           attrs: {
             dense: "",
             "hide-details": "",
-            label: "SERVICIO",
+            label: "Servicio",
             outlined: "",
             items: _vm.servicios,
             clearable: ""
@@ -145247,7 +145251,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA INICIAL",
+            label: "Fecha Inicio",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -145277,7 +145281,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA FINAL",
+            label: "Fecha Fin",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -145314,9 +145318,27 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "actions",
+      key: "Paciente",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
+      }
+    }, {
+      key: "MedicoIngreso",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.MedicoIngreso)) + "\n            ")];
+      }
+    }, {
+      key: "Especialidad",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Especialidad)) + "\n            ")];
+      }
+    }, {
+      key: "actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-btn", {
           attrs: {
             fab: "",
@@ -145702,7 +145724,7 @@ var render = function render() {
       outlined: "",
       type: "number",
       placeholder: "DNI",
-      label: "Dni",
+      label: "DNI",
       "hide-details": ""
     },
     on: {
@@ -145993,7 +146015,7 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("div", [_c("v-alert", {
     staticClass: "px-2 py-2 body-2"
-  }, [_c("strong", [_vm._v("Archivador :")]), _vm._v(" " + _vm._s(_vm.meta.empleado.Nombres + " " + _vm.meta.empleado.ApellidoPaterno + " " + _vm.meta.empleado.ApellidoMaterno) + "\n            ")])], 1)]), _vm._v(" "), _vm.action == "create" ? _c("v-col", {
+  }, [_c("strong", [_vm._v("Archivador :")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.meta.empleado.Nombres + " " + _vm.meta.empleado.ApellidoPaterno + " " + _vm.meta.empleado.ApellidoMaterno)) + "\n            ")])], 1)]), _vm._v(" "), _vm.action == "create" ? _c("v-col", {
     attrs: {
       cols: "8 pt-0 pl-1"
     }
@@ -146014,7 +146036,7 @@ var render = function render() {
   }, [_c("v-text-field", {
     attrs: {
       type: "number",
-      label: "Archivo Clínico",
+      label: "N° Archivo",
       "hide-details": "auto",
       error: _vm.hcmsg ? _vm.hcmsg : _vm.form.errors.has("hc"),
       dense: "",
@@ -146567,8 +146589,8 @@ var render = function render() {
       outlined: "",
       clearable: "",
       type: "number",
-      label: "Nro Archivo",
-      placeholder: "Nro Archivo",
+      label: "N° Archivo",
+      placeholder: "N° Archivo",
       "hide-details": ""
     },
     on: {
@@ -146660,7 +146682,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      label: "Desde",
+      label: "Fecha Inicio",
       type: "date"
     },
     model: {
@@ -146680,7 +146702,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
-      label: "Hasta",
+      label: "Fecha Fin",
       type: "date"
     },
     model: {
@@ -146703,18 +146725,42 @@ var render = function render() {
       density: "compact"
     },
     scopedSlots: _vm._u([{
-      key: "item.actions",
+      key: "item.pacienteNombre",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.pacienteNombre)) + "\n            ")];
+      }
+    }, {
+      key: "item.FechaMovimiento",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaMovimiento).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "item.origen.Nombre",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.origen.Nombre)) + "\n            ")];
+      }
+    }, {
+      key: "item.destino.Nombre",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.destino.Nombre)) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
+            fn: function fn(_ref6) {
+              var on = _ref6.on,
+                attrs = _ref6.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -147720,12 +147766,12 @@ var render = function render() {
         return [_c("v-col", {
           attrs: {
             cols: "12",
-            md: "1"
+            md: "2"
           }
         }, [_c("PacienteField", {
           attrs: {
             clearable: "",
-            label: "HC Paciente"
+            label: "N° Archivo"
           },
           on: {
             "keydown:enter": function keydownEnter($event) {
@@ -147746,7 +147792,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°DOCUMENTO POSTULANTE",
+            label: "N° Documento Postulante",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -147772,7 +147818,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA INICIAL",
+            label: "Fecha Inicio",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -147799,7 +147845,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA FINAL",
+            label: "Fecha Fin",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -147840,9 +147886,33 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "estadoexamenfisico",
+      key: "fechaSolicitud",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.fechaSolicitud).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "postulante",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.postulante)) + "\n            ")];
+      }
+    }, {
+      key: "tipodonante_text",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.tipodonante_text)) + "\n            ")];
+      }
+    }, {
+      key: "motivo_diferido",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.motivo_diferido)) + "\n            ")];
+      }
+    }, {
+      key: "estadoexamenfisico",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("CState", {
           attrs: {
             values: item.estadoexamenfisico,
@@ -147852,8 +147922,8 @@ var render = function render() {
       }
     }, {
       key: "edad_postulante_anos",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-chip", {
           staticClass: "ma-2 py-0 my-0",
           attrs: {
@@ -147871,8 +147941,8 @@ var render = function render() {
       }
     }, {
       key: "precalificacion",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref7) {
+        var item = _ref7.item;
         return [_c("CState", {
           attrs: {
             values: item.precalificacion,
@@ -147882,8 +147952,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("CDataActionsDial", {
           attrs: {
             hiddeWatch: "",
@@ -150818,7 +150888,7 @@ var render = function render() {
           staticClass: "col-md-2 col-lg-2"
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°Comprobante",
+            label: "N° Comprobante",
             "hide-details": "",
             outlined: "",
             dense: "",
@@ -150835,7 +150905,7 @@ var render = function render() {
           staticClass: "col-md-2 col-lg-2"
         }, [_c("v-text-field", {
           attrs: {
-            label: "N° HC",
+            label: "N° Archivo",
             "hide-details": "",
             outlined: "",
             dense: "",
@@ -150862,7 +150932,7 @@ var render = function render() {
           staticClass: "col-md-2 col-lg-2"
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°Doc.Identidad",
+            label: "N° Documento Identidad",
             "hide-details": "",
             outlined: "",
             dense: "",
@@ -150933,7 +151003,7 @@ var render = function render() {
           staticClass: "col-md-2 col-lg-2"
         }, [_c("v-text-field", {
           attrs: {
-            label: "Raz.Social",
+            label: "Razón Social",
             "hide-details": "",
             outlined: "",
             dense: "",
@@ -151038,9 +151108,57 @@ var render = function render() {
       }
     },
     scopedSlots: _vm._u([{
-      key: "estadoComprobante_text",
+      key: "RazonSocial",
       fn: function fn(_ref2) {
         var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.RazonSocial)) + "\n            ")];
+      }
+    }, {
+      key: "razon_social_receptor",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.razon_social_receptor)) + "\n            ")];
+      }
+    }, {
+      key: "cajaTurno_text",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.cajaTurno_text)) + "\n            ")];
+      }
+    }, {
+      key: "caja_text",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.caja_text)) + "\n            ")];
+      }
+    }, {
+      key: "cajero_text",
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.cajero_text)) + "\n            ")];
+      }
+    }, {
+      key: "paciente_text",
+      fn: function fn(_ref7) {
+        var item = _ref7.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.paciente_text)) + "\n            ")];
+      }
+    }, {
+      key: "farmacia_text",
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.farmacia_text)) + "\n            ")];
+      }
+    }, {
+      key: "FechaCobranza",
+      fn: function fn(_ref9) {
+        var item = _ref9.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCobranza, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "estadoComprobante_text",
+      fn: function fn(_ref10) {
+        var item = _ref10.item;
         return [_c("v-chip", {
           attrs: {
             color: _vm.estadoColor(item),
@@ -151050,8 +151168,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref11) {
+        var item = _ref11.item;
         return [_c("v-menu", {
           attrs: {
             bottom: "",
@@ -151059,9 +151177,9 @@ var render = function render() {
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref4) {
-              var on = _ref4.on,
-                attrs = _ref4.attrs;
+            fn: function fn(_ref12) {
+              var on = _ref12.on,
+                attrs = _ref12.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 staticClass: "ma-0",
                 attrs: {
@@ -151242,7 +151360,32 @@ var render = function render() {
       apiResource: _vm.apiResource,
       headers: _vm.headers,
       filters: _vm.filters
-    }
+    },
+    scopedSlots: _vm._u([{
+      key: "RazonSocial",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.RazonSocial)) + "\n            ")];
+      }
+    }, {
+      key: "FechaCobranza",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCobranza).format("DD/MM/YYYY HH:mm")) + "\n            ")];
+      }
+    }, {
+      key: "Paciente",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
+      }
+    }, {
+      key: "Caja",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Caja)) + "\n            ")];
+      }
+    }])
   })], 1), _vm._v(" "), _c("CModalPaciente", {
     ref: "mdlPacienteRef",
     on: {
@@ -153338,7 +153481,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       items: _vm.servicios,
-      label: "Serv.Origen"
+      label: "Servicio Origen"
     },
     model: {
       value: _vm.filters.srv_origen_id,
@@ -153355,9 +153498,27 @@ var render = function render() {
       filters: _vm.filters
     },
     scopedSlots: _vm._u([{
-      key: "tipoSolicitud",
+      key: "paciente_text",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.paciente_text)) + "\n            ")];
+      }
+    }, {
+      key: "servicio_text",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.servicio_text)) + "\n            ")];
+      }
+    }, {
+      key: "especialista_text",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.especialista_text)) + "\n            ")];
+      }
+    }, {
+      key: "tipoSolicitud",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-chip", {
           attrs: {
             color: item.es_emergencia === null ? "warning" : item.es_emergencia ? "error" : "success",
@@ -153368,8 +153529,8 @@ var render = function render() {
       }
     }, {
       key: "estado",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("CStateV2", {
           attrs: {
             values: item.estado,
@@ -153379,8 +153540,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-menu", {
           attrs: {
             bottom: "",
@@ -153388,9 +153549,9 @@ var render = function render() {
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref4) {
-              var on = _ref4.on,
-                attrs = _ref4.attrs;
+            fn: function fn(_ref7) {
+              var on = _ref7.on,
+                attrs = _ref7.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 staticClass: "ma-0",
                 attrs: {
@@ -159489,9 +159650,15 @@ var render = function render() {
       loading: _vm.loading
     },
     scopedSlots: _vm._u([{
-      key: "item.Activo",
+      key: "item.ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n            ")];
+      }
+    }, {
+      key: "item.Activo",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [item.Activo ? _c("v-icon", {
           attrs: {
             small: "",
@@ -159506,17 +159673,17 @@ var render = function render() {
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref3) {
-              var on = _ref3.on,
-                attrs = _ref3.attrs;
+            fn: function fn(_ref4) {
+              var on = _ref4.on,
+                attrs = _ref4.attrs;
               return [_vm.$canItem("Empleado", "Consultar") || _vm.$canItem("Empleado", "Modificar") || _vm.$canItem("Empleado", "Eliminar") ? _c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -163980,6 +164147,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
+    staticClass: "mx-1",
     attrs: {
       outlined: ""
     }
@@ -164021,18 +164189,24 @@ var render = function render() {
       "mobile-breakpoint": "0"
     },
     scopedSlots: _vm._u([{
-      key: "item.actions",
+      key: "item.NombreUps",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.NombreUps)) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -192989,7 +193163,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N° NOTA INGRESO",
+            label: "N° Nota Ingreso",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193010,7 +193184,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "F.REGISTRO",
+            label: "Fecha Registro",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193052,7 +193226,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "FARMACIA DESTINO",
+            label: "Farmacia Destino",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193105,7 +193279,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "FARMACIA ORIGEN",
+            label: "Farmacia Origen",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193135,7 +193309,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "TIPO DOCUMENTO",
+            label: "Tipo Documento",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193157,7 +193331,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "TIPO DOCUMENTO ORIGEN",
+            label: "Tipo Documento Origen",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193179,7 +193353,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "Tipo compra",
+            label: "Tipo Compra",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193201,7 +193375,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "RUC PROVEEDOR",
+            label: "Ruc Proveedor",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193222,7 +193396,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "PROVEEDOR",
+            label: "Proveedor",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193243,7 +193417,7 @@ var render = function render() {
           }
         }, [_c("v-textarea", {
           attrs: {
-            label: "OBSERVACIONES",
+            label: "Observaciones",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193273,7 +193447,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°DOCUMENTO",
+            label: "N° Documento",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193294,7 +193468,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "F.RECEPCIÓN",
+            label: "Fecha Recepción",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193316,7 +193490,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°DOCUMENTO ORIGEN",
+            label: "N° Documento Origen",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193337,7 +193511,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "F.DOC. ORIGEN",
+            label: "Fecha Documento Origen",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193359,7 +193533,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "TIPO PROCESO",
+            label: "Tipo Proceso",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193381,7 +193555,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°PROCESO",
+            label: "N° Proceso",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193412,7 +193586,7 @@ var render = function render() {
               return _vm.changeForaneo();
             }
           }
-        }, [_c("v-icon", [_vm._v("\n                                        " + _vm._s(_vm.form.Foraneo ? "mdi-checkbox-marked-outline" : "mdi-checkbox-blank-outline") + "\n                                    ")]), _vm._v("\n                                    PACIENTE FORÁNEO\n                                ")], 1)], 1), _vm._v(" "), _c("v-row", {
+        }, [_c("v-icon", [_vm._v("\n                                        " + _vm._s(_vm.form.Foraneo ? "mdi-checkbox-marked-outline" : "mdi-checkbox-blank-outline") + "\n                                    ")]), _vm._v("\n                                    Paciente Foráneo\n                                ")], 1)], 1), _vm._v(" "), _c("v-row", {
           attrs: {
             dense: ""
           }
@@ -193428,7 +193602,7 @@ var render = function render() {
             expression: "'XXXX'"
           }],
           attrs: {
-            label: "SERIE",
+            label: "Serie",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193464,7 +193638,7 @@ var render = function render() {
             expression: "'########'"
           }],
           attrs: {
-            label: "CORRELATIVO",
+            label: "Correlativo",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193494,7 +193668,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "RAZÓN SOCIAL",
+            label: "Razón Social",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193570,7 +193744,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°ARCHIVO",
+            label: "N° Archivo",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -193788,7 +193962,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "FARMACIA",
+            label: "Farmacia",
             items: _vm.almacenes,
             "hide-details": "",
             dense: "",
@@ -193829,7 +194003,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "Comprobante",
+            label: "N° Comprobante",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -193862,7 +194036,7 @@ var render = function render() {
             expression: "'################'"
           }],
           attrs: {
-            label: "MovNumero",
+            label: "N° Movimiento",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -193888,7 +194062,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°Documento",
+            label: "N° Documento",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -193914,7 +194088,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA INICIAL",
+            label: "Fecha Inicio",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -193944,7 +194118,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA FINAL",
+            label: "Fecha Fin",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -193981,15 +194155,33 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "FechaCreacion",
+      key: "AlmacenOrigen",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm")) + "\n            ")];
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.AlmacenOrigen)) + "\n            ")];
+      }
+    }, {
+      key: "AlmacenDestino",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.AlmacenDestino)) + "\n            ")];
+      }
+    }, {
+      key: "TipoConcepto",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.TipoConcepto)) + "\n            ")];
+      }
+    }, {
+      key: "FechaCreacion",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "Estado",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("v-chip", {
           attrs: {
             color: item.EstadoColor,
@@ -194001,8 +194193,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("CDataActionsDial", {
           attrs: {
             permissions: _vm.permissions
@@ -196626,7 +196818,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "DOCUMENTO",
+            label: "Documento",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196647,7 +196839,7 @@ var render = function render() {
           }
         }, [_c("v-select", {
           attrs: {
-            label: "TIPO DOC",
+            label: "Tipo Documento",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196670,7 +196862,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°PREVENTA",
+            label: "N° Pre Venta",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196691,7 +196883,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "F.REGISTRO",
+            label: "Fecha Registro",
             type: "datetime-local",
             "hide-details": "auto",
             dense: "",
@@ -196714,7 +196906,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "FARMACIA",
+            label: "Farmacia",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196741,7 +196933,7 @@ var render = function render() {
           }
         }, [_c("v-select", {
           attrs: {
-            label: "TIPO VENTA",
+            label: "Tipo Venta",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196766,7 +196958,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "ESTADO",
+            label: "Estado",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196787,7 +196979,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "TIPO RECETA",
+            label: "Tipo Receta",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196867,7 +197059,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "PRESCRIPTOR",
+            label: "Prescriptor",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196888,7 +197080,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "F.PRESCRIPCIÓN",
+            label: "Fecha Prescripción",
             type: "datetime-local",
             "hide-details": "auto",
             dense: "",
@@ -196909,7 +197101,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "PRODUCTO/PLAN",
+            label: "Tipo Financiamiento",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -196967,7 +197159,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "PACIENTE",
+            label: "Paciente",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -197005,7 +197197,7 @@ var render = function render() {
                 attrs: {
                   "hide-details": "",
                   dense: "",
-                  label: "IAFA NO CUBRE",
+                  label: "IAFA No Cubre",
                   disabled: _vm.disabled.IAFANoCubre
                 },
                 on: {
@@ -197217,7 +197409,7 @@ var render = function render() {
           }
         }, [_c("v-autocomplete", {
           attrs: {
-            label: "FARMACIA",
+            label: "Farmacia",
             items: _vm.almacenes,
             "hide-details": "",
             dense: "",
@@ -197262,7 +197454,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "CUENTA",
+            label: "N° Cuenta",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -197291,7 +197483,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "N°DOCUMENTO",
+            label: "N° Comprobante",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -197320,7 +197512,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA INICIAL",
+            label: "Fecha Inicio",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -197350,7 +197542,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA FINAL",
+            label: "Fecha Fin",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -197380,7 +197572,7 @@ var render = function render() {
           }
         }, [_c("v-select", {
           attrs: {
-            label: "FINANCIAMIENTO",
+            label: "Tipo Financiamiento",
             items: _vm.financiamientos,
             "item-text": "Descripcion",
             "item-value": "IdFuenteFinanciamiento",
@@ -197451,15 +197643,33 @@ var render = function render() {
       "dblclick:row": _vm.ticket
     },
     scopedSlots: _vm._u([{
-      key: "FechaCreacion",
+      key: "Paciente",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm")) + " "), _c("v-icon", [_vm._v("mdi-invoice\n                ")])];
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
+      }
+    }, {
+      key: "Usuario",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Usuario)) + "\n            ")];
+      }
+    }, {
+      key: "FarmaciaOrigen",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.FarmaciaOrigen)) + "\n            ")];
+      }
+    }, {
+      key: "FechaCreacion",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + " "), _c("v-icon", [_vm._v("mdi-invoice\n                ")])];
       }
     }, {
       key: "Estado",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("v-chip", {
           attrs: {
             color: item.EstadoColor,
@@ -197471,8 +197681,8 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("CDataActionsDial", {
           attrs: {
             hiddeEdit: !item.CanEdit || true,
@@ -208296,7 +208506,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "APELLIDOS Y NOMBRES",
+            label: "Apellidos y Nombres",
             "hide-details": "",
             dense: "",
             outlined: "",
@@ -208325,7 +208535,7 @@ var render = function render() {
           }
         }, [_c("v-select", {
           attrs: {
-            label: "AREA",
+            label: "Área",
             items: _vm.meta["areas"],
             "hide-details": "",
             dense: "",
@@ -208385,7 +208595,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA INICIAL",
+            label: "Fecha Inicio",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -208415,7 +208625,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "FECHA FINAL",
+            label: "Fecha Final",
             type: "date",
             "hide-details": "",
             dense: "",
@@ -208459,15 +208669,21 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "FechaCreacion",
+      key: "ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n            ")];
+      }
+    }, {
+      key: "FechaCreacion",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_vm._v("\n                " + _vm._s(_vm.$moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "Estado",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_c("v-chip", {
           attrs: {
             color: item.EstadoColor,
@@ -208485,8 +208701,8 @@ var render = function render() {
       }
     }, {
       key: "Areas",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("ul", {
           staticClass: "p-0 m-0"
         }, _vm._l(item.Areas, function (area, i) {
@@ -208503,9 +208719,9 @@ var render = function render() {
       }
     }, {
       key: "DescripcionServicio",
-      fn: function fn(_ref4) {
+      fn: function fn(_ref5) {
         var _item$TipoServicio;
-        var item = _ref4.item;
+        var item = _ref5.item;
         return [_c("v-chip", {
           staticClass: "ma-2 py-0 my-0 font-weight-bold",
           attrs: {
@@ -208527,8 +208743,8 @@ var render = function render() {
       }
     }, {
       key: "Sexo",
-      fn: function fn(_ref5) {
-        var item = _ref5.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-chip", {
           staticClass: "ma-2 py-0 my-0",
           attrs: {
@@ -208546,9 +208762,9 @@ var render = function render() {
       }
     }, {
       key: "actions",
-      fn: function fn(_ref6) {
+      fn: function fn(_ref7) {
         var _item$CustomViews;
-        var item = _ref6.item;
+        var item = _ref7.item;
         return [_c("v-menu", {
           attrs: {
             bottom: "",
@@ -208556,9 +208772,9 @@ var render = function render() {
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref7) {
-              var on = _ref7.on,
-                attrs = _ref7.attrs;
+            fn: function fn(_ref8) {
+              var on = _ref8.on,
+                attrs = _ref8.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 staticClass: "ma-2",
                 attrs: {
@@ -209990,6 +210206,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
+    staticClass: "mx-2 my-1",
     attrs: {
       outlined: ""
     }
@@ -210436,6 +210653,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
+    staticClass: "mx-2 my-1",
     attrs: {
       outlined: ""
     }
@@ -210581,18 +210799,30 @@ var render = function render() {
       "mobile-breakpoint": "0"
     },
     scopedSlots: _vm._u([{
-      key: "item.actions",
+      key: "item.DenominacionUps",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n        " + _vm._s(_vm._f("capitalize")(item.DenominacionUps)) + "\n      ")];
+      }
+    }, {
+      key: "item.DenominacionServicio",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n        " + _vm._s(_vm._f("capitalize")(item.DenominacionServicio)) + "\n      ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
+            fn: function fn(_ref4) {
+              var on = _ref4.on,
+                attrs = _ref4.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -211495,6 +211725,7 @@ var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-card", {
+    staticClass: "mx-2 my-1",
     attrs: {
       outlined: ""
     }
@@ -216030,7 +216261,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "search",
-      placeholder: "Buscar filtro",
+      placeholder: "Buscar Filtro",
       "hide-details": "auto",
       error: _vm.form.errors.has("BuscarTexto"),
       "error-messages": _vm.form.errors.get("BuscarTexto")
@@ -216098,9 +216329,21 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
-      key: "item.EstadoText",
+      key: "item.Paciente",
       fn: function fn(_ref2) {
         var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
+      }
+    }, {
+      key: "item.Medico",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Medico)) + "\n            ")];
+      }
+    }, {
+      key: "item.EstadoText",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [item.EstadoText == "FINALIZADO" ? _c("v-chip", {
           attrs: {
             "x-small": "",
@@ -216114,8 +216357,8 @@ var render = function render() {
       }
     }, {
       key: "item.EstadoCuenta",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_c("v-chip", {
           attrs: {
             "x-small": "",
@@ -216126,8 +216369,8 @@ var render = function render() {
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-btn", {
           attrs: {
             "x-small": "",
@@ -230114,7 +230357,7 @@ var render = function render() {
     attrs: {
       dense: "",
       filled: "",
-      label: "Tip. Busq. Paciente",
+      label: "Tipo Busqueda Paciente",
       items: _vm.tiposBusquedasPac,
       "item-value": "id",
       "item-text": "nombre",
@@ -230180,9 +230423,15 @@ var render = function render() {
       "hide-default-footer": true
     },
     scopedSlots: _vm._u([{
-      key: "item.actions",
+      key: "item.ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n          " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n        ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_c("v-btn", {
           attrs: {
             color: "primary",
@@ -230197,7 +230446,7 @@ var render = function render() {
           }
         }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
       }
-    }])
+    }], null, true)
   }), _vm._v(" "), _c("v-row", [_c("v-col", {
     attrs: {
       cols: "4",
@@ -232149,7 +232398,7 @@ var render = function render() {
     }
   }, [_c("v-card", [_c("v-card-title", {
     staticStyle: {
-      background: "#7e0047"
+      background: "#842b5f"
     }
   }, [_c("span", {
     staticClass: "white--text"
@@ -232231,7 +232480,7 @@ var render = function render() {
     staticClass: "mt-3",
     attrs: {
       small: "",
-      color: "#7e0047",
+      color: "#842b5f",
       dark: "",
       loading: _vm.loading
     },
@@ -232244,7 +232493,94 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                    Buscar\n                ")], 1)], 1)], 1)], 1)], 1)], 1);
+  }, [_vm._v("mdi-magnify")]), _vm._v("\n                    Buscar\n                ")], 1)], 1), _vm._v(" "), _vm.data.success ? _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    staticClass: "mx-auto",
+    staticStyle: {
+      "background-color": "#f3f3f3"
+    },
+    attrs: {
+      "max-width": "500"
+    }
+  }, [_c("v-list-item", {
+    attrs: {
+      "three-line": ""
+    }
+  }, [_c("v-list-item-avatar", {
+    attrs: {
+      tile: "",
+      size: "120",
+      height: "160",
+      color: "grey"
+    }
+  }, [_c("v-img", {
+    attrs: {
+      src: "data:image/jpeg;base64,".concat(_vm.data.data.imagen)
+    }
+  })], 1), _vm._v(" "), _c("v-list-item-content", [_c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Apellido Paterno:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.apellido_paterno)))]), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Apellido Materno:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.apellido_materno)))]), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v(" Nombres:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombres)))]), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Fecha Nacimiento:")]), _vm._v(" " + _vm._s(_vm.data.data.fecha_naci))]), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Sexo:")]), _vm._v(" " + _vm._s(_vm.data.data.sexo == "1" ? "Masculino" : "Femenino"))]), _vm._v(" "), _vm.data.data.estado_civil == "1" | _vm.data.data.estado_civil == "2" ? _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Estado Civil:")]), _vm._v(" " + _vm._s(_vm.data.data.estado_civil == "1" ? "Soltero(a)" : "Casado(a)"))]) : _vm._e(), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("N° Documento:")]), _vm._v(" " + _vm._s(_vm.data.data.numero_dni))])])], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-1 pt-1"
+  }, [_vm._v("\n                        Datos Domicilio\n                        "), _c("hr", {
+    staticStyle: {
+      margin: "0px 0px 3px 0px"
+    }
+  })]), _vm._v(" "), _c("v-row", {
+    staticClass: "ml-1"
+  }, [_c("v-col", {
+    staticClass: "pb-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_domi)) + "\n                        ")]), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_domi)) + "\n                        ")])], 1), _vm._v(" "), _c("v-row", {
+    staticClass: "ml-1"
+  }, [_c("v-col", {
+    staticClass: "pt-0 pb-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Distrito:")]), _vm._v(" "), _c("label", [_vm._v(_vm._s(_vm._f("capitalize")(_vm.data.data.dist_domi)))])])], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "ml-1 pb-1 pt-0"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Dirección:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.direccion)) + " " + _vm._s(_vm.data.data.numero_direccion) + " - " + _vm._s(_vm._f("capitalize")(_vm.data.data.etapa)) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-1 pt-1 mt-0"
+  }, [_vm._v("\n                        Datos Nacimiento\n                        "), _c("hr", {
+    staticStyle: {
+      margin: "0px 0px 3px 0px"
+    }
+  })]), _vm._v(" "), _c("v-row", {
+    staticClass: "ml-1"
+  }, [_c("v-col", {
+    staticClass: "pb-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_naci)) + "\n                        ")]), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_naci)) + "\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-1 ml-1"
+  }, [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Distrito:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.dist_naci)) + "\n                    ")]), _vm._v(" "), _c("v-card-actions")], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -233141,7 +233477,7 @@ var render = function render() {
       expression: "'############'"
     }],
     attrs: {
-      label: "#DOC",
+      label: "N° Historia Clínica",
       "hide-details": "auto",
       dense: "",
       outlined: ""
@@ -233175,7 +233511,7 @@ var render = function render() {
       expression: "'############'"
     }],
     attrs: {
-      label: "#CUENTA",
+      label: "N° Cuenta",
       "hide-details": "auto",
       dense: "",
       outlined: ""
@@ -233204,7 +233540,7 @@ var render = function render() {
   }, [_c("v-autocomplete", {
     attrs: {
       items: _vm.medicos,
-      label: "MEDICO",
+      label: "Médico",
       "hide-details": "auto",
       dense: "",
       outlined: ""
@@ -233229,7 +233565,7 @@ var render = function render() {
   }, [_c("v-autocomplete", {
     attrs: {
       items: _vm.servicios,
-      label: "SERVICIO",
+      label: "Servicio",
       "hide-details": "auto",
       dense: "",
       outlined: ""
@@ -233287,26 +233623,38 @@ var render = function render() {
       fn: function fn(_ref3) {
         var _item$Paciente;
         var item = _ref3.item;
-        return [_vm._v("\n                        " + _vm._s((_item$Paciente = item.Paciente) === null || _item$Paciente === void 0 ? void 0 : _item$Paciente.ApellidosNombres) + "\n                    ")];
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")((_item$Paciente = item.Paciente) === null || _item$Paciente === void 0 ? void 0 : _item$Paciente.ApellidosNombres)) + "\n                    ")];
+      }
+    }, {
+      key: "ServicioIngreso",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")(item.ServicioIngreso)) + "\n                    ")];
+      }
+    }, {
+      key: "MedicoIngreso",
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")(item.MedicoIngreso)) + "\n                    ")];
       }
     }, {
       key: "NroHistoriaClinica",
-      fn: function fn(_ref4) {
+      fn: function fn(_ref6) {
         var _item$Paciente2;
-        var item = _ref4.item;
+        var item = _ref6.item;
         return [_vm._v("\n                        " + _vm._s((_item$Paciente2 = item.Paciente) === null || _item$Paciente2 === void 0 ? void 0 : _item$Paciente2.NroHistoriaClinica) + "\n                    ")];
       }
     }, {
       key: "NroDocumento",
-      fn: function fn(_ref5) {
+      fn: function fn(_ref7) {
         var _item$Paciente3;
-        var item = _ref5.item;
+        var item = _ref7.item;
         return [_vm._v("\n                        " + _vm._s((_item$Paciente3 = item.Paciente) === null || _item$Paciente3 === void 0 ? void 0 : _item$Paciente3.NroDocumento) + "\n                    ")];
       }
     }, {
       key: "actions",
-      fn: function fn(_ref6) {
-        var item = _ref6.item;
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("v-btn", {
           attrs: {
             "x-small": "",
@@ -233751,7 +234099,7 @@ var render = function render() {
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "APELLIDOS Y NOMBRES",
+      label: "Apellidos y Nombres",
       dense: "",
       "hide-details": "auto",
       outlined: "",
@@ -233783,7 +234131,7 @@ var render = function render() {
       expression: "'############'"
     }],
     attrs: {
-      label: "# DOC.",
+      label: "N° Historia Clínica",
       dense: "",
       "hide-details": "auto",
       outlined: "",
@@ -233815,7 +234163,7 @@ var render = function render() {
       expression: "'############'"
     }],
     attrs: {
-      label: "# HC",
+      label: "N° Archivo",
       dense: "",
       "hide-details": "auto",
       outlined: "",
@@ -233847,7 +234195,7 @@ var render = function render() {
       expression: "'############'"
     }],
     attrs: {
-      label: "# ID",
+      label: "ID",
       dense: "",
       "hide-details": "auto",
       outlined: "",
@@ -233887,9 +234235,15 @@ var render = function render() {
       }
     },
     scopedSlots: _vm._u([{
-      key: "actions",
+      key: "ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                        " + _vm._s(_vm._f("capitalize")(item.ApellidosNombres)) + "\n                    ")];
+      }
+    }, {
+      key: "actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_c("v-btn", {
           attrs: {
             "x-small": "",
@@ -235066,7 +235420,7 @@ var render = function render() {
             "hide-details": "auto",
             dense: "",
             outlined: "",
-            label: "N°CUENTA",
+            label: "N° Cuenta",
             readonly: _vm.readonly,
             disabled: _vm.disabled || _vm.disabledSearchedCmp,
             loading: _vm.loading,
@@ -272184,7 +272538,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.v-radio[data-v-62ca8baa] label {\n    margin-bottom: 0px;\n}\n.check-local[data-v-62ca8baa] label {\n    margin-bottom: 0px;\n}\n\n", ""]);
+exports.push([module.i, "\n.color[data-v-62ca8baa] {\n        color: #707070;\n}\nv-avatar v-list-item__avatar rounded-0 v-avatar--tile grey[data-v-62ca8baa] {\n        height: 160px !important;\n        min-width: 120px;\n        width: 120px;\n}   \n\n    /*.v-image__image, .v-image__placeholder {\n    z-index: -1;\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 80%;\n    height: 100%;\n}*/\n\n", ""]);
 
 // exports
 

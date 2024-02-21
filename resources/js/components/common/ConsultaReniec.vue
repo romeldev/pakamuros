@@ -7,7 +7,7 @@
     width="500"
     >
     <v-card>
-        <v-card-title style="background: #7e0047;">
+        <v-card-title style="background: #842b5f;">
             <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
             
             <span class="white--text">{{ title }}</span>
@@ -47,48 +47,83 @@
             <v-row no-gutters>
                 <v-col cols="12" class="mb-3 d-flex">
                     <v-spacer></v-spacer>
-                    <v-btn small color="#7e0047" dark class="mt-3" @click="getData()" :loading="loading">
+                    <v-btn small color="#842b5f" dark class="mt-3" @click="getData()" :loading="loading">
                         <v-icon left>mdi-magnify</v-icon>
                         Buscar
                     </v-btn>
                 </v-col>
 
-                <!--v-col cols="12">
+                <v-col cols="12" v-if="data.success">
                     <v-card
                         class="mx-auto"
                         max-width="500"
-                        outlined
+                        style="background-color: #f3f3f3;"
                     >
                         <v-list-item three-line>
                             <v-list-item-avatar
                             tile
                             size="120"
+                            height="160"
                             color="grey"
                             >
                                 <v-img
-                                    height="250"
-                                    src="/img/avatar3.png"
+                                    :src="`data:image/jpeg;base64,${data.data.imagen}`"
                                 ></v-img>
                             </v-list-item-avatar>
-                        <v-list-item-content>
-                            <div>
-                                Nombres:
-                            </div>
-                            <div>Apellido Paterno:</div>
-                            <div>Apellido Materno:</div>
-                            <div>Sexo:</div>
-                            <div>Fecha Nacimiento:</div>
-                            <div>N° Documento:</div>
-
-                        </v-list-item-content>
-
-                        
+                            <v-list-item-content>
+                                <div><strong class="color">Apellido Paterno:</strong> {{ data.data.apellido_paterno | capitalize }}</div>
+                                <div><strong class="color">Apellido Materno:</strong> {{ data.data.apellido_materno | capitalize }}</div>
+                                <div><strong class="color"> Nombres:</strong> {{ data.data.nombres | capitalize}}</div>
+                                <div><strong class="color">Fecha Nacimiento:</strong> {{ data.data.fecha_naci }}</div>
+                                <div><strong class="color">Sexo:</strong> {{ data.data.sexo == '1' ? 'Masculino' : 'Femenino'}}</div>
+                                <div v-if="data.data.estado_civil == '1' | data.data.estado_civil == '2'"><strong class="color">Estado Civil:</strong> {{ data.data.estado_civil == '1' ? 'Soltero(a)' : 'Casado(a)' }}</div>
+                                <div><strong class="color">N° Documento:</strong> {{ data.data.numero_dni }}</div>
+                               
+                            </v-list-item-content>
                         </v-list-item>
+                        <v-col class="pb-1 pt-1">
+                            Datos Domicilio
+                            <hr style="margin: 0px 0px 3px 0px;">
+                        </v-col>
+                        <v-row class="ml-1">
+                            <v-col class="pb-1">
+                                <strong class="color">Departamento:</strong> {{ data.data.depa_domi | capitalize }}
+                            </v-col>
+                            <v-col class="pb-1"
+                            ><strong class="color">Provincia:</strong> {{ data.data.prov_domi | capitalize }}
+                            </v-col>
+                            
+                        </v-row>
+                        <v-row class="ml-1"
+                        >   <v-col class="pt-0 pb-1"
+                            ><strong class="color">Distrito:</strong> <label>{{ data.data.dist_domi | capitalize}}</label>
+                            </v-col>
+                            
+                        </v-row>
+                        <v-col class="ml-1 pb-1 pt-0"
+                            ><strong class="color">Dirección:</strong> {{ data.data.direccion | capitalize }} {{ data.data.numero_direccion}} - {{ data.data.etapa | capitalize }}
+                        </v-col>
+                        <v-col class="pb-1 pt-1 mt-0">
+                            Datos Nacimiento
+                            <hr style="margin: 0px 0px 3px 0px;">
+                        </v-col>
+                        <v-row class="ml-1"
+                        >   <v-col class="pb-1"
+                            ><strong class="color">Departamento:</strong> {{ data.data.depa_naci | capitalize}}
+                            </v-col>
+                            <v-col class="pb-1"
+                            ><strong class="color">Provincia:</strong> {{ data.data.prov_naci | capitalize }}
+                            </v-col>
+                            
+                        </v-row>
+                        <v-col class="pb-1 ml-1">
+                            <strong class="color">Distrito:</strong> {{ data.data.dist_naci | capitalize }}
+                        </v-col>
 
                         <v-card-actions>
                         </v-card-actions>
                     </v-card>
-                </v-col-->
+                </v-col>
             </v-row>
         </v-card-text>
 
@@ -98,26 +133,17 @@
 
 <script>
 export default {
-    props: {
-        ShowOpenBtn: {
-            type: Boolean,
-            default: false
-        },
-        HideButtonAccept: {
-            type: Boolean,
-            default: false
-        },
-    },
-
     data() {
         return {
             icon: 'mdi-card-account-details',
             title: 'CONSULTA RENIEC',
             loading: false,
             dialog: false,
-            data: [],
+            data: {
+                success: false,
+                data: null
+            },
             form: new Form({
-                TipoBusqueda: 'PorDocumento', // PorFiliacion
                 TipoDocumento: 1, //DNI
                 NroDocumento: null,
             }),
@@ -142,55 +168,7 @@ export default {
         // this.openForm()
     },
 
-    computed: {
-       /* _filiacion() {
-            if(this.sisData.status){
-                const filiacion = this.sisData.filiacion
-                return {
-                    'Apellido Paterno': filiacion.Paterno,
-                    'Apellido Materno': filiacion.Materno,
-                    'Nombres': [filiacion.Pnombre, filiacion.Onombres].join(' ').trim(),
-                    'Fecha Nacimiento': this.$moment(filiacion.Fnacimiento).format('DD/MM/YYYY'),
-                    'Sexo': filiacion.Genero==1? 'Masculino': 'Femenino',
-                    'Establecimiento': [filiacion.DescEESSUbigeo, '-', filiacion.CodigoEstablAdscripcion].join(' '),
-                    'Seguro': [filiacion.AfiliacionDisa, filiacion.AfiliacionTipoFormato, filiacion.AfiliacionNroFormato].join(' - '),
-                    'IdSiasis': filiacion.idSiasis,
-                    'Codigo': filiacion.Codigo,
-                    'Fecha Afiliacion': this.$moment(filiacion.AfiliacionFecha).format('DD/MM/YYYY'),
-                }
-            }else{
-                return {}
-            }
-        },
-
-        hasFiliacion() {
-            return !!this._filiacion.IdSiasis
-        }*/
-    },
-
     methods: {
-
-
-
-        clickAccept() {
-            this.$emit('click:accept', this.sisData.data())
-        },
-
-        changeTipoBusqueda() {
-            const TipoBusquedaTmp = this.form.TipoBusqueda
-            this.form.reset()
-            this.form.clear()
-            this.form.TipoBusqueda = TipoBusquedaTmp
-        },
-
-        // deprecated
-        openForm() {
-            this.open()
-        },
-        // deprecated
-        closeForm() {
-            this.close()
-        },
 
         open() {
             this.form.clear()
@@ -205,7 +183,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.sisData.reset()
-            this.seguro = {}
+            this.data = {}
         },
 
         async getMeta() {
@@ -225,6 +203,7 @@ export default {
         },
 
         async getData() {
+            this.data = {};
             try {
                 this.sisData.status = false
                 this.sisData.filiacion = null
@@ -234,18 +213,17 @@ export default {
                     ...this.form.data(),
                 }
                 const {data} = await this.form.get('/buscar/consulta-reniec', {params})
-
-                console.log(JSON.stringify(data.data));
-                //this.sisData.fill(data)
                 if(data.success) {
-                    this.data = data.data
+                    this.data = data
+                    this.loading = false
                 }else{
+                    console.log(JSON.stringify(data));
                     this.$toast('warning', data.message)
                 }
-
-                //return data.status? data.filiacion: null*/
             } catch (error) {
-                this.$toast('error', error.message)
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
                 return null
             } finally {
                 this.loading = false
@@ -256,12 +234,22 @@ export default {
 </script>
 
 <style  scoped>
-    .v-radio >>> label {
-        margin-bottom: 0px;
+    .color {
+        color: #707070;
     }
+    v-avatar v-list-item__avatar rounded-0 v-avatar--tile grey {
+        height: 160px !important;
+        min-width: 120px;
+        width: 120px;
+    }   
 
-    .check-local >>> label {
-        margin-bottom: 0px;
-    }
+    /*.v-image__image, .v-image__placeholder {
+    z-index: -1;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 80%;
+    height: 100%;
+}*/
 
-</style>>
+</style>
