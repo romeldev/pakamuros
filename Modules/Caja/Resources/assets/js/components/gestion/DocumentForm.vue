@@ -946,8 +946,10 @@ export default {
                 this.form.IdUsuarioExonera = null;
             }
         },
-        changeTipoOpe() {
+        changeTipoOpe(value) {
+            let temp = this.params.tipoOpeId;
             this.clearAll();
+            this.params.tipoOpeId = temp;
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
         },
     },
