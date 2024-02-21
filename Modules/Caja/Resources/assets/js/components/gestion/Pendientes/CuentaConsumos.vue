@@ -73,7 +73,7 @@ export default {
                 let { data } = await axios.get(`/caja/common?service=consumoPorCuenta&cuenta=${this.cuenta}`)
                 this.atencion = data;
             } catch (error) {
-
+                this.$toast2('error', error);
             }
         },
         handleItem(item, type) {

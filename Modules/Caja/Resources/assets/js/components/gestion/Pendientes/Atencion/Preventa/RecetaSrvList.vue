@@ -8,12 +8,12 @@
 
         <v-card-text class="px-0 py-0" v-if="items.length > 0">
             <v-data-table dense :headers="headers" :items="items" disable-sort disable-filtering disable-pagination
-                show-expand single-expand hide-default-footer :loading="loading" @dblclick:row="dblclick">
+                show-expand single-expand hide-default-footer :loading="loading" @dblclick:row="dblclick" item-key="IdReceta">
                 <template v-slot:expanded-item="{ headers, item }">
                     <td :colspan="headers.length" class="px-0">
                         <v-list dense>
                             <template v-for="(detalle) in item.Detalles">
-                                <v-list-item :key="detalle.IdItem">
+                                <v-list-item :key="detalle.IdProducto">
                                     <v-list-item-content>
                                         <v-list-item-title>
                                             {{ detalle.Nombre }}
