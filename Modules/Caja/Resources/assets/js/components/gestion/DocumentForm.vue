@@ -892,9 +892,10 @@ export default {
             item.Total = item.Cantidad * item.PrecioUnitario;
         },
         async searchCuenta() {
-            // if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
-            // await this.$refs.atencionFieldRef.search()
+            if (this.isNull(this.form.IdCuentaAtencion)) return;
             this.$refs.mdlCuentaConsumosRef.open();
+            if (this.$refs.atencionFieldRef.searched) return;
+            await this.$refs.atencionFieldRef.search()
         },
         async save() {
             if (this.form.detalles.length == 0) {
