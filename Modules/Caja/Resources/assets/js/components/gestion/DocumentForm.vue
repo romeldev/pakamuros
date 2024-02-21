@@ -8,7 +8,7 @@
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
                         @selected="handlerNroCuenta($event)">
                     </SearchNroCuenta> -->
-                    <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
+                    <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
                         @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
                         :errorMessages="form.errors.get('IdCuentaAtencion')" :loading="form.busy"
                         :disabled="disables.cuenta">
