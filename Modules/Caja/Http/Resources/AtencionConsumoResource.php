@@ -28,6 +28,7 @@ class AtencionConsumoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $OrdenesServicios = $this->OrdenesServicios->where('OrdenServicioPago', '!=', null);
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
@@ -107,7 +108,7 @@ class AtencionConsumoResource extends JsonResource
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
-            'OrdenesServicios' =>  OrdenSrvResource::collection($this->OrdenesServicios),
+            'OrdenesServicios' =>  OrdenSrvResource::collection($OrdenesServicios),
 
             'PreventasFarm' =>  PreventaFarmResource::collection($this->PreventasFarm),
 

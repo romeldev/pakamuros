@@ -14,10 +14,10 @@ class OrdenSrvResource extends JsonResource
      */
     public function toArray($request)
     {
-        // dd($this->OrdenServicioPago);
+        dd($this);
         return [
             'IdOrden' => $this->IdOrden,
-            'IdOrdenPago' => $this->OrdenServicioPago->idOrdenPago,
+            'IdOrdenPago' => $this->OrdenServicioPago->idOrdenPago ?? null,
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuentaAtencion,
