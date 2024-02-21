@@ -131,6 +131,11 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
     }
 
+    public function orden(): HasOne
+    {
+        return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
+    }
+
     public function comprobantePago(){
         return $this->hasOne(CajaComprobantePago::class, 'IdPreventa', 'idPreventa')->withDefault();
     }

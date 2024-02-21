@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\EstadoFacturacion;
 use App\Traits\HasAudit;
 use Illuminate\Support\Facades\DB;
 
@@ -82,6 +83,10 @@ class OrdenServicio extends ModelSIGH {
         // idOrden
         // idProducto
         // IdTipoFinanciamiento
+    }
+
+    public function estado(){
+        return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
     }
 
     public function InsertarPrioridad($IdPrioridad)

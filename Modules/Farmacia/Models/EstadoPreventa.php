@@ -22,4 +22,18 @@ class EstadoPreventa extends ModelSIGH
             ];
         });
     }
+
+    public function getColorAttribute()
+    {
+        switch ($this->idEstadoPreventa) {
+            case self::ANULADO:
+                return 'danger';
+            case self::DOC_PENDIENTE:
+                return 'warning';
+            case self::DOC_EMITIDO:
+                return 'success';
+            default:
+                return 'info';
+        }
+    }
 }
