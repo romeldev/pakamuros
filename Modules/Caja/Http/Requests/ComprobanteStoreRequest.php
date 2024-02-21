@@ -18,6 +18,7 @@ class  ComprobanteStoreRequest extends FormRequest
     public function rules()
     {
         $ruleDocRecep = "required";
+        $isFarm = $this->idFarmacia === 'FARMACIA';
         $tipoComprobante = $this->get('IdTipoComprobante');
         $facDocs = FactIdenDoc::get();
         $callValDoc = function ($docId) use ($facDocs) {
@@ -42,43 +43,46 @@ class  ComprobanteStoreRequest extends FormRequest
         $reqServSocialId = $this->get('TipoOperacionId') == 1 && $this->get('Exoneraciones') > 0 ? "required" : "nullable";
 
         return [
-            "NroSerie"              => "required",
-            "NroComprobante"        => "required",
-            "RazonSocial"           => "required",
-            "RUC"                   => "required",
-            "ImporteExonerado"      => "nullable",
-            "PagoCuenta"            => "required",
-            "SubTotal"              => "required",
-            "IGV"                   => "required",
-            "Total"                 => "required|gt:0",
-            "Efectivo"              => "required",
-            "FechaCobranza"         => "nullable",
-            "TipoCambio"            => "nullable",
-            "Observaciones"         => "nullable|max:300",
-            "IdTipoComprobante"     => "required",
-            "IdCuentaAtencion"      => "nullable",
-            "IdEstadoComprobante"   => "required",
-            "IdGestionCaja"         => "required",
-            "IdTipoPago"            => "required",
-            "IdTipoOrden"           => "nullable",
-            "Dctos"                 => "required",
-            "IdPaciente"            => "nullable",
-            "IdCajero"              => "nullable",
-            "idTurno"               => "required",
-            "idCaja"                => "required",
-            "idFormaPago"           => "required",
-            "idFarmacia"            => "nullable",
-            "Exoneraciones"         => "required",
-            "IdUsuarioExonera"      => $reqServSocialId,
-            "Adelantos"             => "required",
-            "idTipoFinanciamiento"  => "required",
-            "detalles"              => "array",
-            "detalles.*.Total"      => "required|gt:0",
-            "detalles.*.Cantidad"   => "required|gt:0",
+            "NroSerie"                  => "required",
+            "NroComprobante"            => "required",
+            "RazonSocial"               => "required",
+            "RUC"                       => "required",
+            "ImporteExonerado"          => "nullable",
+            "PagoCuenta"                => "required",
+            "SubTotal"                  => "required",
+            "IGV"                       => "required",
+            "Total"                     => "required|gt:0",
+            "Efectivo"                  => "required",
+            "FechaCobranza"             => "nullable",
+            "TipoCambio"                => "nullable",
+            "Observaciones"             => "nullable|max:300",
+            "IdTipoComprobante"         => "required",
+            "IdCuentaAtencion"          => "nullable",
+            "IdEstadoComprobante"       => "required",
+            "IdGestionCaja"             => "required",
+            "IdTipoPago"                => "required",
+            "IdTipoOrden"               => "nullable",
+            "Dctos"                     => "required",
+            "IdPaciente"                => "nullable",
+            "IdCajero"                  => "nullable",
+            "idTurno"                   => "required",
+            "idCaja"                    => "required",
+            "idFormaPago"               => "required",
+            "idFarmacia"                => "nullable",
+            "Exoneraciones"             => "required",
+            "IdUsuarioExonera"          => $reqServSocialId,
+            "Adelantos"                 => "required",
+            "idTipoFinanciamiento"      => "required",
+            "detalles"                  => "array",
+            "detalles.*.IdProducto"     => "required|numeric",
+            "detalles.*.Cantidad"       => "required|gt:0|numeric",
+            "detalles.*.PrecioUnitario" => "required|gt:0|numeric", //SERVICIOS
+            // "detalles.*.Precio"         => [$isFarm ? "required" : "nullable", "gt:0", "numeric"], //FARMACIA
+            "detalles.*.Total"          => "required|gt:0|numeric",
             //DATOS ADICIONALES
-            "fact_doc_id_receptor"  => "required",
-            "nro_doc_receptor"      => $ruleDocRecep,
-            "razon_social_receptor" => "required",
+            "fact_doc_id_receptor"      => "required",
+            "nro_doc_receptor"          => $ruleDocRecep,
+            "razon_social_receptor"     => "required",
         ];
     }
 
@@ -107,8 +111,7 @@ class  ComprobanteStoreRequest extends FormRequest
                 }
                 if ($receta->IdPuntoCarga != 5) {
                     $this->validateServicios($validator);
-                } else{
-
+                } else {
                 }
             }
         });
@@ -146,7 +149,6 @@ class  ComprobanteStoreRequest extends FormRequest
         $cuenta = Atencion::where('IdCuentaAtencion', $this->input('IdCuentaAtencion'))->first();
         if (!$cuenta) return;
         $IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
-
     }
 
     public function attributes()

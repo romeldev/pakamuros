@@ -104,6 +104,10 @@ class CommonController extends Controller
         isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroDocumento', $request->doc);
         });
+        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
+            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
+            $q->whereRaw("$condition like '%$request->apellidos%'");
+        });
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return AtencionShowResource::collection($meta);
