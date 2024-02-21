@@ -9,6 +9,7 @@ use App\Models\Paciente;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Modules\Farmacia\Models\FarmPreVenta;
 
 class FactOrdenBien extends ModelSIGH
 {
@@ -87,6 +88,10 @@ class FactOrdenBien extends ModelSIGH
     public function comprobantePago()
     {
         return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
+    public function preventa(){
+        return $this->belongsTo(FarmPreVenta::class, 'idPreventa', 'idPreventa');
     }
 
     public function storeDetalles($detalles)

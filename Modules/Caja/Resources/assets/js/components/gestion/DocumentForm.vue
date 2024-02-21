@@ -4,15 +4,22 @@
             <v-card-title class="text-h5">
                 SERVICIOS
                 <div width="8rem" class="ml-2">
-                    <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
+                    <!-- <SearchNroCuenta :error="form.errors.has('IdCuentaAtencion')" hideFutures
                         :errorMessages="form.errors.get('IdCuentaAtencion')" ref="nroCuentaRef" :disabled="disables.cuenta"
-                        @selected="handlerNroCuenta($event)"></SearchNroCuenta>
+                        @selected="handlerNroCuenta($event)">
+                    </SearchNroCuenta> -->
+                    <AtencionField ref="atencionFieldRef" clearable v-model="form.IdCuentaAtencion"
+                        @click:clear="clearAll()" @keydown:enter="searchCuenta()" @handleItem="handlerNroCuenta"
+                        :errorMessages="form.errors.get('IdCuentaAtencion')" :loading="form.busy"
+                        :disabled="disables.cuenta">
+                    </AtencionField>
                 </div>
                 <div v-show="true" class="ml-2">
                     <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
-                <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar" style="right: 1px;top: 1px;">
+                <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar"
+                    style="right: 1px;top: 1px;">
                     <v-icon color="white">mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
@@ -23,7 +30,7 @@
                             <v-col cols="12" sm="8">
                                 <v-select v-model="params.tipoOpeId" :items="meta['tipos_operacion']" label="Tipo Operación"
                                     dense hide-details :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
-                                    @click:append-outer="searchOrdenesPend"></v-select>
+                                    @click:append-outer="searchOrdenesPend" @change="changeTipoOpe()"></v-select>
                             </v-col>
                             <v-col cols="12" sm="4">
                                 <v-select v-model="params.ptoCargaId" :items="meta['puntos_carga']" label="Punto Carga"
@@ -34,8 +41,8 @@
                         <v-row>
                             <v-col cols="12" md="4">
                                 <v-text-field v-model="params.orden" :disabled="disables.orden"
-                                    @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden (Cita, Admisión, Farmacia)" dense hide-details
-                                    clearable></v-text-field>
+                                    @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden (Cita, Admisión, Farmacia)"
+                                    dense hide-details clearable></v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroSerie"
@@ -55,8 +62,9 @@
                             </v-col>
                             <v-col cols="12" md="6">
                                 <v-text-field @keyup.enter="searchReceta" v-model="params.receta"
-                                    :disabled="disables.receta" label="N°Receta/Orden (Rx, Eco, Laboratorio)" dense hide-details clearable
-                                    append-outer-icon='mdi-magnify' @click:append-outer="openMdlRecetasPend"></v-text-field>
+                                    :disabled="disables.receta" label="N°Receta/Orden (Rx, Eco, Laboratorio)" dense
+                                    hide-details clearable append-outer-icon='mdi-magnify'
+                                    @click:append-outer="openMdlRecetasPend"></v-text-field>
                             </v-col>
                         </v-row>
                         <!-- PACIENTE-RECEPTOR -->
@@ -186,13 +194,16 @@
                                         </v-text-field>
                                     </template>
                                     <template slot="Codigo" slot-scope="{ item, index }">
-                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo" hide-details="auto"
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo"
+                                            hide-details="auto"
                                             :error-messages="form.errors.get('detalles.' + index + '.Codigo')" dense>
                                         </v-text-field>
                                     </template>
                                     <template slot="PrecioUnitario" slot-scope="{ item, index }">
-                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario" hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.PrecioUnitario')" dense>
+                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario"
+                                            hide-details="auto"
+                                            :error-messages="form.errors.get('detalles.' + index + '.PrecioUnitario')"
+                                            dense>
                                         </v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item, index }">
@@ -255,14 +266,17 @@
                 <v-btn color="primary" @click="save()" :loading="form.busy"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
-        <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente"></ModalOrdenesPendientes>
-        <RecetasPendientes ref="mdlRecetasPendRef" @click:row="handleRecetaPendiente"></RecetasPendientes>
+        <ModalOrdenesPendientes ref="mdlOrdenPendRef" @click:row="handleOrdenPendiente" />
+        <RecetasPendientes ref="mdlRecetasPendRef" @click:row="handleRecetaPendiente" />
+        <CuentaConsumos ref="mdlCuentaConsumosRef" :cuenta="form.IdCuentaAtencion"
+            @handleItem="(atencion, item, type) => handleConsumo(atencion, item, type)" />
     </v-dialog>
 </template>
 
 <script>
 import ModalOrdenesPendientes from "./Pendientes/ModalOrdenesPendientes";
 import RecetasPendientes from "./Pendientes/RecetasPendientes";
+import CuentaConsumos from "./Pendientes/CuentaConsumos";
 import { mapGetters, mapActions } from "vuex";
 export default {
     props: {
@@ -274,7 +288,8 @@ export default {
     },
     components: {
         ModalOrdenesPendientes,
-        RecetasPendientes
+        RecetasPendientes,
+        CuentaConsumos
     },
     data: () => ({
         showModal: false,
@@ -491,13 +506,6 @@ export default {
         },
     },
     watch: {
-        "params.tipoOpeId": {
-            handler: function (newVal) {
-                this.clearAll();
-                this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
-                this.params.tipoOpeId = newVal;
-            },
-        },
         "form.fact_doc_id": {
             handler: function (val) {
                 this.form.RUC = null;
@@ -552,7 +560,7 @@ export default {
             this.clearSIS();
             this.clearPerson();
             this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
-            this.$refs.nroCuentaRef.limpiarInput();
+            // this.$refs.nroCuentaRef.limpiarInput();
             this.receptorEsPaciente = false;
         },
         close() {
@@ -565,7 +573,7 @@ export default {
             this.form.razon_social_receptor = null;
         },
         clearPerson() {
-            this.$refs.nroCuentaRef.limpiarInput();
+            // this.$refs.nroCuentaRef.limpiarInput();
             this.form.RazonSocial = null;
             this.form.Direccion = null;
             this.clearSIS();
@@ -602,13 +610,10 @@ export default {
                 this.form.razon_social_receptor = null;
                 type = this.form.fact_doc_id_receptor;
             }
-            this.fetchCajaCommon({
-                service: "getPerson",
-                params: {
-                    number: event.target.value,
-                    type: type
-                },
-            }).then(({ data }) => {
+            try {
+                let values = { service: "getPerson" };
+                values.params = { number: event.target.value, type: type };
+                let { data } = await this.fetchCajaCommon(values);
                 if (paciente) {
                     this.form.RazonSocial = data.name;
                     this.form.Direccion = data.address;
@@ -616,57 +621,60 @@ export default {
                     this.form.razon_social_receptor = data.name;
                     this.form.Direccion = data.address;
                 }
-            }).finally(() => {
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
                 this.loadingPerson = false;
-            })
+            }
         },
-        searchPaciente() {
-            this.fetchCajaCommon({
-                service: "getPaciente",
-                params: {
-                    NroHistoriaClinica: this.params.NroHistoriaClinica,
-                    NroDocumento: this.params.NroDocumento,
-                },
-            }).then(({ data }) => {
-                this.params.fillInnerJoin(data);
-                this.form.RUC = data.NroDocumento;
-                this.form.RazonSocial = data.ApellidosNombres;
-            });
-        },
-        searchNroCuenta(event) {
-            this.fetchRootCommon({
-                service: "getAtencionesFullData",
-                params: { nroCuenta: event.target.value },
-            }).then(({ data }) => {
-                let paciente = data.paciente;
-                this.params.fillInnerJoin(paciente);
-                this.form.RUC = paciente.NroDocumento;
-                this.form.RazonSocial = paciente.ApellidosNombres;
-            });
-        },
-        searchOrdenByIdOrdenPago(event) {
-            let values = {
-                service: "getOrdenPendientePagoByIdOrdenPago",
-                params: { IdOrdenPago: event.target.value },
-            };
-            this.fetchCajaCommon(values).then(({ data }) => {
+        // searchPaciente() {
+        //     this.fetchCajaCommon({
+        //         service: "getPaciente",
+        //         params: {
+        //             NroHistoriaClinica: this.params.NroHistoriaClinica,
+        //             NroDocumento: this.params.NroDocumento,
+        //         },
+        //     }).then(({ data }) => {
+        //         this.params.fillInnerJoin(data);
+        //         this.form.RUC = data.NroDocumento;
+        //         this.form.RazonSocial = data.ApellidosNombres;
+        //     });
+        // },
+        // searchNroCuenta(event) {
+        //     this.fetchRootCommon({
+        //         service: "getAtencionesFullData",
+        //         params: { nroCuenta: event.target.value },
+        //     }).then(({ data }) => {
+        //         let paciente = data.paciente;
+        //         this.params.fillInnerJoin(paciente);
+        //         this.form.RUC = paciente.NroDocumento;
+        //         this.form.RazonSocial = paciente.ApellidosNombres;
+        //     });
+        // },
+        async searchOrdenByIdOrdenPago(event) {
+            let values = { service: "getOrdenPendientePagoByIdOrdenPago" };
+            values.params = { IdOrdenPago: event.target.value };
+            try {
+                let { data } = await this.fetchCajaCommon(values);
                 this.load_orden_data(data);
-
                 if (data.hasOwnProperty("IdPreventa")) {
                     this.searchFarmPreventaDetalle(data.IdPreventa);
                 } else {
                     this.searchSrvOrdenPagoDetalle(data.IdOrdenPago);
                 }
-            });
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
-        searchReceta(event) {
-            let values = {
-                service: "getRecetaPedientePago",
-                params: { idReceta: event.target.value },
-            };
-            this.fetchCajaCommon(values).then(({ data }) => {
+        async searchReceta(event) {
+            let values = { service: "getRecetaPedientePago" };
+            values.params = { idReceta: event.target.value };
+            try {
+                let { data } = await this.fetchCajaCommon(values);
                 this.load_receta_data(data);
-            });
+            } catch (error) {
+                this.$toast2('error', error)
+            }
         },
         async verificarSerieDocumento() {
             let params = {
@@ -727,10 +735,8 @@ export default {
             this.form.IdOrdenPago = null;
             this.form.IdPreventa = null;
             //end clear
-            this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
             this.form.IdReceta = data.idReceta;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
-            this.form.IdPaciente = data.IdPaciente;
             this.form.IdPaciente = data.IdPaciente;
             this.form.RUC = data.NroDocumento;
             this.form.RazonSocial = data.PacienteText;
@@ -746,7 +752,6 @@ export default {
             //end clear
             this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
-            this.$refs.nroCuentaRef.nroCuenta = data.IdCuentaAtencion;
             this.form.IdPaciente = data.IdPaciente;
             this.form.RUC = data.NroDocumento;
             this.form.RazonSocial = data.PacienteText;
@@ -758,19 +763,21 @@ export default {
             this.params.orden = data.Nro_PreVta;
             this.searchDocEq(data.IdDocIdentidad);
         },
-        handlerNroCuenta(event) {
-            let atencion = event.atencion;
-            let paciente = event.paciente;
-            this.params.fillInnerJoin(paciente);
+        handlerNroCuenta(atencion) {
+            this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
+            let paciente = atencion.Paciente;
+            this.params.NroHistoriaClinica = paciente.NroHistoriaClinica;
+            this.params.NroDocumento = paciente.NroDocumento;
             this.form.RUC = paciente.NroDocumento;
             this.form.RazonSocial = paciente.ApellidosNombres;
-            this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
+            this.form.IdPaciente = paciente.IdPaciente;
+            this.searchDocEq(paciente.IdDocIdentidad);
             let ff = this.meta['tipos_financiamientos'].find((x) => x.value == atencion.IdTipoFinanciamiento);
             if (ff) {
                 this.form.idTipoFinanciamiento = atencion.IdTipoFinanciamiento;
             } else {
                 this.$store.dispatch("SHOW_CONFIRM", {
-                    title: `La atención cuenta con financiamiento (${atencion.fuenteFinanciamientoText})`,
+                    title: `La atención cuenta con financiamiento (${atencion.FuenteFinanciamiento})`,
                     message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
                     callback: () => {
                         this.form.idTipoFinanciamiento = 1;
@@ -808,6 +815,57 @@ export default {
             }
 
         },
+        handleConsumo(atencion, item, type) {
+            //clear
+            this.form.IdOrdenPago = null;
+            this.form.IdPreventa = null;
+            this.form.IdReceta = null;
+            this.form.IdUsuarioExonera = null;
+            this.form.Exoneraciones = 0;
+            this.form.idFarmacia = null;
+            this.params.tipoOpeId = 1;
+            this.params.orden = null;
+            this.params.receta = null;
+            this.form.IdTipoOrden = null;
+            this.form.detalles = [];
+            //end clear
+            this.handlerNroCuenta(atencion);
+            this.form.SubTotal = item.Total;
+            this.form.Total = item.Total;
+            this.form.Efectivo = item.Total;
+            this.form.Exoneraciones = item.ImporteExonerado;
+            if (type === 'OrdenSrv') {
+                this.form.IdOrdenPago = item.IdOrdenPago;
+                this.params.orden = item.IdOrdenPago;
+                this.params.tipoOpeId = 2;
+                this.form.IdTipoOrden = 1;
+            } else if (type === 'RecetaSrv') {
+                this.form.IdReceta = item.IdReceta;
+                this.params.receta = item.IdReceta;
+            } else if (type === 'PreventaFarm') {
+                this.params.tipoOpeId = 2;
+                this.form.IdTipoOrden = 2;
+                this.form.IdReceta = item.IdReceta;
+                this.form.IdPreventa = item.IdPreventa;
+                this.form.idFarmacia = item.IdAlmacen;
+                this.params.orden = `F${item.IdPreventa}`;
+            } else {
+                this.$toast2('error', "SHOW_ERROR", "METODO NO SOPORTADO");
+                this.clearAll()
+                return;
+            }
+            this.form.detalles = item.Detalles.map((x) => {
+                return {
+                    IdProducto: x.IdProducto,
+                    Codigo: x.Codigo,
+                    Nombre: x.NombreItem,
+                    Cantidad: x.Cantidad,
+                    PrecioUnitario: x.Precio,
+                    Precio: x.Precio,
+                    Total: x.Total,
+                };
+            });
+        },
         addService() {
             let service = this.servicesRaw.find(
                 (x) => x.IdProducto == this.servicioSelected
@@ -832,6 +890,11 @@ export default {
         changeCantidad(item) {
             //let index = this.form.detalles.indexOf(item);
             item.Total = item.Cantidad * item.PrecioUnitario;
+        },
+        async searchCuenta() {
+            // if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
+            // await this.$refs.atencionFieldRef.search()
+            this.$refs.mdlCuentaConsumosRef.open();
         },
         async save() {
             if (this.form.detalles.length == 0) {
@@ -882,7 +945,13 @@ export default {
             if (!(value > 0)) {
                 this.form.IdUsuarioExonera = null;
             }
-        }
+        },
+        changeTipoOpe(value) {
+            let temp = this.params.tipoOpeId;
+            this.clearAll();
+            this.params.tipoOpeId = temp;
+            this.form.IdTipoComprobante = this.idTipoComprobanteDefault;
+        },
     },
 };
 </script>

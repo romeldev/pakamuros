@@ -27,9 +27,9 @@ class FactBienPago extends ModelSIGH {
         'TotalPagar' => 'float',
     ];
 
-    public function servicio(){
-        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
-    }
+    // public function servicio(){
+    //     return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
+    // }
 
     public function orden(){
         return $this->belongsTo(FactOrdenBien::class, 'IdOrden', 'idOrden');

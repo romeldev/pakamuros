@@ -9,12 +9,14 @@ use App\Models\Parametros;
 use App\Models\TipoFinanciamiento;
 use App\Services\ServicePersonData;
 use App\Services\WsReniecMQ;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use App\User;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
+use Modules\Caja\Http\Resources\AtencionConsumoResource;
 use Modules\Caja\Http\Resources\CatalogoServiciosHosResources;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Http\Resources\FactOrdenBienResource;
@@ -326,5 +328,46 @@ class CommonController extends Controller
         } else {
             throw new \Exception("La busqueda solo se puede realizar por DNI o RUC.");
         }
+    }
+
+    public function consumoPorCuenta(Request $request)
+    {
+        $cuenta = $request->cuenta;
+        $request->validate([
+            'cuenta' => 'required|numeric',
+        ]);
+        $atencion = Atencion::with([
+            'OrdenesServicios.OrdenServicioPago.ServicioPagos.Item',
+            'PreventasFarm.Detalles',
+            'RecetasServ',
+
+            'ServicioIngreso.PuntoCarga',
+            'DatosAdicionales',
+            'SisFua',
+            'AtencionEmergencia',
+            'TipoServicio',
+            'Origen',
+            'MedicoIngreso',
+            'Gravedad',
+            'FuenteFinanciamiento',
+            'TipoFinanciamiento',
+            'Cuenta',
+            'Paciente',
+            'SolicitudesProcedimientos',
+            'OrdenesTerapias',
+            'Procedimientos',
+            'EstanciaActual',
+        ])
+            // ->whereHas('OrdenesServicios')
+            // ->whereHas('PreventasFarm')
+            // ->whereHas('RecetasServ')
+            // ->where('idFuenteFinanciamiento', 1)
+            ->where('IdCuentaAtencion', $cuenta)
+            ->first();
+        if (!$atencion) {
+            throw new \Exception("No se encontró atención asociada a este N° Cuenta.");
+        }
+
+        return response()->json(AtencionConsumoResource::make($atencion));
     }
 }
