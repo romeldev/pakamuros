@@ -6,6 +6,7 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
@@ -70,6 +71,10 @@ class AdmisionRequest extends FormRequest
             $rules['IdEstablecimientoOrigen'] = 'required';
             $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
             $rules['FechaReferencia'] = 'nullable|date';
+
+            if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
+                $rules['IdReferenciaOrigen'] = 'required';
+            }
         }
 
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
@@ -86,9 +91,7 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
 
-        if(param('ADMISION.VALIDA_REFERENCIA')) {
-            $rules['IdReferenciaOrigen'] = 'required';
-        }
+        
 
         return $rules;
     }
