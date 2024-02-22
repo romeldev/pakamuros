@@ -97,7 +97,9 @@
                                     Documento: {{ `${referencia.IdTipoDocumento} - ${referencia.NumeroDocumento}` }}
                                     <v-spacer></v-spacer>
 
-                                    <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect">
+                                    <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
+                                        :disabled="referencia.DescEstado=='RECHAZADO'"
+                                    >
                                         <v-icon left>mdi-check</v-icon>
                                         Seleccionar
                                     </v-btn>
@@ -156,7 +158,7 @@ export default {
 
     methods: {
         onSelect(referencia) {
-            this.$emit('onSelect', referencia)
+            this.$emit('click:select', referencia)
 
             if(this.closeOnSelect) this.close()
         },
@@ -186,6 +188,11 @@ export default {
                 this.form.IdTipoDocumento = payload.IdTipoDocumento || this.form.IdTipoDocumento
                 this.form.NumeroDocumento = payload.NumeroDocumento || this.form.NumeroDocumento
                 this.form.CodigoEstab = payload.CodigoEstab || this.form.CodigoEstab
+
+
+                if(this.form.TipoConsulta && this.form.IdTipoDocumento && this.form.NumeroDocumento && this.form.CodigoEstab) {
+                    this.getData()
+                }
             }
         },
 

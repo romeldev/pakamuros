@@ -272,6 +272,14 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
+
+                                        <v-spacer></v-spacer>
+                                        <v-btn color="#339DBF" x-small rounded outlined
+                                            @click="openBuscarReferencia()"
+                                            v-if="form.IdTipoReferenciaOrigen==1 && action=='create'"
+                                        >
+                                            <v-icon small>mdi-magnify</v-icon>REFCON
+                                        </v-btn>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
@@ -411,6 +419,8 @@
         <BuscarEstablecimiento ref="BuscarEstablecimiento"
             @click:select="setEstablecimiento($event)"
         />
+
+        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
     </v-dialog>
 </template>
 
@@ -569,6 +579,29 @@ export default {
     },
 
     methods: {
+        openBuscarReferencia() {
+            const payload = {
+                IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
+                NumeroDocumento: this.form.Paciente.NroDocumento,
+            }
+            this.$refs.ConsultaReferencia.open(payload)
+        },
+
+        handleConsultaReferencia(data) {
+            // console.log('handleConsultaReferencia', data)
+            this.form.IdEstablecimientoOrigen = data.IdEstabOrigen;
+            this.form.NroReferenciaOrigen = data.NumeroReferencia;
+            this.form.FechaReferencia = data.FechaEnvio;
+            this.form.EstablecimientoOrigen = `${data.CodigoEstabOrigen} - ${data.DescEstabOrigen}`
+
+            // console.log({
+            //     'IdEstablecimientoOrigen': this.form.IdEstablecimientoOrigen,
+            //     'NroReferenciaOrigen': this.form.NroReferenciaOrigen,
+            //     'FechaReferencia': this.form.FechaReferencia,
+            //     'EstablecimientoOrigen': this.form.EstablecimientoOrigen,
+            // })
+        },
+
         openFuaForm() {
             if(!this.form.IdFua) {
                 this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.form.IdAtencion, Manual: true}})

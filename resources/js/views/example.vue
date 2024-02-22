@@ -5,17 +5,34 @@
         </v-card-text>
 
         <ConsultaReferencia ref="ConsultaReferencia" />
+
+        <AdmisionForm ref="AdmisionForm" />
     </v-card>
 </template>
 
 <script>
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
+
 export default {
+
+    components: {
+        AdmisionForm,
+    },
 
 
     mounted() {
         this.$nextTick(() => {
             // this.$refs.ConsultaReferencia.open()
+            this.$refs.AdmisionForm.open({
+                action: 'create',
+                item: {
+                    IdProgramacion: 39952,
+                    HoraInicio: '11:00',
+                    HoraFin: '11:15',
+                }
+            })
         })
+
     }
 }
 </script>
