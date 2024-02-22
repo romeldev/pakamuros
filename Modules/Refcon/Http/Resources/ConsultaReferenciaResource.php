@@ -5,6 +5,7 @@ namespace Modules\Refcon\Http\Resources;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Refcon\Models\EstadoReferencia;
 
 class ConsultaReferenciaResource extends JsonResource
 {
@@ -54,6 +55,16 @@ class ConsultaReferenciaResource extends JsonResource
             'IdEstabOrigen' => $estabOrigen? $estabOrigen->IdEstablecimiento: null,
 
             'FechaEnvio' => $fechaEnvio? $fechaEnvio->format('Y-m-d'): null,
+
+            'Estado' => $this->getEstado($this['estado']),
         ];
+    }
+
+    public function getEstado($text)
+    {
+        $textParts = explode(' ', $text);
+        $descripcion = count($textParts) > 1? $textParts[1]: $textParts[0];
+        $estado = EstadoReferencia::where('Descripcion', $descripcion)->first();
+        return $estado;
     }
 }
