@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Common\Models\Empleado;
 
-class UpdateEmpleadosTable extends Migration
+class UpdateEmpleados2Table extends Migration
 {
     /**
      * Run the migrations.
