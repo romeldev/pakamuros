@@ -19,6 +19,7 @@ class EmpleadoShowResource extends JsonResource
             'ApellidoPaterno' => $this->ApellidoPaterno,
             'ApellidoMaterno' => $this->ApellidoMaterno,
             'Nombres' => $this->Nombres,
+            'Dni' => $this->DNI,
             'CodigoPlanilla' => $this->CodigoPlanilla,
             'NroDocumento' => $this->NroDocumento,
             'IdTipoDocumento' => $this->idTipoDocumento,

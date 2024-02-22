@@ -57,6 +57,8 @@ class Empleado extends ModelSIGH
         'Imagen',
         'Firma',
         'IdTipoSexo',
+
+        'NroDocumento', // (new)
     ];
 
     protected $casts = [
@@ -103,15 +105,15 @@ class Empleado extends ModelSIGH
         return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno]));
     }
 
-    public function getNroDocumentoAttribute()
-    {
-        return trim($this->attributes['DNI']) ?? null;
-    }
+    // public function getNroDocumentoAttribute()
+    // {
+    //     return trim($this->attributes['DNI']) ?? null;
+    // }
 
-    public function setNroDocumentoAttribute($value)
-    {
-        $this->attributes['DNI'] = $value;
-    }
+    // public function setNroDocumentoAttribute($value)
+    // {
+    //     $this->attributes['DNI'] = $value;
+    // }
 
     public function tipoEmpleado()
     {
@@ -189,8 +191,9 @@ class Empleado extends ModelSIGH
         $this->ApellidoPaterno = $request->ApellidoPaterno;
         $this->ApellidoMaterno = $request->ApellidoMaterno;
         $this->Nombres = $request->Nombres;
-        $this->CodigoPlanilla = $request->CodigoPlanilla;
+        $this->CodigoPlanilla = $request->NroDocumento;
         $this->NroDocumento = $request->NroDocumento;
+        $this->DNI = $request->Dni;
         $this->idTipoDocumento = $request->IdTipoDocumento;
         $this->IdTipoEmpleado = $request->IdTipoEmpleado;
         $this->IdCondicionTrabajo = $request->IdCondicionTrabajo;
