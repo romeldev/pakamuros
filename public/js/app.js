@@ -69803,6 +69803,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   methods: {
+    openBuscarReferencia: function openBuscarReferencia() {
+      var payload = {
+        IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
+        NumeroDocumento: this.form.Paciente.NroDocumento
+      };
+      this.$refs.ConsultaReferencia.open(payload);
+    },
+    handleConsultaReferencia: function handleConsultaReferencia(data) {
+      // console.log('handleConsultaReferencia', data)
+      this.form.IdEstablecimientoOrigen = data.IdEstabOrigen;
+      this.form.NroReferenciaOrigen = data.NumeroReferencia;
+      this.form.FechaReferencia = data.FechaEnvio;
+      this.form.EstablecimientoOrigen = "".concat(data.CodigoEstabOrigen, " - ").concat(data.DescEstabOrigen);
+
+      // console.log({
+      //     'IdEstablecimientoOrigen': this.form.IdEstablecimientoOrigen,
+      //     'NroReferenciaOrigen': this.form.NroReferenciaOrigen,
+      //     'FechaReferencia': this.form.FechaReferencia,
+      //     'EstablecimientoOrigen': this.form.EstablecimientoOrigen,
+      // })
+    },
     openFuaForm: function openFuaForm() {
       if (!this.form.IdFua) {
         this.$refs.FuaForm.open({
@@ -112030,6 +112051,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         AfiliacionTipoFormato: null,
         AfiliacionNroFormato: null,
         IdSiasis: null,
+        AfiliacionCodigo: null,
+        AfiliacionNroIntegrante: null,
+        AfiliacionIdPlan: null,
+        IdDistritoDomicilio: null,
         // Datos de la atencion
         IdAtencion: null,
         IdCuenta: null,
@@ -124593,8 +124618,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   methods: {
+    canSelectEstado: function canSelectEstado(item) {
+      var _item$Estado;
+      var estado = ((_item$Estado = item.Estado) === null || _item$Estado === void 0 ? void 0 : _item$Estado.Descripcion) || null;
+      return ['RECIBIDO', 'CITADO'].includes(estado);
+    },
     onSelect: function onSelect(referencia) {
-      this.$emit('onSelect', referencia);
+      this.$emit('click:select', referencia);
       if (this.closeOnSelect) this.close();
     },
     fechaReferencia: function fechaReferencia(fecha) {
@@ -124634,6 +124664,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this.form.IdTipoDocumento = payload.IdTipoDocumento || _this.form.IdTipoDocumento;
                 _this.form.NumeroDocumento = payload.NumeroDocumento || _this.form.NumeroDocumento;
                 _this.form.CodigoEstab = payload.CodigoEstab || _this.form.CodigoEstab;
+                if (_this.form.TipoConsulta && _this.form.IdTipoDocumento && _this.form.NumeroDocumento && _this.form.CodigoEstab) {
+                  _this.getData();
+                }
               }
             case 10:
             case "end":
@@ -166684,7 +166717,23 @@ var render = function render() {
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v("REFERENCIA")])]), _vm._v(" "), _c("v-divider", {
+  }, [_c("b", [_vm._v("REFERENCIA")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.form.IdTipoReferenciaOrigen == 1 && _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "#339DBF",
+      "x-small": "",
+      rounded: "",
+      outlined: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.openBuscarReferencia();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      small: ""
+    }
+  }, [_vm._v("mdi-magnify")]), _vm._v("REFCON\n                                    ")], 1) : _vm._e()], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
@@ -166888,6 +166937,14 @@ var render = function render() {
       "click:select": function clickSelect($event) {
         return _vm.setEstablecimiento($event);
       }
+    }
+  }), _vm._v(" "), _c("ConsultaReferencia", {
+    ref: "ConsultaReferencia",
+    attrs: {
+      "can-select": ""
+    },
+    on: {
+      "click:select": _vm.handleConsultaReferencia
     }
   })], 1);
 };
@@ -233924,6 +233981,7 @@ var render = function render() {
       cols: "12"
     }
   }, _vm._l(_vm.referencias, function (referencia, key) {
+    var _referencia$Estado, _referencia$Estado2;
     return _c("v-card", {
       key: key,
       staticClass: "mt-2",
@@ -233938,19 +233996,14 @@ var render = function render() {
       }
     }, [_vm._v("mdi-pound-box")]), _vm._v(" "), _c("span", {
       staticClass: "font-weight-bold"
-    }, [_vm._v(_vm._s(referencia.NumeroReferencia))]), _vm._v(" "), referencia.DescEstado == "RECHAZADO" ? _c("v-chip", {
+    }, [_vm._v(_vm._s(referencia.NumeroReferencia))]), _vm._v(" "), _c("v-chip", {
       staticClass: "ml-3 mt-1",
       attrs: {
-        color: "error",
-        "x-small": ""
+        "x-small": "",
+        color: ((_referencia$Estado = referencia.Estado) === null || _referencia$Estado === void 0 ? void 0 : _referencia$Estado.Color) || "",
+        dark: ""
       }
-    }, [_vm._v(_vm._s(referencia.DescEstado))]) : _c("v-chip", {
-      staticClass: "ml-3 mt-1",
-      attrs: {
-        color: "info",
-        "x-small": ""
-      }
-    }, [_vm._v(_vm._s(referencia.DescEstado))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("span", [_c("v-icon", {
+    }, [_vm._v("\n                                " + _vm._s(((_referencia$Estado2 = referencia.Estado) === null || _referencia$Estado2 === void 0 ? void 0 : _referencia$Estado2.Descripcion) || referencia.DescEstado) + "\n                            ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("span", [_c("v-icon", {
       attrs: {
         small: ""
       }
@@ -233959,7 +234012,8 @@ var render = function render() {
     }, [_vm._v("\n                                Documento: " + _vm._s("".concat(referencia.IdTipoDocumento, " - ").concat(referencia.NumeroDocumento)) + "\n                                "), _c("v-spacer"), _vm._v(" "), _vm.canSelect ? _c("v-btn", {
       staticClass: "success",
       attrs: {
-        "x-small": ""
+        "x-small": "",
+        disabled: !_vm.canSelectEstado(referencia)
       },
       on: {
         click: function click($event) {

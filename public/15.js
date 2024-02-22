@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,e){"use strict";e.r(t);var i={components:{AdmisionForm:e("M2UX").a},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.AdmisionForm.open({action:"create",item:{IdProgramacion:39952,HoraInicio:"11:00",HoraFin:"11:15"}})}))}},o=e("KHd+"),a=Object(o.a)(i,(function(){var n=this,t=n._self._c;return t("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"400",flat:""}},[t("v-card-text",{staticClass:"text-center"},[t("v-btn",{staticClass:"info",on:{click:function(t){return n.$refs.ConsultaReferencia.open()}}},[n._v("Consultar Referencia")])],1),n._v(" "),t("ConsultaReferencia",{ref:"ConsultaReferencia"}),n._v(" "),t("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);t.default=a.exports}}]);
+>>>>>>> 3389ddba7afbd93271169aa41f088a552b0b80ca
