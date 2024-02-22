@@ -36,7 +36,7 @@
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-text-field hide-details dense outlined type="time" v-model="filters.time_start" clearable
-                            label="Hora inicio"></v-text-field>
+                            label="Hora Inicio"></v-text-field>
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-text-field hide-details dense outlined type="date" v-model="filters.date_end"
@@ -44,7 +44,7 @@
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-text-field hide-details dense outlined type="time" clearable v-model="filters.time_end"
-                            label="Hora fin"></v-text-field>
+                            label="Hora Fin"></v-text-field>
                     </div>
                 </template>
             </c-basic-filters>
@@ -53,7 +53,7 @@
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="seleccionfiltersref">
                 <template slot="PacienteFullName" slot-scope="{ item }">
-                    <div>{{ item.PacienteFullName }}</div>
+                    <div>{{ item.PacienteFullName | capitalize }}</div>
                 </template>
                 <template slot="hc" slot-scope="{ item }">
                     <div>{{ item.Paciente.NroHistoriaClinica }}</div>
@@ -62,7 +62,7 @@
                     <div>{{ item.Paciente.FechaNacimiento }}</div>
                 </template>
                 <template slot="ServicioIngreso" slot-scope="{ item }">
-                    <div>{{ item.ServicioIngreso.Nombre }}</div>
+                    <div>{{ item.ServicioIngreso.Nombre | capitalize }}</div>
                     <v-chip label small outlined>{{ item.TipoServicio.Descripcion }}
                     </v-chip>
                 </template>
@@ -163,25 +163,25 @@ export default {
                 value: "PacienteFullName",
             },
             {
-                text: "H.C.",
+                text: "N° Historia Clínica",
                 align: "start",
                 sortable: false,
                 value: "hc",
             },
             {
-                text: "F. Ingreso",
+                text: "Fecha Ingreso",
                 align: "start",
                 sortable: false,
                 value: "FechaIngreso",
             },
             {
-                text: "S. Ingreso",
+                text: "Servicio Ingreso",
                 align: "start",
                 sortable: false,
                 value: "ServicioIngreso",
             },
             {
-                text: "F. Egreso",
+                text: "Fecha Egreso",
                 align: "start",
                 sortable: false,
                 value: "FechaEgreso",
@@ -193,7 +193,7 @@ export default {
                 value: "tipoAlta",
             },
             {
-                text: "Plan",
+                text: "Tipo Financiamiento",
                 align: "start",
                 sortable: false,
                 value: "FuenteFinanciamiento",
@@ -211,7 +211,7 @@ export default {
                 value: "empleado_text",
             },
             {
-                text: "Reg.",
+                text: "Fecha Registro",
                 align: "start",
                 sortable: false,
                 value: "FechaCreacion",

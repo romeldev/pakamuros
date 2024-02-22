@@ -19,11 +19,11 @@
                     </div>
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Serv.Origen"></v-autocomplete>
+                            v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
                     </div>
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_destino_id" label="Serv.Destino"></v-autocomplete>
+                            v-model="filters.srv_destino_id" label="Servicio Destino"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
@@ -31,6 +31,27 @@
         <v-card-text class="py-1">
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" :donwload.sync="donwload"
                 ref="seleccionfiltersref">
+
+                <template slot="paciente_text" slot-scope="{ item }">
+                    {{ item.paciente_text | capitalize}}
+                </template>
+
+                <template slot="servicio_text" slot-scope="{ item }">
+                    {{ item.servicio_text | capitalize}}
+                </template>
+
+                <template slot="serv_dest_text" slot-scope="{ item }">
+                    {{ item.serv_dest_text | capitalize}}
+                </template>
+
+                <template slot="especialista_text" slot-scope="{ item }">
+                    {{ item.especialista_text | capitalize}}
+                </template>
+
+                <template slot="apoderado" slot-scope="{ item }">
+                    {{ item.apoderado | capitalize}}
+                </template>
+
                 <template slot="actions" slot-scope="{ item }">
                     <v-menu bottom offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -150,13 +171,13 @@ export default {
                 value: "paciente_text",
             },
             {
-                text: "Serv.Origen",
+                text: "Servicio Origen",
                 align: "start",
                 sortable: false,
                 value: "servicio_text",
             },
             {
-                text: "Serv.Destino",
+                text: "Servicio Destino",
                 align: "start",
                 sortable: false,
                 value: "serv_dest_text",
@@ -168,19 +189,19 @@ export default {
                 value: "especialista_text",
             },
             {
-                text: "F.H.Hosp.",
+                text: "Fecha Hospitalización",
                 align: "start",
                 sortable: false,
                 value: "hosp_date",
             },
             {
-                text: "F.Cirugía",
+                text: "Fecha Cirugía",
                 align: "start",
                 sortable: false,
                 value: "fecha_estimada_qx",
             },
             {
-                text: "N° Solic. Sala Operación",
+                text: "N° Solicitud Sala Operación",
                 align: "start",
                 sortable: false,
                 value: "solSalaOpeCount",
@@ -192,13 +213,13 @@ export default {
                 value: "apoderado",
             },
             {
-                text: "Tel.Apoderado",
+                text: "Teléfono Apoderado",
                 align: "start",
                 sortable: false,
                 value: "telefono_apoderado",
             },
             {
-                text: "Reg.",
+                text: "Fecha Registro",
                 align: "start",
                 sortable: false,
                 value: "created_at",

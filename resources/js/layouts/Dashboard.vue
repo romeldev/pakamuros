@@ -88,6 +88,12 @@
                 <!-- Dev -->
             </v-chip>
 
+            <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
+            <v-btn icon>
+                <v-avatar color="#7e0047" size="38" @click="$refs.ConsultaReniec.open()" title="Buscar Reniec">
+                    <span class="white--text"> <b>RE</b></span>
+                </v-avatar>
+            </v-btn>
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
             <v-btn icon>

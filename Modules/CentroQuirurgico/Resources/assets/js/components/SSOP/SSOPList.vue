@@ -17,13 +17,25 @@
                     </div>
                     <div class="col-md-4 col-lg-2">
                         <v-autocomplete hide-details dense outlined clearable :items="servicios"
-                            v-model="filters.srv_origen_id" label="Serv.Origen"></v-autocomplete>
+                            v-model="filters.srv_origen_id" label="Servicio Origen"></v-autocomplete>
                     </div>
                 </template>
             </c-basic-filters>
         </v-card-title>
         <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
+                <template slot="paciente_text" slot-scope="{ item }">
+                    {{ item.paciente_text | capitalize}}
+                </template>
+
+                <template slot="servicio_text" slot-scope="{ item }">
+                    {{ item.servicio_text | capitalize}}
+                </template>
+
+                <template slot="especialista_text" slot-scope="{ item }">
+                    {{ item.especialista_text | capitalize}}
+                </template>
+
                 <template slot="tipoSolicitud" slot-scope="{ item }">
                     <v-chip :color="item.es_emergencia === null ? 'warning' : (item.es_emergencia ? 'error' : 'success')"
                         text x-small>

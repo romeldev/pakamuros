@@ -37,7 +37,7 @@
               </div>
               <div>
                 <v-alert class="px-2 py-2 body-2">
-                    <strong>Archivador :</strong> {{ meta.empleado.Nombres +' '+ meta.empleado.ApellidoPaterno +' '+ meta.empleado.ApellidoMaterno}}
+                    <strong>Archivador :</strong> {{ (meta.empleado.Nombres +' '+ meta.empleado.ApellidoPaterno +' '+ meta.empleado.ApellidoMaterno) | capitalize }}
                 </v-alert>
               </div>
             </v-col>
@@ -53,7 +53,7 @@
                               @input = "handleInputHc()"
                               v-model="form.hc"
                               type="number"
-                              label="Archivo Clínico"
+                              label="N° Archivo"
                               hide-details="auto"
                               :error=" hcmsg ? hcmsg: form.errors.has('hc')"
                               dense

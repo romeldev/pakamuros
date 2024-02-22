@@ -80,9 +80,16 @@
                 <template v-slot:[`item.TriajeFecha`]="{ item }" >
                     {{ item.TriajeFecha | moment('DD/MM/YYYY H:mm')}}
                 </template>
+                <template v-slot:[`item.NombrePaciente`]="{ item }" >
+                    {{ item.NombrePaciente | capitalize}}
+                </template>
+                <template v-slot:[`item.ServicioIngreso`]="{ item }" >
+                    {{ item.ServicioIngreso | capitalize}}
+                </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y  v-if="$canItem('AtencionesTriaje', 'Consultar') || $canItem('AtencionesTriaje', 'Modificar') || $canItem('AtencionesTriaje', 'Eliminar')">
+
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
@@ -145,13 +152,13 @@ export default {
             }),
 
             headers: [
-                { text: 'Cuenta', value: 'IdCuenta' },
+                { text: 'N° Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha', value: 'TriajeFecha' },
-                { text: 'Historia', value: 'NumeroHistoria' },
-                { text: 'Archivo', value: 'NumeroArchivo' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Paciente', value: 'NombrePaciente' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
-                { text: 'Financiamiento', value: 'FuenteFinanciamiento' },
+                { text: 'Tipo Financiamiento', value: 'FuenteFinanciamiento' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -164,10 +171,10 @@ export default {
             pageOptions: [ 10, 25, 50, 100 ],
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
-                { text: 'Apellidos', value: 'ApellidosNombres' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
         }
     },

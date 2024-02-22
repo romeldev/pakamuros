@@ -3,24 +3,27 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-text-field label="APELLIDOS Y NOMBRES" v-model="form.fullName" dense hide-details="auto" outlined
+                    <v-text-field label="Apellidos y Nombres" v-model="form.fullName" dense hide-details="auto" outlined
                         @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="6" md="4">
-                    <v-text-field label="# DOC." v-mask="'############'" v-model="form.documento" dense hide-details="auto"
+                    <v-text-field label="N° Historia Clínica" v-mask="'############'" v-model="form.documento" dense hide-details="auto"
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="6" md="4">
-                    <v-text-field label="# HC" v-mask="'############'" v-model="form.hc" dense hide-details="auto" outlined
+                    <v-text-field label="N° Archivo" v-mask="'############'" v-model="form.hc" dense hide-details="auto" outlined
                         @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="6" md="4">
-                    <v-text-field label="# ID" v-mask="'############'" v-model="form.idPaciente" dense hide-details="auto"
+                    <v-text-field label="ID" v-mask="'############'" v-model="form.idPaciente" dense hide-details="auto"
                         outlined @keydown.enter="$refs.dataTable.getRecords()" clearable></v-text-field>
                 </v-col>
                 <v-col cols="12">
                     <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" :perPage="6"
                         @handleItem="selected($event)" @dblclick:row="selected($event)">
+                        <template slot="ApellidosNombres" slot-scope="{ item }">
+                            {{ item.ApellidosNombres | capitalize}}
+                        </template>
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary">
                                 <v-icon>mdi-plus-circle-outline</v-icon>
@@ -64,8 +67,8 @@ export default {
                 value: "IdPaciente",
             },
             { text: "Apellidos y Nombres", value: "ApellidosNombres" },
-            { text: "# DOC", value: "NroDocumento" },
-            { text: "# HC", value: "NroHistoriaClinica" },
+            { text: "N° Historia Clínica", value: "NroDocumento" },
+            { text: "N° Archivo", value: "NroHistoriaClinica" },
             { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
     }),
