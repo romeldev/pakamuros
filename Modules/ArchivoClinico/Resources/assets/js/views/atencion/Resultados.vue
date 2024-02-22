@@ -24,7 +24,7 @@ export default {
             { id: 21, title: 'RAYOS X', icon: "mdi-radiology-box-outline" },
             { id: 22, title: 'TOMOGRAFÍA', icon: "mdi-brain" },
             { id: 23, title: 'ECOGRAFÍA OBSTETRICA', icon: "mdi-mother-nurse" },
-            { id: 573, title: 'CENTRO QUIRÚRGICO', icon: "mdi-face-mask-outline" },
+            { id: 573, title: 'CENTRO QUIRÚRGICO', icon: "mdi-box-cutter" },
         ]
     }),
     computed: {

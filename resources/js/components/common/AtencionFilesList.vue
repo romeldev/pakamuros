@@ -1,7 +1,8 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <v-icon left>{{ icon }}</v-icon>
+            <VueIcon :icon="icon"></VueIcon>
+            <!-- <v-icon left>{{ icon }}</v-icon> -->
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
             <!-- Evo: {{IdEvolucion}} -->
