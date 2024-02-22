@@ -276,17 +276,28 @@
                                         <v-spacer></v-spacer>
                                         <v-btn color="#339DBF" x-small rounded outlined
                                             @click="openBuscarReferencia()"
-                                            v-if="form.IdTipoReferenciaOrigen==1 && action=='create'"
+                                            v-if="form.IdTipoReferenciaOrigen==1 && action=='create' && !form.IdReferenciaOrigen"
                                         >
                                             <v-icon small>mdi-magnify</v-icon>REFCON
                                         </v-btn>
+
+                                        <!-- IdReferenciaOrigen -->
+                                        <v-chip color="#339DBF" small rounded outlined
+                                            v-if="form.IdReferenciaOrigen"
+                                        >
+                                            <span class="font-weight-bold">
+                                                ID: {{ form.IdReferenciaOrigen }}
+                                            </span>
+                                            <v-icon small right @click="removeReferencia()" v-if="action=='create'">mdi-close-circle</v-icon>
+                                        </v-chip>
+
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdTipoReferenciaOrigen -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="meta.tiposReferencia"
                                                     label="Tipo"
                                                     v-model="form.IdTipoReferenciaOrigen"
@@ -299,6 +310,8 @@
                                                         form.NroReferenciaOrigen = null
                                                         form.FechaReferencia = null
                                                     }"
+                                                    :readonly="form.IdReferenciaOrigen"
+                                                    :clearable="!form.IdReferenciaOrigen"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -309,7 +322,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
-                                                    :append-icon="form.IdTipoReferenciaOrigen? 'mdi-magnify': null"
+                                                    :append-icon="form.IdTipoReferenciaOrigen? ( !form.IdReferenciaOrigen? 'mdi-magnify': null): null"
                                                     @click:append="openSearchEstablecimiento()"
                                                     readonly
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -325,6 +338,7 @@
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :readonly="form.IdReferenciaOrigen"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- FechaReferencia -->
@@ -336,8 +350,14 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
                                                     :error-messages="form.errors.get('FechaReferencia')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :disabled="!form.IdTipoReferenciaOrigen "
+                                                    :readonly="form.IdReferenciaOrigen"
                                                 ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.errors.has('IdReferenciaOrigen')">
+                                                <v-alert dense outlined type="error">
+                                                    {{ form.errors.get('IdReferenciaOrigen') }}
+                                                </v-alert>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -477,6 +497,7 @@ export default {
                 NroReferenciaOrigen: null,
                 FechaReferencia: null, // (citas)
                 NroExpediente: null,
+                IdReferenciaOrigen: null,
 
                 IdProgramacion: null,
 
@@ -583,23 +604,25 @@ export default {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
                 NumeroDocumento: this.form.Paciente.NroDocumento,
+                blockNumeroDocumento: true,
             }
             this.$refs.ConsultaReferencia.open(payload)
         },
 
         handleConsultaReferencia(data) {
-            // console.log('handleConsultaReferencia', data)
             this.form.IdEstablecimientoOrigen = data.IdEstabOrigen;
             this.form.NroReferenciaOrigen = data.NumeroReferencia;
             this.form.FechaReferencia = data.FechaEnvio;
             this.form.EstablecimientoOrigen = `${data.CodigoEstabOrigen} - ${data.DescEstabOrigen}`
+            this.form.IdReferenciaOrigen = data.IdReferencia
+        },
 
-            // console.log({
-            //     'IdEstablecimientoOrigen': this.form.IdEstablecimientoOrigen,
-            //     'NroReferenciaOrigen': this.form.NroReferenciaOrigen,
-            //     'FechaReferencia': this.form.FechaReferencia,
-            //     'EstablecimientoOrigen': this.form.EstablecimientoOrigen,
-            // })
+        removeReferencia(){
+            this.form.IdEstablecimientoOrigen = null
+            this.form.NroReferenciaOrigen = null
+            this.form.FechaReferencia = null
+            this.form.EstablecimientoOrigen = null
+            this.form.IdReferenciaOrigen = null
         },
 
         openFuaForm() {
