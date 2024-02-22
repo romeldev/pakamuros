@@ -848,4 +848,11 @@ class CommonController extends Controller
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
     }
+
+    private function getAtencionFilesMetaCRUD(){
+        $meta['Grupos'] = \Modules\Common\Models\GrupoFile::DisplaySelect();
+        $meta['PuntosCarga'] = \App\SIGH\Models\Facturacion\PuntoCarga::DisplaySelect();
+
+        return response()->json($meta);
+    }
 }
