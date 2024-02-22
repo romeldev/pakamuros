@@ -62,6 +62,7 @@
                             :error-messages="form.errors.get('NumeroDocumento')"
                             autofocus
                             @keyup.enter="getData()"
+                            :readonly="blockNumeroDocumento"
                         ></v-text-field>
                     </v-col>
                     <!-- CodigoEstab -->
@@ -152,6 +153,8 @@ export default {
             loadedMeta: false,
 
             referencias: [],
+            
+            blockNumeroDocumento: false,
         }
     },
 
@@ -199,6 +202,8 @@ export default {
                 if(this.form.TipoConsulta && this.form.IdTipoDocumento && this.form.NumeroDocumento && this.form.CodigoEstab) {
                     this.getData()
                 }
+
+                this.blockNumeroDocumento = payload.blockNumeroDocumento || false
             }
         },
 
@@ -206,6 +211,8 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.blockNumeroDocumento = false
+            this.referencias = []
         },
 
         async getData() {
