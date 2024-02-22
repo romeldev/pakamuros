@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="showModal" max-width="30rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="showModal" max-width="30rem" :fullscreen="$vuetify.breakpoint.smAndDown" persistent>
         <v-card>
             <v-card-title>CARGAR NUEVO ARCHIVO
                 <v-fab-transition>
@@ -17,6 +17,11 @@
                     <v-col cols="12">
                         <v-autocomplete v-model="form.IdPuntoCarga" :items="puntosCarga" dense hide-details="auto"
                             label="PUNTO CARGA" outlined readonly :error-messages="form.errors.get('IdPuntoCarga')">
+                        </v-autocomplete>
+                    </v-col>
+                    <v-col cols="12" v-if="grupos.length > 0">
+                        <v-autocomplete v-model="form.IdGrupoFile" :items="grupos" dense hide-details="auto" label="GRUPO"
+                            outlined :error-messages="form.errors.get('IdPuntoCarga')">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12">
@@ -58,7 +63,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex';
+// import { mapState } from 'vuex';
 export default {
     props: {
         permissions: { type: String, default: false },
@@ -68,9 +73,11 @@ export default {
     data: () => ({
         showModal: false,
         api: "/common/atencion-file",
+        meta: new Object(),
         form: new Form({
             IdCuenta: null,
             IdPuntoCarga: null,
+            IdGrupoFile: null,
             tieneReceta: true,
             IdReceta: null,
             file: null,
@@ -78,15 +85,23 @@ export default {
         }),
     }),
     computed: {
-        ...mapState({
-            "puntosCarga": (state) => state.repo.maestras.puntosOrdenesMedicas,
-        }),
+        grupos() {
+            if (!this.form.IdPuntoCarga) return [];
+            if (!this.meta.Grupos) return [];
+            return this.meta.Grupos.filter(x => x.IdPuntoCarga == this.form.IdPuntoCarga);
+        },
+        puntosCarga() {
+            return this.meta['PuntosCarga'] || []
+        }
+    },
+    created() {
     },
     methods: {
         open(IdCuenta) {
             this.form.IdCuenta = IdCuenta;
             this.form.IdPuntoCarga = this.idPuntoCarga;
             this.showModal = true;
+            this.getMeta();
         },
         close() {
             this.form.reset();
@@ -146,6 +161,16 @@ export default {
             this.form.tieneReceta = !this.form.tieneReceta;
             if (!this.form.tieneReceta) {
                 this.form.IdReceta = null;
+            }
+        },
+        async getMeta() {
+            if (Object.keys(this.meta).length > 0) return;
+            try {
+                let params = { service: "getAtencionFilesMetaCRUD" };
+                let { data } = await axios.get('/common', { params: params });
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error)
             }
         }
     },

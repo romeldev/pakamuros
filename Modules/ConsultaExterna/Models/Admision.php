@@ -181,6 +181,7 @@ class Admision extends Atencion
             $this->DatosAdicionales->IdEstablecimientoOrigen = $request->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $request->IdEstablecimientoOrigen: null;
             $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $request->IdTipoReferenciaOrigen==TipoReferencia::NO_MINSA? $request->IdEstablecimientoOrigen: null;
             $this->DatosAdicionales->NroReferenciaOrigen = $request->NroReferenciaOrigen;
+            $this->DatosAdicionales->IdReferenciaOrigen = $request->IdReferenciaOrigen;
         }
         $this->DatosAdicionales->NroExpediente = $request->NroExpediente;
         $this->DatosAdicionales->IdSiaSis = $request['Filiacion.IdSiaSis']?? null;

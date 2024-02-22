@@ -39,6 +39,7 @@ class AdmisionResource extends JsonResource
             'IdOrdenPago' => $this->OrdenServicioAdmisionCe->IdOrden,
 
             // Referencia (datos adicionales):
+            'IdReferenciaOrigen' => $this->DatosAdicionales->IdReferenciaOrigen,
             'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
             'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $this->DatosAdicionales->IdEstablecimientoOrigen: $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen,
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
