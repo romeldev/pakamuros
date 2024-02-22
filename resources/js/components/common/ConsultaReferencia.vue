@@ -76,9 +76,9 @@
                             <v-card-subtitle class="d-flex py-2">
                                 <v-icon left>mdi-pound-box</v-icon>
                                 <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
-                                <!-- <span class="font-weight-bold">{{ referencia.idReferencia }}</span> -->
-                                <v-chip color="error" x-small class="ml-3 mt-1" v-if="referencia.DescEstado=='RECHAZADO'">{{ referencia.DescEstado }}</v-chip>
-                                <v-chip color="info" x-small class="ml-3 mt-1" v-else>{{ referencia.DescEstado }}</v-chip>
+                                <v-chip x-small class="ml-3 mt-1" :color="referencia.Estado?.Color || ''" dark>
+                                    {{ referencia.Estado?.Descripcion || referencia.DescEstado }}
+                                </v-chip>
                                 <v-spacer></v-spacer>
 
                                 <span>
@@ -98,7 +98,7 @@
                                     <v-spacer></v-spacer>
 
                                     <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
-                                        :disabled="referencia.DescEstado=='RECHAZADO'"
+                                        :disabled="!canSelectEstado(referencia)"
                                     >
                                         <v-icon left>mdi-check</v-icon>
                                         Seleccionar
@@ -157,6 +157,12 @@ export default {
 
 
     methods: {
+        canSelectEstado(item) {
+            const estado = item.Estado?.Descripcion || null
+
+            return ['RECIBIDO', 'CITADO'].includes(estado)
+        },
+
         onSelect(referencia) {
             this.$emit('click:select', referencia)
 
