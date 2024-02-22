@@ -10,7 +10,7 @@
                         @cleared="cleared"></search-nro-cuenta>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (PACIENTE)"
+                    <v-text-field dense outlined hide-details="auto" label="Apellidos y Nombres (Pciente)"
                         v-model="paciente.ApellidosNombres" readonly :error="form.errors.has('tomo_prueba_id')"
                         :error-messages="form.errors.get('tomo_prueba_id')"></v-text-field>
                 </div>
@@ -19,49 +19,49 @@
                         v-model="paciente.NroDocumento" readonly></v-text-field>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined hide-details="auto" label="DIRECCIÓN (PACIENTE)"
+                    <v-text-field dense outlined hide-details="auto" label="Dirección (Paciente)"
                         v-model="paciente.DireccionDomicilio" readonly :error="form.errors.has('tomo_prueba_id')"
                         :error-messages="form.errors.get('tomo_prueba_id')"></v-text-field>
                 </div>
                 <div class="col-sm-3">
-                    <v-text-field dense outlined readonly hide-details="auto" label="EDAD" v-model="form.edad_text"
+                    <v-text-field dense outlined readonly hide-details="auto" label="Edad" v-model="form.edad_text"
                         :error="form.errors.has('edad')" :error-messages="form.errors.get('edad')"></v-text-field>
                 </div>
                 <div class="col-4">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Origen"
+                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Origen"
                         :readonly="readonly || readonly_edit" v-model="form.servicio_id" :items="servicios"
                         :error="form.errors.has('servicio_id')"
                         :error-messages="form.errors.get('servicio_id')"></v-autocomplete>
                 </div>
 
                 <div class="col-5">
-                    <v-autocomplete dense outlined hide-details="auto" label="Serv.Destino" v-model="form.serv_dest_id"
+                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Destino" v-model="form.serv_dest_id"
                         :items="serv_dest" :error="form.errors.has('serv_dest_id')"
                         :error-messages="form.errors.get('serv_dest_id')"></v-autocomplete>
                 </div>
                 <div class="col-sm-4">
-                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (HOSPITALIZACIÓN)"
+                    <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Hospitalización)"
                         v-model="form.fecha_hospitalizacion" :error="form.errors.has('fecha_hospitalizacion')"
                         :error-messages="form.errors.get('fecha_hospitalizacion')"></v-text-field>
                 </div>
                 <div class="col-sm-4">
-                    <v-text-field dense outlined hide-details="auto" type="time" label="HORA (HOSPITALIZACIÓN)"
+                    <v-text-field dense outlined hide-details="auto" type="time" label="Hora (Hospitalización)"
                         v-model="form.hora_hospitalizacion" :error="form.errors.has('hora_hospitalizacion')"
                         :error-messages="form.errors.get('hora_hospitalizacion')"></v-text-field>
                 </div>
 
                 <div class="col-sm-4">
-                    <v-text-field dense outlined hide-details="auto" type="date" label="FECHA (CIRUGÍA)"
+                    <v-text-field dense outlined hide-details="auto" type="date" label="Fecha (Cirugía)"
                         v-model="form.fecha_estimada_qx" :error="form.errors.has('fecha_estimada_qx')"
                         :error-messages="form.errors.get('fecha_estimada_qx')"></v-text-field>
                 </div>
                 <div class="col-sm-3">
-                    <v-text-field dense outlined hide-details="auto" label="TELEFONO (APODERADO)"
+                    <v-text-field dense outlined hide-details="auto" label="Teléfono (Apoderado)"
                         v-model="form.telefono_apoderado" :error="form.errors.has('telefono_apoderado')"
                         :error-messages="form.errors.get('telefono_apoderado')"></v-text-field>
                 </div>
                 <div class="col-sm-9">
-                    <v-text-field dense outlined hide-details="auto" label="APELLIDOS Y NOMBRES (APODERADO)"
+                    <v-text-field dense outlined hide-details="auto" label="Apellidos y Nombres (Apoderado)"
                         v-model="form.apoderado" :error="form.errors.has('apoderado')"
                         :error-messages="form.errors.get('apoderado')"></v-text-field>
                 </div>

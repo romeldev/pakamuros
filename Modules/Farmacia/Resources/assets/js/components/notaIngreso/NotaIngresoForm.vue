@@ -10,12 +10,12 @@
             <v-row dense>
                 <template v-if="form.MovNumero">
                     <v-col cols="3">
-                        <v-text-field label="N° NOTA INGRESO" hide-details="auto" dense outlined readonly
+                        <v-text-field label="N° Nota Ingreso" hide-details="auto" dense outlined readonly
                             v-model="form.MovNumero" :loading="form.busy" :error-messages="form.errors.get('MovNumero')">
                         </v-text-field>
                     </v-col>
                     <v-col cols="3">
-                        <v-text-field label="F.REGISTRO" hide-details="auto" dense outlined readonly
+                        <v-text-field label="Fecha Registro" hide-details="auto" dense outlined readonly
                             v-model="form.FechaCreacion" :loading="form.busy"
                             :error-messages="form.errors.get('FechaCreacion')">
                         </v-text-field>
@@ -27,7 +27,7 @@
                     </v-col>
                 </template>
                 <v-col cols="4">
-                    <v-autocomplete label="FARMACIA DESTINO" hide-details="auto" dense outlined
+                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
                         :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
                         v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy"
                         :error-messages="form.errors.get('IdAlmacenOrigen')" @change="changeAlmacen($event)">
@@ -40,7 +40,7 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
-                    <v-autocomplete label="FARMACIA ORIGEN" hide-details="auto" dense outlined
+                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
                         :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen" :items="meta['almacenesDestino']"
                         :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
@@ -54,7 +54,7 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="12">
-                            <v-autocomplete label="TIPO DOCUMENTO ORIGEN" hide-details="auto" dense outlined
+                            <v-autocomplete label="Tipo Documento Origen" hide-details="auto" dense outlined
                                 :disabled="disable.DocumentoOrigenId" v-model="form.DocumentoOrigenId"
                                 :items="meta['documentos']" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoOrigenId')">
@@ -67,18 +67,18 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="RUC PROVEEDOR" hide-details="auto" dense outlined v-model="form.RUC"
+                            <v-text-field label="Ruc Proveedor" hide-details="auto" dense outlined v-model="form.RUC"
                                 :disabled="disable.RUC" :loading="form.busy" :error-messages="form.errors.get('RUC')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="9">
-                            <v-text-field label="PROVEEDOR" hide-details="auto" dense outlined v-model="form.ProveedorI"
+                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.ProveedorI"
                                 :disabled="disable.RUC" :loading="form.busy"
                                 :error-messages="form.errors.get('ProveedorI')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
-                            <v-textarea label="OBSERVACIONES" hide-details="auto" dense outlined rows="3"
+                            <v-textarea label="Observaciones" hide-details="auto" dense outlined rows="3"
                                 :disabled="disable.Observaciones" v-model="form.Observaciones" :loading="form.busy"
                                 :error-messages="form.errors.get('Observaciones')">
                             </v-textarea>
@@ -88,25 +88,25 @@
                 <v-col cols="8">
                     <v-row dense>
                         <v-col cols="6">
-                            <v-text-field label="N°DOCUMENTO" hide-details="auto" dense outlined
+                            <v-text-field label="N° Documento" hide-details="auto" dense outlined
                                 :disabled="disable.DocumentoNumero" v-model="form.DocumentoNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="F.RECEPCIÓN" hide-details="auto" dense outlined
+                            <v-text-field label="Fecha Recepción" hide-details="auto" dense outlined
                                 :disabled="disable.FechaRecepcion" v-model="form.FechaRecepcion" :loading="form.busy"
                                 type="date" :error-messages="form.errors.get('FechaRecepcion')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="N°DOCUMENTO ORIGEN" hide-details="auto" dense outlined
+                            <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
                                 :disabled="disable.DocumentoOrigenNumero" v-model="form.DocumentoOrigenNumero"
                                 :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="F.DOC. ORIGEN" hide-details="auto" dense outlined
+                            <v-text-field label="Fecha Documento Origen" hide-details="auto" dense outlined
                                 :disabled="disable.FechaDocOrigen" v-model="form.FechaDocOrigen" :loading="form.busy"
                                 type="date" :error-messages="form.errors.get('FechaDocOrigen')">
                             </v-text-field>
@@ -133,27 +133,27 @@
                                                 form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'
                                             }}
                                         </v-icon>
-                                        PACIENTE FORÁNEO
+                                        Paciente Foráneo
                                     </v-btn>
                                 </legend>
                                 <v-row dense>
                                     <template v-if="form.Foraneo">
                                         <v-col cols="2">
-                                            <v-text-field label="SERIE" hide-details="auto" dense outlined
+                                            <v-text-field label="Serie" hide-details="auto" dense outlined
                                                 v-model="form.Serie" :loading="form.busy" v-mask="'XXXX'"
                                                 :error-messages="form.errors.get('Serie')" clearable
                                                 @click:clear="clearComprobante()" @keydown.enter="searchComprobante()">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="3">
-                                            <v-text-field label="CORRELATIVO" hide-details="auto" dense outlined
+                                            <v-text-field label="Correlativo" hide-details="auto" dense outlined
                                                 v-model="form.Correlativo" :loading="form.busy" v-mask="'########'"
                                                 :error-messages="form.errors.get('Correlativo')" clearable
                                                 @click:clear="clearComprobante()" @keydown.enter="searchComprobante()">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="7">
-                                            <v-text-field label="RAZÓN SOCIAL" hide-details="auto" dense outlined
+                                            <v-text-field label="Razón Social" hide-details="auto" dense outlined
                                                 v-model="form.RazonSocial" :loading="form.busy" disabled
                                                 :error-messages="form.errors.get('RazonSocial')">
                                             </v-text-field>
@@ -177,7 +177,7 @@
                                             </v-textarea>
                                         </v-col>
                                         <v-col cols="3">
-                                            <v-text-field label="N°ARCHIVO" hide-details="auto" dense outlined readonly
+                                            <v-text-field label="N° Archivo" hide-details="auto" dense outlined readonly
                                                 v-model="form.HC" :loading="form.busy" :disabled="disable.HC"
                                                 :error-messages="form.errors.get('HC')">
                                             </v-text-field>
@@ -309,22 +309,22 @@ export default {
         }),
         respHeaders() {
             let headers = [
-                { text: "N°Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
+                { text: "N° Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
-                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
+                { text: "Nombre Producto", value: "Nombre", sortable: false },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
             if (this.action != 'create') {
                 headers = headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
                 headers.splice(2, 0, { text: "Lote", value: "Lote", sortable: false, "width": "5rem" });
-                headers.splice(3, 0, { text: "Venc.", value: "FechaVencimiento", sortable: false, "width": "7rem" });
-                headers.splice(4, 0, { text: "RegistroSanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
+                headers.splice(3, 0, { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" });
+                headers.splice(4, 0, { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" });
             }
             return headers;
         },

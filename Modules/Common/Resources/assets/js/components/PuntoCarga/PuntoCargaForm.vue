@@ -220,7 +220,6 @@ export default {
           this.loading=true;
           const itemTemp=  JSON.parse(JSON.stringify(item));
           this.form.fill(itemTemp);
-          console.log('form::'+JSON.stringify(this.form));
         }catch(error){
           this.toast('error', 'No se pudo recuperar la informacion!!.')
         }finally{

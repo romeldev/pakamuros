@@ -18,12 +18,12 @@
                     </PacienteField> -->
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="medicos" label="Médico" hide-details="auto" dense outlined
                         v-model="form.medicoId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="servicios" label="Servicio" hide-details="auto" dense outlined
                         v-model="form.servicioId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
@@ -33,18 +33,31 @@
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template #EstadoCuenta="{ item }">
                             <v-chip :color="item.EstadoCuentaColor" label outlined small>{{ item.EstadoCuenta }}</v-chip>
                         </template>
+
                         <template #Paciente="{ item }">
-                            {{ item.Paciente?.ApellidosNombres }}
+                            {{ item.Paciente?.ApellidosNombres | capitalize }}
                         </template>
+
+                        <template slot="ServicioIngreso" slot-scope="{ item }">
+                            {{ item.ServicioIngreso | capitalize}}
+                        </template>
+
+                        <template slot="MedicoIngreso" slot-scope="{ item }">
+                            {{ item.MedicoIngreso | capitalize}}
+                        </template>
+
                         <template #NroHistoriaClinica="{ item }">
                             {{ item.Paciente?.NroHistoriaClinica }}
                         </template>
+
                         <template #NroDocumento="{ item }">
                             {{ item.Paciente?.NroDocumento }}
                         </template>
+                        
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary"
                                 :disabled="disableSelectFunction ? disableSelectFunction(item) : false">
@@ -90,16 +103,16 @@ export default {
         }),
         headers: [
             {
-                text: "#Cuenta",
+                text: "N° Cuenta",
                 align: "start",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
-            { text: "F.Ingreso", value: "FechaHoraIngreso" },
-            { text: "F.F", value: "FuenteFinanciamiento" },
+            { text: "Fecha Ingreso", value: "FechaHoraIngreso" },
+            { text: "Tipo Financiamiento", value: "FuenteFinanciamiento" },
             { text: "Estado", value: "EstadoCuenta" },
             { text: "Servicio", value: "ServicioIngreso" },
-            { text: "Medico", value: "MedicoIngreso" },
+            { text: "Médico", value: "MedicoIngreso" },
             { text: "Paciente", value: "Paciente" },
             { text: "#Archivo", value: "NroHistoriaClinica" },
             { text: "#DOC", value: "NroDocumento" },

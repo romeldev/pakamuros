@@ -4,7 +4,7 @@
         <template v-slot:body>
             <v-row>
                 <v-col cols="12">
-                    <v-autocomplete dense hide-details="auto" label="USUARIO" v-model="form.empleado_id"
+                    <v-autocomplete dense hide-details="auto" label="Usuario" v-model="form.empleado_id"
                         :items="meta['usuarios']" :error-messages="form.errors.get('empleado_id')" :clearable="!readonly"
                         :readonly="readonly" outlined>
                     </v-autocomplete>
