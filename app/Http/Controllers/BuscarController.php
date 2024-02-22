@@ -726,6 +726,33 @@ class BuscarController extends Controller
             $result = ServicesReniec::consulta($request->NroDocumento);
             if($result['success'] == true){
                 $data = $result['data'];
+                $data = [
+                    'IdTipoDocumento' => (int) $request->TipoDocumento,
+                    'numero_dni' => $data['numero_dni'],
+                    'apellido_paterno' => $data['apellido_paterno'],
+                    'apellido_materno' => $data['apellido_materno'],
+                    'nombres' => $data['nombres'],
+                    'sexo' => $data['sexo'],
+                    'estado_civil' => $data['estado_civil'],
+                    'fecha_naci' => $data['fecha_naci'],
+                    'depa_domi' => $data['depa_domi'],
+                    'prov_domi' => $data['prov_domi'],
+                    'dist_domi' => $data['dist_domi'],
+                    'depa_naci' => $data['depa_naci'],
+                    'prov_naci' => $data['prov_naci'],
+                    'dist_naci' => $data['dist_naci'],
+                    'imagen' => $data['imagen'],
+                    'direccion' => $data['direccion'],
+                    'numero_direccion' => $data['numero_direccion'],
+                    'urbanizacion' => $data['urbanizacion'],
+                    'etapa' => $data['etapa'],
+                    'manzana' => $data['manzana'],
+                    'lote' => $data['lote'],
+                    'nombre_padre' => $data['nombre_padre'],
+                    'nombre_madre' => $data['nombre_madre'],
+                    'fecha_expedicion' => $data['fecha_expedicion'],
+                    'digito_verificacion' => $data['digito_verificacion']
+                ];
                 return response()->json([
                     'success' => true,
                     'data' => $data,
@@ -749,6 +776,18 @@ class BuscarController extends Controller
                 'message' => 'Servicio de consulta no disponible',
             ]);
         }*/
+    }
+
+    public function consultaReniecPdf(Request $request){
+        $result = ServicesReniec::consulta($request->NroDocumento);
+        //dd($result);
+        $data = $result['data'];
+        $mpdf = mpdfclass(["margin_top" => 10], false);
+        $img_1 = 'img/logo/hospi.png';
+        //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
+        $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
+        return $mpdf->stream();
+        //return view('pdf.consulta_reniec.consulta', compact('data'));
     }
 
 

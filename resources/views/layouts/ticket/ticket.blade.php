@@ -23,9 +23,11 @@
     </div>
     <div><!-- cuerpo -->
         @yield('top')
-        <div>
+        <div style="font-size: 17px">
+            <strong>
             Fecha: @yield('fecha')
-            <span style="margin-left: 80px;">Hora: @yield('hora')</span>
+            <span style="margin-left: 60px;">Hora: @yield('hora')</span>
+            </strong>
         </div>
         <div>Consultorio: @yield('consultorio')</div>
         <div>Médico: @yield('medico')</div>

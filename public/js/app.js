@@ -57341,10 +57341,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              // if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
-              // await this.$refs.atencionFieldRef.search()
+              if (!_this15.isNull(_this15.form.IdCuentaAtencion)) {
+                _context5.next = 2;
+                break;
+              }
+              return _context5.abrupt("return");
+            case 2:
               _this15.$refs.mdlCuentaConsumosRef.open();
-            case 1:
+              if (!_this15.$refs.atencionFieldRef.searched) {
+                _context5.next = 5;
+                break;
+              }
+              return _context5.abrupt("return");
+            case 5:
+              _context5.next = 7;
+              return _this15.$refs.atencionFieldRef.search();
+            case 7:
             case "end":
               return _context5.stop();
           }
@@ -124864,6 +124876,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2, null, [[1, 14, 18, 21]]);
       }))();
+    },
+    exportPdf: function exportPdf(numeroDoc) {
+      console.log('pdf::' + numeroDoc);
+      window.open("/buscar/consulta-reniec-pdf?NroDocumento=".concat(numeroDoc), '_blank');
     }
   }
 });
@@ -233981,7 +233997,7 @@ var render = function render() {
     attrs: {
       persistent: "",
       scrollable: "",
-      width: "500"
+      width: "540"
     },
     model: {
       value: _vm.dialog,
@@ -234094,7 +234110,9 @@ var render = function render() {
   }, [_c("v-card", {
     staticClass: "mx-auto",
     staticStyle: {
-      "background-color": "#f3f3f3"
+      "background-color": "#f3f3f3",
+      "margin-bottom": "12px",
+      "margin-top": "5px"
     },
     attrs: {
       "max-width": "500"
@@ -234116,21 +234134,29 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-list-item-content", [_c("div", [_c("strong", {
     staticClass: "color"
+  }, [_vm._v("CUI:")]), _vm._v(" " + _vm._s(_vm.data.data.numero_dni) + " - " + _vm._s(_vm.data.data.digito_verificacion))]), _vm._v(" "), _c("div", [_c("strong", {
+    staticClass: "color"
   }, [_vm._v("Apellido Paterno:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.apellido_paterno)))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
   }, [_vm._v("Apellido Materno:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.apellido_materno)))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
   }, [_vm._v(" Nombres:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombres)))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Fecha Nacimiento:")]), _vm._v(" " + _vm._s(_vm.data.data.fecha_naci))]), _vm._v(" "), _c("div", [_c("strong", {
+  }, [_vm._v("Sexo:")]), _vm._v(" " + _vm._s(_vm.data.data.sexo == "1" ? "Masculino" : "Femenino"))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Sexo:")]), _vm._v(" " + _vm._s(_vm.data.data.sexo == "1" ? "Masculino" : "Femenino"))]), _vm._v(" "), _vm.data.data.estado_civil == "1" | _vm.data.data.estado_civil == "2" ? _c("div", [_c("strong", {
+  }, [_vm._v("Fecha Nacimiento:")]), _vm._v(" " + _vm._s(_vm.data.data.fecha_naci))]), _vm._v(" "), _vm.data.data.estado_civil == "1" | _vm.data.data.estado_civil == "2" ? _c("div", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Estado Civil:")]), _vm._v(" " + _vm._s(_vm.data.data.estado_civil == "1" ? "Soltero(a)" : "Casado(a)"))]) : _vm._e(), _vm._v(" "), _c("div", [_c("strong", {
+  }, [_vm._v("Estado Civil:")]), _vm._v(" " + _vm._s(_vm.data.data.estado_civil == "1" ? "Soltero(a)" : "Casado(a)"))]) : _vm._e()])], 1), _vm._v(" "), _c("v-row", {
+    staticStyle: {
+      "padding-left": "12px"
+    }
+  }, [_c("v-col", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("N° Documento:")]), _vm._v(" " + _vm._s(_vm.data.data.numero_dni))])])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Nombre del Padre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_padre)) + "\n                        ")]), _vm._v(" "), _c("v-col", [_c("strong", {
+    staticClass: "color"
+  }, [_vm._v("Nombre de la Madre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_madre)) + "\n                        ")])], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1 pt-1"
-  }, [_vm._v("\n                        Datos Domicilio\n                        "), _c("hr", {
+  }, [_vm._v("\n                        DATOS DOMICILIO\n                        "), _c("hr", {
     staticStyle: {
       margin: "0px 0px 3px 0px"
     }
@@ -234154,9 +234180,9 @@ var render = function render() {
     staticClass: "ml-1 pb-1 pt-0"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Dirección:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.direccion)) + " " + _vm._s(_vm.data.data.numero_direccion) + " - " + _vm._s(_vm._f("capitalize")(_vm.data.data.etapa)) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Dirección:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.direccion)) + " " + _vm._s(_vm.data.data.numero_direccion) + " " + _vm._s(_vm._f("capitalize")(_vm.data.data.etapa)) + "\n                    ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1 pt-1 mt-0"
-  }, [_vm._v("\n                        Datos Nacimiento\n                        "), _c("hr", {
+  }, [_vm._v("\n                        DATOS NACIMIENTO\n                        "), _c("hr", {
     staticStyle: {
       margin: "0px 0px 3px 0px"
     }
@@ -234174,7 +234200,21 @@ var render = function render() {
     staticClass: "pb-1 ml-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Distrito:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.dist_naci)) + "\n                    ")]), _vm._v(" "), _c("v-card-actions")], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1);
+  }, [_vm._v("Distrito:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.dist_naci)) + "\n                    ")]), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+    attrs: {
+      color: "info",
+      text: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.exportPdf(_vm.form.NroDocumento);
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-printer")]), _vm._v("\n                            IMPRIMIR\n                        ")], 1)], 1)], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

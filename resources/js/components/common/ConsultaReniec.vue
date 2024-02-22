@@ -4,7 +4,7 @@
     v-model="dialog"
     persistent
     scrollable
-    width="500"
+    width="540"
     >
     <v-card>
         <v-card-title style="background: #842b5f;">
@@ -57,7 +57,7 @@
                     <v-card
                         class="mx-auto"
                         max-width="500"
-                        style="background-color: #f3f3f3;"
+                        style="background-color: #f3f3f3; margin-bottom: 12px; margin-top: 5px;"
                     >
                         <v-list-item three-line>
                             <v-list-item-avatar
@@ -71,18 +71,26 @@
                                 ></v-img>
                             </v-list-item-avatar>
                             <v-list-item-content>
+                                <div><strong class="color">CUI:</strong> {{ data.data.numero_dni }} - {{ data.data.digito_verificacion}}</div>
                                 <div><strong class="color">Apellido Paterno:</strong> {{ data.data.apellido_paterno | capitalize }}</div>
                                 <div><strong class="color">Apellido Materno:</strong> {{ data.data.apellido_materno | capitalize }}</div>
                                 <div><strong class="color"> Nombres:</strong> {{ data.data.nombres | capitalize}}</div>
-                                <div><strong class="color">Fecha Nacimiento:</strong> {{ data.data.fecha_naci }}</div>
                                 <div><strong class="color">Sexo:</strong> {{ data.data.sexo == '1' ? 'Masculino' : 'Femenino'}}</div>
-                                <div v-if="data.data.estado_civil == '1' | data.data.estado_civil == '2'"><strong class="color">Estado Civil:</strong> {{ data.data.estado_civil == '1' ? 'Soltero(a)' : 'Casado(a)' }}</div>
-                                <div><strong class="color">N° Documento:</strong> {{ data.data.numero_dni }}</div>
-                               
+                                <div><strong class="color">Fecha Nacimiento:</strong> {{ data.data.fecha_naci }}</div>
+                                <div v-if="data.data.estado_civil == '1' | data.data.estado_civil == '2'"><strong class="color">Estado Civil:</strong> {{ data.data.estado_civil == '1' ? 'Soltero(a)' : 'Casado(a)' }}</div>                            
                             </v-list-item-content>
                         </v-list-item>
+                        <v-row style="padding-left: 12px;" >
+                            <v-col >
+                                <strong class="color">Nombre del Padre:</strong> {{ data.data.nombre_padre | capitalize }}
+                            </v-col>
+                            <v-col
+                            ><strong class="color">Nombre de la Madre:</strong> {{ data.data.nombre_madre | capitalize }}
+                            </v-col>
+                            
+                        </v-row>
                         <v-col class="pb-1 pt-1">
-                            Datos Domicilio
+                            DATOS DOMICILIO
                             <hr style="margin: 0px 0px 3px 0px;">
                         </v-col>
                         <v-row class="ml-1">
@@ -101,10 +109,10 @@
                             
                         </v-row>
                         <v-col class="ml-1 pb-1 pt-0"
-                            ><strong class="color">Dirección:</strong> {{ data.data.direccion | capitalize }} {{ data.data.numero_direccion}} - {{ data.data.etapa | capitalize }}
+                            ><strong class="color">Dirección:</strong> {{ data.data.direccion | capitalize }} {{ data.data.numero_direccion}} {{ data.data.etapa | capitalize }}
                         </v-col>
                         <v-col class="pb-1 pt-1 mt-0">
-                            Datos Nacimiento
+                            DATOS NACIMIENTO
                             <hr style="margin: 0px 0px 3px 0px;">
                         </v-col>
                         <v-row class="ml-1"
@@ -121,6 +129,12 @@
                         </v-col>
 
                         <v-card-actions>
+                            <v-btn color="info" text
+                                @click="exportPdf(form.NroDocumento)"
+                            >
+                                <v-icon left>mdi-printer</v-icon>
+                                IMPRIMIR
+                            </v-btn>
                         </v-card-actions>
                     </v-card>
                 </v-col>
@@ -228,6 +242,11 @@ export default {
             } finally {
                 this.loading = false
             }
+        },
+
+        exportPdf(numeroDoc) {
+            console.log('pdf::'+numeroDoc);
+            window.open(`/buscar/consulta-reniec-pdf?NroDocumento=${numeroDoc}`, '_blank')
         },
     }
 }
