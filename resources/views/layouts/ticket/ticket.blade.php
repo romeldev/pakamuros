@@ -1,5 +1,7 @@
 @php
+
     $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+    
 @endphp
 <!DOCTYPE html>
 <html lang="en">
