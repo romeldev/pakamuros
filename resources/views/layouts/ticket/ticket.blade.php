@@ -45,7 +45,7 @@
         <!--div>Creado Por: @yield('creadoPor')</div-->
         <!--div style="margin-left: 79px">@yield('fechaCrea')</div-->
         <!--div>Impreso Por: {{ ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")) }}</div-->
-        <div style="margin-left: 83px">Fecha: {{ now()->format('d/m/Y h:i A') }}</div>
+        <div style="margin-left: 83px">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
     </div>
     <div class="text-center text-bold" style="margin: 20px 0;">
         @yield('mensaje')
