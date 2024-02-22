@@ -21,10 +21,9 @@ Route::prefix('refcon')->group(function() {
     Route::post('/referencias/{referencia}/estado-referencia', 'ReferenciaController@estadoReferencia');
     Route::get('/referencias/buscar/cuenta', 'ReferenciaController@buscarCuenta');
     Route::get('/referencias/{referencia}/trama', 'ReferenciaController@trama');
+    Route::get('/referencias/{referencia}/reporte', 'ReferenciaController@reporte');
 
     Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
 
-
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
-
 });

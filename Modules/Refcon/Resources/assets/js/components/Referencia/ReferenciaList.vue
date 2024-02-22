@@ -42,6 +42,34 @@
                         </template>
                     </v-text-field>
                 </v-col>
+                <v-col cols="12" sm="6" md="4">
+                    <v-select dense outlined clearable
+                        :items="meta.estados"
+                        item-value="IdEstado"
+                        item-text="Descripcion"
+                        placeholder="Estado"
+                        v-model="form.IdEstado"
+                        hide-details="auto"
+                        :error="form.errors.has('IdEstado')"
+                        :error-messages="form.errors.get('IdEstado')"
+                    >
+                        <template v-slot:selection="{item}">
+                            <v-chip small :color="`${item.Color}`" dark>
+                                {{ item.Descripcion }}
+                            </v-chip>
+                        </template>
+
+                        <template v-slot:item="{item}">
+                            <v-list-item-content>
+                                <v-list-item-title>
+                                    <v-chip small :color="`${item.Color}`" dark>
+                                        {{ item.Descripcion }}
+                                    </v-chip>
+                                </v-list-item-title>
+                            </v-list-item-content>
+                        </template>
+                    </v-select>
+                </v-col>
             </v-row>
             <v-data-table dense
                 :headers="headers"
@@ -93,6 +121,9 @@
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Referencias', 'Eliminar') && !item.IdReferenciaRefcon">
                                 <v-list-item-title>Eliminar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="verReporte(item)" v-if="$canItem('Referencias', 'Consultar')">
+                                <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -146,6 +177,7 @@ export default {
             form: new Form({
                 BuscarPor: 'Numero',
                 BuscarTexto: null,
+                IdEstado: null,
             }),
 
 
@@ -163,14 +195,25 @@ export default {
 
             sending: [],
             querying: [],
+
+            meta: {
+                estados: []
+            },
+            loadedMeta: false,
+            loadingMeta: false,
         }
     },
 
     mounted() {
+        this.getMeta()
         this.getData()
     },
 
     methods: {
+        verReporte(item) {
+            window.open(`/refcon/referencias/${item.IdReferencia}/reporte`, '_blank')
+        },
+
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
@@ -244,7 +287,27 @@ export default {
             } finally {
                 this.querying = this.querying.filter(x => x != IdReferencia)
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaReferenciaList',
+                }
+                const {data} = await this.form.get('/refcon/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+
+                //agregar un estado al inicio
+                this.meta.estados.unshift({IdEstado: null, Descripcion: 'TODOS'})
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
     }
 }
 </script>

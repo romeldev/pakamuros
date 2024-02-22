@@ -42,10 +42,28 @@ class ReferenciaResponsable extends ModelBase {
         'FechaNacimiento' => 'datetime',
     ];
 
-
     public function tipoSexo()
     {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
+    }
+
+    public function profesion()
+    {
+        return $this->belongsTo(Profesion::class, 'IdProfesion', 'IdProfesion')->withDefault();
+    }
+
+    public function colegio()
+    {
+        return $this->belongsTo(Colegio::class, 'IdColegio', 'IdColegio')->withDefault();
+    }
+
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [
+            $this->ApellidoPaterno,
+            $this->ApellidoMaterno,
+            $this->Nombres,
+        ]));
     }
 }
 

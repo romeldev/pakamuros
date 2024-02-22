@@ -14,6 +14,7 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\Refcon\Models\Aseguradora;
 use Modules\Refcon\Models\Colegio;
+use Modules\Refcon\Models\EstadoReferencia;
 use Modules\Refcon\Models\Financiador;
 use Modules\Refcon\Models\TipoDx;
 use Modules\Refcon\Models\TipoRegistro;
@@ -51,6 +52,12 @@ class CommonController extends Controller
             ];
         }
         return response()->json($data);
+    }
+
+    public function getMetaReferenciaList()
+    {
+        $data['estados'] = EstadoReferencia::get();
+        return response()->json(['data' => $data]);
     }
 
     public function getMetaReferenciaForm()

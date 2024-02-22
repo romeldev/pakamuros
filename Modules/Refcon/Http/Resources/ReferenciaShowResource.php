@@ -43,7 +43,7 @@ class ReferenciaShowResource extends JsonResource
                 return [
                     'Codigo' => $item->Codigo,
                     'IdTipoDx' => $item->IdTipoDx,
-                    'Descripcion' => $item->Dignostico->Descripcion,
+                    'Descripcion' => $item->Diagnostico->Descripcion,
                 ];
             }),
 

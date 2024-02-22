@@ -64,6 +64,11 @@ class ReferenciaPaciente extends ModelBase {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
 
+    public function financiador()
+    {
+        return $this->belongsTo(Financiador::class, 'IdFinanciador', 'IdFinanciador')->withDefault();
+    }
+
     public function getApellidosNombresAttribute()
     {
         return trim(implode(" ", [
@@ -72,5 +77,24 @@ class ReferenciaPaciente extends ModelBase {
             $this->Nombres,
         ]));
     }
+
+    public function getEdadTextDetailAttribute()
+    {
+        $fechaNacimiento = $this->FechaNacimiento;
+        $fecha = $this->FechaHora;
+        $edad = $fechaNacimiento->diff($fecha);
+        $edadText = '';
+        if ($edad->y > 0) {
+            $edadText .= $edad->y . ' Año(s) ';
+        }
+        if ($edad->m > 0) {
+            $edadText .= $edad->m . ' Mes(es) ';
+        }
+        if ($edad->d > 0) {
+            $edadText .= $edad->d . ' día(s) ';
+        }
+        return trim($edadText);
+    }
+
 }
 

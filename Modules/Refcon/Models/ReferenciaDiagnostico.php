@@ -25,7 +25,7 @@ class ReferenciaDiagnostico extends ModelBase {
         'NumeroDx' => 'integer',
     ];
 
-    public function dignostico()
+    public function diagnostico()
     {
         return $this->hasOne(CatalogoDiagnostico::class, 'CodigoSinPto', 'Codigo')->withDefault();
     }

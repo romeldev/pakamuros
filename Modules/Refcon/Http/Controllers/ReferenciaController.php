@@ -101,6 +101,27 @@ class ReferenciaController extends Controller
         }
     }
 
+    public function reporte($id)
+    {
+        $referencia = Referencia::find($id);
+
+        $codigoRenaes = param('DATOS_GENERALES.COD RENAES');
+
+        $view = view('refcon::reports.referencia', compact('referencia', 'codigoRenaes'))->render();
+
+        if(request()->format=='html'){
+            return $view;
+        }
+
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '0');
+        $pdf->loadHTML($view);
+        return $pdf->inline("REFERENCIA.pdf");
+    }
 
     public function solicitud(Request $request, Atencion $atencion)
     {

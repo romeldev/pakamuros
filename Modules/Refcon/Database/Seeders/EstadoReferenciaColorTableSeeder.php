@@ -34,10 +34,10 @@ class EstadoReferenciaColorTableSeeder extends Seeder
     public function data()
     {
         return [
-            [ 'IdEstado' => EstadoReferencia::BAJA, 'Descripcion' => 'BAJA', 'Color' => '#575453' ],
-            [ 'IdEstado' => EstadoReferencia::REGISTRADO, 'Descripcion' => 'REGISTRADO', 'Color' => null ],
+            [ 'IdEstado' => EstadoReferencia::BAJA, 'Descripcion' => 'BAJA', 'Color' => '#BE3939' ],
+            [ 'IdEstado' => EstadoReferencia::REGISTRADO, 'Descripcion' => 'REGISTRADO', 'Color' => '#000103' ],
             [ 'IdEstado' => EstadoReferencia::PENDIENTE, 'Descripcion' => 'PENDIENTE', 'Color' => '#960232' ],	
-            [ 'IdEstado' => EstadoReferencia::ACEPTADO, 'Descripcion' => 'ACEPTADO', 'Color' => '#9C0035' ],	
+            [ 'IdEstado' => EstadoReferencia::ACEPTADO, 'Descripcion' => 'ACEPTADO', 'Color' => '#277802' ],	
             [ 'IdEstado' => EstadoReferencia::RECHAZADO, 'Descripcion' => 'RECHAZADO', 'Color' => '#848180' ],	
             [ 'IdEstado' => EstadoReferencia::RECIBIDO, 'Descripcion' => 'RECIBIDO', 'Color' => '#0080FF' ],
             [ 'IdEstado' => EstadoReferencia::CITADO, 'Descripcion' => 'CITADO', 'Color' => '#964499' ],
