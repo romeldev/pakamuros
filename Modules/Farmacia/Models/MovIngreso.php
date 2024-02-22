@@ -4,7 +4,10 @@ namespace Modules\Farmacia\Models;
 
 class MovIngreso extends FarmMovimiento
 {
-    protected $primaryKey   = "MovNumero";
+    // protected $primaryKey   = "MovNumero";
+    protected $attributes = [
+        'MovTipo' => 'E',
+    ];
 
     protected static function booted()
     {

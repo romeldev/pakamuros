@@ -62,8 +62,8 @@
                         </v-col>
                         <v-col cols="12">
                             <v-autocomplete label="Tipo compra" hide-details="auto" dense outlined
-                                :disabled="disable.TipoCompraId" v-model="form.TipoCompraId" :items="tiposCompra"
-                                :loading="form.busy" :error-messages="form.errors.get('TipoCompraId')">
+                                :disabled="disable.IdTipoCompra" v-model="form.IdTipoCompra" :items="tiposCompra"
+                                :loading="form.busy" :error-messages="form.errors.get('IdTipoCompra')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
@@ -113,14 +113,14 @@
                         </v-col>
                         <v-col cols="6">
                             <v-autocomplete label="TIPO PROCESO" hide-details="auto" dense outlined
-                                :disabled="disable.TipoProcesoId" v-model="form.TipoProcesoId" :items="procesos"
-                                :loading="form.busy" :error-messages="form.errors.get('TipoProcesoId')">
+                                :disabled="disable.IdTipoProceso" v-model="form.IdTipoProceso" :items="procesos"
+                                :loading="form.busy" :error-messages="form.errors.get('IdTipoProceso')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="N°PROCESO" hide-details="auto" dense outlined v-model="form.NroProceso"
-                                :disabled="disable.NroProceso" :loading="form.busy"
-                                :error-messages="form.errors.get('NroProceso')">
+                            <v-text-field label="N°PROCESO" hide-details="auto" dense outlined v-model="form.NumeroProceso"
+                                :disabled="disable.NumeroProceso" :loading="form.busy"
+                                :error-messages="form.errors.get('NumeroProceso')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -162,10 +162,10 @@
                                     <template v-else>
                                         <v-col cols="3">
                                             <AtencionField ref="atencionFieldRef" clearable disabledSearched
-                                                v-model="form.Cuenta" apiUrl="/farmacia/common" @handleItem="handleAtencion"
-                                                :disabled="disable.Cuenta" :loading="form.busy"
+                                                v-model="form.IdCuenta" apiUrl="/farmacia/common" @handleItem="handleAtencion"
+                                                :disabled="disable.IdCuenta" :loading="form.busy"
                                                 :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
-                                                :errorMessages="form.errors.get('Cuenta')" @keydown:enter="searchCuenta()"
+                                                :errorMessages="form.errors.get('IdCuenta')" @keydown:enter="searchCuenta()"
                                                 @click:clear="clearCuenta()">
                                             </AtencionField>
                                         </v-col>
@@ -255,15 +255,15 @@ export default {
             IdTipoConcepto: null,
             DocumentoIdTipo: null,
             DocumentoOrigenId: null,
-            TipoCompraId: null,
+            IdTipoCompra: null,
             Observaciones: null,
             //
             DocumentoNumero: null,
             DocumentoOrigenNumero: null,
-            TipoProcesoId: null,
+            IdTipoProceso: null,
             FechaRecepcion: Moment().format('YYYY-MM-DD'),
             FechaDocOrigen: null,
-            NroProceso: null,
+            NumeroProceso: null,
             //RUC
             RUC: null,
             Proveedor: null,
@@ -272,7 +272,7 @@ export default {
             Serie: null,
             Correlativo: null,
             RazonSocial: null,
-            Cuenta: null,
+            IdCuenta: null,
             CuentaInfo: null,
             HC: null,
             Paciente: null,
@@ -292,13 +292,13 @@ export default {
             DocumentoOrigenNumero: true,
             FechaDocOrigen: true,
             Observaciones: false,
-            TipoProcesoId: true,
-            TipoCompraId: true,
-            NroProceso: true,
+            IdTipoProceso: true,
+            IdTipoCompra: true,
+            NumeroProceso: true,
             RUC: true,
             Foraneo: true,
             HC: true,
-            Cuenta: true,
+            IdCuenta: true,
             Detalles: false,
         })
     }),
@@ -377,7 +377,7 @@ export default {
             this.form.IdAlmacenDestino = this.idFarmVentaDefault;
         },
         clearCuenta() {
-            this.form.Cuenta = null;
+            this.form.IdCuenta = null;
             this.form.CuentaInfo = null;
             this.form.HC = null;
             this.form.Paciente = null;
@@ -385,6 +385,7 @@ export default {
             this.disable.HC = false;
         },
         clearComprobante() {
+            this.form.IdComprobantePago = null;
             this.form.Serie = null;
             this.form.Correlativo = null;
             this.form.RazonSocial = null;
@@ -438,7 +439,7 @@ export default {
             try {
                 this.form.busy = true;
                 let params = { service: 'findMovVentaDetallesPorCuenta' }
-                params.params = { Cuenta: this.form.Cuenta };
+                params.params = { IdCuenta: this.form.IdCuenta };
                 let { data } = await this.fetchCommon(params);
                 this.handleVentasWithDetails(data);
             } catch (error) {
@@ -455,6 +456,7 @@ export default {
                 params.params.Correlativo = this.form.Correlativo;
                 let { data } = await this.fetchCommon(params);
                 this.form.RazonSocial = data.RazonSocial;
+                this.form.IdComprobantePago = data.IdComprobantePago;
                 this.handleVentasWithDetails(data);
             } catch (error) {
                 this.$toast2('error', error);
@@ -489,16 +491,16 @@ export default {
             this.form.fillMatch(data);
         },
         async searchCuenta() {
-            if (this.isNull(this.form.Cuenta) || this.$refs.atencionFieldRef.searched) return;
+            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
             await this.$refs.atencionFieldRef.search()
         },
         async handleAtencion(item) {
             if (item.IdEstadoCuenta != 1) {
                 this.$toast2('warning', 'La cuenta no se encuentra ABIERTA');
-                this.form.Cuenta = null;
+                this.form.IdCuenta = null;
                 return;
             }
-            this.form.Cuenta = item.IdCuenta;
+            this.form.IdCuenta = item.IdCuenta;
             this.form.CuentaInfo = item.CuentaInfo;
             this.form.HC = item.Paciente.NroHistoriaClinica;
             this.form.Paciente = item.Paciente.ApellidosNombres;
@@ -563,17 +565,17 @@ export default {
             /**ES COMPRA */
             let NiEsCompra = this.concepto?.NiEsCompra;
             if (NiEsCompra) {
-                this.disable.TipoProcesoId = item.ConceptoCodigo != '01';
-                this.disable.TipoCompraId = item.ConceptoCodigo != '01';
-                this.disable.NroProceso = item.ConceptoCodigo != '01';
+                this.disable.IdTipoProceso = item.ConceptoCodigo != '01';
+                this.disable.IdTipoCompra = item.ConceptoCodigo != '01';
+                this.disable.NumeroProceso = item.ConceptoCodigo != '01';
                 this.disable.RUC = false;
             } else {
-                this.disable.TipoProcesoId = true;
-                this.disable.TipoCompraId = true;
-                this.disable.NroProceso = true;
+                this.disable.IdTipoProceso = true;
+                this.disable.IdTipoCompra = true;
+                this.disable.NumeroProceso = true;
                 this.disable.RUC = true;
-                this.form.TipoCompraId = 1;
-                this.form.TipoProcesoId = 1;
+                this.form.IdTipoCompra = 1;
+                this.form.IdTipoProceso = 1;
             }
 
             /**ES DEVOLUCION PACIENTE*/
@@ -582,7 +584,7 @@ export default {
             let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
             this.disable.Foraneo = !NiEsDevolucionPaciente;
             this.disable.HC = !NiEsDevolucionPaciente;
-            this.disable.Cuenta = !NiEsDevolucionPaciente;
+            this.disable.IdCuenta = !NiEsDevolucionPaciente;
             if (NiEsDevolucionPaciente) {
                 this.disable.DocumentoOrigenNumero = true;
                 this.disable.FechaDocOrigen = true;

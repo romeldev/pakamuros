@@ -146,7 +146,7 @@ class CommonController extends Controller
     {
         //VALIDATE REQUEST
         $request->validate([
-            'Cuenta' => 'required|integer',
+            'IdCuenta' => 'required|integer',
         ]);
         $records = Venta::query()
             ->with([
@@ -159,7 +159,7 @@ class CommonController extends Controller
                 'detalles.bienesFinanciados',
                 'detalles.devoluciones'
             ])
-            ->where('idCuentaAtencion', $request->Cuenta)
+            ->where('idCuentaAtencion', $request->IdCuenta)
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })

@@ -82,12 +82,41 @@ class NotaIngreso extends ModelSIGH
         /**********  graba tabla correlativos farmTipoDocumentos  ***************/
         $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(1);
         $request->MovNumero = $numDoc;
-        $notaIngreso = new MovIngreso();
-        $notaIngreso->saveData($request);
+        $request->MovTipo = 'E';
+        $request->Total = collect($request->Detalles)->sum('Total');
+        $movIngreso = new MovIngreso();
+        $movIngreso->saveData($request);
         /************** Graba nuevo proveedor ***************/
         if (isset($request->RUC)) {
             //register provider if not exists
             $proveedor = Proveedor::where('Ruc', $request->RUC)->first();
+            $request->IdProveedor = $proveedor->IdProveedor;
         }
+        $notaIngreso = new NotaIngreso();
+        $notaIngreso->saveData($request);
+        dd($notaIngreso->toArray(), $movIngreso->toArray());
+    }
+
+    public function saveData($request){
+        $this->DocumentoFechaRecepcion = $request->FechaRecepcion;
+        $this->OrigenIdTipo = $request->DocumentoOrigenId;
+        $this->OrigenNumero = $request->DocumentoOrigenNumero;
+        $this->OrigenFecha = $request->FechaDocOrigen;
+        $this->idProveedor = $request->IdProveedor;
+        $this->idTipoCompra = $request->IdTipoCompra;
+        $this->idTipoProceso = $request->IdTipoProceso;
+        $this->NumeroProceso = $request->NumeroProceso;
+        $this->idPaciente = $request->IdPaciente;
+        $this->idCuentaAtencion = $request->IdCuenta;
+        $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
+        $this->idComprobantePago = $request->IdComprobantePago;
+        if (isset($this->MovNumero) && isset($this->MovTipo)) {
+            $this->FechaModificacion = $request->FechaModificacion;
+            $this->idUsuarioModifica = $request->idUsuarioModifica;
+        }else{
+            $this->MovNumero = $request->MovNumero;
+            $this->MovTipo = $request->MovTipo;
+        }
+        return $this->save();
     }
 }

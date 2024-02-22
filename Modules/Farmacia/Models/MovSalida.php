@@ -11,6 +11,9 @@ use Modules\Caja\Models\FactOrdenBien;
 class MovSalida extends FarmMovimiento
 {
 
+    protected $attributes = [
+        'MovTipo' => 'S',
+    ];
     protected static function booted()
     {
         static::addGlobalScope('MovSalida', function ($query) {

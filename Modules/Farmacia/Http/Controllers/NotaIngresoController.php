@@ -2,13 +2,13 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoShowResource;
-use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\MovIngreso;
+use Modules\Farmacia\Models\NotaIngreso;
 
 class NotaIngresoController extends Controller
 {
@@ -36,17 +36,24 @@ class NotaIngresoController extends Controller
 
     public function store(Request $request)
     {
-        $ingreso = MovIngreso::store($request);
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $ingreso = NotaIngreso::store($request);
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
-        $query = FarmMovimiento::query()
+        $query = MovIngreso::query()
             ->whereHas('notaIngreso')
             ->whereHas('destino', function ($q) {
                 $q->where('idTipoLocales', 'F');
             })
-            ->where('MovTipo', 'E')
             ->with([
                 // 'documentoView',
                 'notaIngreso',
