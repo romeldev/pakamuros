@@ -17,7 +17,7 @@
     <hr class="line" style="margin: 4px">
     <div class="font-size-9" style="margin-bottom: 2px">
         <span>Fecha Movimiento:</span>
-        {{ $venta->movimiento->fechaCreacion }}
+        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
         <br>
         <span>Almacén Origen:</span>
         {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
@@ -83,10 +83,13 @@
     <div class="font-size-9">Creado Por:
         {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
     </div>
+    <div class="font-size-9" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
     <div class="font-size-9">
         Impreso Por:
         {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
+       
     </div>
+    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
 </body>
 <style>
     .style-detalles {

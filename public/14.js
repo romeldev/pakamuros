@@ -9,10 +9,32 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCE/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
+
 /* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    AdmisionForm: _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
   mounted: function mounted() {
+    var _this = this;
     this.$nextTick(function () {
       // this.$refs.ConsultaReferencia.open()
+
+      _this.$refs.AdmisionForm.open({
+        action: 'create',
+        item: {
+          IdProgramacion: 39952,
+          HoraInicio: '11:00',
+          HoraFin: '11:15'
+        }
+      });
+
+      // this.$refs.AdmisionForm.open({
+      //     action: 'show',
+      //     item: {
+      //         IdAtencion: '684410',
+      //     }
+      // })
     });
   }
 });
@@ -50,6 +72,8 @@ var render = function render() {
     }
   }, [_vm._v("Consultar Referencia")])], 1), _vm._v(" "), _c("ConsultaReferencia", {
     ref: "ConsultaReferencia"
+  }), _vm._v(" "), _c("AdmisionForm", {
+    ref: "AdmisionForm"
   })], 1);
 };
 var staticRenderFns = [];

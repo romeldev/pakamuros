@@ -23,6 +23,7 @@ export default {
     mounted() {
         this.$nextTick(() => {
             // this.$refs.ConsultaReferencia.open()
+
             this.$refs.AdmisionForm.open({
                 action: 'create',
                 item: {
@@ -31,6 +32,13 @@ export default {
                     HoraFin: '11:15',
                 }
             })
+
+            // this.$refs.AdmisionForm.open({
+            //     action: 'show',
+            //     item: {
+            //         IdAtencion: '684410',
+            //     }
+            // })
         })
 
     }

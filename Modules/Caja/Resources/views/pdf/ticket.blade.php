@@ -17,37 +17,37 @@
         </tr>
     </table>
     <hr class="line" style="margin: 4px">
-    <table width="100%" style="margin-bottom: 2px">
+    <table width="100%" style="margin-bottom: 2px:">
         <tr>
             <td colspan="2">
-                <span class="font-size-9">Fecha Emisión:
+                <div class="font-size-11">Fecha Emisión:
                     {{ date('d-m-Y', strtotime($resource->FechaCobranza)) }}
-                </span>
-                <span style="">Hora: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}</span>
+                    Hora: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}
+                </div>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
+                <span class="font-size-11">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">Cliente: {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, "UTF-8")) }}</span>
+                <span class="font-size-11">Cliente: {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">Paciente: {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial,MB_CASE_LOWER, "UTF-8")) }}</span>
+                <span class="font-size-11">Paciente: {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial,MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)
             <tr>
                 <td>
-                    <span class="font-size-9">N° Historia Clínica: {{ $resource->NroHistoriaClinica }}</span>
+                    <span class="font-size-11">N° Historia Clínica: {{ $resource->NroHistoriaClinica }}</span>
                 </td>
                 <td>
-                    <span class="font-size-9">N° Cuenta: {{ $resource->IdCuentaAtencion }}</span>
+                    <span class="font-size-11">N° Cuenta: {{ $resource->IdCuentaAtencion }}</span>
                 </td>
             </tr>
         @endif

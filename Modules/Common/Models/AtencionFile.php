@@ -25,12 +25,14 @@ class AtencionFile extends ModelBase
         'Nombre',
         'Extension',
         'uuid',
+        'IdGrupoFile',
     ];
 
     protected $casts = [
         'IdCuenta' => 'integer',
         'IdPuntoCarga' => 'integer',
         'IdReceta' => 'integer',
+        'IdGrupoFile' => 'integer',
     ];
 
     const BASE_PATH = "/HC_ELECTRONICA";
@@ -38,6 +40,11 @@ class AtencionFile extends ModelBase
     public function atencion(): BelongsTo
     {
         return $this->belongsTo(Atencion::class);
+    }
+
+    public function grupo() : BelongsTo
+    {
+        return $this->belongsTo(GrupoFile::class, 'IdGrupoFile')->withDefault();
     }
 
     public static function createAndSend(array $attributes = [])
