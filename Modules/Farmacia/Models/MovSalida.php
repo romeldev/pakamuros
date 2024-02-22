@@ -179,7 +179,7 @@ class MovSalida extends FarmMovimiento
     //     return $mov;
     // }
 
-    public function storeDetalles($detalles, int $param220)
+    public function storeVentaDetalles($detalles, int $param220)
     {
 
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
@@ -272,7 +272,7 @@ class MovSalida extends FarmMovimiento
         }
     }
 
-    public function anularDetalles()
+    public function anularVentaDetalles()
     {
         $detalles = $this->detalles;
         $current = Carbon::now()->format('d-m-Y H:i:s');

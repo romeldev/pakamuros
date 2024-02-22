@@ -94,6 +94,9 @@ class NotaIngreso extends ModelSIGH
         }
         $notaIngreso = new NotaIngreso();
         $notaIngreso->saveData($request);
+
+        /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
+        $movIngreso->storeDetalles($detalles, $param220);
         dd($notaIngreso->toArray(), $movIngreso->toArray());
     }
 

@@ -152,7 +152,7 @@ class Venta extends ModelSIGH
         return $this;
     }
 
-    public function storeDetalles($detalles)
+    public function storeVentaDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $detalle) {
@@ -231,7 +231,7 @@ class Venta extends ModelSIGH
         $farmMovVta->saveData($request);
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $farmMov->storeDetalles($detalles, $param220);
+        $farmMov->storeVentaDetalles($detalles, $param220);
 
         $request->GeneraPago = $tipoFinanciamiento->GeneraReciboPago;
         $request->EsPlanAtencion = false;
@@ -254,7 +254,7 @@ class Venta extends ModelSIGH
         }
 
         /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
-        $farmMovVta->storeDetalles($detalles);
+        $farmMovVta->storeVentaDetalles($detalles);
 
         if (!$request->GeneraPago && $request->EsPlanAtencion) {
             $farmMovVta->storeFactBienesFinanciamientos($detalles);
@@ -262,7 +262,7 @@ class Venta extends ModelSIGH
 
         /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
         if ($request->GeneraPago && $request->EsPlanAtencion) {
-            $ordenBien->storeDetalles($detalles);
+            $ordenBien->storeVentaDetalles($detalles);
         }
 
         /** Receta automatica debb-03/04/2012 */
@@ -315,7 +315,7 @@ class Venta extends ModelSIGH
             ->update(['idEstadoFacturacion' => 9]);
 
         /**  devuelve saldos de farmSaldo,farmSaldoDetalle  */
-        $mov->anularDetalles();
+        $mov->anularVentaDetalles();
 
         /**  Receta automatica debb-03/04/2012 */
         if ($request->IdReceta > 0) {
