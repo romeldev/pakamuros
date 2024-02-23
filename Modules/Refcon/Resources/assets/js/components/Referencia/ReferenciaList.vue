@@ -52,6 +52,7 @@
                         hide-details="auto"
                         :error="form.errors.has('IdEstado')"
                         :error-messages="form.errors.get('IdEstado')"
+                        @change="getData()"
                     >
                         <template v-slot:selection="{item}">
                             <v-chip small :color="`${item.Color}`" dark>
@@ -81,7 +82,7 @@
                 :loading="loading"
             >
                 <template v-slot:[`item.Estado`]="{ item }" >
-                    <v-chip x-small :color="item.Estado.Color">{{ item.Estado.Descripcion }}</v-chip>
+                    <v-chip x-small :color="item.Estado.Color" dark>{{ item.Estado.Descripcion }}</v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >

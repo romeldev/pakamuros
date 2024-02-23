@@ -43,6 +43,9 @@ class ReferenciaController extends Controller
                     $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
+            ->when(trim($request->IdEstado)!=='', function($query) use ($request){
+                $query->where('IdEstado', $request->IdEstado);
+            })
             ->orderBy('IdReferencia', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
@@ -159,10 +162,8 @@ class ReferenciaController extends Controller
     public function enviar(Referencia $referencia)
     {
         $servicioRefcon = new ServicioRefcon();
-        // dd($referencia->trama);
 
         $res = $servicioRefcon->generaReferencia($referencia->trama);
-
 
         if($res['success']){
             $data = $res['data'];
@@ -170,9 +171,8 @@ class ReferenciaController extends Controller
             $referencia->IdReferenciaRefcon = $data['idReferencia'];
             $referencia->ResEnvio = $res;
             $referencia->FechaEnvio = now();
+            $referencia->IdEstado = EstadoReferencia::REGISTRADO;
             $referencia->save();
-            // dd($res['data'], $data['nro_referencia'], $referencia->toArray());
-
         }
 
         $res['referencia'] = new ReferenciaResource($referencia);
@@ -188,6 +188,10 @@ class ReferenciaController extends Controller
 
         if($res['success']){
             $data = $res['data'];
+
+            $descEstado = explode(' ', $data['estado']);
+            $descEstado = count($descEstado)>1? $descEstado[1]: $descEstado[0];
+
             $estadoReferencia = EstadoReferencia::where('Descripcion', $data['estado'])->first();
             $referencia->IdEstado = $estadoReferencia? $estadoReferencia->IdEstado: null;
             $referencia->ResConsulta = $res;

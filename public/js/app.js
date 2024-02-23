@@ -108712,6 +108712,15 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    changeMotivo: function changeMotivo() {
+      var _this = this;
+      var motivo = this.meta.motivosReferencia.find(function (x) {
+        return x.value === _this.form.IdMotivoReferencia;
+      });
+      if (motivo) {
+        this.form.DetalleMotivo = motivo.text;
+      }
+    },
     openBuscarEstab: function openBuscarEstab(context) {
       this.contextBuscarEstab = context;
       this.$refs.BuscarEstablecimiento.openForm();
@@ -109231,6 +109240,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdServicioDestino: null,
         IdEspecialidad: null,
         IdMotivoReferencia: null,
+        DetalleMotivo: null,
         IdCondicionPaciente: null,
         Transportes: [],
         DescEstabOrigen: null,
@@ -109434,32 +109444,33 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
               _this3.dialog = true;
               _this3.action = action;
+              _this3.tab = 'datos';
               if (_this3.loadedMeta) {
-                _context2.next = 6;
+                _context2.next = 7;
                 break;
               }
-              _context2.next = 6;
+              _context2.next = 7;
               return _this3.getMeta();
-            case 6:
+            case 7:
               if (!(action === 'create')) {
-                _context2.next = 11;
+                _context2.next = 12;
                 break;
               }
               _this3.form.IdEstabOrigen = _this3.IdEstablecimiento;
               _this3.form.FechaHora = _this3.$moment().format('YYYY-MM-DD HH:mm');
-              _context2.next = 19;
+              _context2.next = 20;
               break;
-            case 11:
+            case 12:
               _this3.loading = true;
-              _context2.next = 14;
+              _context2.next = 15;
               return axios.get("".concat(_this3.apiResource, "/").concat(item.IdReferencia));
-            case 14:
+            case 15:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
               _this3.loading = false;
               _this3.form.fill(data.data);
               _this3.formSearch.NumeroCuenta = _this3.form.IdCuenta;
-            case 19:
+            case 20:
             case "end":
               return _context2.stop();
           }
@@ -214153,12 +214164,37 @@ var render = function render() {
       error: _vm.form.errors.has("IdMotivoReferencia"),
       "error-messages": _vm.form.errors.get("IdMotivoReferencia")
     },
+    on: {
+      change: _vm.changeMotivo
+    },
     model: {
       value: _vm.form.IdMotivoReferencia,
       callback: function callback($$v) {
         _vm.$set(_vm.form, "IdMotivoReferencia", $$v);
       },
       expression: "form.IdMotivoReferencia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "2",
+      items: _vm.meta.motivosReferencia,
+      label: "Detalle del motivo",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DetalleMotivo"),
+      "error-messages": _vm.form.errors.get("DetalleMotivo")
+    },
+    model: {
+      value: _vm.form.DetalleMotivo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "DetalleMotivo", $$v);
+      },
+      expression: "form.DetalleMotivo"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -215343,6 +215379,11 @@ var render = function render() {
       error: _vm.form.errors.has("IdEstado"),
       "error-messages": _vm.form.errors.get("IdEstado")
     },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
     scopedSlots: _vm._u([{
       key: "selection",
       fn: function fn(_ref) {
@@ -215393,7 +215434,8 @@ var render = function render() {
         return [_c("v-chip", {
           attrs: {
             "x-small": "",
-            color: item.Estado.Color
+            color: item.Estado.Color,
+            dark: ""
           }
         }, [_vm._v(_vm._s(item.Estado.Descripcion))])];
       }

@@ -29,6 +29,7 @@ class ReferenciaShowResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'IdCondicionPaciente' => $this->IdCondicionPaciente,
             'IdMotivoReferencia' => $this->IdMotivoReferencia,
+            'DetalleMotivo' => $this->DetalleMotivo,
             'Notas' => $this->Notas,
             'DescServicioOrigen' => $this->DescServicioOrigen,
             'DescServicioDestino' => $this->DescServicioDestino,

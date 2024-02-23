@@ -42,6 +42,7 @@ class Referencia extends ModelBase {
         'FechaConsulta',
 
         'IdAtencion',
+        'DetalleMotivo', // (new)
     ];
 
     protected $casts = [
@@ -358,6 +359,7 @@ class Referencia extends ModelBase {
         $this->IdEspecialidad = $request->IdEspecialidad;
         $this->IdCondicionPaciente = $request->IdCondicionPaciente;
         $this->IdMotivoReferencia = $request->IdMotivoReferencia;
+        $this->DetalleMotivo = $request->DetalleMotivo;
         $this->Notas = $request->Notas;
         $this->DescServicioOrigen = $request->DescServicioOrigen;
         $this->DescServicioDestino = $request->DescServicioDestino;

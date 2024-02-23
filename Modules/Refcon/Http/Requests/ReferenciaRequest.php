@@ -87,6 +87,7 @@ class ReferenciaRequest extends FormRequest
             'IdEspecialidad' => 'required|integer|exists:RefEspecialidades,IdEspecialidad',
             'IdCondicionPaciente' => 'required|integer|exists:RefCondicionesPaciente,IdCondicionPaciente',
             'IdMotivoReferencia' => 'required|integer|exists:RefMotivosReferencia,IdMotivoReferencia',
+            'DetalleMotivo' => 'required',
             'Transportes' => 'required|array|min:1',
             'Transportes.*' => 'required|integer|exists:RefTiposTransporte,IdTipoTransporte',
             'Notas' => 'nullable|string|max:1500',

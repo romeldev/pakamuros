@@ -236,6 +236,7 @@ export default {
                 IdServicioDestino: null,
                 IdEspecialidad: null,
                 IdMotivoReferencia: null,
+                DetalleMotivo: null,
                 IdCondicionPaciente: null,
                 Transportes: [],
 
@@ -411,6 +412,7 @@ export default {
         async open({action, item=null}) {
             this.dialog = true
             this.action = action
+            this.tab = 'datos'
 
             if(!this.loadedMeta) await this.getMeta()
 

@@ -6,82 +6,10 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Referencia</title>
 
-    <style>
-        .text-bold {
-            font-weight: bold;
-        }
+    <link href="{{ asset('css/referencia.css') }}" rel="stylesheet">
 
-        .text-center {
-            text-align: center;
-        }
 
-        .title {
-            display: inline-block;
-            font-size: 22px;
-            font-weight: bold;
-            border: 2px solid black;
-            padding: 5px;
-            font-weight: bold;
-        }
-
-        body {
-            font-family: Arial;
-            /* font-size: 14px !important; */
-            font-size: 10px !important;
-        }
-
-        .table {
-            width: 100%;
-            border-collapse: collapse; /* Colapsar bordes para evitar espacios entre celdas */
-        }
-
-        .table th, .table td {
-            border: 1px solid black;
-            /* padding: 8px; */
-            padding: 4px;
-            text-align: left;
-        }
-
-        td.nb {
-            border: initial !important;
-            padding: initial !important;
-            text-align: initial !important;
-        }
-
-        .table-no-border th, .table-no-border td {
-            border: initial;
-            padding: initial;
-            text-align: initial;
-        }
-
-        .bg-grey {
-            background: #CCCCCC;
-        }
-
-        .bg-yellow {
-            background: #FAFCE2;
-        }
-
-        .text-examenes {
-            background: #BBDEFB !important;
-            height: 100px;
-        }
-
-        .text-tratamiento {
-            background: #BBDEFB !important;
-            height: 100px;
-        }
-
-        .text-anamnesis {
-            background: #BBDEFB !important;
-            height: 100px;
-        }
-
-        .text-examen-fisico {
-            background: #BBDEFB !important;
-            height: 100px;
-        }
-    </style>
+   
 </head>
 <body>
 
@@ -90,7 +18,10 @@
             <td class="nb" width="7%"></td>
             <td class="nb" width="7%"></td>
             <td class="nb"></td>
-            <td class="nb" width="9%"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb"></td>
+            <td class="nb" width="5%"></td>
             <td class="nb"></td>
             <td class="nb"></td>
             <td class="nb"></td>
@@ -100,10 +31,7 @@
             <td class="nb"></td>
             <td class="nb"></td>
             <td class="nb"></td>
-            <td class="nb"></td>
-            <td class="nb"></td>
-            <td class="nb"></td>
-            <td class="nb"></td>
+            <td class="nb" width="8%"></td>
         </tr>
         <tr>
             <td colspan="4" class="nb">
@@ -133,7 +61,7 @@
             </td>
             <td colspan="3" class="bg-yellow text-bold">NRO. HOJA REFERENCIA</td>
             <td>
-                {{ $referencia->Numero }}
+                <b>{{ $referencia->Numero }}</b>
             </td>
         </tr>
         <tr>
@@ -368,7 +296,7 @@
         <tr>
             <td colspan="3" class="bg-grey text-bold">DETALLE DEL MOTIVO</td>
             <td colspan="8">
-                {{ $referencia->MotivoReferencia->IdMotivoReferencia.'.- '.$referencia->MotivoReferencia->Descripcion }}
+                {{ $referencia->DetalleMotivo }}
             </td>
             <td colspan="6">
                 {{ $referencia->Notas }}
@@ -418,13 +346,14 @@
                     <input type="checkbox" {{ in_array('M', $tiposTransporte)? 'checked': '' }}> MARITIMO
                 </label>
             </td>
-            <td colspan="3" class="bg-grey text-bold text-center">COORDINACIÓN DE LA REFERENCIA</td>
+            <td colspan="1" class="bg-grey text-bold text-center">COORDINACIÓN DE LA REFERENCIA</td>
 
-            <td colspan="7">
+            <td colspan="11" class="text-coordinacion">
                 - FECHA EN QUE SERÁ ATENDIDO <br>
                 - HORA EN QUE SERÁ ATENDIDO <br>
                 - NOMBRE DE QUIÉN LO ATENDERÁ <br>
-                - NOMBRE CON QUIÉN COORDINÓ LA ATENCIÓN (ACEPTAR) <br>
+                - NOMBRE CON QUIÉN COORDINÓ <br>
+                  LA ATENCIÓN (ACEPTAR) <br>
                 - NOMBRE QUIÉN COORDINÓ LA REFERENCIA
             </td>
         </tr>
@@ -473,8 +402,8 @@
             <td colspan="3">FIRMA Y SELLO</td>
         </tr>
         <tr>
-            <td colspan="13" class="bg-grey text-bold">CONDICIÓN DEL USUARIO A LA LLEGADA AL ESTABLECIMIENTO DE SALUD DE DESTINO DE LA REFERENCIA</td>
-            <td colspan="4">
+            <td colspan="10" class="bg-grey text-bold">CONDICIÓN DEL USUARIO A LA LLEGADA AL ESTABLECIMIENTO DE SALUD DE DESTINO DE LA REFERENCIA</td>
+            <td colspan="7">
                 <label style="display: inline-block">
                     <input type="checkbox"> ESTABLE
                 </label>
