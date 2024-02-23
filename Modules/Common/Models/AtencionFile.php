@@ -88,7 +88,7 @@ class AtencionFile extends ModelBase
         $ftp->get($path, $temp);
         if ($watermark && $this->Extension == 'pdf') {
             $temp_wm = $temp_dir . '/' ."wm-". $filename;
-            $res = watermark($temp, $temp_wm, $watermark, 0.2);
+            $res = watermark($temp, $temp_wm, $watermark, 0.1);
             if(optional($res)->error){
                 return $temp;
                 throw new \Exception($res->error, 1);
