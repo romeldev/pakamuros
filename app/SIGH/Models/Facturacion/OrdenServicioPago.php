@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Maestra\EstadoFacturacion;
 use App\Traits\HasAudit;
 
 class OrdenServicioPago extends ModelSIGH {
@@ -46,6 +47,10 @@ class OrdenServicioPago extends ModelSIGH {
     public function ordenServicio()
     {
         return $this->belongsTo(OrdenServicio::class, 'idOrden', 'IdOrden');
+    }
+
+    public function estado(){
+        return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
     }
 
     protected $attributes =  [

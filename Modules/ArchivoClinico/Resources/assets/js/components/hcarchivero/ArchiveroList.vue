@@ -18,7 +18,7 @@
                     <v-text-field dense outlined
                         type="number"
                         placeholder="DNI"
-                        label="Dni"
+                        label="DNI"
                         v-model="form.DNI"
                         hide-details
                         @keyup.enter="getData()"

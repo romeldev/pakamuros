@@ -25,12 +25,14 @@ class AtencionFile extends ModelBase
         'Nombre',
         'Extension',
         'uuid',
+        'IdGrupoFile',
     ];
 
     protected $casts = [
         'IdCuenta' => 'integer',
         'IdPuntoCarga' => 'integer',
         'IdReceta' => 'integer',
+        'IdGrupoFile' => 'integer',
     ];
 
     const BASE_PATH = "/HC_ELECTRONICA";
@@ -38,6 +40,11 @@ class AtencionFile extends ModelBase
     public function atencion(): BelongsTo
     {
         return $this->belongsTo(Atencion::class);
+    }
+
+    public function grupo() : BelongsTo
+    {
+        return $this->belongsTo(GrupoFile::class, 'IdGrupoFile')->withDefault();
     }
 
     public static function createAndSend(array $attributes = [])
@@ -81,7 +88,7 @@ class AtencionFile extends ModelBase
         $ftp->get($path, $temp);
         if ($watermark && $this->Extension == 'pdf') {
             $temp_wm = $temp_dir . '/' ."wm-". $filename;
-            $res = watermark($temp, $temp_wm, $watermark, 0.2);
+            $res = watermark($temp, $temp_wm, $watermark, 0.1);
             if(optional($res)->error){
                 return $temp;
                 throw new \Exception($res->error, 1);

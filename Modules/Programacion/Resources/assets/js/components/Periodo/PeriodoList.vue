@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card outlined class="mx-2 my-1">
     <v-card-title>
       <v-row>
         <v-col cols="12" class="d-flex">

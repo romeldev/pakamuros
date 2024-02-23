@@ -34,6 +34,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use Modules\Caja\Models\FactOrdenBien;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
@@ -41,6 +42,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
@@ -749,6 +751,14 @@ class Atencion extends ModelSIGH
     public function condicionMaterna()
     {
         return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
+    }
+
+    public function ordenesBienes(){
+        return $this->hasMany(FactOrdenBien::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function preventasFarm(){
+        return $this->hasMany(FarmPreVenta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function getTieneAltaAttribute()

@@ -6,7 +6,7 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
-                        <v-autocomplete label="FARMACIA" :items="almacenes" v-model="form.almacenId" hide-details dense
+                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
@@ -14,27 +14,27 @@
                             dense outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Comprobante" v-model="form.comprobante" hide-details dense outlined clearable
+                        <v-text-field label="N° Comprobante" v-model="form.comprobante" hide-details dense outlined clearable
                             @keydown.enter="getData()" placeholder="B001-000000">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="MovNumero" v-model="form.movNumero" hide-details dense
+                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
                             v-mask="'################'" outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N°Documento" v-model="form.documentoNumero" hide-details dense outlined
+                        <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
@@ -45,8 +45,20 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
                 :filters="form">
+                <template slot="AlmacenOrigen" slot-scope="{ item }">
+                    {{ item.AlmacenOrigen | capitalize}}
+                </template>
+
+                <template slot="AlmacenDestino" slot-scope="{ item }">
+                    {{ item.AlmacenDestino | capitalize}}
+                </template>
+
+                <template slot="TipoConcepto" slot-scope="{ item }">
+                    {{ item.TipoConcepto | capitalize}}
+                </template>
+
                 <template #FechaCreacion="{ item }">
-                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
+                    {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
                 <template #Estado="{ item }">
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
@@ -80,17 +92,17 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'Numero', value: 'MovNumero' },
+            { text: 'N° Movimiento', value: 'MovNumero' },
             { text: 'Tipo', value: 'MovTipo' },
             { text: 'Origen', value: 'AlmacenOrigen' },
             { text: 'Destino', value: 'AlmacenDestino' },
-            { text: 'TipoDoc', value: 'TipoDocAbreviatura' },
-            { text: 'N°Doc', value: 'DocumentoNumero' },
+            { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
+            { text: 'N° Documento', value: 'DocumentoNumero' },
             // { text: 'Comprobante', value: 'Comprobante' },
             { text: 'Estado', value: 'Estado' },
-            { text: 'TipoConcepto', value: 'TipoConcepto' },
+            { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },
-            { text: 'N°Cuenta', value: 'Cuenta' },
+            { text: 'N° Cuenta', value: 'Cuenta' },
             { text: 'Fecha', value: 'FechaCreacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],

@@ -131,7 +131,7 @@ class CommonController extends Controller
         $data['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
-        $data['serviciosSis'] = ServicioSis::orderBy('Descripcion')->get()->map(function($item) {
+        $data['serviciosSis'] = ServicioSis::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdServicio' => $item->IdServicio,
                 'Descripcion' => $item->Descripcion,
@@ -207,67 +207,76 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    private function getMetaUpsForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsOptions']=Ups::displaySelect();
+    private function getMetaUpsForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions'] = Ups::displaySelect();
 
 
 
         return response()->json($meta);
     }
 
-    private function getMetaServicioForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
-        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
-        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
-        $meta['servicioMedicoOptions']=[['value'=>0,'text'=>'No Medico'],['value'=>1,'text'=>'Medico'] ];
-        $meta['catalogoServicioOptions']=CatalogoServicio::displaySelect();
+    private function getMetaServicioForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions'] = UpsDepartamentoHospital::displaySelect();
+        $meta['servicioCatalogoOptions'] = ServicioCatalogo::displaySelect();
+        $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
+        $meta['servicioMedicoOptions'] = [['value' => 0, 'text' => 'No Medico'], ['value' => 1, 'text' => 'Medico']];
+        $meta['catalogoServicioOptions'] = CatalogoServicio::displaySelect();
 
         return response()->json($meta);
     }
 
-    private function getMetaFiltroServicioForm($request){
-        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
+    private function getMetaFiltroServicioForm($request)
+    {
+        $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['servicioCatalogoOptions'] = ServicioCatalogo::displaySelect();
         return response()->json($meta);
     }
-    private function getMetaPuntoCargaForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
-        $meta['servicioOptions']=Consultorio::displaySelectPc();
+    private function getMetaPuntoCargaForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions'] = UpsDepartamentoHospital::displaySelect();
+        $meta['servicioOptions'] = Consultorio::displaySelectPc();
 
         return response()->json($meta);
     }
-    private function getMetaPuntoCargaList($request){
-        $meta['upsOptions']=Ups::displaySelect();
-        $meta['servicioOptions']=Consultorio::displaySelect();
+    private function getMetaPuntoCargaList($request)
+    {
+        $meta['upsOptions'] = Ups::displaySelect();
+        $meta['servicioOptions'] = Consultorio::displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaTipoFinanciamientoForm($request){
+    private function getMetaTipoFinanciamientoForm($request)
+    {
         $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
         $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
         $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
-        $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
+        $meta['tipoComprobante'] = TipoComprobante::whereIn('IdTipoComprobante', ['2', '4'])->displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaTipoFinanciamientoList($request){
+    private function getMetaTipoFinanciamientoList($request)
+    {
         $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
         $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
 
         return response()->json($meta);
     }
-    private function getMetaFuenteFinanciamientoForm($request){
+    private function getMetaFuenteFinanciamientoForm($request)
+    {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
         $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaFuenteFinanciamientoList($request){
+    private function getMetaFuenteFinanciamientoList($request)
+    {
         $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
         $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
 
@@ -313,7 +322,7 @@ class CommonController extends Controller
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
-        
+
         return response()->json($meta);
     }
 
@@ -448,6 +457,10 @@ class CommonController extends Controller
         });
         isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroDocumento', $request->doc);
+        });
+        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
+            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
+            $q->whereRaw("$condition like '%$request->apellidos%'");
         });
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
@@ -681,7 +694,7 @@ class CommonController extends Controller
 
     public function getMetaConsultaFiliacionSis(Request $request)
     {
-        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function($item) {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
             return [
                 'value' => $item->CodigoSIS,
                 'text' => $item->Descripcion
@@ -818,8 +831,8 @@ class CommonController extends Controller
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
         isset($request->IdEstado) && $query->where('idEstado', $request->IdEstado);
         isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
-        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga','!=', 5);
-        isset($request->PuntosCarga) && $query->whereIn('IdPuntoCarga',$request->PuntosCarga);
+        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', '!=', 5);
+        isset($request->PuntosCarga) && $query->whereIn('IdPuntoCarga', $request->PuntosCarga);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
         isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
         isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
@@ -834,5 +847,12 @@ class CommonController extends Controller
         });
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
+    }
+
+    private function getAtencionFilesMetaCRUD(){
+        $meta['Grupos'] = \Modules\Common\Models\GrupoFile::DisplaySelect();
+        $meta['PuntosCarga'] = \App\SIGH\Models\Facturacion\PuntoCarga::DisplaySelect();
+
+        return response()->json($meta);
     }
 }

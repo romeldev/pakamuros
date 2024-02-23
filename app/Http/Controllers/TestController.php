@@ -11,6 +11,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
@@ -22,11 +23,34 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $referencia = Referencia::find(14);
+        $fua = Fua::where('IdAtencion', '678002')->first();
+        dd($fua->getTrama('24', '02'));
 
 
-        return response()->json($referencia->trama);
 
+    }
+
+
+    public function fillFuas()
+    {
+        //memoria ilimitada
+        ini_set('memory_limit', '-1');
+        DB::connection('sispro')->beginTransaction();
+        try {
+            $fuas = Fua::whereNull('AfiliacionCodigo')->get();
+            foreach($fuas as $fua){
+                $fua->AfiliacionCodigo = $fua->Atencion->DatosAdicionales->sisFiliacion->Codigo;
+                $fua->AfiliacionNroIntegrante = $fua->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroIntegrante;
+                $fua->AfiliacionIdPlan = $fua->Atencion->DatosAdicionales->sisFiliacion->IdPlan;
+                $fua->IdDistritoDomicilio = $fua->Atencion->DatosAdicionales->sisFiliacion->IdDistritoDomicilio;
+                $fua->save();
+            }
+            dd('migrado!');
+            DB::connection('sispro')->commit();
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function migrarUps()
@@ -74,7 +98,6 @@ class TestController extends Controller
                 $nombre = trim($descripcionParts[3]);
             }
 
-
             Ups::updateOrCreate(
                 [ 'Codigo' => $codigo ],
                 [
@@ -108,7 +131,5 @@ class TestController extends Controller
             $atencion->save();
         }
         dd('Atenciones homologadas', $data->count());
-
-       
     }
 }

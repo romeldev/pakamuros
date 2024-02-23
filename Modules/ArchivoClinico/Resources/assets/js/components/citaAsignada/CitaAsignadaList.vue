@@ -82,6 +82,27 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" :filters="form" sortBy="fecha_cita"
                 sort-desc>
+
+                <template slot="ubicacion" slot-scope="{ item }">
+                    {{ item.ubicacion | capitalize}}
+                </template>
+
+                <template slot="servicio" slot-scope="{ item }">
+                    {{ item.servicio | capitalize}}
+                </template>
+
+                <template slot="paciente" slot-scope="{ item }">
+                    {{ item.paciente | capitalize}}
+                </template>
+
+                <template slot="fecha_cita" slot-scope="{ item }">
+                    {{ $moment(item.fecha_cita, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template slot="updated_at" slot-scope="{ item }">
+                    {{ $moment(item.updated_at).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
                 <template #estado_busqueda="{ item }">
                     <v-chip x-small :color="item.estado_color">{{ item.estado_busqueda }}</v-chip>
                 </template>
@@ -139,17 +160,17 @@ export default {
             turno: null,
         }),
         headers: [
-            { text: 'Ubicacion', value: 'ubicacion', 'sortable': true },
-            { text: 'N°Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
-            { text: 'H.C', value: 'hc', 'sortable': true },
-            { text: 'Digito', value: 'digito_hc', 'sortable': true },
+            { text: 'Ubicación', value: 'ubicacion', 'sortable': true },
+            { text: 'N° Cuenta', value: 'atencion_cuenta_id', 'sortable': true },
+            { text: 'N° Archivo', value: 'hc', 'sortable': true },
+            { text: 'Dígito', value: 'digito_hc', 'sortable': true },
             { text: 'Servicio', value: 'servicio', 'sortable': true },
             { text: 'Paciente', value: 'paciente', 'sortable': true },
             { text: 'Archivador', value: 'empleado', 'sortable': true },
-            { text: 'F.Cita', value: 'fecha_cita', 'sortable': true },
+            { text: 'Fecha Cita', value: 'fecha_cita', 'sortable': true },
             { text: 'Obs.', value: 'motivoHcNoUbicada', 'sortable': true },
             { text: 'Estado', value: 'estado_busqueda', 'sortable': true },
-            { text: 'F.Actualización', value: 'updated_at' },
+            { text: 'Fecha Actualización', value: 'updated_at' },
             { text: 'Acciones', value: 'actions', sortable: false },
         ],
     }),

@@ -1,5 +1,5 @@
 <template>
-    <v-card outlined>
+    <v-card outlined class="mx-1">
         <v-card-title>
             <v-row>
                 <v-col cols="12" class="d-flex">
@@ -15,6 +15,11 @@
         <v-card-text class="px-0 py-0">
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
+
+                <template v-slot:[`item.NombreUps`]="{ item }">
+                    {{ item.NombreUps | capitalize }}
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">

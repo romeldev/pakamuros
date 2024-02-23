@@ -52,7 +52,7 @@
                 <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
-                        placeholder="Buscar filtro"
+                        placeholder="Buscar Filtro"
                         v-model="form.BuscarTexto"
                         hide-details="auto"
                         :error="form.errors.has('BuscarTexto')"
@@ -89,6 +89,17 @@
             >
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+                <template v-slot:[`item.Paciente`]="{ item }" >
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.ServicioIngreso`]="{ item }" >
+                    {{ item.ServicioIngreso | capitalize }}
+                </template>
+
+                <template v-slot:[`item.MedicoIngreso`]="{ item }" >
+                    {{ item.MedicoIngreso | capitalize }}
                 </template>
 
                 <template v-slot:[`item.EstadoCuenta`]="{ item }" >
@@ -176,24 +187,24 @@ export default {
             }),
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia', value: 'NroDocumento' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
 
             headers: [
                 // { text: 'ID', value: 'IdAtencion' },
-                { text: 'Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-                { text: 'N° Historia', value: 'NroDocumento' },
+                { text: 'N° Historia Clínica', value: 'NroDocumento' },
                 // { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'A.Estado', value: 'Estado', align: 'center' },
-                { text: 'Plan', value: 'Plan' },
+                { text: 'Estado Atención', value: 'Estado', align: 'center' },
+                { text: 'Tipo Financiamiento', value: 'Plan' },
                 { text: 'Servicio', value: 'ServicioIngreso' },
-                { text: 'Medico', value: 'MedicoIngreso' },
+                { text: 'Médico', value: 'MedicoIngreso' },
                 { text: 'Atendido', value: 'TieneAlta', align: 'center' },
                 { text: 'Triaje', value: 'FechaTriaje', align: 'center' },
                 { text: '', value: 'actions', align: 'center' },

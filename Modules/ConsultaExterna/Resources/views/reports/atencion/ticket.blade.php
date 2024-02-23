@@ -1,60 +1,34 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Ticket</title>
-    <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
-</head>
-<body>
-    @php
-        $cita = $atencion->Cita;
-        $cupo = str_pad($cita->Cupo, 2, '0', STR_PAD_LEFT);
+@extends('layouts.ticket.ticket')
+@php
+    $cita = $atencion->Cita;
+    $cupo = str_pad($cita->Cupo, 2, '0', STR_PAD_LEFT);
+    $cuenta = $atencion->Cuenta;
 
-        $usuarioCita = $atencion->Cuenta->UsuarioCrea;
-    @endphp
+@endphp
+@section('documento','TICKET DE CITA')
+@if ($cita->EsCitaAdicional===true)
+    @section('adicional','(Adicional)')
+@endif 
+@section('cupo', $cupo)
 
-    <div>
-        @include('consultaexterna::reports.atencion.encabezado')
-    </div>
-    <hr class="line">
+@if ($ordenPago)
+    <span>N° Ord.Pago: {{$ordenPago->idOrdenPago}}</span>
+@endif
+@section('fecha',$cita->FechaInicio->format('d/m/Y'))
+@section('hora',$cita->FechaInicio->format('h:i A'))
+@section('consultorio',ucwords(strtolower($atencion->ServicioIngreso->Nombre)))
+@section('medico',ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres,MB_CASE_LOWER, "UTF-8")))
+@section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres,MB_CASE_LOWER, "UTF-8")))
+@section('edad', $atencion->EdadText)
+@section('historia',$atencion->Paciente->NumeroHistoria)
+@section('cuenta',$atencion->IdCuenta)
+@section('archivo',$atencion->Paciente->NumeroArchivo)
+@section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
 
-    <div class="text-center text-bold" style="font-size: 22px;">TICKET DE CITA</div>  
-    @if ($cita->EsCitaAdicional===true)
-    <div class="text-center text-bold" style="font-size: 18px;">(Adicional)</div>
-    <br>
-    @endif    
-    <div class="text-bold" style="font-size: 20px;">
-        Cupo: {{ $cupo }}
+@section('creadoPor',ucwords(mb_convert_case($cuenta->UsuarioCrea->Nombres.' '.$cuenta->UsuarioCrea->ApellidoPaterno,MB_CASE_LOWER, "UTF-8")))
+@section('fechaCrea',$cuenta->FechaCreacion->format('d/m/Y h:i A'))
 
-        @if ($ordenPago)
-            <span style="margin-left: 20px;">N° Ord.Pago: {{$ordenPago->idOrdenPago}}</span>
-        @endif
-    </div>
-    <div class="text-bold" style="font-size: 22px;">Fecha: {{ $cita->FechaInicio->format('d/m/Y h:i A') }}</div>
-    <div>Consultorio: {{ $atencion->ServicioIngreso->Nombre }}</div>
-    <div>Médico: {{ $atencion->MedicoIngreso->Empleado->ApellidosNombres }}</div>
-    <hr class="line">
+@if ($atencion->ServicioIngreso->Triaje===true)
+    @section('mensaje',$mensajeTriaje)
+@endif
 
-    <div>N° Historia: {{ $atencion->Paciente->NumeroHistoria }}</div>
-    <div class="text-bold" >N° Archivo: {{ $atencion->Paciente->NumeroArchivo }}</div>
-    <div>N° Cuenta: {{ $atencion->IdCuenta }}</div>
-    @if ($ordenPago)
-        <div>N° Orden Pago: {{ $ordenPago->idOrdenPago }}</div>
-    @endif
-    <div>Paciente: {{ $atencion->Paciente->ApellidosNombres }}</div>
-    <div>Plan: {{ $atencion->TipoFinanciamiento->Descripcion }}</div>
-    <div>Interconsulta: SI( ) <span style="margin-left: 100px;">NO ( )</span></div>
-
-    <hr class="line">
-
-    <div>Usuario Cita: {{ $usuarioCita->Usuario }}</div>
-    <div>Usuario Impresión: {{ $usuarioImprime }}</div>
-
-    @if ($atencion->ServicioIngreso->Triaje===true)
-        <div class="text-center text-bold" style="margin: 20px 0;">{{$mensajeTriaje}}</div>
-    @endif
-    <div class="text-italic">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
-</body>
-</html>

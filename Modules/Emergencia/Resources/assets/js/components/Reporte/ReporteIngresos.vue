@@ -34,6 +34,7 @@
                         single-line
                         hide-details
                         v-model="form.desdeFecha"
+                        @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
@@ -43,6 +44,7 @@
                         single-line
                         hide-details
                         v-model="form.hastaFecha"
+                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
             </v-row>
@@ -60,6 +62,26 @@
 
                 <template v-slot:[`item.FechaCreacion`]="{ item }" >
                     {{ item.FechaCreacion | moment('YYYY/MM/DD HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.TipoAtencion`]="{ item }" >
+                    {{ item.TipoAtencion | capitalize }}
+                </template>
+
+                <template v-slot:[`item.Servicio`]="{ item }" >
+                    {{ item.Servicio | capitalize }}
+                </template>
+
+                <template v-slot:[`item.Paciente`]="{ item }" >
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.Medico`]="{ item }" >
+                    {{ item.Medico | capitalize }}
+                </template>
+
+                <template v-slot:[`item.Tecnico`]="{ item }" >
+                    {{ item.Tecnico | capitalize }}
                 </template>
              
                 <template v-slot:[`item.Diagnosticos`]="{ item }" >
@@ -87,13 +109,13 @@ export default {
             headers: [
                 { value: 'index', text: 'N°' },
                 { value: 'FechaCreacion', text: 'Fecha' },
-                { value: 'TipoAtencion', text: 'Tipo Atencion' },
+                { value: 'TipoAtencion', text: 'Tipo Atención' },
                 { value: 'Servicio', text: 'Servicio' },
-                { value: 'Historia', text: 'Historia' },
+                { value: 'Historia', text: 'N° Historia Clínica' },
                 { value: 'Paciente', text: 'Paciente' },
-                { value: 'Diagnosticos', text: 'Diagnosticos' },
-                { value: 'Medico', text: 'Medico' },
-                { value: 'Tecnico', text: 'Tecnico' },
+                { value: 'Diagnosticos', text: 'Diagnósticos' },
+                { value: 'Medico', text: 'Médico' },
+                { value: 'Tecnico', text: 'Técnico' },
                 { value: 'Filiacion', text: 'SIS' },
             ],
 

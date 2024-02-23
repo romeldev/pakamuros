@@ -2,27 +2,28 @@
     <v-card elevation="0" :max-width="maxWidth">
         <v-card-text>
             <v-row dense>
-                <v-col cols="6" md="3">
-                    <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
-                    </PacienteField>
+                <v-col cols="6" md="5">
+                    <v-row dense no-gutters>
+                        <v-col cols="3">
+                            <v-select :items="searchOpts" v-model="tipoFiltro" dense hide-details outlined single-line>
+                            </v-select>
+                        </v-col>
+                        <v-col cols="9">
+                            <v-text-field placeholder="Buscar filtro" v-mask="mask" hide-details="auto" dense outlined
+                                v-model="valorFiltro" @keydown.enter="getRecords()" @change="getRecords()" clearable>
+                            </v-text-field>
+                        </v-col>
+                    </v-row>
+                    <!-- <PacienteField v-model="form.hc" @keydown:enter="getRecords()" @change="getRecords()">
+                    </PacienteField> -->
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-text-field label="#DOC" v-mask="'############'" hide-details="auto" dense outlined v-model="form.doc"
-                        @keydown.enter="getRecords()" @change="getRecords()">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6" md="3">
-                    <v-text-field label="#CUENTA" v-mask="'############'" hide-details="auto" dense outlined
-                        v-model="form.IdCuentaAtencion" @keydown.enter="getRecords()" @change="getRecords()">
-                    </v-text-field>
-                </v-col>
-                <v-col cols="6" md="3">
-                    <v-autocomplete :items="medicos" label="MEDICO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="medicos" label="Médico" hide-details="auto" dense outlined
                         v-model="form.medicoId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6" md="3">
-                    <v-autocomplete :items="servicios" label="SERVICIO" hide-details="auto" dense outlined
+                    <v-autocomplete :items="servicios" label="Servicio" hide-details="auto" dense outlined
                         v-model="form.servicioId" @change="getRecords()">
                     </v-autocomplete>
                 </v-col>
@@ -32,18 +33,31 @@
                         <template #FechaHoraIngreso="{ item }">
                             {{ $moment(item.FechaHoraIngreso).format('DD/MM/YYYY HH:mm') }}
                         </template>
+
                         <template #EstadoCuenta="{ item }">
                             <v-chip :color="item.EstadoCuentaColor" label outlined small>{{ item.EstadoCuenta }}</v-chip>
                         </template>
+
                         <template #Paciente="{ item }">
-                            {{ item.Paciente?.ApellidosNombres }}
+                            {{ item.Paciente?.ApellidosNombres | capitalize }}
                         </template>
+
+                        <template slot="ServicioIngreso" slot-scope="{ item }">
+                            {{ item.ServicioIngreso | capitalize}}
+                        </template>
+
+                        <template slot="MedicoIngreso" slot-scope="{ item }">
+                            {{ item.MedicoIngreso | capitalize}}
+                        </template>
+
                         <template #NroHistoriaClinica="{ item }">
                             {{ item.Paciente?.NroHistoriaClinica }}
                         </template>
+
                         <template #NroDocumento="{ item }">
                             {{ item.Paciente?.NroDocumento }}
                         </template>
+                        
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary"
                                 :disabled="disableSelectFunction ? disableSelectFunction(item) : false">
@@ -54,7 +68,7 @@
                 </v-col>
             </v-row>
             <v-fab-transition>
-                <v-btn color="error" fab small dark top right absolute tabindex="-1"
+                <v-btn color="error" fab small top right absolute tabindex="-1"
                     style="margin-top: 20px; margin-right: -10px" @click="closeEvent()">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
@@ -75,9 +89,12 @@ export default {
     },
     data: () => ({
         loading: false,
+        tipoFiltro: 'doc',
+        valorFiltro: null,
         form: new Form({
             hc: null,
             doc: null,
+            apellidos: null,
             service: "getAtencionesV2",
             hideFutures: true,
             medicoId: null,
@@ -86,27 +103,61 @@ export default {
         }),
         headers: [
             {
-                text: "#Cuenta",
+                text: "N° Cuenta",
                 align: "start",
                 sortable: false,
                 value: "IdCuentaAtencion",
             },
-            { text: "F.Ingreso", value: "FechaHoraIngreso" },
-            { text: "F.F", value: "FuenteFinanciamiento" },
+            { text: "Fecha Ingreso", value: "FechaHoraIngreso" },
+            { text: "Tipo Financiamiento", value: "FuenteFinanciamiento" },
             { text: "Estado", value: "EstadoCuenta" },
             { text: "Servicio", value: "ServicioIngreso" },
-            { text: "Medico", value: "MedicoIngreso" },
+            { text: "Médico", value: "MedicoIngreso" },
             { text: "Paciente", value: "Paciente" },
-            { text: "#HC", value: "NroHistoriaClinica" },
+            { text: "#Archivo", value: "NroHistoriaClinica" },
             { text: "#DOC", value: "NroDocumento" },
             { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
+        searchOpts: [
+            { text: "N°Historia/DOC", value: "doc" },
+            { text: "N°Archivo", value: "hc" },
+            { text: "Cuenta", value: "cuenta" },
+            { text: "Apellidos", value: "apellidos" },
+        ]
     }),
     computed: {
         ...mapState({
             "medicos": state => state.repo.maestras.medicos,
             "servicios": state => state.repo.maestras.servicios,
-        })
+        }),
+        mask() {
+            return this.tipoFiltro == 'apellidos' ? null : '############';
+        }
+    },
+    watch: {
+        tipoFiltro(val) {
+            this.valorFiltro = null;
+        },
+        valorFiltro(val) {
+            this.form.hc = null;
+            this.form.doc = null;
+            this.form.IdCuentaAtencion = null;
+            this.form.apellidos = null;
+            switch (this.tipoFiltro) {
+                case "doc":
+                    this.form.doc = val;
+                    break;
+                case "hc":
+                    this.form.hc = val;
+                    break;
+                case "cuenta":
+                    this.form.IdCuentaAtencion = val;
+                    break;
+                case "apellidos":
+                    this.form.apellidos = val;
+                    break;
+            }
+        }
     },
     methods: {
         closeEvent() {
@@ -117,6 +168,8 @@ export default {
             this.form.reset();
             this.form.clear();
             this.$refs.dataTable.clear();
+            this.tipoFiltro = 'doc';
+            this.valorFiltro = null;
         },
         selected(data) {
             if (this.disableSelectFunction && this.disableSelectFunction(data)) return;
