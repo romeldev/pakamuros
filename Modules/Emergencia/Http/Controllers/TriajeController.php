@@ -134,7 +134,7 @@ class TriajeController extends Controller
 
     public function generarConMpdf($view, $triaje)
     {
-        $pdf = \MPDF::loadView('emergencia::reports.triaje.ficha_ticket2', compact('triaje') );
+        $pdf = \MPDF::loadView('emergencia::reports.triaje.ficha_ticket', compact('triaje') );
         // $x = $pdf->output('document.pdf');
         $pdf->stream('document.pdf');
     }

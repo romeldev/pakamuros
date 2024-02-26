@@ -55,14 +55,14 @@
                         <template v-if="form.period === 'date' || form.period === 'between_dates'">
                             <div class="col-md-4 col-lg-2">
                                 <v-text-field v-model="form.date_start" type="date" @change="changeDisabledDates"
-                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha del" hide-details dense
+                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
                                     outlined></v-text-field>
                             </div>
                         </template>
                         <template v-if="form.period === 'between_dates'">
                             <div class="col-md-4 col-lg-2">
                                 <v-text-field v-model="form.date_end" type="date" :picker-options="pickerOptionsDates"
-                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha al" hide-details dense
+                                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
                                     outlined></v-text-field>
                             </div>
                         </template>

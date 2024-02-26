@@ -24,6 +24,22 @@
         </v-card-title>
         <v-card-text>
             <c-simple-data-table :apiResource="apiResource" :headers="headers" :filters="filters" ref="seleccionfiltersref">
+                <template slot="RazonSocial" slot-scope="{ item }">
+                    {{ item.RazonSocial | capitalize}}
+                </template>
+
+                <template slot="FechaCobranza" slot-scope="{ item }">
+                    {{ $moment(item.FechaCobranza).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize}}
+                </template>
+
+                <template slot="Caja" slot-scope="{ item }">
+                    {{ item.Caja | capitalize}}
+                </template>
+
             </c-simple-data-table>
         </v-card-text>
         <CModalPaciente ref="mdlPacienteRef" @selected="handlePaciente"></CModalPaciente>
@@ -54,13 +70,13 @@ export default {
     created() {
         this.headers = [
             {
-                text: "CodigoCPT",
+                text: "Código CPT",
                 align: "start",
                 sortable: false,
                 value: "CodigoCPT",
             },
             {
-                text: "Codigo",
+                text: "Código",
                 align: "start",
                 sortable: false,
                 value: "Codigo",
@@ -90,19 +106,19 @@ export default {
                 value: "NroDocumento",
             },
             {
-                text: "RazonSocial",
+                text: "Razón Social",
                 align: "start",
                 sortable: false,
                 value: "RazonSocial",
             },
             {
-                text: "N°DocIden",
+                text: "N° DocIden",
                 align: "start",
                 sortable: false,
                 value: "RUC",
             },
             {
-                text: "FechaCobranza",
+                text: "Fecha Cobranza",
                 align: "start",
                 sortable: false,
                 value: "FechaCobranza",

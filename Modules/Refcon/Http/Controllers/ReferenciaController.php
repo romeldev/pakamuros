@@ -19,7 +19,7 @@ use Modules\Refcon\Models\Referencia;
 class ReferenciaController extends Controller
 {
     public function index(Request $request)
-    {
+    {   
         $data = Referencia::query()
             ->with([
                 'Atencion.Cuenta',

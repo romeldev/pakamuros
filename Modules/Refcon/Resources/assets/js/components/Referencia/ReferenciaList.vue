@@ -162,9 +162,9 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdReferencia' },
-                { text: 'Cuenta', value: 'IdCuenta' },
+                { text: 'N° Cuenta', value: 'IdCuenta' },
                 { text: 'Fecha', value: 'FechaHora' },
-                { text: 'Historia', value: 'NroHistoria' },
+                { text: 'N° Historia Clínica', value: 'NroHistoria' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'E.Origen', value: 'EstabOrigen' },
                 { text: 'E.Destino', value: 'EstabDestino' },

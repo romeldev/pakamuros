@@ -31,15 +31,15 @@
                             clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field v-model="filters.numero" label="N°Comprobante" hide-details outlined dense clearable />
+                        <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field label="N° HC" hide-details outlined dense v-model="filters.hc"
+                        <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista" v-on:keyup.enter="buscarPaciente" />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field v-model="filters.RUC" label="N°Doc.Identidad" hide-details outlined dense clearable />
+                        <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
@@ -54,7 +54,7 @@
                             dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
-                        <v-text-field v-model="filters.razon" label="Raz.Social" hide-details outlined dense clearable />
+                        <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense clearable />
                     </div>
                     <div class="col-md-2 col-lg-2">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details outlined
@@ -66,6 +66,39 @@
         <v-card-text class="py-1">
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
+
+                <template slot="RazonSocial" slot-scope="{ item }">
+                    {{ item.RazonSocial | capitalize}}
+                </template>
+
+                <template slot="razon_social_receptor" slot-scope="{ item }">
+                    {{ item.razon_social_receptor | capitalize}}
+                </template>
+
+                <template slot="cajaTurno_text" slot-scope="{ item }">
+                    {{ item.cajaTurno_text | capitalize}}
+                </template>
+
+                <template slot="caja_text" slot-scope="{ item }">
+                    {{ item.caja_text | capitalize}}
+                </template>
+
+                <template slot="cajero_text" slot-scope="{ item }">
+                    {{ item.cajero_text | capitalize}}
+                </template>
+
+                <template slot="paciente_text" slot-scope="{ item }">
+                    {{ item.paciente_text | capitalize}}
+                </template>
+
+                <template slot="farmacia_text" slot-scope="{ item }">
+                    {{ item.farmacia_text | capitalize}}
+                </template>
+
+                <template slot="FechaCobranza" slot-scope="{ item }">
+                    {{ $moment(item.FechaCobranza, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm')}}
+                </template>
+
                 <template slot="estadoComprobante_text" slot-scope="{ item }">
                     <v-chip :color="estadoColor(item)" x-small>{{
                         item.estadoComprobante_text
@@ -150,19 +183,19 @@ export default {
     created() {
         this.fetchApertura();
         this.headers = [
-            { text: "N°Serie", value: "NroSerie" },
-            { text: "N°Doc", value: "NroDocumento" },
+            { text: "N° Serie", value: "NroSerie" },
+            { text: "N° Documento", value: "NroDocumento" },
             { text: "Total", value: "Total" },
             { text: "Paciente", value: "RazonSocial" },
-            { text: "Raz.Social", value: "razon_social_receptor" },
+            { text: "Razón Social", value: "razon_social_receptor" },
             { text: "Turno", value: "cajaTurno_text" },
             { text: "Caja", value: "caja_text" },
             { text: "Cajero", value: "cajero_text" },
-            { text: "Form.Pago", value: "formaPago_text" },
+            { text: "Forma Pago", value: "formaPago_text" },
             { text: "Paciente", value: "paciente_text" },
-            { text: "H.C.", value: "NroHistoriaClinica" },
-            { text: "N°Cuenta", value: "IdCuentaAtencion" },
-            { text: "F.Emision", value: "FechaCobranza" },
+            { text: "N° Archivo", value: "NroHistoriaClinica" },
+            { text: "N° Cuenta", value: "IdCuentaAtencion" },
+            { text: "Fecha Emisión", value: "FechaCobranza" },
             { text: "Estado", value: "estadoComprobante_text" },
             { text: "Tipo", value: "tipoOrden_text" },
             { text: "Farmacia", value: "farmacia_text" },

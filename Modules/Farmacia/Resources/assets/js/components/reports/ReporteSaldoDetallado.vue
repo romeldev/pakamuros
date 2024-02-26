@@ -23,6 +23,7 @@
                         v-model="form.almacenId"
                         label="Almacen"
                         :items="meta.almacenOptions"
+                        @change="getData()"
                 ></v-autocomplete>
             </v-col>
             <v-col class="col-md-5 col-lg-4">
@@ -34,6 +35,7 @@
                             :items="productos"
                             hide-details="auto"
                             @keyup="buscarProducto($event)"
+                            @change="getData()"
                             class="input-prepend"
                             prepend-inner-icon="mdi-table-search"
                         >
@@ -61,8 +63,6 @@
                         >
                 </v-text-field>
             </v-col>
-            
-            
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">

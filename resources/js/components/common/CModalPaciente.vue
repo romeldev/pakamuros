@@ -10,7 +10,7 @@
               <v-select
                 dense
                 filled
-                label="Tip. Busq. Paciente"
+                label="Tipo Busqueda Paciente"
                 v-model="tipBusSelecPac"
                 :items="tiposBusquedasPac"
                 item-value="id"
@@ -50,6 +50,9 @@
             disable-pagination
             :hide-default-footer="true"
           >
+            <template v-slot:[`item.ApellidosNombres`]="{ item }">
+              {{ item.ApellidosNombres | capitalize}}
+            </template>
             <template v-slot:item.actions="{ item }">
               <v-btn
                 color="primary"
@@ -119,8 +122,8 @@ export default {
   mounted() {
     // Combo
     this.tiposBusquedasPac = [
-      { id: "NroHistoriaClinica", nombre: "Historia Clínica" },
-      { id: "NroDocumento", nombre: "N° Documento" },
+      { id: "NroHistoriaClinica", nombre: "N° Archivo" },
+      { id: "NroDocumento", nombre: "N° Historia Clínica" },
       { id: "ApeNom", nombre: "Apellidos y nombres" },
       { id: "IdPaciente", nombre: "ID de Paciente" },
     ];
@@ -137,8 +140,8 @@ export default {
         value: "IdPaciente",
       },
       { text: "Apellidos y Nombres", value: "ApellidosNombres" },
-      { text: "N° Documento", value: "NroDocumento" },
-      { text: "N° Historia", value: "NroHistoriaClinica" },
+      { text: "N° Historia Clínica", value: "NroDocumento" },
+      { text: "N° Archivo", value: "NroHistoriaClinica" },
       { text: "", value: "actions", sortable: false, width: "5rem"},
     ];
 

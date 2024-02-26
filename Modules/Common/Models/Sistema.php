@@ -121,6 +121,12 @@ class Sistema extends ModelSIGH {
         $this->updateValue('REFCON.URL_INTEGRA', $request->UrlIntegra);
     }
 
+    public function savePkCenter($request)
+    {
+        $this->updateValue('PKCENTER.URL', $request->Url);
+        $this->updateValue('PKCENTER.TOKEN', $request->Token);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -187,6 +193,14 @@ class Sistema extends ModelSIGH {
             'Username' => $this->getValue('REFCON.USERNAME'),
             'UrlInterop' => $this->getValue('REFCON.URL_INTEROP'),
             'UrlIntegra' => $this->getValue('REFCON.URL_INTEGRA'),
+        ];
+    }
+
+    public function getPkCenterAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('PKCENTER.URL'),
+            'Token' => $this->getValue('PKCENTER.TOKEN'),
         ];
     }
 

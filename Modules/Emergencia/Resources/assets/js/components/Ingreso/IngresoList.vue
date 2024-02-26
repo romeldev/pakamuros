@@ -33,7 +33,7 @@
                         <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
                                 type="search"
-                                label="Codigo Triaje"
+                                label="Código Triaje"
                                 v-model="form.IdTriaje"
                                 hide-details="auto"
                                 :error="form.errors.has('IdTriaje')"
@@ -135,15 +135,21 @@
                     <v-chip small outlined label color="info" title="copiar" @click="copyTriaje(item)">{{ item.IdTriaje }}</v-chip>
                 </template>
 
+                <template v-slot:[`item.ServicioTriaje`]="{item}">
+                    {{ item.ServicioTriaje | capitalize }}
+                </template>
 
                 <template v-slot:[`item.TriajeServicio`]="{ item }" >
 
                     <span v-if="item.TriajeTipoAtencion==3"
-                        v-html="item.TriajeTipoAtencionText"
+                        v-html="capitalize(item.TriajeTipoAtencionText)"
                     ></span>
                     <span v-else
-                        v-html="item.TriajeServicio"
+                        v-html="capitalize(item.TriajeServicio)"
                     ></span>
+                </template>
+                <template v-slot:[`item.ApellidosNombres`]="{item}">
+                    {{ item.ApellidosNombres | capitalize}}
                 </template>
 
                 <template v-slot:[`item.Servicio`]="{ item }" >
@@ -257,12 +263,12 @@ export default {
             headers: [
                 { text: 'ID', value: 'IdIngreso' },
                 { text: 'Fecha', value: 'FechaCreacion' },
-                { text: 'S.Triaje', value: 'ServicioTriaje' },
-                { text: 'S.Atencion', value: 'TriajeServicio' },
-                { text: 'Documento', value: 'NroDocumento' },
+                { text: 'Servicio Triaje', value: 'ServicioTriaje' },
+                { text: 'Servicio Atención', value: 'TriajeServicio' },
+                { text: 'N° Documento', value: 'NroDocumento' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
-                { text: 'Triaje', value: 'IdTriaje' },
-                { text: 'Cuenta', value: 'IdCuenta' },
+                { text: 'Código Triaje', value: 'IdTriaje' },
+                { text: 'N° Cuenta', value: 'IdCuenta' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -330,6 +336,10 @@ export default {
     },
 
     methods: {
+        capitalize(content) {
+            if (!content) return '';
+            return this.$options.filters.capitalize(content);
+        },
         copyTriaje(data) {
             const textToCopy = data.IdTriaje;
             const textarea = document.createElement('textarea');

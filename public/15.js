@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,e){"use strict";e.r(t);var o={components:{AdmisionForm:e("M2UX").a},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.ConsultaColegioMedico.open()}))}},i=e("KHd+"),s=Object(i.a)(o,(function(){var n=this,t=n._self._c;return t("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"400",flat:""}},[t("v-card-text",{staticClass:"text-center"},[t("v-btn",{staticClass:"info",on:{click:function(t){return n.$refs.ConsultaReferencia.open()}}},[n._v("Consultar Referencia")])],1),n._v(" "),t("ConsultaReferencia",{ref:"ConsultaReferencia"}),n._v(" "),t("ConsultaColegioMedico",{ref:"ConsultaColegioMedico"}),n._v(" "),t("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);t.default=s.exports}}]);
+>>>>>>> 7c59495593a75b394b19aafbe9314883f7e049af

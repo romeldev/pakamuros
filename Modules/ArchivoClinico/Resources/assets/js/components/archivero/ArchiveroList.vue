@@ -7,6 +7,18 @@
         </v-card-subtitle>
         <v-card-text>
             <CDataTable apiResource="/archivoclinico/archivero" ref="dataTable" :headers="headers" autoSearch>
+                <template slot="empleado" slot-scope="{ item }">
+                    {{ item.empleado | capitalize}}
+                </template>
+
+                <template slot="created_at" slot-scope="{ item }">
+                    {{ $moment(item.created_at).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template slot="updated_at" slot-scope="{ item }">
+                    {{ $moment(item.updated_at).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
                 <template #actions="{ item }">
                     <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions>
                 </template>
@@ -26,9 +38,9 @@ export default {
     data: () => ({
         headers: [
             { text: 'Usuario', value: 'empleado' },
-            { text: 'Digitos Asignados', value: 'digitos_asignados' },
-            { text: 'F.Creación', value: 'created_at', 'width': '15rem' },
-            { text: 'F.Actualización', value: 'updated_at', 'width': '15rem' },
+            { text: 'Dígitos Asignados', value: 'digitos_asignados' },
+            { text: 'Fecha Creación', value: 'created_at', 'width': '15rem' },
+            { text: 'Fecha Actualización', value: 'updated_at', 'width': '15rem' },
             { text: 'Acciones', value: 'actions', sortable: false, "width":"10rem" },
         ],
     }),
