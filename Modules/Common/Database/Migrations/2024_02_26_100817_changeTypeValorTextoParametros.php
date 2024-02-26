@@ -14,7 +14,7 @@ class ChangeTypeValorTextoParametros extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Parametros', function (Blueprint $table) {
-            $table->text('ValorTexto')->change();
+            $table->text('ValorTexto', null)->change();
         });
     }
 

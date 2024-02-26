@@ -4,6 +4,7 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Services\ConsultaReniec;
 use App\Services\ConsultaSis;
+use App\Services\PkCenter;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
@@ -11,6 +12,7 @@ use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Common\Http\Requests\Search\ColegioMedicoRequest;
 use Modules\Common\Http\Requests\Search\ConsultaReniecRequest;
 use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
 use Modules\Common\Http\Resources\Search\CentroPobladoResource;
@@ -210,5 +212,20 @@ class SearchController extends Controller
 
         $paciente = Paciente::fillFromReniec($data['data']);
         return new ConsultaPacienteReniecResource($paciente);
+    }
+
+    public function colegioMedico(ColegioMedicoRequest $request)
+    {
+        $pkCenter = new PkCenter();
+
+        $data = $pkCenter->consultaColegioMedico(
+            $request->TipoConsulta,
+            $request->NroColegiatura,
+            $request->ApellidoPaterno,
+            $request->ApellidoMaterno,
+            $request->Nombres
+        );
+
+        return response()->json($data);
     }
 }

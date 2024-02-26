@@ -6,7 +6,7 @@
         width="500"
     >
         <v-card >
-            <v-card-title style="background: #339DBF;">
+            <v-card-title style="background: #D39806;">
                 <!-- <v-icon v-if="icon" left>{{ icon }}</v-icon> -->
                 
                 <span class="white--text">{{ title }}</span>
@@ -21,50 +21,59 @@
                     <!-- TipoConsulta -->
                     <v-col cols="12">
                         <v-select dense outlined
-                            :items="meta.tiposConsulta"
+                            :items="tiposConsulta"
                             label="Tipo Consulta"
                             v-model="form.TipoConsulta"
                             hide-details="auto"
                             :error="form.errors.has('TipoConsulta')"
                             :error-messages="form.errors.get('TipoConsulta')"
+                            @change="changeTipoConsulta"
+                            disabled
                         ></v-select>
                     </v-col>
-                    <!-- CodigoEstab -->
-                    <v-col cols="12" sm="4">
+                    <!-- NroColegiatura -->
+                    <v-col cols="12" v-if="form.TipoConsulta=='NroColegiatura'">
                         <v-text-field dense outlined
-                            :items="meta.CodigoEstab"
-                            label="Codigo EESS"
-                            v-model="form.CodigoEstab"
+                            label="N° Colegiatura"
+                            v-model="form.NroColegiatura"
                             hide-details="auto"
-                            :error="form.errors.has('CodigoEstab')"
-                            :error-messages="form.errors.get('CodigoEstab')"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- IdTipoDocumento -->
-                    <v-col cols="12" sm="4">
-                        <v-select dense outlined
-                            :items="meta.tiposDocumento"
-                            label="Tipo.Doc."
-                            v-model="form.IdTipoDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('IdTipoDocumento')"
-                            :error-messages="form.errors.get('IdTipoDocumento')"
-                        ></v-select>
-                    </v-col>
-                    <!-- NumeroDocumento -->
-                    <v-col cols="12" sm="4">
-                        <v-text-field dense outlined
-                            :items="meta.tiposConsulta"
-                            label="N° Documento"
-                            v-model="form.NumeroDocumento"
-                            hide-details="auto"
-                            :error="form.errors.has('NumeroDocumento')"
-                            :error-messages="form.errors.get('NumeroDocumento')"
+                            :error="form.errors.has('NroColegiatura')"
+                            :error-messages="form.errors.get('NroColegiatura')"
                             autofocus
-                            @keyup.enter="getData()"
-                            :readonly="blockNumeroDocumento"
                         ></v-text-field>
                     </v-col>
+                    <!-- ApellidoPaterno -->
+                    <v-col cols="12" sm="4" v-if="form.TipoConsulta=='ApellidosNombres'">
+                        <v-text-field dense outlined
+                            label="A.Paterno"
+                            v-model="form.ApellidoPaterno"
+                            hide-details="auto"
+                            :error="form.errors.has('ApellidoPaterno')"
+                            :error-messages="form.errors.get('ApellidoPaterno')"
+                            autofocus
+                        ></v-text-field>
+                    </v-col>
+                    <!-- ApellidoMaterno -->
+                    <v-col cols="12" sm="4" v-if="form.TipoConsulta=='ApellidosNombres'">
+                        <v-text-field dense outlined
+                            label="A.Materno"
+                            v-model="form.ApellidoMaterno"
+                            hide-details="auto"
+                            :error="form.errors.has('ApellidoMaterno')"
+                            :error-messages="form.errors.get('ApellidoMaterno')"
+                        ></v-text-field>
+                    </v-col>
+                    <!-- Nombres -->
+                    <v-col cols="12" sm="4" v-if="form.TipoConsulta=='ApellidosNombres'">
+                        <v-text-field dense outlined
+                            label="Nombres"
+                            v-model="form.Nombres"
+                            hide-details="auto"
+                            :error="form.errors.has('Nombres')"
+                            :error-messages="form.errors.get('Nombres')"
+                        ></v-text-field>
+                    </v-col>
+
                     <!-- CodigoEstab -->
                     <v-col cols="12" class="text-right py-0">
                         <v-btn color="#339DBF" dark @click="getData()" :loading="loading" small>
@@ -73,39 +82,62 @@
                         </v-btn>
                     </v-col>
                     <v-col cols="12">
-                        <v-card outlined v-for="(referencia, key) in referencias" :key="key" class="mt-2">
-                            <v-card-subtitle class="d-flex py-2">
-                                <v-icon left>mdi-pound-box</v-icon>
-                                <span class="font-weight-bold">{{ referencia.NumeroReferencia }}</span>
-                                <v-chip x-small class="ml-3 mt-1" :color="referencia.Estado?.Color || ''" dark>
-                                    {{ referencia.Estado?.Descripcion || referencia.DescEstado }}
-                                </v-chip>
-                                <v-spacer></v-spacer>
 
-                                <span>
-                                    <v-icon small>mdi-calendar</v-icon>
-                                    <span>{{ $moment(referencia.FechaEnvio).format('DD/MM/YYYY') }}</span>
-                                </span>
-                            </v-card-subtitle>
-                            <v-card-text>
-                                <div>Estab. Origen: {{ `${referencia.DescEstabOrigen} (${referencia.CodigoEstabOrigen})` }}</div>
-                                <div>Servicio Origen: {{ `${referencia.DescUpsOrigen} (${referencia.UpsOrigen})` }}</div>
-                                <div>Servicio Destino: {{ `${referencia.DescUpsDestino} (${referencia.UpsDestino})` }}</div>
-                                <div v-if="referencia.CodigoEspecialidad">
-                                    Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}
-                                </div>
-                                <div class="d-flex">
-                                    Documento: {{ `${referencia.IdTipoDocumento} - ${referencia.NumeroDocumento}` }}
-                                    <v-spacer></v-spacer>
+                        <v-card v-for="(item, key) in items" :key="key" outlined>
 
-                                    <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
-                                        :disabled="!canSelectEstado(referencia)"
+                            <v-row>
+                                <v-col cols="12" sm="8">
+                                    <v-card-text>
+                                        <span class="font-weight-bold">
+                                            {{  fullname(item) }}
+                                        </span>
+                                        <br>
+
+                                        <span class="text-caption">
+                                            {{ item.detalle.consejo_regional }} 
+                                        </span>
+                                        <br>
+                                      
+                                        <span>
+                                            Condición: {{ item.detalle.condicion }}
+                                        </span>
+                                        <br>
+
+                                        <span>
+                                            Colegiatura: {{ item.detalle.cmp }}
+                                            <v-btn small icon @click="selectMedico(item)" class="ml-2">
+                                                <v-icon>mdi-cursor-pointer</v-icon>
+                                            </v-btn>
+                                        </span>
+                                        <br>
+
+                                    </v-card-text>
+                                </v-col>
+                                <v-col cols="12" sm="4">
+                                    <v-card class="my-2 mx-auto" width="90px">
+                                        <img :src="`https://200.48.13.39/conoce_a_tu_medico/${item.detalle.foto}`" alt="" width="100%">
+                                    </v-card>
+                                </v-col>
+
+                                <v-col cols="12" class="pt-0">
+                                    <v-data-table dense
+                                        :headers="headers"
+                                        :items="item.detalle.especialidades"
+                                        :loading="loading"
+                                        disable-sort
+                                        disable-filtering
+                                        disable-pagination
+                                        hide-default-footer
+                                        mobile-breakpoint="0"
                                     >
-                                        <v-icon left>mdi-check</v-icon>
-                                        Seleccionar
-                                    </v-btn>
-                                </div>
-                            </v-card-text>
+                                        <template v-slot:[`item.actions`]="data" >
+                                            <v-btn icon @click="selectEspecialidad(item, data.item)" title="Seleccionar especialidad">
+                                                <v-icon>mdi-cursor-pointer</v-icon>
+                                            </v-btn>
+                                        </template>
+                                    </v-data-table>
+                                </v-col>
+                            </v-row>
                         </v-card>
                     </v-col>
 
@@ -133,32 +165,64 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'CONSULTA - COLEGIO MEDICO',
-            apiResource: '/refcon/referencias/consulta/referencia',
+            title: 'CONSULTA - COLEGIO MÉDICO',
+            apiResource: '/common/search/colegio-medico',
             apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
             loading: false,
             dialog: false,
             form: new Form({
                 TipoConsulta: 'NroColegiatura', // 'NroColegiatura', 'ApellidosNombres'
-                NroColegiatura: 'consultaReferenciaPaciente',
+                // NroColegiatura: '070962',
+                NroColegiatura: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
                 Nombres: null,
             }),
+
+            tiposConsulta: [
+                { text: 'Nro. Colegiatura', value: 'NroColegiatura' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+            ],
+
+            items: null,
+
+            headers: [
+                { text: 'Registro', value: 'registro' },
+                { text: 'Tipo', value: 'tipo' },
+                { text: 'Codigo', value: 'codigo' },
+                { text: 'Fecha', value: 'fecha' },
+                { text: '', value: 'actions' },
+            ],
         }
     },
 
-
     methods: {
+        selectEspecialidad(colegiatura, especialidad) {
+            console.log(colegiatura, especialidad)
+        },
+
+        fullname(item) {
+            return [item.apellido_paterno, item.apellido_materno, item.nombres].join(' ')
+        },
+
+        changeTipoConsulta() {
+            if(this.form.TipoConsulta=='NroColegiatura'){
+                this.form.ApellidoPaterno = null
+                this.form.ApellidoMaterno = null
+                this.form.Nombres = null
+            }else {
+                this.form.NroColegiatura = null
+            }
+        },
 
         onSelect(referencia) {
             this.$emit('click:select', referencia)
-
             if(this.closeOnSelect) this.close()
         },
 
-      
         async open(payload=null) {
+            this.form.clear()
+            this.form.reset()
             this.dialog = true
         },
 
@@ -166,22 +230,20 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
-            this.blockNumeroDocumento = false
-            this.referencias = []
         },
 
         async getData() {
             try {
                 this.loading = true
-                this.referencias = []
+                this.items = []
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await this.form.get(this.apiResource, {params})
+                const {data} = await this.form.post(this.apiResource, {params})
 
                 if(data.success){
                     this.$toast('success', data.message)
-                    this.referencias = data.data
+                    this.items = data.data
                 }else {
                     this.$toast('warning', data.message)
                 }
