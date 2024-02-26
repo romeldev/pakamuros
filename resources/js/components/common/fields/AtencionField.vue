@@ -1,7 +1,7 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details="auto" dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
+            <v-text-field hide-details="auto" dense outlined label="N° Cuenta" v-mask="'############'" v-model="valueCmp"
                 :readonly="readonly" :disabled="disabled || disabledSearchedCmp" :loading="loading"
                 :error-messages="errorMessages" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')">
                 <template v-slot:append>

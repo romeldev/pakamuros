@@ -6,7 +6,7 @@ use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 use Modules\SISPRO\Models\Fua;
 
-class UpdateFuasTable extends Migration
+class UpdateFuas2Table extends Migration
 {
     /**
      * Run the migrations.

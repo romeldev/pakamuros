@@ -75,7 +75,11 @@
                 disable-pagination
                 hide-default-footer
                 :loading="loading"
-            >
+            >   
+                <template v-slot:[`item.ApellidosNombres`]="{ item}">
+                    {{ item.ApellidosNombres | capitalize }}
+                </template>
+
                 <template v-slot:[`item.Activo`]="{ item }" >
                     <v-icon small v-if="item.Activo" color="success">mdi-check</v-icon>
                     <v-icon small v-else color="error">mdi-cancel</v-icon>
@@ -147,8 +151,8 @@ export default {
 
            form: new Form({
                 BuscarPor: 'NroDocumento',
-                // BuscarTexto: null,
-                BuscarTexto: '44477551', // oliva
+                BuscarTexto: null,
+                // BuscarTexto: '44477551', // oliva
                 SoloMedicos: 0,
             }),
 

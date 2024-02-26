@@ -9,46 +9,44 @@
     <table width="100%">
         <tr>
             <td class="text-center">
-                <strong class="font-size-15">{{ $tipoComprobante->Descripcion }}:
+                <strong class="font-size-15">{{ $tipoComprobante->Descripcion }}<br>
                     {{ $venta->movimiento->DocumentoNumero }}</strong> <br>
             </td>
         </tr>
     </table>
-    <div class="font-size-9">
-        <span>ALM.ORIGEN:</span>
-        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . $venta->movimiento->origen->descripcion }}
+    <hr class="line" style="margin: 4px">
+    <div class="font-size-9" style="margin-bottom: 2px">
+        <span>Fecha Movimiento:</span>
+        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
+        <br>
+        <span>Almacén Origen:</span>
+        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
         <br>
         @if ($venta->idPreVenta > 0)
-            <span>PREVENTA:</span>
+            <span>Preventa:</span>
             {{ $venta->idPreVenta }}
             <br>
         @endif
         @if ($venta->paciente)
-            <span>PACIENTE:</span>
-            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, $venta->paciente->FullName]) }}
+            <span>Paciente:</span>
+            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, ucwords(mb_convert_case($venta->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
             <br>
         @endif
         @if ($venta->diagnostico)
-            <span>DIAGNOSTICO:</span>
+            <span>Diagnóstico:</span>
             {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
             <br>
         @endif
-        <span>VENDEDOR:</span>
-        {{ $venta->movimiento->empleado->FullName }}
-        <br>
-        <span>N°MOVIMIENTO:</span>
+        <span>N° Movimiento:</span>
         {{ $venta->movNumero }}
         <br>
         @if ($venta->atencion)
-            <span>CUENTA:</span>
+            <span>N° Cuenta:</span>
             {{ $venta->atencion->IdCuentaAtencion . ' - ' . $venta->atencion->InfoText }}
             <br>
         @endif
-        <span>FECHA MOV:</span>
-        {{ $venta->movimiento->fechaCreacion }}
-        <br>
+        
     </div>
-
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
         <thead>
             <tr>
@@ -81,10 +79,17 @@
             </tr>
         </tbody>
     </table>
-    <div class="mt-5">
-        IMPRESO:
-        {{ getUserAuth()->ApellidosNombres ?? '' }}
+    <br>
+    <div class="font-size-9">Creado Por:
+        {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
     </div>
+    <div class="font-size-9" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
+    <div class="font-size-9">
+        Impreso Por:
+        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
+       
+    </div>
+    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
 </body>
 <style>
     .style-detalles {
