@@ -76,7 +76,7 @@
 
                     <!-- CodigoEstab -->
                     <v-col cols="12" class="text-right py-0">
-                        <v-btn color="#339DBF" dark @click="getData()" :loading="loading" small>
+                        <v-btn color="#D39806" dark @click="getData()" :loading="loading" small>
                             <v-icon left>mdi-magnify</v-icon>
                             Buscar
                         </v-btn>
