@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateFirmaPaquetesTable extends Migration
+class CreateFirmaArchivosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class CreateFirmaPaquetesTable extends Migration
      */
     public function up()
     {
-        Schema::create('FirmaPaquetes', function (Blueprint $table) {
-            $table->id('IdPaquete');
+        Schema::create('FirmaArchivos', function (Blueprint $table) {
+            $table->id('IdArchivo');
             $table->string('Token')->nullable();
             $table->text('Payload')->nullable();
         });
@@ -27,6 +27,6 @@ class CreateFirmaPaquetesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('FirmaPaquetes');
+        Schema::dropIfExists('FirmaArchivos');
     }
 }

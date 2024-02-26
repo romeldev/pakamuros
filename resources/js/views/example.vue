@@ -1,6 +1,16 @@
 <template>
     <div>
-        <v-btn @click="onFirmar()" class="primary" :loading="opening">FIRMA</v-btn>
+        <v-btn @click="onFirmar()" class="primary" :loading="generating">FIRMA</v-btn>
+
+        <v-textarea outlined class="mt-5"
+            label="URL"
+            name="name"
+            textarea
+            v-model="url"
+        ></v-textarea>
+
+        <v-btn @click="onOpenFirmar()" class="primary">ABRIR FIRMADOR</v-btn>
+
     </div>
 </template>
 
@@ -39,7 +49,11 @@ export default {
                 rutalogos: null,
                 Logos: null,
                 visible: null,
-            })
+            }),
+
+            generating: false,
+
+            url: null,
         }
     },
 
@@ -48,29 +62,32 @@ export default {
     },
 
     methods: {
-        async onFirmar() {
-
-            const url = this.getUrlGenerar()
-
-
-            // abrir url en otra pagina
+        onOpenFirmar() {
+            // this.firmar(this.url)
+            const url = `https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application?data=${this.url}`
             window.open(url, "_blank");
 
-            // try {
-            //     this.opening = true
-            //     const params = {
-            //         data: 'datos_base_64'
-            //     }
-
-            //     const res = await axios.get(this.getUrlGenerar())
-            // } catch (error) {
-            //     console.error(error.message)
-            //     this.$toast('error', 'Ocurrió un error al abrir el firmador')
-            // } finally {
-            //     this.opening = false
-            // }
         },
 
+        firmar(data) {
+            const url = `https://sar.regioncajamarca.gob.pe/officegrc/OfficeGRC.application?data=${data}`
+            window.open(url, "_blank");
+        },
+
+        async onFirmar() {
+            try {
+                this.generating = true
+                const {data} = await this.form.get('/firma/archivos/1')
+                // console.log(data.data)
+                const url = `https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application?data=${data.data}`
+                window.open(url, "_blank");
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al general el link de firma')
+            } finally {
+                this.generating = false;
+            }
+        },
 
         getUrlGenerar()
         {

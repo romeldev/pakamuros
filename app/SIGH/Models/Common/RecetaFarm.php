@@ -47,6 +47,40 @@ class RecetaFarm extends Receta
         ;
     }
 
+    public function generarPdf($output='inline', $format='pdf')
+    {
+        $receta = $this;
+
+        $view = view('common::reports.receta.medicamentos', compact('receta'))->render();
+
+        if($format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '0');
+        $pdf->loadHTML($view);
+
+        if($output=='inline'){
+            return $pdf->inline("RECETA-{$this->idReceta}.pdf");
+        }
+
+        if($output=='output') {
+            return $pdf->output();
+        }
+
+        // $pdf = \SnappyPDF::loadHTML($view);
+
+        // $pdf->setOptions([
+        //     'margin-top' => 5,
+        //     'margin-left' => 5,
+        //     'margin-right' => 5,
+        // ]);
+        // return $pdf->inline();
+
+    }
+
     public function saveData($request)
     {
         if (!$this->idReceta) {

@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateFirmaPaquetesDocumentosTable extends Migration
+class CreateFirmaArchivosDocumentosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateFirmaPaquetesDocumentosTable extends Migration
      */
     public function up()
     {
-        Schema::create('FirmaPaquetesDocumentos', function (Blueprint $table) {
-            $table->id('IdPaqueteDocumento');
-            $table->foreignId('IdPaquete')->constrained('FirmaPaquetes', 'IdPaquete');
+        Schema::create('FirmaArchivosDocumentos', function (Blueprint $table) {
+            $table->id('IdArchivoDocumento');
+            $table->foreignId('IdArchivo')->constrained('FirmaArchivos', 'IdArchivo');
             $table->foreignId('IdDocumento')->constrained('FirmaDocumentos', 'IdDocumento');
         });
     }
@@ -27,6 +27,6 @@ class CreateFirmaPaquetesDocumentosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('FirmaPaquetesDocumentos');
+        Schema::dropIfExists('FirmaArchivosDocumentos');
     }
 }

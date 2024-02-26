@@ -4,27 +4,27 @@ namespace Modules\Firma\Models;
 
 use App\Models\ModelBase;
 
-class PaqueteDocumento extends ModelBase {
+class ArchivoDocumento extends ModelBase {
 
-    protected $table = 'FirmaPaquetesDocumentos';
+    protected $table = 'FirmaArchivosDocumentos';
 
-    protected $primaryKey = 'IdPaqueteDocumento';
+    protected $primaryKey = 'IdArchivoDocumento';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdPaquete',
+        'IdArchivo',
         'IdDocumento',
     ];
 
     protected $casts = [
-        'IdPaquete' => 'integer',
+        'IdArchivo' => 'integer',
         'IdDocumento' => 'integer',
     ];
 
-    public function paquete()
+    public function archivo()
     {
-        return $this->belongsTo(Paquete::class, 'IdPaquete','IdPaquete');
+        return $this->belongsTo(Archivo::class, 'IdArchivo','IdArchivo');
     }
 
     public function documento()

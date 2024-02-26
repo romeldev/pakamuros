@@ -18,15 +18,10 @@ class CreateFirmaDocumentosTable extends Migration
             $table->datetime('FechaCreacion');
             $table->datetime('FechaActualizacion')->nullable();
             $table->binary('Original')->nullable();
-            // ->charset('binary');
             $table->binary('Firmado')->nullable();
             $table->string('DocumentableId')->nullable();
             $table->string('DocumentableType')->nullable();
         });
-
-
-        // DB::statement('ALTER TABLE FirmaDocumentos ALTER COLUMN Original VARBINARY(MAX)');
-        // DB::statement('ALTER TABLE FirmaDocumentos ALTER COLUMN Firmado VARBINARY(MAX)');
     }
 
     /**
