@@ -22,6 +22,7 @@ class SistemaResource extends JsonResource
             'Facturacion' => $this->Facturacion,
             'Soasis' => $this->Soasis,
             'Refcon' => $this->Refcon,
+            'PkCenter' => $this->PkCenter,
         ];
     }
 }
