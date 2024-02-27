@@ -16,6 +16,7 @@ export default {
         destinosAtencion: [],
         origenesAtencion: [],
         tiposServicios: [],
+        tiposCondicionPaciente: [],
         loadedData: false
     },
 
@@ -116,6 +117,14 @@ export default {
                     ...item,
                     value: item.IdTipoServicio,
                     text: item.IdTipoServicio + ' - ' + item.Descripcion,
+                }
+            })
+
+            state.tiposCondicionPaciente = data.tiposCondicionPaciente.map(item => {
+                return {
+                    ...item,
+                    value: item.IdTipoCondicionPaciente,
+                    text: item.Descripcion,
                 }
             })
 
