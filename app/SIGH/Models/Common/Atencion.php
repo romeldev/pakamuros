@@ -753,12 +753,24 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
     }
 
-    public function ordenesBienes(){
+    public function ordenesBienes()
+    {
         return $this->hasMany(FactOrdenBien::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    public function preventasFarm(){
+    public function preventasFarm()
+    {
         return $this->hasMany(FarmPreVenta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function condicionAlEstab()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionALEstab', 'IdTipoCondicionPaciente');
+    }
+
+    public function condicionAlServ()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
     public function getTieneAltaAttribute()
@@ -929,6 +941,31 @@ class Atencion extends ModelSIGH
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+
+        // Guardar condicion el paciente
+        $this->saveCondicionPaciente();
+    }
+
+    public function saveCondicionPaciente()
+    {
+        if(!$this->IdTipoCondicionALEstab) {
+            $this->IdTipoCondicionALEstab = Paciente::calCondEstab(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+            );
+        }
+
+        if(!$this->IdTipoCondicionAlServicio) {
+            $this->IdTipoCondicionAlServicio = Paciente::calCondServ(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+                $this->IdServicioIngreso
+            );
+        }
+
+        $this->save();
     }
 
     public function deleteEgreso()

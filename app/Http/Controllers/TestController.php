@@ -7,6 +7,7 @@ use App\Services\ConsultaSis;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\Impresora;
 use Illuminate\Http\Request;
@@ -23,9 +24,11 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $fua = Fua::where('IdAtencion', '678002')->first();
-        dd($fua->getTrama('24', '02'));
+        
+        // dd(CondicionPaciente::get()->toArray());
+        $atencion = Atencion::find(646362);
 
+        dd($atencion->toArray(), $atencion->CondicionAlEstab->toArray(), $atencion->CondicionAlServ->toArray());
 
 
     }

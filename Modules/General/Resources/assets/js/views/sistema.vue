@@ -22,6 +22,9 @@
         <v-col cols="12" sm="6">
             <Parametros />
         </v-col>
+        <v-col cols="12" sm="6">
+            <PkCenter :data-form="form.PkCenter"  @update="updatePkCenter" />
+        </v-col>
     </v-row>
 </template>
 
@@ -34,6 +37,7 @@ import Facturacion from '../components/Sistema/Facturacion.vue'
 import Parametros from '../components/Sistema/Parametros.vue'
 import Soasis from '../components/Sistema/Soasis.vue'
 import Refcon from '../components/Sistema/Refcon.vue'
+import PkCenter from '../components/Sistema/PkCenter.vue'
 
 export default {
     components: {
@@ -45,6 +49,7 @@ export default {
         Parametros,
         Soasis,
         Refcon,
+        PkCenter,
     },
 
     data() {
@@ -57,6 +62,7 @@ export default {
                 Facturacion: {},
                 Soasis: {},
                 Refcon: {},
+                PkCenter: {},
             })
         }
     },
@@ -66,6 +72,10 @@ export default {
     },
 
     methods: {
+        updatePkCenter(data) {
+            this.form.PkCenter = data
+        },
+
         updateGeneral(data) {
             this.form.General = data
         },
