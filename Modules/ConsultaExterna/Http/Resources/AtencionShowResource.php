@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\AtencionFileResource;
 use Modules\Common\Http\Resources\InterconsultaOldShowResource;
@@ -132,6 +133,10 @@ class AtencionShowResource extends JsonResource
 
             //ESTANCIA ACTUAL
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+
+
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
         ];
     }
 }
