@@ -9,7 +9,9 @@ use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\Impresora;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -25,13 +27,49 @@ class TestController extends Controller
     public function index(Request $request)
     {
         
-        // dd(CondicionPaciente::get()->toArray());
-        $atencion = Atencion::find(646362);
-
-        dd($atencion->toArray(), $atencion->CondicionAlEstab->toArray(), $atencion->CondicionAlServ->toArray());
-
-
     }
+
+    public function homologarCondicionPaciente()
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            
+            $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+                ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                ->whereNull('IdTipoCondicionALEstab')
+                ->whereNull('IdTipoCondicionALEstab')
+                ->whereNotNull('FechaEgreso')
+                ->orderBy('FechaIngreso', 'desc')
+                ->orderBy('HoraIngreso', 'desc')
+                ->get();
+
+            // dd($atenciones->count());
+
+            foreach($atenciones as $atencion)
+            {
+                $IdPaciente = $atencion->IdPaciente;
+                $FechaHora = $atencion->FechaHoraIngreso;
+                $IdAtencion = $atencion->IdAtencion;
+                $IdServicio = $atencion->IdServicioIngreso;
+
+                $condEstab = Paciente::calCondEstab($IdPaciente, $FechaHora, $IdAtencion);
+                $condServ = Paciente::calCondServ($IdPaciente, $FechaHora, $IdAtencion, $IdServicio);
+                $atencion->IdTipoCondicionALEstab = $condEstab;
+                $atencion->IdTipoCondicionAlServicio = $condServ;
+                $atencion->save();
+            }
+
+            
+            
+            DB::connection('sigh')->commit();
+            dd('ok');
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            dd($e->getMessage());
+        }
+    }
+
+
 
 
     public function fillFuas()
@@ -114,7 +152,7 @@ class TestController extends Controller
     }
 
 
-    public function homologarCondicionPaciente()
+    public function homologarCondicionPaciente2()
     {
         // memory limit 1g
         ini_set('memory_limit', '-1');
