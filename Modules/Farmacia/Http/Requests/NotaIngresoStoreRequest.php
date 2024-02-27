@@ -1,0 +1,192 @@
+<?php
+
+namespace Modules\Farmacia\Http\Requests;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\FarmAlmacen;
+use Illuminate\Foundation\Http\FormRequest;
+use Modules\Caja\Models\CajaComprobantePago;
+use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
+use Modules\Farmacia\Rules\StockPuedeDispensarRule;
+
+class NotaIngresoStoreRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'MovNumero' => "nullable",
+            'MovTipo' => "nullable",
+            'FechaCreacion' => "nullable",
+            'Estado' => "nullable",
+            'IdAlmacenOrigen' => "required|numeric",
+            'IdAlmacenDestino' => "required|numeric",
+            //
+            'IdTipoConcepto' => "required|numeric",
+            'DocumentoIdTipo' => "required|numeric",
+            'DocumentoOrigenId' => "required|numeric",
+            'IdTipoCompra' => "required|numeric",
+            'Observaciones' => "nullable",
+            //
+            'DocumentoNumero' => "nullable",
+            'DocumentoOrigenNumero' => "nullable",
+            'IdTipoProceso' => "required|numeric",
+            'FechaRecepcion' => "required|date",
+            'FechaDocOrigen' => "nullable",
+            'NumeroProceso' => "nullable",
+            //RUC
+            'RUC' => "nullable",
+            'Proveedor' => "nullable",
+            'Foraneo' => "nullable",
+            'IdComprobantePago' => "nullable",
+            'Serie' => "nullable",
+            'Correlativo' => "nullable",
+            'RazonSocial' => "nullable",
+            'IdCuenta' => "nullable",
+            'CuentaInfo' => "nullable",
+            'HC' => "nullable",
+            'Paciente' => "nullable",
+            'Detalles' => "nullable",
+            // PRODUCTOS
+            'TipoPrecioNiN' => "nullable",
+            'EsUnaDonacionOestrategico' => "nullable",
+            // "Detalles" => "required|array|gt:0",
+            "Detalles.*.IdProducto" => "required|numeric",
+            "Detalles.*.Cantidad" => "required|numeric|gt:0",
+            "Detalles.*.Precio" => "required|numeric|gt:0",
+        ];
+    }
+
+    public function attributes()
+    {
+        return [
+            'IdAlmacenOrigen' => 'Farm Origen',
+            'IdAlmacenDestino' => 'Farm Destino',
+            'IdTipoConcepto' => 'Concepto',
+            'DocumentoIdTipo' => 'Tipo Documento',
+            'DocumentoOrigenId' => 'Documento Origen',
+            'IdTipoCompra' => 'Tipo Compra',
+            'DocumentoNumero' => 'N° Documento',
+            'DocumentoOrigenNumero' => 'N° Documento Origen',
+            'IdTipoProceso' => 'Tipo Proceso',
+            'FechaRecepcion' => 'Fecha Recepcion',
+            'FechaDocOrigen' => 'Fecha Documento Origen',
+            'NumeroProceso' => 'N° Proceso',
+            'IdCuenta' => 'Cuenta',
+            'HC' => 'N° Archivo',
+            'RUC' => 'RUC',
+        ];
+    }
+
+    public function withValidator($validator)
+    {
+        // $validator->addExtension('receta_farm_despacho', new RecetaFarmDespachoRule());
+        $validator->after(function ($validator) {
+            $this->validateWithConcept($validator);
+        });
+    }
+
+    public function validateWithConcept($validator)
+    {
+        $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
+        if (!$almacen) {
+            $validator->errors()->add('IdAlmacenDestino', 'El Almacen no existe');
+            return;
+        }
+        $IdTipoDocNone = 22;
+        $concept = RelMod::where('TipoMov', 'E')
+            ->where('TipoAlmacen', $almacen->idTipoLocales)
+            ->where('TipoSuministro', $almacen->idTipoSuministro)
+            ->whereHas('Concepto', function ($q) {
+                $q->where('idTipoConcepto', $this->IdTipoConcepto);
+            })
+            ->with('concepto')
+            ->first();
+        if (!$concept) {
+            $validator->errors()->add('IdTipoConcepto', 'El concepto no existe');
+            return;
+        }
+        $conceptRes = RelModConceptoResource::make($concept)->resolve();
+        /**NINGUN DOCUMENTO */
+        if ($conceptRes['DocumentoId'] != $IdTipoDocNone) {
+            if (!isset($this->DocumentoNumero)) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento es requerido');
+            }
+            if (!isset($this->FechaRecepcion)) {
+                $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
+            }
+            if (!isset($this->DocumentoOrigenNumero)) {
+                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento Origen es requerido');
+            }
+            if (!isset($this->FechaDocOrigen)) {
+                $validator->errors()->add('FechaDocOrigen', 'La Fecha de Documento Origen es requerida');
+            }
+        }
+        /**ES COMPRA */
+        $esCompra = $conceptRes['NiEsCompra'];
+        if ($esCompra) {
+            $isConcept01 = $conceptRes['ConceptoCodigo'] == '01';
+            if ($isConcept01 && !isset($this->NumeroProceso)) {
+                $validator->errors()->add('NumeroProceso', 'El N° de Proceso es requerido');
+            }
+            if (!isset($this->RUC)) {
+                $validator->errors()->add('RUC', 'El RUC es requerido');
+            }
+        }
+        /**ES DEVOLUCION PACIENTE*/
+        $esDevolucionPac = $conceptRes['NiEsDevolucionPaciente'];
+        if ($esDevolucionPac) {
+            if ($this->Foraneo) {
+                if (!isset($this->IdComprobantePago)) {
+                    $validator->errors()->add('RazonSocial', 'Ingresar un Comprobante valido');
+                }
+                $this->validateComprobantePago($validator);
+            } else {
+                $this->validateCuenta($validator);
+            }
+            if (!isset($this->FechaRecepcion)) {
+                $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
+            }
+        }
+    }
+
+    public function validateComprobantePago($validator)
+    {
+        $bill = CajaComprobantePago::find($this->IdComprobantePago);
+        if (!$bill) {
+            $validator->errors()->add('IdComprobantePago', 'El Comprobante no existe');
+            return;
+        }
+        $billTemp =     CajaComprobantePago::WhereNroDocumento($this->Correlativo)->WhereSerie($this->Serie)->first();
+        if ($bill->IdComprobantePago != $billTemp->IdComprobantePago) {
+            $validator->errors()->add('RazonSocial', 'La Serie y Correlativo se alteraron despues de seleccionar el comprobante');
+        }
+        if ($bill->IdEstadoComprobante != 4) {
+            $validator->errors()->add('RazonSocial', 'El comprobante fue anulado o devuelto');
+        }
+    }
+
+    public function validateCuenta($validator)
+    {
+        if (!isset($this->IdCuenta)) {
+            $validator->errors()->add('IdCuenta', 'La Cuenta es requerida');
+        }
+        if (!isset($this->HC)) {
+            $validator->errors()->add('HC', 'El N° de Archivo es requerido');
+        }
+        $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+        if (!$cuenta) {
+            $validator->errors()->add('IdCuenta', 'La Cuenta no existe');
+        }
+        // dd($cuenta->InfoText, $this->CuentaInfo);
+        if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
+            $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
+        }
+    }
+}

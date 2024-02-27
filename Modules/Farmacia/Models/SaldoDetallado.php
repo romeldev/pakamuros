@@ -63,12 +63,20 @@ class SaldoDetallado extends ModelSIGH
      * @param  int  $idTipoSalida (1 => Venta, 2 => Estrategico, 3 => Venta y Estrategico, 4 => donaciones)
      * @return \Illuminate\Database\Eloquent\Collection
      */
-    public function scopeWhereFarmPuedeDispensar($query, array $idsProducto, int $idAlmacen, int $idTipoSalida)
+    public function scopeWhereFarmPuedeDispensar($query, array $idsProducto, int $idAlmacen, ?int $idTipoSalida = null)
     {
         $param347 = Parametros::where('IdParametro', 347)->first();
         return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
             ->whereHasSaldo()
             ->when($param347->ValorTexto !== 'S', function ($query) use ($idTipoSalida) {
+                return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
+            });
+    }
+
+    public function scopeWhereIsInput($query, array $idsProducto, int $idAlmacen, ?int $idTipoSalida)
+    {
+        return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
+            ->when($idTipoSalida, function ($query) use ($idTipoSalida) {
                 return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
             });
     }

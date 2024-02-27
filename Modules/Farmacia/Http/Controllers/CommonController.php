@@ -134,7 +134,7 @@ class CommonController extends Controller
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
         $meta['documentos'] = TipoDocumento::DisplaySelect();
         $meta['procesos'] = TipoProceso::DisplaySelect();
-        $meta['conceptos'] = RelMod::with('concepto')->get();
+        $meta['conceptos'] = RelMod::where('TipoMov', 'E')->with('concepto')->get();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($meta['conceptos'])->resolve())->sortBy('text')->values()->all();
         $meta['config'] = [
             '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
@@ -153,17 +153,36 @@ class CommonController extends Controller
                 'ordenBien.comprobantePago',
                 'movimiento.destino',
                 'movimiento.origen',
-                'detalles.bien',
-                'detalles.ordenBien',
-                'detalles.ordenBienDetalle',
-                'detalles.bienesFinanciados',
-                'detalles.devoluciones'
+                'tipoFinanciamiento',
+                'movDetalles.devoluciones.detalles',
+                'movDetalles.bien.saldos',
+                'movDetalles.ventaDetalle.ordenBien',
+                'movDetalles.ventaDetalle.BienesFinanciados',
             ])
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
+            // ->whereHas('detalles', function ($q) use ($request) {
+            //     //where has more than one movDetalles
+            //     $q->whereHas('movDetalles', function ($q) {
+            //         $q->havingRaw('COUNT(*) > 1');
+            //     })
+            //         ->whereHas('devoluciones');
+            // })
+            ->limit(2)
             ->get();
+        // $records = $records->map(function ($item) {
+        //     $item->detalles = $item->detalles->filter(function ($item) {
+        //         return $item->movDetalles->count() > 1 && $item->devoluciones->count() > 0;
+        //     });
+        //     return $item;
+        // });
+        // $records = $records->filter(function ($item) {
+        //     return $item->detalles->filter(function ($item) {
+        //         return $item->movDetalles->count() > 1 && $item->devoluciones->count() > 0;
+        //     })->count() > 0;
+        // });
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
     }
@@ -192,7 +211,7 @@ class CommonController extends Controller
                 $q->where('idEstadoMovimiento', 1)
                     ->where('DocumentoNumero', $DocumentoNumero);
             })
-            ->whereNull('idCuentaAtencion')
+            // ->whereNull('idCuentaAtencion')
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));

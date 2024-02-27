@@ -64,5 +64,6 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
     Route::group(['prefix' => 'nota'], function () {
         Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('test/fix', 'NotaIngresoController@fix');
     });
 });

@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Http\Requests\NotaIngresoStoreRequest;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoShowResource;
 use Modules\Farmacia\Models\MovIngreso;
@@ -12,15 +13,21 @@ use Modules\Farmacia\Models\NotaIngreso;
 
 class NotaIngresoController extends Controller
 {
+    public function __construct()
+    {
+        //lock saldos on store and destroy
+        $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
+    }
+
     public function index(Request $request)
     {
         $records = $this->getData($request)->paginate($request->per_page ?? 10);
-
         return NotaIngresoResource::collection($records);
     }
 
-    public function show(MovIngreso $ingreso)
+    public function show($ingreso)
     {
+        $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
         $ingreso->load([
             'detalles.bien.saldos',
             'notaIngreso.atencion.cuenta',
@@ -34,7 +41,21 @@ class NotaIngresoController extends Controller
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
 
-    public function store(Request $request)
+    public function fix()
+    {
+        $records = NotaIngreso::where('idCuentaAtencion', '>', 0)
+        ->whereNull('idPaciente')
+        ->with('atencion')
+        ->get();
+        // dd($records->toArray());
+        foreach ($records as $key => $row) {
+            $row->idPaciente = $row->atencion->IdPaciente;
+            $row->save();
+        }
+        return response()->json('Ok', 200);
+    }
+
+    public function store(NotaIngresoStoreRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {

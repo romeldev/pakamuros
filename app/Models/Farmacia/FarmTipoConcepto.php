@@ -12,6 +12,11 @@ class FarmTipoConcepto extends Model
     protected $table        = 'farmTipoConceptos';
     public $incrementing = false;
 
+    protected $fillable = [
+        'codigoMINSA',
+        'Concepto',
+    ];
+
     protected $casts = [
         'idTipoConcepto' => 'integer',
     ];

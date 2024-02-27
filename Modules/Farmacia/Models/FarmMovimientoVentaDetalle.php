@@ -45,6 +45,11 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
     {
         return $this->belongsTo(FarmMovimiento::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
+    /*una detalle venta puede tener muchos detalles de movimiento, uno por lote*/
+    public function movDetalles()
+    {
+        return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
+    }
 
     public function venta()
     {
@@ -56,15 +61,18 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
         return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
     }
 
-    public function ordenBien(){
+    public function ordenBien()
+    {
         return $this->hasOne(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
-    public function ordenBienDetalle(){
-        return $this->hasOne(FactBienPagoView::class, ['MovNumero', 'MovTipo','IdProducto'], ['MovNumero', 'MovTipo','idProducto'])->withDefault();
+    public function ordenBienDetalle()
+    {
+        return $this->hasOne(FactBienPagoView::class, ['MovNumero', 'MovTipo', 'IdProducto'], ['MovNumero', 'MovTipo', 'idProducto'])->withDefault();
     }
 
-    public function bienesFinanciados(){
+    public function bienesFinanciados()
+    {
         return $this->hasMany(FacturacionBienFinanciamiento::class, ['MovNumero', 'MovTipo', 'IdProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
     }
 }

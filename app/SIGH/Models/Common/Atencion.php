@@ -824,7 +824,7 @@ class Atencion extends ModelSIGH
     public function getInfoTextAttribute()
     {
         $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
-        return implode([
+        return implode('',[
             "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
             "(" . $this->tipoFinanciamiento->Descripcion . ")",
             "(" . $this->Cuenta->Estado->Descripcion . ")",

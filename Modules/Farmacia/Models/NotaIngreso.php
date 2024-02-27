@@ -9,6 +9,11 @@ use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 
 use App\Models\Facturacion\Proveedor;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Carbon\Carbon;
+use Modules\Caja\Models\FactBienPago;
+use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class NotaIngreso extends ModelSIGH
 {
@@ -55,30 +60,37 @@ class NotaIngreso extends ModelSIGH
 
     public function paciente()
     {
-        return $this->belongsTo(Paciente::class,'idPaciente','IdPaciente');
+        return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
     }
 
     public function tipoCompra()
     {
-        return $this->belongsTo(FarmTipoCompra::class,'idTipoCompra','idTipoCompra');
+        return $this->belongsTo(FarmTipoCompra::class, 'idTipoCompra', 'idTipoCompra');
     }
 
-    public function tipoProceso(){
-        return $this->belongsTo(TipoProceso::class,'idTipoProceso','idTipoProceso');
+    public function tipoProceso()
+    {
+        return $this->belongsTo(TipoProceso::class, 'idTipoProceso', 'idTipoProceso');
     }
 
     public function movimiento()
     {
-        return $this->belongsTo(FarmMovimiento::class,['MovNumero','MovTipo'],['MovNumero','MovTipo']);
+        return $this->belongsTo(FarmMovimiento::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function atencion()
     {
-        return $this->belongsTo(Atencion::class,'idCuentaAtencion','IdCuentaAtencion')->withDefault();
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+    // devoluciones de pacientes
+    public function devoluciones()
+    {
+        return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumeroE', 'MovTipoE'], ['MovNumero', 'MovTipo']);
     }
 
     public static function store($request)
     {
+        $detalles = $request->Detalles;
         /**********  graba tabla correlativos farmTipoDocumentos  ***************/
         $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(1);
         $request->MovNumero = $numDoc;
@@ -93,14 +105,27 @@ class NotaIngreso extends ModelSIGH
             $request->IdProveedor = $proveedor->IdProveedor;
         }
         $notaIngreso = new NotaIngreso();
-        $notaIngreso->saveData($request);
+        $notaIngreso = $notaIngreso->saveData($request);
+        dd($notaIngreso->toArray());
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
-        $movIngreso->storeDetalles($detalles, $param220);
-        dd($notaIngreso->toArray(), $movIngreso->toArray());
+        $movDetalles = $movIngreso->storeDetalles($detalles);
+        /*********  graba Devoluciones  de Pacientes***************/
+        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0) {
+            $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
+        }
+        /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
+        if ($request->IdTipoConcepto == 1 || $request->IdTipoConcepto == 2) {
+            foreach ($detalles as $key => $item) {
+                $producto = CatalogoBienInsumo::find($item['IdProducto']);
+                $producto->PrecioUltimaCompra = $item['Precio'];
+                $producto->save();
+            }
+        }
     }
 
-    public function saveData($request){
+    public function saveData($request) : NotaIngreso
+    {
         $this->DocumentoFechaRecepcion = $request->FechaRecepcion;
         $this->OrigenIdTipo = $request->DocumentoOrigenId;
         $this->OrigenNumero = $request->DocumentoOrigenNumero;
@@ -116,10 +141,55 @@ class NotaIngreso extends ModelSIGH
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             $this->FechaModificacion = $request->FechaModificacion;
             $this->idUsuarioModifica = $request->idUsuarioModifica;
-        }else{
+        } else {
             $this->MovNumero = $request->MovNumero;
             $this->MovTipo = $request->MovTipo;
         }
-        return $this->save();
+        $this->save();
+        return $this;
+    }
+
+    public function storeBienDevoluciones($detalles, $request)
+    {
+        $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
+        $new = new FacturacionBienesDevoluciones();
+        $new->MovNumeroE = $this->MovNumero;
+        $new->MovTipoE = $this->MovTipo;
+        $new->IdEstadoDevolucion = 2;
+        $new->IdComprobantePago = 0;
+        $new->IdUsuarioAutoriza = auth()->id();
+        $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
+        $temps = collect([]);
+        foreach ($detalles as $key => $item) {
+            $new->MovNumero = $item['MovNumero'];
+            $new->MovTipo = $item['MovTipo'];
+            $new->idProducto = $item['IdProducto'];
+            $new->CantidadAdevolver = $item['Cantidad'];
+            $new->save();
+
+            $tipoFinanciamiento = $cuenta->tipoFinanciamiento;
+            if ($tipoFinanciamiento->GeneraReciboPago) {
+                $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
+                    ->where('IdProducto', $item['IdProducto'])->first();
+                $bienPago->CantidadPagar = $bienPago->CantidadPagar - $item['Cantidad'];
+                $bienPago->PrecioVenta = $item['Precio'];
+                $bienPago->TotalPagar = $bienPago->CantidadPagar * $item['Precio'];
+                $bienPago->save();
+            } else {
+                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $item['MovNumero'])
+                    ->where('MovTipo', $item['MovTipo'])
+                    ->where('IdProducto', $item['IdProducto'])
+                    ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->first();
+                $bienFinan->PrecioFinanciado = $item['Precio'];
+                $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada - $item['Cantidad'];
+                $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $item['Precio'];
+                $bienFinan->idEstadoFacturacion = 1;
+                $bienFinan->save();
+            }
+
+            $temps->push($new);
+        }
+        return $temps;
     }
 }

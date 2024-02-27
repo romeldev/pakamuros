@@ -18,7 +18,6 @@ class NotaIngresoShowResource extends JsonResource
         $notaIngreso = $this->notaIngreso;
         $comprobante = $this->documentoView->comprobante;
         $atencion = $notaIngreso->atencion;
-        $ServicioActual = $atencion->EstanciaActual->Servicio ?? $atencion->ServicioIngreso;
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
@@ -51,10 +50,10 @@ class NotaIngresoShowResource extends JsonResource
             'Serie'                 => $comprobante->NroSerie ?? null,
             'Correlativo'           => $comprobante->NroDocumento ?? null,
             'RazonSocial'           => $comprobante->RazonSocial ?? null,
-            'Cuenta'                => $notaIngreso->idCuentaAtencion,
+            'IdCuenta'              => $notaIngreso->idCuentaAtencion,
             'CuentaInfo'            => null,
             'HC'                    => $notaIngreso->paciente ? $notaIngreso->paciente->NroHistoriaClinica : null,
-            'Paciente'              =>$notaIngreso->paciente ? $notaIngreso->paciente->FullName : null,
+            'Paciente'              => $notaIngreso->paciente ? $notaIngreso->paciente->FullName : null,
             'Detalles'              => DetalleShowResource::collection($this->detalles),
             // 'TipoPrecioNiN'         => null,
             // 'EsUnaDonacionOestrategico' => null,

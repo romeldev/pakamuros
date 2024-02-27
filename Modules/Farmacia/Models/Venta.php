@@ -90,6 +90,11 @@ class Venta extends ModelSIGH
         return $this->hasMany(FarmMovimientoVentaDetalle::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
     }
 
+    public function movDetalles()
+    {
+        return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
+
     public function FactBienesFinanciamientos(): HasMany
     {
         return $this->hasMany(FacturacionBienFinanciamiento::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);

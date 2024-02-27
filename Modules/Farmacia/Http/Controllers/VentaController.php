@@ -18,6 +18,7 @@ class VentaController extends Controller
 {
     public function __construct()
     {
+        //lock saldos on store and destroy
         $this->middleware('farm.input.request:venta,api', ['only' => ['store', 'destroy']]);
     }
 

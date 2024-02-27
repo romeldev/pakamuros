@@ -203,6 +203,8 @@ class MovSalida extends FarmMovimiento
                 $farmMovDet->Lote             = $saldo->Lote;
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
+                /*HGJ-PENDIENTE POR IMPLEMENTAR*/
+                // $farmMovDet->RegistroSanitario = $detalle['RegistroSanitario'];
                 $farmMovDet->Item            = $itemNumber;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {

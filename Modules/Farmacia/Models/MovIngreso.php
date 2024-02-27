@@ -18,26 +18,24 @@ class MovIngreso extends FarmMovimiento
         });
     }
 
-    public function storeNotaIngDetalles($detalles){
+    public function storeDetalles($detalles)
+    {
         if (count($detalles) == 0) {
             throw new \Exception("No existe productos");
         }
         $currentDate = Carbon::now()->format('d-m-Y H:i:s');
         $lnItem = 1;
+        $newMovDetalles = collect([]);
         foreach ($detalles as $key => $detalle) {
-            $farmMovDet = new FarmMovimientoDetalle();
-            $farmMovDet->MovNumero      = $this->MovNumero;
-            $farmMovDet->MovTipo        = 'S';
-            $farmMovDet->Cantidad        = $detalle['Cantidad'];
-            $farmMovDet->FechaVencimiento = $detalle['FechaVencimiento'];
-            $farmMovDet->idProducto     = $detalle['IdProducto'];
-            $farmMovDet->Lote             = $detalle['Lote'];
-            $farmMovDet->Precio           = $detalle['Precio'];
-            // $farmMovDet->RegistroSanitario
-            $farmMovDet->IdTipoSalidaBienInsumo = $detalle['FechaVencimiento'];
-            $farmMovDet->Item            = $lnItem;
-            // $itemNumber++;
+            $detalle['DocumentoNumero'] = $this->DocumentoNumero;
+            $detalle['IdAlmanceDestino'] = $this->idAlmacenDestino;
+            $detalle['MovNumero'] = $this->MovNumero;
+            $detalle['FechaMovimiento'] = $currentDate;
+            $detalle['Item'] = $lnItem;
+            $farmMovDet = FarmMovimientoDetalle::storeIngreso($detalle);
+            $lnItem++;
+            $newMovDetalles->push($farmMovDet);
         }
-
+        return $newMovDetalles;
     }
 }
