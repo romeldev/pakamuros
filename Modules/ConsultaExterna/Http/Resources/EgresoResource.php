@@ -28,6 +28,8 @@ class EgresoResource extends JsonResource
             'ProximaCita'=>$this->DatosAdicionales->ProximaCita,
 
             'Observaciones' => $this->AtencionCe->CitaObservaciones,
+
+            'IdReferencia' => $this->Referencia->IdReferencia,
         ];
     }
 }

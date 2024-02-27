@@ -43,6 +43,7 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Farmacia\Models\FarmPreVenta;
+use Modules\Refcon\Models\Referencia;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
@@ -759,6 +760,10 @@ class Atencion extends ModelSIGH
 
     public function preventasFarm(){
         return $this->hasMany(FarmPreVenta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function referencia(){
+        return $this->hasOne(Referencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function getTieneAltaAttribute()

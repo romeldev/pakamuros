@@ -93,6 +93,7 @@ class FuaShowResource extends JsonResource
             'IdDestinoAsegurado' => $this->IdDestinoAsegurado,
             'DestinoRefRenaes' => $this->DestinoRefRenaes,
             'DestinoRefNumero' => $this->DestinoRefNumero,
+            'DestinoRef' => $this->DestinoRefEstab->CodigoNombre,
 
             'Medicamentos' => $this->FuaMedicamentos->map(function($detalle){
                 return [

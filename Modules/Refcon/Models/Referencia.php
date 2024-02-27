@@ -3,8 +3,10 @@
 namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
+use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use Modules\SISPRO\Traits\ReferenciaBuilder;
 
 class Referencia extends ModelBase {
@@ -335,8 +337,27 @@ class Referencia extends ModelBase {
         return $data;
     }
 
+    public function enviar()
+    {
+        $servicioRefcon = new ServicioRefcon();
+        $res = $servicioRefcon->generaReferencia($this->trama);
+
+        if($res['success']){
+            $data = $res['data'];
+            $this->Numero = $data['nro_referencia'];
+            $this->IdReferenciaRefcon = $data['idReferencia'];
+            $this->ResEnvio = $res;
+            $this->FechaEnvio = now();
+            $this->IdEstado = EstadoReferencia::REGISTRADO;
+            $this->save();
+        }
+
+        return $res;
+    }
+
     public function deleteData()
     {
+        $this->deleteAtencionReferencia();
         $this->delete();
         return true;
     }
@@ -376,7 +397,29 @@ class Referencia extends ModelBase {
         $this->saveResponsable($request->ResponsableAcompania, ReferenciaResponsable::TIPO_ACOMPANIA);
         $this->saveTransportes($request->Transportes);
 
+        $this->saveAtencionReferencia();
+
         return $this;
+    }
+
+    public function saveAtencionReferencia()
+    {
+        $this->Atencion->DatosAdicionales->IdTipoReferenciaDestino = TipoReferencia::MINSA;
+        $this->Atencion->DatosAdicionales->IdEstablecimientoDestino = $this->IdEstabDestino;
+        $this->Atencion->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
+        $this->Atencion->DatosAdicionales->NroReferenciaDestino = $this->Numero;
+        $this->Atencion->DatosAdicionales->save();
+        // dd('AtencionDatosAdicionales', $this->Atencion->DatosAdicionales->toArray());
+    }
+
+    public function deleteAtencionReferencia()
+    {
+        if($this->Atencion->DatosAdicionales->IdTipoReferenciaDestino == TipoReferencia::MINSA) {
+            $this->Atencion->DatosAdicionales->IdTipoReferenciaDestino = null;
+            $this->Atencion->DatosAdicionales->IdEstablecimientoDestino = null;
+            $this->Atencion->DatosAdicionales->NroReferenciaDestino = null;
+            $this->Atencion->DatosAdicionales->save();
+        }
     }
 
     public function saveTransportes($data)

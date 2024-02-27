@@ -36,6 +36,7 @@
                                     :error="form.errors.has('Nombre')"
                                     :error-message="form.errors.get('Nombre')"
                                     @keyup.enter="getData()"
+                                    autofocus
                                 ></v-text-field>
                             </v-col>
                             <!-- actions -->
@@ -97,11 +98,11 @@
                 <v-data-table
                     :headers="headers"
                     :items="items"
-                    :loading="loading"
-                    disable-filtering
                     disable-sort
-                    :options.sync="options"
-                    :server-items-length="totalItems"
+                    disable-filtering
+                    disable-pagination
+                    hide-default-footer
+                    :loading="loading"
                     mobile-breakpoint="0"
                 >
                     <template v-slot:[`item.select`]="{ item }" >
@@ -111,6 +112,23 @@
                     </template>
                 </v-data-table>
             </v-card-text>
+            <v-card-actions>
+            <div style="width: 120px;">
+                <v-select dense outlined
+                    v-model="itemsPerPage"
+                    :items="[10, 25, 50, 100]"
+                    label="Item por pagina"
+                    hide-details="auto"
+                    @change="getData()"
+                ></v-select>
+            </div>
+            <v-pagination class="mx-auto"
+                v-model="page"
+                :length="pageCount"
+                total-visible="7"
+                @input="getData(false)"
+            ></v-pagination>
+        </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -151,13 +169,9 @@ export default {
             ],
 
             items: [],
-
-       
-            options: {
-                page: 1,
-                itemsPerPage: 10,
-            },
-            totalItems: 0,
+            page: 1,
+            itemsPerPage: 10,
+            pageCount: 0,
 
             meta: {
                 departamentos: [],
@@ -214,22 +228,22 @@ export default {
             this.form.clear()
             this.form.reset()
             this.items = []
-            this.options.page = 1
+            this.page = 1
             this.distritos = []
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
-                // this.items = []
                 const params = {
                     ...this.form.data(),
-                    page: this.options.page,
-                    itemsPerPage: this.options.itemsPerPage,
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get('/common/search/establecimientos', {params})
                 this.items = data.data
-                this.totalItems = data.meta.total
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {

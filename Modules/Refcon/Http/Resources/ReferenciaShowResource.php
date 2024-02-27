@@ -74,6 +74,8 @@ class ReferenciaShowResource extends JsonResource
             'ResponsableReferencia' => new ResponsableReferenciaResource($this->ResponsableReferencia),
             'ResponsableEstab' => new ResponsableReferenciaResource($this->ResponsableEstab),
             'ResponsableAcompania' => new ResponsableReferenciaResource($this->ResponsableAcompania),
+
+            'Estado' => $this->EstadoReferencia,
         ];
     }
 }

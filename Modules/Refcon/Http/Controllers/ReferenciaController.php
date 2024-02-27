@@ -57,6 +57,15 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
+
+            if($request->Enviar) {
+                $res = $referencia->enviar();
+                if($res['success']==false) {
+                    DB::rollBack();
+                    return response()->json($res, 5001);
+                }
+            }
+
             // return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
@@ -95,7 +104,7 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $deleted = $referencia->deleteData($request);
-            return response()->json(['deleted' => $deleted]);
+            // return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
@@ -128,9 +137,6 @@ class ReferenciaController extends Controller
 
     public function solicitud(Request $request, Atencion $atencion)
     {
-
-        // dd($atencion->DestinoAtencion->Descripcion);
-
         $codigoRenaes = param('DATOS_GENERALES.COD RENAES');
         $establecimientoOrigen = Establecimiento::firstWhere('Codigo', $codigoRenaes);
 
@@ -157,7 +163,6 @@ class ReferenciaController extends Controller
         $pdf->loadHTML($view);
         return $pdf->inline("REFERENCIA.pdf");
     }
-
 
     public function enviar(Referencia $referencia)
     {
