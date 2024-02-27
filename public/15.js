@@ -1,4 +1,5 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 (window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,e){"use strict";e.r(t);var i={components:{AdmisionForm:e("M2UX").a},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.AdmisionForm.open({action:"create",item:{IdProgramacion:39952,HoraInicio:"11:00",HoraFin:"11:15"}})}))}},o=e("KHd+"),a=Object(o.a)(i,(function(){var n=this,t=n._self._c;return t("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"400",flat:""}},[t("v-card-text",{staticClass:"text-center"},[t("v-btn",{staticClass:"info",on:{click:function(t){return n.$refs.ConsultaReferencia.open()}}},[n._v("Consultar Referencia")])],1),n._v(" "),t("ConsultaReferencia",{ref:"ConsultaReferencia"}),n._v(" "),t("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);t.default=a.exports}}]);
 =======
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
@@ -445,3 +446,6 @@ __webpack_require__.r(__webpack_exports__);
 
 }]);
 >>>>>>> b0037cdfb31e8b058cf320631f4698802a566277
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,e){"use strict";e.r(t);var o={components:{AdmisionForm:e("M2UX").a},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.ConsultaColegioMedico.open()}))}},i=e("KHd+"),s=Object(i.a)(o,(function(){var n=this,t=n._self._c;return t("v-card",{staticClass:"mx-auto mt-5",attrs:{width:"400",flat:""}},[t("v-card-text",{staticClass:"text-center"},[t("v-btn",{staticClass:"info",on:{click:function(t){return n.$refs.ConsultaReferencia.open()}}},[n._v("Consultar Referencia")])],1),n._v(" "),t("ConsultaReferencia",{ref:"ConsultaReferencia"}),n._v(" "),t("ConsultaColegioMedico",{ref:"ConsultaColegioMedico"}),n._v(" "),t("AdmisionForm",{ref:"AdmisionForm"})],1)}),[],!1,null,null,null);t.default=s.exports}}]);
+>>>>>>> 3ee94b7df3c4dbd75db5c5f7d5a03cf121b334ce

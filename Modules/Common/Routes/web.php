@@ -51,6 +51,7 @@ Route::prefix('common')->group(function() {
     Route::get('/search/{func}', 'SearchController@index');
     Route::post('/search/consultaSis', 'SearchController@consultaSis');
     Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
+    Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
 
     Route::prefix('seguridad')->group(function() {
@@ -105,6 +106,7 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/soasis','SistemaController@updateSoasis');
     Route::put('/sistema/reniec','SistemaController@updateReniec');
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
+    Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
 
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');

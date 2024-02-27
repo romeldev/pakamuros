@@ -42,7 +42,7 @@
                     </tr>
 
                     <tr>
-                        <th>Medico</th>
+                        <th>Médico</th>
                         <td>{{ atencion.MedicoIngreso }}</td>
                     </tr>
 
@@ -56,13 +56,26 @@
                             </ul>
                         </td>
                     </tr>
+
+                    <tr>
+                        <th>Cond.Estab</th>
+                        <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cond.Servicio</th>
+                        <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
+                    </tr>
+
                 </tbody>
             </template>
         </v-simple-table>
+        <!-- <pre>{{ condiciones }}</pre> -->
     </v-card>
 </template>
 
 <script>
+import { mapState } from 'vuex';
+
 export default {
     props: {
         atencion: { type: Object },
@@ -77,6 +90,12 @@ export default {
             countdown: '',
 
         }
+    },
+
+    computed: {
+        ...mapState({
+            condiciones: state => state.repo.maestras.tiposCondicionPaciente,
+        }),
     },
 
     mounted() {
