@@ -3,7 +3,6 @@
 namespace Modules\Farmacia\Http\Resources\NotaIngreso;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Caja\Models\CajaComprobantePago;
 
 class NotaIngresoShowResource extends JsonResource
 {
@@ -16,8 +15,12 @@ class NotaIngresoShowResource extends JsonResource
     public function toArray($request)
     {
         $notaIngreso = $this->notaIngreso;
-        $comprobante = $this->documentoView->comprobante;
+        $comprobante = $notaIngreso->comprobante;
+        if (!$comprobante->exists) {
+            $comprobante = $this->documentoView->comprobante;
+        }
         $atencion = $notaIngreso->atencion;
+        $detalles = $this->detalles->sortBy('Item');
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
@@ -54,7 +57,7 @@ class NotaIngresoShowResource extends JsonResource
             'CuentaInfo'            => null,
             'HC'                    => $notaIngreso->paciente ? $notaIngreso->paciente->NroHistoriaClinica : null,
             'Paciente'              => $notaIngreso->paciente ? $notaIngreso->paciente->FullName : null,
-            'Detalles'              => DetalleShowResource::collection($this->detalles),
+            'Detalles'              => DetalleShowResource::collection($detalles),
             // 'TipoPrecioNiN'         => null,
             // 'EsUnaDonacionOestrategico' => null,
             'Total'                 => $this->Total,

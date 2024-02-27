@@ -12,6 +12,7 @@ use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Carbon\Carbon;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Caja\Models\FactBienPago;
 use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
@@ -88,9 +89,27 @@ class NotaIngreso extends ModelSIGH
         return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumeroE', 'MovTipoE'], ['MovNumero', 'MovTipo']);
     }
 
+    public function comprobante()
+    {
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
     public static function store($request)
     {
         $detalles = $request->Detalles;
+        if ($request->IdCuenta > 0) {
+            $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
+            $request->IdPaciente = $cuenta->IdPaciente;
+            $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
+            $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+        }
+        if($request->IdComprobantePago > 0){
+            $DocumentoNumero = strtoupper($request->Serie) . '-' . cajaDocNumeroFormat($request->Correlativo);
+            // $request->DocumentoNumero = $DocumentoNumero;
+            foreach ($detalles as $key => $item) {
+                $detalles[$key]['DocumentoNumero'] = $DocumentoNumero;
+            }
+        }
         /**********  graba tabla correlativos farmTipoDocumentos  ***************/
         $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(1);
         $request->MovNumero = $numDoc;
@@ -106,7 +125,6 @@ class NotaIngreso extends ModelSIGH
         }
         $notaIngreso = new NotaIngreso();
         $notaIngreso = $notaIngreso->saveData($request);
-        dd($notaIngreso->toArray());
 
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
@@ -151,7 +169,6 @@ class NotaIngreso extends ModelSIGH
 
     public function storeBienDevoluciones($detalles, $request)
     {
-        $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
         $new = new FacturacionBienesDevoluciones();
         $new->MovNumeroE = $this->MovNumero;
         $new->MovTipoE = $this->MovTipo;
@@ -167,7 +184,7 @@ class NotaIngreso extends ModelSIGH
             $new->CantidadAdevolver = $item['Cantidad'];
             $new->save();
 
-            $tipoFinanciamiento = $cuenta->tipoFinanciamiento;
+            $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
                     ->where('IdProducto', $item['IdProducto'])->first();

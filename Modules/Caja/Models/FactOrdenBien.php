@@ -94,7 +94,7 @@ class FactOrdenBien extends ModelSIGH
         return $this->belongsTo(FarmPreVenta::class, 'idPreventa', 'idPreventa');
     }
 
-    public function storeVentaDetalles($detalles)
+    public function storeDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $detalle) {

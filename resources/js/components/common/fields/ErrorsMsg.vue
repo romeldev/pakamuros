@@ -1,5 +1,5 @@
 <template>
-    <div class="v-messages error--text">
+    <div v-if="errors" class="v-messages error--text">
         <template v-if="Array.isArray(errors)">
             <div v-for="(row, key) in errors" :key="key">
                 <div class="v-messages__wrappers">

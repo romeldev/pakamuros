@@ -27,7 +27,6 @@ class MovIngreso extends FarmMovimiento
         $lnItem = 1;
         $newMovDetalles = collect([]);
         foreach ($detalles as $key => $detalle) {
-            $detalle['DocumentoNumero'] = $this->DocumentoNumero;
             $detalle['IdAlmanceDestino'] = $this->idAlmacenDestino;
             $detalle['MovNumero'] = $this->MovNumero;
             $detalle['FechaMovimiento'] = $currentDate;

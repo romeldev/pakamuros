@@ -5,8 +5,11 @@ namespace Modules\Farmacia\Http\Requests;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\MovIngreso;
+use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
@@ -86,7 +89,6 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function withValidator($validator)
     {
-        // $validator->addExtension('receta_farm_despacho', new RecetaFarmDespachoRule());
         $validator->after(function ($validator) {
             $this->validateWithConcept($validator);
         });
@@ -94,6 +96,9 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateWithConcept($validator)
     {
+        if ($this->IdTipoConcepto == 4) {
+            $validator->errors()->add('IdTipoConcepto', 'Distribución solo se puede realizar en nota de salida');
+        }
         $almacen = FarmAlmacen::find($this->IdAlmacenDestino);
         if (!$almacen) {
             $validator->errors()->add('IdAlmacenDestino', 'El Almacen no existe');
@@ -121,12 +126,16 @@ class NotaIngresoStoreRequest extends FormRequest
             if (!isset($this->FechaRecepcion)) {
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
+            $this->validateNroDocumento($validator);
+        }
+        if ($conceptRes['NiDocumentoOrigenId'] != $IdTipoDocNone) {
             if (!isset($this->DocumentoOrigenNumero)) {
                 $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento Origen es requerido');
             }
             if (!isset($this->FechaDocOrigen)) {
                 $validator->errors()->add('FechaDocOrigen', 'La Fecha de Documento Origen es requerida');
             }
+            $this->validateNroDocumentoOrigen($validator);
         }
         /**ES COMPRA */
         $esCompra = $conceptRes['NiEsCompra'];
@@ -163,7 +172,7 @@ class NotaIngresoStoreRequest extends FormRequest
             $validator->errors()->add('IdComprobantePago', 'El Comprobante no existe');
             return;
         }
-        $billTemp =     CajaComprobantePago::WhereNroDocumento($this->Correlativo)->WhereSerie($this->Serie)->first();
+        $billTemp =     CajaComprobantePago::WhereNroDocumento($this->Correlativo)->WhereSerie(strtoupper($this->Serie))->first();
         if ($bill->IdComprobantePago != $billTemp->IdComprobantePago) {
             $validator->errors()->add('RazonSocial', 'La Serie y Correlativo se alteraron despues de seleccionar el comprobante');
         }
@@ -187,6 +196,33 @@ class NotaIngresoStoreRequest extends FormRequest
         // dd($cuenta->InfoText, $this->CuentaInfo);
         if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
             $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
+        }
+    }
+
+    public function validateNroDocumento($validator)
+    {
+        $nroDocumento = (int)$this->DocumentoNumero;
+        $mov = MovIngreso::query()
+            ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
+            ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+            ->where('idTipoConcepto', $this->IdTipoConcepto)
+            ->first();
+        if ($mov) {
+            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        }
+    }
+
+    public function validateNroDocumentoOrigen($validator)
+    {
+        $nroDocumento = (int)$this->DocumentoOrigenNumero;
+        $mov = NotaIngreso::query()
+            ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
+            ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
+            ->where('OrigenIdTipo', $this->DocumentoOrigenId)
+            ->first();
+        if ($mov) {
+            $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
         }
     }
 }

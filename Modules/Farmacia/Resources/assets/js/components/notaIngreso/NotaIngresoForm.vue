@@ -89,7 +89,7 @@
                 <v-col cols="8">
                     <v-row dense>
                         <v-col cols="6">
-                            <v-text-field label="N° Documento" hide-details="auto" dense outlined
+                            <v-text-field label="N° Documento" hide-details="auto" dense outlined v-mask="'################'"
                                 :disabled="disable.DocumentoNumero" v-model="form.DocumentoNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
@@ -219,11 +219,22 @@
                                 v-model="item.Nombre">
                             </v-text-field> -->
                         </template>
+                        <template #Lote="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
+                                background-color="blue lighten-5" v-model="item.Lote"
+                                :readonly="readonly || disable.Detalles">
+                            </v-text-field>
+                        </template>
+                        <template #FechaVencimiento="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
+                                background-color="blue lighten-5" v-model="item.FechaVencimiento"
+                                :readonly="readonly || disable.Detalles" type="date">
+                            </v-text-field>
+                        </template>
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
                                 append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
-                                :max="item.CantidadMax" @keyup="changeCantidad(item)"
-                                :readonly="readonly || disable.Detalles">
+                                @keyup="changeCantidad(item)" :readonly="readonly || disable.Detalles">
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">

@@ -31,23 +31,27 @@ class NotaIngresoController extends Controller
         $ingreso->load([
             'detalles.bien.saldos',
             'notaIngreso.atencion.cuenta',
+            'notaIngreso.comprobante',
             'estado',
             'tipoConcepto',
             'tipoDocumento',
             'origen',
             'destino',
-            'documentoView.comprobante'
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
 
     public function fix()
     {
-        $records = NotaIngreso::where('idCuentaAtencion', '>', 0)
-        ->whereNull('idPaciente')
-        ->with('atencion')
+        $records = MovIngreso::select('idTipoConcepto')
+        ->with('tipoConcepto')
+        ->whereHas('notaIngreso')
+        ->whereHas('destino', function ($q) {
+            $q->where('idTipoLocales', 'F');
+        })
+        ->groupBy('idTipoConcepto')
         ->get();
-        // dd($records->toArray());
+        dd($records->toArray());
         foreach ($records as $key => $row) {
             $row->idPaciente = $row->atencion->IdPaciente;
             $row->save();

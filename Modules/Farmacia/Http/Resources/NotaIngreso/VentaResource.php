@@ -32,6 +32,7 @@ class VentaResource extends JsonResource
             "IdOrden"               => $this->ordenBien->idOrden ?? null,
             //aditionals
             "IdCuenta"      => $this->idCuentaAtencion,
+            'IdPaciente'    => $this->atencion->IdPaciente ?? null,
         ];
     }
 }
