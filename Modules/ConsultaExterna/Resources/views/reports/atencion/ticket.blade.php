@@ -12,7 +12,7 @@
 @section('cupo', $cupo)
 
 @if ($ordenPago)
-    <span>N° Ord.Pago: {{$ordenPago->idOrdenPago}}</span>
+    @section('ordenPago','N° Ord.Pago: '.$ordenPago->idOrdenPago)
 @endif
 @section('fecha',$cita->FechaInicio->format('d/m/Y'))
 @section('hora',$cita->FechaInicio->format('h:i A'))
