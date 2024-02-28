@@ -115,6 +115,9 @@
                     <v-btn @click="clickCrud('delete', item, index )" icon small>
                         <v-icon small>mdi-delete</v-icon>
                     </v-btn>
+                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Generar Reporte">
+                        <v-icon small>mdi-file-pdf-box</v-icon>
+                    </v-btn>
                 </template>
                 <template v-slot:[`item.selector`]="{ item }" >
                     <v-btn @click="$emit('click:select', {item} )" icon small>
@@ -156,7 +159,7 @@ export default {
             loading: false,
 
             form: new Form({
-                NroDocumento: null,
+                NroDocumento: '72918104',
                 NroHistoriaClinica: null,
                 AppelidosNombres: null,
                 // BuscarPor: 'NroDocumento', //NroDocumento, NroHistoria, AppelidosNombres
@@ -207,6 +210,10 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})
         },
