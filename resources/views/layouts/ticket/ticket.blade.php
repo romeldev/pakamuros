@@ -31,6 +31,7 @@
             <span style="margin-left: 32px;">Hora: @yield('hora')</span>
             </strong>
         </div>
+        <div>@yield('ordenPago')</div>
         <div>Consultorio: @yield('consultorio')</div>
         <div>Médico: @yield('medico')</div>
         <hr class="line">
