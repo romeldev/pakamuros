@@ -129,6 +129,9 @@
         $telefono =  $getValue('TELEFONO');
 
         $now = now();
+
+
+        $edad = $atencion? $atencion->EdadText: null;
     @endphp
 
     
@@ -185,9 +188,10 @@
 
         <tr>
             <td>Nombre del Paciente:</td>
-            <td colspan="2">{{ $paciente->ApellidoPaterno }}</td>
-            <td colspan="2">{{ $paciente->ApellidoMaterno }}</td>
+            <td colspan="2">{{ $paciente->ApellidoPaterno.' '.$paciente->ApellidoMaterno }}</td>
             <td colspan="2">{{ $paciente->Nombres }}</td>
+            <td colspan="1">Edad:</td>
+            <td colspan="1">{{ $edad }}</td>
         </tr>
 
         <tr>

@@ -71,10 +71,19 @@ class PacienteController extends Controller
     {   
         $atencion = $paciente->atenciones()
             ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->whereYear('FechaIngreso', date('Y'))
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc')
             ->first();
 
+        // sino tiene ningua atencion en el año actual obtener la ultima pasada
+        if(!$atencion){
+            $atencion = $paciente->atenciones()
+                ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                ->orderBy('FechaIngreso', 'desc')
+                ->orderBy('HoraIngreso', 'desc')
+                ->first();
+        }
 
         $fuenteFinanciamiento = $atencion? $atencion->FuenteFinanciamiento: null;
         $filiacion = null;
@@ -82,7 +91,7 @@ class PacienteController extends Controller
             $filiacion = $atencion->DatosAdicionales->SisFiliacion;
         }
 
-        $view = view('archivoclinico::reports.hoja-filiacion', compact(['paciente', 'fuenteFinanciamiento', 'filiacion']))->render();
+        $view = view('archivoclinico::reports.hoja-filiacion', compact(['paciente', 'fuenteFinanciamiento', 'filiacion', 'atencion']))->render();
 
         if(request()->format=='html') return $view;
 
