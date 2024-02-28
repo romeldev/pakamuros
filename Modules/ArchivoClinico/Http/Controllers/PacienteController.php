@@ -72,16 +72,16 @@ class PacienteController extends Controller
         $atencion = $paciente->atenciones()
             ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->whereYear('FechaIngreso', date('Y'))
-            ->orderBy('FechaIngreso', 'desc')
-            ->orderBy('HoraIngreso', 'desc')
+            ->orderBy('FechaIngreso', 'asc')
+            ->orderBy('HoraIngreso', 'asc')
             ->first();
 
         // sino tiene ningua atencion en el año actual obtener la ultima pasada
         if(!$atencion){
             $atencion = $paciente->atenciones()
                 ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-                ->orderBy('FechaIngreso', 'desc')
-                ->orderBy('HoraIngreso', 'desc')
+                ->orderBy('FechaIngreso', 'asc')
+                ->orderBy('HoraIngreso', 'asc')
                 ->first();
         }
 
