@@ -182,7 +182,7 @@
                                     hide-details="auto" type="number" dense label="Cant."></v-text-field>
                             </v-col>
                             <v-col cols="12">
-                                <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader">
+                                <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader" :perPage="10">
                                     <template slot="Cantidad" slot-scope="{ item }">
                                         <v-text-field @keyup="changeCantidad(item)" @keydown.tab="newService()"
                                             :readonly="disables.items" v-model="item.Cantidad" hide-details="auto" dense>
@@ -206,8 +206,8 @@
                                             dense>
                                         </v-text-field>
                                     </template>
-                                    <template slot="actions" slot-scope="{ item, index }">
-                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, index)"
+                                    <template slot="actions" slot-scope="{ item }">
+                                        <v-btn :disabled="disables.rmItems" @click="removeService(item, item.idx_xyz)"
                                             color="error" x-small icon><v-icon small>mdi-delete</v-icon>
                                         </v-btn>
                                     </template>
