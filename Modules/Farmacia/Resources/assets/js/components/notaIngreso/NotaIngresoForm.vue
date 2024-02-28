@@ -220,35 +220,41 @@
                         <template #nro="{ index }">
                             {{ index + 1 }}
                         </template>
-                        <template #Nombre="{ item }">
-                            <span><strong class="primary--text">({{ item.Item }})</strong> {{ item.Nombre }}</span><br>
+                        <template #Nombre="{ item, index }">
+                            <span>
+                                <strong class="primary--text">({{ item.Item ?? index + 1 }})
+                                </strong> {{ item.Nombre }}
+                            </span><br>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                             <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                 :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                 v-model="item.Nombre">
                             </v-text-field> -->
                         </template>
+                        <template #TipoSalidaBienInsumo="{ item }">
+                            <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor" :items="meta['tiposSalida'] || []"
+                                v-model="item.IdTipoSalidaBienInsumo" :readonly="disableDetails">
+                            </v-select>
+                        </template>
                         <template #Lote="{ item }">
-                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
-                                :background-color="detailsColor" v-model="item.Lote" :readonly="disableDetails">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
+                                v-model="item.Lote" :readonly="disableDetails">
                             </v-text-field>
                         </template>
                         <template #FechaVencimiento="{ item }">
-                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
-                                :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="disableDetails"
-                                type="date">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
+                                v-model="item.FechaVencimiento" :readonly="disableDetails" type="date">
                             </v-text-field>
                         </template>
                         <template #RegistroSanitario="{ item }">
-                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
-                                :background-color="detailsColor" v-model="item.RegistroSanitario"
-                                :readonly="disableDetails">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
+                                v-model="item.RegistroSanitario" :readonly="disableDetails">
                             </v-text-field>
                         </template>
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" :background-color="detailsColor" v-model="item.Cantidad"
-                                @keyup="changeCantidad(item)" :readonly="disable.DetallesCant || readonly">
+                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
@@ -335,6 +341,7 @@ export default {
             IdCuenta: true,
             Detalles: false,
             DetallesCant: false,
+            DetallesHeaderAdd: false,
         })
     }),
     computed: {
@@ -349,7 +356,7 @@ export default {
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: false },
-                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "5rem" },
+                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
@@ -361,6 +368,9 @@ export default {
             ];
             if (this.action !== 'create') {
                 return headers.filter(x => !['FechaDocumento', 'AlmacenOrigen', 'actions'].includes(x.value));
+            }
+            if (this.disable.DetallesHeaderAdd) {
+                return headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
             }
             return headers;
         },
@@ -465,11 +475,13 @@ export default {
             }
         },
         async handleBuscarMedicamento({ item }) {
+            this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
+                Codigo: item.Codigo,
                 IdProducto: item.IdProducto,
                 Precio: item.Precio,
                 Cantidad: 0,
@@ -597,6 +609,7 @@ export default {
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
             this.form.Detalles = [];
             for (let venta of ventas) {
                 for (let item of venta.Detalles) {
