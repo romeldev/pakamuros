@@ -1,6 +1,6 @@
 <template>
     <CDataForm dialogWidth="110rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
-        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
+        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit" fullscreen>
         <template #title.prepend>
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
@@ -89,8 +89,9 @@
                 <v-col cols="8">
                     <v-row dense>
                         <v-col cols="6">
-                            <v-text-field label="N° Documento" hide-details="auto" dense outlined v-mask="'################'"
-                                :disabled="disable.DocumentoNumero" v-model="form.DocumentoNumero" :loading="form.busy"
+                            <v-text-field label="N° Documento" hide-details="auto" dense outlined
+                                v-mask="'################'" :disabled="disable.DocumentoNumero"
+                                v-model="form.DocumentoNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
@@ -196,9 +197,17 @@
                         </v-col>
                     </v-row>
                 </v-col>
+                <v-col cols="2" class="text-left">
+                    <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()">
+                        <v-icon left>mdi-magnify</v-icon>
+                        FARMACIA
+                    </v-btn>
+                    <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
+                        :closeAfterSelect="false" :tipoPrecioNiN="form.TipoPrecioNiN" />
+                </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
-                        :readonly="readonly || disable.Detalles" :perPage="-1">
+                        :readonly="readonly || disable.DetallesCant" :perPage="-1">
                         <template #DocumentoNumero="{ item }">
                             <span style="font-size: 0.7rem;">{{ item.DocumentoNumero }}</span>
                         </template>
@@ -221,20 +230,25 @@
                         </template>
                         <template #Lote="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
-                                background-color="blue lighten-5" v-model="item.Lote"
-                                :readonly="readonly || disable.Detalles">
+                                :background-color="detailsColor" v-model="item.Lote" :readonly="disableDetails">
                             </v-text-field>
                         </template>
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
-                                background-color="blue lighten-5" v-model="item.FechaVencimiento"
-                                :readonly="readonly || disable.Detalles" type="date">
+                                :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="disableDetails"
+                                type="date">
+                            </v-text-field>
+                        </template>
+                        <template #RegistroSanitario="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" append-icon=""
+                                :background-color="detailsColor" v-model="item.RegistroSanitario"
+                                :readonly="disableDetails">
                             </v-text-field>
                         </template>
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
-                                @keyup="changeCantidad(item)" :readonly="readonly || disable.Detalles">
+                                append-icon="" :background-color="detailsColor" v-model="item.Cantidad"
+                                @keyup="changeCantidad(item)" :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
@@ -251,7 +265,11 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
+import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
+    components: {
+        BuscarMedicamento
+    },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
         dialog: false,
@@ -316,6 +334,7 @@ export default {
             HC: true,
             IdCuenta: true,
             Detalles: false,
+            DetallesCant: false,
         })
     }),
     computed: {
@@ -330,15 +349,15 @@ export default {
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: false },
-                { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
+                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "5rem" },
+                { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
-                { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" },
+                { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
-                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "5rem" },
-                { text: "", value: "actions", sortable: false, "width": "1rem" }
+                { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
             if (this.action !== 'create') {
                 return headers.filter(x => !['FechaDocumento', 'AlmacenOrigen', 'actions'].includes(x.value));
@@ -380,6 +399,18 @@ export default {
         isCentroSalud() {
             return this.meta['config']?.[282] === 'S';
         },
+        disableDetails() {
+            return this.disable.Detalles || this.readonly;
+        },
+        detailsColor() {
+            return this.disableDetails ? null : 'blue lighten-5';
+        },
+        showFarmBtn() {
+            return this.isCreate && this.form.IdAlmacenDestino && this.form.IdTipoConcepto;
+        }
+    },
+    created() {
+        this.getResources();
     },
     methods: {
         ...mapActions({
@@ -412,11 +443,38 @@ export default {
             this.form.IdAlmacenDestino = this.idFarmVentaDefault;
             this.action = action;
             this.dialog = true;
-            this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
             }
+        },
+        async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
+            //sghVentaEstrategico
+            if (IdTipoSalidaBienInsumo == 3) {
+                let { value } = await Swal.fire({
+                    text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
+                    icon: 'question',
+                    showDenyButton: true,
+                    confirmButtonText: "Si, solo VENTA!",
+                    denyButtonText: "No, solo ESTRATEGICO!",
+                });
+                if (value) return 1;
+                return 2;
+            } else {
+                return IdTipoSalidaBienInsumo;
+            }
+        },
+        async handleBuscarMedicamento({ item }) {
+            let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            this.form.Detalles.push({
+                IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
+                Nombre: item.Descripcion,
+                IdProducto: item.IdProducto,
+                Precio: item.Precio,
+                Cantidad: 0,
+                Total: 0,
+            });
         },
         closeForm() {
             this.clearForm();
@@ -512,7 +570,7 @@ export default {
                 await this.changeConcepto();
                 this.form.fillMatch(data);
             } catch (error) {
-
+                this.$toast2('error', error);
             } finally {
                 this.form.busy = false;
             }
@@ -538,6 +596,7 @@ export default {
             }
         },
         handleVentasWithDetails(ventas) {
+            this.disable.Detalles = true;
             this.form.Detalles = [];
             for (let venta of ventas) {
                 for (let item of venta.Detalles) {
@@ -599,6 +658,7 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
+            this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
 
@@ -646,7 +706,7 @@ export default {
                 //Donaciones
                 this.form.EsUnaDonacionOestrategico = 4;
                 this.disable.RUC = false;
-            } if (item.value == 8) {
+            } else if (item.value == 8) {
                 //Estrategicos
                 this.form.EsUnaDonacionOestrategico = 2;
             } else {

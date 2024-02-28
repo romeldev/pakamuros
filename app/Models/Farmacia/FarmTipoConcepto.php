@@ -23,7 +23,7 @@ class FarmTipoConcepto extends Model
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Concepto')->get()->transform(function ($item) {
             return [
                 'value' => $item->idTipoConcepto,
                 'text'  => $item->Concepto

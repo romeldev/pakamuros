@@ -118,9 +118,6 @@ export default {
             }
             return headers;
         },
-        conceptos() {
-            return this.conceptosCmp.filter(x => x.TipoMov === 'E');
-        }
     },
     created() {
         this.getMaestras();

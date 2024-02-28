@@ -12,6 +12,7 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
@@ -229,5 +230,34 @@ class CommonController extends Controller
             $q->where('TipoMov', 'E');
         })->DisplaySelect();
         return $meta;
+    }
+
+    public function getMedicamentosSegunConcepto(Request $request)
+    {
+        $data = CatalogoBienInsumo::query()
+            ->whereHas('puntoCargaBienInsumo', function ($q) {
+                $q->where('IdPuntoCarga', 5);
+            })
+            ->whereHas('precios', function ($q) {
+                $q->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', 1);
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function ($q, $value) {
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->tipoPrecioNiN == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
+                $q->with(['precios' => function ($q) {
+                    $q->where('Activo', true)
+                        ->where('idTipoFinanciamiento', 1);
+                }]);
+            })
+            ->with('tipoSalida')
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Farmacia\Http\Resources\MedicamentosSegunConceptoResource::collection($data)->additional([]);
     }
 }
