@@ -25,7 +25,7 @@
 @section('archivo',$atencion->Paciente->NumeroArchivo)
 @section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
 
-@section('creadoPor',ucwords(mb_convert_case($cuenta->UsuarioCrea->Nombres.' '.$cuenta->UsuarioCrea->ApellidoPaterno,MB_CASE_LOWER, "UTF-8")))
+@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($cuenta->UsuarioCrea->Nombres.' '.$cuenta->UsuarioCrea->ApellidoPaterno,MB_CASE_LOWER, "UTF-8")))
 @section('fechaCrea',$cuenta->FechaCreacion->format('d/m/Y h:i A'))
 
 @if ($atencion->ServicioIngreso->Triaje===true)
