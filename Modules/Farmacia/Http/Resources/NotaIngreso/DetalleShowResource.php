@@ -15,6 +15,7 @@ class DetalleShowResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'Item'          => $this->Item,
             'IdProducto'    => $this->idProducto,
             'Codigo'        => $this->bien->Codigo,
             'Nombre'        => $this->bien->Nombre,
@@ -24,12 +25,14 @@ class DetalleShowResource extends JsonResource
             'Total'         => $this->Total,
             'MovNumero'     => $this->MovNumero,
             'MovTipo'       => $this->MovTipo,
-            // 'CantidadDevuelta'  => $this->devoluciones->sum('CantidadAdevolver'),
             'Lote'          => $this->Lote,
+            'DocumentoNumero'   => $this->DocumentoNumero,
             'RegistroSanitario' => $this->RegistroSanitario,
             'FechaVencimiento'  => $this->FechaVencimiento->format('Y-m-d'),
             'IdOrden'           => $this->ordenBien->idOrden ?? null,
             'BienesFinanciados' => $this->BienesFinanciados,
+            'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
+            'TipoSalidaBienInsumo'      => $this->tipoSalida->tipo,
         ];
     }
 }

@@ -103,7 +103,6 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
-            { text: 'Fecha', value: 'FechaCreacion' },
             { text: 'N° Comprobante', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
             { text: 'Tipo Financiamiento', value: 'TipoFinanciamiento' },
@@ -114,6 +113,7 @@ export default {
             { text: 'IdPreVenta', value: 'IdPreVenta' },
             { text: 'Usuario', value: 'Usuario' },
             { text: 'Farmacia Origen', value: 'FarmaciaOrigen' },
+            { text: 'Fecha', value: 'FechaCreacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),

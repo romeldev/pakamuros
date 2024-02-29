@@ -69,6 +69,7 @@ class CitaController extends Controller
             ->orderBy('HoraInicio', 'ASC')
             ->get();
 
+
         return BuscarCitaResource::collection($data);
     }
 

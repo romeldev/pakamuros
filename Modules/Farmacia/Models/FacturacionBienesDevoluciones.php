@@ -34,4 +34,9 @@ class FacturacionBienesDevoluciones extends ModelSIGH
         'FechaAutoriza' => 'datetime',
         'IdUsuarioAutoriza' => 'integer',
     ];
+
+    public function detalles()
+    {
+        return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
+    }
 }

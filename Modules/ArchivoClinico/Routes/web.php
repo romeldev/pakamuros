@@ -44,4 +44,9 @@ Route::prefix('archivoclinico')->group(function () {
     Route::apiResource('archivero-hc','ArchiveroHCController');
     Route::get('archivero-servicio','ArchiveroHCController@archiveroServiciosPaginate');
     Route::get('servicios','ArchiveroHCController@archiveroServicios');
+
+
+
+    Route::get('pacientes/{paciente}/hoja-filiacion','PacienteController@hojaFiliacion');
+
 });

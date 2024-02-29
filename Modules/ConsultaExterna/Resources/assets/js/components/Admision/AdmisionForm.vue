@@ -9,6 +9,10 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
+
+
+
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -379,6 +383,14 @@
             </v-card-text>
 
             <v-card-actions>
+
+                <v-btn small class="info"
+                    v-if="form.Paciente.IdPaciente"
+                    @click="goHojaFiliacion(form.Paciente.IdPaciente)"
+                >
+                    Hoja de filiación
+                </v-btn>
+
                 <v-chip color="orange"
                     text-color="white"
                     v-if="form.EsCitaAdicional"
@@ -606,6 +618,10 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+        
         async lanzarEvento(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{

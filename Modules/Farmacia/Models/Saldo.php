@@ -35,6 +35,9 @@ class Saldo extends ModelSIGH {
         return $this->hasMany(SaldoDetallado::class, ['idAlmacen', 'idProducto'], ['idAlmacen', 'idProducto']);
     }
 
+    /**
+     * @param $fechaVencimiento d-m-Y
+     */
     public static function actualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento,int $cantidad, $precio,int $idTipoSalidaBienInsumo)
     {
         $upd_data = [

@@ -4,9 +4,11 @@ namespace Modules\Caja\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\Traits\HasCompositePrimaryKey;
 
 class FactBienPago extends ModelSIGH {
 
+    use HasCompositePrimaryKey;
     protected $table = 'FacturacionBienesPagos';
     protected $primaryKey = ['IdOrden', 'IdProducto'];
     public $incrementing = false;

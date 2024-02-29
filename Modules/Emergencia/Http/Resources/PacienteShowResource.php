@@ -108,6 +108,10 @@ class PacienteShowResource extends JsonResource
 
             'Imagen' => $this->Imagen,
             'Firma' => $this->Firma,
+
+            'FactorSanguineo' => $this->FactorSanguineo,
+            'GrupoRh' => $this->GrupoRh,
+            'Religion' => $this->Religion,
         ];
     }
 }

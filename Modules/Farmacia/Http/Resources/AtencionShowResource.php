@@ -146,13 +146,7 @@ class AtencionShowResource extends JsonResource
                 'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
                 'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
             ],
-            'CuentaInfo' => implode(' ', [
-                "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
-                "(" . $this->tipoFinanciamiento->Descripcion . ")",
-                "(" . $this->Cuenta->Estado->Descripcion . ")",
-                "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
-                "(" . $ServicioActual->Nombre . ")",
-            ])
+            'CuentaInfo' => $this->InfoText,
         ];
     }
 }

@@ -17,6 +17,14 @@
             <ModoTema />
             <v-divider class="ma-0"></v-divider>
 
+            <v-list-item @click.prevent="openConsultaColegioMedico">
+                <v-list-item-title>
+                    <v-icon>mdi-magnify</v-icon>
+                    Colegio Médico
+                </v-list-item-title>
+                <ConsultaColegioMedico ref="ConsultaColegioMedico" />
+            </v-list-item>
+
         </v-list>
     </v-navigation-drawer>
 </template>
@@ -88,6 +96,12 @@ export default {
                 this.$emit("update:right", val);
             },
         },
+    },
+
+    methods: {
+        openConsultaColegioMedico() {
+            this.$refs.ConsultaColegioMedico.open()
+        }
     },
 }
 </script>

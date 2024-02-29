@@ -21,7 +21,7 @@ class NotaIngresoResource extends JsonResource
             // 'Comprobante'           => $this->documentoView->DocumentoNumero ?? null,
             'Comprobante'           => null,
             'RegistroSanitario'     => null,
-            'FechaCreacion'         => $this->fechaCreacion,
+            'FechaCreacion'         => $this->fechaCreacion->format('Y-m-d H:i'),
             'Estado'                => $this->estado->Estado,
             'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'danger',
             'EstadoId'              => $this->idEstadoMovimiento,

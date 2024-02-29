@@ -525,7 +525,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.$emit("update:right", val);
       }
     }
-  })
+  }),
+  methods: {
+    openConsultaColegioMedico: function openConsultaColegioMedico() {
+      this.$refs.ConsultaColegioMedico.open();
+    }
+  }
 });
 
 /***/ }),
@@ -710,7 +715,7 @@ var render = function render() {
         return _vm.onClear();
       }
     }
-  }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-broom")]), _vm._v("\n            Limpiar cache\n        ")], 1)], 1);
+  }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-broom")]), _vm._v("\n        Limpiar cache\n    ")], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -1322,7 +1327,16 @@ var render = function render() {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("ModoTema"), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
-  })], 1)], 1);
+  }), _vm._v(" "), _c("v-list-item", {
+    on: {
+      click: function click($event) {
+        $event.preventDefault();
+        return _vm.openConsultaColegioMedico.apply(null, arguments);
+      }
+    }
+  }, [_c("v-list-item-title", [_c("v-icon", [_vm._v("mdi-magnify")]), _vm._v("\n                Colegio Médico\n            ")], 1), _vm._v(" "), _c("ConsultaColegioMedico", {
+    ref: "ConsultaColegioMedico"
+  })], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

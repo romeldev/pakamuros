@@ -179,6 +179,10 @@ export default {
             const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
             this.items.splice(index, 1);
           }
+          if (action == 'reprogramar') {
+            const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
+            this.items.splice(index, 1,item);
+          }
           this.cargaEventos();
         }else{
             this.$store.dispatch("SWAL_MESSAGE", {

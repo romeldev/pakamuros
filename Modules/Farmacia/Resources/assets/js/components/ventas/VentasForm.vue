@@ -39,9 +39,9 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-select label="Tipo Documento" hide-details="auto" dense outlined readonly disabled
-                                v-model="form.DocumentoIdtipo" :items="tiposDocumento" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoIdtipo')">
+                            <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
+                                v-model="form.DocumentoIdTipo" :items="tiposDocumento" :loading="form.busy"
+                                :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-select>
                         </v-col>
                         <v-col cols="3">
@@ -228,7 +228,7 @@ export default {
             IAFANoCubre: false,
             /*FarmMovimiento*/
             DocumentoNumero: null,
-            DocumentoIdtipo: null,
+            DocumentoIdTipo: null,
             FechaCreacion: null,
             IdAlmacen: null,
             Estado: null,
@@ -334,7 +334,7 @@ export default {
                     this.findPreventa(data.IdPreVenta);
                 }
                 else {
-                    this.findVenta(data.MovNumero, data.MovTipo);
+                    this.findVenta(data.MovNumero);
                 }
             }
         },
@@ -367,7 +367,7 @@ export default {
         },
         async findVenta(movNumero, type) {
             this.form.busy = true;
-            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}-${type}`);
+            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
         },
