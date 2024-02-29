@@ -20,14 +20,16 @@ __webpack_require__.r(__webpack_exports__);
     this.$nextTick(function () {
       // this.$refs.ConsultaReferencia.open()
 
-      _this.$refs.AdmisionForm.open({
-        action: 'create',
-        item: {
-          IdProgramacion: 39952,
-          HoraInicio: '11:00',
-          HoraFin: '11:15'
-        }
-      });
+      _this.$refs.ConsultaColegioMedico.open();
+
+      // this.$refs.AdmisionForm.open({
+      //     action: 'create',
+      //     item: {
+      //         IdProgramacion: 39952,
+      //         HoraInicio: '11:00',
+      //         HoraFin: '11:15',
+      //     }
+      // })
 
       // this.$refs.AdmisionForm.open({
       //     action: 'show',
@@ -72,6 +74,8 @@ var render = function render() {
     }
   }, [_vm._v("Consultar Referencia")])], 1), _vm._v(" "), _c("ConsultaReferencia", {
     ref: "ConsultaReferencia"
+  }), _vm._v(" "), _c("ConsultaColegioMedico", {
+    ref: "ConsultaColegioMedico"
   }), _vm._v(" "), _c("AdmisionForm", {
     ref: "AdmisionForm"
   })], 1);
