@@ -103,7 +103,7 @@ class NotaIngreso extends ModelSIGH
             $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
             $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
         }
-        if($request->IdComprobantePago > 0){
+        if ($request->IdComprobantePago > 0) {
             $DocumentoNumero = strtoupper($request->Serie) . '-' . cajaDocNumeroFormat($request->Correlativo);
             // $request->DocumentoNumero = $DocumentoNumero;
             foreach ($detalles as $key => $item) {
@@ -129,7 +129,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0) {
+        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0 && !isset($request->IdComprobantePago)) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -142,7 +142,7 @@ class NotaIngreso extends ModelSIGH
         }
     }
 
-    public function saveData($request) : NotaIngreso
+    public function saveData($request): NotaIngreso
     {
         $this->DocumentoFechaRecepcion = $request->FechaRecepcion;
         $this->OrigenIdTipo = $request->DocumentoOrigenId;

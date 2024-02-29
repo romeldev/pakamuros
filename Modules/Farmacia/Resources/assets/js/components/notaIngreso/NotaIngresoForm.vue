@@ -197,7 +197,7 @@
                         </v-col>
                     </v-row>
                 </v-col>
-                <v-col cols="2" class="text-left">
+                <v-col cols="2" class="text-left" v-if="showFarmBtn">
                     <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()">
                         <v-icon left>mdi-magnify</v-icon>
                         FARMACIA
@@ -232,8 +232,9 @@
                             </v-text-field> -->
                         </template>
                         <template #TipoSalidaBienInsumo="{ item }">
-                            <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor" :items="meta['tiposSalida'] || []"
-                                v-model="item.IdTipoSalidaBienInsumo" :readonly="disableDetails">
+                            <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
+                                :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
+                                :readonly="disableDetails">
                             </v-select>
                         </template>
                         <template #Lote="{ item }">
@@ -258,8 +259,8 @@
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
-                            <v-btn icon @click="removeDetail(item.idx_xyz)" small :disable="readonly">
-                                <v-icon color="error">mdi-minus-circle-outline</v-icon>
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                                <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
                     </CSlimDataTable>
@@ -416,7 +417,7 @@ export default {
             return this.disableDetails ? null : 'blue lighten-5';
         },
         showFarmBtn() {
-            return this.isCreate && this.form.IdAlmacenDestino && this.form.IdTipoConcepto;
+            return this.isCreate && this.form.IdAlmacenDestino && this.form.IdTipoConcepto && !(!this.isNull(this.form.IdCuenta) || !this.isNull(this.form.IdComprobantePago))
         }
     },
     created() {
@@ -438,15 +439,15 @@ export default {
             this.form.HC = null;
             this.form.Paciente = null;
             this.form.Detalles = [];
+            this.$refs.atencionFieldRef.clear();
             this.disable.HC = false;
         },
         clearComprobante() {
             this.form.IdComprobantePago = null;
-            this.form.IdCuenta = null;
             this.form.Serie = null;
             this.form.Correlativo = null;
             this.form.RazonSocial = null;
-            this.$refs.atencionFieldRef.clear();
+            this.clearCuenta();
             this.form.Detalles = [];
         },
         async openForm(action = 'create', data) {

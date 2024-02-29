@@ -39,7 +39,16 @@ class OrdenServicioPago extends ModelSIGH {
         'idUsuarioExonera' => 'integer',
     ];
 
+    protected $attributes =  [
+        'ImporteExonerado' => 0,
+    ];
+
     public function servicioPagos()
+    {
+        return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
+
+    public function detalles()
     {
         return $this->hasMany(ServicioPago::class, 'idOrdenPago', 'idOrdenPago');
     }
@@ -52,10 +61,6 @@ class OrdenServicioPago extends ModelSIGH {
     public function estado(){
         return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
     }
-
-    protected $attributes =  [
-        'ImporteExonerado' => 0,
-    ];
 
     // public static function boot()
     // {
