@@ -254,6 +254,28 @@
                                                     disabled
                                                 ></v-select>
                                             </v-col>
+
+
+                                            <!-- GrupoSanguineo -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense
+                                                    label="Grupo sanguineo"
+                                                    v-model="form.GrupoSanguineo"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GrupoSanguineo')"
+                                                    :error-messages="form.errors.get('GrupoSanguineo')"
+                                                ></v-text-field>
+                                            </v-col>
+                                            <!-- FactorRh -->
+                                            <v-col cols="12" sm="6">
+                                                <v-text-field dense
+                                                    label="Factor Rh"
+                                                    v-model="form.FactorRh"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('FactorRh')"
+                                                    :error-messages="form.errors.get('FactorRh')"
+                                                ></v-text-field>
+                                            </v-col>
                                         </v-row>
                                     </v-col>
                                     <v-col cols="12" sm="6">
@@ -325,6 +347,16 @@
                                                     :error="form.errors.has('IdTipoOcupacion')"
                                                     :error-messages="form.errors.get('IdTipoOcupacion')"
                                                 ></v-autocomplete>
+                                            </v-col>
+                                            <!-- Religion -->
+                                            <v-col cols="12">
+                                                <v-text-field dense
+                                                    label="Religión"
+                                                    v-model="form.Religion"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('Religion')"
+                                                    :error-messages="form.errors.get('Religion')"
+                                                ></v-text-field>
                                             </v-col>
                                             <!-- Observacion -->
                                             <v-col cols="12">
@@ -476,8 +508,9 @@ export default {
                 IdTipoEdad: null,
                 // NombreMadre: null,
                 // FichaFamiliar: null,
-                // GrupoSanguineo: null,
-                // FactorRh: null,
+                GrupoSanguineo: null,
+                FactorRh: null,
+                Religion: null,
                 // UsoWebReniec: null,
                 // Autogenerado: null,
                 // Sector: null,

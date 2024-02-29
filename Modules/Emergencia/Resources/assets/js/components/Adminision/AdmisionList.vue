@@ -95,6 +95,7 @@
                 hide-default-footer
                 mobile-breakpoint="0"
             >
+
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
                 </template>
@@ -123,6 +124,12 @@
                     >{{item.Estado}}</v-chip>
                 </template>
 
+                <template v-slot:[`item.Filiacion`]="{ item }" >
+                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
+                        <v-icon small>mdi-file-pdf-box</v-icon>
+                    </v-btn>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
                         <v-icon small>mdi-eye</v-icon>
@@ -133,6 +140,7 @@
                     <v-btn @click="printHistoria(item)" icon small title="HC.Emergencia">
                         <v-icon small>mdi-file</v-icon>
                     </v-btn>
+
 
                     <v-btn
                         v-if="item.Estancias.length < 2"
@@ -253,6 +261,7 @@ export default {
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
                 { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
+                { text: 'Filiacion', value: 'Filiacion' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
@@ -285,6 +294,10 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+
         startSocket() {
             Echo.private('auth').listen('.nuevo-triaje', (e) => {
                 const data = e.payload

@@ -64,7 +64,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :permissions="permissions" />
+                    <CDataActionsDial hiddeEdit @click="$emit('click:crud', $event, item)" :permissions="permissions" />
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
@@ -118,9 +118,6 @@ export default {
             }
             return headers;
         },
-        conceptos() {
-            return this.conceptosCmp.filter(x => x.TipoMov === 'E');
-        }
     },
     created() {
         this.getMaestras();
