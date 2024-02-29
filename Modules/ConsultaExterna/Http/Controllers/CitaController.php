@@ -71,4 +71,12 @@ class CitaController extends Controller
 
         return BuscarCitaResource::collection($data);
     }
+
+    public function buscarCuposOcupados(Request $request){
+        $data = DB::connection('sigh')
+                    ->table('CuposTemp')
+                    ->where('IdProgramacion',$request->IdProgramacion)
+                    ->get();
+        return response()->json(['data' => $data]);
+    }
 }

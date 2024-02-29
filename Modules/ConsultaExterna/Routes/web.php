@@ -85,4 +85,6 @@ Route::group(['prefix' => 'externa'], function () {
         ->parameters(['admisiones' => 'admision']);
 
     Route::get('admisiones/paciente/{paciente}/historial', 'AdmisionController@pacienteHistorial');
+    Route::post('admisiones/evento/message', 'AdmisionController@eventoCita');
+    Route::get('cupos-ocupados', 'CitaController@buscarCuposOcupados');
 });

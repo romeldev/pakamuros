@@ -318,7 +318,7 @@ export default {
         },
 
         printInvoice(item) {
-            const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
+            const url = `/emergencia/admisiones/${item.IdAtencion}/bill?session=${this.$user().session_id}`
             window.open(url,'_blank');
         },
 

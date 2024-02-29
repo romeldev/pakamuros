@@ -1,6 +1,5 @@
 @php
-
-    $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+    //$usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
     
 @endphp
 <!DOCTYPE html>
@@ -31,6 +30,7 @@
             <span style="margin-left: 32px;">Hora: @yield('hora')</span>
             </strong>
         </div>
+        <div>@yield('ordenPago')</div>
         <div>Consultorio: @yield('consultorio')</div>
         <div>Médico: @yield('medico')</div>
         <hr class="line">
@@ -44,10 +44,10 @@
     </div><!-- fin cuerpo -->
     <hr class="line">
     <div style="font-size: 14px">
-        <!--div>Creado Por: @yield('creadoPor')</div-->
-        <!--div style="margin-left: 79px">@yield('fechaCrea')</div-->
-        <!--div>Impreso Por: {{ ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")) }}</div-->
-        <div style="margin-left: 83px">Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
+        <div>@yield('creadoPor')</div>
+        <div style="margin-left: 79px">@yield('fechaCrea')</div>
+        <div>Impreso Por: {{ ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")) }}</div>
+        <div style="margin-left: 83px">{{ now()->format('d/m/Y h:i A') }}</div>
     </div>
     <div class="text-center text-bold" style="margin: 20px 0;">
         @yield('mensaje')

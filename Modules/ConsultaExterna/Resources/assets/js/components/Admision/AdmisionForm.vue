@@ -558,10 +558,16 @@ export default {
 
             loadingHistorial: false,
             historial: [],
+
+            itemAux: null, // pra websocket
+            ocupado: null,
         }
     },
 
     mounted() {
+    },
+    created(){
+        //this.websocket();
     },
 
     computed: {
@@ -600,6 +606,18 @@ export default {
     },
 
     methods: {
+        async lanzarEvento(item,action){
+            try {
+                await axios.post(`${this.apiResource}/evento/message`,{
+                    formData: { ...item, 'action':action }
+                })
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al lanzar info al Websocket.')
+            } finally {
+                this.loadingHistorial = false
+            }
+        },
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -718,9 +736,14 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.itemAux = item
 
 
             if(action=='create') {
+                /*if (this.ocupado != 1) {
+                    await this.lanzarEvento(item,'abrir')
+                }*/
+                //console.log('item111::'+JSON.stringify(item));
                 this.$nextTick(() => {
                     this.$refs.InfoPaciente.openBuscarPaciente()
                 })
@@ -728,6 +751,8 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
+                //console.log('item222::'+JSON.stringify(item));
+                
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
@@ -756,14 +781,22 @@ export default {
                 this.getHistorial(this.form.Paciente.IdPaciente)
             }
         },
-
-        close() {
+        async close() {
+            if (this.action == 'create') {
+                await this.lanzarEvento(this.itemAux,'cerrar')
+            }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
         },
 
+        closeCupo(){
+            this.form.clear()
+            this.form.reset()
+            this.dialog = false
+            this.historial = []
+        },
 
         async getHistorial(IdPaciente) {
             try {

@@ -62,7 +62,7 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" />
+            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" @updateCupo="updateCupo" />
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario :periodo="form.Periodo" :programacion="programacion"
@@ -359,6 +359,11 @@ export default {
         async submitedCitas() {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
+        },
+        async updateCupo() {
+            //await this.changeProgramacion() // carga citas
+            //this.changeMedico();
+           // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion) //columna citas
         },
         // clearProgramaciones() {
         //     this.programaciones = []
