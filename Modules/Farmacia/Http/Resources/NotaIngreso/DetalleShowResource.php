@@ -14,6 +14,7 @@ class DetalleShowResource extends JsonResource
      */
     public function toArray($request)
     {
+        $saldo = $this->bien->saldos->where('Cantidad', '>', 0)->sum('Cantidad');
         return [
             'Item'          => $this->Item,
             'IdProducto'    => $this->idProducto,

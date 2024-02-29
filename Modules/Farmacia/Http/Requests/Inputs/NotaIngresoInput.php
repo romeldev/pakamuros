@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests\Inputs;
 
+use App\Models\Parametros;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class NotaIngresoInput
@@ -26,7 +27,7 @@ class NotaIngresoInput
             $inputs['Detalles'] = $detalles;
         }
         if ($method === 'DELETE') {
-            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
+            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacenDestino'], $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
@@ -34,6 +35,9 @@ class NotaIngresoInput
             }
             $inputs['Detalles'] = $detalles;
         }
+        $inputs['Parametros'] = Parametros::getValues([
+            220, //DiasMinDespacho
+        ]);
         return $inputs->all();
     }
 }

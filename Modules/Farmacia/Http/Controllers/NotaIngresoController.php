@@ -72,6 +72,20 @@ class NotaIngresoController extends Controller
         return response()->json('Ok', 200);
     }
 
+public function destroy(NotaIngreso $ingreso, Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $ingreso->load('Movimiento.Detalles');
+            $ingreso->anular($request);
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
+    }
+
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         $query = MovIngreso::query()
@@ -91,7 +105,7 @@ class NotaIngresoController extends Controller
             ->orderBy('FechaCreacion', 'desc');
 
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
-        isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '<=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
