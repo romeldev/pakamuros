@@ -28,7 +28,7 @@ td {
     /* padding: 5px; */
     padding: 2px;
     text-align: center;
-    vertical-align: baseline!important;
+    vertical-align: baseline !important;
 }
 
 .text-left {
@@ -98,7 +98,7 @@ table.table-manual {
 
     /* tamaño de letra en 5 puntos */
     /* font-size: 7px !important; */
-    font-size: 6px !important;
+    font-size: 7px !important;
 
     /* color de fondo */
     /* background-color: rgb(254, 179, 179); */
@@ -106,11 +106,14 @@ table.table-manual {
 
 
 table.table-manual td {
-    padding: 0px 4px; /* ajusta este valor según tus necesidades */
+    padding: 1px 4px; /* ajusta este valor según tus necesidades */
+    vertical-align: baseline !important;
+    line-height: 0.9;
+
 }
 
 .celda {
-    max-height: 6px; /* Altura de la celda */
+    max-height: 7px; /* Altura de la celda */
     overflow: hidden; /* Oculta cualquier contenido que sobresalga del div */
     text-overflow: ellipsis; /* Agrega puntos suspensivos (...) al final del texto truncado */
 }
