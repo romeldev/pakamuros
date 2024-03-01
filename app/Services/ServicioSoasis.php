@@ -31,23 +31,15 @@ class ServicioSoasis
     public function consultaPaquete($nombrePaquete)
     {
         try {
-            // $url = $this->webserviceOriginal;
-            // $url = explode('cxf', $url)[0];
-            // $url = "{$url}cxf/rest/v1/paquete/{$nombrePaquete}";
-
-            // $res = Http::withoutVerifying()
-    		// 	->withBasicAuth($this->usuario, $this->autorizacion)
-            //     ->get($url);
-
-
-
-            $url = "https://ws01.sis.gob.pe/cxf/rest/v1/paquete/{$nombrePaquete}"; // temporalmente solo para testing
+            // https://ws01.sis.gob.pe/cxf/rest/v1/paquete/0000421020240210016
+            $url = $this->webserviceOriginal;
+            $url = explode('cxf', $url)[0];
+            $url = "{$url}cxf/rest/v1/paquete/{$nombrePaquete}";
 
             $res = Http::withoutVerifying()
-    			->withBasicAuth('00004210', 'kAES6pPT')
+    			->withBasicAuth($this->usuario, $this->autorizacion)
                 ->get($url);
 
-            dd($res->status());
                 
             if($res->status()==200){
                 $data = $res->json();
