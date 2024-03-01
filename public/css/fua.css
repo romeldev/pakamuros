@@ -109,7 +109,7 @@ table.table-manual td {
 }
 
 .celda {
-    max-height: 9px; /* Altura de la celda */
+    max-height: 7px; /* Altura de la celda */
     overflow: hidden; /* Oculta cualquier contenido que sobresalga del div */
     text-overflow: ellipsis; /* Agrega puntos suspensivos (...) al final del texto truncado */
 }
