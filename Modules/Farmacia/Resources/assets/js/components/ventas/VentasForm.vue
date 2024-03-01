@@ -33,50 +33,50 @@
                 <v-tab-item value="tab-1">
                     <v-row dense class="pt-2">
                         <v-col cols="3">
-                            <v-text-field label="DOCUMENTO" hide-details="auto" dense outlined disabled
+                            <v-text-field label="Documento" hide-details="auto" dense outlined disabled
                                 v-model="form.DocumentoNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
                             <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
-                                v-model="form.DocumentoIdtipo" :items="tiposDocumento" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoIdtipo')">
+                                v-model="form.DocumentoIdTipo" :items="tiposDocumento" :loading="form.busy"
+                                :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-select>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="N°PREVENTA" hide-details="auto" dense outlined disabled
+                            <v-text-field label="N° Pre Venta" hide-details="auto" dense outlined disabled
                                 v-model="form.IdPreVenta" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPreVenta')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="F.REGISTRO" type="datetime-local" hide-details="auto" dense outlined
+                            <v-text-field label="Fecha Registro" type="datetime-local" hide-details="auto" dense outlined
                                 readonly disabled v-model="form.FechaCreacion" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaCreacion')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="FARMACIA" hide-details="auto" dense outlined
+                            <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
                                 :background-color="form.IdAlmacen ? 'blue lighten-5' : 'error lighten-4'"
                                 v-model="form.IdAlmacen" :items="almacenes" :loading="form.busy"
                                 :error-messages="form.errors.get('IdAlmacen')" @change="updateFarmDefault($event)">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
-                            <v-select label="TIPO VENTA" hide-details="auto" dense outlined v-model="form.TipoVenta"
+                            <v-select label="Tipo Venta" hide-details="auto" dense outlined v-model="form.TipoVenta"
                                 :background-color="form.TipoVenta === 'D' ? 'blue lighten-5' : 'warning lighten-5'"
                                 :items="tiposVenta" :loading="form.busy" :error-messages="form.errors.get('TipoVenta')"
                                 @change="changeTipoVenta">
                             </v-select>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="ESTADO" hide-details="auto" dense outlined disabled v-model="form.Estado"
+                            <v-text-field label="Estado" hide-details="auto" dense outlined disabled v-model="form.Estado"
                                 :loading="form.busy" :error-messages="form.errors.get('Estado')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="TIPO RECETA" hide-details="auto" dense outlined
+                            <v-autocomplete label="Tipo Receta" hide-details="auto" dense outlined
                                 v-model="form.IdTipoReceta" :items="tiposRecetas" :loading="form.busy"
                                 :error-messages="form.errors.get('IdTipoReceta')">
                             </v-autocomplete>
@@ -98,19 +98,19 @@
                         <v-col cols="3">
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="PRESCRIPTOR" hide-details="auto" dense outlined
+                            <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined
                                 v-model="form.IdPrescriptor" :items="prescriptores" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPrescriptor')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="F.PRESCRIPCIÓN" type="datetime-local" hide-details="auto" dense outlined
+                            <v-text-field label="Fecha Prescripción" type="datetime-local" hide-details="auto" dense outlined
                                 v-model="form.FechaHoraPrescribe" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaHoraPrescribe')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="PRODUCTO/PLAN" hide-details="auto" dense outlined
+                            <v-autocomplete label="Tipo Financiamiento" hide-details="auto" dense outlined
                                 :disabled="disabled.IdTipoFinanciamiento" v-model="form.IdTipoFinanciamiento"
                                 :items="_tiposFinanciamiento" :loading="form.busy"
                                 :error-messages="form.errors.get('IdTipoFinanciamiento')">
@@ -127,7 +127,7 @@
                             </PacienteField>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="PACIENTE" hide-details="auto" dense outlined readonly disabled
+                            <v-text-field label="Paciente" hide-details="auto" dense outlined readonly disabled
                                 v-model="form.Paciente" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPaciente')">
                             </v-text-field>
@@ -136,7 +136,7 @@
                             <v-text-field hide-details="auto" dense outlined readonly v-model="IAFAMsg" :loading="form.busy"
                                 :error-messages="form.errors.get('IAFA')" class="pt-0-fix">
                                 <template #prepend>
-                                    <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA NO CUBRE"
+                                    <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA No Cubre"
                                         class="fix-check-lbl" :disabled="disabled.IAFANoCubre"
                                         @change="changeIAFA"></v-checkbox>
                                 </template>
@@ -228,7 +228,7 @@ export default {
             IAFANoCubre: false,
             /*FarmMovimiento*/
             DocumentoNumero: null,
-            DocumentoIdtipo: null,
+            DocumentoIdTipo: null,
             FechaCreacion: null,
             IdAlmacen: null,
             Estado: null,
@@ -334,7 +334,7 @@ export default {
                     this.findPreventa(data.IdPreVenta);
                 }
                 else {
-                    this.findVenta(data.MovNumero, data.MovTipo);
+                    this.findVenta(data.MovNumero);
                 }
             }
         },
@@ -367,7 +367,7 @@ export default {
         },
         async findVenta(movNumero, type) {
             this.form.busy = true;
-            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}-${type}`);
+            let { data } = await this.form.get(`${this.apiUrl}/${movNumero}`);
             this.form.busy = false;
             this.form.fillMatch(data);
         },

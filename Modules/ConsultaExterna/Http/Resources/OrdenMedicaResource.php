@@ -19,12 +19,13 @@ class OrdenMedicaResource extends JsonResource
         $intenconsultas = array_unique(array_column($intenconsultas, 'EspecialidadSolicitada'));
         $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
-        foreach ($recetas as $key => $value) {
+        foreach ($recetas as $key => $receta) {
             $total = 0;
-            $value->each(function ($item) use (&$total) {
+            $receta->each(function ($item) use (&$total) {
                 $total += $item->detalles->count();
             });
-            $recetasText[] = $key . ' (' . $total . ')';
+            $text = $key . ' (' . $total . ')';
+            $recetasText[] = $text;
         }
         return [
             'IdAtencion'                => $this->IdAtencion,

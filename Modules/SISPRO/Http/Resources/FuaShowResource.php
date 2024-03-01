@@ -67,6 +67,11 @@ class FuaShowResource extends JsonResource
             'AfiliacionNroFormato' => $this->AfiliacionNroFormato,
             'IdSiasis' => $this->IdSiasis,
 
+            'AfiliacionCodigo' => $this->AfiliacionCodigo,
+            'AfiliacionNroIntegrante' => $this->AfiliacionNroIntegrante,
+            'AfiliacionIdPlan' => $this->AfiliacionIdPlan,
+            'IdDistritoDomicilio' => $this->IdDistritoDomicilio,
+
             // Datos de la atencion
             'FechaAtencion' => $this->FechaAtencion,
             'CodigoUps' => $this->CodigoUps,

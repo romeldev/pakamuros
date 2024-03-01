@@ -85,6 +85,10 @@ class PacienteAdmin extends Paciente {
         $this->IdTipoOcupacion = $this->request['IdTipoOcupacion'];
         $this->Email = $this->request['Email'];
 
+        $this->GrupoSanguineo = $this->request['GrupoSanguineo'];
+        $this->FactorRh = $this->request['FactorRh'];
+        $this->Religion = $this->request['Religion'];
+
         // DATOS MADRE
         $this->madreTipoDocumento = $this->request['madreTipoDocumento'];
         $this->madreDocumento = $this->request['madreDocumento'];

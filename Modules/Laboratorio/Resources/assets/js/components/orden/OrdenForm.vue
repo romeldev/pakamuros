@@ -646,6 +646,7 @@ export default {
             this.atencion.fuenteFinanciamientoText = "PRIVADO";
             this.form.TipoReferencia = "N° Boleta";
             this.form.CodigoReferencia = data.serie + "-" + data.nro_doc;
+            this.form.IdReceta = data.IdReceta;
         },
         async save() {
             //examenes

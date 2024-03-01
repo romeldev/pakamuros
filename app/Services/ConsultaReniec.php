@@ -158,9 +158,9 @@ class ConsultaReniec
 			['id' => '37', 'field' => 'dato38', 'name' => 'numero_direccion', 'descrip' => 'Número dirección'],
 			['id' => '38', 'field' => 'dato39', 'name' => 'block_chalet', 'descrip' => 'Block o chalet'],
 			['id' => '39', 'field' => 'dato40', 'name' => 'interior', 'descrip' => 'Interior'],
-			['id' => '40', 'field' => 'dato41', 'name' => 'urbanizacion', 'descrip' => 'Urbanización'],
-			['id' => '41', 'field' => 'dato42', 'name' => 'etapa', 'descrip' => 'Etapa'],
-			['id' => '42', 'field' => 'dato43', 'name' => 'manzana', 'descrip' => 'Manzana'],
+			['id' => '40', 'field' => 'dato41', 'name' => 'urbanizacion', 'descrip' => 'Urbanización'], // lote ok
+			['id' => '41', 'field' => 'dato42', 'name' => 'etapa', 'descrip' => 'Etapa'], // manzana ok
+			['id' => '42', 'field' => 'dato43', 'name' => 'manzana', 'descrip' => 'Manzana'], // calle ok
 			['id' => '43', 'field' => 'dato44', 'name' => 'lote', 'descrip' => 'Lote'],
 			['id' => '44', 'field' => 'dato45', 'name' => 'prefijo_block_chalet', 'descrip' => 'Prefijo de block o chalet'],
 			['id' => '45', 'field' => 'dato46', 'name' => 'prefijo_dep_piso_interior', 'descrip' => 'Prefijo de dpto. piso interior'],

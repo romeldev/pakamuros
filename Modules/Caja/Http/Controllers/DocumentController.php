@@ -10,7 +10,7 @@ use App\Models\Atencion;
 use App\Models\Auditoria;
 use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
-use Modules\Farmacia\Models\FarmMovimientoVenta;
+use Modules\Farmacia\Models\Venta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
@@ -179,7 +179,7 @@ class DocumentController extends Controller
                 $farmPreventa->idEstadoPreVenta = 2;
                 $farmPreventa->save();
                 //farmMovimientoVentasAgregar
-                $farMovVta = new FarmMovimientoVenta();
+                $farMovVta = new Venta();
                 $farMovVta->movNumero   = $numDoc;
                 $farMovVta->movTipo     = 'S';
                 $farMovVta->tipoVenta   = 'P';

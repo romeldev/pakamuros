@@ -52,6 +52,7 @@
                     v-model="form.servicioId"
                     hide-details="auto"
                     class="input-prepend"
+                    @change="getData()"
                     >
                 </v-autocomplete>
             </v-col>
@@ -71,6 +72,17 @@
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field dense outlined clearable
+                    label="Nro Cuenta"
+                    placeholder="Nro Cuenta"
+                    v-model="form.cuentaAtencion"
+                    hide-details="auto"
+                    class="input-prepend"
+                    @keyup.enter="getData()"
+                >
+                </v-text-field>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
                     label="Nro Archivo"
                     placeholder="Nro Archivo"
                     v-model="form.archivo"
@@ -81,9 +93,25 @@
                 </v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
+                <v-text-field dense outlined clearable
+                    label="Nro Historia"
+                    placeholder="Nro Historia"
+                    v-model="form.historia"
+                    hide-details="auto"
+                    class="input-prepend"
+                    @keyup.enter="getData()"
+                >
+                </v-text-field>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_desde" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                    outlined></v-text-field>
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Inicio" 
+                    hide-details dense
+                    outlined
+                    @keyup.enter="getData()"
+                    ></v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_hasta" type="date" clearable
@@ -152,25 +180,21 @@
         pageOptions: [10, 25, 50, 100],
 
         headers: [
-            
+            { text: "Nro Cuenta", value: "IdCuentaAtencion" },
             { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
             { text: "Nro Historia", value: "paciente.NroDocumento" },
             { text: "Paciente", value: "ApellidosNombre" },
-            { text: "Plan", value: "fuenteFinanciamiento.Descripcion" },
+            { text: "Fuente Financiamiento", value: "fuenteFinanciamiento.Descripcion" },
             { text: "Estado", value: "CuentaDescripcion", align: 'center' },
-            { text: "Departamento", value: "paciente.distrito_domicilio.provincia.departamento.Nombre" },
-            { text: "Provincia", value: "paciente.distrito_domicilio.provincia.Nombre" },
-            { text: "Distrito", value: "paciente.distrito_domicilio.Nombre" },
-            //{ text: "Centro Poblado", value: "centroPobladoProcedencia" },
             { text: "Fecha Ingreso", value: "FechaIngreso" },
-            { text: "Fecha Egreso", value: "FechaEgreso" },
-            { text: "Condición Alta", value: "CondicionAlta.Descripcion" },
             { text: "Servicio Ingreso", value: "ServicioIngreso.Nombre" },
-            { text: "Servicio Egreso", value: "ServicioEgreso.Nombre" },
-            { text: "Tipo Alta", value: "TipoAlta.Descripcion" },
-            { text: "Gravedad", value: "Gravedad.Descripcion" },
             { text: "DX Ingreso", value: "DXIngreso" },
+            { text: "Gravedad", value: "Gravedad.Descripcion" },
+            { text: "Fecha Egreso", value: "FechaEgreso" },
+            { text: "Servicio Egreso", value: "ServicioEgreso.Nombre" },
             { text: "DX Egreso", value: "DXEgreso" },
+            { text: "Tipo Alta", value: "TipoAlta.Descripcion" },
+            { text: "Condición Alta", value: "CondicionAlta.Descripcion" },
         ],
     }),
     mounted() {
@@ -182,6 +206,7 @@
     },
     methods: {
         departamentoChange(){
+            this.getData()
             this.servicios = []
             this.form.especialidadId = null
             this.form.servicioId = null
@@ -189,6 +214,7 @@
             
         },
         especialidadChange(){
+            this.getData()
             this.form.servicioId = null
             this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
         },
@@ -196,6 +222,7 @@
             window.open(`/emergencia/reportes/${item.IdAtencion}/formato`, '_blank')
         },
         pacienteChange(){
+            this.getData()
             if (!this.form.pacienteId) {
                 this.pacientes = []
             }

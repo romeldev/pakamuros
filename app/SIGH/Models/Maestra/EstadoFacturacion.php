@@ -14,5 +14,6 @@ class EstadoFacturacion extends ModelSIGH {
 
     protected $fillable = [
         'Descripcion',
+        'Color',
     ];
 }

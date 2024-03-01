@@ -81,12 +81,12 @@
 
                                 <template v-slot:[`item.Estado`]="{ item }" >
                                     <v-chip x-small dark
-                                        :color="`#${item.Estado.Color}`"
+                                        :color="item.Estado.Color"
                                     >{{item.Estado.Descripcion}}</v-chip>
                                 </template>
                                 <template v-slot:[`item.actions`]="{ item }" >
-                                    <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
-                                        <v-icon>mdi-eye</v-icon>
+                                    <v-btn icon small @click="$refs.FuaForm.open({action: 'show', item})">
+                                        <v-icon small>mdi-eye</v-icon>
                                     </v-btn>
                                 </template>
                             </v-data-table>
@@ -119,7 +119,6 @@
                 Total Fuas: {{form.Fuas.length}}
             </v-card-actions>
         </v-card>
-
         <FuaForm ref="FuaForm" />
     </v-dialog>
 </template>
@@ -131,6 +130,7 @@ export default {
     components: {
         FuaForm
     },
+
     data() {
         return {
             toggleObservaciones: false,

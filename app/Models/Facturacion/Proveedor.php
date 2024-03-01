@@ -1,11 +1,11 @@
 <?php
 
 namespace App\Models\Facturacion;
-use Illuminate\Database\Eloquent\Model;
 
-class Proveedor extends Model
+use App\Models\ModelSIGH;
+
+class Proveedor extends ModelSIGH
 {
-    protected $connection   = "sqlsrv_sigh";
     protected $table        = "Proveedores";
     public $incrementing    = false;
     public $timestamps      = false;

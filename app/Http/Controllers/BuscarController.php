@@ -12,7 +12,9 @@ use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
 use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\ConsultaSis;
+use App\Services\ConsultaSis2;
 use App\Services\Identidad;
+use App\Services\Reniec as ServicesReniec;
 use App\Services\SISFiliacionService;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
@@ -712,6 +714,82 @@ class BuscarController extends Controller
         return response()->json(['data' => $items]);
     }
 
+    public function consultaReniec(Request $request){
+        $validator = Validator::make($request->all(), [
+            'NroDocumento' => 'required|digits_between:8,12',
+            'TipoDocumento' => 'required',
+        ]);
+
+        if($validator->fails()) return response()->json($validator->errors(), 422);
+
+        if($request->TipoDocumento == 1) { //consulta reniec
+            $result = ServicesReniec::consulta($request->NroDocumento);
+            if($result['success'] == true){
+                $data = $result['data'];
+                $data = [
+                    'IdTipoDocumento' => (int) $request->TipoDocumento,
+                    'numero_dni' => $data['numero_dni'],
+                    'apellido_paterno' => $data['apellido_paterno'],
+                    'apellido_materno' => $data['apellido_materno'],
+                    'nombres' => $data['nombres'],
+                    'sexo' => $data['sexo'],
+                    'estado_civil' => $data['estado_civil'],
+                    'fecha_naci' => $data['fecha_naci'],
+                    'depa_domi' => $data['depa_domi'],
+                    'prov_domi' => $data['prov_domi'],
+                    'dist_domi' => $data['dist_domi'],
+                    'depa_naci' => $data['depa_naci'],
+                    'prov_naci' => $data['prov_naci'],
+                    'dist_naci' => $data['dist_naci'],
+                    'imagen' => $data['imagen'],
+                    'direccion' => $data['direccion'],
+                    'numero_direccion' => $data['numero_direccion'],
+                    'urbanizacion' => $data['urbanizacion'],
+                    'etapa' => $data['etapa'],
+                    'manzana' => $data['manzana'],
+                    'lote' => $data['lote'],
+                    'nombre_padre' => $data['nombre_padre'],
+                    'nombre_madre' => $data['nombre_madre'],
+                    'fecha_expedicion' => $data['fecha_expedicion'],
+                    'digito_verificacion' => $data['digito_verificacion']
+                ];
+                return response()->json([
+                    'success' => true,
+                    'data' => $data,
+                ]);
+            }else {
+                return response()->json([
+                    'success' => false,
+                    'message' => $result['message'],
+                ]);
+            }
+        }else{
+            return response()->json([
+                'success' => false,
+                'message' => 'Servicio de consulta no disponible',
+            ]);
+        }
+
+        /*if($request->TipoDocumento == 2) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Servicio de consulta no disponible',
+            ]);
+        }*/
+    }
+
+    public function consultaReniecPdf(Request $request){
+        $result = ServicesReniec::consulta($request->NroDocumento);
+        //dd($result);
+        $data = $result['data'];
+        $mpdf = mpdfclass(["margin_top" => 10], false);
+        $img_1 = 'img/logo/hospi.png';
+        //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
+        $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
+        return $mpdf->stream();
+        //return view('pdf.consulta_reniec.consulta', compact('data'));
+    }
+
 
     public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
     {
@@ -719,7 +797,7 @@ class BuscarController extends Controller
         $success = false;
         $message = false;
 
-        $consultaSis = new ConsultaSis();
+        $consultaSis = new ConsultaSis2();
 
 
         if($request->TipoBusqueda=='PorDocumento'){

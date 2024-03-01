@@ -29,29 +29,9 @@
                     <template v-else>{{ '' }}</template>
                 </template>
                 <template slot="actions" slot-scope="{ item }">
-                    <v-menu bottom offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn class="ma-0" v-bind="attrs" v-on="on" color="primary" x-small>
-                                ACCIONES
-                                <v-icon right>
-                                    mdi-arrow-down-drop-circle-outline
-                                </v-icon></v-btn>
-                        </template>
-                        <v-list dense>
-                            <v-list-item @click="print(item)">
-                                <v-list-item-title class="error--text">
-                                    <v-icon left x-small color="error"> mdi-printer </v-icon>
-                                    GENERAR PDF
-                                </v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="edit(item)">
-                                <v-list-item-title class="primary--text">
-                                    <v-icon left x-small color="primary"> mdi-pencil </v-icon>
-                                    EDITAR
-                                </v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
+                    <v-btn icon small color="primary" @click="openCuenta(item)">
+                        <v-icon> mdi-arrow-right-drop-circle </v-icon>
+                    </v-btn>
                 </template>
             </CSimpleDataTable>
         </v-card-text>
@@ -87,75 +67,30 @@ export default {
     }),
     mounted() {
         this.headers = [
-            {
-                text: "N° Cuenta",
-                align: "start",
-                sortable: false,
-                value: "IdCuentaAtencion",
-            },
-            {
-                text: "HC",
-                align: "start",
-                sortable: false,
-                value: "HC",
-            },
-            {
-                text: "Paciente",
-                align: "start",
-                sortable: false,
-                value: "Paciente",
-            },
-            {
-                text: "ServicioIngreso",
-                align: "start",
-                sortable: false,
-                value: "ServicioIngreso",
-            },
-            {
-                text: "MedicoIngreso",
-                align: "start",
-                sortable: false,
-                value: "MedicoIngreso",
-            },
-            {
-                text: "FechaConsulta",
-                align: "start",
-                sortable: false,
-                value: "FechaIngreso",
-            },
-            {
-                text: "Interconsultas",
-                align: "start",
-                sortable: false,
-                value: "Interconsultas",
-            },
-            {
-                text: "Solicitudes",
-                align: "start",
-                sortable: false,
-                value: "Recetas",
-            },
+            { text: "N° Cuenta", align: "start", sortable: false, value: "IdCuentaAtencion", },
+            { text: "HC", align: "start", sortable: false, value: "HC", },
+            { text: "Paciente", align: "start", sortable: false, value: "Paciente", },
+            { text: "ServicioIngreso", align: "start", sortable: false, value: "ServicioIngreso", },
+            { text: "MedicoIngreso", align: "start", sortable: false, value: "MedicoIngreso", },
+            { text: "FechaConsulta", align: "start", sortable: false, value: "FechaIngreso", },
+            { text: "Interconsultas", align: "start", sortable: false, value: "Interconsultas", },
+            { text: "Solicitudes", align: "start", sortable: false, value: "Recetas", },
+            { text: "", align: "start", sortable: false, value: "actions", with: "2rem" },
         ];
     },
     methods: {
-        getData(){
+        getData() {
             this.$refs.dataRef.getRecordsByFilter(true);
         },
-        print(orden) {
-            window.open(`/${this.apiResource}/print/${orden.id}`, "_blank");
-        },
-        edit(item) {
-            let data = { action: "edit", item: item };
-            this.$refs.frmRef.openForm(data);
-        },
         handlePaciente(data) {
-            console.log(data);
-            console.log(data.NroHistoriaClinica);
             this.filters.hc = data.NroHistoriaClinica;
         },
         clearPaciente() {
             this.filters.hc = null;
         },
+        openCuenta(cuenta){
+            this.$router.push({ name: "archivo.informatizado.registro", params: { id: cuenta.IdCuentaAtencion } });
+        }
     },
 };
 </script>

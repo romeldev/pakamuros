@@ -88,6 +88,12 @@
                 <!-- Dev -->
             </v-chip>
 
+            <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
+            <v-btn icon>
+                <v-avatar color="#7e0047" size="38" @click="$refs.ConsultaReniec.open()" title="Buscar Reniec">
+                    <span class="white--text"> <b>RE</b></span>
+                </v-avatar>
+            </v-btn>
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
             <v-btn icon>
@@ -96,7 +102,7 @@
                 </v-avatar>
             </v-btn>
 
-            <ConsultaReferencia ref="ConsultaReferencia"/>
+            <ConsultaReferencia ref="ConsultaReferencia" />
             <v-btn icon>
                 <v-avatar color="#339DBF" size="38" @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia">
                     <span class="white--text"> <b>RC</b></span>
@@ -125,18 +131,15 @@
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
-        <v-footer fixed app>
-            <!-- <v-row dense no-gutters>
-                <v-col cols="12" md="9">
-                </v-col>
-                <v-col cols="12" md="3">
-                    <div></div>
-                </v-col>
-            </v-row> -->
-            {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+        <v-footer fixed app inset id="footer-wrapper">
+            <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
+            <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+            <v-spacer></v-spacer>
+            <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
+            <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
         </v-footer>
 
 
@@ -276,5 +279,13 @@ export default {
 /* .fade-leave-active below version 2.1.8 */
     {
     opacity: 0;
+}
+
+#footer-wrapper * {
+    display: none;
+}
+
+#footer-wrapper:hover * {
+    display: block;
 }
 </style>

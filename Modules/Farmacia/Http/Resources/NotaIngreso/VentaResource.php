@@ -14,6 +14,7 @@ class VentaResource extends JsonResource
      */
     public function toArray($request)
     {
+        $detalles = $this->movDetalles->sortBy('Item');
         return [
             'MovNumero'     => $this->movNumero,
             'MovTipo'       => $this->movTipo,
@@ -21,14 +22,19 @@ class VentaResource extends JsonResource
             'IdReceta'              => $this->idReceta,
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
+            'IdAlmacenDestino'      => $this->movimiento->idAlmacenDestino,
+            'IdAlmacenOrigen'       => $this->movimiento->idAlmacenOrigen,
             'AlmacenDestino'        => $this->movimiento->destino->descripcion,
             'AlmacenOrigen'         => $this->movimiento->origen->descripcion,
             'DocumentoNumero'       => $this->movimiento->DocumentoNumero,
             'FechaDocumento'        => $this->movimiento->fechaCreacion->format('Y-m-d H:i'),
-            "Detalles"      => VentaDetalleResource::collection($this->detalles),
-            "RazonSocial"   => $this->ordenBien->comprobantePago->RazonSocial ?? null,
-            "IdOrden"       => $this->ordenBien->idOrden ?? null,
-            // 'Orden'         => $this->ordenBien
+            "Detalles"              => MovDetalleVentaResource::collection($detalles),
+            "RazonSocial"           => $this->ordenBien->comprobantePago->RazonSocial ?? null,
+            'IdComprobantePago'     => $this->ordenBien->comprobantePago->IdComprobantePago ?? null,
+            "IdOrden"               => $this->ordenBien->idOrden ?? null,
+            //aditionals
+            "IdCuenta"      => $this->idCuentaAtencion,
+            'IdPaciente'    => $this->atencion->IdPaciente ?? null,
         ];
     }
 }

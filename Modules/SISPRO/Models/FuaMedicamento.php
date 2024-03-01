@@ -44,21 +44,6 @@ class FuaMedicamento extends ModelSISPRO {
     {
         return $this->belongsTo(Medicamento::class, 'Codigo', 'Codigo')->withDefault();
     }
-
-    public function getTrama2Attribute()
-    {
-        $data = [
-            $this->IdFua,
-            $this->Codigo,
-            $this->NumeroDx,
-            $this->CantidadPrescrita,
-            $this->CantidadEntregada,
-        ];
-
-        return implode('|', $data);
-    }
-
-
     public function getTramaAttribute()
     {
         $trama = new GeneradorTrama('Medicamentos');

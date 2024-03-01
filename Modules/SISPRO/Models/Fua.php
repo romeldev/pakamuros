@@ -83,6 +83,11 @@ class Fua extends ModelSISPRO {
         'AfiliacionNroFormato',
         'IdSiasis',
 
+        'AfiliacionCodigo', // (new)
+        'AfiliacionNroIntegrante', // (new)
+        'AfiliacionIdPlan', // (new)
+        'IdDistritoDomicilio', // (new)
+
         // Datos de la atencion
         'FechaAtencion',
         'CodigoUps',
@@ -436,6 +441,11 @@ class Fua extends ModelSISPRO {
         $this->AfiliacionNroFormato = $request->AfiliacionNroFormato;
         $this->IdSiasis = $request->IdSiasis;
 
+        $this->AfiliacionCodigo = $request->AfiliacionCodigo;
+        $this->AfiliacionNroIntegrante = $request->AfiliacionNroIntegrante;
+        $this->AfiliacionIdPlan = $request->AfiliacionIdPlan;
+        $this->IdDistritoDomicilio = $request->IdDistritoDomicilio;
+
         // Datos de la atencion
         $this->IdAtencion = $request->IdAtencion;
         $this->FechaAtencion = $request->FechaAtencion;
@@ -727,6 +737,289 @@ class Fua extends ModelSISPRO {
         // 15. Componente del asegurado
         $trama->setValue(15, 1); //TODO
 
+        // 16. DISA del formato del asegurado SIS
+        $trama->setValue(16, $this->AfiliacionDisa);
+        
+        // 17. Lote del formato del asegurado SIS
+        $trama->setValue(17, $this->AfiliacionTipoFormato);
+        
+        // 18. Número del formato del asegurado SIS
+        $trama->setValue(18, $this->AfiliacionNroFormato);
+        
+        // 19. Correlativo del integrante del asegurado y secuencia para las inscripciones
+        $trama->setValue(19, $this->AfiliacionNroIntegrante);
+        
+        // 20. Tipo de tabla del contrato del asegurado SIS
+        $trama->setValue(20, $this->AfiliacionCodigo);
+
+        // 21. Identificador del contrato del asegurado SIS
+        $trama->setValue(21, $this->IdSiasis);
+
+        // 22. Plan de cobertura del asegurado
+        $trama->setValue(22, $this->AfiliacionIdPlan);
+
+        // 23. Grupo poblacional de asegurado
+        $trama->setValue(23, null); // TODO: Si viene en la consulta pero no se guarda en db
+
+        // 24. Tipo de documento de identidad del asegurado
+        $trama->setValue(24, $this->IdTipoDocumento);
+
+        // 25. Número de documento de identidad del asegurado
+        $trama->setValue(25, $this->NumeroDocumento);
+        
+        // 26. Apellido paterno del asegurado
+        $trama->setValue(26, $this->ApellidoPaterno);
+        
+        // 27. Apellido materno del asegurado
+        $trama->setValue(27, $this->ApellidoMaterno);
+        
+        // 28. Primer nombre del asegurado
+        $trama->setValue(28, $this->PrimerNombre);
+        
+        // 29. Otros nombres del asegurado
+        $trama->setValue(29, $this->OtrosNombres);
+
+        // 30. Fecha de nacimiento
+        $trama->setValue(30, $this->FechaNacimiento->format('d/m/Y'));
+        
+        // 31. Sexo del asegurado
+        $trama->setValue(31, $this->IdSexo);
+        
+        // 32. Código del distrito del asegurado
+        $trama->setValue(32, $this->IdDistritoDomicilio);
+
+        // 33. Historia clínica del asegurado
+        $trama->setValue(33, $this->NumeroHistoria);
+
+        // 34. Tipo de atención
+        $trama->setValue(34, $this->IdTipoAtencion);
+
+        // 35. Condición materna del asegurado
+        $trama->setValue(35, $this->IdCondicionMaterna);
+
+        // 36. Modalidad de atención
+        $trama->setValue(36, $this->IdModalidadAtencion);
+
+        // 37. Número de autorización (Obligatorio si ate#36 es “2”, “3” o “6”)
+        $trama->setValue(37, $this->CpAutorizacion);
+
+        // 38. Monto autorizado por el concepto prestacional (Obligatorio si ate#36 es “2”, “3” o “6”)
+        $trama->setValue(38, $this->CpMonto);
+
+        // 39. Fecha y hora de la atención
+        $trama->setValue(39, $this->FechaAtencion->format('d/m/Y H:i'));
+
+        // 40. RENAES de la IPRESS de referencia
+        $trama->setValue(40, $this->OrigenRefRenaes? str_pad($this->OrigenRefRenaes, '10', '0', STR_PAD_LEFT): null);
+
+        // 41. Número de hoja de referencia
+        $trama->setValue(41, $this->OrigenRefNumero);
+
+        // 42. Prestación principal de la atención
+        $trama->setValue(42, $this->CodigoPrestacion);
+
+        // 43. Personal que atiende
+        $trama->setValue(43, $this->PersonalAtiende);
+
+        // 44. Lugar de atención
+        $trama->setValue(44, $this->IdLugarAtencion);
+
+        // 45. Destino del asegurado
+        $trama->setValue(45, $this->IdDestinoAsegurado);
+
+        // 46. Fecha de ingreso a hospitalización
+        $trama->setValue(46, null);
+
+        // 47. Fecha de alta de la hospitalización
+        $trama->setValue(47, null);
+
+        // 48. RENAES de la IPRESS a la que se refiere/contrarefiere
+        $trama->setValue(48, $this->DestinoRefRenaes);
+
+        // 49. Número de hoja de referencia/contrareferencia
+        $trama->setValue(49, $this->DestinoRefNumero);
+
+        // 50. Fecha de parto o fecha probable de parto
+        $trama->setValue(50, $this->FechaParto? $this->FechaParto->format('d/m/Y') : null);
+
+        // 51. Grupo de riesgo vacuna HVB (Hepatitis Viral B)
+        $trama->setValue(51, '00');
+
+        // 52. Institución educativa
+        $trama->setValue(52, $this->CodigoIE);
+
+        // 53. Nivel educativo en el que cursa el asegurado de la institución educativa
+        $trama->setValue(53, $this->IdNivelIE);
+
+        // 54. Grado educativo en el que cursa el asegurado de la institución educativa
+        $trama->setValue(54, $this->IdGradoIE);
+
+        // 55. Sección educativa en el que cursa el asegurado de la institución educativa
+        $trama->setValue(55, $this->SeccionIE);
+
+        // 56. Turno educativo en el que cursa el asegurado de la institución educativa
+        $trama->setValue(56, $this->IdTurnoIE);
+
+        // 57. Indica si el asegurado está cursando como educación especial en la institución educativa
+        $trama->setValue(57, null);
+
+        // 58. Anexo de la institución educativa
+        $trama->setValue(58, null);
+
+        // 59. Fecha de fallecimiento del asegurado
+        $trama->setValue(59, $this->FechaFallecimiento? $this->FechaFallecimiento->format('d/m/Y') : null);
+
+        // 60. RENAES de la IPRESS de oferta flexible que atiende
+        $trama->setValue(60, $this->CodigoOfertaFlexible);
+
+        // 61. Etnia
+        $trama->setValue(61, $this->IdEtnia);
+
+        // 62. Institución Administradora de Fondos de Aseguramiento en Salud (IAFAS)
+        $trama->setValue(62, null);
+
+        // 63. Seguro de la IAFAS
+        $trama->setValue(63, null);
+
+        // 64. Unidad de Prestación de Servicio (UPS)
+        $trama->setValue(64, $this->CodigoUps);
+
+        // 65. Fecha de corte administrativo
+        $trama->setValue(65, $this->FechaCorteAdmin? $this->FechaCorteAdmin->format('d/m/Y') : null);
+
+        // 66. UDR de código autorización de reporte vinculado
+        $trama->setValue(66, null);
+
+        // 67. Lote de código autorización de reporte vinculado
+        $trama->setValue(67, null);
+
+        // 68. Secuencia de código autorización de reporte vinculado
+        $trama->setValue(68, null);
+
+        // 69. DISA o RENAES del FUA vinculado (de acuerdo a la numeración)
+        $trama->setValue(69, null);
+
+        // 70. Lote del FUA vinculado
+        $trama->setValue(70, null);
+
+        // 71. Número de FUA vinculado
+        $trama->setValue(71, null);
+
+        // 72. Tipo de documento del responsable de la atención
+        $trama->setValue(72, $this->fuaResponsable->IdTipoDocumento);
+
+        // 73. Número de documento del responsable de la atención
+        $trama->setValue(73, $this->fuaResponsable->NumeroDocumento);
+
+        // 74. Tipo de personal de salud del responsable de la atención
+        $trama->setValue(74, $this->fuaResponsable->IdTipoPersonal);
+
+        // 75. Especialidad del responsable de la atención
+        $trama->setValue(75, $this->fuaResponsable->IdEspecialidad);
+
+        // 76. Indica si el responsable de la atención es egresado
+        $trama->setValue(76, $this->fuaResponsable->EsEgresado);
+
+        // 77. Colegiatura del responsable de la atención
+        $trama->setValue(77, $this->fuaResponsable->Colegiatura);
+
+        // 78. RNE del responsable de la atención
+        $trama->setValue(78, $this->fuaResponsable->Rne);
+
+        // 79. Período de producción
+        $trama->setValue(79, $periodoProd);
+
+        // 80. Mes de producción
+        $trama->setValue(80, $mesProd);
+
+        // 81. Tipo de documento del digitador que registra la atención
+        $trama->setValue(81, $digitador->TipoDocumento->CodigoSIS);
+
+        // 82. Número de documento del digitador que registra la atención
+        $trama->setValue(82, trim($digitador->DNI));
+
+        // 83. Fecha y hora de registro de la atención
+        $trama->setValue(83, $this->FechaAtencion->format('d/m/Y H:i'));
+
+        // 84. Observación consignada para la atención
+        //remove saltos de linea
+        $observacion = str_replace(["\r", "\n"], '', $this->Observacion);
+        $trama->setValue(84, $observacion);
+
+        // 85. Versión del aplicativo con el que se registró la atención
+        $trama->setValue(85, $appVersion);
+
+        // 86. Código de autorización emitido por el módulo SITEDS, asociado a este FUA
+        $trama->setValue(86, null);
+
+        $parts = $trama->getParts();
+
+        return implode('|', $parts);
+    }
+
+    public function getTramaOld($periodoProd, $mesProd)
+    {
+        $codigoUdr = parametro(305);
+
+        $categoriaEess = CategoriaEess::find(parametro(303));
+
+        $puntoDigitacion = parametro(304);
+
+        $trama = new GeneradorTrama('Atencion');
+
+        $appVersion = env('APP_VERSION', '1.0.0');
+
+        $digitador = Empleado::find(auth()->id());
+
+        // dd($afiliacion->toArray());
+
+
+        // 1. Identificador unico de la atencion
+        $trama->setValue(1, $this->IdFua);
+
+        // 2. DISA del FUA de la Atencion
+        $trama->setValue(2, $this->FuaDisa);
+
+        // 3. Lote del FUA de la atencion
+        $trama->setValue(3, $this->Lote);
+
+        // 4. Numero del formato del FUA de la atencion
+        $trama->setValue(4, $this->Correlativo);
+
+        // 5. Unidad Desconcentrada Regional (parametro: 305)
+        $trama->setValue(5, $codigoUdr);
+
+        $codigoIpress = str_pad($this->IpressRenaes, 8, '0', STR_PAD_LEFT);
+        // 6. IPRESS que realiza la atencion
+        $trama->setValue(6, $codigoIpress);
+
+        // 7. Categoria de la IPRESS que realiza la atencion
+        $trama->setValue(7, $categoriaEess->IdCategoriaEess);
+
+        // 8. Nivel de IPRESS que realiza la atencion
+        $trama->setValue(8, $categoriaEess->Nivel);
+
+        // 9. Punto de digitación
+        $trama->setValue(9, $puntoDigitacion);
+
+        // 10. Indica si el FUA es por reconsideración
+        $trama->setValue(10, 'N');
+
+        // 11. DISA del FUA de reconsideración
+        $trama->setValue(11, null);
+
+        // 12. Lote del FUA de reconsideración
+        $trama->setValue(12, null);
+
+        // 13. Número de formato del FUA a reconsiderar
+        $trama->setValue(13, null);
+
+        // 14. Identificador del Convenio (0 en caso de no existir)
+        $trama->setValue(14, 0); //TODO
+
+        // 15. Componente del asegurado
+        $trama->setValue(15, 1); //TODO
+
         // dd($this->sisFiliacion->toArray());
         // 16. DISA del formato del asegurado SIS
         $trama->setValue(16, $this->sisFiliacion->AfiliacionDisa);
@@ -933,7 +1226,9 @@ class Fua extends ModelSISPRO {
         $trama->setValue(83, $this->FechaAtencion->format('d/m/Y H:i'));
 
         // 84. Observación consignada para la atención
-        $trama->setValue(84, $this->Observacion);
+        //remove saltos de linea
+        $observacion = str_replace(["\r", "\n"], '', $this->Observacion);
+        $trama->setValue(84, $observacion);
 
         // 85. Versión del aplicativo con el que se registró la atención
         $trama->setValue(85, $appVersion);
@@ -945,6 +1240,7 @@ class Fua extends ModelSISPRO {
 
         return implode('|', $parts);
     }
+
 
     public function getTramaAttribute()
     {
@@ -1214,7 +1510,9 @@ class Fua extends ModelSISPRO {
         $trama->setValue(83, $this->FechaAtencion->format('d/m/Y H:i'));
 
         // 84. Observación consignada para la atención
-        $trama->setValue(84, $this->Observacion);
+        //remove saltos de linea
+        $observacion = str_replace(["\r", "\n"], '', $this->Observacion);
+        $trama->setValue(84, $observacion);
 
         // 85. Versión del aplicativo con el que se registró la atención
         $trama->setValue(85, $appVersion);

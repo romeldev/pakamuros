@@ -65,12 +65,8 @@ trait FuaBuilder
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        // $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
         $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS;
-
-
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
-        // $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
         $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
         $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
@@ -97,6 +93,13 @@ trait FuaBuilder
         $this->AfiliacionTipoFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
         $this->AfiliacionNroFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
         $this->IdSiasis = $this->Atencion->DatosAdicionales->sisFiliacion->idSiasis;
+
+        // New columns
+        $this->AfiliacionCodigo = $this->Atencion->DatosAdicionales->sisFiliacion->Codigo;
+        $this->AfiliacionNroIntegrante = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroIntegrante;
+        $this->AfiliacionIdPlan = $this->Atencion->DatosAdicionales->sisFiliacion->IdPlan;
+        $this->IdDistritoDomicilio = $this->Atencion->DatosAdicionales->sisFiliacion->IdDistritoDomicilio;
+
         // Datos de la atencion
         $this->FechaAtencion = $this->Atencion->FechaHoraIngreso->format('Y-m-d\TH:i');
         $this->CodigoUps = $this->calCodigoUps();

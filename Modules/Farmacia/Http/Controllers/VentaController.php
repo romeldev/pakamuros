@@ -3,25 +3,22 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
-use Modules\Farmacia\Models\FarmMovimientoVenta;
+use Modules\Farmacia\Models\Venta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Caja\Models\FactOrdenBien;
 use Modules\Caja\Models\TipoComprobante;
 use Modules\Farmacia\Http\Requests\VentaDeleteRequest;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\VentaListResource;
 use Modules\Farmacia\Http\Resources\VentaResource;
-use Modules\Farmacia\Models\FarmMovimiento;
 use Modules\Farmacia\Models\FarmPreVenta;
-use Modules\Farmacia\Models\SaldoDetallado;
-use Modules\Farmacia\Models\Venta;
 
 class VentaController extends Controller
 {
     public function __construct()
     {
+        //lock saldos on store and destroy
         $this->middleware('farm.input.request:venta,api', ['only' => ['store', 'destroy']]);
     }
 
@@ -31,14 +28,10 @@ class VentaController extends Controller
         return VentaListResource::collection($query->paginate($request->per_page));
     }
 
-    public function show($ids)
+    public function show(Venta $venta)
     {
-        if (!is_array($ids)) {
-            $ids = explode('-', $ids);
-        }
-        $movimiento = FarmMovimientoVenta::find($ids);
-        $idAlmacen = $movimiento->movimiento->idAlmacenOrigen;
-        $movimiento->load([
+        $idAlmacen = $venta->movimiento->idAlmacenOrigen;
+        $venta->load([
             "atencion",
             "movimiento.origen",
             "preventa",
@@ -51,7 +44,7 @@ class VentaController extends Controller
             },
         ]);
 
-        return response()->json(new VentaResource($movimiento));
+        return response()->json(new VentaResource($venta));
     }
 
     public function store(VentaStoreRequest $request)
@@ -62,7 +55,7 @@ class VentaController extends Controller
             if ($tipoVenta === 'P') {
                 $preventa = FarmPreVenta::storePreVenta($request);
             } else {
-                $mov = FarmMovimiento::storeVentaDirecta($request);
+                $mov = Venta::storeVentaDirecta($request);
             }
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
@@ -79,7 +72,7 @@ class VentaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->Despachado) {
-                $mov = FarmMovimiento::anularNotaSalida($request);
+                $mov = Venta::anularVenta($request);
             } else {
                 $preventa = FarmPreVenta::anularPreVenta($request);
             }
@@ -109,7 +102,7 @@ class VentaController extends Controller
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
-        $query = FarmMovimientoVenta::with([
+        $query = Venta::with([
             "preventa",
             "paciente",
             "movimiento.origen",

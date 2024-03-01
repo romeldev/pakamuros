@@ -84,7 +84,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDProtocoloSeleccion()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderby('orden_pregunta')->get();
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->Sorted()->get();
         $meta['preguntas']->append('respuesta');
         $meta['preguntas']->append('respuestasRePregunta');
         $meta['vacunas'] = FactCatalogoBienesInsumos::select('Denominacion')
@@ -96,7 +96,7 @@ class CommonController extends Controller
 
     private function getMetaCRUDCuestEntrev()
     {
-        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->orderBy('orden_pregunta')->get();
+        $meta['preguntas'] = Preguntavf::where('catalogo_id', 1)->Sorted()->get();
         $meta['preguntas'] = PreguntaEncuestaResource::collection($meta['preguntas']);
 
         return response()->json($meta);

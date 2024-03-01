@@ -3,7 +3,6 @@
 namespace Modules\Farmacia\Http\Requests\Inputs;
 
 use App\Models\Parametros;
-use Illuminate\Support\Str;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class VentaInput
@@ -24,7 +23,7 @@ class VentaInput
             $inputs['Detalles'] = $detalles;
         }
         if ($method === 'DELETE' && $inputs['Despachado']) {
-            $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($inputs['IdAlmacen'])->lockForUpdate()->get();
+            $allSaldos = SaldoDetallado::WhereIsInput($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
@@ -33,7 +32,7 @@ class VentaInput
             $inputs['Detalles'] = $detalles;
         }
         $inputs['Parametros'] = Parametros::getValues([
-            220,
+            220, //DiasMinDespacho
             225, // IdCaja (Id en CajaCaja para emisión de TICKETS en VENTA-DIRECTA (sis/soat/convenios/creditos....))
             226, // IdTipoComprobante (Id en CajaTiposComprobante para emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))
             227, // IdTipoDocumento (Id en FarmTipoDocumentos emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))

@@ -2,10 +2,13 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
+use App\SIGH\Models\Common\Cita;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Carbon\Carbon;
+
 use Modules\Programacion\Http\Requests\ProgramacionMedicaRequest;
 use Modules\Programacion\Http\Requests\ProgramacionMedicaUpdateRequest;
 use Modules\Programacion\Http\Requests\ReprogramacionMedicaRequest;
@@ -20,28 +23,22 @@ class ProgramacionMedicaController extends Controller
      */
     public function index(Request $request)
     {
-        $query = ProgramacionMedica::query()
-            ->join('Servicios', 'Servicios.IdServicio', '=', 'ProgramacionMedica.IdServicio')
-            ->join('Especialidades', 'Especialidades.IdEspecialidad', '=', 'Servicios.IdEspecialidad')
-            ->join('Ups', 'Ups.IdUps', '=', 'Especialidades.IdUps')
-            ->join('DepartamentosHospital', 'DepartamentosHospital.IdDepartamento', '=', 'Especialidades.IdDepartamento')
+        
+        $query = ProgramacionMedica::query()         
             ->with([
                 'Servicios.Especialidades',
                 'Servicios.Especialidades.Ups',
                 'Servicios.Especialidades.DepartamentoHospital'
             ]);
 
-        if ($request->has('IdPeriodo')) {
-            $query->where('ProgramacionAsistencial.IdPeriodo', $request->IdPeriodo);
+        if ($request->has('IdPeriodoProgramacion')) {
+            $query->where('IdPeriodoProgramacion', $request->IdPeriodoProgramacion);
         }
 
         if ($request->has('IdEspecialidad')) {
-            $query->where('Especialidades.IdEspecialidad', $request->IdEspecialidad);
+            $query->where('IdEspecialidad', $request->IdEspecialidad);
         }
-        $records = $query->get();
-
-
-
+        $records = $query->select('ProgramacionMedica.*')->get();     
         return ProgramacionMedicaResource::collection($records);
     }
 
@@ -66,7 +63,7 @@ class ProgramacionMedicaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {       
             $fechas = $request->Fechas;
-            $count = count($fechas);
+            $count = count($fechas);           
             for ($i=0; $i<$count;$i++) {
                 $fecha = $fechas[$i];
                 $programacion = (new  ProgramacionMedica())->saveData($request, $fecha);
@@ -134,14 +131,39 @@ class ProgramacionMedicaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {  
                 $fechas = $request->Fechas;               
-                $fecha = $fechas[0];//                
+                $fecha = $fechas[0];//  
+                //dd($request->all());                
+                $programacionMedicaAnterior=ProgramacionMedica::find($request->IdProgramacion); 
                 $programacionMedica->saveData($request, $fecha); 
-                foreach ($programacionMedica->Citas as $cita) {                                     
-                    $cita->Fecha = $fecha; // Actualiza la fecha de la cita con la nueva fecha de la programación
-                    $cita->IdMedico=$request->IdMedico;
-                    $cita->save();
-                }
-                // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+                $citas=$programacionMedicaAnterior->Citas;                
+                foreach ($citas as $cita) { 
+                    $diferenciaHorasInicio = Carbon::parse($cita->HoraInicio)->diffInMinutes($programacionMedicaAnterior->HoraInicio); 
+                    $diferenciaHorasFin = Carbon::parse($cita->HoraFin)->diffInMinutes($programacionMedicaAnterior->HoraInicio);  
+                    $cita->update([
+                        'Fecha'=>Carbon::parse($fecha)->format('d-m-Y'),
+                        'IdMedico'=>$request->IdMedico,
+                        'IdServicio'=>$request->IdServicio,
+                        'HoraInicio'=>Carbon::parse($request->HoraInicio)->addMinutes($diferenciaHorasInicio)->format('H:i'),
+                        'HoraFin'=>Carbon::parse($request->HoraInicio)->addMinutes($diferenciaHorasFin)->format('H:i'),
+                    ]);
+                    $atencion = $cita->atencion;
+                    if ($atencion) {                       
+                        $atencion->update([
+                            'FechaIngreso' => Carbon::parse($fecha)->format('d-m-Y'),
+                            'HoraIngreso'=>$cita->HoraInicio,
+                            'IdMedicoIngreso'=>$request->IdMedico,
+                            'IdServicioIngreso'=>$request->IdServicio,                            
+                            // 
+                        ]);
+                        $atencion->solicitudHistoria()->update([
+                            'FechaRequerida'=>Carbon::parse($fecha)->format('d-m-Y'),
+                            'HoraRequerida'=>$cita->HoraInicio,
+                            'Observacion'=>'CITA CE: Ubicar historia clinica - Fecha: '.Carbon::parse($fecha)->format('d/m/Y').' ( '.$cita->HoraInicio.' - '.$cita->HoraFin.')',
+                            //.$fecha->format('d/m/Y').' ('.$cita->HoraInicio.' - '.$cita->HoraFin.')'
+                        ]);
+                    }
+                } 
+              // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
                 return new ProgramacionMedicaResource($programacionMedica);  
 
@@ -172,50 +194,5 @@ class ProgramacionMedicaController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
-    private function consultorioOcupado($fecha, $horaInicio, $horaFin, $idServcio)
-    {
-        // Lógica de validación para verificar la disponibilidad en la base de datos
-        $encontrado = false;
-        $fechaFormateada = date('Y-m-d', strtotime($fecha));
-        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
-            ->where('IdServicio', $idServcio)
-            ->where(function ($query) use ($horaInicio, $horaFin) {
-                $query->whereBetween('HoraInicio', [
-                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
-                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
-                ])->orWhereBetween('HoraFin', [
-                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
-                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
-                ]);
-            })
-            ->first();
-        if ($programacionExistente) {
-            $encontrado = true;
-        }
-        return $encontrado;
-    }
-
-    private function medicoOcupado($fecha, $horaInicio, $horaFin, $idMedico)
-    {
-        // Lógica de validación para verificar la disponibilidad en la base de datos
-        $encontrado = false;
-        $fechaFormateada = date('Y-m-d', strtotime($fecha));
-        $programacionExistente = ProgramacionMedica::whereRaw("CONVERT(date,[Fecha])=?", [$fechaFormateada])
-            ->where('IdMedico', $idMedico)
-            ->where(function ($query) use ($horaInicio, $horaFin) {
-                $query->whereBetween('HoraInicio', [
-                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
-                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
-                ])->orWhereBetween('HoraFin', [
-                    date_format(now()->setTimeFromTimeString($horaInicio), 'H:i'),
-                    date_format(now()->setTimeFromTimeString($horaFin), 'H:i')
-                ]);
-            })
-            ->first();
-        if ($programacionExistente) {
-            $encontrado = true;
-        }
-        return $encontrado;
-    }
+   
 }

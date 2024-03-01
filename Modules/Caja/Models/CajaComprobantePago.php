@@ -7,6 +7,7 @@ use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\OrdenServicioPago;
+use App\SIGH\Models\Facturacion\ServicioPago;
 use App\Models\Paciente;
 use App\User;
 use Illuminate\Support\Facades\DB;
@@ -58,29 +59,30 @@ class CajaComprobantePago extends ModelSIGH
     ];
 
     protected $casts = [
-        'IdComprobantePago' => 'integer',
-        'SubTotal' => 'float',
-        'IGV' => 'float',
-        'Total' => 'float',
-        'TipoCambio' => 'float',
-        'IdTipoComprobante' => 'integer',
-        'IdCuentaAtencion' => 'integer',
-        'IdEstadoComprobante' => 'integer',
-        'IdGestionCaja' => 'integer',
-        'IdTipoPago' => 'integer',
-        'IdTipoOrden' => 'integer',
-        'Dctos' => 'float',
-        'IdPaciente' => 'integer',
-        'IdCajero' => 'integer',
-        'idTurno' => 'integer',
-        'idCaja' => 'integer',
-        'idFormaPago' => 'integer',
-        'idFarmacia' => 'integer',
-        'Exoneraciones' => 'float',
-        'Adelantos' => 'float',
-        'idTipoFinanciamiento' => 'integer',
-        'fechaEmision' => 'date',
-        'TieneCredito' => 'boolean',
+        'IdComprobantePago'     => 'integer',
+        'SubTotal'              => 'float',
+        'IGV'                   => 'float',
+        'Total'                 => 'float',
+        'TipoCambio'            => 'float',
+        'IdTipoComprobante'     => 'integer',
+        'IdCuentaAtencion'      => 'integer',
+        'IdEstadoComprobante'   => 'integer',
+        'IdGestionCaja'         => 'integer',
+        'IdTipoPago'            => 'integer',
+        'IdTipoOrden'           => 'integer',
+        'Dctos'                 => 'float',
+        'IdPaciente'            => 'integer',
+        'IdCajero'              => 'integer',
+        'idTurno'               => 'integer',
+        'idCaja'                => 'integer',
+        'idFormaPago'           => 'integer',
+        'idFarmacia'            => 'integer',
+        'Exoneraciones'         => 'float',
+        'Adelantos'             => 'float',
+        'idTipoFinanciamiento'  => 'integer',
+        'fechaEmision'          => 'date',
+        'TieneCredito'          => 'boolean',
+        'IdReceta'              => 'integer',
     ];
 
     public function scopeWhereSerie($query, $serie)
@@ -106,6 +108,11 @@ class CajaComprobantePago extends ModelSIGH
     public static function detalleComprobanteFarmacia($serie, $correlativo)
     {
         return DB::connection("sqlsrv_sigh")->select("exec CajaComprobantePagoProductosPorNroSerieNroDocumento @NroSerie = '$serie', @NroDocumento='$correlativo';");
+    }
+
+    public function getEsFArmaciaAttribute()
+    {
+        return $this->idFarmacia ? true : false;
     }
 
     public function setNroDocumentoAttribute($value)
@@ -270,6 +277,19 @@ class CajaComprobantePago extends ModelSIGH
         return $this->hasOne(OrdenServicioPago::class, 'idComprobantePago', 'IdComprobantePago');
     }
 
+    public function detallesSrv(){
+        return $this->hasManyThrough(ServicioPago::class, OrdenServicioPago::class, 'idComprobantePago', 'idOrdenPago', 'IdComprobantePago', 'idOrdenPago');
+    }
+
+    public function ordenBien(){
+        return $this->hasOne(FactOrdenBien::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
+    public function detallesFarm()
+    {
+        return $this->hasManyThrough(FactBienPago::class, FactOrdenBien::class, 'idComprobantePago', 'IdOrden', 'IdComprobantePago', 'IdOrden');
+    }
+
     public function factIdenDoc()
     {
         return $this->belongsTo(FactIdenDoc::class, 'fact_doc_id');
@@ -288,6 +308,10 @@ class CajaComprobantePago extends ModelSIGH
     public function devoluciones()
     {
         return $this->hasMany(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago');
+    }
+
+    public function ordenSrvPago(){
+        return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }
 
     public function getTicket($format = 80, $height = null)
@@ -310,10 +334,11 @@ class CajaComprobantePago extends ModelSIGH
 
     public function getDetallesAttribute()
     {
-        $detalles = [];
-        $detalles = array_merge($detalles, $this->detallesPorServicios());
-        $detalles = array_merge($detalles, $this->detallesPorProductos());
-        return collect($detalles);
+        if ($this->EsFArmacia) {
+            return collect($this->detallesPorProductos());
+        }else{
+            return collect($this->detallesPorServicios());
+        }
     }
 
     public function getQRInformation()

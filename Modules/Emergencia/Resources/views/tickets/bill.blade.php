@@ -1,30 +1,13 @@
-@extends('emergencia::layouts.ticket')
-
-@section('content')
-    @include('emergencia::tickets.header')
-    @php
-        $footerNote = parametro(346);
-    @endphp
-
-    <p class="text-center"><strong>TIKET DE CITA EMERGENCIA</strong></p>
-    <p class="info">FECHA: {{ $atencion->FechaHoraIngreso->format('d/m/Y H:i') }}</p>
-    <p class="info">SERVICIO: {{ $atencion->servicioIngreso->Nombre }}</p>
-    <p class="info">MEDICO: {{ $atencion->medicoIngreso->empleado->ApellidosNombres }}</p>
-    <hr>
-
-    <p class="info">HISTORIA: {{ $atencion->paciente->NroHistoriaClinica }}</p>
-    <p class="info">PACIENTE: {{ $atencion->paciente->ApellidosNombres }}</p>
-    <p class="info">CUENTA: {{ $atencion->IdCuentaAtencion }}</p>
-    <p class="info">{{ $atencion->tipoFinanciamiento->Descripcion }}</p>
-    <hr>
-
-    <p>
-        <span>
-            Fecha: {{ now()->format('d/m/Y H:i') }}
-        </span>
-        <span style="margin-left: 20px">
-            Usuario: {{ auth()->user()->Usuario }}
-        </span>
-    </p>
-    <p class="text-center">{{ $footerNote }}</p>
-@endsection
+@extends('layouts.ticket.ticket')
+@section('documentoSc','TIKET DE CITA EMERGENCIA')
+@section('fecha',$atencion->FechaHoraIngreso->format('d/m/Y'))
+@section('hora',$atencion->FechaHoraIngreso->format('h:i A'))
+@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre, MB_CASE_LOWER, "UTF-8")))
+@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres,MB_CASE_LOWER, "UTF-8")))
+@section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres,MB_CASE_LOWER, "UTF-8")))
+@section('edad', $atencion->EdadText)
+@section('historia',$atencion->Paciente->NumeroHistoria)
+@section('cuenta',$atencion->IdCuenta)
+@section('archivo',$atencion->Paciente->NumeroArchivo)
+@section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
+@section('mensaje',parametro(346))

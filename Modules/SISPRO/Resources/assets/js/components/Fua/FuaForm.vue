@@ -300,6 +300,11 @@ export default {
                 AfiliacionNroFormato: null,
                 IdSiasis: null,
 
+                AfiliacionCodigo: null,
+                AfiliacionNroIntegrante: null,
+                AfiliacionIdPlan: null,
+                IdDistritoDomicilio: null,
+
                 // Datos de la atencion
                 IdAtencion: null,
                 IdCuenta: null,

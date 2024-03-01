@@ -62,6 +62,7 @@ class OrdenLaboratorio extends Model
         'NumeroImpresion',
         'id_atencion',
         'empleado_id',
+        'IdReceta',
     ];
 
     /**
@@ -73,6 +74,7 @@ class OrdenLaboratorio extends Model
         'TriajeCovic' => 'boolean',
         'EsPrograma' => 'boolean',
         'NumeroImpresion' => 'Integer',
+        'IdReceta' => 'Integer',
         'FechaCreacion' => 'datetime:d-m-Y h:i A'
     ];
 
@@ -286,7 +288,7 @@ class OrdenLaboratorio extends Model
         $paciente = $this->paciente;
         $medico = $this->medico;
         $servicio = $this->servicio;
-        $userMedico = $medico->empleado;
+        $userMedico = $medico->empleado ?? null;
 
         $interCab = new InterLabCabecera;
         $interCab->num_orden = $this->IdOrdenLaboratorio;
@@ -323,7 +325,7 @@ class OrdenLaboratorio extends Model
         $interCab->cama = "00";
         $interCab->dxCodigo = "00";
         $interCab->dx = "S/N";
-        $interCab->medicoDNI = $userMedico->DNI ? substr($userMedico->DNI, 0, 8) : 'S/N';
+        $interCab->medicoDNI = optional($userMedico)->DNI ? substr($userMedico->DNI, 0, 8) : 'S/N';
         $interCab->medicoDocIdent = $userMedico->DNI ?? 'S/N';
         $interCab->medico = $userMedico->FullName ?? 'S/N';
         $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';

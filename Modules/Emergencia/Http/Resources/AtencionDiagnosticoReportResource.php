@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Resources;
 
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use phpDocumentor\Reflection\Types\This;
 
 class AtencionDiagnosticoReportResource extends JsonResource
 {
@@ -17,10 +18,11 @@ class AtencionDiagnosticoReportResource extends JsonResource
     {   
         $FechaIngreso          = Carbon::parse($this->FechaIngreso)->format('d-m-Y');
         $HoraIngreso           = Carbon::parse($this->HoraIngreso)->format('H:i:s');
-        $FechaEgreso           = $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d-m-Y') : '';
-        $HoraEgreso            = $this->FechaEgreso ? Carbon::parse($this->HoraEgreso)->format('H:i:s'): '';
+        $FechaEgreso           = $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d-m-Y') : null;
+        $HoraEgreso            = $this->FechaEgreso ? Carbon::parse($this->HoraEgreso)->format('H:i:s'): null;
         return [
             'IdAtencion'            => $this->IdAtencion,
+            'IdCuentaAtencion'      => $this->IdCuentaAtencion,
             'paciente'              => $this->paciente,
             'ApellidosNombre'       => $this->paciente->ApellidoPaterno .' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             'Sexo'                  => $this->paciente->sexo->Descripcion,
@@ -35,7 +37,7 @@ class AtencionDiagnosticoReportResource extends JsonResource
             'HoraEgreso'            => $HoraEgreso,
             'CondicionAlta'         => $this->condicionAlta,
             'ServicioIngreso'       => $this->servicioIngreso,
-            'ServicioEgreso'        => $this->servicioEgreso,
+            'ServicioEgreso'        => $FechaEgreso ? $this->servicioEgreso : null,
             'TipoAlta'              => $this->tipoAlta,
             'CuentaDescripcion'     => $this->cuenta->estado->Descripcion,
             'CuentaColor'           => $this->cuenta->estado->Color,

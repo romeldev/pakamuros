@@ -222,7 +222,7 @@ export default {
             }),
 
             headers: [
-                { text: 'Id', value: 'IdFua' },
+                { text: 'ID', value: 'IdFua' },
                 { text: 'Fecha', value: 'FechaAtencion' },
                 { text: 'Lote', value: 'Lote' },
                 { text: 'Correlativo', value: 'Correlativo' },
@@ -241,7 +241,7 @@ export default {
 
             synchronizing: [],
 
-            itemsPerPage: 10,
+            itemsPerPage: 25,
             pageCount: 0,
             page: 1,
 
@@ -251,6 +251,7 @@ export default {
                 { text: 'Historia', value: 'NroHistoria' },
                 { text: 'Asegurado', value: 'Asegurado' },
                 { text: 'Correlativo', value: 'Correlativo' },
+                { text: 'ID', value: 'IdFua' },
             ],
 
             fuaEstados: [

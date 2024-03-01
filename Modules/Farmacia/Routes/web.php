@@ -10,9 +10,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
         Route::get('saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
         Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
-        Route::get('saldo-detallado','FarmaciaReporteController@reporteSaldoDetallado');
-        Route::get('saldo-detallado/excel','FarmaciaReporteController@reporteSaldoDetalladoExcel');
-        Route::get('buscar-producto','FarmaciaReporteController@buscarProducto');
+        Route::get('saldo-detallado', 'FarmaciaReporteController@reporteSaldoDetallado');
+        Route::get('saldo-detallado/excel', 'FarmaciaReporteController@reporteSaldoDetalladoExcel');
+        Route::get('buscar-producto', 'FarmaciaReporteController@buscarProducto');
     });
 
     // Peticiones asociadas a reportes
@@ -58,11 +58,12 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 
-    Route::apiResource('venta', 'VentaController')->only(['index', 'show','store','destroy']);
-    Route::get('venta/{venta}/ticket','VentaController@ticket');
+    Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
+    Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
-    Route::get('preventa/{preventa}/ticket','PreventaController@ticket');
+    Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
     Route::group(['prefix' => 'nota'], function () {
-        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show'])->parameters(['ingreso' => 'ingreso']);
+        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('test/fix', 'NotaIngresoController@fix');
     });
 });

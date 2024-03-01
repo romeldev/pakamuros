@@ -29,15 +29,16 @@ export default {
     props: {
         apiResource: String,
         headers: { type: Array, required: false, },
-        filters: { type: Object, required: false, },
+        filters: { type: Object, required: false, default: new Object() },
         height: { type: String, required: false, },
         busy: { type: Boolean, default: false, },
         autoSearch: { type: Boolean, default: false, },
         sortBy: { type: String / Array, default: null, },
         sortDesc: { type: Boolean / Array, default: null, },
         perPage: { type: Number, default: 15, },
-        saveQuery: { type: Boolean, default: false, },
-        loadQuery: { type: Boolean, default: false, },
+        // saveQuery: { type: Boolean, default: false, },
+        // loadQuery: { type: Boolean, default: false, },
+        queryActions: { type: Boolean, default: false, },
     },
     data: () => ({
         loading: false,
@@ -101,31 +102,32 @@ export default {
             this.$emit('update:busy', val);
         }
     },
-    created() {
+    async created() {
 
-        if (this.perPage) {
-            this.pagination.per_page = this.perPage;
-        }
         this.addPerPageOption(this.perPage);
-        if (this.loadQuery) {
-            this.pagination = this.loadQueryFilter(this.pagination);
-            if (isNaN(parseInt(this.pagination?.per_page))) {
-                this.pagination.per_page = 15;
-            }
-        }
-
-        if (this.autoSearch) {
-            this.getRecords(false);
-        }
+        await this.$nextTick();
+        await this.processQueryOpt();
+        if (!this.autoSearch) return;
+        this.getRecords(false);
     },
     methods: {
         addPerPageOption(option) {
-            //check if option already exists
+            if (this.perPage) {
+                this.pagination.per_page = this.perPage;
+            }
             let exists = this.pagesOpts.find((x) => x.value == option);
             if (!exists) {
                 this.pagesOpts.push({ text: option, value: option });
             }
-
+        },
+        async processQueryOpt() {
+            if (!this.queryActions) return;
+            await this.$nextTick();
+            this.pagination = this.loadQueryFilter(this.pagination);
+            if (isNaN(parseInt(this.pagination?.per_page))) {
+                this.pagination.per_page = 15;
+            }
+            this.loadQueryFilter(this.filters);
         },
         handlePageChange(page) {
             this.pagination.page = page;
@@ -141,7 +143,7 @@ export default {
             if (resetPage) this.pagination.current_page = 1;
             this.loading = true;
             let apiResource = this.apiResource;
-            if (this.saveQuery) this.saveQueryFilter(this.filtersComp);
+            if (this.queryActions) this.saveQueryFilter(this.filtersComp);
             let params = this.filtersComp.depureEmpty();
             try {
                 let { data } = await axios.get(apiResource, { params: params });
@@ -201,6 +203,9 @@ export default {
         },
         clear() {
             this.records = [];
+            this.clearFilters();
+        },
+        clearFilters() {
             this.pagination = { per_page: 15 };
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;

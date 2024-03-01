@@ -4,6 +4,7 @@ namespace Modules\Repo\Models;
 
 use App\Models\Admision\TipoEdad;
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Servicio;
@@ -87,6 +88,9 @@ class Repo extends ModelBase {
                 'OnlineStatus' => 'offline',
             ];
         });
+
+
+        $data['tiposCondicionPaciente'] = CondicionPaciente::all();
 
         return $data;
     }

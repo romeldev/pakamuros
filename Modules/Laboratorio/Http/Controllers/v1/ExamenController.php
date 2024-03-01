@@ -89,7 +89,7 @@ class ExamenController extends Controller
             }
 
             $pruebaOri = $pruebasOri->where('IdPrueba', $prueba['IdPrueba'])->first();
-            if (!$pruebaOri || !$resultado) continue;
+            if (!$pruebaOri || !isset($resultado)) continue;
             if (!$pruebaOri->Resultado) {
                 $ingreso_resul_count += 1;
                 auditStore($pruebaOri, 'Resultado', null, $resultado);

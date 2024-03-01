@@ -7,10 +7,14 @@ use App\Services\ConsultaSis;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\Impresora;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
@@ -128,7 +132,6 @@ class TestController extends Controller
                 $nombre = trim($descripcionParts[3]);
             }
 
-
             Ups::updateOrCreate(
                 [ 'Codigo' => $codigo ],
                 [
@@ -142,7 +145,7 @@ class TestController extends Controller
     }
 
 
-    public function homologarCondicionPaciente()
+    public function homologarCondicionPaciente2()
     {
         // memory limit 1g
         ini_set('memory_limit', '-1');
@@ -162,7 +165,5 @@ class TestController extends Controller
             $atencion->save();
         }
         dd('Atenciones homologadas', $data->count());
-
-       
     }
 }

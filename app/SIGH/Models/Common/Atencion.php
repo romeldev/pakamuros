@@ -34,6 +34,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
+use Modules\Caja\Models\FactOrdenBien;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
@@ -41,6 +42,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
@@ -751,6 +753,26 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
     }
 
+    public function ordenesBienes()
+    {
+        return $this->hasMany(FactOrdenBien::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function preventasFarm()
+    {
+        return $this->hasMany(FarmPreVenta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
+    }
+
+    public function condicionAlEstab()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionALEstab', 'IdTipoCondicionPaciente');
+    }
+
+    public function condicionAlServ()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
+    }
+
     public function getTieneAltaAttribute()
     {
         return !!$this->FechaEgreso;
@@ -814,7 +836,7 @@ class Atencion extends ModelSIGH
     public function getInfoTextAttribute()
     {
         $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
-        return implode([
+        return implode('',[
             "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
             "(" . $this->tipoFinanciamiento->Descripcion . ")",
             "(" . $this->Cuenta->Estado->Descripcion . ")",
@@ -909,6 +931,7 @@ class Atencion extends ModelSIGH
             $this->DatosAdicionales->IdEstablecimientoDestino = null;
             $this->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
             $this->DatosAdicionales->NroReferenciaDestino = null;
+            $this->DatosAdicionales->ProximaCita=$request->ProximaCita;
         }
         $this->DatosAdicionales->save();
 
@@ -918,6 +941,31 @@ class Atencion extends ModelSIGH
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+
+        // Guardar condicion el paciente
+        $this->saveCondicionPaciente();
+    }
+
+    public function saveCondicionPaciente()
+    {
+        if(!$this->IdTipoCondicionALEstab) {
+            $this->IdTipoCondicionALEstab = Paciente::calCondEstab(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+            );
+        }
+
+        if(!$this->IdTipoCondicionAlServicio) {
+            $this->IdTipoCondicionAlServicio = Paciente::calCondServ(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+                $this->IdServicioIngreso
+            );
+        }
+
+        $this->save();
     }
 
     public function deleteEgreso()

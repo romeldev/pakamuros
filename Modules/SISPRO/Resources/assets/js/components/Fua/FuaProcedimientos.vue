@@ -9,7 +9,7 @@
 
             <BuscadorServMed class="ml-3"
                 :TienePaquetes="false"
-                :IdPuntoCarga="-1"
+                :IdPuntoCarga="-2"
                 :IdTipoFinanciamiento="2"
                 @click:row="handleBuscarProcedimientos"
                 v-if="readonly==false"

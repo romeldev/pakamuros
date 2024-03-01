@@ -36,6 +36,10 @@ class Preguntavf extends ModelBase
         return false;
     }
 
+    public function scopeSorted(){
+        return $this->orderBy('orden_pregunta','desc');
+    }
+
     public function getRespuestaAttribute()
     {
         return null;

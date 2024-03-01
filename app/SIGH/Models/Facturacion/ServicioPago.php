@@ -26,11 +26,19 @@ class ServicioPago extends ModelSIGH {
     protected $casts = [
         'idOrdenPago' => 'integer',
         'idProducto' => 'integer',
+        'Cantidad' => 'integer',
+        'Precio' => 'float',
+        'Total' => 'float',
     ];
 
     public function ordenServicioPago()
     {
         return $this->belongsTo(OrdenServicioPago::class, 'idOrdenPago', 'idOrdenPago');
+    }
+
+    public function item()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
     }
 
 

@@ -22,8 +22,9 @@ class VentaStoreRequest extends FormRequest
         $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
         $param247 = $this->Parametros->where('IdParametro', 247)->first()->ValorTexto; //MAX_ITEM_TICKET
         $rules = [
+            // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
-            'DocumentoIdtipo'         => 'nullable',
+            'DocumentoIdTipo'         => 'nullable',
             'EsPreventa'              => 'nullable',
             'Estado'                  => 'nullable',
             'FechaCreacion'           => 'nullable',
