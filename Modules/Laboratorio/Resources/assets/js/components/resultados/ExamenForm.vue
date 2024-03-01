@@ -200,7 +200,7 @@ export default {
             "SECRECION FARINGEA",
             "SECRECION VAGINAL",
             "SECRECION DE HERIDA",
-            "SECREACION MAMARIA",
+            "SECRECION DE MAMA",
             "JUGO GASTRICO",
         ],
         streamVal: {
