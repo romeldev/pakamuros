@@ -64,7 +64,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeEdit @click="$emit('click:crud', $event, item)" :permissions="permissions" />
+                    <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)" :permissions="permissions" />
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
