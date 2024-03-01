@@ -46,7 +46,7 @@
             <tr>
                 <th class="text-left border-bottom border-top">PRODUCTO</th>
                 <th class="text-center border-bottom border-top" width="10%">UM</th>
-                <th class="text-center border-bottom border-top" width="10%">CANT</th>
+                <th class="text-center border-bottom border-top" width="13%">CANT</th>
                 <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
                 <th class="text-right border-bottom border-top" width="13%">TOTAL</th>
             </tr>
@@ -92,7 +92,7 @@
     }
 
     th {
-        font-size: 9px;
+        font-size: 8px;
     }
 </style>
 
