@@ -1,5 +1,5 @@
 @php
-    
+    $texto = $esManual? '&nbsp;': '';
 @endphp
 <table>
     <tr>
@@ -12,6 +12,8 @@
             {{-- <div style="min-height: 30px; !important" class="text-left">
                 
             </div> --}}
+
+            {!! $texto !!}
         </td>
     </tr>
 </table>

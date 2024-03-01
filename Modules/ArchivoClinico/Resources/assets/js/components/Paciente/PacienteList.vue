@@ -211,8 +211,8 @@ export default {
         clearFiltro() {
             this.form.clear()
             this.form.reset()
-            this.page = 1
             this.items = []
+            this.page = 1
             this.pageCount = 0
         },
 

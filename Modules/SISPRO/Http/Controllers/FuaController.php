@@ -15,6 +15,7 @@ use Modules\SISPRO\Http\Resources\PaqueteFuaResource;
 use Modules\SISPRO\Http\Resources\FuaResource;
 use Modules\SISPRO\Http\Resources\FuaShowResource;
 use Modules\SISPRO\Models\AtencionTmp;
+use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
@@ -150,9 +151,13 @@ class FuaController extends Controller
 
     public function pdf(Fua $fua)
     {
+        $esManual = $fua->Manual?? false;
+
+        $catalogoManual = new CatalogoManual();
+
         $fua->load('FuaSmis.Preventivo');
 
-        $view = view('sispro::fua.index', compact('fua'))->render();
+        $view = view('sispro::fua.index', compact('fua', 'esManual', 'catalogoManual'))->render();
 
         if(request()->format=='html'){
             return $view;
