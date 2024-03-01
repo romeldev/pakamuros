@@ -39,7 +39,7 @@ class VentaResource extends JsonResource
             'FechaCreacion'         => $this->movimiento->fechaCreacion->format('Y-m-d H:i'),
             'FechaHoraPrescribe'    => $this->FechaHoraPrescribe->format('Y-m-d H:i'),
             'DocumentoNumero'       => $this->movimiento->DocumentoNumero,
-            'DocumentoIdtipo'       => $this->movimiento->DocumentoIdtipo,
+            'DocumentoIdTipo'       => $this->movimiento->DocumentoIdtipo,
             'DocumentoTipo'         => $this->movimiento->tipoDocumento,
             'EstadoColor'           => $this->movimiento->idEstadoMovimiento === 0 ? 'error' : 'success',
             'Estado'                => $this->movimiento->estado->Estado,

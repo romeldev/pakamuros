@@ -31,31 +31,38 @@
         <template v-slot:body>
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-1">
-                    <v-row dense class="pt-2">
-                        <v-col cols="3">
+                    <v-row dense class="pt-2" v-if="form.FechaCreacion">
+                        <v-col cols="2">
                             <v-text-field label="Documento" hide-details="auto" dense outlined disabled
                                 v-model="form.DocumentoNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly disabled
+                            <v-select label="TIPO DOC" hide-details="auto" dense outlined readonly
                                 v-model="form.DocumentoIdTipo" :items="tiposDocumento" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-select>
                         </v-col>
-                        <v-col cols="3">
-                            <v-text-field label="N° Pre Venta" hide-details="auto" dense outlined disabled
+                        <v-col cols="2">
+                            <v-text-field label="N° Pre Venta" hide-details="auto" dense outlined readonly
                                 v-model="form.IdPreVenta" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPreVenta')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Fecha Registro" type="datetime-local" hide-details="auto" dense outlined
-                                readonly disabled v-model="form.FechaCreacion" :loading="form.busy"
+                                readonly v-model="form.FechaCreacion" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaCreacion')">
                             </v-text-field>
                         </v-col>
+                        <v-col cols="2">
+                            <v-text-field label="Estado" hide-details="auto" dense outlined readonly v-model="form.Estado"
+                                :loading="form.busy" :error-messages="form.errors.get('Estado')">
+                            </v-text-field>
+                        </v-col>
+                    </v-row>
+                    <v-row dense>
                         <v-col cols="3">
                             <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
                                 :background-color="form.IdAlmacen ? 'blue lighten-5' : 'error lighten-4'"
@@ -71,15 +78,12 @@
                             </v-select>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="Estado" hide-details="auto" dense outlined disabled v-model="form.Estado"
-                                :loading="form.busy" :error-messages="form.errors.get('Estado')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="3">
                             <v-autocomplete label="Tipo Receta" hide-details="auto" dense outlined
                                 v-model="form.IdTipoReceta" :items="tiposRecetas" :loading="form.busy"
                                 :error-messages="form.errors.get('IdTipoReceta')">
                             </v-autocomplete>
+                        </v-col>
+                        <v-col cols="3">
                         </v-col>
                         <v-col cols="2">
                             <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
@@ -104,8 +108,8 @@
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="Fecha Prescripción" type="datetime-local" hide-details="auto" dense outlined
-                                v-model="form.FechaHoraPrescribe" :loading="form.busy"
+                            <v-text-field label="Fecha Prescripción" type="datetime-local" hide-details="auto" dense
+                                outlined v-model="form.FechaHoraPrescribe" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaHoraPrescribe')">
                             </v-text-field>
                         </v-col>
