@@ -59,10 +59,10 @@
                         <v-text-field dense outlined
                             label="Copias"
                             v-model="form.Reportes[0].copies"
+                            v-mask="'#'"
                             hide-details="auto"
                             :error="form.errors.has('Reportes.0.copies')"
                             :error-messages="form.errors.get('Reportes.0.copies')"
-                            disabled
                         ></v-text-field>
                     </v-col>
                 </v-row>
