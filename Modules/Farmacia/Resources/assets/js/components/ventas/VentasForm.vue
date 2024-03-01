@@ -30,8 +30,8 @@
         </template> -->
         <template v-slot:body>
             <v-tabs-items v-model="tab">
-                <v-tab-item value="tab-1">
-                    <v-row dense class="pt-2" v-if="form.FechaCreacion">
+                <v-tab-item value="tab-1" class="pt-2">
+                    <v-row dense v-if="form.FechaCreacion">
                         <v-col cols="2">
                             <v-text-field label="Documento" hide-details="auto" dense outlined disabled
                                 v-model="form.DocumentoNumero" :loading="form.busy"
@@ -90,7 +90,7 @@
                                 apiUrl="/farmacia/common" @handleItem="handleAtencion" :disabled="disabled.IdCuenta"
                                 :loading="form.busy" :error="!isNull(atencionErrorMessages)"
                                 :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()"
-                                @change="searchCuenta()" @click:clear="clearCuenta()">
+                                @click:clear="clearCuenta()">
                             </AtencionField>
                         </v-col>
                         <v-col cols="7">
@@ -131,7 +131,7 @@
                             </PacienteField>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="Paciente" hide-details="auto" dense outlined readonly disabled
+                            <v-text-field label="Paciente" hide-details="auto" dense outlined readonly
                                 v-model="form.Paciente" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPaciente')">
                             </v-text-field>
@@ -408,7 +408,8 @@ export default {
                 });
             });
         },
-        handleAtencion(item) {
+        async handleAtencion(item) {
+            console.log(item);
             // this.form.IdCuenta = null;
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
@@ -417,7 +418,21 @@ export default {
             }
             //VERIFICA SI GENERA RECIBO PAGO
             // this.form.TipoVenta = this.tiposFinanciamiento.find(x => x.IdTipoFinanciamiento == item.IdFormaPago)?.GeneraPago === 1 ? 'P' : 'D';
-            this.form.TipoVenta = item.TipoVenta;
+            if (item.GeneraReciboPago) {
+                let { value } = await Swal.fire({
+                    title: "Esta Cuenta es de un paciente PAGANTE",
+                    text: "Esta seguro de despachar Medicamentos?",
+                    icon: 'question',
+                    showDenyButton: true,
+                    confirmButtonText: "SI, DESPACHAR!",
+                    denyButtonText: "NO, CANCELAR!",
+                });
+                if (!value) {
+                    this.form.IdCuenta = null;
+                    return
+                }
+            }
+            this.form.TipoVenta = item.GeneraReciboPago ? 'P' : 'D';
             if (!this.tieneCodigoPrestacionSIS(item)) return this.clearForm();
             if (this.form.IdCuenta != item.IdCuentaAtencion) {
                 this.form.IdCuenta = item.IdCuentaAtencion;
