@@ -1,6 +1,6 @@
 @php
     $items = [];
-    $items = $catalogoManual->procedimientos();
+    $items = $catalogoManual->procedimientos;
 @endphp
 <table class="table-manual">
     <tr>
@@ -41,18 +41,18 @@
     @for ($i = 0; $i < count($items); $i+=2)
         @php
             $item1 = $items[$i]?? null;
-            $codigo1 = $item1? $item1['Codigo']: null;
-            $producto1 = $item1? $item1['Producto']: null;
+            $codigo1 = $item1? $item1['codigo']: null;
+            $producto1 = $item1? $item1['nombre']: null;
 
             $item2 = $items[$i+1]?? null;
-            $codigo2 = $item2? $item2['Codigo']: null;
-            $producto2 = $item2? $item2['Producto']: null;
+            $codigo2 = $item2? $item2['codigo']: null;
+            $producto2 = $item2? $item2['nombre']: null;
         @endphp
         <tr>
             <td colspan="1" class="bbrl">{{ $codigo1 }}</td>
             <td colspan="1" class="bbr text-left">
                 <div class="celda">
-                    {{ $producto1? $producto1->Nombre: null }}</td>
+                    {{ $producto1 }}</td>
                 </div>
             <td colspan="1" class="bbr"></td>
             <td colspan="1" class="bbr"></td>
@@ -62,7 +62,7 @@
             <td colspan="1" class="bbr">{{ $codigo2 }}</td>
             <td colspan="1" class="bbr text-left celda">
                 <div class="celda">
-                    {{ $producto2? $producto2->Nombre: null }}
+                    {{ $producto2 }}
                 </div>
             </td>
             <td colspan="1" class="bbr"></td>

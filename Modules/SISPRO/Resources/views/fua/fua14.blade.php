@@ -1,5 +1,5 @@
 @php
-    $texto = $esManual? '&nbsp;': '';
+    $texto = $esManual? '&nbsp;<br>&nbsp;<br>&nbsp;<br>&nbsp;': '';
 @endphp
 <table>
     <tr>

@@ -1,5 +1,5 @@
 @php
-    $rows = $esManual? 3: 6
+    $rows = $esManual? 6: 6
 @endphp
 <table>
     <tr>

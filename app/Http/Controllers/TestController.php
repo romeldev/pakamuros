@@ -30,7 +30,7 @@ class TestController extends Controller
 
         $catalogo = new CatalogoManual();
 
-        dd($catalogo->medicamentos());
+        dd($catalogo->procedimientos);
     }
 
     public function copiarWindows()
