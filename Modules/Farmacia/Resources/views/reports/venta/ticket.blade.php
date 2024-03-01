@@ -45,14 +45,14 @@
             {{ $venta->atencion->IdCuentaAtencion . ' - ' . $venta->atencion->InfoText }}
             <br>
         @endif
-        
+
     </div>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
         <thead>
             <tr>
                 <th class="text-left border-bottom border-top">PRODUCTO</th>
                 <th class="text-center border-bottom border-top" width="10%">UM</th>
-                <th class="text-center border-bottom border-top" width="10%">CANT</th>
+                <th class="text-center border-bottom border-top" width="13%">CANT</th>
                 <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
                 <th class="text-right border-bottom border-top" width="13%">TOTAL</th>
             </tr>
@@ -87,7 +87,7 @@
     <div class="font-size-9">
         Impreso Por:
         {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
-       
+
     </div>
     <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
 </body>
@@ -105,7 +105,7 @@
     }
 
     th {
-        font-size: 9px;
+        font-size: 8px;
     }
 </style>
 
