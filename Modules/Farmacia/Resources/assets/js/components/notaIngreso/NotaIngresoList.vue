@@ -29,6 +29,10 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
+                        v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -87,6 +91,7 @@ export default {
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
+            idCuenta: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
