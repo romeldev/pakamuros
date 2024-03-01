@@ -430,6 +430,7 @@ class Paquete extends ModelSISPRO {
     {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->consultaPaqueteOld(explode('.', $this->Nombre)[0]);
+
         if($res['status']) $this->guardarRespuestaConsultaOld($res['data']);
         return $res;
     }
@@ -480,8 +481,6 @@ class Paquete extends ModelSISPRO {
         $this->save();
         // dd('array', $this->toArray());
         // 5-Aplicación de Regla de Validación: en este paso finaliza el proceso
-
-        dd('aki');
 
         $this->actualizaEstadoFuasObservados();
     }
