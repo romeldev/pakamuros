@@ -14,8 +14,8 @@ class CatalogoManual  {
 
     public function __construct()
     {
-        // $path = base_path('Modules/SISPRO/Database/Seeders/data/CATALOGO_SIS.xlsx');
-        $path = 'C:\Users\romel\OneDrive\Documentos\SisFua2Anex1 DB.xls';
+        $path = base_path('Modules/SISPRO/Database/Seeders/data/SisFua2Anex1 DB.xls');
+        // $path = 'C:\Users\romel\OneDrive\Documentos\SisFua2Anex1 DB.xls';
         $hojas = Excel::toCollection(new ReadImport(), $path);
         $this->medicamentos = $hojas[2];
         $this->insumos = $hojas[3];
