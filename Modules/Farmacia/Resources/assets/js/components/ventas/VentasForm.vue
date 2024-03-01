@@ -88,9 +88,9 @@
                         <v-col cols="2">
                             <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuenta"
                                 apiUrl="/farmacia/common" @handleItem="handleAtencion" :disabled="disabled.IdCuenta"
-                                :loading="form.busy" :error="!isNull(atencionErrorMessages)"
-                                :errorMessages="atencionErrorMessages" @keydown:enter="searchCuenta()"
-                                @click:clear="clearCuenta()">
+                                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
+                                :error="!isNull(atencionErrorMessages)" :errorMessages="atencionErrorMessages"
+                                @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                             </AtencionField>
                         </v-col>
                         <v-col cols="7">
@@ -409,10 +409,8 @@ export default {
             });
         },
         async handleAtencion(item) {
-            console.log(item);
-            // this.form.IdCuenta = null;
-            if (item.IdEstado !== 1) {
-                this.$toast2('warning', 'La cuenta no se encuentra ABIERTA')
+            if (item.IdEstadoCuenta !== 1) {
+                this.$toast2('warning', 'La cuenta no se encuentra <strong>ABIERTA</strong>')
                 this.form.IdCuenta = null;
                 return
             }
