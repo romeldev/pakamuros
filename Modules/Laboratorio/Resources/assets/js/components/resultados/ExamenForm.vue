@@ -200,6 +200,8 @@ export default {
             "SECRECION FARINGEA",
             "SECRECION VAGINAL",
             "SECRECION DE HERIDA",
+            "SECREACION MAMARIA",
+            "JUGO GASTRICO",
         ],
         streamVal: {
             cancelToken: axios.CancelToken.source(),
