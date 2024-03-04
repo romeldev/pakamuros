@@ -30,7 +30,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="2">
-                    <v-text-field dense outlined :loading="form.busy" v-model="form.Plaquetas" label="Plaquetas" clearable
+                    <v-text-field dense outlined :loading="form.busy" v-model="form.Plaquetas" label="Plaquetas" clearable v-mask="'########'"
                         hide-details="auto" :error-messages="form.errors.get('Plaquetas')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
