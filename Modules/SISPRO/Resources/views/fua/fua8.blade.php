@@ -12,7 +12,8 @@
 
 
     if($esManual) {
-        $ResponsableDni = null;
+        // espacio en blanco para html
+        $ResponsableDni = "&nbsp;";
         $ResponsableNombre = null;
         $ResponsableColegiatura = null;
         $ResponsableTipoPersonal = null;
