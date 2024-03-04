@@ -13,8 +13,8 @@
 
     if($esManual) {
         // espacio en blanco para html
-        $ResponsableDni = "&nbsp;";
-        $ResponsableNombre = null;
+        $ResponsableDni = null;
+        $ResponsableNombre = "&nbsp;";
         $ResponsableColegiatura = null;
         $ResponsableTipoPersonal = null;
         $ResponsableEspecialidad = null;
@@ -42,7 +42,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl">{{ $ResponsableDni }}</td>
-        <td colspan="5" class="bbr">{{ $ResponsableNombre }}</td>
+        <td colspan="5" class="bbr">{!! $ResponsableNombre !!}</td>
         <td colspan="2" class="bbr">{{ $ResponsableColegiatura }}</td>
     </tr>
     <tr>
