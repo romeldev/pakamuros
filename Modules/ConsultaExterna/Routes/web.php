@@ -87,4 +87,6 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('admisiones/paciente/{paciente}/historial', 'AdmisionController@pacienteHistorial');
     Route::post('admisiones/evento/message', 'AdmisionController@eventoCita');
     Route::get('cupos-ocupados', 'CitaController@buscarCuposOcupados');
+    Route::get('cupos-ocupados-list', 'CitaController@listarCuposOcupados');
+    Route::get('cupo-ocupado-delete', 'CitaController@cupoOcupadoDelete');
 });

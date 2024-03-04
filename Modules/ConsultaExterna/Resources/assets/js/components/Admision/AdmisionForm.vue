@@ -756,10 +756,6 @@ export default {
 
 
             if(action=='create') {
-                /*if (this.ocupado != 1) {
-                    await this.lanzarEvento(item,'abrir')
-                }*/
-                //console.log('item111::'+JSON.stringify(item));
                 this.$nextTick(() => {
                     this.$refs.InfoPaciente.openBuscarPaciente()
                 })
@@ -767,7 +763,6 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
-                //console.log('item222::'+JSON.stringify(item));
                 
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
@@ -798,16 +793,9 @@ export default {
             }
         },
         async close() {
-            if (this.action == 'create') {
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
                 await this.lanzarEvento(this.itemAux,'cerrar')
             }
-            this.form.clear()
-            this.form.reset()
-            this.dialog = false
-            this.historial = []
-        },
-
-        closeCupo(){
             this.form.clear()
             this.form.reset()
             this.dialog = false

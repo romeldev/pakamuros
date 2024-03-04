@@ -65,7 +65,7 @@
             <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" @updateCupo="updateCupo" />
         </v-col>
         <v-col cols="12" sm="6">
-            <CitaCalendario :periodo="form.Periodo" :programacion="programacion"
+            <CitaCalendario ref="CitaCalendario" :periodo="form.Periodo" :programacion="programacion"
                 :programaciones="programacionesFiltradasWithoutFecha" :fechasProgramadas="fechasProgramadas"
                 v-model="form.Fecha" />
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
@@ -360,10 +360,17 @@ export default {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-        async updateCupo() {
-            //await this.changeProgramacion() // carga citas
-            //this.changeMedico();
-           // this.$refs.CitaCupos.getCitas(this.form.IdProgramacion) //columna citas
+        updateCupo(cita,accion) {
+            const indice = this.programaciones.findIndex(prog => prog.IdProgramacion == cita.IdProgramacion)
+            if (indice>=0) {
+                if(accion == 'create'){
+                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) - 1  //prog.CuposFreeCount = cupos-1
+                    this.programaciones[indice].CitasCount      = parseInt(this.programaciones[indice].CitasCount) + 1
+                }else if(accion == 'delete'){
+                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) + 1
+                    this.programaciones[indice].CitasCount      = parseInt(this.programaciones[indice].CitasCount) - 1
+                }
+            }
         },
         // clearProgramaciones() {
         //     this.programaciones = []

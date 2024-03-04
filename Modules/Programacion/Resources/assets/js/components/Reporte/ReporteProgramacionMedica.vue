@@ -254,7 +254,7 @@
                     data : event.target.value
                 });
                 this.medicos = data
-                console.log('data::'+JSON.stringify(data));
+                //console.log('data::'+JSON.stringify(data));
             } catch (error) {
                 this.$toast("error", error.message);
             }

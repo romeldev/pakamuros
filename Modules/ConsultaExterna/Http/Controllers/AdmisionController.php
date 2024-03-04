@@ -93,7 +93,7 @@ class AdmisionController extends Controller
 
     public function eventoCita(Request $request){
 
-        $nombre = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
+        $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
         $data = $request->formData;
         try {
             if ($data['action']=='abrir') {
@@ -103,13 +103,10 @@ class AdmisionController extends Controller
                     'HoraInicio'        => $data['HoraInicio'],
                     'HoraFin'           => $data['HoraFin'],
                     'IdEmpleado'        => $request->user()->id,
-                    'Nombre'            => $nombre,
-                    'Ocupado'           => '1',
+                    'NombreEmpleado'    => $nombreEmpleado,
                     'FechaRegistro'    => now()->format('Y-m-d'),
                     'HoraRegistro'     => now()->format('H:i'),
                 ]);
-                //$data['FechaRegistro'] = now()->format('Y-m-d');
-                //$data['HoraRegistro']  = now()->format('H:i');
             }else if($data['action']=='cerrar'){
                 $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
             }
@@ -119,7 +116,7 @@ class AdmisionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
        
-        event(new CupoEvent($data,$request->user()->id,$nombre));
+        event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){

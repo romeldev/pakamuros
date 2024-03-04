@@ -14,7 +14,7 @@ class CupoEvent implements ShouldBroadcastNow
 
     public $data;
     public $idUser;
-    public $nombre;
+    public $nombreEmpleado;
     //public $action;
     //public $digitoId;
 
@@ -23,11 +23,11 @@ class CupoEvent implements ShouldBroadcastNow
      *
      * @return void
      */
-    public function __construct($data, $idUser, $nombre)
+    public function __construct($data, $idUser, $nombreEmpleado)
     {
-        $this->data     =  $data;
-        $this->idUser   = $idUser;
-        $this->nombre   = $nombre;
+        $this->data             =  $data;
+        $this->idUser           = $idUser;
+        $this->nombreEmpleado   = $nombreEmpleado;
     }
 
     /**
