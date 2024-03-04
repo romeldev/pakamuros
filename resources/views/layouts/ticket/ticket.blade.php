@@ -46,13 +46,8 @@
     <div style="font-size: 14px">
         <div>@yield('creadoPor')</div>
         <div style="margin-left: 79px">@yield('fechaCrea')</div>
-<<<<<<< HEAD
         <div>Impreso Por: {{ ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")) }}</div>
         <div style="margin-left: 83px">{{ now()->format('d/m/Y h:i A') }}</div>
-=======
-        <!--div>Impreso Por: {{ ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")) }}</div-->
-        <div>Fecha Impresión: {{ now()->format('d/m/Y h:i A') }}</div>
->>>>>>> 58d6679ae05a065542ff563b695f187f64df2237
     </div>
     <div class="text-center text-bold" style="margin: 20px 0;">
         @yield('mensaje')
