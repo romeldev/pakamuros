@@ -22,6 +22,8 @@ class VentaResource extends JsonResource
             'IdReceta'              => $this->idReceta,
             'IdTipoFinanciamiento'  => $this->idTipoFinanciamiento,
             'TipoFinanciamiento'    => $this->tipoFinanciamiento->Descripcion,
+            'IdAlmacenDestino'      => $this->movimiento->idAlmacenDestino,
+            'IdAlmacenOrigen'       => $this->movimiento->idAlmacenOrigen,
             'AlmacenDestino'        => $this->movimiento->destino->descripcion,
             'AlmacenOrigen'         => $this->movimiento->origen->descripcion,
             'DocumentoNumero'       => $this->movimiento->DocumentoNumero,

@@ -11,7 +11,7 @@
                     <v-col cols="12" class="d-flex">
                         <v-icon left>{{icon}}</v-icon>
                         <span class="mt-1">{{ title }}</span>
-                        
+
 
                         <div style="width: 300px;">
                             <v-text-field dense outlined rounded
@@ -157,6 +157,9 @@ export default {
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
                 this.items = data.data
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
+                if (this.items.length == 1) {
+                    this.onSelect(this.items[0])
+                }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al obtener los datos')

@@ -56,7 +56,7 @@
                     ></v-select>
                 </v-col>
 
-                <v-col cols="12" sm="6" md="6">
+                <v-col cols="12" sm="6" md="4">
                     <v-text-field dense outlined
                         type="search"
                         placeholder="Buscar filtro"
@@ -82,6 +82,19 @@
                         </template>
                     </v-text-field>
                 </v-col>
+
+                <!-- FormatoManual -->
+                <v-col cols="12" sm="6" md="2">
+                    <v-checkbox dense outlined
+                        true-value="1"
+                        false-value="0"
+                        label="Formato Manual"
+                        v-model="form.FormatoManual"
+                        hide-details="auto"
+                        @change="getData()"
+                    ></v-checkbox>
+                </v-col>
+
             </v-row>
             <v-data-table dense
                 :headers="headers"
@@ -219,6 +232,7 @@ export default {
                 // FechaInicio: this.$moment().format('YYYY-MM-DD'),
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
+                FormatoManual: 0,
             }),
 
             headers: [

@@ -246,7 +246,7 @@ export default {
         },
 
         goTicket(item) {
-            this.$refs.PrintTicket.open(item.IdAtencion, 2)
+            this.$refs.PrintTicket.open(item.IdAtencion)
         },
 
         async clickCrud(action, item, ocupado) {

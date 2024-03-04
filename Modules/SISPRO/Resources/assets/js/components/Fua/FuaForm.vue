@@ -147,7 +147,7 @@
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-chip color="warning" v-if="form.Manual">
+                <v-chip class="mr-3" color="warning" v-if="form.Manual">
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
@@ -411,7 +411,8 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.buildItem(item.IdAtencion, item.Manual?? false)
+                // this.buildItem(item.IdAtencion, item.Manual?? false)
+                this.buildItem(item.IdAtencion)
             }else {
                 this.getItem(item.IdFua)
             }
@@ -442,7 +443,7 @@ export default {
             }
         },
 
-        async buildItem(IdAtencion, Manual=false){
+        async buildItem(IdAtencion){
             try {
                 this.loading = true
                 const params = {
@@ -450,7 +451,7 @@ export default {
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
-                this.form.Manual = Manual
+                // this.form.Manual = Manual
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')

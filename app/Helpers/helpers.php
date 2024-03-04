@@ -501,3 +501,11 @@ if (! function_exists('getUserAuth')) {
         return $user;
     }
 }
+
+function truncateText($text, $length = 100)
+{
+    if(strlen($text)+3 > $length){
+        return substr($text, 0, $length) . '...';
+    }
+    return $text;
+}

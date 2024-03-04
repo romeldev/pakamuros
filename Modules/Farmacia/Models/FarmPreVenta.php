@@ -238,6 +238,7 @@ class FarmPreVenta extends ModelSIGH
     {
         $preventa = Self::find($request->IdPreVenta);
         if (!$preventa) throw new \Exception("Preventa no encontrada", 1);
+        if ( $preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
         $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
         $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
         $preventa->idUsuarioModifica = auth()->id();

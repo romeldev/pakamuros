@@ -119,6 +119,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Hemoglobina: null,
         Hematocrito: null,
         FenotipoId: null,
+        Plaquetas: null,
         //Other model
         AccesVenosoId: null,
         Diferido: false,
@@ -415,7 +416,35 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
-      cols: "4"
+      cols: "2"
+    }
+  }, [_c("v-text-field", {
+    directives: [{
+      name: "mask",
+      rawName: "v-mask",
+      value: "########",
+      expression: "'########'"
+    }],
+    attrs: {
+      dense: "",
+      outlined: "",
+      loading: _vm.form.busy,
+      label: "Plaquetas",
+      clearable: "",
+      "hide-details": "auto",
+      "error-messages": _vm.form.errors.get("Plaquetas"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Plaquetas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Plaquetas", $$v);
+      },
+      expression: "form.Plaquetas"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "2"
     }
   }, [_c("v-select", {
     attrs: {

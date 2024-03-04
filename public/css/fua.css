@@ -1,0 +1,119 @@
+
+
+body {
+    background-color: white;
+    color: black;
+
+    /* tamaño de letra en 5 puntos */
+    /* font-size: 5pt; */
+    font-size: 6pt;
+
+    /* tipo de fuente */
+    /* font-family: Verdana, Geneva, Tahoma, sans-serif */
+    font-family: "Verdana"  ;
+    /* letter-spacing: 0.6px; */
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+
+td {
+    /* Mantén tus propiedades de borde para las celdas */
+    /* border-right: 1px solid black;
+    border-bottom: 1px solid black; */
+    /* padding: 5px; */
+    padding: 2px;
+    text-align: center;
+    /* vertical-align: baseline !important; */
+}
+
+.text-left {
+    text-align: left !important;
+}
+
+
+
+/* tr td:last-child {
+    border-right: none;
+}
+
+tr:last-of-type td {
+    border-bottom: none;
+} */
+
+.p0 {
+    padding: 0 !important;
+}
+
+.bordered {
+    border: 1px solid black;
+}
+
+.ba { border: 1px solid black }
+.bt { border-top: 1px solid black }
+.br { border-right: 1px solid black }
+.bb { border-bottom: 1px solid black }
+.bl { border-left: 1px solid black }
+
+.bbr {
+    border-right: 1px solid black;
+    border-bottom: 1px solid black;
+}
+.bbrl {
+    border-bottom: 1px solid black;
+    border-right: 1px solid black;
+    border-left: 1px solid black;
+}
+
+.text-vertical {
+    writing-mode: vertical-lr !important;
+    transform: rotate(180deg) !important;
+}
+
+.bold {
+    /* font-weight: bold !important; */
+    font-weight: lighter !important;
+}
+
+.dark {
+    background-color: #DDDDDD;
+}
+
+.wx {
+    /* width: 20px; */
+    width: 10px;
+}
+
+.fz5 {
+    font-size: 4.5pt !important;
+}
+
+table.table-manual {
+    width: 100%;
+    border-collapse: collapse;
+
+    /* tamaño de letra en 5 puntos */
+    /* font-size: 7px !important; */
+    font-size: 7px !important;
+
+    /* color de fondo */
+    /* background-color: rgb(254, 179, 179); */
+}
+
+
+table.table-manual td {
+    padding: 1px 4px; /* ajusta este valor según tus necesidades */
+    vertical-align: baseline !important;
+    line-height: 0.9;
+
+}
+
+.celda {
+    max-height: 7px; /* Altura de la celda */
+    overflow: hidden; /* Oculta cualquier contenido que sobresalga del div */
+    text-overflow: ellipsis; /* Agrega puntos suspensivos (...) al final del texto truncado */
+}
