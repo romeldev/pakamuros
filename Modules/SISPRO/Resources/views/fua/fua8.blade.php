@@ -10,9 +10,16 @@
     
     $ResponsableEspecialidad = $responsable->Especialidad->Descripcion;
 
-    // dd($ResponsableEspecialidad);
-    // TODO: DATO ESTATICO
-    // $ResponsableEspecialidad = '1';
+
+    if($esManual) {
+        $ResponsableDni = null;
+        $ResponsableNombre = null;
+        $ResponsableColegiatura = null;
+        $ResponsableTipoPersonal = null;
+        $ResponsableEspecialidad = null;
+        $ResponsableRne = null;
+        $ResponsableEgresado = null;
+    }
 @endphp
 
 <table>
