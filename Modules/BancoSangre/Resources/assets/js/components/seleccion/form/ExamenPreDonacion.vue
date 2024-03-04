@@ -29,7 +29,12 @@
                         hide-details="auto" :error-messages="form.errors.get('Score')" :readonly="readonly">
                     </v-text-field>
                 </v-col>
-                <v-col cols="4">
+                <v-col cols="2">
+                    <v-text-field dense outlined :loading="form.busy" v-model="form.Plaquetas" label="Plaquetas" clearable
+                        hide-details="auto" :error-messages="form.errors.get('Plaquetas')" :readonly="readonly">
+                    </v-text-field>
+                </v-col>
+                <v-col cols="2">
                     <v-select dense outlined :loading="form.busy" v-model="form.Fenotipo" :items="meta.fenotipos"
                         label="Fenotipo" hide-details="auto" :error-messages="form.errors.get('Fenotipo')"
                         :readonly="readonly">
@@ -100,6 +105,7 @@ export default {
             Hemoglobina: null,
             Hematocrito: null,
             FenotipoId: null,
+            Plaquetas: null,
             //Other model
             AccesVenosoId: null,
             Diferido: false,

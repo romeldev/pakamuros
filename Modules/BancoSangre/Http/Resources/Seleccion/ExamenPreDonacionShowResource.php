@@ -26,6 +26,7 @@ class ExamenPreDonacionShowResource extends JsonResource
             'Hemoglobina'           => $this->hemoglobina,
             'Hematocrito'           => $this->hematocrito,
             'FenotipoId'            => $this->fenotipo_id,
+            'Plaquetas'             => $this->plaquetas,
             'AccesVenosoId'         => $this->AccesVenosoId,
             'Diferido'              => $this->Diferido,
             'MotivoDiferido'        => $this->MotivoDiferido,
