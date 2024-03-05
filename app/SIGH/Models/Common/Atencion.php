@@ -48,6 +48,7 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use NumberFormatter;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 
 class Atencion extends ModelSIGH
 {
@@ -396,6 +397,14 @@ class Atencion extends ModelSIGH
     public function visitasMedicas()
     {
         return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function odontoEvaluaciones(){
+        return $this->hasMany(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion');
+    }
+
+    public function ultimaOdontoEvaluacion(){
+        return $this->hasOne(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion')->latest('id')->withDefault();
     }
 
     public function recetaGrupos()

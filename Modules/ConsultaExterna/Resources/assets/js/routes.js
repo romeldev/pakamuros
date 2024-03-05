@@ -91,6 +91,11 @@ export default [
                 name: "externa.atencion.materno",
                 component: require('@moduleCE/views/atencion/materno').default,
             },
+            {
+                path: "odonto",
+                name: "externa.atencion.odonto",
+                component: require('@moduleCE/views/atencion/odonto').default,
+            },
         ],
     },
 ];

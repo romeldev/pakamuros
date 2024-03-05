@@ -11,6 +11,9 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('odonto')->group(function() {
-    Route::get('/', 'OdontoController@index');
+    Route::get('/', 'CommonController@index');
+    Route::get('evaluacion/{evaluacion}/print', 'EvaluacionController@print');
 });

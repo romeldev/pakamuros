@@ -42,6 +42,9 @@ export default {
         historial: [],
         historialLoaded: false,
 
+        odontoEvaluacion: {},
+        odontoEvaluacionLoaded: false,
+
 
         canNavCe: true,
     },
@@ -135,6 +138,11 @@ export default {
             state.historialLoaded = true
         },
 
+        SET_ODONTO_EVALUACION: (state, value) => {
+            state.odontoEvaluacion = value
+            state.odontoEvaluacionLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -169,6 +177,9 @@ export default {
 
             state.historial = []
             state.historialLoaded = false
+
+            state.odontoEvaluacion = {}
+            state.odontoEvaluacionLoaded = false
 
             state.canNavCe = true
         },
@@ -209,6 +220,7 @@ export default {
                 commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
                 commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
+                commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
             })
         },
 
