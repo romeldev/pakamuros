@@ -6,6 +6,7 @@ use App\Services\TicketGenerator;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Http\Requests\InterconsultaRequest;
@@ -201,9 +202,11 @@ class InterconsultaController extends Controller
     }
 
     public function ticket(Interconsulta $interconsulta)
-    {
-        $view = view('common::reports.interconsulta.ticket', compact('interconsulta'))->render();
+    {   //dd($request->session_id);
+        $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+        $view = view('common::reports.interconsulta.ticket', compact('interconsulta','usuarioImprime'))->render();
         // return $view;
+        
         return TicketGenerator::make($view, 80, 100);
     }
 

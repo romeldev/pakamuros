@@ -783,7 +783,7 @@ class BuscarController extends Controller
         //dd($result);
         $data = $result['data'];
         $mpdf = mpdfclass(["margin_top" => 10], false);
-        $img_1 = 'img/logo/hospi.png';
+        //$img_1 = 'img/logo/hospi.png';
         //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
         $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
         return $mpdf->stream();
