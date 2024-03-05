@@ -211,8 +211,8 @@ export default {
             });
         },
         displayEvent(data) {
-            console.log('delte::'+JSON.stringify(data));
             if(data['cita']['EsCitaAdicional']){
+                this.$emit('updateCupo',data['cita'],data['action'])
                 return false;
             }
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){

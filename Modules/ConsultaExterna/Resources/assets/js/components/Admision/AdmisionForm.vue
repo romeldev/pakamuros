@@ -794,7 +794,7 @@ export default {
         },
         async close() {
             //elimino el cupo creado y lanzo websocket
-            if (this.action == 'create' /*&& !this.itemAux.EsCitaAdicional*/) {    
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
                 await this.lanzarEvento(this.itemAux,'cerrar')
             }
             this.form.clear()

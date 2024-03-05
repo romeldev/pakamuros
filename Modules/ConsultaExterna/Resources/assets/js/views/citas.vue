@@ -360,11 +360,15 @@ export default {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-        updateCupo(cita,accion) {
+        async updateCupo(cita,accion) {
+            if (cita['EsCitaAdicional']) { // si es cita adicional vuelvo a recargar todo
+                await this.submitedCitas()
+                return false
+            }
             const indice = this.programaciones.findIndex(prog => prog.IdProgramacion == cita.IdProgramacion)
             if (indice>=0) {
                 if(accion == 'create'){
-                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) - 1  //prog.CuposFreeCount = cupos-1
+                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) - 1  
                     this.programaciones[indice].CitasCount      = parseInt(this.programaciones[indice].CitasCount) + 1
                 }else if(accion == 'delete'){
                     this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) + 1
