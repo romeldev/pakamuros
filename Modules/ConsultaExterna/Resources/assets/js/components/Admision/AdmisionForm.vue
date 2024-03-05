@@ -629,7 +629,7 @@ export default {
                 })
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al lanzar info al Websocket.')
+                this.$toast('error', 'Ocurrió un error al eliminar cupo')
             } finally {
                 this.loadingHistorial = false
             }
@@ -793,7 +793,8 @@ export default {
             }
         },
         async close() {
-            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {
+            //elimino el cupo creado y lanzo websocket
+            if (this.action == 'create' /*&& !this.itemAux.EsCitaAdicional*/) {    
                 await this.lanzarEvento(this.itemAux,'cerrar')
             }
             this.form.clear()

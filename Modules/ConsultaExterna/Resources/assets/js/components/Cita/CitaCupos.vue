@@ -53,12 +53,14 @@
                                 Nuevo
                             </v-list-item-title>
                         </v-list-item>
+                        <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
                         <v-list-item @click="clickCrud('create', item, 1)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == '1' && item.IdEmpleado == $user().IdEmpleado">
                             <v-list-item-title>
                                 Nuevo
                             </v-list-item-title>
                         </v-list-item>
+                        <!-- fin -->
                         <v-list-item @click="clickCrud('show', item)"
                             v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                             <v-list-item-title>
@@ -209,6 +211,10 @@ export default {
             });
         },
         displayEvent(data) {
+            console.log('delte::'+JSON.stringify(data));
+            if(data['cita']['EsCitaAdicional']){
+                return false;
+            }
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
                 if(data['action']=='create'){
                     const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
@@ -250,7 +256,7 @@ export default {
         },
 
         async clickCrud(action, item, ocupado) {
-            /* agregado para ocupar cupo*/ 
+            // registro cupo y lanzo websocket  
             if (action=='create' && ocupado != 1 && !item.EsCitaAdicional) {
                 if(!await this.lanzarEvento(item,'abrir'))return
             }

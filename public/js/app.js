@@ -70130,7 +70130,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context.prev = 5;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this5.$toast('error', 'Ocurrió un error al lanzar info al Websocket.');
+              _this5.$toast('error', 'Ocurrió un error al eliminar cupo');
             case 9:
               _context.prev = 9;
               _this5.loadingHistorial = false;
@@ -70322,7 +70322,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              if (!(_this7.action == 'create' && !_this7.itemAux.EsCitaAdicional)) {
+              if (!(_this7.action == 'create' /*&& !this.itemAux.EsCitaAdicional*/)) {
                 _context3.next = 3;
                 break;
               }
@@ -72271,6 +72271,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   displayEvent: function displayEvent(data) {
     var _this$programacion;
+    console.log('delte::' + JSON.stringify(data));
+    if (data['cita']['EsCitaAdicional']) {
+      return false;
+    }
     if (((_this$programacion = this.programacion) === null || _this$programacion === void 0 ? void 0 : _this$programacion['IdProgramacion']) == data['cita']['IdProgramacion']) {
       if (data['action'] == 'create') {
         var index = this.citas.findIndex(function (x) {
