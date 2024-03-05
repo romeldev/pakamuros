@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
+use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
@@ -27,10 +28,13 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        $pkCenter = new PkCenter();
+        // $res = $pkCenter->searchSis(1, 1, '72918104');
+        // $res = $pkCenter->searchDni('72918104');
+        $res = $pkCenter->searchColegioMedico(1, '078620');
 
-        $catalogo = new CatalogoManual();
+        dd($res);
 
-        dd($catalogo->procedimientos);
     }
 
     public function copiarWindows()
