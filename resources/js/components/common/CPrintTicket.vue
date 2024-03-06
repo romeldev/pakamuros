@@ -128,7 +128,7 @@ export default {
             this.form.reset()
             this.dialog = true
 
-            this.form.Reportes[0].url = `${Url}?session_id=${this.$user().session_id}`
+            this.form.Reportes[0].url = `${Url}?session=${this.$user().session_id}`
             this.form.Reportes[0].copies = copies
             if(localStorage.getItem('common.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))

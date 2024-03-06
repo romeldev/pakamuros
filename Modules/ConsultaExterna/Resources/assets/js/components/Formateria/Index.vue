@@ -216,7 +216,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdReceta}`,
-                        url: `/common/receta-servs/${x.IdReceta}/ticket`,
+                        url: `/common/receta-servs/${x.IdReceta}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }
@@ -238,7 +238,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdSolicitudProc}`,
-                        url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket`,
+                        url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }
@@ -281,7 +281,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
-                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket`,
+                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }

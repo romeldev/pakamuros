@@ -9,11 +9,14 @@
     $direccion =  $getValue('DIRECCION');
     $telefono =  $getValue('TELEFONO');
 
-    //$logoHospital = logoHospital('base64');
+    $logoHospital = logoHospital('base64');
 @endphp
 
 <div class="text-center">
-    <img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="width: 100px; height: 100px;">
+    @if ($logoHospital)
+        <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 100px;">
+    @endif
+    <!--img src="{{ asset('img/hosp-logo.jpg') }}" alt="Logo" style="width: 100px; height: 100px;"-->
     <div class="text-bold">{{ $nombre }}</div>
     <div style="font-size: 12px;">RUC: {{ $ruc }}</div>
     <div style="font-size: 12px;">{{ $direccion }}</div>

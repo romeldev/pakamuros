@@ -37,4 +37,5 @@
 </div>
 
 @endsection
+@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case($usuarioImprime,MB_CASE_LOWER, "UTF-8")))
 @section('mensaje','Conserve su TICKET-CENTRAL')

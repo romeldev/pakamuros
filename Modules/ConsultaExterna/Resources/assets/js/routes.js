@@ -35,6 +35,11 @@ export default [
         name: "externa.atenciones",
         component: require('@moduleCE/views/atenciones').default,
     },
+    {
+        path: "/spa/externa/cupos-ocupados",
+        name: "externa.cupos.ocupados",
+        component: require('@moduleCE/views/CuposOcupados.vue').default,
+    },
 
     // ANTENCION
     {

@@ -11,7 +11,7 @@
             <th class="border-bottom">USUARIO</th>
             <th class="border-bottom text-center" title="Hoja de filiación">FIL</th>
         </tr>
-        <tr v-for="cita in citas" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
+        <tr v-for="cita in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
             <td class="border-bottom">{{ cita.HoraInicio }}</td>
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>

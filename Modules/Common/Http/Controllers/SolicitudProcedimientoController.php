@@ -66,7 +66,8 @@ class SolicitudProcedimientoController extends Controller
 
     public function ticket(Request $request, SolicitudProcedimiento $solicitudProcedimiento)
     {   
-        $view = view('common::reports.solicitud-procedimiento', compact('solicitudProcedimiento'))->render();
+        $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+        $view = view('common::reports.solicitud-procedimiento', compact('solicitudProcedimiento','usuarioImprime'))->render();
 
         if($request->format=='html'){
             return $view;

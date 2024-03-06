@@ -339,4 +339,9 @@ class CommonController extends Controller
 
         return $data;
     }
+
+    public function getMetaCuposOcupados($request){
+        $data['especialidades'] = Especialidad::DisplaySelect();
+        return $data;
+    }
 }
