@@ -2,10 +2,6 @@
 
 namespace App\Services;
 
-use App\SIGH\Models\Common\Auditoria;
-use GuzzleHttp\Client as GuzzleClient;
-use GuzzleHttp\Psr7\Request as GuzzleRequest;
-use Modules\Common\Models\Parametro;
 use Illuminate\Support\Facades\Http;
 
 class PkCenter
@@ -20,31 +16,67 @@ class PkCenter
 		$this->token = param('PKCENTER.TOKEN');
 	}
 
-	public function consultaColegioMedico($TipoConsulta, $NroColegiatura, $ApellidoPaterno, $ApellidoMaterno, $Nombres)
-    {
-        // dd($TipoConsulta, $NroColegiatura, $this->url, $this->token);
-
-		$data = [
-			'cmp' => $NroColegiatura,
+	public function fetch($method, $slug, $data)
+	{
+		$res = [
+			'success' => false,
+			'message' => null,
+			'data' => null,
 		];
+		try {
+			$response = Http::withHeaders([
+				'Accept' => 'application/json',
+			])->withToken($this->token)->$method($this->url.$slug, $data);
+	
+			$code = $response->status();
+			$data = $response->json();
 
-		$res = Http::withHeaders([
-			'Content-Type' => 'application/json',
-		])->withToken($this->token)->get($this->url.'/api/ws/search/colegiatura', $data);
-
-
-		if($res->status()===200){
-			return [
-				'success' => true,
-				'message' => 'Consulta exitosa',
-				'data' => $res->json()['data']
-			];
-		}else {
-			return [
-				'success' => false,
-				'message' => "Error: (code:{$res->status()})",
-			];
+			if($code===200){
+				$res['success'] = $data['success'];
+				$res['message'] = $data['message'];
+				$res['data'] = $data['data'];
+			}else {
+				$res['message'] = "HTTP Error: {$code}";
+				if($code===422){
+					$res['data'] = $data['errors'];
+				}
+			}
+		} catch (\Exception $e) {
+			$res['message'] = 'Exception: (code:'.$e->getCode().') '.$e->getMessage();
 		}
+
+		return $res;
+	}
+
+	public function searchSis($type, $document_type=null, $document_number=null, $disa=null, $format=null, $contract=null, $correlative=null)
+	{
+		return $this->fetch('post', '/api/ws/search/sis', [
+			'type' => $type,
+			'document_type' => $document_type,
+			'document_number' => $document_number,
+			'disa' => $disa,
+			'format' => $format,
+			'contract' => $contract,
+			'correlative' => $correlative,
+		]);
+	}
+
+	public function searchDni($document_number)
+	{
+		return $this->fetch('post', '/api/ws/search/dni', [
+			'document_number' => $document_number,
+		]);
+	}
+
+	public function searchColegioMedico($type=1, $cmp=null, $apellido_paterno=null, $apellido_materno=null, $nombres=null)
+    {
+		return $this->fetch('get', '/api/ws/search/colegiatura', [
+			'type' => $type,
+			'cmp' => $cmp,
+			'apellido_paterno' => $apellido_paterno,
+			'apellido_materno' => $apellido_materno,
+			'nombres' => $nombres,
+		]);
 	}
 
 }
