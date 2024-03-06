@@ -124,6 +124,8 @@ class SistemaController extends Controller
         }
     }
 
+
+
     public function parametros()
     {
         $data = Parametro::where('Manual', true)
@@ -158,6 +160,21 @@ class SistemaController extends Controller
             // return response()->json(['data' => $sistema->PkCenter]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $sistema->PkCenter]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updateArfsis(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveArfsis($request);
+            // return response()->json(['data' => $sistema->Arfsis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Arfsis]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

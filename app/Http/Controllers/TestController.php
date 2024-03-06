@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
+use App\Services\Arfsis;
 use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\Services\Reniec;
@@ -28,13 +29,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $pkCenter = new PkCenter();
-        // $res = $pkCenter->searchSis(1, 1, '72918104');
-        // $res = $pkCenter->searchDni('72918104');
-        $res = $pkCenter->searchColegioMedico(1, '078620');
-
-        dd($res);
-
+        $path = 'C:/Users/romel/Desktop/paquetes/0000421020231000004.zip';
+        $arfsis = new Arfsis();
+        $res = $arfsis->enviarPaquete($path);
+        // dd('ok', $res);
     }
 
     public function copiarWindows()

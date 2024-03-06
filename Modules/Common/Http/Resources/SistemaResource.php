@@ -23,6 +23,7 @@ class SistemaResource extends JsonResource
             'Soasis' => $this->Soasis,
             'Refcon' => $this->Refcon,
             'PkCenter' => $this->PkCenter,
+            'Arfsis' => $this->Arfsis,
         ];
     }
 }
