@@ -44,91 +44,35 @@
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined v-model="form.ConsAzucarId"
-                            :readonly="readonly" :items="meta['consumosAzucar'] || []" :loading="form.busy"
-                            :error-messages="form.errors.get('ConsAzucarId')">
+                        <v-select label="Consumo de azúcares" hide-details="auto" dense outlined
+                            v-model="form.ConsAzucarId" :readonly="readonly" :items="meta['consumosAzucar'] || []"
+                            :loading="form.busy" :error-messages="form.errors.get('ConsAzucarId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined :readonly="readonly"
-                            v-model="form.EstadoHigieneId" :items="meta['estadosHigiene'] || []" :loading="form.busy"
-                            :error-messages="form.errors.get('EstadoHigieneId')">
+                        <v-select label="Estado de Higiene(IHO-s)" hide-details="auto" dense outlined
+                            :readonly="readonly" v-model="form.EstadoHigieneId" :items="meta['estadosHigiene'] || []"
+                            :loading="form.busy" :error-messages="form.errors.get('EstadoHigieneId')">
                         </v-select>
                     </v-col>
                     <v-col cols="6">
-                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined v-model="form.NivelRiesgoId"
-                            :readonly="readonly" :items="meta['riesgosCaries'] || []" :loading="form.busy"
-                            :error-messages="form.errors.get('NivelRiesgoId')">
+                        <v-select label="Riesgo de Caries" hide-details="auto" dense outlined
+                            v-model="form.NivelRiesgoId" :readonly="readonly" :items="meta['riesgosCaries'] || []"
+                            :loading="form.busy" :error-messages="form.errors.get('NivelRiesgoId')">
                         </v-select>
                     </v-col>
-                </v-row>
-                <v-row dense align="center">
-                    <v-col cols="3" align="center">
-                        <div style="width: 10rem">
-                            <RiesgoCaries />
-                        </div>
+                    <v-col cols="12">
+                        <v-textarea dense outlined label="Observaciones" v-model="form.Observaciones"
+                            hide-details="auto" :error-messages="form.errors.get('Observaciones')" :readonly="readonly"
+                            rows="2">
+                        </v-textarea>
                     </v-col>
-                    <v-col cols="9">
-                        <table width="100%">
-                            <tbody>
-                                <tr>
-                                    <td rowspan="2" class="border-box text-center">PLACA BLANCA *</td>
-                                    <td colspan="2" class="border-box text-center">PIEZAS</td>
-                                    <td rowspan="2" class="border-box text-center">PLACA CALCIFICADA **</td>
-                                </tr>
-                                <tr>
-                                    <td>D</td>
-                                    <td>P</td>
-                                </tr>
-                                <tr>
-                                    <template v-for="(group, keyG) in form.IndiceHigieneOralSimple.divide()">
-                                        <td :key="keyG" colspan="2">
-                                            <table>
-                                                <template v-for="(item, key) in group">
-                                                    <tr :key="key">
-                                                        <template v-if="item.tipo_pieza == 'D'">
-                                                            <td>
-                                                                <v-text-field dense flat v-model="item.resultado"
-                                                                    hide-details="auto" :readonly="readonly"
-                                                                    :error-messages="form.errors.get(`IndiceHigieneOralSimple.${key}.resultado`)"
-                                                                    type="text" pattern="[0-3]*" />
-                                                            </td>
-                                                            <td class="no-index">{{ item.pieza }}</td>
-                                                        </template>
-                                                        <template v-if="item.tipo_pieza == 'P'">
-                                                            <td class="no-index">{{ item.pieza }}</td>
-                                                            <td>
-                                                                <v-text-field dense flat v-model="item.resultado"
-                                                                    hide-details="auto" :readonly="readonly"
-                                                                    :error-messages="form.errors.get(`IndiceHigieneOralSimple.${key + 6}.resultado`)"
-                                                                    type="text" pattern="[0-3]*" />
-                                                            </td>
-                                                        </template>
-                                                    </tr>
-                                                </template>
-                                            </table>
-                                        </td>
-                                    </template>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </v-col>
-                </v-row>
-                <v-row dense>
-                    <v-col cols="4">
-                        <v-text-field dense outlined label="Índice PB" v-model="form.IndicePB" hide-details="auto"
-                            :error-messages="form.errors.get('IndicePB')" :readonly="readonly">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="4">
-                        <v-text-field dense outlined label="Índice PC" v-model="form.IndicePC" hide-details="auto"
-                            :error-messages="form.errors.get('IndicePC')" :readonly="readonly">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="4">
-                        <v-text-field dense outlined label="IHO-s" v-model="form.ihoS" hide-details="auto"
-                            :error-messages="form.errors.get('ihoS')" :readonly="readonly">
-                        </v-text-field>
+                    <!-- SolicitudesProcedimientos -->
+                    <v-col cols="12">
+                        <SolicitudesProcedimientos ref="SolicitudesProcedimientos" :readonly="readonly"
+                            :IdCuenta="atencion.IdCuenta" :diagnosticos="diagnosticos"
+                            :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                            :IdPuntoCarga="atencion.IdPuntoCargaSI" :items="solicitudesProcedimientos" />
                     </v-col>
                 </v-row>
             </v-col>
@@ -145,9 +89,11 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw } from '@moduleOdonto/plugins/helpers'
+import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 
 export default {
     props: {
@@ -157,7 +103,8 @@ export default {
     },
     components: {
         Odontograma,
-        RiesgoCaries
+        RiesgoCaries,
+        SolicitudesProcedimientos,
     },
 
     data() {
@@ -172,6 +119,7 @@ export default {
                 Perdidos: 0,
                 Extraer: 0,
                 CPOD_CEOD: 0,
+                OclusionId: null,
                 ExpCariesId: null,
                 ConsAzucarId: null,
                 EstadoHigieneId: null,
@@ -179,6 +127,7 @@ export default {
                 IndicePB: null,
                 IndicePC: null,
                 ihoS: null,
+                Observaciones: null,
                 IndiceHigieneOralSimple: [],
                 DientesIni: [],
             }),
@@ -188,6 +137,10 @@ export default {
     },
 
     computed: {
+        ...mapState({
+            diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
+        }),
         dataChanged() {
             return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
         }
@@ -209,6 +162,7 @@ export default {
                         Perdidos: value.Perdidos || 0,
                         Extraer: value.Extraer || 0,
                         CPOD_CEOD: value.CPOD_CEOD || 0,
+                        OclusionId: value.OclusionId || null,
                         ExpCariesId: value.ExpCariesId || null,
                         ConsAzucarId: value.ConsAzucarId || null,
                         EstadoHigieneId: value.EstadoHigieneId || null,
@@ -218,6 +172,7 @@ export default {
                         ihoS: value.ihoS,
                         IndiceHigieneOralSimple: value.IndiceHigieneOralSimple || [],
                         DientesIni: dientesIni,
+                        Observaciones: value.Observaciones || null,
                     }
                     this.DientesIni = dientesIni;
                     this.form.fill(JSON.parse(JSON.stringify(this.formData)))
@@ -280,7 +235,7 @@ export default {
             this.DientesIni = dientesIniciales;
         },
 
-        openPrint(){
+        openPrint() {
             window.open(`/odonto/evaluacion/${this.form.id}/print`, '_blank');
         }
     }

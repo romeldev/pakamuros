@@ -46,7 +46,7 @@
             </table>
         </td>
     </tr>
-    <tr>
+    {{-- <tr>
         <td width="100%" class="mt-3">
             <table width="100%" class="mt-3">
                 <tr>
@@ -129,5 +129,5 @@
                 </tr>
             </table>
         </td>
-    </tr>
+    </tr> --}}
 </table>

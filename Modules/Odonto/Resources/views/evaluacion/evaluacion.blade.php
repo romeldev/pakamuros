@@ -48,24 +48,6 @@
                 <b>TELÉFONO:</b> {{ $paciente->Telefono }}
             </td>
         </tr>
-        {{-- <tr>
-            <td colspan="3">
-                <b>ETAPA DE VIDA: </b> {{ $evaluacion->etapa_vida_text }}
-            </td>
-        </tr> --}}
-        {{-- @if ($evaluacion->etapa_vida_id == 5)
-            <tr>
-                <td>
-                    <b>FECHA ESTIMADA PARTO: </b>{{ $evaluacion->fecha_estimada_parto }}
-                </td>
-                <td>
-                    <b>CPN (N°): </b>{{ $evaluacion->cpn }}
-                </td>
-                <td>
-                    <b>EDAD GESTACIONAL: </b>{{ $evaluacion->edad_gestacional }}
-                </td>
-            </tr>
-        @endif --}}
         <tr>
             <td colspan="3">
                 <b>CIRUJANO DENTISTA: </b> {{ $atencion->medicoIngreso->empleado->ApellidosNombres }}
@@ -102,33 +84,33 @@
             <tr>
                 <th>CARIADO</th>
                 <th>PERDIDO</th>
+                <th>POR EXTRAER</th>
                 <th>OBTURADO</th>
-                <th>INDICE CPOD/ceod</th>
+                <th>TIPO OCLUSIÓN</th>
             </tr>
         </thead>
         <tbody>
             <tr class="border-box">
                 <td class="border-box text-center">{{ $evaluacion->cariados }}</td>
                 <td class="border-box text-center">{{ $evaluacion->perdidos }}</td>
+                <td class="border-box text-center">{{ $evaluacion->extraer }}</td>
                 <td class="border-box text-center">{{ $evaluacion->obturados }}</td>
-                <td class="border-box text-center">{{ $evaluacion->cpod_ceod }}</td>
+                <td class="border-box text-center">{{ $evaluacion->oclusion->nombre }}</td>
             </tr>
         </tbody>
     </table>
     <table width="70%">
         <tr>
-            <td class="text-center border-none">
-                <b>
-                    RIESGO DE CARIES
-                </b>
-            </td>
-        </tr>
-        <tr>
             <td>
                 @include('odonto::components.riesgoCaries', [
                     'evaluacion' => $evaluacion,
-                    'indices' => $resources['IndiceHigieneOralSimple']
+                    'indices' => $resources['IndiceHigieneOralSimple'],
                 ])
+            </td>
+        </tr>
+        <tr>
+            <td> <strong>Observaciones:</strong>
+                {{ $evaluacion->observaciones }}
             </td>
         </tr>
     </table>

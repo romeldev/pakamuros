@@ -27,7 +27,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\OdontoEvaluacionResource;
+use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller

@@ -17,13 +17,16 @@ class Evaluacion extends ModelBase
         "estado_higiene_id",
         "exp_caries_id",
         "nivel_riesgo_id",
+        "oclusion_id",
         "indice_pb",
         "indice_pc",
         "iho_s",
         "cariados",
         "obturados",
         "perdidos",
+        "extraer",
         "cpod_ceod",
+        "observaciones",
     ];
 
     protected $casts = [
@@ -38,6 +41,8 @@ class Evaluacion extends ModelBase
         "obturados" => "integer",
         "perdidos" => "integer",
         "cpod_ceod" => "integer",
+        "extraer" => "integer",
+        "oclusion_id" => "integer",
     ];
 
     public function indiceHigieneOral()
@@ -75,6 +80,11 @@ class Evaluacion extends ModelBase
         return $this->belongsTo(Atencion::class, 'cuenta_id');
     }
 
+    public function oclusion()
+    {
+        return $this->belongsTo(Oclusion::class, 'oclusion_id')->withDefault();
+    }
+
     public function storeOrUpdate($data)
     {
         $this->cuenta_id = $data['CuentaId'];
@@ -91,6 +101,7 @@ class Evaluacion extends ModelBase
         $this->indice_pb = $data['IndicePB'];
         $this->indice_pc = $data['IndicePC'];
         $this->iho_s = $data['ihoS'];
+        $this->observaciones = $data['Observaciones'];
         $this->save();
         //SAVE INDICE HIGIENE ORAL
         // IndHigOralSimp::storeOrUpdate($data['IndiceHigieneOralSimple'], $this->id);

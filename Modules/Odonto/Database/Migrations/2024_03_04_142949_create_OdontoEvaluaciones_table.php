@@ -29,6 +29,7 @@ class CreateOdontoEvaluacionesTable extends Migration
             $table->float('indice_pb', 8, 2)->nullable();
             $table->float('indice_pc', 8, 2)->nullable();
             $table->float('iho_s', 8, 2)->nullable();
+            $table->text('observaciones')->nullable();
             $table->timestamps();
         });
     }
