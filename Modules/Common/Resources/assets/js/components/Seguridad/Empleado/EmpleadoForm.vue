@@ -213,7 +213,6 @@
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
                             :readonly="readonly"
-                            :disabled="!this.$hasRol(1)"
                         ></v-text-field>
                     </v-col>
 
