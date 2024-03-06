@@ -803,6 +803,7 @@ class BuscarController extends Controller
         if($request->TipoBusqueda=='PorDocumento'){
 
             $res = $consultaSis->consultaDocumento($request->TipoDocumento, $request->NroDocumento);
+
             $success = $res['success']?? false;
             $data = $res['data']?? null;
             $message = $res['message']?? null;
