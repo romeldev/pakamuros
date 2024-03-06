@@ -28,6 +28,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
+
+        
         $pkCenter = new PkCenter();
         // $res = $pkCenter->searchSis(1, 1, '72918104');
         // $res = $pkCenter->searchDni('72918104');

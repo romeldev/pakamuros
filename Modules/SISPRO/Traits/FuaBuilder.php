@@ -41,8 +41,7 @@ trait FuaBuilder
         }
 
         $fuaGenerator = FuaGenerator::first();
-
-        $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
+        $ipress = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
 
         $this->IdEstado = EstadoFua::ABIERTO;
         $this->FuaDisa = $fuaGenerator->FuaDisa;
