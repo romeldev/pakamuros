@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Cita;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Http\Requests\CitaRequest;
@@ -10,7 +11,9 @@ use Modules\ConsultaExterna\Http\Resources\CitaResource;
 use Illuminate\Http\Request;
 use Modules\ConsultaExterna\Events\CupoEvent;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
+use Modules\ConsultaExterna\Http\Resources\BuscarCitaTransferResource;
 use Modules\ConsultaExterna\Http\Resources\CitaShowResource;
+use App\SIGH\Models\Common\Atencion;
 
 class CitaController extends Controller
 {
@@ -129,5 +132,65 @@ class CitaController extends Controller
     
         }                                
         
+    }
+
+    public function listarCitaPeriodoServicio(Request $request){
+        /*$anio = Carbon::parse($request->fecha)->year;
+        $mes = Carbon::parse($request->fecha)->month;
+        dd($anio." - ".$mes);*/
+        //dd($request->all());
+        $citas = Cita::whereYear('Fecha', Carbon::parse($request->fecha)->year)
+                        ->whereMonth('Fecha', Carbon::parse($request->fecha)->month)
+                        ->where('IdEspecialidad',$request->especialidadId)
+                        ->when($request->buscarTexto,function($q, $value){
+                            $q->whereHas('paciente', function ($q) use ($value) {
+                                $q->where('NroDocumento','=', $value);
+                            });
+                            $q->orWhere('IdAtencion','=', $value);
+                            /*$q->whereHas('atencion', function ($q) use ($value) {
+                                $q->orWhere('IdAtencion','=', $value);
+                            });*/
+                        })
+                        ->paginate($request->itemsPerPage);
+                        //->where();
+                        //return PuntoCargaResource::collection($data);
+        return BuscarCitaTransferResource::collection($citas);
+    }
+
+    public function transferirCita(Request $request){
+        //dd($request->all());
+        $cita = $request->cita;
+        $cupo = $request->cupo;
+        //dd($cita);
+        //dd($cita['IdCita']);
+        //dd(Cita::find($cita['IdCita'])->get());
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $cita = Cita::find($cita['IdCita'])->update([
+                'IdProgramacion'=> $cupo['IdProgramacion'],
+                'Fecha'         => $cupo['Fecha'],
+                'HoraInicio'    => $cupo['HoraInicio'],
+                'HoraFin'       => $cupo['HoraFin'],
+                'IdMedico'      => $cupo['IdMedico'],
+                'IdEspecialidad'=> $cupo['IdEspecialidad'],
+                'IdServicio'    => $cupo['IdServicio'],
+            ]);
+
+            $atencion = Atencion::find($cita['IdAtencion'])->update([
+                'FechaIngreso'      => '',
+                'HoraIngreso'       => '',
+                'IdMedicoIngreso'   => '',
+                'IdEspecialidad'    => '',
+                'IdServicioIngreso' => '',
+
+            ]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $cita]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+        
+        //FechaIngreso,HoraIngreso,IdServicioIngreso
     }
 }

@@ -53,6 +53,12 @@
                                 Nuevo
                             </v-list-item-title>
                         </v-list-item>
+                        <v-list-item @click="clickCrud('transfer', item)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
+                            <v-list-item-title>
+                                Transferir
+                            </v-list-item-title>
+                        </v-list-item>
                         <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
                         <v-list-item @click="clickCrud('create', item, 1)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == '1' && item.IdEmpleado == $user().IdEmpleado">
@@ -99,6 +105,7 @@
         </v-card-actions>
 
         <AdmisionForm ref="AdmisionForm" @submited="submited" />
+        <BuscarCita ref="BuscarCita" :programcion="programacion"/>
         <PrintTicket ref="PrintTicket" />
     </v-card>
 </template>
@@ -106,6 +113,8 @@
 <script>
 import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 import PrintTicket from '@moduleCE/components/Admision/PrintTicket.vue'
+import BuscarCita from './BuscarCita.vue'
+
 
 export default {
     props: {
@@ -115,6 +124,7 @@ export default {
     components: {
         AdmisionForm,
         PrintTicket,
+        BuscarCita
     },
 
     props: {
@@ -259,6 +269,11 @@ export default {
             // registro cupo y lanzo websocket  
             if (action=='create' && ocupado != 1 && !item.EsCitaAdicional) {
                 if(!await this.lanzarEvento(item,'abrir'))return
+            }
+            if (action=='transfer') {
+                console.log('transferir!!');
+                await this.$refs.BuscarCita.open(this.programacion, item);
+                return
             }
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },

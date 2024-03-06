@@ -89,4 +89,8 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('cupos-ocupados', 'CitaController@buscarCuposOcupados');
     Route::get('cupos-ocupados-list', 'CitaController@listarCuposOcupados');
     Route::get('cupo-ocupado-delete', 'CitaController@cupoOcupadoDelete');
+
+    // transferencia cita
+    Route::get('citas-periodo-servicio','CitaController@listarCitaPeriodoServicio');
+    Route::post('transferir-cita','CitaController@transferirCita');
 });
