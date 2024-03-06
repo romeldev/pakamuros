@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Traits;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
@@ -132,6 +133,9 @@ trait FuaBuilder
         // dd($consultorio->toArray());
 
         $this->Manual = $consultorio->GeneraFuaEnCita?? false;
+
+
+        $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
