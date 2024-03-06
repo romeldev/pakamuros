@@ -500,7 +500,7 @@ export default {
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'FUA Eliminado!')
-                    this.$emit('submited', {action: this.action, item: data.data })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {

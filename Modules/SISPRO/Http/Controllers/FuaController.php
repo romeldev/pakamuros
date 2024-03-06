@@ -121,6 +121,7 @@ class FuaController extends Controller
 
     public function destroy(Fua $fua)
     {
+        // return response()->json(['data' => true]);
         DB::connection('sispro')->beginTransaction();
         try {
             $deleted = $fua->deleteData();
