@@ -32,7 +32,7 @@
         </div>
         <div>@yield('ordenPago')</div>
         <div>Consultorio: @yield('consultorio')</div>
-        <div>Médico: @yield('medico')</div>
+        <div>Prof. Salud: @yield('medico')</div>
         <hr class="line">
         <div class="text-bold" style="font-size: 19px">N° Archivo: @yield('archivo')</div>
         <div>Paciente: @yield('paciente')</div>
