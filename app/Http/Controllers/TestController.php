@@ -31,7 +31,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('System: update N° 1');
+        dd('System: update N° 2');
     }
 
     public function copiarWindows()
