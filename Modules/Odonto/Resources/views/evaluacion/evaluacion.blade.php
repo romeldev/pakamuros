@@ -140,7 +140,7 @@
     }
 
     .odonto-row-center {
-        width: 80% !important;
+        width: 65% !important;
     }
 
     .odonto-row>div {
