@@ -73,7 +73,7 @@ class SystemUpdateService
 		{
 			if (strpos($line, 'commit ') === 0) {
 				$items[] = [
-					'hash' => explode('commit', $line)[1],
+					'hash' => trim(explode('commit', $line)[1]),
 				];
 			}
 		}
