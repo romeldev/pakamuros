@@ -15,6 +15,7 @@ use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Atencion;
 use App\Models\Paciente;
 use App\Models\Parametros;
+use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\AtencionHospResource;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
@@ -81,7 +82,9 @@ class MovimientoHCController extends Controller
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
 
-        $data = Cita::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
+        //$data2 = HistoriaSolicitada::
+
+        $data = HistoriaSolicitada::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
                                     'servicio:IdServicio,Nombre',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',

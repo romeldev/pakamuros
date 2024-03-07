@@ -7,6 +7,7 @@ use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
+use App\Services\SystemUpdate;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
@@ -24,17 +25,22 @@ use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
+
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $pkCenter = new PkCenter();
-        // $res = $pkCenter->searchSis(1, 1, '72918104');
-        // $res = $pkCenter->searchDni('72918104');
-        $res = $pkCenter->searchColegioMedico(1, '078620');
+        $systemUpdate = new SystemUpdate();
+        $systemUpdate->update();
 
-        dd($res);
+        dd('finish');
 
+        $res = $systemUpdate->checkForUpdates();
+
+        if($res['updated']==false){
+            $systemUpdate->update();
+        }
     }
 
     public function copiarWindows()

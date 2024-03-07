@@ -661,7 +661,7 @@ export default {
 
         openFuaForm() {
             if(!this.form.IdFua) {
-                this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.form.IdAtencion, Manual: true}})
+                this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.form.IdAtencion], Manual: true}})
             }else {
                 // this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.form.IdFua}})
                 // abrir path en otra ventana
@@ -868,6 +868,8 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
+
+                    this.form.IdOrigenAtencion = 12 // Referencia
                 }
             }
         },
