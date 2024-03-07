@@ -5,7 +5,7 @@ namespace App\Services;
 use Symfony\Component\Process\Process;
 use Symfony\Component\Process\Exception\ProcessFailedException;
 
-class SystemUpdate
+class SystemUpdateService
 {
 	public $gitUsername = 'romeldev';
 
@@ -23,36 +23,35 @@ class SystemUpdate
 	public function update()
 	{
 		$origin = $this->getOrigin();
-
-		$cmd = "git pull {$origin} masters";
-
-		$res = $this->gitExec($cmd);
-
-		dd('pull', $res);
-	
+		$res = $this->gitExec("git pull {$origin} master");
+		$error = $res['error']?? null;
+		if($error) {
+			return [
+				'success' => false,
+				'message' => $error
+			];
+		}else {
+			return [
+				'success' => true,
+				'message' => 'System updated!'
+			];
+		}
 	}
 
 	public function checkForUpdates()
 	{
-		// $res = $this->gitExec('git remote get-url origin');
-		// if(!$res['success']) return $res;
-		// $originRepository = $res['data'];
+		$origin = $this->getOrigin();
 
-		// $url = explode('https://', $originRepository)[1];
-		// $cmdFetch = 'git fetch https://' . urlencode($this->gitUsername) . ':' . urlencode($this->gitToken) . '@'.$url;
-
-		// $cmdFetch = 'git fetch https://romeldev:glpat-Lq62WJePsB-Lu1_SsLuH@gitlab.com/dev.hospitaljaen/pakamuros.git';
-		// $res = $this->gitExec($cmdFetch);
-		// if(!$res['success']) return $res;
+		$res = $this->gitExec("git fetch {$origin} master");
+		if(!$res['success']) return $res;
 
 		$res = $this->gitExec('git rev-parse HEAD');
 		if(!$res['success']) return $res;
 		$currentCommitHash = $res['data'];
 
-		// obtener el historico de los ultimos 10 commits
-		$res = $this->gitLogs(10);
+		$res = $this->gitExec("git log -3 origin/master");
 		if(!$res['success']) return $res;
-		$commits = $res['data'];
+		$commits = $this->decodeLogs($res['data']);
 
 		$lastCommitHash = isset($commits[0])? $commits[0]['hash']: null;
 
@@ -64,23 +63,9 @@ class SystemUpdate
 		];
 	}
 
-	public function gitLogs($limit=10, $origin = 'origin/master')
+	public function decodeLogs($data)
 	{
-		$output = null;
-
-		$process = new Process(['git', 'log', "-{$limit}", $origin]);
-        try {
-            $process->mustRun();
-            $output = $process->getOutput();
-			$output = trim($output);
-        } catch (ProcessFailedException $exception) {
-			return [
-				'success' => true,
-				'error' => $exception->getMessage()
-			];
-        }
-
-		$lines = explode("\n", trim($output));
+		$lines = explode("\n", trim($data));
 
 		$items = [];
 		
@@ -93,10 +78,7 @@ class SystemUpdate
 			}
 		}
 
-		return [
-			'success' => true,
-			'data' => $items
-		];
+		return $items;
 	}
 
 	public function gitExec($cmd)
