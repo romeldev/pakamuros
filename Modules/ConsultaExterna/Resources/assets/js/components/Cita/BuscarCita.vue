@@ -128,14 +128,17 @@ export default {
                 { text: '', value: 'actions', width: '50px', align: 'center' },
                 { text: 'N° Historia', value: 'NroHistoria' },
                 { text: 'N° Cuenta', value: 'IdCuenta' },
-                { text: 'Especialidad', value: 'Especialidad' },
-                { text: 'Nombre', value: 'ApellidosNombres' },
+                //{ text: 'Especialidad', value: 'Especialidad' },
+                { text: 'Servicio', value: 'ServicioNombre' },
+                { text: 'Paciente', value: 'ApellidosNombres' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Hora Inicio', value: 'HoraInicio' },
+                { text: 'Hora Fin', value: 'HoraFin' },
             ],
 
             programacion: null,
             item: null,
+            estadoModal: false
 
         }
     },
@@ -151,7 +154,7 @@ export default {
         },
 
         async onSelect(data) {
-            console.log('data transferir::'+JSON.stringify(data));
+            //console.log('data transferir::'+JSON.stringify(data));
             await this.transferirCita(data);
             //this.$emit('click:select', data)
             //if(this.closeAfterSelect) this.close()
@@ -160,14 +163,23 @@ export default {
         async open(programacion, item) {
             this.programacion = programacion
             this.item = item
+            this.estadoModal = false
             this.form.clear()
             this.form.reset()
             this.dialog = true
-            console.log('programacion:::'+JSON.stringify(programacion));
-            console.log('item:::'+JSON.stringify(item));
+            //console.log('programacion:::'+JSON.stringify(programacion));
+            //console.log('item:::'+JSON.stringify(item));
         },
 
-        close() {
+        async close() {
+            //console.log('estado modal::'+this.estadoModal);
+            //elimino el cupo creado y lanzo websocket
+            //if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+              if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
+            //}
+            //if ((this.action == 'create' || this) && !this.itemAux.EsCitaAdicional) {    
+            //await this.lanzarEvento(this.item,'cerrar')
+            //}
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -175,15 +187,29 @@ export default {
             this.page = 1
             this.pageCount = 0
         },
+        async lanzarEvento(item,action){
+            try {
+                await axios.post(`/externa/admisiones/evento/message`,{
+                    formData: { ...item, 'action':action }
+                })
+                this.estadoModal = true
+                //return true
+            } catch (error) {
+                console.error(error)
+                this.$toast('info', 'Cupo Ocupado!!')
+                //return false
+            }
+        },
 
         async transferirCita(cita){
             try {
-                /*const params = {
-                   cita: cita,
-                   cupo: this.item
-                }*/
-                const {data} = await axios.post(`/externa/transferir-cita`, {cita: cita,cupo: this.item})
-                console.log('respuesta::'+JSON.stringify(data));
+                const {data} = await axios.post(`/externa/transferir-cita`, {
+                    cita: cita,
+                    cupo: this.item
+                })
+                this.estadoModal = true
+                this.close()
+                //console.log('respuesta::'+JSON.stringify(data));
             } catch (error) {
                 console.log(error);
             }
@@ -196,7 +222,7 @@ export default {
                 this.loading = true
                 const params = {
                     buscarTexto: this.form.BuscarTexto,
-                    fecha: this.programacion.Fecha,
+                    servicioOrigen: this.item.IdServicio,
                     especialidadId: this.programacion.IdEspecialidad,
                     page: this.page,
                     itemsPerPage: this.itemsPerPage,

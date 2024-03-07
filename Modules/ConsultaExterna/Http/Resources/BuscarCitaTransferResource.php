@@ -31,6 +31,7 @@ class BuscarCitaTransferResource extends JsonResource
             'HoraSolicitud' => $this->HoraSolicitud,
             'EsCitaAdicional' => $this->EsCitaAdicional,
             'FechaReferencia' => $this->FechaReferencia,
+            'ServicioNombre'    => $this->servicio->Nombre,
 
 
             'IdCuenta' => $this->Atencion->IdCuenta,

@@ -38,7 +38,14 @@
                                     <span v-if="item.IdCita">
                                         <span class="mr-3">H: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
-                                        <span> {{ item.TipoFinanciamiento }}</span>
+                                        <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
+                                        <!--v-chip small color="orange"
+                                            text-color="white"
+                                            v-if="item.EsCitaAdicional"
+                                        >
+                                            <v-icon left small> mdi-star</v-icon>
+                                            Cita adicional
+                                        </v-chip-->
                                     </span>
                                     <span v-else>.</span>
                                 </v-col>
@@ -221,18 +228,19 @@ export default {
             });
         },
         displayEvent(data) {
-            if(data['cita']['EsCitaAdicional']){
-                this.$emit('updateCupo',data['cita'],data['action'])
-                return false;
-            }
+            //console.log('dataaa:::'+JSON.stringify(data));
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
+                if(data['cita']['EsCitaAdicional']){
+                    this.$emit('updateCupo',data['cita'],data['action'])
+                    return false;
+                }
                 if(data['action']=='create'){
                     const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
-                    this.citas.splice(index, 1)
+                    if(index >= 0)this.citas.splice(index, 1)
                     this.citas.push(data['cita'])
                 }else if(data['action']=='delete'){
-                    const index = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
-                    this.citas.splice(index, 1)
+                    const indexDelete = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
+                    if(indexDelete >= 0)this.citas.splice(indexDelete, 1)
                 }
                 this.$emit('updateCupo',data['cita'],data['action'])
             }  
@@ -267,14 +275,17 @@ export default {
 
         async clickCrud(action, item, ocupado) {
             // registro cupo y lanzo websocket  
-            if (action=='create' && ocupado != 1 && !item.EsCitaAdicional) {
+            if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
                 if(!await this.lanzarEvento(item,'abrir'))return
+                if (action=='transfer'){
+                    await this.$refs.BuscarCita.open(this.programacion, item);
+                    return
+                }
             }
-            if (action=='transfer') {
+            /*if (action=='transfer') {
                 console.log('transferir!!');
-                await this.$refs.BuscarCita.open(this.programacion, item);
-                return
-            }
+                
+            }*/
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },
 
