@@ -24,9 +24,6 @@
                         SISTEMA ACTUALIZADO!
                     </span>
                 </v-col>
-                <v-col cols="12">
-                    <v-btn class="warning" :loading="updating" v-if="updated===false" @click="update()">Actualizar</v-btn>
-                </v-col>
             </v-row>
         </v-card-text>
     </v-card>

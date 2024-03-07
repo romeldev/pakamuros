@@ -38,6 +38,11 @@ class SystemUpdateService
 		}
 	}
 
+	public function checkUpdates()
+	{
+
+	}
+
 	public function checkForUpdates()
 	{
 		$origin = $this->getOrigin();
@@ -47,17 +52,23 @@ class SystemUpdateService
 
 		$res = $this->gitExec('git rev-parse HEAD');
 		if(!$res['success']) return $res;
-		$currentCommitHash = $res['data'];
+		$hashLocal = $res['data'];
 
-		$res = $this->gitExec("git log -3 origin/master");
+		$res = $this->gitExec('git rev-parse @{u}');
 		if(!$res['success']) return $res;
-		$commits = $this->decodeLogs($res['data']);
+		$hashRemote = $res['data'];
+
+		dd($hashLocal, $hashRemote);
+
+		// $res = $this->gitExec("git log -3 origin/master");
+		// if(!$res['success']) return $res;
+		// $commits = $this->decodeLogs($res['data']);
 
 		$lastCommitHash = isset($commits[0])? $commits[0]['hash']: null;
 
 		return [
 			'updated' => $currentCommitHash == $lastCommitHash,
-			'currentCommitHash' => $currentCommitHash,
+			'hashLo' => $currentCommitHash,
 			'lastCommitHash' => $lastCommitHash,
 			'commits' => $commits
 		];
