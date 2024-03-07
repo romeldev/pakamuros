@@ -68,7 +68,7 @@
         <tbody>
             <tr>
                 <td class="text-center">
-                    <div style="width: 90%; padding-left: 10rem">
+                    <div style="width: 100%">
                         @include('odonto::components.odontograma', [
                             'odontograma' => $odontograma,
                             'dientes' => $dientesIniciales,
