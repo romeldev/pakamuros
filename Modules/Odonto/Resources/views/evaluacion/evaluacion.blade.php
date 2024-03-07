@@ -17,10 +17,21 @@
     $odontograma = \Modules\Odonto\Models\Odontograma::first();
     $atencion = $evaluacion->atencion;
     $paciente = $atencion->paciente;
-    $resources = \Modules\Odonto\Http\Resources\EvaluacionShowResource::make($evaluacion)->response()->getData(true)['data'];
+    $resources = \Modules\Odonto\Http\Resources\EvaluacionShowResource::make($evaluacion)->response()->getData(true)[
+        'data'
+    ];
     $dientesIniciales = $resources['DientesIni'];
     $indiceHigiene = $resources['IndiceHigieneOralSimple'];
-
+    // $resumenCondicionesDentales = $evaluacion->ResumenCondicionesDentales;
+    // $countRecords = count($resumenCondicionesDentales);
+    // $table1 = array_slice($resumenCondicionesDentales, 0, $countRecords / 2 + 0.5);
+    // $table2 = array_slice($resumenCondicionesDentales, $countRecords / 2 + 0.5, $countRecords);
+    // $condicionesSlice = [];
+    // foreach ($table1 as $key => $value) {
+    //     $temp[0] = $value;
+    //     $temp[1] = isset($table2[$key]) ? $table2[$key] : [];
+    //     $condicionesSlice[] = $temp;
+    // }
 @endphp
 
 <body onload="subst()">
@@ -49,8 +60,11 @@
             </td>
         </tr>
         <tr>
-            <td colspan="3">
+            <td>
                 <b>CIRUJANO DENTISTA: </b> {{ $atencion->medicoIngreso->empleado->ApellidosNombres }}
+            </td>
+            <td colspan="2">
+                <b>CUENTA: </b> {{ $evaluacion->cuenta_id }}
             </td>
         </tr>
     </table>
@@ -79,6 +93,28 @@
 
         </tbody>
     </table>
+    {{-- <table width="100%" class="mt-3">
+        <thead>
+            <tr>
+                <th width="40%">CONDICIÓN</th>
+                <th width="10%">CANTIDAD</th>
+                <th width="40%">CONDICIÓN</th>
+                <th width="10%">CANTIDAD</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach ($condicionesSlice as $condicion)
+                <tr class="border-box">
+                    <td>{{ $condicion[0]['condicion']['nombre'] }}</td>
+                    <td class="text-center">{{ $condicion[0]['cantidad'] }}</td>
+                    <td style="border-left: 1px solid black;">
+                        {{ isset($condicion[1]['condicion']) ? $condicion[1]['condicion']['nombre'] : '' }}</td>
+                    <td class="text-center">{{ isset($condicion[1]['condicion']) ? $condicion[1]['cantidad'] : '' }}
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table> --}}
     <table width="45%" class="mt-3">
         <thead>
             <tr>
