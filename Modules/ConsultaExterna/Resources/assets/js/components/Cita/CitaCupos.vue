@@ -228,13 +228,7 @@ export default {
             });
         },
         displayEvent(data) {
-            //console.log('dataaa:::'+JSON.stringify(data));
-            if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
-                if(data['cita']['EsCitaAdicional']){
-                    this.$emit('updateCupo',data['cita'],data['action'])
-                    return false;
-                }
-            
+
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
                 if(data['cita']['EsCitaAdicional']){
                     this.$emit('updateCupo',data['cita'],data['action'])
