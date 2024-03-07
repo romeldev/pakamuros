@@ -270,7 +270,6 @@ export default {
         },
 
         async dienteSelected(data) {
-            console.log(data);
             if (!this.condicion) return;
             let diente = data.diente;
             let metaCondicion = this.condiciones.find(
