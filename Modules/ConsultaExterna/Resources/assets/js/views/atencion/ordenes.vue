@@ -44,7 +44,7 @@
                 :IdMedico="atencion.IdMedicoIngreso"
                 :items="ordenesTerapias"
                 :Diagnosticos="diagnosticos"
-                :readMode="false"
+                :readMode="readonly"
             />
         </v-col>
     </v-row>

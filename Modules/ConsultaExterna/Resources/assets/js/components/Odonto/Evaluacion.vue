@@ -83,7 +83,7 @@
                 FORMATO
             </v-btn>
             <v-spacer></v-spacer>
-            <v-btn color="primary" @click="onSave()" :disabled="!dataChanged">GUARDAR</v-btn>
+            <v-btn color="primary" @click="onSave()" :disabled="!dataChanged || readonly">GUARDAR</v-btn>
         </v-card-actions>
     </v-card>
 </template>

@@ -76,7 +76,7 @@ export default {
     props: {
         tipo: { type: String, default: "ambos" },
         dientesIni: { type: Array },
-        disabled: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         openModal: { type: Boolean, default: true },
     },
     components: {
@@ -138,7 +138,7 @@ export default {
             }
         },
         selectDiente(diente, condiciones, posicion = "sup") {
-            if (this.disabled) return;
+            if (this.readonly) return;
             let data = {
                 diente: diente,
                 condiciones: condiciones,

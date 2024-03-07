@@ -99,7 +99,7 @@
             </tr>
         </tbody>
     </table>
-    <table width="70%">
+    <table width="45%">
         <tr>
             <td>
                 @include('odonto::components.riesgoCaries', [
@@ -108,12 +108,10 @@
                 ])
             </td>
         </tr>
-        <tr>
-            <td> <strong>Observaciones:</strong>
-                {{ $evaluacion->observaciones }}
-            </td>
-        </tr>
     </table>
+    <div>
+        <span><strong>Observaciones: </strong>{{ $evaluacion->observaciones }}</span>
+    </div>
 </body>
 
 </html>
