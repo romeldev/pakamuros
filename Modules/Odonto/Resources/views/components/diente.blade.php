@@ -11,7 +11,7 @@ $isSup = str_contains($diente->cuadrante_text, 'sup');
                 </strong>
             </div>
             <div class="odonto-table-row">
-                @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
+                @include("odonto::components.dientes.$diente->ComponentName", [
                     'diente' => $diente,
                     'customDiente' => $customDiente,
                 ])
@@ -22,7 +22,7 @@ $isSup = str_contains($diente->cuadrante_text, 'sup');
     <div class="odonto-table">
         <div class="odonto-table-col">
             <div class="odonto-table-row">
-                @include("pdf.consulta_externa.odonto.components.dientes.$diente->ComponentName", [
+                @include("odonto::components.dientes.$diente->ComponentName", [
                     'diente' => $diente,
                     'customDiente' => $customDiente,
                 ])
