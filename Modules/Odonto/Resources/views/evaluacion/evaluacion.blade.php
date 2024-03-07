@@ -180,8 +180,8 @@
     }
 
     svg {
-        width: 80;
-        height: 200;
+        width: 100;
+        height: 150;
     }
 
 
