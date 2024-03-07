@@ -68,12 +68,12 @@
                         </v-textarea>
                     </v-col>
                     <!-- SolicitudesProcedimientos -->
-                    <v-col cols="12">
+                    <!-- <v-col cols="12">
                         <SolicitudesProcedimientos ref="SolicitudesProcedimientos" :readonly="readonly"
                             :IdCuenta="atencion.IdCuenta" :diagnosticos="diagnosticos"
                             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                             :IdPuntoCarga="atencion.IdPuntoCargaSI" :items="solicitudesProcedimientos" />
-                    </v-col>
+                    </v-col> -->
                 </v-row>
             </v-col>
         </v-row>
@@ -93,6 +93,7 @@ import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw } from '@moduleOdonto/plugins/helpers'
+// import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 
 export default {

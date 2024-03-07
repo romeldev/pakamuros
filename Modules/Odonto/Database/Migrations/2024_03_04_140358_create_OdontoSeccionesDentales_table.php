@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Odonto\Models\SeccionDental;
 
-class CreateOdontoSeccionesDetalesTable extends Migration
+class CreateOdontoSeccionesDentalesTable extends Migration
 {
     /**
      * Run the migrations.

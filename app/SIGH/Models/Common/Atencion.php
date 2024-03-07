@@ -38,6 +38,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\Common\Models\SolicitudProcedimientoCab;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
@@ -373,6 +374,11 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
+
+    // public function solicitudesProcedimientosCab()
+    // {
+    //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
+    // }
 
     public function recetas()
     {

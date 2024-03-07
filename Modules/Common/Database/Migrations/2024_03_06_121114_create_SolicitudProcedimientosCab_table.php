@@ -16,10 +16,9 @@ class CreateSolicitudProcedimientosCabTable extends Migration
         Schema::connection('sigh')->create('SolicitudProcedimientosCab', function (Blueprint $table) {
             $table->bigIncrements('IdCab');
             $table->dateTime('Fecha');
-            $table->date('FechaCaducidad');
             $table->foreignId('IdEstado')->references('IdEstado')->on('SolicitudProcedimientoCabEstados');
             $table->foreignId('IdEvolucion')->nullable()->references('IdEvolucion')->on('SolicitudProcedimientoCabEvolucion');
-            $table->text('Indicaciones');
+            $table->text('Indicaciones')->nullable();
             $table->unsignedBigInteger('IdCuenta');
             $table->unsignedBigInteger('IdPaciente');
             $table->unsignedBigInteger('IdUsuario');
