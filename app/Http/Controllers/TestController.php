@@ -31,16 +31,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $systemUpdate = new SystemUpdate();
-        $systemUpdate->update();
-
-        dd('finish');
-
-        $res = $systemUpdate->checkForUpdates();
-
-        if($res['updated']==false){
-            $systemUpdate->update();
-        }
+        dd('System: update N° 1');
     }
 
     public function copiarWindows()
