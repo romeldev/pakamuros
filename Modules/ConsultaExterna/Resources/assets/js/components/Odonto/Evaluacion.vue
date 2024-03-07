@@ -6,8 +6,8 @@
                     <v-col cols="12">
                         <v-row dense no-gutters>
                             <v-col cols="auto">
-                                <v-autocomplete v-model="condicion" :items="condiciones" label="Condición dental" hide-details
-                                    dense clearable outlined full-width>
+                                <v-autocomplete v-model="condicion" :items="condiciones" :readonly="readonly"
+                                    label="Condición dental" hide-details dense clearable outlined full-width>
                                 </v-autocomplete>
                             </v-col>
                             <v-col cols="auto" v-if="tieneEstado">
