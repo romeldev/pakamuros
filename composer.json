@@ -44,6 +44,7 @@
         "robgridley/zebra": "^2.0",
         "setasign/fpdi": "^2.4",
         "spatie/image": "^2.0",
+        "symfony/process": "^5.4",
         "tecnickcom/tcpdf": "^6.6"
     },
     "require-dev": {

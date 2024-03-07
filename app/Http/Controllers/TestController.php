@@ -24,19 +24,26 @@ use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
+use Symfony\Component\Process\Process;
+use Symfony\Component\Process\Exception\ProcessFailedException;
+
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
+        $process = new Process(['git', 'log']);
+        // $process->setWorkingDirectory('/ruta/a/tu/proyecto'); // Establece el directorio de trabajo
 
-        
-        $pkCenter = new PkCenter();
-        // $res = $pkCenter->searchSis(1, 1, '72918104');
-        // $res = $pkCenter->searchDni('72918104');
-        $res = $pkCenter->searchColegioMedico(1, '078620');
-
-        dd($res);
+        // Ejecuta el proceso y captura la salida
+        try {
+            $process->mustRun();
+            $output = $process->getOutput();
+            
+            // Imprime los commits
+            echo "<pre>$output</pre>";
+        } catch (ProcessFailedException $exception) {
+            echo $exception->getMessage();
+        }
 
     }
 
