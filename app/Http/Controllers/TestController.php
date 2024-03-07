@@ -7,6 +7,7 @@ use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
+use App\Services\SystemUpdate;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
@@ -24,27 +25,22 @@ use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
-use Symfony\Component\Process\Process;
-use Symfony\Component\Process\Exception\ProcessFailedException;
+
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $process = new Process(['git', 'log']);
-        // $process->setWorkingDirectory('/ruta/a/tu/proyecto'); // Establece el directorio de trabajo
+        $systemUpdate = new SystemUpdate();
+        $systemUpdate->update();
 
-        // Ejecuta el proceso y captura la salida
-        try {
-            $process->mustRun();
-            $output = $process->getOutput();
-            
-            // Imprime los commits
-            echo "<pre>$output</pre>";
-        } catch (ProcessFailedException $exception) {
-            echo $exception->getMessage();
+        dd('finish');
+
+        $res = $systemUpdate->checkForUpdates();
+
+        if($res['updated']==false){
+            $systemUpdate->update();
         }
-
     }
 
     public function copiarWindows()
