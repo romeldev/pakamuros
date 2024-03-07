@@ -16,7 +16,7 @@ class EvaluacionController extends Controller
             "page-size" => "A4",
             "margin-top" => "25mm",
             "margin-bottom" => "0mm",
-            "margin-right" => "0mm",
+            "margin-right" => "6mm",
             "margin-left" => "6mm",
         ]);
         $pdf->loadHeaderView('pdf.common.snappy.header_landscape');
