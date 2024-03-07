@@ -292,12 +292,8 @@ class Venta extends ModelSIGH
     public static function anularVenta($request)
     {
         $mov = MovSalida::firstWhere('MovNumero', $request->MovNumero);
-        if (!$mov) {
-            throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
-        }
-        if ($mov->idEstadoMovimiento == 0) {
-            throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
-        }
+        if (!$mov) throw new \Exception("No se encontró el movimiento {$request->MovNumero}");
+        if ($mov->idEstadoMovimiento == 0) throw new \Exception("El movimiento {$request->MovNumero} ya está anulado");
         $date = Carbon::now();
 
         $mov->fechaAnulacion = $date->format('Y-m-d H:i:s');

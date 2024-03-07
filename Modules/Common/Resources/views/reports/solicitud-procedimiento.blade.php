@@ -32,4 +32,3 @@
         <span>{{ $solicitudProcedimiento->Observacion }}</span>
     </div>
 @endsection
-

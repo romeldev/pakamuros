@@ -138,11 +138,14 @@ class FarmMovimiento extends ModelSIGH
         $this->Total = $request->Total;
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             //EDIT ACTIONS
+            $action = 'M';
             $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
             $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
             $this->fechaAnulacion = $request->FechaAnulacion;
             $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
-            $action = 'M';
+            if (isset($request->IdUsuarioAnulacion)) {
+                $action = 'E';
+            }
         } else {
             $this->MovNumero = $request->MovNumero;
             $this->MovTipo = $request->MovTipo;

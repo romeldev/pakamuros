@@ -12,7 +12,7 @@
                 </template>
                 <template v-else>
                     <v-btn icon @click="removeItem(item.idx_xyz)" small :disabled="readonly">
-                        <v-icon color="error">mdi-minus-circle-outline</v-icon>
+                        <v-icon color="error">mdi-delete</v-icon>
                     </v-btn>
                 </template>
             </slot>

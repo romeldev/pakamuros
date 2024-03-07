@@ -35,6 +35,11 @@ export default [
         name: "externa.atenciones",
         component: require('@moduleCE/views/atenciones').default,
     },
+    {
+        path: "/spa/externa/cupos-ocupados",
+        name: "externa.cupos.ocupados",
+        component: require('@moduleCE/views/CuposOcupados.vue').default,
+    },
 
     // ANTENCION
     {
@@ -90,6 +95,11 @@ export default [
                 path: "materno",
                 name: "externa.atencion.materno",
                 component: require('@moduleCE/views/atencion/materno').default,
+            },
+            {
+                path: "odonto",
+                name: "externa.atencion.odonto",
+                component: require('@moduleCE/views/atencion/odonto').default,
             },
         ],
     },

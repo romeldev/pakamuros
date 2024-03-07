@@ -2,10 +2,12 @@
 
 namespace Modules\SISPRO\Traits;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SISPRO\Models\FuaDiagnostico;
@@ -40,8 +42,7 @@ trait FuaBuilder
         }
 
         $fuaGenerator = FuaGenerator::first();
-
-        $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
+        $ipress = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
 
         $this->IdEstado = EstadoFua::ABIERTO;
         $this->FuaDisa = $fuaGenerator->FuaDisa;
@@ -126,6 +127,15 @@ trait FuaBuilder
 
         $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
         $this->Observacion = $obs? substr($obs, 0, 250): null;
+
+
+        $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
+        // dd($consultorio->toArray());
+
+        $this->Manual = $consultorio->GeneraFuaEnCita?? false;
+
+
+        $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){

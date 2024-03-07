@@ -21,6 +21,7 @@ class ExamenPreDonacion extends ModelBase
         "hemoglobina",
         "hematocrito",
         "fenotipo_id",
+        "plaquetas",
     ];
 
     protected $casts = [
@@ -83,6 +84,7 @@ class ExamenPreDonacion extends ModelBase
         $this->hemoglobina = $option->Hemoglobina;
         $this->hematocrito = $option->Hematocrito;
         $this->fenotipo_id = $option->FenotipoId;
+        $this->plaquetas = $option->Plaquetas;
         $this->save();
 
         //update solicitud

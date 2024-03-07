@@ -24,7 +24,8 @@ class FuaShowResource extends JsonResource
             'Correlativo' => $this->Correlativo,
 
             'IdAtencion' => $this->IdAtencion,
-            'IdCuenta' => $this->Atencion->IdCuenta,
+            'IdAtenciones' => $this->Atenciones->pluck('IdAtencion'),
+            'IdCuentas' => $this->Atenciones->pluck('IdCuenta'),
             'IpressRenaes' => $this->IpressRenaes,
             'IpressNombre' => $this->Ipress->Nombre,
 
@@ -173,6 +174,7 @@ class FuaShowResource extends JsonResource
 
             'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones),
             'Observacion' => $this->Observacion,
+            'Manual' => $this->Manual,
         ];
     }
 

@@ -110,6 +110,7 @@ import { mapState } from 'vuex'
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
+        odontoEvaluacion: { type: Object, default: () => {} },
         recetasFarm: { type: Array, default: () => [ ] },
         recetasServ: { type: Array, default: () => [ ] },
         solicitudesProcedimientos: { type: Array, default: () => [ ] },
@@ -170,6 +171,16 @@ export default {
                     copies: 1,
                 })
             }
+            if(this.odontoEvaluacion.id) {
+                index++
+                reports.push({
+                    id: index,
+                    name: `Evaluación Odontológica`,
+                    url: `/odonto/evaluacion/${this.odontoEvaluacion.id}/formato`,
+                    format: 'OFICIO',
+                    copies: 1,
+                })
+            }
 
             // Fua
             // if(this.atencion.Egreso.TieneEgreso && this.atencion.IdFua ) {
@@ -216,7 +227,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdReceta}`,
-                        url: `/common/receta-servs/${x.IdReceta}/ticket`,
+                        url: `/common/receta-servs/${x.IdReceta}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }
@@ -238,7 +249,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdSolicitudProc}`,
-                        url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket`,
+                        url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }
@@ -281,7 +292,7 @@ export default {
                     return  {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
-                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket`,
+                        url: `/common/interconsultas/${x.IdInterconsulta}/ticket?session=${this.$user().session_id}`,
                         format: 'TICKET',
                         copies: 1,
                     }

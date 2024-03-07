@@ -18,9 +18,9 @@ use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class NotaIngreso extends ModelSIGH
 {
-    use Compoships, HasCompositePrimaryKey;
+    use Compoships;
     protected $table        = "farmMovimientoNotaIngreso";
-    protected $primaryKey   = ["MovNumero", "MovTipo"];
+    protected $primaryKey   = "MovNumero";
     public $incrementing    = false;
 
     protected $fillable = [
@@ -59,6 +59,13 @@ class NotaIngreso extends ModelSIGH
         'idUsuarioModifica' => 'integer'
     ];
 
+    protected static function booted()
+    {
+        static::addGlobalScope('NotaIngreso', function ($query) {
+            $query->where('MovTipo', 'E');
+        });
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
@@ -76,7 +83,7 @@ class NotaIngreso extends ModelSIGH
 
     public function movimiento()
     {
-        return $this->belongsTo(FarmMovimiento::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
+        return $this->belongsTo(MovIngreso::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function atencion()
@@ -103,7 +110,7 @@ class NotaIngreso extends ModelSIGH
             $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
             $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
         }
-        if($request->IdComprobantePago > 0){
+        if ($request->IdComprobantePago > 0) {
             $DocumentoNumero = strtoupper($request->Serie) . '-' . cajaDocNumeroFormat($request->Correlativo);
             // $request->DocumentoNumero = $DocumentoNumero;
             foreach ($detalles as $key => $item) {
@@ -129,7 +136,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0) {
+        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0 && !isset($request->IdComprobantePago)) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -142,7 +149,33 @@ class NotaIngreso extends ModelSIGH
         }
     }
 
-    public function saveData($request) : NotaIngreso
+    public function anular($request)
+    {
+        $request->IdEstadoMovimiento = 0;
+        $request->FechaAnulacion = Carbon::now()->format('Y-m-d H:i:s');
+        $request->IdUsuarioAnulacion = auth()->id();
+        $movIngreso = $this->movimiento;
+        if ($movIngreso->idEstadoMovimiento == 0) {
+            throw new \Exception("El movimiento ya se encuentra anulado");
+        }
+        $movIngreso->saveData($request);
+        $detalles = collect($request->Detalles);
+        $params = $request->Parametros;
+        $param220 = $params->where('IdParametro', 220)->first()->ValorTexto;
+        /*********  Elimina Devoluciones del Paciente ***************/
+        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0 && !isset($request->IdComprobantePago)) {
+            $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
+            $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
+            $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+            $this->anularBienDevoluciones($detalles, $request);
+        }
+        /*********  devuelve saldos de farmSaldo,farmSaldoDetalle  ***************/
+        $movIngreso->anularDetalles($detalles, $param220);
+        // dd($movIngreso->toArray());
+        return $this;
+    }
+
+    public function saveData($request): NotaIngreso
     {
         $this->DocumentoFechaRecepcion = $request->FechaRecepcion;
         $this->OrigenIdTipo = $request->DocumentoOrigenId;
@@ -169,6 +202,7 @@ class NotaIngreso extends ModelSIGH
 
     public function storeBienDevoluciones($detalles, $request)
     {
+        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
         $new = new FacturacionBienesDevoluciones();
         $new->MovNumeroE = $this->MovNumero;
         $new->MovTipoE = $this->MovTipo;
@@ -184,7 +218,6 @@ class NotaIngreso extends ModelSIGH
             $new->CantidadAdevolver = $item['Cantidad'];
             $new->save();
 
-            $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
                     ->where('IdProducto', $item['IdProducto'])->first();
@@ -208,5 +241,34 @@ class NotaIngreso extends ModelSIGH
             $temps->push($new);
         }
         return $temps;
+    }
+
+    public function anularBienDevoluciones($detalles, $request)
+    {
+        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
+        $devoluciones = $this->devoluciones;
+        foreach ($devoluciones as $key => $row) {
+            $items = $detalles->where('IdProducto', $row->idProducto);
+            $cantidad = $items->sum('Cantidad');
+            $item = $items->first();
+            if ($tipoFinanciamiento->GeneraReciboPago) {
+                dd("IdOrden");
+                $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
+                    ->where('IdProducto', $item['IdProducto'])->first();
+                $bienPago->CantidadPagar = $bienPago->CantidadPagar + $cantidad;
+                $bienPago->TotalPagar = $bienPago->CantidadPagar * $bienPago->PrecioVenta;
+                $bienPago->save();
+            } else {
+                $bienFinan = FacturacionBienFinanciamiento::where('MovNumero', $row->MovNumero)
+                    ->where('MovTipo', $row->MovTipo)
+                    ->where('IdProducto', $row->idProducto)
+                    ->where('IdTipoFinanciamiento', $tipoFinanciamiento->IdTipoFinanciamiento)
+                    ->first();
+                $bienFinan->CantidadFinanciada = $bienFinan->CantidadFinanciada + $cantidad;
+                $bienFinan->TotalFinanciado = $bienFinan->CantidadFinanciada * $bienFinan->PrecioFinanciado;
+                $bienFinan->save();
+            }
+        }
+        $this->devoluciones()->delete();
     }
 }

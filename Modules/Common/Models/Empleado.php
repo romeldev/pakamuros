@@ -191,7 +191,7 @@ class Empleado extends ModelSIGH
         $this->ApellidoPaterno = $request->ApellidoPaterno;
         $this->ApellidoMaterno = $request->ApellidoMaterno;
         $this->Nombres = $request->Nombres;
-        $this->CodigoPlanilla = $request->NroDocumento;
+        $this->CodigoPlanilla = $request->Dni;
         $this->NroDocumento = $request->NroDocumento;
         $this->DNI = $request->Dni;
         $this->idTipoDocumento = $request->IdTipoDocumento;

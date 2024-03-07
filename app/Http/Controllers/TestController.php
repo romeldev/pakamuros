@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
+use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
 use App\SIGH\Models\Common\Atencion;
@@ -20,78 +21,78 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
+        dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
+
         
+        $pkCenter = new PkCenter();
+        // $res = $pkCenter->searchSis(1, 1, '72918104');
+        // $res = $pkCenter->searchDni('72918104');
+        $res = $pkCenter->searchColegioMedico(1, '078620');
+
+        dd($res);
+
     }
 
-    public function homologarCondicionPaciente()
+    public function copiarWindows()
     {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            
-            $atenciones = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-                ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-                ->whereNull('IdTipoCondicionALEstab')
-                ->whereNull('IdTipoCondicionALEstab')
-                ->whereNotNull('FechaEgreso')
-                ->orderBy('FechaIngreso', 'desc')
-                ->orderBy('HoraIngreso', 'desc')
-                ->get();
+        // Configuración de la conexión Samba
+        $smbServer = "//172.16.100.69"; // Cambia esto por la dirección IP o nombre del servidor Samba
+        $smbShare = "shared"; // Cambia esto por el nombre del recurso compartido en el servidor Samba
+        $username = "userarfsis"; // Cambia esto por tu nombre de usuario de Samba
+        $password = "123456"; // Cambia esto por tu contraseña de Samba
 
-            // dd($atenciones->count());
+        // Ruta del archivo que deseas transferir
+        $localFilePath = "C:/Users/romel/OneDrive/Documentos/DIAGRAMA.pdf"; // Cambia esto por la ruta local del archivo que deseas transferir
+        $remoteFilePath = "{$smbServer}/{$smbShare}/tmp/DIAGRAMA.pdf"; // Cambia esto por la ruta remota donde deseas guardar el archivo en el servidor Samba
 
-            foreach($atenciones as $atencion)
-            {
-                $IdPaciente = $atencion->IdPaciente;
-                $FechaHora = $atencion->FechaHoraIngreso;
-                $IdAtencion = $atencion->IdAtencion;
-                $IdServicio = $atencion->IdServicioIngreso;
+        // Montar la ruta remota como una unidad de red
+        exec("net use {$smbServer} {$password} /user:{$username}");
 
-                $condEstab = Paciente::calCondEstab($IdPaciente, $FechaHora, $IdAtencion);
-                $condServ = Paciente::calCondServ($IdPaciente, $FechaHora, $IdAtencion, $IdServicio);
-                $atencion->IdTipoCondicionALEstab = $condEstab;
-                $atencion->IdTipoCondicionAlServicio = $condServ;
-                $atencion->save();
-            }
-
-            
-            
-            DB::connection('sigh')->commit();
-            dd('ok');
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
-            dd($e->getMessage());
+        // Copiar el archivo al recurso compartido
+        if (copy($localFilePath, $remoteFilePath)) {
+            echo "Archivo transferido con éxito.";
+        } else {
+            echo "Error al transferir el archivo.";
         }
+
+        exec("net use {$smbServer} /delete");
     }
 
-
-
-
-    public function fillFuas()
+    public function copiarUbuntu()
     {
-        //memoria ilimitada
-        ini_set('memory_limit', '-1');
-        DB::connection('sispro')->beginTransaction();
-        try {
-            $fuas = Fua::whereNull('AfiliacionCodigo')->get();
-            foreach($fuas as $fua){
-                $fua->AfiliacionCodigo = $fua->Atencion->DatosAdicionales->sisFiliacion->Codigo;
-                $fua->AfiliacionNroIntegrante = $fua->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroIntegrante;
-                $fua->AfiliacionIdPlan = $fua->Atencion->DatosAdicionales->sisFiliacion->IdPlan;
-                $fua->IdDistritoDomicilio = $fua->Atencion->DatosAdicionales->sisFiliacion->IdDistritoDomicilio;
-                $fua->save();
-            }
-            dd('migrado!');
-            DB::connection('sispro')->commit();
-        } catch (\Exception $e) {
-            DB::connection('sispro')->rollBack();
-            return response()->json($e->getMessage(), 500);
+        // Configuración de la conexión Samba
+        $smbServer = "172.16.100.69"; // Cambia esto por la dirección IP o nombre del servidor Samba
+        $smbShare = "shared"; // Cambia esto por el nombre del recurso compartido en el servidor Samba
+        $username = "userarfsis"; // Cambia esto por tu nombre de usuario de Samba
+        $password = "123456"; // Cambia esto por tu contraseña de Samba
+
+        // Ruta del archivo que deseas transferir
+        $localFilePath = "C:/Users/romel/OneDrive/Documentos/DIAGRAMA.pdf"; // Cambia esto por la ruta local del archivo que deseas transferir
+        $remoteFilePath = "DIAGRAMA.pdf"; // Cambia esto por la ruta remota donde deseas guardar el archivo en el servidor Samba
+
+        // Comando para copiar el archivo a través de Samba
+        $command = "smbclient //$smbServer/$smbShare $password -U $username -c 'put \"$localFilePath\" \"$remoteFilePath\"'";
+
+
+        // Ejecutar el comando y obtener la salida
+        $output = shell_exec($command);
+
+
+        // Verificar si la transferencia fue exitosa
+        if ($output === null) {
+            echo "Archivo transferido con éxito.";
+        } else {
+            echo "Error al transferir el archivo: $output";
         }
+
     }
 
     public function migrarUps()

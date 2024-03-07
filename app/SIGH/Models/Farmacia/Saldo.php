@@ -3,10 +3,12 @@
 namespace App\SIGH\Models\Farmacia;
 
 use App\Models\ModelSIGH;
+use Awobaz\Compoships\Compoships;
+use Modules\Farmacia\Models\SaldoDetallado;
 
 class Saldo extends ModelSIGH
 {
-
+    use Compoships;
     protected $table = 'farmSaldo';
 
     protected $primaryKey = null;
@@ -30,5 +32,9 @@ class Saldo extends ModelSIGH
     public function almacen()
     {
         return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+    }
+
+    public function detalles(){
+        return $this->hasMany(SaldoDetallado::class, ['idAlmacen', 'idProducto'], ['idAlmacen', 'idProducto']);
     }
 }

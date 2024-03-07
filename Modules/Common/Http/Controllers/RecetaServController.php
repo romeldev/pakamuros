@@ -93,9 +93,9 @@ class RecetaServController extends Controller
     public function ticket(Request $request, RecetaServ $recetaServ)
     {
         $receta = $recetaServ;
-
+        $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
         $receta->load(['Diagnosticos', 'Detalles.Item']);
-        $view = view('emergencia::tickets.receta-serv', compact('receta'))->render();
+        $view = view('emergencia::tickets.receta-serv', compact('receta','usuarioImprime'))->render();
 
         if($request->format=='html'){
             return $view;

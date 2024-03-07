@@ -1,5 +1,5 @@
 @php
-    
+    $rows = $esManual? 6: 6
 @endphp
 <table>
     <tr>
@@ -30,7 +30,7 @@
         <td colspan="1" class="bbr bold dark">PO</td>
     </tr>
 
-    @for ($i = 0; $i < 6; $i++)
+    @for ($i = 0; $i < $rows; $i++)
         <tr>
             <td colspan="1" class="bbrl">&nbsp;</td>
             <td colspan="1" class="bbr"></td>

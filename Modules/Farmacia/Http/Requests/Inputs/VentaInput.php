@@ -32,7 +32,7 @@ class VentaInput
             $inputs['Detalles'] = $detalles;
         }
         $inputs['Parametros'] = Parametros::getValues([
-            220,
+            220, //DiasMinDespacho
             225, // IdCaja (Id en CajaCaja para emisión de TICKETS en VENTA-DIRECTA (sis/soat/convenios/creditos....))
             226, // IdTipoComprobante (Id en CajaTiposComprobante para emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))
             227, // IdTipoDocumento (Id en FarmTipoDocumentos emisión de TICKETS en VENTA-DIRECTA  (sis/soat/convenios/creditos....))

@@ -59,7 +59,7 @@
                 <template #actions="{ item }">
                     <!-- <CDataActions @click="$emit('click:crud', $event, item)"></CDataActions> -->
                     <v-btn fab x-small outlined color="success" title="Visualizar"
-                        :to="{ name: `archivo.informatizado.index`, params: { id: item.Cuenta } }">
+                        :to="{ name: `archivo.informatizado.index`, params: { id: item.IdAtencion } }">
                         <v-icon x-small color="success"> mdi-eye </v-icon>
                     </v-btn>
                 </template>

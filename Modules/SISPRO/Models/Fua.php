@@ -114,7 +114,9 @@ class Fua extends ModelSISPRO {
         'FechaRegistro',
         'IdDigitador',
 
-        'EstadoObservaciones'
+        'EstadoObservaciones',
+
+        'Manual',
     ];
 
     protected $casts = [
@@ -161,6 +163,7 @@ class Fua extends ModelSISPRO {
 
         'FechaRegistro' => 'datetime',
         'IdDigitador' => 'integer',
+        'Manual' => 'boolean',
     ];
 
     public function getPeriodoAttribute()
@@ -182,7 +185,6 @@ class Fua extends ModelSISPRO {
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
-
 
     public function atenciones()
     {
@@ -483,6 +485,7 @@ class Fua extends ModelSISPRO {
         }
 
         $this->Observacion = $request->Observacion;
+        $this->Manual = $request->Manual? true: false;
 
         $this->save();
 

@@ -32,7 +32,7 @@ Route::prefix('common')->group(function() {
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
-    
+
     Route::get('/interconsultas/{interconsulta}/ticket', 'InterconsultaController@ticket');
     Route::get('/interconsultas/{interconsulta}/report', 'InterconsultaController@report');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
@@ -42,6 +42,8 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
         ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
+    Route::apiResource('solicitudes-procedimientos-cab', 'SolicitudProcedimientoCabController')
+        ->parameters(['solicitudes-procedimientos-cab' => 'solicitudProcedimientoCab']);
 
     Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
 

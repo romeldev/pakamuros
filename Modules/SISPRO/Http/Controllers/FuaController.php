@@ -14,7 +14,7 @@ use Modules\SISPRO\Http\Resources\BuscarAtencionResource;
 use Modules\SISPRO\Http\Resources\PaqueteFuaResource;
 use Modules\SISPRO\Http\Resources\FuaResource;
 use Modules\SISPRO\Http\Resources\FuaShowResource;
-use Modules\SISPRO\Models\AtencionTmp;
+use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
@@ -36,7 +36,9 @@ class FuaController extends Controller
         })
         ->whereIn('IdTipoAtencion', [TipoAtencion::AMBULATORIA, TipoAtencion::REFERENCIA]) // TODO: solo consulta externa de momento
 
-  
+        ->when($request->FormatoManual=='1', function($query, $value){
+            $query->where('Manual', $value);
+        })
         ->when($request->FechaInicio, function($query){
             $query->whereDate('FechaAtencion', '>=', request()->FechaInicio);
         })
@@ -119,6 +121,7 @@ class FuaController extends Controller
 
     public function destroy(Fua $fua)
     {
+        // return response()->json(['data' => true]);
         DB::connection('sispro')->beginTransaction();
         try {
             $deleted = $fua->deleteData();
@@ -133,10 +136,7 @@ class FuaController extends Controller
 
     public function report(Fua $fua)
     {
-
         $path = $fua->generateExcel();
-
-        dd($path);
 
         $path = $fua->fileExcel();
         // Obtener el nombre del archivo
@@ -154,9 +154,13 @@ class FuaController extends Controller
 
     public function pdf(Fua $fua)
     {
+        $esManual = $fua->Manual?? false;
+
+        $catalogoManual = new CatalogoManual();
+
         $fua->load('FuaSmis.Preventivo');
 
-        $view = view('sispro::fua.index', compact('fua'))->render();
+        $view = view('sispro::fua.index', compact('fua', 'esManual', 'catalogoManual'))->render();
 
         if(request()->format=='html'){
             return $view;
@@ -207,49 +211,11 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-        $fua = new Fua(['IdAtencion' => $request->IdAtencion]);
+        $fua = new Fua(['IdAtencion' => $request->IdAtenciones[0]]);
         $fua->build();
 
         return new FuaShowResource($fua);
     }
-
-    public function buildData0(Request $request)
-    {
-        $atencion = AtencionTmp::where('IdAtencion', $request->IdAtencion)
-        ->with([
-            'RecetasFarm.Detalles.Item',
-            'RecetasFarm.Detalles.Diagnostico',
-
-            'RecetasServ.Detalles.Item',
-            'RecetasServ.Detalles.Diagnostico',
-
-            // Para consulta externa
-            'AtencionDiagnosticos.Diagnostico',
-            'AtencionDiagnosticos.SubClasificacionDx',
-
-            'RecetasDetallesFarm.Item',
-            'RecetasDetallesFarm.Diagnostico',
-            'RecetasDetallesServ.Item',
-            'RecetasDetallesServ.Diagnostico',
-            'RecetasDetallesServ.Receta.PuntoCarga',
-
-            // Para emergencia y hospitalizacion (evolucion)
-            'EvolucionDiagnosticos.Diagnostico',
-
-            'EvolucionRecetasFarm.Detalles.Item',
-            'EvolucionRecetasFarm.Detalles.Diagnostico',
-            'EvolucionRecetasServ.Detalles.Item',
-            'EvolucionRecetasServ.Detalles.Diagnostico',
-            'EvolucionRecetasServ.PuntoCarga',
-
-            'Procedimientos.Producto'
-        ])
-        ->first();
-
-        $fua = $atencion->build();
-        return new FuaShowResource($fua);
-    }
-
 
     public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
