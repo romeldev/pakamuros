@@ -237,7 +237,7 @@ export default {
         },
 
         openPrint() {
-            window.open(`/odonto/evaluacion/${this.form.id}/print`, '_blank');
+            window.open(`/odonto/evaluacion/${this.form.id}/formato`, '_blank');
         }
     }
 }

@@ -8,7 +8,7 @@ use Modules\Odonto\Models\Odontograma;
 
 class EvaluacionController extends Controller
 {
-    public function print(Evaluacion $evaluacion){
+    public function formato(Evaluacion $evaluacion){
 
         $odonto = Odontograma::first();
         $pdf = snappy([
