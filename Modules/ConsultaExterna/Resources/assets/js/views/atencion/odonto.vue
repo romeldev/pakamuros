@@ -1,5 +1,5 @@
 <template>
-    <Evaluacion :atencion="atencion" :evaluacion="evaluacion" :readonly="readonly"/>
+    <Evaluacion :atencion="atencion" :evaluacion="evaluacion"/>
 </template>
 
 <script>

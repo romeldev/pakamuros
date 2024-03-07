@@ -2,7 +2,26 @@
     <v-card outlined>
         <v-row dense no-gutters class="m-2">
             <v-col cols="6">
-                <Odontograma :readonly="readonly" :dientesIni="DientesIni" @updated="updateDientesIniciales" />
+                <v-row dense justify="space-between">
+                    <v-col cols="12">
+                        <v-row dense no-gutters>
+                            <v-col cols="auto">
+                                <v-autocomplete v-model="condicion" :items="condiciones" label="Condición dental" hide-details
+                                    dense clearable outlined full-width>
+                                </v-autocomplete>
+                            </v-col>
+                            <v-col cols="auto" v-if="tieneEstado">
+                                <v-checkbox dense outlined class="custom-checkbox" checked
+                                    :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
+                                </v-checkbox>
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" class="mt-3">
+                        <Odontograma :readonly="readonly" :openModal="isNull(condicion)" :dientesIni="DientesIni"
+                            @updated="updateDientesIniciales" @dienteSelected="dienteSelected" />
+                    </v-col>
+                </v-row>
             </v-col>
             <v-col cols="6">
                 <v-row dense>
@@ -92,7 +111,7 @@
 import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
-import { exportDientes, processDientesRaw } from '@moduleOdonto/plugins/helpers'
+import { exportDientes, processDientesRaw, insertConditionDiente } from '@moduleOdonto/plugins/helpers'
 // import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 
@@ -112,6 +131,8 @@ export default {
         return {
             meta: {},
             DientesIni: [],
+            condicion: null,
+            estado: true,
             form: new Form({
                 id: null,
                 CuentaId: null,
@@ -144,7 +165,19 @@ export default {
         }),
         dataChanged() {
             return JSON.stringify(this.form.data()) !== JSON.stringify(this.formData)
-        }
+        },
+        condiciones() {
+            if (!this.meta['condiciones']) return [];
+            return this.meta['condiciones'].filter((c) => c.no_seccion || c.header);
+        },
+        tieneEstado() {
+            if (this.isNull(this.condiciones)) return false;
+            let condicion = this.condiciones.find(
+                (item) => item.value === this.condicion
+            );
+            if (this.isNull(condicion)) return false;
+            return condicion.tiene_estado;
+        },
     },
 
     watch: {
@@ -236,9 +269,35 @@ export default {
             this.DientesIni = dientesIniciales;
         },
 
+        async dienteSelected(data) {
+            console.log(data);
+            if (!this.condicion) return;
+            let diente = data.diente;
+            let metaCondicion = this.condiciones.find(
+                (item) => item.value === this.condicion
+            );
+            metaCondicion.estado = this.estado;
+            let alter = insertConditionDiente(
+                data.condiciones,
+                metaCondicion,
+                null,
+            );
+            diente.condiciones = new Map(alter);
+            this.updateDientesIniciales(diente);
+            //this.condiciones = new Map(alter);
+        },
+
         openPrint() {
             window.open(`/odonto/evaluacion/${this.form.id}/formato`, '_blank');
         }
     }
 }
 </script>
+
+<style scoped>
+.custom-checkbox>>>.v-label {
+    /* padding-bottom: 0 !important; */
+
+    margin-bottom: 0px !important;
+}
+</style>

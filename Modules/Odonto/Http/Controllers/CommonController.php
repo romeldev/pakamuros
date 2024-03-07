@@ -42,6 +42,7 @@ class CommonController extends Controller
     private function crudEvaluacion($request)
     {
         $data = [];
+        $data['condiciones'] = Condicion::DisplaySelect();
         $data['oclusiones'] = Oclusion::DisplaySelect();
         $data['experienciasCaries'] = ExperienciaCarie::DisplaySelect();
         $data['consumosAzucar'] = ConsumoAzucar::DisplaySelect();
