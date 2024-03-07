@@ -3,6 +3,7 @@
 namespace Modules\SISPRO\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -81,6 +82,7 @@ class FuaController extends Controller
         try {
             $fua = (new Fua())->saveData($request);
             // return new FuaResource($fua);
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $fua->IdFua, $fua->getTable(), deviceName(), '' );
             DB::connection('sispro')->commit();
             return new FuaResource($fua);
         } catch (\Exception $e) {
@@ -95,6 +97,7 @@ class FuaController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $fua->saveData($request);
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $fua->IdFua, $fua->getTable(), deviceName(), '' );
             // return new FuaResource($fua);
             DB::connection('sispro')->commit();
             return new FuaResource($fua);
@@ -126,6 +129,7 @@ class FuaController extends Controller
         try {
             $deleted = $fua->deleteData();
             // return response()->json(['data' => $deleted]);
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $fua->IdFua, $fua->getTable(), deviceName(), '' );
             DB::connection('sispro')->commit();
             return response()->json(['data' => $deleted]);
         } catch (\Exception $e) {

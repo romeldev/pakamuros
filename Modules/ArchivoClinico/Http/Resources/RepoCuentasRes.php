@@ -18,6 +18,7 @@ class RepoCuentasRes extends JsonResource
             'Paciente'          => $this->paciente->FullName,
             'HC'                => $this->paciente->NroHistoriaClinica,
             'Cuenta'            => $this->IdCuentaAtencion,
+            'IdAtencion'        => $this->IdAtencion,
             'FechaIngreso'      => dateFormat($this->FechaIngreso, 'd-m-Y'),
             'FechaEgreso'       => dateFormat($this->FechaEgreso, 'd-m-Y'),
             'MedicoIngreso'     => $this->medico->empleado->FullName,

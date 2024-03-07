@@ -110,6 +110,7 @@ import { mapState } from 'vuex'
 export default {
     props: {
         atencion: { type: Object, default: () => {} },
+        odontoEvaluacion: { type: Object, default: () => {} },
         recetasFarm: { type: Array, default: () => [ ] },
         recetasServ: { type: Array, default: () => [ ] },
         solicitudesProcedimientos: { type: Array, default: () => [ ] },
@@ -166,6 +167,16 @@ export default {
                     id: index,
                     name: `Hoja de atención`,
                     url: `/externa/reportes/${this.atencion.IdAtencion}/formato`,
+                    format: 'OFICIO',
+                    copies: 1,
+                })
+            }
+            if(this.odontoEvaluacion.id) {
+                index++
+                reports.push({
+                    id: index,
+                    name: `Evaluación Odontológica`,
+                    url: `/odonto/evaluacion/${this.odontoEvaluacion.id}/formato`,
                     format: 'OFICIO',
                     copies: 1,
                 })
