@@ -300,15 +300,15 @@ export default {
             this.$emit('click:crud', { action, item, index })
         },
 
-        updateItem({action, item, index}){
+        updateItem({ action, item }){
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdFua == item.IdFua)
-                this.items.splice(foundIndex, 1)
+                const index = this.items.findIndex(x => x.IdFua == item.IdFua)
+                this.items.splice(index, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdFua == item.IdFua)
-                this.items.splice(foundIndex, 1, item)
+                const index = this.items.findIndex(x => x.IdFua == item.IdFua)
+                this.items.splice(index, 1, item)
             }
         },
 

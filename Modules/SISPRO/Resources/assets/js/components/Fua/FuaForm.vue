@@ -6,7 +6,7 @@
                 {{ title }}
 
                 <span class="ml-3">
-                    CUENTA: {{form.IdAtencion}}
+                    CUENTA: {{ form.IdCuentas }}
                 </span>
                 <span class="error--text text-caption ml-3 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
@@ -161,7 +161,7 @@
                 </v-btn>
                 <v-btn color="externa" dark
                     @click="goHistoria()"
-                    v-if="form.IdAtencion"
+                    v-if="form.IdCuentas.length"
                     title="HISTORIA"
                 >
                     <v-icon>mdi-file-pdf-box</v-icon>
@@ -307,7 +307,8 @@ export default {
 
                 // Datos de la atencion
                 IdAtencion: null,
-                IdCuenta: null,
+                IdAtenciones: [],
+                IdCuentas: [],
                 FechaAtencion: null,
                 CodigoUps: null,
                 CodigoAutorizacion: null,
@@ -388,7 +389,7 @@ export default {
 
     methods: {
         goHistoria(){
-            window.open(`/externa/reportes/${this.form.IdCuenta}/formato`, '_blank')
+            window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
         },
 
         openFuaObservaciones() {
@@ -396,7 +397,7 @@ export default {
         },
 
         handleBuscadorIE(data) {
-            // console.log('handleBuscadorIE', data)
+            // console.log('handleBuscadorIE', data)|
             this.form.CodigoIE = data.Codigo
             this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
@@ -411,8 +412,8 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                // this.buildItem(item.IdAtencion, item.Manual?? false)
-                this.buildItem(item.IdAtencion)
+                console.error('manejar solo la primera atencion', item.IdAtenciones)
+                this.buildItem(item.IdAtenciones)
             }else {
                 this.getItem(item.IdFua)
             }
@@ -443,11 +444,11 @@ export default {
             }
         },
 
-        async buildItem(IdAtencion){
+        async buildItem(IdAtenciones){
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion
+                    IdAtenciones
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
@@ -499,7 +500,7 @@ export default {
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'FUA Eliminado!')
-                    this.$emit('submited', {action: this.action, item: data.data })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {
