@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Services\SystemUpdateService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -162,5 +163,24 @@ class SistemaController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function checkUpdates(Request $request)
+    {
+        $systemUpdateService = new SystemUpdateService();
+
+        $res = $systemUpdateService->checkForUpdates();
+        
+        $data['updated'] = $res['updated']?? false;
+
+        return response()->json($data);
+    }
+
+    public function makeUpdates(Request $request)
+    {
+        $systemUpdateService = new SystemUpdateService();
+        // dd('making updates');
+        $res = $systemUpdateService->update();
+        return response()->json($res);
     }
 }
