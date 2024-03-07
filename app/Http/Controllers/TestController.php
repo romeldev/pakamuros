@@ -29,6 +29,7 @@ class TestController extends Controller
     public function index(Request $request)
     {
         dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
+        dd(param('DATOS_GENERALES.CODIGO'), parametro('280'));
 
         
         $pkCenter = new PkCenter();
