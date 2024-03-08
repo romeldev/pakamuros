@@ -38,6 +38,7 @@ class EvaluacionShowResource extends JsonResource
             'ihoS' => $this->iho_s,
             'IndiceHigieneOralSimple' => IndHigOralResource::collection($this->indiceHigieneOral),
             'DientesIni' => $dientesIni->toArray(),
+            'Fecha' => $this->created_at->format('d-m-Y H:i'),
         ];
     }
 }

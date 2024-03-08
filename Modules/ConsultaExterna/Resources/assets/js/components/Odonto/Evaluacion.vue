@@ -15,6 +15,10 @@
                                     :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
                                 </v-checkbox>
                             </v-col>
+                            <v-spacer/>
+                            <v-col cols="auto">
+                                <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon> HISTORIAL</v-btn>
+                            </v-col>
                         </v-row>
                     </v-col>
                     <v-col cols="12" class="mt-3">
@@ -110,6 +114,7 @@
             <v-spacer></v-spacer>
             <v-btn color="primary" @click="onSave()" :disabled="!dataChanged || readonly">GUARDAR</v-btn>
         </v-card-actions>
+        <Historial ref="historialRef"/>
     </v-card>
 </template>
 
@@ -117,6 +122,7 @@
 import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
 import ResumenCondiciones from '@moduleOdonto/components/odontograma/ResumenCondiciones.vue'
+import Historial from '@moduleOdonto/components/odontograma/Historial.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw, insertConditionDiente } from '@moduleOdonto/plugins/helpers'
 // import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
@@ -132,7 +138,8 @@ export default {
         Odontograma,
         RiesgoCaries,
         SolicitudesProcedimientos,
-        ResumenCondiciones
+        ResumenCondiciones,
+        Historial
     },
 
     data() {
@@ -296,7 +303,11 @@ export default {
 
         openPrint() {
             window.open(`/odonto/evaluacion/${this.form.id}/formato`, '_blank');
-        }
+        },
+
+        openHistorial() {
+            this.$refs.historialRef.open(this.atencion.IdPaciente);
+        },
     }
 }
 </script>
