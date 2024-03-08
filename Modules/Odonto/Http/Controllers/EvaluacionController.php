@@ -3,11 +3,17 @@
 namespace Modules\Odonto\Http\Controllers;
 
 use Illuminate\Routing\Controller;
+use Modules\Odonto\Http\Resources\EvaluacionShowResource;
 use Modules\Odonto\Models\Evaluacion;
 use Modules\Odonto\Models\Odontograma;
 
 class EvaluacionController extends Controller
 {
+    public function show(Evaluacion $evaluacion)
+    {
+        return response()->json(new EvaluacionShowResource($evaluacion));
+    }
+
     public function formato(Evaluacion $evaluacion)
     {
         // dd($evaluacion->conteoCondicionesDientes);

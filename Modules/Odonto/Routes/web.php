@@ -15,5 +15,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('odonto')->group(function() {
     Route::get('/', 'CommonController@index');
+    Route::get('evaluacion/{evaluacion}', 'EvaluacionController@show');
     Route::get('evaluacion/{evaluacion}/formato', 'EvaluacionController@formato');
 });
