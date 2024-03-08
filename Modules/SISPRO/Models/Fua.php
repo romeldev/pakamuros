@@ -186,7 +186,6 @@ class Fua extends ModelSISPRO {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-
     public function atenciones()
     {
         return $this->hasManyThrough(Atencion::class, FuaAtencion::class, 'IdFua', 'IdAtencion', 'IdFua', 'IdAtencion');

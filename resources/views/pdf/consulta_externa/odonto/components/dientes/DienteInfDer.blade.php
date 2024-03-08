@@ -6,7 +6,7 @@ $cond = needle($customDiente)->preProcCond;
         {{ $diente->Name }}
     </text>
     <!--START RAIZ-->
-    @switch(needle($diente->tipoRaiz)->clave)
+    @switch(needle($diente->Raiz)->clave)
         @case('raiz_tipo_1')
             <g value="raiz_uno">
                 <polygon points="15,80 30,115 45,80" class="svg-raiz" />
@@ -55,7 +55,7 @@ $cond = needle($customDiente)->preProcCond;
         <text x="12" y="63" class="svg-text-sm">D</text>
     </g>
     <!--OCLUSALES-->
-    @switch(needle($diente->tipoOclusal)->clave)
+    @switch(needle($diente->Oclusal)->clave)
         @case('oclusal_tipo_1d1m')
             <g>
                 <polygon points="20,50 30,50 30,70 20,70"

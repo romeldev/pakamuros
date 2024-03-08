@@ -211,11 +211,12 @@ export default {
             });
         },
         displayEvent(data) {
-            if(data['cita']['EsCitaAdicional']){
-                this.$emit('updateCupo',data['cita'],data['action'])
-                return false;
-            }
+            
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
+                if(data['cita']['EsCitaAdicional']){
+                    this.$emit('updateCupo',data['cita'],data['action'])
+                    return false;
+                }
                 if(data['action']=='create'){
                     const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
                     this.citas.splice(index, 1)

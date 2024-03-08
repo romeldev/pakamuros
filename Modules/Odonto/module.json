@@ -1,0 +1,13 @@
+{
+    "name": "Odonto",
+    "alias": "odonto",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Odonto\\Providers\\OdontoServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

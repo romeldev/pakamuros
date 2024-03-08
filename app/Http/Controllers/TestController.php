@@ -8,6 +8,7 @@ use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
+use App\Services\SystemUpdate;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
@@ -24,6 +25,8 @@ use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
+
+
 
 class TestController extends Controller
 {

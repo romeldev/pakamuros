@@ -38,6 +38,7 @@ use Modules\Caja\Models\FactOrdenBien;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\Common\Models\SolicitudProcedimientoCab;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
@@ -48,6 +49,7 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use NumberFormatter;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 
 class Atencion extends ModelSIGH
 {
@@ -373,6 +375,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
+    // public function solicitudesProcedimientosCab()
+    // {
+    //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
+    // }
+
     public function recetas()
     {
         return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
@@ -396,6 +403,14 @@ class Atencion extends ModelSIGH
     public function visitasMedicas()
     {
         return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function odontoEvaluaciones(){
+        return $this->hasMany(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion');
+    }
+
+    public function ultimaOdontoEvaluacion(){
+        return $this->hasOne(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion')->latest('id')->withDefault();
     }
 
     public function recetaGrupos()

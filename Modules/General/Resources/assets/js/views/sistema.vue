@@ -28,6 +28,9 @@
         <v-col cols="12" sm="6">
             <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
         </v-col>
+        <v-col cols="12" sm="6">
+            <SystemUpdate />
+        </v-col>
     </v-row>
 </template>
 
@@ -41,8 +44,6 @@ import Parametros from '../components/Sistema/Parametros.vue'
 import Soasis from '../components/Sistema/Soasis.vue'
 import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
-import Arfsis from '../components/Sistema/Arfsis.vue'
-
 
 export default {
     components: {
@@ -55,7 +56,6 @@ export default {
         Soasis,
         Refcon,
         PkCenter,
-        Arfsis,
     },
 
     data() {

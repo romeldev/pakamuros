@@ -20,12 +20,14 @@ use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Common\Models\Rol;
 use Modules\ConsultaExterna\Http\Requests\ConsultaSaveRequest;
 use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
+use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 use Modules\Facturacion\Models\OrdenServicioPago;
 
 class AtencionController extends Controller
@@ -33,7 +35,7 @@ class AtencionController extends Controller
     public function index(Request $request)
     {
         $empleado = Empleado::find(auth()->id());
-        $IdMedico = $empleado->Medico->IdMedico?? 0;
+        $IdMedico = $empleado->Medico->IdMedico ?? 0;
 
         $query = Atencion::with([
             'FuenteFinanciamiento',
@@ -46,50 +48,50 @@ class AtencionController extends Controller
             'AtencionCe',
             'MedicoIngreso.Empleado',
         ])
-        ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
-        ->where('EsPacienteExterno', '<>', 1);
+            ->where('IdTipoServicio', [TipoServicio::CONSULTA_EXTERNA])
+            ->where('EsPacienteExterno', '<>', 1);
 
-        $query->when($request->Fecha, function($query) use($request){
+        $query->when($request->Fecha, function ($query) use ($request) {
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
 
-        $query->when($request->IdServicio, function($query) use($request){
+        $query->when($request->IdServicio, function ($query) use ($request) {
             return $query->where('IdServicioIngreso', $request->IdServicio);
         });
 
-        $query->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request){
+        $query->when($request->BuscarPor == 'NroCuenta' && $request->BuscarTexto, function ($query) use ($request) {
             return $query->where('IdCuentaAtencion', $request->BuscarTexto);
         });
 
-        $query->when($request->BuscarPor=='NroDocumento' && $request->BuscarTexto, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
+        $query->when($request->BuscarPor == 'NroDocumento' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
                 return $query->where('NroDocumento', $request->BuscarTexto);
             });
         });
 
-        $query->when($request->BuscarPor=='NroHistoriaClinica' && $request->BuscarTexto, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
+        $query->when($request->BuscarPor == 'NroHistoriaClinica' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
                 return $query->where('NroHistoriaClinica', $request->BuscarTexto);
             });
         });
 
-        $query->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request){
-            return $query->whereHas('Paciente', function($query) use($request){
+        $query->when($request->BuscarPor == 'ApellidosNombres' && $request->BuscarTexto, function ($query) use ($request) {
+            return $query->whereHas('Paciente', function ($query) use ($request) {
                 $ApellidosNombres = str_replace(" ", "", $request->BuscarTexto);
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
         });
 
-        if(!$this->esAuditoreCe()) {
+        if (!$this->esAuditoreCe()) {
             $query->where('IdMedicoIngreso', $IdMedico);
         }
 
-        $sort = $request->Orden? strtolower($request->Orden): 'desc';
+        $sort = $request->Orden ? strtolower($request->Orden) : 'desc';
 
         $data = $query
-        ->orderBy('FechaIngreso', $sort)
-        ->orderBy('HoraIngreso', $sort)
-        ->paginate($request->itemsPerPage?? 10);
+            ->orderBy('FechaIngreso', $sort)
+            ->orderBy('HoraIngreso', $sort)
+            ->paginate($request->itemsPerPage ?? 10);
 
         return AtencionResource::collection($data);
     }
@@ -97,14 +99,14 @@ class AtencionController extends Controller
     public function esAuditoreCe()
     {
         $empleado = Empleado::find(auth()->id());
-        if($empleado==null) return false;
+        if ($empleado == null) return false;
 
         $rol = $empleado->roles()->where('Roles.IdRol', 1158)->first();
-        $ce = $rol? $rol->BarItems()
+        $ce = $rol ? $rol->BarItems()
             ->where('Clave', 'AtencionesCE')
             ->wherePivot('Consultar', 1)
-            ->first(): null;
-        return $ce? true: false;
+            ->first() : null;
+        return $ce ? true : false;
     }
 
     public function show(Atencion $atencion)
@@ -148,6 +150,7 @@ class AtencionController extends Controller
 
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
+            'odontoEvaluaciones',
         ]);
 
         return new AtencionShowResource($atencion);
@@ -215,17 +218,17 @@ class AtencionController extends Controller
     public function historial(Atencion $atencion)
     {
         $atenciones = Atencion::where('IdPaciente', $atencion->IdPaciente)
-        ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-        ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
-        ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
-        ->orderBy('FechaIngreso', 'desc')
-        ->orderBy('HoraIngreso', 'desc')
-        ->with([
-            'ServicioIngreso',
-            'MedicoIngreso.Empleado',
-            'AtencionCe',
-        ])
-        ->get();
+            ->where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->where('IdCuentaAtencion', '<>', $atencion->IdCuentaAtencion)
+            ->whereDate('FechaIngreso', '<', $atencion->FechaIngreso->format('Y-m-d'))
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            ->with([
+                'ServicioIngreso',
+                'MedicoIngreso.Empleado',
+                'AtencionCe',
+            ])
+            ->get();
 
         return AtencionHistorialResource::collection($atenciones);
     }
@@ -233,7 +236,7 @@ class AtencionController extends Controller
     public function reporteHis(Request $request)
     {
         $incluyeCpt = false;
-        $turno = $request->Turno=='M'? 'MAÑANA': 'TARDE';
+        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
@@ -258,14 +261,13 @@ class AtencionController extends Controller
                 'AtencionDiagnosticos.Diagnostico',
                 'AtencionDiagnosticos.SubClasificacionDx',
                 'RecetasDetallesServ.Item',
-            ])
-            ;
+            ]);
 
         $atenciones = $query->get();
 
         $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
 
-        if($request->format=='html') {
+        if ($request->format == 'html') {
             return $view;
         }
 
@@ -284,7 +286,7 @@ class AtencionController extends Controller
 
         $ordenPago = null;
 
-        if($atencion->TipoFinanciamiento->GeneraPago==1){
+        if ($atencion->TipoFinanciamiento->GeneraPago == 1) {
             $ordenServicioAdmision = $atencion->Cuenta->OrdenesServicio()->first();
             $ordenPago = OrdenServicioPago::where('idOrden', $ordenServicioAdmision->IdOrden)->first();
             // dd($ordenPago->toArray());
@@ -292,10 +294,27 @@ class AtencionController extends Controller
 
         $view = view('consultaexterna::reports.atencion.ticket', compact('atencion', 'mensajeTriaje', 'ordenPago', 'usuarioImprime'))->render();
 
-        if($request->format=='html') {
+        if ($request->format == 'html') {
             return $view;
         }
 
         return TicketGenerator::make($view, 80, 90);
+    }
+
+    public function saveEvaluacionOdonto(OdontoEvaluacionRequest $request, Atencion $atencion)
+    {
+        DB::beginTransaction();
+        try {
+            $eval = \Modules\Odonto\Models\Evaluacion::find($request->id);
+            if (!isset($eval)) {
+                $eval = new \Modules\Odonto\Models\Evaluacion();
+            }
+            $data = $eval->storeOrUpdate($request->all());
+            DB::commit();
+            return new OdontoEvaluacionResource($data);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }
