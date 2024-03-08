@@ -9,6 +9,7 @@ use Modules\SISPRO\Http\Requests\PaqueteRequest;
 use Modules\SISPRO\Http\Resources\PaqueteResource;
 use Modules\SISPRO\Http\Resources\PaqueteShowResource;
 use Modules\SISPRO\Models\Paquete;
+use App\SIGH\Models\Common\Auditoria;
 
 class PaqueteController extends Controller
 {
@@ -28,6 +29,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $paquete = (new Paquete())->saveData($request);
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $paquete->IdPaquete, $paquete->getTable(), deviceName(), '' );
             // return new PaqueteResource($paquete);
             DB::connection('sispro')->commit();
             return new PaqueteResource($paquete);
@@ -42,6 +44,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $paquete->saveData($request);
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $paquete->IdPaquete, $paquete->getTable(), deviceName(), '' );
             // return new PaqueteResource($paquete);
             DB::connection('sispro')->commit();
             return new PaqueteResource($paquete);
@@ -62,6 +65,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $deleted = $paquete->deleteData();
+            $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $paquete->IdPaquete, $paquete->getTable(), deviceName(), '' );
             // return response()->json(['data' => $deleted]);
             DB::connection('sispro')->commit();
             return response()->json(['data' => $deleted]);
