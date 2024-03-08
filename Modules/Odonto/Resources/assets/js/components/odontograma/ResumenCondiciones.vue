@@ -12,7 +12,7 @@
                 <tr v-for="(cond, mapKey) in item.condiciones" :key="`C${mapKey}`">
                     <td v-if="mapKey == 0" :rowspan="item.condiciones.length">{{ item.cuadrante }}{{ item.posicion }}
                     </td>
-                    <td>{{ cond.seccion_clave }}</td>
+                    <td>{{ cond.seccion_nombre }}</td>
                     <td>{{ cond.text }}</td>
                 </tr>
             </template>
@@ -35,6 +35,7 @@ export default {
                 // condiciones = condiciones.filter((cond, index, self) => {
                 //     return index === self.findIndex((t) => t.condicion_id === cond.condicion_id);
                 // });
+                // console.log(condiciones);
                 return {
                     cuadrante: diente.cuadrante,
                     posicion: diente.posicion,
