@@ -124,7 +124,7 @@ import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedi
 
 export default {
     props: {
-        // readonly: { type: Boolean },
+        readonly: { type: Boolean },
         atencion: { type: Object },
         evaluacion: { type: Object },
     },
@@ -137,7 +137,6 @@ export default {
 
     data() {
         return {
-            readonly: false,
             meta: {},
             DientesIni: [],
             condicion: null,
@@ -197,7 +196,6 @@ export default {
                 if (value) {
                     let dientesIni = value.DientesIni || [];
                     dientesIni = processDientesRaw(dientesIni);
-                    console.log(dientesIni);
                     this.formData = {
                         id: value.id || null,
                         CuentaId: this.atencion.IdCuenta,

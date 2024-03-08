@@ -31,6 +31,10 @@ export default {
                 let condiciones = Array.from(diente.condiciones).map((value) => {
                     return value[1];
                 });
+                //unique condiciones by condicion_id
+                // condiciones = condiciones.filter((cond, index, self) => {
+                //     return index === self.findIndex((t) => t.condicion_id === cond.condicion_id);
+                // });
                 return {
                     cuadrante: diente.cuadrante,
                     posicion: diente.posicion,
