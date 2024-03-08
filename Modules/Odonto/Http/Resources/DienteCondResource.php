@@ -29,6 +29,7 @@ class DienteCondResource extends JsonResource
             'estado' => $this->estado,
             'seccion_clave' => $cond->no_seccion ? null : needle($this->seccion)->clave,
             'seccion_id' => $cond->no_seccion ? null :  $this->seccion_id,
+            'text' => $cond->nombre,
             'texto' => $cond->texto,
             'texto_class' => $cond->texto_class,
             'tiene_estado' => $cond->tiene_estado,

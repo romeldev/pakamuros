@@ -15,6 +15,10 @@
                                     :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
                                 </v-checkbox>
                             </v-col>
+                            <v-spacer/>
+                            <v-col cols="auto">
+                                <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon> HISTORIAL</v-btn>
+                            </v-col>
                         </v-row>
                     </v-col>
                     <v-col cols="12" class="mt-3">
@@ -93,6 +97,12 @@
                             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                             :IdPuntoCarga="atencion.IdPuntoCargaSI" :items="solicitudesProcedimientos" />
                     </v-col> -->
+                    <v-col cols="12" align="center">
+                        <strong>RESUMEN DE CONDICIÓN DENTAL</strong>
+                        <div class="resumen-scroll">
+                            <ResumenCondiciones :dientes="DientesIni" />
+                        </div>
+                    </v-col>
                 </v-row>
             </v-col>
         </v-row>
@@ -104,12 +114,15 @@
             <v-spacer></v-spacer>
             <v-btn color="primary" @click="onSave()" :disabled="!dataChanged || readonly">GUARDAR</v-btn>
         </v-card-actions>
+        <Historial ref="historialRef"/>
     </v-card>
 </template>
 
 <script>
 import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
+import ResumenCondiciones from '@moduleOdonto/components/odontograma/ResumenCondiciones.vue'
+import Historial from '@moduleOdonto/components/odontograma/Historial.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw, insertConditionDiente } from '@moduleOdonto/plugins/helpers'
 // import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
@@ -125,6 +138,8 @@ export default {
         Odontograma,
         RiesgoCaries,
         SolicitudesProcedimientos,
+        ResumenCondiciones,
+        Historial
     },
 
     data() {
@@ -288,7 +303,11 @@ export default {
 
         openPrint() {
             window.open(`/odonto/evaluacion/${this.form.id}/formato`, '_blank');
-        }
+        },
+
+        openHistorial() {
+            this.$refs.historialRef.open(this.atencion.IdPaciente);
+        },
     }
 }
 </script>
@@ -298,5 +317,10 @@ export default {
     /* padding-bottom: 0 !important; */
 
     margin-bottom: 0px !important;
+}
+
+.resumen-scroll {
+    height: calc(50vh - 64px - 96px - 32px);
+    overflow-y: auto;
 }
 </style>
