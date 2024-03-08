@@ -406,10 +406,6 @@ class Paquete extends ModelSISPRO {
 
     public function enviar()
     {
-        // if($this->Estado!=Paquete::ESTADO_REGISTRADO){
-        //     throw new \Exception("Error: el paquete ya registro envio previamente", 1);
-        // }
-
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
 

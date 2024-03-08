@@ -1,19 +1,29 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+            <span class="font-weight-bold">{{ title }}</span>
+
+
+            <v-switch dense
+                class="ma-0 pl-5 custom-switch"
+                v-model="expandProgress"
+                inset
+                label="Expandir progreso"
+                hide-details
+            ></v-switch>
+
             <v-spacer></v-spacer>
 
             <v-btn x-small color="primary" rounded @click="clickCrud()">
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-        </v-card-subtitle>
+        </v-card-title>
 
         <v-card-text class="px-0 py-0">
             <v-data-table dense
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 disable-sort
                 disable-filtering
@@ -31,6 +41,10 @@
 
                 <template v-slot:[`item.FechaConsulta`]="{ item }" >
                     {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
 
                 <template v-slot:[`item.Estado`]="{ item }" >
@@ -55,7 +69,7 @@
                             :loading="sending==item.IdPaquete"
                             :disabled="item.Estado.IdEstado!=0"
                         >
-                            <v-icon small>mdi-send</v-icon>
+                            <v-icon small class="te">mdi-send</v-icon>
                         </v-btn>
                         <v-btn @click="eliminar(item)" small
                             title="Eliminar"
@@ -92,8 +106,6 @@
             ></v-pagination>
         </v-card-actions>
 
-
-
         <InfoPaquete ref="InfoPaquete" />
     </v-card>
 </template>
@@ -121,7 +133,7 @@ export default {
                 { text: 'NRO', value: 'IdPaquete' },
                 { text: 'PERIODO', value: 'AnioMes' },
                 { text: 'PAQUETE', value: 'Nombre' },
-                { text: 'NºATE', value: 'CantATE' },
+                { text: 'N° ATENCIONES', value: 'CantATE' },
                 { text: 'OPCIONES', value: 'opciones', align: 'center'  },
                 { text: 'ESTADO', value: 'Estado', align: 'center' },
                 { text: 'F.ENVIO', value: 'FechaEnvio' },
@@ -132,7 +144,8 @@ export default {
                 { text: 'PRODUCCION', value: 'AteProduccion' },
                 { text: 'OBSERVADOS', value: 'AteObservadas' },
                 { text: 'DUPLICADOS', value: 'AteDuplicadas' },
-                { text: 'INFO', value: 'Info' },
+                { text: 'F.REGISTRO', value: 'FechaRegistro' },
+                { text: 'INFO', value: 'Info', width: '100', align: 'center' },
             ],
 
 
@@ -148,6 +161,27 @@ export default {
 
             downloadingZip: [],
 
+            expandProgress: false,
+        }
+    },
+
+    computed: {
+        _headers() {
+            if(this.expandProgress){
+                return this.headers
+            }else {
+                return this.headers.filter(x => ![
+                    // 'Estado',
+                    'FechaEnvio',
+                    'FechaConsulta',
+                    'PasoDescripcion',
+                    'AteCargadas',
+                    'AteConsolidadas',
+                    'AteProduccion',
+                    'AteObservadas',
+                    'AteDuplicadas'
+                ].includes(x.value))
+            }
         }
     },
 
@@ -285,6 +319,10 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+
+.custom-switch >>> .v-label {
+    margin-bottom: 0px !important;
+}
 
 </style>
