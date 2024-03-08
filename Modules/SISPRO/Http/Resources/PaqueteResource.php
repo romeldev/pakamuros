@@ -39,6 +39,8 @@ class PaqueteResource extends JsonResource
             'RespuestaEnvio' => $this->RespuestaEnvio,
             'RespuestaConsulta' => $this->RespuestaConsulta,
 
+            'FechaRegistro' => $this->FechaRegistro,
+
             // 'PaqueteId' => $this->PaqueteId,
             // 'PasoId' => $this->PasoId,
             // 'IdEstado' => $this->IdEstado,

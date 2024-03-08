@@ -121,45 +121,5 @@ class PaqueteController extends Controller
             ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
     }
 
-    public function fakeResponseEnvio()
-    {
-        return  json_decode('{
-            "Envio": {
-              "status": true,
-              "data": {
-                "IdEstadoEnvio": "0",
-                "Nombre": "0000421020230800005",
-                "Respuesta": null,
-                "PaqueteId": "491298"
-              }
-            },
-            "Paquete": {
-              "IdPaquete": 34,
-              "Periodo": "2023-08",
-              "FechaEnvio": "2023-08-10T19:53:00.000000Z",
-              "CantATE": 2,
-              "EstadoEnvio": {
-                "IdEstado": 0,
-                "Descripcion": "Datos exitosos",
-                "Color": "4CAF50",
-                "Local": false,
-                "Icon": null
-              },
-              "Nombre": "0000421020230800005.zip",
-              "Respuesta": null,
-              "PaqueteId": "491298",
-              "IdEstado": -1,
-              "PasoId": null,
-              "PasoDescripcion": null,
-              "PasoEstado": null,
-              "AteCargadas": null,
-              "AteDuplicadas": null,
-              "AteConsolidadas": null,
-              "AteObservadas": null,
-              "AteProduccion": null,
-              "Observaciones": null,
-              "FechaConsulta": null
-            }
-          }');
-    }
+    
 }

@@ -1,0 +1,134 @@
+<template>
+    <v-dialog v-model="dialog" scrollable persistent :width="dialogWith">
+        <v-card>
+            <v-btn elevation="0" x-small @click="close()" color="error" title="Cerrar" fab right top absolute
+                class="btn-close" style="margin-top: 1.5rem;">
+                <v-icon color="white">mdi-close</v-icon>
+            </v-btn>
+            <v-card-text>
+                <spinner v-if="busy" />
+                <template v-else>
+                    <v-tabs-items v-model="tab">
+                        <v-tab-item value="tab-1" class="pt-2">
+                            <v-list rounded dense>
+                                <v-subheader> <v-icon>mdi-history</v-icon><strong>HISTORIAL DE
+                                        EVALUACIONES</strong></v-subheader>
+                                <v-list-item-group color="primary">
+                                    <v-list-item v-for="(item, i) in items" :key="i" @click="clickItem(item)">
+                                        <v-list-item-icon>
+                                            <v-icon>mdi-cursor-pointer</v-icon>
+                                        </v-list-item-icon>
+                                        <v-list-item-content>
+                                            <v-list-item-title>
+                                                {{ item.Fecha }} -
+                                                <strong>CUENTA({{ item.CuentaId }})</strong>
+                                            </v-list-item-title>
+                                        </v-list-item-content>
+                                    </v-list-item>
+                                </v-list-item-group>
+                            </v-list>
+                        </v-tab-item>
+                        <v-tab-item value="tab-2" class="pt-2">
+                            <v-card>
+                                <v-card-title>
+                                    <v-btn small class="mr-2" @click="back()" :loading="busy" text color="error">
+                                        <v-icon left class="mr-1">
+                                            mdi-arrow-left-bold-box-outline
+                                        </v-icon>
+                                        Atrás
+                                    </v-btn>
+                                </v-card-title>
+                                <v-card-text>
+                                    <v-row dense no-gutters align="center">
+                                        <v-col cols="12" md="8">
+                                            <Odontograma readonly :dientesIni="dientes" />
+                                        </v-col>
+                                        <v-col cols="12" md="4" align="center">
+                                            <strong>RESUMEN DE CONDICIÓN DENTAL</strong>
+                                            <div class="resumen-scroll">
+                                                <ResumenCondiciones :dientes="dientes" />
+                                            </div>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text>
+                            </v-card>
+                        </v-tab-item>
+                    </v-tabs-items>
+                </template>
+            </v-card-text>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import Odontograma from './Odontograma.vue';
+import ResumenCondiciones from './ResumenCondiciones.vue';
+import { processDientesRaw } from '@moduleOdonto/plugins/helpers'
+export default {
+    components: { Odontograma, ResumenCondiciones },
+    data: () => ({
+        tab: 'tab-1',
+        dialog: false,
+        busy: false,
+        items: [],
+        dientes: [],
+    }),
+    computed: {
+        dialogWith() {
+            return this.tab == 'tab-2' ? '90rem' : '25rem';
+        }
+    },
+    methods: {
+        async open(IdPaciente) {
+            this.dialog = true;
+            this.getHistorico(IdPaciente);
+        },
+        async getHistorico(IdPaciente) {
+            try {
+                this.busy = true;
+                let params = { service: 'historico', IdPaciente: IdPaciente };
+                const { data } = await axios.get(`/odonto`, { params: params });
+                this.items = data;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.busy = false;
+            }
+        },
+        async geEvaluacion(id) {
+            try {
+                this.busy = true;
+                const { data } = await axios.get(`/odonto/evaluacion/${id}`);
+                let dientesIni = data.DientesIni;
+                dientesIni = processDientesRaw(dientesIni);
+                this.dientes = dientesIni;
+            } catch (error) {
+                this.$toast2('error', error)
+            } finally {
+                this.busy = false;
+            }
+        },
+        async clickItem(item) {
+            this.tab = 'tab-2';
+            await this.geEvaluacion(item.id);
+        },
+        back() {
+            this.tab = 'tab-1';
+            this.dientes = [];
+        },
+        close() {
+            this.tab = 'tab-1';
+            this.items = [];
+            this.dientes = [];
+            this.dialog = false;
+        }
+    },
+}
+</script>
+
+<style scoped>
+.resumen-scroll {
+    height: calc(50vh);
+    overflow-y: auto;
+}
+</style>

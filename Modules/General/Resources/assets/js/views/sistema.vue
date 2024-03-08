@@ -25,6 +25,9 @@
         <v-col cols="12" sm="6">
             <PkCenter :data-form="form.PkCenter"  @update="updatePkCenter" />
         </v-col>
+        <v-col cols="12" sm="6">
+            <SystemUpdate />
+        </v-col>
     </v-row>
 </template>
 
@@ -38,6 +41,7 @@ import Parametros from '../components/Sistema/Parametros.vue'
 import Soasis from '../components/Sistema/Soasis.vue'
 import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
+import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
 
 export default {
     components: {
@@ -50,6 +54,7 @@ export default {
         Soasis,
         Refcon,
         PkCenter,
+        SystemUpdate,
     },
 
     data() {

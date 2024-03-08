@@ -85,6 +85,28 @@ class Evaluacion extends ModelBase
         return $this->belongsTo(Oclusion::class, 'oclusion_id')->withDefault();
     }
 
+    public function getResumenCondicionesDentalesAttribute()
+    {
+        $condiciones = [];
+        $condicionesDentales = $this->condicionesDientes->where('condicion.parent_id', '!=', 1);
+        $condicionesDentales->groupBy('diente_id')->each(function ($item) use(&$condiciones) {
+            $item->groupBy('condicion_id')->each(function ($item) use(&$condiciones) {
+                $cond = $item->first()->condicion;
+                $idCond = $cond->id;
+                if (isset($condiciones[$idCond])) {
+                    $condiciones[$idCond]['cantidad'] += 1;
+                } else {
+                    $condiciones[$idCond] = [
+                        'id' => $idCond,
+                        'condicion' => $cond->toArray(),
+                        'cantidad' => 1,
+                    ];
+                }
+            });
+        });
+        return $condiciones;
+    }
+
     public function storeOrUpdate($data)
     {
         $this->cuenta_id = $data['CuentaId'];
