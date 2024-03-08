@@ -103,7 +103,7 @@
 
                     <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
                         <!-- Tabla -->
-                        <v-col cols="12">
+                        <!-- <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.formatos"
                                 label="Tabla"
@@ -112,26 +112,13 @@
                                 :error="form.errors.has('Tabla')"
                                 :error-messages="form.errors.get('Tabla')"
                             ></v-select>
-                        </v-col>
-
-                        <!-- Disa -->
-                        <v-col cols="12" sm="6">
-                            <v-text-field dense outlined
-                                type="search"
-                                label="Disa"
-                                v-model="form.Disa"
-                                hide-details="auto"
-                                :error="form.errors.has('Disa')"
-                                :error-messages="form.errors.get('Disa')"
-                                @keyup.enter="getData()"
-                            ></v-text-field>
-                        </v-col>
+                        </v-col> -->
 
                         <!-- TipoFormato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 type="search"
-                                label="Tipo Formato"
+                                label="Tipo Formato*"
                                 v-model="form.TipoFormato"
                                 hide-details="auto"
                                 :error="form.errors.has('TipoFormato')"
@@ -143,7 +130,7 @@
                         <!-- NroContrato -->
                         <v-col cols="12" sm="6">
                             <v-text-field dense outlined
-                                label="Nro Contrato"
+                                label="Nro Contrato*"
                                 v-model="form.NroContrato"
                                 hide-details="auto"
                                 :error="form.errors.has('NroContrato')"
@@ -159,6 +146,18 @@
                                 hide-details="auto"
                                 :error="form.errors.has('Correlativo')"
                                 :error-messages="form.errors.get('Correlativo')"
+                                @keyup.enter="getData()"
+                            ></v-text-field>
+                        </v-col>
+                        <!-- Disa -->
+                        <v-col cols="12" sm="6">
+                            <v-text-field dense outlined
+                                type="search"
+                                label="Disa"
+                                v-model="form.Disa"
+                                hide-details="auto"
+                                :error="form.errors.has('Disa')"
+                                :error-messages="form.errors.get('Disa')"
                                 @keyup.enter="getData()"
                             ></v-text-field>
                         </v-col>
@@ -279,8 +278,8 @@ export default {
 
                 // Tabla: '10-8',
                 Tabla: '8-7',
-                TipoFormato: 2,
                 Disa: null,
+                TipoFormato: 'E',
                 NroContrato: null,
                 Correlativo: null,
 

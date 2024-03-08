@@ -168,12 +168,8 @@ class SistemaController extends Controller
     public function checkUpdates(Request $request)
     {
         $systemUpdateService = new SystemUpdateService();
-
         $res = $systemUpdateService->checkForUpdates();
-        
-        $data['updated'] = $res['updated']?? false;
-
-        return response()->json($data);
+        return response()->json($res);
     }
 
     public function makeUpdates(Request $request)

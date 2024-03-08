@@ -8,12 +8,21 @@
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
             <v-row>
-                <v-col cols="12" sm="6">
-                    <v-btn class="info" @click="check" :loading="checking">Verificar</v-btn>
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <span class="font-weight-bold success--text" v-if="updated===true">El sistema está actualizado!</span>
-                    <v-btn class="warning" :loading="updating" v-if="updated===false" @click="update()">Actualizar</v-btn>
+                <v-col cols="12">
+                    <span class="font-weight-bold info--text" v-if="checking">
+                        <v-icon left color="info">mdi-reload-alert</v-icon>
+                        CONSULTANDO ACTUALIZACIONES...
+                    </span>
+
+                    <v-btn class="warning" @click="update()" :loading="updating" v-if="updated===false">
+                        <v-icon left>mdi-auto-fix</v-icon>
+                        ACTUALIZAR
+                    </v-btn>
+
+                    <span class="font-weight-bold success--text" v-if="updated===true">
+                        <v-icon left color="success" small>mdi-check-bold</v-icon>
+                        SISTEMA ACTUALIZADO!
+                    </span>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -45,19 +54,16 @@ export default {
             updated: null,
             checking: false,
             updating: false,
+
+
+            dataCheck: {},
+
+            dataUpdate: {},
         }
     },
 
-    watch: {
-        dataForm: {
-            deep: true,
-            immediate: true,
-            handler: function (val) {
-                if(Object.keys(val).length > 0){
-                    this.form.fill(val)
-                }
-            },
-        }
+    mounted() {
+        this.check()
     },
 
     methods: {
@@ -65,7 +71,6 @@ export default {
             try {
                 this.checking = true
                 const {data} = await this.form.get('/common/sistema/check-updates')
-
                 this.updated = data.updated
             } catch (error) {
                 console.error(error.message)
@@ -80,6 +85,15 @@ export default {
                 this.updating = true
                 const {data} = await this.form.post('/common/sistema/make-updates')
                 console.log(data)
+
+                if(data.success) {
+                    this.updated = true
+                    this.$toast('success', 'Sistema actualizado correctamente')
+                    console.log('message', data.message)
+                }else {
+                    this.$toast('error', 'Ocurrio un error al altualizar el sistema')
+                    console.warn('message', data.message)
+                }
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al altualizar el sistema')
