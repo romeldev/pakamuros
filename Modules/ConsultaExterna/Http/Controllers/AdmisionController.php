@@ -32,8 +32,8 @@ class AdmisionController extends Controller
 
             // return new AdmisionResource($admision);
             $this->deleteCupoOcupado($admision->Cita->IdProgramacion, $admision->Cita->Fecha, $admision->Cita->HoraInicio, $admision->Cita->HoraFin, $request->user()->id); // elimino el cupoOcupado
-            DB::connection('sigh')->commit();
             event(new CitaEvent(new BuscarCitaResource($admision->Cita)));
+            DB::connection('sigh')->commit();
             return new AdmisionResource($admision);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -69,9 +69,8 @@ class AdmisionController extends Controller
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
 
-            // return response(['data' => $data]);
-            DB::connection('sigh')->commit();
             event(new CitaEvent(new BuscarCitaResource($admision->Cita),'delete'));
+            DB::connection('sigh')->commit();
             return response(['data' => $data]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -110,13 +109,13 @@ class AdmisionController extends Controller
             }else if($data['action']=='cerrar'){
                 $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
             }
+            event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
             DB::connection('sigh')->commit();
         }catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
        
-        event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){

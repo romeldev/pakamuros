@@ -39,13 +39,13 @@
                                         <span class="mr-3">H: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
                                         <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
-                                        <!--v-chip small color="orange"
+                                        <v-chip small color="orange"
                                             text-color="white"
                                             v-if="item.EsCitaAdicional"
                                         >
                                             <v-icon left small> mdi-star</v-icon>
-                                            Cita adicional
-                                        </v-chip-->
+                                            Adicional
+                                        </v-chip>
                                     </span>
                                     <span v-else>.</span>
                                 </v-col>

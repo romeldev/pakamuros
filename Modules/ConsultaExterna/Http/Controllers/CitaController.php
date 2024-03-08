@@ -138,28 +138,31 @@ class CitaController extends Controller
     }
 
     public function listarCitaPeriodoServicio(Request $request){
-
+        //dd(Carbon::today());
         //dd($request->all());
+        //dd(Carbon::now()->format('H:i'));
         $servicioOrigen = Consultorio::find($request->servicioOrigen);
 
         $codigoServicioRenaes   = $servicioOrigen->codigoServicioRenaes;
         $tiempoPromedioAtencion = $servicioOrigen->TiempoPromedioAtencion;
 
-        $citas = Cita::whereYear('Fecha', Carbon::parse($request->fecha)->year)
-                        ->whereMonth('Fecha', Carbon::parse($request->fecha)->month)
-                        ->where('IdEspecialidad',$request->especialidadId)
-                        ->whereHas('servicio', function($q) use ($codigoServicioRenaes, $tiempoPromedioAtencion){
-                            $q->where('codigoServicioRenaes',$codigoServicioRenaes);
-                            $q->where('TiempoPromedioAtencion',$tiempoPromedioAtencion);
-                        })
-                        ->when($request->buscarTexto,function($q, $value){
-                            $q->where(function ($query) use ($value) {
-                                $query->whereHas('paciente', function ($q) use ($value) {
-                                    $q->where('NroDocumento', $value);
-                                })->orWhere('IdAtencion', $value);
-                            });
+        $citas = Cita::whereDate('Fecha', '>=', Carbon::today())
+                    //->whereTime('HoraInicio','>',Carbon::now()->format('H:i'))
+                    //->whereYear('Fecha', Carbon::parse($request->fecha)->year)
+                    //->whereMonth('Fecha', Carbon::parse($request->fecha)->month)
+                    ->where('IdEspecialidad',$request->especialidadId)
+                    ->whereHas('servicio', function($q) use ($codigoServicioRenaes, $tiempoPromedioAtencion){
+                        $q->where('codigoServicioRenaes',$codigoServicioRenaes);
+                        $q->where('TiempoPromedioAtencion',$tiempoPromedioAtencion);
+                    })
+                    ->when($request->buscarTexto,function($q, $value){
+                        $q->where(function ($query) use ($value) {
+                            $query->whereHas('paciente', function ($q) use ($value) {
+                                $q->where('NroDocumento', $value);
+                            })->orWhere('IdAtencion', $value);
+                        });
 
-                        })->paginate($request->itemsPerPage);
+                    })->paginate($request->itemsPerPage);
 
         return BuscarCitaTransferResource::collection($citas);
     }
@@ -168,7 +171,6 @@ class CitaController extends Controller
 
         $cita = $request->cita;
         $cupo = $request->cupo;
-        //dd($cupo);
         $estado = false;
         DB::connection('sigh')->beginTransaction();
         try {
@@ -181,8 +183,8 @@ class CitaController extends Controller
                 'IdMedico'      => $cupo['IdMedico'],
                 'IdEspecialidad'=> $cupo['IdEspecialidad'],
                 'IdServicio'    => $cupo['IdServicio'],
+                'EsCitaAdicional' => 0
             ]);
-            //dd($cita['IdAtencion']);
             $estado = Atencion::find($cita['IdAtencion'])->update([
                 'FechaIngreso'      => $cupo['Fecha'],
                 'HoraIngreso'       => $cupo['HoraInicio'],
@@ -194,11 +196,11 @@ class CitaController extends Controller
             $admisionController = new AdmisionController();
             $admisionController->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
             DB::connection('sigh')->commit();
-            if ($estado) {
+            //if ($estado) {
                 $citaActualizada =  Cita::find($cita['IdCita']);
                 event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
                 event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
-            }
+           // }
             $a = Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray() );
             return response()->json(['data' => $cita]);
         } catch (\Exception $e) {

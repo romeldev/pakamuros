@@ -25,14 +25,6 @@
                         </div>
 
                         <v-spacer></v-spacer>
-
-                        <!--v-chip small
-                            class="primary mt-2 mr-3"
-                            @click="onNew()"
-                        >
-                            Nuevo
-                        </v-chip-->
-
                         <v-btn icon @click="close()" tabindex="-1">
                             <v-icon>mdi-close</v-icon>
                         </v-btn>
@@ -96,17 +88,6 @@
 <script>
 export default {
 
-    /*props: {
-        closeAfterSelect: {
-            type: Boolean,
-            default: true,
-        },
-    },*/
-
-    /*props: {
-        programacion: { type: Object, default: () => null }
-    },*/
-
     data() {
         return {
             icon: 'mdi-magnify',
@@ -154,10 +135,7 @@ export default {
         },
 
         async onSelect(data) {
-            //console.log('data transferir::'+JSON.stringify(data));
             await this.transferirCita(data);
-            //this.$emit('click:select', data)
-            //if(this.closeAfterSelect) this.close()
         },
 
         async open(programacion, item) {
@@ -167,19 +145,11 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = true
-            //console.log('programacion:::'+JSON.stringify(programacion));
-            //console.log('item:::'+JSON.stringify(item));
         },
 
         async close() {
-            //console.log('estado modal::'+this.estadoModal);
-            //elimino el cupo creado y lanzo websocket
-            //if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
-              if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
-            //}
-            //if ((this.action == 'create' || this) && !this.itemAux.EsCitaAdicional) {    
-            //await this.lanzarEvento(this.item,'cerrar')
-            //}
+   
+            if(!this.estadoModal)  await this.lanzarEvento(this.item,'cerrar')
             this.form.clear()
             this.form.reset()
             this.dialog = false
@@ -193,11 +163,9 @@ export default {
                     formData: { ...item, 'action':action }
                 })
                 this.estadoModal = true
-                //return true
             } catch (error) {
                 console.error(error)
                 this.$toast('info', 'Cupo Ocupado!!')
-                //return false
             }
         },
 
@@ -209,7 +177,6 @@ export default {
                 })
                 this.estadoModal = true
                 this.close()
-                //console.log('respuesta::'+JSON.stringify(data));
             } catch (error) {
                 console.log(error);
             }
@@ -228,7 +195,6 @@ export default {
                     itemsPerPage: this.itemsPerPage,
                 }
                 const {data} = await this.form.get(`${this.apiResource}`, {params})
-                //console.log('citasss:::'+JSON.stringify(data));
                 this.items = data.data
 
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
