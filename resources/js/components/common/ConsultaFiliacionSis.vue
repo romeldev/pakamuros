@@ -103,7 +103,7 @@
 
                     <v-row v-show="form.TipoBusqueda=='PorFiliacion'">
                         <!-- Tabla -->
-                        <v-col cols="12">
+                        <!-- <v-col cols="12">
                             <v-select dense outlined
                                 :items="meta.formatos"
                                 label="Tabla"
@@ -112,7 +112,7 @@
                                 :error="form.errors.has('Tabla')"
                                 :error-messages="form.errors.get('Tabla')"
                             ></v-select>
-                        </v-col>
+                        </v-col> -->
 
                         <!-- Disa -->
                         <v-col cols="12" sm="6">
@@ -279,8 +279,8 @@ export default {
 
                 // Tabla: '10-8',
                 Tabla: '8-7',
-                TipoFormato: 2,
                 Disa: null,
+                TipoFormato: 'E',
                 NroContrato: null,
                 Correlativo: null,
 
