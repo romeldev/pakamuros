@@ -93,6 +93,12 @@
                             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                             :IdPuntoCarga="atencion.IdPuntoCargaSI" :items="solicitudesProcedimientos" />
                     </v-col> -->
+                    <v-col cols="12" align="center">
+                        <strong>RESUMEN DE CONDICIÓN DENTAL</strong>
+                        <div class="resumen-scroll">
+                            <ResumenCondiciones :dientes="DientesIni" />
+                        </div>
+                    </v-col>
                 </v-row>
             </v-col>
         </v-row>
@@ -110,6 +116,7 @@
 <script>
 import { mapState } from 'vuex'
 import Odontograma from '@moduleOdonto/components/odontograma/Odontograma.vue'
+import ResumenCondiciones from '@moduleOdonto/components/odontograma/ResumenCondiciones.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw, insertConditionDiente } from '@moduleOdonto/plugins/helpers'
 // import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
@@ -117,7 +124,7 @@ import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedi
 
 export default {
     props: {
-        readonly: { type: Boolean },
+        // readonly: { type: Boolean },
         atencion: { type: Object },
         evaluacion: { type: Object },
     },
@@ -125,10 +132,12 @@ export default {
         Odontograma,
         RiesgoCaries,
         SolicitudesProcedimientos,
+        ResumenCondiciones
     },
 
     data() {
         return {
+            readonly: false,
             meta: {},
             DientesIni: [],
             condicion: null,
@@ -188,6 +197,7 @@ export default {
                 if (value) {
                     let dientesIni = value.DientesIni || [];
                     dientesIni = processDientesRaw(dientesIni);
+                    console.log(dientesIni);
                     this.formData = {
                         id: value.id || null,
                         CuentaId: this.atencion.IdCuenta,
@@ -298,5 +308,10 @@ export default {
     /* padding-bottom: 0 !important; */
 
     margin-bottom: 0px !important;
+}
+
+.resumen-scroll {
+    height: calc(50vh - 64px - 96px - 32px);
+    overflow-y: auto;
 }
 </style>
