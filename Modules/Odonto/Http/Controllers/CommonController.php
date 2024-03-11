@@ -2,12 +2,13 @@
 
 namespace Modules\Odonto\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Odonto\Http\Resources\EvaluacionResource;
 use Modules\Odonto\Models\Condicion;
 use Modules\Odonto\Models\ConsumoAzucar;
 use Modules\Odonto\Models\EstadoHigiene;
+use Modules\Odonto\Models\Evaluacion;
 use Modules\Odonto\Models\ExperienciaCarie;
 use Modules\Odonto\Models\Oclusion;
 use Modules\Odonto\Models\Odontograma;
@@ -27,6 +28,27 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    private function historico($request)
+    {
+        $data = Evaluacion::query()
+            ->whereHas('atencion', function ($query) use ($request) {
+                $query->where('IdPaciente', $request->IdPaciente);
+            })->get();
+        return response()->json(EvaluacionResource::collection($data));
+    }
+    // private function historico($request)
+    // {
+    //     $data = Evaluacion::with([
+    //         'CondicionesDientes.Condicion',
+    //         'CondicionesDientes.Diente.Raiz',
+    //         'CondicionesDientes.Diente.Oclusal',
+    //         'IndiceHigieneOral',
+    //     ])->whereHas('atencion', function ($query) use ($request) {
+    //         $query->where('IdPaciente', $request->IdPaciente);
+    //     })->get();
+    //     return response()->json(EvaluacionResource::collection($data));
+    // }
 
     private function crudOdontograma($request)
     {
