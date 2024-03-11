@@ -114,7 +114,8 @@ class PaqueteController extends Controller
 
     public function downloadZip(Paquete $paquete)
     {
-        $filepath = $paquete->Filepath;
+        // $filepath = $paquete->Filepath;
+        $filepath = $paquete->FilepathRespaldo;
 
         $archivo = file_get_contents($filepath);
 
