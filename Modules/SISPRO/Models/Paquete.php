@@ -2,19 +2,14 @@
 
 namespace Modules\SISPRO\Models;
 
-use App\Events\GenericEvent;
 use App\Models\ModelSISPRO;
+use App\Services\Arfsis;
 use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7\Request as GuzzleRequest;
-use Modules\SISPRO\Http\Resources\ResumenResource;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
-
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -77,6 +72,10 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta' => 'array',
     ];
 
+    public function sisTrama()
+    {
+        return $this->hasOne(SisTrama::class, 'SIS_NOMBRE_PAQUETE', 'Nombre')->withDefault();
+    }
 
     public function getAnioMesAttribute()
     {
@@ -406,9 +405,25 @@ class Paquete extends ModelSISPRO {
 
     public function enviar()
     {
+        $arfsis = new Arfsis();
+        $res = $arfsis->enviarPaquete($this->filepath);
+
+        if($res['success']) {
+            $this->RespuestaEnvio = $res['data'];
+            $this->IdEstado = EstadoPaquete::ENVIADO;
+            $this->FechaEnvio = now();
+            $this->save();
+
+            $this->Fuas()->update(['IdEstado' => EstadoFua::ENVIADO]);
+        }
+
+        return $res;
+    }
+
+    public function enviarOld()
+    {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
-
         if($res['status']) $this->guardarRespuestaEnvio($res['data']);
         return $res;
     }

@@ -23,6 +23,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
@@ -32,10 +33,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $path = 'C:/Users/romel/Desktop/paquetes/0000421020231000004.zip';
-        $arfsis = new Arfsis();
-        $res = $arfsis->enviarPaquete($path);
-        // dd('ok', $res);
+        $tramas = SisTrama::orderBy('SIS_ID', 'desc')->get();
+
+        dd($tramas->toArray());
     }
 
     public function copiarWindows()
