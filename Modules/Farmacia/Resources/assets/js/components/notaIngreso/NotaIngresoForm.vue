@@ -35,23 +35,23 @@
                     </v-col>
                 </template>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
-                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
-                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
+                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
+                        :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenOrigen"
+                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
+                        :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
-                        :items="conceptos" :readonly="readonly" :loading="form.busy"
+                        :items="conceptos" :readonly="readonly" :loading="form.busy" :disabled="isNull(form.IdAlmacenDestino)"
                         :error-messages="form.errors.get('IdTipoConcepto')" @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
-                        :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
-                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdAlmacenOrigen')">
+                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
+                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
+                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
+                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -380,7 +380,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
+            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
         respHeaders() {
@@ -464,7 +464,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
         },
         clearCuenta() {
             this.form.IdCuenta = null;
@@ -484,7 +484,7 @@ export default {
             this.form.Detalles = [];
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.action = action;
             console.log(data, action);
             this.dialog = true;
@@ -551,7 +551,7 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
+                let { data } = await this.fetchCommon('CRUDNotaIngreso');
                 this.meta = data;
                 this.metaLoaded = true;
             } catch (error) {
@@ -675,7 +675,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NIF", value);
             }
             this.form.IdAlmacenDestino = value;
         },

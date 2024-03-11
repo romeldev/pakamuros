@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
+            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
@@ -27,10 +27,6 @@
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -99,7 +95,6 @@ export default {
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
-            idCuenta: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -151,7 +146,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListNotaIngreso');
+                let { data } = await this.fetchCommon('getListNotaSalida');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);

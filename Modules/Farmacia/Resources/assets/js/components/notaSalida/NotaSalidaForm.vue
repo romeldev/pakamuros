@@ -35,23 +35,25 @@
                     </v-col>
                 </template>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
-                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
-                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
+                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
+                        :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
+                        :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : 'error lighten-4'"
+                        :items="almacenes" :readonly="readonly" :loading="form.busy"
+                        :error-messages="form.errors.get('IdAlmacenOrigen')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
                         :items="conceptos" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdTipoConcepto')" @change="changeConcepto()">
+                        :disabled="isNull(form.IdAlmacenOrigen)" :error-messages="form.errors.get('IdTipoConcepto')"
+                        @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
-                        :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
-                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdAlmacenOrigen')">
+                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
+                        :disabled="isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenDestino"
+                        :items="meta['almacenesDestino']" :loading="form.busy" :readonly="readonly"
+                        :error-messages="form.errors.get('IdAlmacenDestino')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -62,32 +64,6 @@
                                 :items="meta['documentos']" :readonly="readonly" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoIdTipo')">
                             </v-autocomplete>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-autocomplete label="Tipo Documento Origen" hide-details="auto" dense outlined
-                                :disabled="disable.DocumentoOrigenId" v-model="form.DocumentoOrigenId"
-                                :items="meta['documentos']" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoOrigenId')">
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="12">
-                            <v-autocomplete label="Tipo compra" hide-details="auto" dense outlined
-                                :disabled="disable.IdTipoCompra" :readonly="readonly" v-model="form.IdTipoCompra"
-                                :items="tiposCompra" :loading="form.busy"
-                                :error-messages="form.errors.get('IdTipoCompra')">
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="3">
-                            <v-text-field label="Ruc Proveedor" hide-details="auto" dense outlined v-model="form.RUC"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('RUC')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="9">
-                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.ProveedorI"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('ProveedorI')">
-                            </v-text-field>
                         </v-col>
                         <v-col cols="12">
                             <v-textarea label="Observaciones" hide-details="auto" dense outlined rows="3"
@@ -105,111 +81,6 @@
                                 v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-text-field label="Fecha Recepción" hide-details="auto" dense outlined
-                                :disabled="disable.FechaRecepcion" :readonly="readonly" v-model="form.FechaRecepcion"
-                                :loading="form.busy" type="date" :error-messages="form.errors.get('FechaRecepcion')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
-                                :disabled="disable.DocumentoOrigenNumero" :readonly="readonly"
-                                v-model="form.DocumentoOrigenNumero" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoOrigenNumero')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-text-field label="Fecha Documento Origen" hide-details="auto" dense outlined
-                                :disabled="disable.FechaDocOrigen" :readonly="readonly" v-model="form.FechaDocOrigen"
-                                :loading="form.busy" type="date" :error-messages="form.errors.get('FechaDocOrigen')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-autocomplete label="TIPO PROCESO" hide-details="auto" dense outlined
-                                :disabled="disable.IdTipoProceso" :readonly="readonly" v-model="form.IdTipoProceso"
-                                :items="procesos" :loading="form.busy"
-                                :error-messages="form.errors.get('IdTipoProceso')">
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="6">
-                            <v-text-field label="N°PROCESO" hide-details="auto" dense outlined
-                                v-model="form.NumeroProceso" :disabled="disable.NumeroProceso" :readonly="readonly"
-                                :loading="form.busy" :error-messages="form.errors.get('NumeroProceso')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="12">
-                            <fieldset>
-                                <legend>
-                                    <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
-                                        @click="changeForaneo()" :readonly="readonly">
-                                        <v-icon>
-                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline' }}
-                                        </v-icon>
-                                        Paciente Foráneo
-                                    </v-btn>
-                                </legend>
-                                <v-row dense>
-
-                                    <template v-if="form.Foraneo">
-                                        <v-col cols="2">
-                                            <v-text-field label="Serie" hide-details="auto" dense outlined
-                                                v-model="form.Serie" :readonly="readonly" :loading="form.busy"
-                                                v-mask="'XXXX'" :error-messages="form.errors.get('Serie')"
-                                                :clearable="!readonly" @click:clear="clearComprobante()"
-                                                @keydown.enter="searchComprobante()">
-                                            </v-text-field>
-                                        </v-col>
-                                        <v-col cols="3">
-                                            <v-text-field label="Correlativo" hide-details="auto" dense outlined
-                                                v-model="form.Correlativo" :readonly="readonly" :loading="form.busy"
-                                                v-mask="'########'" :error-messages="form.errors.get('Correlativo')"
-                                                :clearable="!readonly" @click:clear="clearComprobante()"
-                                                @keydown.enter="searchComprobante()">
-                                            </v-text-field>
-                                        </v-col>
-                                        <v-col cols="7">
-                                            <v-text-field label="Razón Social" hide-details="auto" dense outlined
-                                                v-model="form.RazonSocial" :readonly="readonly" :loading="form.busy"
-                                                disabled :error-messages="form.errors.get('RazonSocial')">
-                                            </v-text-field>
-                                        </v-col>
-                                    </template>
-
-                                    <template v-else>
-                                        <v-col cols="3">
-                                            <AtencionField ref="atencionFieldRef" :clearable="!readonly"
-                                                disabledSearched v-model="form.IdCuenta" apiUrl="/farmacia/common"
-                                                @handleItem="handleAtencion" :readonly="readonly"
-                                                :disabled="disable.IdCuenta" :loading="form.busy"
-                                                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
-                                                :errorMessages="form.errors.get('IdCuenta')"
-                                                @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
-                                            </AtencionField>
-                                        </v-col>
-                                        <v-col cols="9">
-                                            <v-textarea hide-details="auto" dense readonly class="rm-inputline"
-                                                v-model="form.CuentaInfo" rows="1" :loading="form.busy"
-                                                background-color="yellow lighten-5"
-                                                :error-messages="form.errors.get('CuentaInfo')">
-                                            </v-textarea>
-                                        </v-col>
-                                        <v-col cols="3">
-                                            <v-text-field label="N° Archivo" hide-details="auto" dense outlined readonly
-                                                v-model="form.HC" :loading="form.busy" :disabled="disable.HC"
-                                                :error-messages="form.errors.get('HC')">
-                                            </v-text-field>
-                                        </v-col>
-                                        <v-col cols="9">
-                                            <v-text-field hide-details="auto" dense v-model="form.Paciente" readonly
-                                                class="rm-inputline" :loading="form.busy"
-                                                background-color="yellow lighten-5"
-                                                :error-messages="form.errors.get('Paciente')">
-                                            </v-text-field>
-                                        </v-col>
-                                    </template>
-                                </v-row>
-                            </fieldset>
                         </v-col>
                     </v-row>
                 </v-col>
@@ -309,10 +180,10 @@ export default {
         BuscarMedicamento
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE INGRESO FARMACIA",
+        title: "FORMULARIO NOTA DE SALIDA FARMACIA",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/nota/ingreso",
+        apiUrl: "/farmacia/nota/salida",
         IdTipoDocumentoNINGUNO: 22,
         meta: [],
         metaLoaded: false,
@@ -380,7 +251,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
+            idFarmNSFDefault: state => state.farmacia.maestras.IdFarmNSF,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
         respHeaders() {
@@ -409,13 +280,13 @@ export default {
             return headers;
         },
         conceptos() {
-            if (!this.form.IdAlmacenDestino) return [];
+            if (!this.form.IdAlmacenOrigen) return [];
             if (!this.meta['conceptos']) return [];
-            let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenDestino);
-            return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
+            let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenOrigen);
+            return this.meta['conceptos'].filter(x => x.TipoMov === 'S'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
-            ).map(x => ({ ...x, disabled: [4, 19].includes(x.value) }));
+            ).map(x => ({ ...x, disabled: false }));
         },
         concepto() {
             if (!this.form.IdTipoConcepto) return null;
@@ -464,7 +335,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNSFDefault;
         },
         clearCuenta() {
             this.form.IdCuenta = null;
@@ -484,7 +355,7 @@ export default {
             this.form.Detalles = [];
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNSFDefault;
             this.action = action;
             console.log(data, action);
             this.dialog = true;
@@ -551,7 +422,7 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
+                let { data } = await this.fetchCommon('CRUDNotaSalida');
                 this.meta = data;
                 this.metaLoaded = true;
             } catch (error) {
@@ -594,15 +465,16 @@ export default {
         },
         async getAlmacenesFiltrados(filter) {
             try {
+                console.log(filter);
                 this.form.busy = true;
                 this.meta['almacenesDestino'] = [];
-                this.form.IdAlmacenOrigen = null;
+                this.form.IdAlmacenDestino = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
                 this.meta['almacenesDestino'] = data;
                 if (data.length === 1) {
-                    this.form.IdAlmacenOrigen = data[0].value;
+                    this.form.IdAlmacenDestino = data[0].value;
                 }
             } catch (error) {
                 this.$toast2('error', error);
@@ -675,9 +547,9 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NSF", value);
             }
-            this.form.IdAlmacenDestino = value;
+            this.form.IdAlmacenOrigen = value;
         },
         changeForaneo() {
             this.form.Foraneo = !this.form.Foraneo;
@@ -769,9 +641,9 @@ export default {
         async getAlmacenesByConcept() {
             if (!this.concepto) return;
             if (this.isCentroSalud) {
-                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigenCS);
+                await this.getAlmacenesFiltrados(this.concepto.NsFiltroAlmacenDestinoCS);
             } else {
-                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigen);
+                await this.getAlmacenesFiltrados(this.concepto.NsFiltroAlmacenDestino);
             }
         },
 

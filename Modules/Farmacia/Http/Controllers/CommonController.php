@@ -131,7 +131,7 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    public function getCRUDNotaIngreso($request)
+    public function CRUDNotaIngreso($request)
     {
         $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
@@ -263,5 +263,29 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return \Modules\Farmacia\Http\Resources\MedicamentosSegunConceptoResource::collection($data)->additional([]);
+    }
+
+    public function getListNotaSalida()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDNotaSalida($request)
+    {
+        $params = Parametros::GetValues([282]);
+        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
     }
 }

@@ -23,7 +23,7 @@ class NotaIngresoResource extends JsonResource
             'RegistroSanitario'     => null,
             'FechaCreacion'         => $this->fechaCreacion->format('Y-m-d H:i'),
             'Estado'                => $this->estado->Estado,
-            'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'danger',
+            'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'error',
             'EstadoId'              => $this->idEstadoMovimiento,
             'TipoConcepto'          => $this->tipoConcepto->Concepto,
             'Total'                 => $this->Total,
