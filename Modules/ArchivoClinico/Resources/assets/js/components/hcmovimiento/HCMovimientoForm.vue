@@ -688,6 +688,7 @@
             params,
           });
           this.items = data.data;
+          //console.log('items::'+JSON.stringify(this.items));
           if (this.items.length == 0)this.$toast("info", 'Sin resultados');
           this.tab = 0;
         } catch (error) {
@@ -710,13 +711,13 @@
         const key = this.form.IdMotivo;
         switch (key) {
           case 1:
-            if (item.facturacionCuentaAtencion) { // SOLO SE FILTRA PAGO SI ES POR CE
-              if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
+            if (item.facturacionCuentaAtencion && item.forma_pago.GeneraPago==1 ) { // SOLO SE FILTRA PAGO SI ES POR CE
+              if (item.ordenServicio[0].IdEstadoFacturacion == 4)return true;
               else return false;
             }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)) {
               return true;
             }else{
-              return false;
+              return true;
             }
             break;
           case 7:
@@ -746,7 +747,7 @@
         if (item.forma_pago) {
           if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
             if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-            else if (item.facturacionCuentaAtencion.IdEstado != 4) message += ' Falta realizar pago';
+            else if (item.ordenServicio[0].IdEstadoFacturacion != 4) message += ' Falta realizar pago';
           }
         }
         

@@ -58400,25 +58400,26 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this6$form$ge3 = _context4.sent;
               data = _yield$_this6$form$ge3.data;
               _this6.items = data.data;
+              console.log('items::' + JSON.stringify(_this6.items));
               if (_this6.items.length == 0) _this6.$toast("info", 'Sin resultados');
               _this6.tab = 0;
-              _context4.next = 33;
+              _context4.next = 34;
               break;
-            case 30:
-              _context4.prev = 30;
+            case 31:
+              _context4.prev = 31;
               _context4.t0 = _context4["catch"](0);
               if (_context4.t0.response && _context4.t0.response.status != 422) {
                 _this6.$toast("error", _context4.t0.message);
               }
-            case 33:
-              _context4.prev = 33;
+            case 34:
+              _context4.prev = 34;
               _this6.loading = false;
-              return _context4.finish(33);
-            case 36:
+              return _context4.finish(34);
+            case 37:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 30, 33, 36]]);
+        }, _callee4, null, [[0, 31, 34, 37]]);
       }))();
     },
     handleInput: function handleInput(event, tipo) {
@@ -58447,9 +58448,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var key = this.form.IdMotivo;
       switch (key) {
         case 1:
-          if (item.facturacionCuentaAtencion) {
+          if (item.facturacionCuentaAtencion && item.forma_pago.GeneraPago == 1) {
             // SOLO SE FILTRA PAGO SI ES POR CE
-            if (item.facturacionCuentaAtencion.IdEstado == 4) return true;else return false;
+            if (item.ordenServicio[0].IdEstadoFacturacion == 4) return true;else return false;
           } else if (item.ultimoMovimiento == null || item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo) {
             return true;
           } else {
@@ -58481,7 +58482,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       if (item.forma_pago) {
         if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') {
           // SOLO SE FILTRA PAGO SI ES POR CE
-          if (!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';else if (item.facturacionCuentaAtencion.IdEstado != 4) message += ' Falta realizar pago';
+          if (!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';else if (item.ordenServicio[0].IdEstadoFacturacion != 4) message += ' Falta realizar pago';
         }
       }
       return message;
@@ -76117,10 +76118,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           case 8:
             return _context.abrupt("return");
           case 9:
-            /*if (action=='transfer') {
-                console.log('transferir!!');
-                
-            }*/
             _this4.$refs.AdmisionForm.open({
               action: action,
               item: item
@@ -175972,7 +175969,7 @@ var render = function render() {
           return _vm.clickCrud("transfer", item);
         }
       }
-    }, [_c("v-list-item-title", [_vm._v("\n                            Transferir\n                        ")])], 1) : _vm._e(), _vm._v(" "), item.IdCita == null && _vm.$can("AdmisionCE", "A") && item.Ocupado == "1" && item.IdEmpleado == _vm.$user().IdEmpleado ? _c("v-list-item", {
+    }, [_c("v-list-item-title", [_vm._v("\n                            Asignar Cita\n                        ")])], 1) : _vm._e(), _vm._v(" "), item.IdCita == null && _vm.$can("AdmisionCE", "A") && item.Ocupado == "1" && item.IdEmpleado == _vm.$user().IdEmpleado ? _c("v-list-item", {
       on: {
         click: function click($event) {
           return _vm.clickCrud("create", item, 1);

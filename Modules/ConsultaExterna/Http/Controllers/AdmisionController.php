@@ -26,7 +26,7 @@ class AdmisionController extends Controller
         try {
             $admision = (new Admision())->saveAdmision($request);
 
-            $cita = $admision->Cita->load('Atencion');
+            $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
 
@@ -64,7 +64,7 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion');
+            $cita = $admision->Cita->load('Atencion.Cuenta');
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
@@ -119,7 +119,7 @@ class AdmisionController extends Controller
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){
-       return DB::connection('sigh')->table('CuposTemp')
+        return DB::connection('sigh')->table('CuposTemp')
                                     ->where('IdProgramacion', $idProgramacion)
                                     ->where('Fecha',$fecha)
                                     ->where('HoraInicio',$horaInicio)

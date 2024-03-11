@@ -63,7 +63,7 @@
                         <v-list-item @click="clickCrud('transfer', item)"
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
                             <v-list-item-title>
-                                Transferir
+                                Asignar Cita
                             </v-list-item-title>
                         </v-list-item>
                         <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
@@ -276,16 +276,14 @@ export default {
         async clickCrud(action, item, ocupado) {
             // registro cupo y lanzo websocket  
             if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
+                
                 if(!await this.lanzarEvento(item,'abrir'))return
                 if (action=='transfer'){
                     await this.$refs.BuscarCita.open(this.programacion, item);
                     return
                 }
             }
-            /*if (action=='transfer') {
-                console.log('transferir!!');
-                
-            }*/
+
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },
 

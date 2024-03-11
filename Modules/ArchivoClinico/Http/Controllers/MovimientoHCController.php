@@ -81,8 +81,10 @@ class MovimientoHCController extends Controller
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
 
-        $data = Cita::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
+        $data = Cita::with(['atencion:IdAtencion,IdCuentaAtencion,IdFormaPago,idFuenteFinanciamiento',
                                     'servicio:IdServicio,Nombre',
+                                    'atencion.facturacionCuentasAtencion:IdCuentaAtencion',
+                                    'atencion.ordenesServicio:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
@@ -115,11 +117,11 @@ class MovimientoHCController extends Controller
                                             $q->whereTime('HoraInicio', '>=', '13:00:00');
                                         }
                                     })
-                                    ->with(['facturacionCuentaAtencion' => function ($query) {
+                                    /*->with(['atencion.facturacionCuentaAtencion' => function ($query) {
                                         $query->whereHas('atencion.formaPago', function ($subquery) {
                                             $subquery->where('GeneraPago', '1');
                                         });
-                                    },'facturacionCuentaAtencion.estadosCuenta'])
+                                    },'atencion.facturacionCuentaAtencion.estadosCuenta'])*/
                                     ->orderBy('Fecha')
                                     ->orderBy('HoraInicio')
                                     ->get();                          
