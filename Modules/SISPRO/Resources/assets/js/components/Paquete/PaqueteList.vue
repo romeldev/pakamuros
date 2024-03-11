@@ -106,13 +106,13 @@
 
                 <template v-slot:[`item.opciones`]="{ item }" >
                     <v-btn-toggle dense>
-                        <!-- <v-btn @click="enviar(item)" small
+                        <v-btn @click="enviar(item)" small
                             title="Enviar"
                             :loading="sending==item.IdPaquete"
                             :disabled="item.Estado.IdEstado!=0"
                         >
                             <v-icon small class="te">mdi-send</v-icon>
-                        </v-btn> -->
+                        </v-btn>
                         <v-btn @click="eliminar(item)" small
                             title="Eliminar"
                             :loading="deleting==item.IdPaquete"

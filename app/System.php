@@ -22,6 +22,8 @@ class System extends Model
             'IdEstablecimiento' => $estab? $estab->IdEstablecimiento: null,
             'CodigoEstablecimiento' => $estab? $estab->Codigo: null,
             'AtencionCeFechaExacta' => Parametro::findKey('CE_ATENCION.FECHA_EXACTA'),
+
+            'ARFSIS_ACTIVO' => param('ARFSIS.ACTIVO'),
         ];
     }
 }
