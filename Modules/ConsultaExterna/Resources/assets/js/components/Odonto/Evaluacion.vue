@@ -17,6 +17,9 @@
                             </v-col>
                             <v-spacer/>
                             <v-col cols="auto">
+                                <v-btn color="error" rounded small @click="openGlosario()" outlined> <v-icon>mdi-file-document</v-icon>GLOSARIO</v-btn>
+                            </v-col>
+                            <v-col cols="auto">
                                 <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon> HISTORIAL</v-btn>
                             </v-col>
                         </v-row>
@@ -307,6 +310,9 @@ export default {
 
         openHistorial() {
             this.$refs.historialRef.open(this.atencion.IdPaciente);
+        },
+        openGlosario() {
+            window.open('/storage/docs/NORMA_TECNICA_PARA_SALUD_ODONTOGRAMA.pdf', '_blank');
         },
     }
 }
