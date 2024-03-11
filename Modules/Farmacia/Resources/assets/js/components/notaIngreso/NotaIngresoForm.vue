@@ -144,9 +144,7 @@
                                     <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
-                                            {{
-        form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline'
-    }}
+                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -305,7 +303,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscarMedicamento from './BuscarMedicamento.vue'
+import BuscarMedicamento from '../BuscarMedicamento.vue'
 export default {
     components: {
         BuscarMedicamento

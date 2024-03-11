@@ -302,11 +302,17 @@ class Paquete extends ModelSISPRO {
         // ]);
 
         $paquetePath = storage_path('app/paquetes');
+        $paquetePathRespaldo = storage_path('app/paquetes_respaldo');
 
         //ver si la carpeta no existe y crearla
         if(!file_exists($paquetePath)){
             mkdir($paquetePath);
         }
+
+        if(!file_exists($paquetePathRespaldo)){
+            mkdir($paquetePathRespaldo);
+        }
+
 
         if(!file_exists($paquetePath.'/tmp')){
             mkdir($paquetePath.'/tmp');
@@ -326,7 +332,13 @@ class Paquete extends ModelSISPRO {
 
         $password = param('SOASIS.PASSWORD_ZIP');
         $output = $this->filepath;
+
+        $outputRespaldo = $this->filepathRespaldo;
+
         $res = zipped($tmpFolder, $output, $password);
+        
+        $res = zipped($tmpFolder, $outputRespaldo, $password);
+
         $this->eliminarCarpeta($tmpFolder);
         // dd($output, $res, $tmpFolder);
 
@@ -395,6 +407,12 @@ class Paquete extends ModelSISPRO {
     {
         return storage_path("app/paquetes/{$this->Nombre}");
     }
+
+    public function getFilepathRespaldoAttribute()
+    {
+        return storage_path("app/paquetes_respaldo/{$this->Nombre}");
+    }
+
 
     public function getContentsAttribute()
     {
