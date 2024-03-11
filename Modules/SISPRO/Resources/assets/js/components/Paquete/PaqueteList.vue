@@ -106,13 +106,14 @@
 
                 <template v-slot:[`item.opciones`]="{ item }" >
                     <v-btn-toggle dense>
-                        <!-- <v-btn @click="enviar(item)" small
+                        <v-btn @click="enviar(item)" small
                             title="Enviar"
                             :loading="sending==item.IdPaquete"
                             :disabled="item.Estado.IdEstado!=0"
+                            v-if="ArfsisActivo"
                         >
                             <v-icon small class="te">mdi-send</v-icon>
-                        </v-btn> -->
+                        </v-btn>
                         <v-btn @click="eliminar(item)" small
                             title="Eliminar"
                             :loading="deleting==item.IdPaquete"
@@ -154,7 +155,9 @@
 </template>
 
 <script>
+import { mapGetters, mapState } from 'vuex'
 import InfoPaquete from './InfoPaquete.vue'
+
 export default {
 
     components: {
@@ -247,7 +250,11 @@ export default {
 
 
             return items
-        }
+        },
+
+        ...mapState({
+            ArfsisActivo: state => state.system.config?.ArfsisActivo || false,
+        })
     },
 
     mounted() {
