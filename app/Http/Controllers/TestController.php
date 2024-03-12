@@ -3,6 +3,7 @@ namespace App\Http\Controllers;
 
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
+use App\Services\Arfsis;
 use App\Services\ConsultaSis;
 use App\Services\PkCenter;
 use App\Services\Reniec;
@@ -22,6 +23,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 
@@ -31,7 +33,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('System: update N° 3');
+        $tramas = SisTrama::orderBy('SIS_ID', 'desc')->get();
+
+        dd($tramas->toArray());
     }
 
     public function copiarWindows()

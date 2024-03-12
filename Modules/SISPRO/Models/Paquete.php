@@ -2,19 +2,14 @@
 
 namespace Modules\SISPRO\Models;
 
-use App\Events\GenericEvent;
 use App\Models\ModelSISPRO;
+use App\Services\Arfsis;
 use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7\Request as GuzzleRequest;
-use Modules\SISPRO\Http\Resources\ResumenResource;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
-
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -77,6 +72,10 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta' => 'array',
     ];
 
+    public function sisTrama()
+    {
+        return $this->hasOne(SisTrama::class, 'SIS_NOMBRE_PAQUETE', 'Nombre')->withDefault();
+    }
 
     public function getAnioMesAttribute()
     {
@@ -303,11 +302,17 @@ class Paquete extends ModelSISPRO {
         // ]);
 
         $paquetePath = storage_path('app/paquetes');
+        $paquetePathRespaldo = storage_path('app/paquetes_respaldo');
 
         //ver si la carpeta no existe y crearla
         if(!file_exists($paquetePath)){
             mkdir($paquetePath);
         }
+
+        if(!file_exists($paquetePathRespaldo)){
+            mkdir($paquetePathRespaldo);
+        }
+
 
         if(!file_exists($paquetePath.'/tmp')){
             mkdir($paquetePath.'/tmp');
@@ -326,10 +331,14 @@ class Paquete extends ModelSISPRO {
         ], $paquetePath);
 
         $password = param('SOASIS.PASSWORD_ZIP');
+
         $output = $this->filepath;
         $res = zipped($tmpFolder, $output, $password);
+        
+        $outputRespaldo = $this->filepathRespaldo;
+        $res = zipped($tmpFolder, $outputRespaldo, $password);
+
         $this->eliminarCarpeta($tmpFolder);
-        // dd($output, $res, $tmpFolder);
 
         $res = (array) $res;
         $succes = $res['success']?? false;
@@ -397,6 +406,12 @@ class Paquete extends ModelSISPRO {
         return storage_path("app/paquetes/{$this->Nombre}");
     }
 
+    public function getFilepathRespaldoAttribute()
+    {
+        return storage_path("app/paquetes_respaldo/{$this->Nombre}");
+    }
+
+
     public function getContentsAttribute()
     {
         $packPath = storage_path("app/paquetes/{$this->Nombre}");
@@ -406,9 +421,25 @@ class Paquete extends ModelSISPRO {
 
     public function enviar()
     {
+        $arfsis = new Arfsis();
+        $res = $arfsis->enviarPaquete($this->filepath);
+
+        if($res['success']) {
+            $this->RespuestaEnvio = $res['data'];
+            $this->IdEstado = EstadoPaquete::ENVIADO;
+            $this->FechaEnvio = now();
+            $this->save();
+
+            $this->Fuas()->update(['IdEstado' => EstadoFua::ENVIADO]);
+        }
+
+        return $res;
+    }
+
+    public function enviarOld()
+    {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
-
         if($res['status']) $this->guardarRespuestaEnvio($res['data']);
         return $res;
     }

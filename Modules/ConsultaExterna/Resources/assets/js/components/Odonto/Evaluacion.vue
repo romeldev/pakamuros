@@ -15,9 +15,14 @@
                                     :label="estado ? 'BUEN ESTADO' : 'MAL ESTADO'" v-model="estado" hide-details="auto">
                                 </v-checkbox>
                             </v-col>
-                            <v-spacer/>
+                            <v-spacer />
                             <v-col cols="auto">
-                                <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon> HISTORIAL</v-btn>
+                                <v-btn color="error" rounded small @click="openGlosario()" outlined>
+                                    <v-icon>mdi-file-document</v-icon>GLOSARIO</v-btn>
+                            </v-col>
+                            <v-col cols="auto">
+                                <v-btn rounded small @click="openHistorial()"> <v-icon>mdi-history</v-icon>
+                                    HISTORIAL</v-btn>
                             </v-col>
                         </v-row>
                     </v-col>
@@ -114,7 +119,7 @@
             <v-spacer></v-spacer>
             <v-btn color="primary" @click="onSave()" :disabled="!dataChanged || readonly">GUARDAR</v-btn>
         </v-card-actions>
-        <Historial ref="historialRef"/>
+        <Historial ref="historialRef" :readonly="readonlyHistorial" @handleItem="handleEvaluacion" />
     </v-card>
 </template>
 
@@ -193,6 +198,9 @@ export default {
             if (this.isNull(condicion)) return false;
             return condicion.tiene_estado;
         },
+        readonlyHistorial() {
+            return this.readonly || this.isNotNull(this.form.id);
+        }
     },
 
     watch: {
@@ -201,30 +209,7 @@ export default {
             deep: true,
             handler(value) {
                 if (value) {
-                    let dientesIni = value.DientesIni || [];
-                    dientesIni = processDientesRaw(dientesIni);
-                    this.formData = {
-                        id: value.id || null,
-                        CuentaId: this.atencion.IdCuenta,
-                        Cariados: value.Cariados || 0,
-                        Obturados: value.Obturados || 0,
-                        Perdidos: value.Perdidos || 0,
-                        Extraer: value.Extraer || 0,
-                        CPOD_CEOD: value.CPOD_CEOD || 0,
-                        OclusionId: value.OclusionId || null,
-                        ExpCariesId: value.ExpCariesId || null,
-                        ConsAzucarId: value.ConsAzucarId || null,
-                        EstadoHigieneId: value.EstadoHigieneId || null,
-                        NivelRiesgoId: value.NivelRiesgoId || null,
-                        IndicePB: value.IndicePB,
-                        IndicePC: value.IndicePC,
-                        ihoS: value.ihoS,
-                        IndiceHigieneOralSimple: value.IndiceHigieneOralSimple || [],
-                        DientesIni: dientesIni,
-                        Observaciones: value.Observaciones || null,
-                    }
-                    this.DientesIni = dientesIni;
-                    this.form.fill(JSON.parse(JSON.stringify(this.formData)))
+                    this.loadEvaluacion(value);
                 }
             }
         },
@@ -308,6 +293,40 @@ export default {
         openHistorial() {
             this.$refs.historialRef.open(this.atencion.IdPaciente);
         },
+        openGlosario() {
+            window.open('/storage/docs/NORMA_TECNICA_PARA_SALUD_ODONTOGRAMA.pdf', '_blank');
+        },
+        handleEvaluacion(value) {
+            //remove id
+            delete value.id;
+            this.loadEvaluacion(value);
+        },
+        loadEvaluacion(value) {
+            let dientesIni = value.DientesIni || [];
+            dientesIni = processDientesRaw(dientesIni);
+            this.formData = {
+                id: value.id || null,
+                CuentaId: this.atencion.IdCuenta,
+                Cariados: value.Cariados || 0,
+                Obturados: value.Obturados || 0,
+                Perdidos: value.Perdidos || 0,
+                Extraer: value.Extraer || 0,
+                CPOD_CEOD: value.CPOD_CEOD || 0,
+                OclusionId: value.OclusionId || null,
+                ExpCariesId: value.ExpCariesId || null,
+                ConsAzucarId: value.ConsAzucarId || null,
+                EstadoHigieneId: value.EstadoHigieneId || null,
+                NivelRiesgoId: value.NivelRiesgoId || null,
+                IndicePB: value.IndicePB,
+                IndicePC: value.IndicePC,
+                ihoS: value.ihoS,
+                IndiceHigieneOralSimple: value.IndiceHigieneOralSimple || [],
+                DientesIni: dientesIni,
+                Observaciones: value.Observaciones || null,
+            }
+            this.DientesIni = dientesIni;
+            this.form.fill(JSON.parse(JSON.stringify(this.formData)))
+        }
     }
 }
 </script>
