@@ -10,10 +10,44 @@
 
             <v-spacer></v-spacer>
 
+            
+
+
             <v-btn color="info" @click="openFua()" v-if="atencion.IdFua" rounded small>
                 <v-icon left>mdi-grid</v-icon>
                 FUA
             </v-btn>
+
+            <v-menu offset-y v-if="atencion.IdFua">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn icon small
+                        v-bind="attrs"
+                        v-on="on"
+                        :loading="synchronizingFua"
+                        title="Sincronizar FUA"
+                    >
+                        <v-icon>mdi-update</v-icon>
+                    </v-btn>
+                </template>
+                <v-list dense class="py-0">
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
+                        <v-list-item-title>
+                            Diágnosticos
+                        </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
+                        <v-list-item-title>
+                            Farmacia
+                        </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
+                        <v-list-item-title>
+                            Procedimientos
+                        </v-list-item-title>
+                    </v-list-item>
+                </v-list>
+            </v-menu>
+
         </v-card-title>
         <v-card-text>
             <v-row>
@@ -133,7 +167,9 @@ export default {
 
             printing: false,
 
-            openLevel: []
+            openLevel: [],
+
+            synchronizingFua: false,
         }
     },
 
@@ -311,6 +347,46 @@ export default {
     },
 
     methods: {
+        async onSyncFua(IdFua, Context) {
+            try {
+                this.synchronizingFua = true
+                const params = { Context }
+                const {data} = await this.form.get(`/sis/fuas/${IdFua}/sync`, {params})
+
+
+                if(Context=='farmacia'){
+                    if(data.success) {
+                        this.$toast('success', 'Medicamentos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar medicamentos')
+                    }
+                }
+
+                if(Context=='procedimientos'){
+                    if(data.success) {
+                        this.$toast('success', 'Procedimientos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar procedimientos')
+                    }
+                }
+
+                if(Context=='diagnosticos'){
+                    if(data.success) {
+                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar diagnósticos')
+                    }
+                }
+
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+                this.synchronizingFua = false
+            }
+        },
+
         openFua() {
             window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
         },

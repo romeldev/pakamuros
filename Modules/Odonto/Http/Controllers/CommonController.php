@@ -34,7 +34,9 @@ class CommonController extends Controller
         $data = Evaluacion::query()
             ->whereHas('atencion', function ($query) use ($request) {
                 $query->where('IdPaciente', $request->IdPaciente);
-            })->get();
+            })
+            ->orderBy('created_at', 'desc')
+            ->get();
         return response()->json(EvaluacionResource::collection($data));
     }
     // private function historico($request)
