@@ -331,6 +331,7 @@ export default {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            console.log(item)
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -339,6 +340,10 @@ export default {
                 Precio: item.Precio,
                 Cantidad: 0,
                 Total: 0,
+                Lote: item.Lote,
+                FechaVencimiento: item.FechaVencimiento,
+                RegistroSanitario: item.RegistroSanitario,
+                SaldoFarm: item.Saldo,
             });
         },
         async submit() {
@@ -388,7 +393,6 @@ export default {
         },
         async getAlmacenesFiltrados(filter) {
             try {
-                console.log(filter);
                 this.form.busy = true;
                 this.meta['almacenesDestino'] = [];
                 this.form.IdAlmacenDestino = null;
