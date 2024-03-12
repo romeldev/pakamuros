@@ -6,6 +6,7 @@ use App\Classes\MPDFClass;
 use App\Helpers\AtencionesHelper;
 use App\Models\Auditoria;
 use App\Models\Paciente;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Routing\Controller;
 use Illuminate\Http\Request;
 use Carbon\Carbon;
@@ -33,7 +34,7 @@ class ConsumoCuenta  extends Controller
         })->first();
         $apellidos_nombres = needle($paciente)->fullName ?? $request->paciente;
         /**procesamiento de datos */
-        $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres);
+        $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres, $tiposFinan);
         $datos = $this->datos($date, $id_atencion, $tiposFinan);
         //dd($datos);
         $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
@@ -65,7 +66,7 @@ class ConsumoCuenta  extends Controller
      * @param string $cuentas
      * @return Object
      */
-    private function cabeceraReporte(string $date, string $cuentas, $apellidos_nombres)
+    private function cabeceraReporte(string $date, string $cuentas, $apellidos_nombres, string $tiposfinanciamiento)
     {
         // Definicion de datos que se devolveran
         $cabecera = array(
@@ -80,6 +81,8 @@ class ConsumoCuenta  extends Controller
 
         //Paciente
         $cabecera['paciente'] = $apellidos_nombres;
+        $cabecera['tiposFinancimiento'] = FuenteFinanciamiento::whereIn('IdFuenteFinanciamiento', explode(",", $tiposfinanciamiento))
+            ->get()->pluck('Descripcion')->implode(", ");
 
         // Mes de analisis
         setlocale(LC_ALL, "es_ES");
@@ -252,7 +255,7 @@ class ConsumoCuenta  extends Controller
     private function tipoFinanciamientoPorCuenta(string $nroCuentas)
     {
         $nroCuenta = explode(",", $nroCuentas);
-        $fuentes = \App\SIGH\Models\Maestra\FuenteFinanciamiento::whereIn('IdFuenteFinanciamiento', function ($query) use ($nroCuenta) {
+        $fuentes = FuenteFinanciamiento::whereIn('IdFuenteFinanciamiento', function ($query) use ($nroCuenta) {
             $query->select('IdTipoSeguro')
                 ->from('SISJAEN.dbo.OrdenesLaboratorio')
                 ->whereIn('id_atencion', $nroCuenta);
