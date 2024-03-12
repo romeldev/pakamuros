@@ -19,20 +19,28 @@ class ConsumoCuenta  extends Controller
     {
         $id_atencion       = $request->cuentas ?? '0';
         $date = (new Carbon($request->mes . "-01"))->format('d-m-Y');
+        $tiposFinan = $request->tiposfinanciamiento;
+        if (!isset($tiposFinan)) {
+            $raw_tf = $this->tipoFinanciamientoPorCuenta($id_atencion);
+            $list = [];
+            foreach ($raw_tf as $tf) {
+                $list[] = $tf['value'];
+            }
+            $tiposFinan = implode(",", $list);
+        }
         $paciente = Paciente::whereHas('atenciones', function ($query) use ($id_atencion) {
             $query->whereIn('IdCuentaAtencion',  explode(',', $id_atencion));
         })->first();
         $apellidos_nombres = needle($paciente)->fullName ?? $request->paciente;
         /**procesamiento de datos */
         $cabecera = $this->cabeceraReporte($date, $id_atencion,  $apellidos_nombres);
-        $datos = $this->datos($date, $id_atencion);
+        $datos = $this->datos($date, $id_atencion, $tiposFinan);
         //dd($datos);
         $pdf = new MPDFClass(["margin_top" => 17, "format" => "A4", "title" => "Reporte de consumo mensual por paciente", "orientation" => "landscape"]);
         $pdf->loadHeaderView('laboratorio::reports.pdf.header_landscape');
         $pdf->loadView('laboratorio::reports.pdf.consumo_cuenta_mensual', compact('cabecera', 'datos'));
         Auditoria::Registrar(Auth::user()->IdEmpleado, 'OrdenesLaboratorio', 'Genero_Consolidado_Paciente', '', json_encode($request->all()));
         return $pdf->stream();
-
     }
 
     /**
@@ -41,9 +49,9 @@ class ConsumoCuenta  extends Controller
      * @param string $cuentas
      * @return array
      */
-    private function datos(string $date, string $cuentas)
+    private function datos(string $date, string $cuentas, string $tiposfinanciamiento)
     {
-        $respuestas = DB::select("SET NOCOUNT ON;EXEC hgj_consolidado_mensual_cuenta ?, ?", ["$cuentas", "$date"]);
+        $respuestas = DB::select("SET NOCOUNT ON;EXEC hgj_consolidado_mensual_cuenta ?, ?, ?", ["$cuentas", "$date", "$tiposfinanciamiento"]);
         $respuestas = collect($respuestas);
         return $respuestas;
     }
@@ -109,11 +117,20 @@ class ConsumoCuenta  extends Controller
         $tipo       = $request->tipo;
         $cuentas    = $request->cuentas;
         $mes        = $request->mes;
+        $tiposFinan = $request->tiposfinanciamiento;
+        if (!isset($tiposFinan)) {
+            $raw_tf = $this->tipoFinanciamientoPorCuenta($cuentas);
+            $list = [];
+            foreach ($raw_tf as $tf) {
+                $list[] = $tf['value'];
+            }
+            $tiposFinan = implode(",", $list);
+        }
 
         if ($request->tipo === 'mensual') {
             // Capturar datos de cabecera y detalle (datos)
             $cabecera = $this->cabeceraReporte($mes, $cuentas, "");
-            $datos = $this->datos($mes, $cuentas);
+            $datos = $this->datos($mes, $cuentas, $tiposFinan);
             $this->construir_pdf($cabecera, $datos);
         }
     }
@@ -150,6 +167,7 @@ class ConsumoCuenta  extends Controller
             $respuesta["nroCuentaRelacionada"]  = [];
             //$respuesta["nroCuentaRelacionada"]  = $this->getNumeroCuentaRelacionada($nroCuenta);;
             $respuesta["lista_atenciones"]      = $this->getListaAtenciones($nroCuenta);
+            $respuesta["tiposFinanciamientos"]  = $this->tipoFinanciamientoPorCuenta($nroCuenta);
             $respuesta                          = collect($respuesta);
             return ['status' => 200, 'message' => 'OK', 'result' => $respuesta];
         }
@@ -218,10 +236,33 @@ class ConsumoCuenta  extends Controller
         $idPaciente = $request->parametro;
         $atenciones = DB::select("exec HGJ_SP_ATENCIONES_LABORATORIO_PORIDPACIENTE ?", [$idPaciente]);
 
-        if (count($atenciones)>0) {
+        if (count($atenciones) > 0) {
             return ['status' => 200, 'message' => 'OK', 'atenciones' => $atenciones];
         } else {
             return ['status' => 200, 'message' => 'No se encuentran atenciones registrado', 'atenciones' => $atenciones];
         }
+    }
+
+    /**
+     * Devuelve relacion de tipos de financiamiento usados por numero de cuenta
+     * @access private
+     * @param string $cuentas
+     * @return array
+     */
+    private function tipoFinanciamientoPorCuenta(string $nroCuentas)
+    {
+        $nroCuenta = explode(",", $nroCuentas);
+        $fuentes = \App\SIGH\Models\Maestra\FuenteFinanciamiento::whereIn('IdFuenteFinanciamiento', function ($query) use ($nroCuenta) {
+            $query->select('IdTipoSeguro')
+                ->from('SISJAEN.dbo.OrdenesLaboratorio')
+                ->whereIn('id_atencion', $nroCuenta);
+        })->get();
+        $process = $fuentes->transform(function ($item) {
+            return [
+                'value' => $item->IdFuenteFinanciamiento,
+                'text'  => $item->Descripcion
+            ];
+        });
+        return $process;
     }
 }
