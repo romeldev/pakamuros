@@ -288,8 +288,6 @@ class CommonController extends Controller
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-
-
         return \Modules\Farmacia\Http\Resources\MedicamentosNsFarmResource::collection($data);
     }
 

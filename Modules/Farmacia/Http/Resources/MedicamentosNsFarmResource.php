@@ -27,7 +27,7 @@ class MedicamentosNsFarmResource extends JsonResource
             'IdTipoSalidaBienInsumo' => (int)$this->idTipoSalidaBienInsumo,
             'TipoSalida' => $this->TipoSalida->tipo,
             'Lote' => $this->Lote,
-            'FechaVencimiento' => $this->FechaVencimiento->format('d-m-Y'),
+            'FechaVencimiento' => $this->FechaVencimiento->format('Y-m-d'),
             'Cantidad' => (float)$this->Cantidad,
             'IdAlmacen' => (int)$this->idAlmacen,
             'Saldo' => (float)$this->Cantidad,
