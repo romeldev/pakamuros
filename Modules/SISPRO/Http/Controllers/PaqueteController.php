@@ -16,7 +16,7 @@ class PaqueteController extends Controller
     public function index(Request $request)
     {
         $data = Paquete::query()
-            ->with(['Resumen', 'EstadoEnvio'])
+            ->with(['Resumen', 'EstadoEnvio', 'SisTrama'])
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
@@ -114,7 +114,8 @@ class PaqueteController extends Controller
 
     public function downloadZip(Paquete $paquete)
     {
-        $filepath = $paquete->Filepath;
+        // $filepath = $paquete->Filepath;
+        $filepath = $paquete->FilepathRespaldo;
 
         $archivo = file_get_contents($filepath);
 
