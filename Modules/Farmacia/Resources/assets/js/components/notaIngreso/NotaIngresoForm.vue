@@ -219,7 +219,7 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiN="form.TipoPrecioNiN" />
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -303,7 +303,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscarMedicamento from '../BuscarMedicamento.vue'
+import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
     components: {
         BuscarMedicamento
@@ -351,7 +351,7 @@ export default {
             Detalles: [],
             IdMotivoAnulacion: null,
             // PRODUCTOS
-            TipoPrecioNiN: null,
+            TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
         }),
@@ -752,7 +752,7 @@ export default {
             }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
-            this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
+            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
             if (item.value == 3) {
                 //Donaciones
                 this.form.EsUnaDonacionOestrategico = 4;

@@ -77,7 +77,7 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'" :disabled="disable.DocumentoNumero"
+                                v-mask="'################'"
                                 v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
@@ -90,7 +90,7 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiN="form.TipoPrecioNiN" />
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" :idAlmacen="form.IdAlmacenOrigen"/>
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -174,7 +174,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscarMedicamento from '../BuscarMedicamento.vue'
+import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
     components: {
         BuscarMedicamento
@@ -197,32 +197,13 @@ export default {
             //
             IdTipoConcepto: null,
             DocumentoIdTipo: null,
-            DocumentoOrigenId: null,
-            IdTipoCompra: null,
             Observaciones: null,
             //
             DocumentoNumero: null,
-            DocumentoOrigenNumero: null,
-            IdTipoProceso: null,
-            FechaRecepcion: Moment().format('YYYY-MM-DD'),
-            FechaDocOrigen: null,
-            NumeroProceso: null,
-            //RUC
-            IdComprobantePago: null,
-            RUC: null,
-            Proveedor: null,
-            Foraneo: false,
-            Serie: null,
-            Correlativo: null,
-            RazonSocial: null,
-            IdCuenta: null,
-            CuentaInfo: null,
-            HC: null,
-            Paciente: null,
             Detalles: [],
             IdMotivoAnulacion: null,
             // PRODUCTOS
-            TipoPrecioNiN: null,
+            TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
         }),
@@ -231,19 +212,8 @@ export default {
             IdAlmacenDestino: false,
             IdTipoConcepto: false,
             DocumentoIdTipo: true,
-            DocumentoOrigenId: true,
             DocumentoNumero: true,
-            FechaRecepcion: true,
-            DocumentoOrigenNumero: true,
-            FechaDocOrigen: true,
             Observaciones: false,
-            IdTipoProceso: true,
-            IdTipoCompra: true,
-            NumeroProceso: true,
-            RUC: true,
-            Foraneo: true,
-            HC: true,
-            IdCuenta: true,
             Detalles: false,
             DetallesCant: false,
             DetallesHeaderAdd: false,
@@ -292,16 +262,6 @@ export default {
             if (!this.form.IdTipoConcepto) return null;
             return this.conceptos.find(x => x.value === this.form.IdTipoConcepto);
         },
-        tiposCompra() {
-            if (!this.concepto) return [];
-            if (this.concepto.NiEsCompra) return this.meta['tiposCompra'].filter(x => x.value != 1);
-            return this.meta['tiposCompra'] || [];
-        },
-        procesos() {
-            if (!this.concepto) return [];
-            if (this.concepto.NiEsCompra) return this.meta['procesos'].filter(x => x.value != 1);
-            return this.meta['procesos'] || [];
-        },
         readonly() {
             return this.action === 'read' || this.action === 'delete';
         },
@@ -321,7 +281,7 @@ export default {
             return this.disableDetails ? null : 'blue lighten-5';
         },
         showFarmBtn() {
-            return this.isCreate && this.form.IdAlmacenDestino && this.form.IdTipoConcepto && !(!this.isNull(this.form.CuentaInfo) || !this.isNull(this.form.IdComprobantePago))
+            return this.isCreate && this.form.IdAlmacenOrigen && this.form.IdTipoConcepto
         }
     },
     created() {
@@ -331,33 +291,20 @@ export default {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        closeForm() {
+            this.clearForm();
+            this.dialog = false;
+            this.tab = 'tab-1';
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenDestino = this.idFarmNSFDefault;
-        },
-        clearCuenta() {
-            this.form.IdCuenta = null;
-            this.form.CuentaInfo = null;
-            this.form.HC = null;
-            this.form.Paciente = null;
-            this.form.Detalles = [];
-            this.$refs.atencionFieldRef.clear();
-            this.disable.HC = false;
-        },
-        clearComprobante() {
-            this.form.IdComprobantePago = null;
-            this.form.Serie = null;
-            this.form.Correlativo = null;
-            this.form.RazonSocial = null;
-            this.clearCuenta();
-            this.form.Detalles = [];
+            this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmNSFDefault;
+            this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             this.action = action;
-            console.log(data, action);
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
@@ -393,11 +340,6 @@ export default {
                 Cantidad: 0,
                 Total: 0,
             });
-        },
-        closeForm() {
-            this.clearForm();
-            this.dialog = false;
-            this.tab = 'tab-1';
         },
         async submit() {
             try {
@@ -444,25 +386,6 @@ export default {
                 this.form.busy = false;
             }
         },
-        async searchComprobante() {
-            try {
-                this.form.busy = true;
-                let params = { service: 'findMovVentaPorComprobante' }
-                params.params = { Serie: this.form.Serie };
-                params.params.Correlativo = this.form.Correlativo;
-                let { data } = await this.fetchCommon(params);
-                if (data.length > 0) {
-                    this.form.RazonSocial = data[0].RazonSocial;
-                    this.form.IdComprobantePago = data[0].IdComprobantePago;
-                    this.form.IdCuenta = data[0].IdCuenta;
-                    this.handleVentasWithDetails(data);
-                }
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
-            }
-        },
         async getAlmacenesFiltrados(filter) {
             try {
                 console.log(filter);
@@ -493,26 +416,6 @@ export default {
                 this.$toast2('error', error);
             } finally {
                 this.form.busy = false;
-            }
-        },
-        async searchCuenta() {
-            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
-            await this.$refs.atencionFieldRef.search()
-        },
-        async handleAtencion(item) {
-            if (item.IdEstadoCuenta != 1) {
-                this.$toast2('warning', 'La cuenta no se encuentra ABIERTA');
-                this.form.IdCuenta = null;
-                return;
-            }
-            this.form.IdCuenta = item.IdCuenta;
-            this.form.CuentaInfo = item.CuentaInfo;
-            this.form.HC = item.Paciente.NroHistoriaClinica;
-            this.form.Paciente = item.Paciente.ApellidosNombres;
-            this.disable.HC = true;
-            if (this.form.IdTipoConcepto == 21) {
-                //DEVOLUCION PACIENTE
-                await this.findMovVentaDetallesPorCuenta();
             }
         },
         handleVentasWithDetails(ventas) {
@@ -551,29 +454,10 @@ export default {
             }
             this.form.IdAlmacenOrigen = value;
         },
-        changeForaneo() {
-            this.form.Foraneo = !this.form.Foraneo;
-            this.form.RUC = null;
-            this.form.Proveedor = null;
-        },
         clearByConcepto() {
             this.form.DocumentoIdTipo = null;
-            this.form.DocumentoOrigenId = null;
-            this.form.IdTipoCompra = null;
             this.form.Observaciones = null;
             this.form.DocumentoNumero = null;
-            this.form.FechaRecepcion = Moment().format('YYYY-MM-DD');
-            this.form.DocumentoOrigenNumero = null;
-            this.form.FechaDocOrigen = null;
-            this.form.IdTipoProceso = null;
-            this.form.NumeroProceso = null;
-            this.form.RUC = null;
-            this.form.Proveedor = null;
-            this.form.Foraneo = false;
-            this.form.IdCuenta = null;
-            this.form.CuentaInfo = null;
-            this.form.HC = null;
-            this.form.Paciente = null;
             this.form.Detalles = [];
         },
         async changeConcepto() {
@@ -583,59 +467,14 @@ export default {
             let item = this.concepto;
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
-            this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
-
-            /**NINGUN DOCUMENTO */
-            let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
-            let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
-            this.disable.DocumentoNumero = docNinguno;
-            this.disable.FechaRecepcion = docNinguno;
-            this.disable.DocumentoOrigenNumero = docONinguno;
-            this.disable.FechaDocOrigen = docONinguno;
-
-            /**ES COMPRA */
-            let NiEsCompra = this.concepto?.NiEsCompra;
-            if (NiEsCompra) {
-                let notConcept01 = item.ConceptoCodigo != '01';
-                this.disable.IdTipoProceso = notConcept01;
-                this.disable.IdTipoCompra = notConcept01;
-                this.disable.NumeroProceso = notConcept01;
-                this.disable.RUC = false;
-            } else {
-                this.disable.IdTipoProceso = true;
-                this.disable.IdTipoCompra = true;
-                this.disable.NumeroProceso = true;
-                this.disable.RUC = true;
-                this.form.IdTipoCompra = 1;
-                this.form.IdTipoProceso = 1;
-            }
-
-            /**ES DEVOLUCION PACIENTE*/
-            this.form.Foraneo = false;
-            this.disable.Foraneo = true;
-            let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
-            this.disable.Foraneo = !NiEsDevolucionPaciente;
-            this.disable.HC = !NiEsDevolucionPaciente;
-            this.disable.IdCuenta = !NiEsDevolucionPaciente;
-            if (NiEsDevolucionPaciente) {
-                this.disable.DocumentoOrigenNumero = true;
-                this.disable.FechaDocOrigen = true;
-                this.disable.FechaRecepcion = false;
-            }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
-            this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
-            if (item.value == 3) {
-                //Donaciones
-                this.form.EsUnaDonacionOestrategico = 4;
-                this.disable.RUC = false;
-            } else if (item.value == 8) {
-                //Estrategicos
-                this.form.EsUnaDonacionOestrategico = 2;
-            } else {
-                this.form.EsUnaDonacionOestrategico = 0;
+            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
+            this.form.MuestraLoteParaDespachoNS = item.MuestraLoteParaDespachoNS === 'S';
+
+            if (this.isCreate && item.DocumentoEsAutomatico === 'S') {
+                this.form.DocumentoNumero = item?.DocumentoUltimoNumero + 1;
             }
-            console.log(item);
         },
 
         async getAlmacenesByConcept() {

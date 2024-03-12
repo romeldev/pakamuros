@@ -5,9 +5,11 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\Models\Parametros;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Awobaz\Compoships\Compoships;
 
 class SaldoDetallado extends ModelSIGH
 {
+    use Compoships;
     protected $table        = "farmSaldoDetallado";
     protected $primaryKey   = null;
     public    $incrementing = false;
@@ -94,5 +96,15 @@ class SaldoDetallado extends ModelSIGH
     public function producto()
     {
         return $this->belongsTo(CatalogoBienInsumo::class, "idProducto", "IdProducto");
+    }
+
+    public function registroSanitario()
+    {
+        return $this->hasOne(RegistroSanitarioView::class, ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
+    }
+
+    public function saldoNsfarm()
+    {
+        return $this->belongsTo(Saldo::class, ['idProducto', 'idAlmacen', 'IdTipoSalidaBienInsumo'], ['idProducto', 'idAlmacen', 'IdTipoSalidaBienInsumo']);
     }
 }

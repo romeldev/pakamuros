@@ -5,7 +5,7 @@ namespace Modules\Farmacia\Http\Resources;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MedicamentosSegunConceptoResource extends JsonResource
+class MedicamentosNiFarmResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -15,7 +15,7 @@ class MedicamentosSegunConceptoResource extends JsonResource
      */
     public function toArray($request)
     {
-        $TipoPrecioNiN = $request->tipoPrecioNiN;
+        $TipoPrecioNiNs = $request->tipoPrecioNiNs;
         return [
             'IdProducto' => $this->IdProducto,
             'Codigo' => $this->Codigo,
@@ -25,13 +25,14 @@ class MedicamentosSegunConceptoResource extends JsonResource
             'FormaFarmaceutica' => $this->FormaFarmaceutica,
             'IdTipoSalidaBienInsumo' => $this->idTipoSalidaBienInsumo,
             'TipoSalida' => $this->tipoSalida->tipo,
-            'Precio' => $this->precio($TipoPrecioNiN),
+            'Precio' => $this->precio($TipoPrecioNiNs),
         ];
     }
 
-    private function precio($TipoPrecioNiN)
+    private function precio($TipoPrecioNiNs)
     {
-        switch ($TipoPrecioNiN) {
+        // dd($TipoPrecioNiNs);
+        switch ($TipoPrecioNiNs) {
             case CatalogoBienInsumo::PRECIO_COMPRA:
                 return $this->PrecioCompra;
             case CatalogoBienInsumo::PRECIO_DISTRIBUCION:
