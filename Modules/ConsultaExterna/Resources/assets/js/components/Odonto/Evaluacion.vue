@@ -297,6 +297,8 @@ export default {
             window.open('/storage/docs/NORMA_TECNICA_PARA_SALUD_ODONTOGRAMA.pdf', '_blank');
         },
         handleEvaluacion(value) {
+            //remove id
+            delete value.id;
             this.loadEvaluacion(value);
         },
         loadEvaluacion(value) {
