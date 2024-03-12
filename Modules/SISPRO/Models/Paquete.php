@@ -335,8 +335,8 @@ class Paquete extends ModelSISPRO {
         $output = $this->filepath;
         $res = zipped($tmpFolder, $output, $password);
         
-        $outputRespaldo = $this->filepathRespaldo;
-        $res = zipped($tmpFolder, $outputRespaldo, $password);
+        // $outputRespaldo = $this->filepathRespaldo;
+        // $res = zipped($tmpFolder, $outputRespaldo, $password);
 
         $this->eliminarCarpeta($tmpFolder);
 
