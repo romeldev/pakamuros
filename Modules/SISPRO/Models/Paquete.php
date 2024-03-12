@@ -331,16 +331,14 @@ class Paquete extends ModelSISPRO {
         ], $paquetePath);
 
         $password = param('SOASIS.PASSWORD_ZIP');
+
         $output = $this->filepath;
-
-        $outputRespaldo = $this->filepathRespaldo;
-
         $res = zipped($tmpFolder, $output, $password);
         
+        $outputRespaldo = $this->filepathRespaldo;
         $res = zipped($tmpFolder, $outputRespaldo, $password);
 
         $this->eliminarCarpeta($tmpFolder);
-        // dd($output, $res, $tmpFolder);
 
         $res = (array) $res;
         $succes = $res['success']?? false;
