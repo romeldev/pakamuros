@@ -15,6 +15,7 @@ use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
 use Modules\ArchivoClinico\Models\Gestion;
 use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 use Modules\ArchivoClinico\Models\MotivoMovimientoHistoria;
+use Modules\Common\Models\Parametro;
 use Modules\Hospitalizacion\Entities\TipoServicio;
 use Modules\Programacion\Models\Consultorio;
 
@@ -163,6 +164,10 @@ class CommonController extends Controller
                                             'EmpleadoNombres' => auth()->user()->Nombres .' '.auth()->user()->ApellidoPaterno .' '.auth()->user()->ApellidoMaterno,
                                             'Usuario' => auth()->user()->Usuario,
                                         ];
+        $meta['idArchivoClinico']         = Parametro::where('Tipo','ID')
+                                                    ->where('Codigo','ARCHIVO_CLINICO')
+                                                    ->select('ValorInt')
+                                                    ->first();
 
 
 

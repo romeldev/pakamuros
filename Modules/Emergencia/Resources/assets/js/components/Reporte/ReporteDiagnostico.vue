@@ -104,6 +104,15 @@
                 </v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
+                <v-select hide-details dense
+                    :items="tipoFiltro"
+                    v-model="form.filtroFecha"
+                    outlined
+                    label="Tipo"
+                    @change="getData()"
+                ></v-select>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_desde" type="date" clearable
                     value-format="yyyy-MM-dd" 
                     format="dd/MM/yyyy" 
@@ -115,7 +124,12 @@
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_hasta" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Fin" 
+                    hide-details 
+                    dense
+                    @keyup.enter="getData()"
                     outlined></v-text-field>
             </v-col>
         </v-row>
@@ -154,6 +168,7 @@
         headers: [],
         pacientes: [],
         form : new Form({
+            filtroFecha: 'I',
             archivo: null,
             departamentoId: null,
             especialidadId: null,
@@ -178,6 +193,11 @@
         pageCount: 0,
         itemsPerPage: 10,
         pageOptions: [10, 25, 50, 100],
+
+        tipoFiltro : [
+            { text: "Ingreso", value: "I" },
+            { text: "Egreso", value: "E" },
+        ],
 
         headers: [
             { text: "Nro Cuenta", value: "IdCuentaAtencion" },

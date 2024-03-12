@@ -50,7 +50,4 @@ class HistoriaSolicitada extends ModelSIGH {
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 
-    public function facturacionCuentaAtencion(){ //all
-        return $this->belongsTo(FacturacionCuentaAtencion::class,'IdAtencion', 'IdCuentaAtencion');
-    }
 }

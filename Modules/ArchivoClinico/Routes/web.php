@@ -33,7 +33,7 @@ Route::prefix('archivoclinico')->group(function () {
     //     Route::get('', 'ArchiveroController@records');
     // });
 
-    Route::apiResource('movimiento-hc', 'MovimientoHCController');
+    Route::apiResource('movimiento-hc', 'MovimientoHCController'); //cambiar aqui
     Route::get('cita-asignada-list','MovimientoHCController@listCitasAsignadasFilter');// MovimientoHCController::class, 'listCitasAsignadasFilter');
     Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
     Route::get('devolucion-hc','MovimientoHCController@devolucionHc');
