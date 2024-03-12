@@ -26,6 +26,8 @@
     $alturaUterina = $resultadoActividad('010');
     $tamizajeSaludMental = $resultadoActividad('407');
 
+    $consejeriaNutricional = $resultadoActividad('307');
+
     $imc = null;
     if( $peso && $talla){
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
@@ -109,7 +111,7 @@
         <td colspan="2" class="bbr bold dark">BAJO PESO AL NACER</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">CONSEJERIA NUTRICIONAL</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $consejeriaNutricional }}</td>
         <td colspan="1" class="bbr bold dark">VACAM</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
