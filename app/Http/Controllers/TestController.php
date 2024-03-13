@@ -26,16 +26,13 @@ use Modules\Facturacion\Models\OrdenServicio;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
-
-
+use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $tramas = SisTrama::orderBy('SIS_ID', 'desc')->get();
-
-        dd($tramas->toArray());
+        
     }
 
     public function copiarWindows()
