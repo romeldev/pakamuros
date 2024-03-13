@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
 use App\Services\ConsultaSis;
+use App\Services\OpenClinic;
 use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
@@ -22,25 +23,19 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
-
-
+use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $systemUpdate = new SystemUpdate();
-        $systemUpdate->update();
+        $openClinic = new OpenClinic();
+        $res = $openClinic->consultarObservaciones('0000421020240310012.zip');
 
-        dd('finish');
-
-        $res = $systemUpdate->checkForUpdates();
-
-        if($res['updated']==false){
-            $systemUpdate->update();
-        }
+        dd($res);
     }
 
     public function copiarWindows()

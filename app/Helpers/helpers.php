@@ -44,6 +44,11 @@ function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 
 function zipped($input, $output, $password)
 {
+    // output es el filepath del archivo zip, deseo verificar que la carpeta exista
+    $folder = dirname($output);
+
+    if (!file_exists($folder)) mkdir($folder, 0777, true);
+
     $bin = base_path('bin/helper/helper');
 
     $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";

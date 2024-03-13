@@ -15,5 +15,11 @@ export default {
             to: { name: "farmacia.nota.ingreso" },
             clave: "NIF",
         },
+        // {
+        //     icon: "mdi-clipboard-arrow-up-outline",
+        //     title: "Nota Salida Farmacia",
+        //     to: { name: "farmacia.nota.salida" },
+        //     clave: "NSF",
+        // },
     ],
 };

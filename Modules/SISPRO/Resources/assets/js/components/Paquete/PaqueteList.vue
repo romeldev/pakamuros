@@ -1,19 +1,39 @@
 <template>
     <v-card outlined>
-        <v-card-subtitle class="d-flex py-2">
+        <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
-            {{ title }}
+            <span class="font-weight-bold">{{ title }}</span>
+
+
+            <v-switch dense
+                class="ma-0 pl-5 custom-switch"
+                v-model="processSoasis"
+                inset
+                label="PSS"
+                hide-details
+                title="Procesamiento SOASIS"
+            ></v-switch>
+
+            <v-switch dense
+                class="ma-0 pl-5 custom-switch"
+                v-model="processOpenClinic"
+                inset
+                label="POC"
+                hide-details
+                title="Procesamiento OpenClinic"
+            ></v-switch>
+
             <v-spacer></v-spacer>
 
             <v-btn x-small color="primary" rounded @click="clickCrud()">
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-        </v-card-subtitle>
+        </v-card-title>
 
         <v-card-text class="px-0 py-0">
             <v-data-table dense
-                :headers="headers"
+                :headers="_headers"
                 :items="items"
                 disable-sort
                 disable-filtering
@@ -31,6 +51,53 @@
 
                 <template v-slot:[`item.FechaConsulta`]="{ item }" >
                     {{ item.FechaConsulta? $moment(item.FechaConsulta).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+                
+                <template v-slot:[`item.SisTrama.SIS_ESTADO`]="{ item }" >
+                    <div v-if="item.SisTrama?.SIS_ESTADO">
+                        <v-chip
+                            x-small
+                            label
+                            outlined
+                            :color="sisTramaEstadoColor(item)"
+                        >
+                            {{ item.SisTrama.SIS_ESTADO }}
+                        </v-chip>
+                    </div>
+                </template>
+                <template v-slot:[`item.SisTrama.SIS_CANTIDAD_OBSERVADO`]="{ item }">
+                    <div v-if="item?.SisTrama?.SIS_ID">
+                        {{ item.SisTrama.SIS_CANTIDAD_OBSERVADO }}
+                        <v-btn x-small icon
+                            @click="$refs.ObservacionesOc.open(item.IdPaquete)"
+                            v-if="item.SisTrama.SIS_CANTIDAD_OBSERVADO>0"
+                        >
+                            <v-icon small icon>mdi-eye-outline</v-icon>
+                        </v-btn>
+                    </div>
+                </template>
+                
+                <template v-slot:[`item.SisTrama.COMPLETADO`]="{ item }" >
+                    <v-progress-linear v-if="sisTramaProgress(item)=='100.0'"
+                        color="#BAF6AE"
+                        height="20"
+                        :value="sisTramaProgress(item)"
+                    >
+                        <span class="font-weight-bold text-caption">{{ sisTramaProgress(item) }}%</span>
+                    </v-progress-linear>
+
+                    <v-progress-linear v-else
+                        color="light-blue"
+                        height="20"
+                        :value="sisTramaProgress(item)"
+                        striped
+                    >
+                        <span class="font-weight-bold text-caption">{{ sisTramaProgress(item) }}%</span>
+                    </v-progress-linear>
                 </template>
 
                 <template v-slot:[`item.Estado`]="{ item }" >
@@ -54,21 +121,23 @@
                             title="Enviar"
                             :loading="sending==item.IdPaquete"
                             :disabled="item.Estado.IdEstado!=0"
+                            v-if="ArfsisActivo"
                         >
-                            <v-icon small>mdi-send</v-icon>
+                            <v-icon small class="te">mdi-send</v-icon>
                         </v-btn>
                         <v-btn @click="eliminar(item)" small
                             title="Eliminar"
                             :loading="deleting==item.IdPaquete"
+                            :disabled="item.Estado.IdEstado!=0"
                         >
                             <v-icon small>mdi-delete-outline</v-icon>
                         </v-btn>
-                        <v-btn @click="consultar(item)" small
+                        <!-- <v-btn @click="consultar(item)" small
                             title="Consultar"
                             :loading="consulting==item.IdPaquete"
                         >
                             <v-icon small>mdi-reload</v-icon>
-                        </v-btn>
+                        </v-btn> -->
                     </v-btn-toggle>
                 </template>
             </v-data-table>
@@ -92,18 +161,21 @@
             ></v-pagination>
         </v-card-actions>
 
-
-
         <InfoPaquete ref="InfoPaquete" />
+        <ObservacionesOc ref="ObservacionesOc" />
     </v-card>
 </template>
 
 <script>
+import { mapGetters, mapState } from 'vuex'
 import InfoPaquete from './InfoPaquete.vue'
+import ObservacionesOc from './ObservacionesOc.vue'
+
 export default {
 
     components: {
         InfoPaquete,
+        ObservacionesOc,
     },
 
     data() {
@@ -121,7 +193,7 @@ export default {
                 { text: 'NRO', value: 'IdPaquete' },
                 { text: 'PERIODO', value: 'AnioMes' },
                 { text: 'PAQUETE', value: 'Nombre' },
-                { text: 'NºATE', value: 'CantATE' },
+                { text: 'N° ATENCIONES', value: 'CantATE' },
                 { text: 'OPCIONES', value: 'opciones', align: 'center'  },
                 { text: 'ESTADO', value: 'Estado', align: 'center' },
                 { text: 'F.ENVIO', value: 'FechaEnvio' },
@@ -132,7 +204,14 @@ export default {
                 { text: 'PRODUCCION', value: 'AteProduccion' },
                 { text: 'OBSERVADOS', value: 'AteObservadas' },
                 { text: 'DUPLICADOS', value: 'AteDuplicadas' },
-                { text: 'INFO', value: 'Info' },
+                { text: 'F.REGISTRO', value: 'FechaRegistro' },
+                { text: 'INFO', value: 'Info', width: '100', align: 'center' },
+
+                { text: 'OC.Estado', value: 'SisTrama.SIS_ESTADO', align: 'center' },
+                { text: 'OC.Registros', value: 'SisTrama.SIS_CANTIDAD_ATE', align: 'center' },
+                { text: 'OC.Observados', value: 'SisTrama.SIS_CANTIDAD_OBSERVADO', align: 'right' },
+                { text: 'OC.Consolidados', value: 'SisTrama.SIS_CANTIDAD_EXITO', align: 'center' },
+                { text: 'OC.Completado', value: 'SisTrama.COMPLETADO' },
             ],
 
 
@@ -145,10 +224,51 @@ export default {
             deleting: -1,
             consulting: -1,
 
-
             downloadingZip: [],
 
+            processSoasis: false,
+            
+            processOpenClinic: false,
         }
+    },
+
+    computed: {
+        _headers() {
+
+            let items = this.headers
+
+            if(this.processOpenClinic===false) {
+                items = items.filter(x => ![
+                    'SisTrama.SIS_ESTADO',
+                    'SisTrama.SIS_CANTIDAD_ATE',
+                    'SisTrama.SIS_CANTIDAD_OBSERVADO',
+                    'SisTrama.SIS_CANTIDAD_EXITO',
+                    'SisTrama.COMPLETADO',
+                ].includes(x.value))
+            }
+
+            if(!this.processSoasis) {
+                items = items.filter(x => ![
+                    // 'Estado',
+                    'FechaEnvio',
+                    'FechaConsulta',
+                    'PasoDescripcion',
+                    'AteCargadas',
+                    'AteConsolidadas',
+                    'AteProduccion',
+                    'AteObservadas',
+                    'AteDuplicadas'
+                ].includes(x.value))
+            }
+
+
+
+            return items
+        },
+
+        ...mapState({
+            ArfsisActivo: state => state.system.config?.ArfsisActivo || false,
+        })
     },
 
     mounted() {
@@ -156,6 +276,32 @@ export default {
     },
 
     methods: {
+        sisTramaProgress(item) {
+
+            const cantTotal = item.SisTrama.SIS_CANTIDAD_ATE || 0
+            const cantExito = item.SisTrama.SIS_CANTIDAD_EXITO || 0
+            const cantObs = item.SisTrama.SIS_CANTIDAD_OBSERVADO || 0
+
+            let porcentaje = 0;
+
+            if(cantTotal>0) {
+                porcentaje = (cantExito + cantObs) * 100 / cantTotal
+            }
+
+            return porcentaje.toFixed(1)
+        },
+
+        sisTramaEstadoColor(item) {
+            const estado = item.SisTrama.SIS_ESTADO
+            if(estado=='completado') {
+                return 'success'
+            } else if(estado=='anulado') {
+                return 'error'
+            } else {
+                return 'info'
+            }   
+        },
+
         async downloadZip(item) {
             try {
                 this.downloadingZip.push(item.IdPaquete)
@@ -285,6 +431,10 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
+
+.custom-switch >>> .v-label {
+    margin-bottom: 0px !important;
+}
 
 </style>

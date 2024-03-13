@@ -33,11 +33,10 @@ class ConsultaFiliacionSisRequest extends FormRequest
         }else if($this->TipoBusqueda=='PorIdPaciente'){
             $rules['IdPaciente'] = 'required';
         }else{
-            $rules['Tabla'] = 'required';
+            $rules['Disa'] = 'nullable|integer|gt:0';
             $rules['TipoFormato'] = 'required';
-            $rules['Disa'] = 'required';
             $rules['NroContrato'] = 'required';
-            // $rules['Correlativo'] = 'required';
+            $rules['Correlativo'] = 'nullable|integer|gte:0';
         }
 
         return $rules;

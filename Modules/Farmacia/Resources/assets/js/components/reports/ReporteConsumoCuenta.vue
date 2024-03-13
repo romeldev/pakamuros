@@ -9,19 +9,10 @@
 
         <v-row class="mt-0 pt-0">
             <v-col cols="12" md="4">
-                <v-text-field
-                    dense
-                    v-model="nroCuenta"
-                    type="number"
-                    label="N° de cuenta"
-                    append-icon="mdi-account-search-outline"
-                    clearable
-                    clear-icon="mdi-close-circle"
-                    :readonly="!enableTextFieldNroCuenta"
-                    @click:append="buscarInterfaz"
-                    @click:clear="limpiarVista"
-                    v-on:keyup.enter="buscarInterfaz"
-                ></v-text-field>
+                <v-text-field dense v-model="nroCuenta" type="number" label="N° de cuenta"
+                    append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
+                    :readonly="!enableTextFieldNroCuenta" @click:append="buscarInterfaz" @click:clear="limpiarVista"
+                    v-on:keyup.enter="buscarInterfaz"></v-text-field>
 
                 <fieldset class="border pl-2">
                     <legend class="w-auto">
@@ -29,33 +20,16 @@
                     </legend>
 
                     <div class="d-block">
-                        <v-text-field
-                            dense
-                            v-model="nroCuentaRelacionada"
-                            label="N° de cuenta relacionada encontrada (emergencia): "
-                            disabled
-                        ></v-text-field>
+                        <v-text-field dense v-model="nroCuentaRelacionada"
+                            label="N° de cuenta relacionada encontrada (emergencia): " disabled></v-text-field>
                     </div>
 
-                    <v-select
-                        multiple
-                        chips
-                        class="mr-1"
-                        dense
-                        outlined
-                        v-model="comboAtencionesSeleccion"
-                        :items="comboAtencionesOpciones"
-                        label="Incluir otras cuentas en reporte"
-                        item-value="value"
-                        hint="Seleccione cuentas a incluir, o deje en blanco"
-                        persistent-hint
-                    >
+                    <v-select multiple chips class="mr-1" dense outlined v-model="comboAtencionesSeleccion"
+                        :items="comboAtencionesOpciones" label="Incluir otras cuentas en reporte" item-value="value"
+                        hint="Seleccione cuentas a incluir, o deje en blanco" persistent-hint>
 
                         <template v-slot:prepend-item>
-                            <v-list-item
-                                ripple
-                                @click="toggle"
-                            >
+                            <v-list-item ripple @click="toggle">
                                 <v-list-item-action>
                                     <v-icon :color="comboAtencionesSeleccion.length > 0 ? 'primary' : ''">
                                         {{ icon }}
@@ -78,19 +52,25 @@
                                 <v-list-item-content>
                                     <v-list-item-title>
                                         <v-row no-gutters align="center">
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
-                                            >N°C: {{ item.IdCuentaAtencion }}</v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
-                                            >F. Ingreso: {{ item.FechaIngreso }}</v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
-                                            >FF: {{ item.FuenteFinanciamiento }}</v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="blue-grey lighten-4" small
-                                            >N° Recetas: {{ item.NroRecetas }}</v-chip>
-                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small
-                                            >{{ item.Servicio }}</v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                N°C: {{ item.IdCuentaAtencion }}
+                                            </v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                F.Ingreso: {{ item.FechaIngreso }}
+                                            </v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                FF: {{ item.FuenteFinanciamiento }}
+                                            </v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="blue-grey lighten-4" small>
+                                                N°Recetas: {{ item.NroRecetas }}
+                                            </v-chip>
+                                            <v-chip class="mr-1" text-color="black" color="grey lighten-3" small>
+                                                {{ item.Servicio }}
+                                            </v-chip>
                                             <v-spacer></v-spacer>
-                                            <v-chip text-color="white" :color="item.Color" small
-                                            >{{ item.TipoServicio }}</v-chip>
+                                            <v-chip text-color="white" :color="item.Color" small>
+                                                {{ item.TipoServicio }}
+                                            </v-chip>
                                         </v-row>
                                     </v-list-item-title>
                                 </v-list-item-content>
@@ -101,12 +81,9 @@
                             <v-chip v-if="index === 0" class="mt-1">
                                 <span>{{ item.IdCuentaAtencion }}</span>
                             </v-chip>
-                            <span
-                                v-if="index === 1"
-                                class="grey--text text-caption"
-                            >
-                          (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
-                        </span>
+                            <span v-if="index === 1" class="grey--text text-caption">
+                                (+{{ comboAtencionesSeleccion.length - 1 }} cuenta(s))
+                            </span>
                         </template>
 
 
@@ -152,29 +129,14 @@
             </v-col>
 
             <v-col cols="12" md="8">
-                <v-text-field
-                    dense
-                    v-model="outputs.descripcion"
-                    label="Descripción de cuenta"
-                    disabled
-                ></v-text-field>
+                <v-text-field dense v-model="outputs.descripcion" label="Descripción de cuenta" disabled></v-text-field>
                 <v-row class="">
                     <v-col cols="12" md="4">
-                        <v-text-field
-                            dense
-                            v-model="outputs.nroHistoria"
-                            label="N° HC"
-                            disabled
-                        ></v-text-field>
+                        <v-text-field dense v-model="outputs.nroHistoria" label="N° HC" disabled></v-text-field>
                     </v-col>
 
                     <v-col cols="12" md="8">
-                        <v-text-field
-                            dense
-                            v-model="outputs.nombrePaciente"
-                            label="Paciente"
-                            disabled
-                        ></v-text-field>
+                        <v-text-field dense v-model="outputs.nombrePaciente" label="Paciente" disabled></v-text-field>
                     </v-col>
                 </v-row>
 
@@ -186,26 +148,15 @@
                                 <label>Tipo de reporte</label>
                             </legend>
 
-                            <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual" v-model="tipoReporte" disabled> <label for="radio_mensual">Mensual</label>
-                            <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado" v-model="tipoReporte" disabled> <label for="radio_detallado">Detallado</label>
+                            <input type="radio" name="radio_opcion" id="radio_mensual" value="mensual"
+                                v-model="tipoReporte" disabled> <label for="radio_mensual">Mensual</label>
+                            <input type="radio" name="radio_opcion" id="radio_detallado" value="detallado"
+                                v-model="tipoReporte" disabled> <label for="radio_detallado">Detallado</label>
 
-                            <v-select
-                                dense
-                                outlined
-                                v-model="tiposFinanciamientoSelected"
-                                :items="tiposFinanciamiento"
-                                label="Seleccione tipos de financiamiento"
-                                multiple
-                            ></v-select>
-                            <v-select
-                                dense
-                                outlined
-                                v-model="comboMensualSeleccion"
-                                :items="comboMensualOpciones"
-                                label="Seleccione mes de análisis"
-                                item-value="mes"
-                                item-text="descrip_mes"
-                            ></v-select>
+                            <v-select dense outlined v-model="tiposFinanciamientoSelected" :items="tiposFinanciamiento"
+                                label="Seleccione tipos de financiamiento" multiple></v-select>
+                            <v-select dense outlined v-model="comboMensualSeleccion" :items="comboMensualOpciones"
+                                label="Seleccione mes de análisis" item-value="mes" item-text="descrip_mes"></v-select>
 
                         </fieldset>
                     </v-col>
@@ -221,16 +172,10 @@
             </v-col>
         </v-row>
 
-        <modal-paciente
-            :showModal.sync="dialogPaciente"
-            :return.sync="paciente"
-        ></modal-paciente>
+        <modal-paciente :showModal.sync="dialogPaciente" :return.sync="paciente"></modal-paciente>
 
-        <modal-atencion
-            :showModal.sync="dialogAtencion"
-            :searchParam="paciente.IdPaciente"
-            :return.sync="atencion"
-        ></modal-atencion>
+        <modal-atencion :showModal.sync="dialogAtencion" :searchParam="paciente.IdPaciente"
+            :return.sync="atencion"></modal-atencion>
 
     </div>
 </template>
@@ -280,36 +225,29 @@ export default {
 
     }),
     watch: {
-        dialogPaciente: function (val)
-        {
-            if(val === false && this.solicitud_modal_atencion && this.paciente.IdPaciente != undefined)
-            {
+        dialogPaciente: function (val) {
+            if (val === false && this.solicitud_modal_atencion && this.paciente.IdPaciente != undefined) {
                 this.solicitud_modal_atencion = false;
                 this.seleccionarCuenta();
             }
         },
 
-        comboAtencionesOpciones: function (val)
-        {
-            if (this.comboAtencionesOpciones.length > 0)
-            {
-                if (this.nroCuentaRelacionada != undefined && this.nroCuentaRelacionada != 0)
-                {
+        comboAtencionesOpciones: function (val) {
+            if (this.comboAtencionesOpciones.length > 0) {
+                if (this.nroCuentaRelacionada != undefined && this.nroCuentaRelacionada != 0) {
                     let objeto = this.comboAtencionesOpciones.find(row => row.IdCuentaAtencion == this.nroCuentaRelacionada);
                     this.comboAtencionesSeleccion.push(objeto.IdCuentaAtencion);
                 }
             }
         },
 
-        comboAtencionesSeleccion: function (val)
-        {
+        comboAtencionesSeleccion: function (val) {
             this.listarComboMeses();
             this.listarTipoFinanciamientos();
         },
 
         atencion: function (val) {
-            if (this.atencion.IdAtencion !== null)
-            {
+            if (this.atencion.IdAtencion !== null) {
                 this.nroCuenta = this.atencion.IdCuentaAtencion;
                 this.buscarCuenta();
             }
@@ -320,29 +258,28 @@ export default {
         },
     },
     computed:
-        {
-            likesAllAtenciones () {
-                return this.comboAtencionesSeleccion.length === this.comboAtencionesOpciones.length
-            },
-            likesSomeAtenciones () {
-                return this.comboAtencionesSeleccion.length > 0 && !this.likesAllAtenciones
-            },
-            icon () {
-                if (this.likesAllAtenciones) return 'mdi-close-box'
-                if (this.likesSomeAtenciones) return 'mdi-minus-box'
-                return 'mdi-checkbox-blank-outline'
-            },
-
-            cuentasString()
-            {
-                let cuentaString  = (this.comboAtencionesSeleccion.length>0)?this.nroCuenta+",":this.nroCuenta;
-                return `${cuentaString}${this.comboAtencionesSeleccion}`;
-            },
-            tiposFinanciamientoString(){
-                return this.tiposFinanciamientoSelected.join(',');
-            }
-
+    {
+        likesAllAtenciones() {
+            return this.comboAtencionesSeleccion.length === this.comboAtencionesOpciones.length
         },
+        likesSomeAtenciones() {
+            return this.comboAtencionesSeleccion.length > 0 && !this.likesAllAtenciones
+        },
+        icon() {
+            if (this.likesAllAtenciones) return 'mdi-close-box'
+            if (this.likesSomeAtenciones) return 'mdi-minus-box'
+            return 'mdi-checkbox-blank-outline'
+        },
+
+        cuentasString() {
+            let cuentaString = (this.comboAtencionesSeleccion.length > 0) ? this.nroCuenta + "," : this.nroCuenta;
+            return `${cuentaString}${this.comboAtencionesSeleccion}`;
+        },
+        tiposFinanciamientoString() {
+            return this.tiposFinanciamientoSelected.join(',');
+        }
+
+    },
     mounted() {
         this.inicializar();
     },
@@ -351,7 +288,7 @@ export default {
             this.limpiarVista();
         },
 
-        toggle () {
+        toggle() {
             this.$nextTick(() => {
                 if (this.likesAllAtenciones) {
                     this.comboAtencionesSeleccion = []
@@ -361,8 +298,7 @@ export default {
             })
         },
 
-        limpiarVista()
-        {
+        limpiarVista() {
             this.nroCuenta = '';
             this.nroCuentaRelacionada = '';
             this.enableTextFieldNroCuenta = true;
@@ -372,8 +308,7 @@ export default {
             this.setOutputs();
         },
 
-        setOutputs()
-        {
+        setOutputs() {
             this.outputs = {
                 descripcion: '',
                 nroHistoria: '',
@@ -386,8 +321,7 @@ export default {
             this.comboAtencionesSeleccion = [];
         },
 
-        setPaciente()
-        {
+        setPaciente() {
             this.paciente = {
                 ApellidosNombres: null,
                 DireccionDomicilio: null,
@@ -399,8 +333,7 @@ export default {
             };
         },
 
-        setAtencion()
-        {
+        setAtencion() {
             this.atencion = {
                 Edad: null,
                 FechaEgreso: null,
@@ -413,8 +346,7 @@ export default {
             };
         },
 
-        tooglePaciente()
-        {
+        tooglePaciente() {
             this.solicitud_modal_atencion = true;
             this.dialogPaciente = true;
             this.setAtencion()
@@ -429,38 +361,31 @@ export default {
             this.dialogAtencion = true;
         },
 
-        buscarInterfaz()
-        {
-            if (this.nroCuenta == null || this.nroCuenta.length < 1)
-            {
+        buscarInterfaz() {
+            if (this.nroCuenta == null || this.nroCuenta.length < 1) {
                 this.tooglePaciente();
             }
-            else
-            {
+            else {
                 this.buscarCuenta();
             }
         },
 
-        listarComboMeses()
-        {
-            if(this.cuentasString.length>0)
-            {
+        listarComboMeses() {
+            if (this.cuentasString.length > 0) {
                 this.loading = true;
-                axios.get("/api/farmacia/reportes/consumo_cuenta/meses/"+this.cuentasString)
-                    .then(({data}) => {
+                axios.get("/api/farmacia/reportes/consumo_cuenta/meses/" + this.cuentasString)
+                    .then(({ data }) => {
                         this.comboMensualOpciones = data;
                         this.loading = false;
                     });
             }
         },
 
-        listarTipoFinanciamientos()
-        {
-            if(this.cuentasString.length>0)
-            {
+        listarTipoFinanciamientos() {
+            if (this.cuentasString.length > 0) {
                 this.loading = true;
-                axios.get("/api/farmacia/reportes/consumo_cuenta/tipos_financiamiento/"+this.cuentasString)
-                    .then(({data}) => {
+                axios.get("/api/farmacia/reportes/consumo_cuenta/tipos_financiamiento/" + this.cuentasString)
+                    .then(({ data }) => {
                         this.tiposFinanciamiento = data;
                     }).finally(() => {
                         this.loading = false;
@@ -468,46 +393,40 @@ export default {
             }
         },
 
-        buscarCuenta()
-        {
+        buscarCuenta() {
             this.loading = true;
-            axios.post("/api/farmacia/reportes/consumo_cuenta/componentes", {nroCuenta: this.nroCuenta})
-                .then(({data}) => {
-                    if(data.status === 500) {
+            axios.post("/api/farmacia/reportes/consumo_cuenta/componentes", { nroCuenta: this.nroCuenta })
+                .then(({ data }) => {
+                    if (data.status === 500) {
                         this.enableTextFieldNroCuenta = true;
-                        this.$store.dispatch("TOASTR_MESSAGE", {message:data.message, icon:"error"});
+                        this.$store.dispatch("TOASTR_MESSAGE", { message: data.message, icon: "error" });
                         this.setOutputs();
-                    } else
-                    {
-                        this.enableTextFieldNroCuenta   = false;
-                        this.outputs                    = data.result;
-                        this.comboMensualOpciones       = data.result.meses;
-                        this.nroCuentaRelacionada       = data.result.nroCuentaRelacionada;
-                        this.comboAtencionesOpciones    = data.result.lista_atenciones;
-                        this.tiposFinanciamiento   = data.result.tipos_financiamiento;
+                    } else {
+                        this.enableTextFieldNroCuenta = false;
+                        this.outputs = data.result;
+                        this.comboMensualOpciones = data.result.meses;
+                        this.nroCuentaRelacionada = data.result.nroCuentaRelacionada;
+                        this.comboAtencionesOpciones = data.result.lista_atenciones;
+                        this.tiposFinanciamiento = data.result.tipos_financiamiento;
                     }
                     this.loading = false;
                 })
         },
 
-        generarPdf()
-        {
+        generarPdf() {
             // Validacion de campos antes de ejecutar metodo
-            if(this.nroCuenta == null)
-            {
-                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el número de cuenta ", icon:"error"});
+            if (this.nroCuenta == null) {
+                this.$store.dispatch("TOASTR_MESSAGE", { message: "Debes indicar el número de cuenta ", icon: "error" });
                 return;
             }
 
-            if(this.nroCuenta.length < 1)
-            {
-                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el número de cuenta ", icon:"error"});
+            if (this.nroCuenta.length < 1) {
+                this.$store.dispatch("TOASTR_MESSAGE", { message: "Debes indicar el número de cuenta ", icon: "error" });
                 return;
             }
 
-            if(this.tipoReporte === 'mensual' && this.comboMensualSeleccion == null)
-            {
-                this.$store.dispatch("TOASTR_MESSAGE", {message:"Debes indicar el mes de análisis ", icon:"error"});
+            if (this.tipoReporte === 'mensual' && this.comboMensualSeleccion == null) {
+                this.$store.dispatch("TOASTR_MESSAGE", { message: "Debes indicar el mes de análisis ", icon: "error" });
                 return;
             }
 
@@ -527,9 +446,7 @@ export default {
 </script>
 
 <style scoped>
-
 legend {
     font-size: 1em;
 }
-
 </style>
