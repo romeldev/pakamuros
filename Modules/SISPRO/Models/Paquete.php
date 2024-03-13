@@ -3,7 +3,7 @@
 namespace Modules\SISPRO\Models;
 
 use App\Models\ModelSISPRO;
-use App\Services\Arfsis;
+use App\Services\OpenClinic;
 use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
@@ -423,9 +423,9 @@ class Paquete extends ModelSISPRO {
 
     public function enviar()
     {
-        $arfsis = new Arfsis();
-        // $res = $arfsis->enviarPaquete($this->filepath);
-        $res = $arfsis->enviarPaquete($this->filepathGenerados);
+        $openClinic = new OpenClinic();
+        // $res = $openClinic->enviarPaquete($this->filepath);
+        $res = $openClinic->enviarPaquete($this->filepathGenerados);
 
         if($res['success']) {
             $this->RespuestaEnvio = $res['data'];

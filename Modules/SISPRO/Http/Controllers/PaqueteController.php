@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Http\Controllers;
 
+use App\Services\OpenClinic;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -125,6 +126,14 @@ class PaqueteController extends Controller
         return response($archivo, 200)
             ->header('Content-Type', $contentType)
             ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
+    }
+
+    public function consultarObservacionesOc(Paquete $paquete)
+    {
+        $openClinic = new OpenClinic();
+        $res = $openClinic->consultarObservaciones($paquete->Nombre);
+        $res['paquete'] = new PaqueteResource($paquete);
+        return response()->json(['data' => $res]);
     }
 
     

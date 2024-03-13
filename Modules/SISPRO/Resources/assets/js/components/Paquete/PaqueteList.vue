@@ -69,6 +69,17 @@
                         </v-chip>
                     </div>
                 </template>
+                <template v-slot:[`item.SisTrama.SIS_CANTIDAD_OBSERVADO`]="{ item }">
+                    <div v-if="item?.SisTrama?.SIS_ID">
+                        {{ item.SisTrama.SIS_CANTIDAD_OBSERVADO }}
+                        <v-btn x-small icon
+                            @click="$refs.ObservacionesOc.open(item.IdPaquete)"
+                            v-if="item.SisTrama.SIS_CANTIDAD_OBSERVADO>0"
+                        >
+                            <v-icon small icon>mdi-eye-outline</v-icon>
+                        </v-btn>
+                    </div>
+                </template>
                 
                 <template v-slot:[`item.SisTrama.COMPLETADO`]="{ item }" >
                     <v-progress-linear v-if="sisTramaProgress(item)=='100.0'"
@@ -151,17 +162,20 @@
         </v-card-actions>
 
         <InfoPaquete ref="InfoPaquete" />
+        <ObservacionesOc ref="ObservacionesOc" />
     </v-card>
 </template>
 
 <script>
 import { mapGetters, mapState } from 'vuex'
 import InfoPaquete from './InfoPaquete.vue'
+import ObservacionesOc from './ObservacionesOc.vue'
 
 export default {
 
     components: {
         InfoPaquete,
+        ObservacionesOc,
     },
 
     data() {
@@ -195,7 +209,7 @@ export default {
 
                 { text: 'OC.Estado', value: 'SisTrama.SIS_ESTADO', align: 'center' },
                 { text: 'OC.Registros', value: 'SisTrama.SIS_CANTIDAD_ATE', align: 'center' },
-                { text: 'OC.Observados', value: 'SisTrama.SIS_CANTIDAD_OBSERVADO', align: 'center' },
+                { text: 'OC.Observados', value: 'SisTrama.SIS_CANTIDAD_OBSERVADO', align: 'right' },
                 { text: 'OC.Consolidados', value: 'SisTrama.SIS_CANTIDAD_EXITO', align: 'center' },
                 { text: 'OC.Completado', value: 'SisTrama.COMPLETADO' },
             ],

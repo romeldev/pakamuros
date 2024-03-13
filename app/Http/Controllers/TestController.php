@@ -3,8 +3,8 @@ namespace App\Http\Controllers;
 
 use App\Exports\ProgramacionMedica;
 use App\Models\Ups;
-use App\Services\Arfsis;
 use App\Services\ConsultaSis;
+use App\Services\OpenClinic;
 use App\Services\PkCenter;
 use App\Services\Reniec;
 use App\Services\ServicioRefon;
@@ -32,7 +32,10 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        
+        $openClinic = new OpenClinic();
+        $res = $openClinic->consultarObservaciones('0000421020240310012.zip');
+
+        dd($res);
     }
 
     public function copiarWindows()
