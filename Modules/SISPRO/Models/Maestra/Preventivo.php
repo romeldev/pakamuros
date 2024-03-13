@@ -10,8 +10,14 @@ class Preventivo extends ModelSISPRO
 
     protected $primaryKey =  'IdPreventivo';
 
+    const TC_TEXT = 'text';
+
+    const TC_CHECKBOX = 'checkbox';
+
     protected $fillable = [
         'Codigo',
         'Descripcion',
+        'TipoCampo',
+        'OpcionesCampo',
     ];
 }
