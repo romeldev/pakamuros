@@ -8,6 +8,7 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Modules\Common\Models\Interconsulta;
@@ -21,6 +22,11 @@ class AtencionOrdenMedicaCE extends ModelSIGH {
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
+    public function atencionCe(): BelongsTo
+    {
+        return $this->belongsTo(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
     public function medicoIngreso()
