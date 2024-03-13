@@ -52,7 +52,11 @@ class Arfsis {
         ];
 
         try {
-            $request = new GuzzleRequest('POST', 'http://172.16.100.90:10088/opensis/arfsisweb/controllers/tramas/savePackageTramas.jsp', $headers);
+
+            // $api = "{$this->url}/controllers/tramas/savePackageTramas.jsp";
+            $api = 'http://172.16.100.90:10088/opensis/arfsisweb/controllers/tramas/savePackageTramas.jsp';
+
+            $request = new GuzzleRequest('POST', $api, $headers);
             $response = $client->sendAsync($request, $options)->wait();
             $httpCode = $response->getStatusCode();
             $body = (string) $response->getBody();
