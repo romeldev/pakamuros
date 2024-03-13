@@ -99,6 +99,7 @@
                                 :error=" servicioDestinomsg ? servicioDestinomsg : form.errors.has('servicio_destino')"
                                 :error-messages="form.errors.get('servicio_destino')"
                                 @change="selectServicioDestino()"
+                                @keyup.enter="getDataCitasAsignadas()"
                             ></v-autocomplete>           
                         </v-col>
                         <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
@@ -137,13 +138,16 @@
                           v-model="form.fecha" 
                           label="Fecha"
                           :error="form.errors.has('fecha')"
+                          @keyup.enter="getDataCitasAsignadas()"
                           type="date">
+                          
                         </v-text-field>
                       </v-col>
                       <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
                         <v-text-field dense outlined clearable 
                           v-model="form.fecha_hasta" 
-                          label="Hasta" 
+                          label="Hasta"
+                          @keyup.enter="getDataCitasAsignadas()" 
                           type="date">
                         </v-text-field>
                       </v-col>
@@ -185,8 +189,8 @@
                                 {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
-                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
-                              <td class="text-truncate">{{ item.fecha_cita }}</td>
+                              <td class="text-truncate"> {{ $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
+                              <td class="text-truncate">{{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
                               <td class="text-truncate">{{ item.servicio.Nombre }}</td>
                               <td>
@@ -455,7 +459,7 @@
               const itemTemp=  JSON.parse(JSON.stringify(item));
               this.form.fill(itemTemp);
           }catch(error){
-              this.toast('error', 'No se pudo recuperar la informacion!!.')
+              this.toast('error', 'No se pudo recuperar la información!!.')
           }finally{
               this.loading=false
           }

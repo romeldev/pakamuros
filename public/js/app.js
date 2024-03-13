@@ -58580,7 +58580,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   itemTemp = JSON.parse(JSON.stringify(item));
                   _this.form.fill(itemTemp);
                 } catch (error) {
-                  _this.toast('error', 'No se pudo recuperar la informacion!!.');
+                  _this.toast('error', 'No se pudo recuperar la información!!.');
                 } finally {
                   _this.loading = false;
                 }
@@ -156320,6 +156320,10 @@ var render = function render() {
     on: {
       change: function change($event) {
         return _vm.selectServicioDestino();
+      },
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getDataCitasAsignadas();
       }
     },
     model: {
@@ -156398,6 +156402,12 @@ var render = function render() {
       error: _vm.form.errors.has("fecha"),
       type: "date"
     },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getDataCitasAsignadas();
+      }
+    },
     model: {
       value: _vm.form.fecha,
       callback: function callback($$v) {
@@ -156418,6 +156428,12 @@ var render = function render() {
       clearable: "",
       label: "Hasta",
       type: "date"
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getDataCitasAsignadas();
+      }
     },
     model: {
       value: _vm.form.fecha_hasta,
@@ -156520,9 +156536,9 @@ var render = function render() {
           staticClass: "text-truncate"
         }, [_vm._v("\n                            " + _vm._s(item.pacienteNombre) + "\n                          ")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.forma_pago ? item.forma_pago.Descripcion : ""))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v(" " + _vm._s(item.fecha_solicitud))]), _vm._v(" "), _c("td", {
+        }, [_vm._v(" " + _vm._s(_vm.$moment(item.fecha_solicitud, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v(_vm._s(item.fecha_cita))]), _vm._v(" "), _c("td", {
+        }, [_vm._v(_vm._s(_vm.$moment(item.fecha_cita, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate",
           "class": item.ultimoMovimiento ? "text-truncate" : "text-truncate text-info"
         }, [_vm._v(_vm._s(item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : "ARCHIVO CLINICO"))]), _vm._v(" "), _c("td", {
@@ -156542,7 +156558,7 @@ var render = function render() {
           }
         })], 1)])];
       }
-    }], null, false, 1277537920)
+    }], null, false, 3761038464)
   }) : _vm._e(), _vm._v(" "), _vm.action != "create" ? _c("v-data-table", {
     staticClass: "mt-4",
     attrs: {
@@ -199709,9 +199725,27 @@ var render = function render() {
       density: "compact"
     },
     scopedSlots: _vm._u([{
-      key: "item.CuentaDescripcion",
+      key: "item.ApellidosNombre",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n            " + _vm._s(_vm._f("capitalize")(item.ApellidosNombre)) + "\n        ")];
+      }
+    }, {
+      key: "item.FechaIngreso",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n            " + _vm._s(_vm.$moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n        ")];
+      }
+    }, {
+      key: "item.FechaEgreso",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n            " + _vm._s(_vm.$moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n        ")];
+      }
+    }, {
+      key: "item.CuentaDescripcion",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-chip", {
           attrs: {
             "x-small": "",

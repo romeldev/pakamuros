@@ -135,6 +135,19 @@
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+
+            <template v-slot:[`item.ApellidosNombre`]="{ item }">
+                {{ item.ApellidosNombre | capitalize }}
+            </template>
+            <!--template v-slot:[`item.ServicioIngreso.Nombre`]="{ item }">
+                {{ item.ServicioIngreso.Nombre | capitalize }}
+            </template-->
+            <template v-slot:[`item.FechaIngreso`]="{ item }">
+                {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+            </template>
+            <template v-slot:[`item.FechaEgreso`]="{ item }">
+                {{ $moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+            </template>
             <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
                 <v-chip x-small dark
                     :color="item.CuentaColor"
@@ -156,7 +169,8 @@
   </template>
   
   <script>
-  export default {
+
+export default {
     props: {
         tipo: String,
     },
