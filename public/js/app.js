@@ -141048,6 +141048,9 @@ __webpack_require__.r(__webpack_exports__);
       // Combo mensual
       comboMensualOpciones: [],
       comboMensualSeleccion: null,
+      //tipos de financiamiento
+      tiposFinanciamiento: [],
+      tiposFinanciamientoSelected: [],
       // Otros
       loading: false
     };
@@ -141078,6 +141081,11 @@ __webpack_require__.r(__webpack_exports__);
         this.nroCuenta = this.atencion.IdCuentaAtencion;
         this.buscarCuenta();
       }
+    },
+    tiposFinanciamiento: function tiposFinanciamiento(val) {
+      this.tiposFinanciamientoSelected = this.tiposFinanciamiento.map(function (item) {
+        return item.value;
+      });
     }
   },
   computed: {
@@ -141211,6 +141219,7 @@ __webpack_require__.r(__webpack_exports__);
           _this4.comboMensualOpciones = data.result.meses;
           _this4.nroCuentaRelacionada = data.result.nroCuentaRelacionada;
           _this4.comboAtencionesOpciones = data.result.lista_atenciones;
+          _this4.tiposFinanciamiento = data.result.tiposFinanciamientos;
         }
         _this4.loading = false;
       });
@@ -141245,6 +141254,7 @@ __webpack_require__.r(__webpack_exports__);
       query = query + "tipo=".concat(this.tipoReporte, "&");
       query = query + "paciente=".concat(this.paciente.ApellidosNombres, "&");
       query = query + "cuentas=".concat(this.cuentasString, "&");
+      query = query + "tiposfinanciamiento=".concat(this.tiposFinanciamientoSelected.join(','), "&");
       query = query + "mes=".concat(this.comboMensualSeleccion);
       window.open("/laboratorio/reports/consumo_cuenta/".concat(query), "_blank");
     }
@@ -208697,41 +208707,41 @@ var render = function render() {
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("N°C: " + _vm._s(item.IdCuentaAtencion))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            N°C: " + _vm._s(item.IdCuentaAtencion) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("F. Ingreso: " + _vm._s(item.FechaIngreso))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            F.Ingreso: " + _vm._s(item.FechaIngreso) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("FF: " + _vm._s(item.FuenteFinanciamiento))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            FF: " + _vm._s(item.FuenteFinanciamiento) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "blue-grey lighten-4",
                   small: ""
                 }
-              }, [_vm._v("N° Recetas: " + _vm._s(item.NroRecetas))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            N°Recetas: " + _vm._s(item.NroRecetas) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v(_vm._s(item.Servicio))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            " + _vm._s(item.Servicio) + "\n                                        ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
                 attrs: {
                   "text-color": "white",
                   color: item.Color,
                   small: ""
                 }
-              }, [_vm._v(_vm._s(item.TipoServicio))])], 1)], 1)], 1)];
+              }, [_vm._v("\n                                            " + _vm._s(item.TipoServicio) + "\n                                        ")])], 1)], 1)], 1)];
             }
           }], null, true)
         }, "v-list-item", attrs, false), on))];
@@ -208745,7 +208755,7 @@ var render = function render() {
           staticClass: "mt-1"
         }, [_c("span", [_vm._v(_vm._s(item.IdCuentaAtencion))])]) : _vm._e(), _vm._v(" "), index === 1 ? _c("span", {
           staticClass: "grey--text text-caption"
-        }, [_vm._v("\n                      (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n                    ")]) : _vm._e()];
+        }, [_vm._v("\n                            (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n                        ")]) : _vm._e()];
       }
     }, {
       key: "append-item",
@@ -258873,7 +258883,7 @@ var render = function render() {
           attrs: {
             color: _vm.comboAtencionesSeleccion.length > 0 ? "primary" : ""
           }
-        }, [_vm._v("\n                  " + _vm._s(_vm.icon) + "\n                ")])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_vm._v(" Seleccionar todo ")])], 1)], 1), _vm._v(" "), _c("v-divider", {
+        }, [_vm._v("\n                                    " + _vm._s(_vm.icon) + "\n                                ")])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_vm._v(" Seleccionar todo ")])], 1)], 1), _vm._v(" "), _c("v-divider", {
           staticClass: "mt-2"
         })];
       },
@@ -258906,41 +258916,41 @@ var render = function render() {
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("N°C: " + _vm._s(item.IdCuentaAtencion))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            N°C: " + _vm._s(item.IdCuentaAtencion) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("F. Ingreso: " + _vm._s(item.FechaIngreso))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            F.Ingreso: " + _vm._s(item.FechaIngreso) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v("FF: " + _vm._s(item.FuenteFinanciamiento))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            FF: " + _vm._s(item.FuenteFinanciamiento) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "blue-grey lighten-4",
                   small: ""
                 }
-              }, [_vm._v("N° Recetas: " + _vm._s(item.NroRecetas))]), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            N°Recetas: " + _vm._s(item.NroRecetas) + "\n                                        ")]), _vm._v(" "), _c("v-chip", {
                 staticClass: "mr-1",
                 attrs: {
                   "text-color": "black",
                   color: "grey lighten-3",
                   small: ""
                 }
-              }, [_vm._v(_vm._s(item.Servicio))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
+              }, [_vm._v("\n                                            " + _vm._s(item.Servicio) + "\n                                        ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-chip", {
                 attrs: {
                   "text-color": "white",
                   color: item.Color,
                   small: ""
                 }
-              }, [_vm._v(_vm._s(item.TipoServicio))])], 1)], 1)], 1)];
+              }, [_vm._v("\n                                            " + _vm._s(item.TipoServicio) + "\n                                        ")])], 1)], 1)], 1)];
             }
           }], null, true)
         }, "v-list-item", attrs, false), on))];
@@ -258954,7 +258964,7 @@ var render = function render() {
           staticClass: "mt-1"
         }, [_c("span", [_vm._v(_vm._s(item.IdAtencion))])]) : _vm._e(), _vm._v(" "), index === 1 ? _c("span", {
           staticClass: "grey--text text-caption"
-        }, [_vm._v("\n              (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n            ")]) : _vm._e()];
+        }, [_vm._v("\n                            (+" + _vm._s(_vm.comboAtencionesSeleccion.length - 1) + " cuenta(s))\n                        ")]) : _vm._e()];
       }
     }, {
       key: "append-item",
@@ -258969,7 +258979,7 @@ var render = function render() {
           attrs: {
             color: "grey lighten-3"
           }
-        }, [_c("v-icon", [_vm._v(" mdi-alert-circle-outline ")])], 1), _vm._v(" "), _vm.likesAllAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                  Has seleccionado todas las cuentas del paciente\n                ")])], 1) : _vm.likesSomeAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                  Atenciones adicionales a incluir:\n                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                  " + _vm._s(_vm.comboAtencionesSeleccion.length) + "\n                ")])], 1) : _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                  Si no deseas incluir cuentas relacionadas...\n                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                  No selecciones ninguna opción en esta lista\n                ")])], 1)], 1)];
+        }, [_c("v-icon", [_vm._v(" mdi-alert-circle-outline ")])], 1), _vm._v(" "), _vm.likesAllAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Has seleccionado todas las cuentas del paciente\n                                ")])], 1) : _vm.likesSomeAtenciones ? _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Atenciones adicionales a incluir:\n                                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                    " + _vm._s(_vm.comboAtencionesSeleccion.length) + "\n                                ")])], 1) : _c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                    Si no deseas incluir cuentas relacionadas...\n                                ")]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                    No selecciones ninguna opción en esta lista\n                                ")])], 1)], 1)];
       },
       proxy: true
     }]),
@@ -259097,6 +259107,21 @@ var render = function render() {
       "for": "radio_detallado"
     }
   }, [_vm._v("Detallado")]), _vm._v(" "), _c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.tiposFinanciamiento,
+      label: "Seleccione tipos de financiamiento",
+      multiple: ""
+    },
+    model: {
+      value: _vm.tiposFinanciamientoSelected,
+      callback: function callback($$v) {
+        _vm.tiposFinanciamientoSelected = $$v;
+      },
+      expression: "tiposFinanciamientoSelected"
+    }
+  }), _vm._v(" "), _c("v-select", {
     attrs: {
       dense: "",
       outlined: "",
@@ -289313,7 +289338,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-2ac9cd79] {\r\n    font-size: 1em;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-2ac9cd79] {\r\n    font-size: 1em;\n}\r\n", ""]);
 
 // exports
 
@@ -290624,7 +290649,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../node_modules/c
 
 
 // module
-exports.push([module.i, "\nlegend[data-v-3a846da8] {\r\n  font-size: 1em;\n}\r\n", ""]);
+exports.push([module.i, "\nlegend[data-v-3a846da8] {\r\n    font-size: 1em;\n}\r\n", ""]);
 
 // exports
 
