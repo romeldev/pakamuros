@@ -131,12 +131,12 @@
             <!--template v-slot:[`item.ServicioIngreso.Nombre`]="{ item }">
                 {{ item.ServicioIngreso.Nombre | capitalize }}
             </template-->
-            <template v-slot:[`item.FechaIngreso`]="{ item }">
+            <!--template v-slot:[`item.FechaIngreso`]="{ item }">
                 {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
             </template>
             <template v-slot:[`item.FechaEgreso`]="{ item }">
                 {{ $moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
-            </template>
+            </template-->
             <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
                 <v-chip x-small dark
                     :color="item.CuentaColor"
