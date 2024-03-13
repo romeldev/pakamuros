@@ -8,7 +8,7 @@ use GuzzleHttp\Client as GuzzleClient;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
 use GuzzleHttp\Psr7\Utils;
 
-class Arfsis {
+class OpenClinic {
 
     public $url;
     public $usuario;
@@ -52,7 +52,11 @@ class Arfsis {
         ];
 
         try {
-            $request = new GuzzleRequest('POST', 'http://172.16.100.90:10088/opensis/arfsisweb/controllers/tramas/savePackageTramas.jsp', $headers);
+
+            // $api = 'http://172.16.100.90:10088/opensis/arfsisweb/controllers/tramas/savePackageTramas.jsp';
+            $api = "{$this->url}/controllers/tramas/savePackageTramas.jsp";
+
+            $request = new GuzzleRequest('POST', $api, $headers);
             $response = $client->sendAsync($request, $options)->wait();
             $httpCode = $response->getStatusCode();
             $body = (string) $response->getBody();
@@ -69,6 +73,56 @@ class Arfsis {
             $res['message'] = 'Exception: (code:'.$e->getCode().') '.$e->getMessage();
         }
         return $res;
+    }
+
+    public function consultarObservaciones($nombrePaquete)
+    {
+        $path = storage_path("app/procesados/{$nombrePaquete}.txt");
+
+        if(!file_exists($path)){
+            return [
+                'success' => false,
+                // 'message' => "El archivo {$nombrePaquete}.txt no existe",
+                'message' => "No se encontro el archivo de observaciones del paquete {$nombrePaquete}",
+                'data' => null,
+            ];
+        }
+
+        $contents = file_get_contents($path);
+        
+        $lines = explode("\n", $contents);
+
+        // dd($lines);
+        $data = [];
+
+        foreach ($lines as $line) {
+
+            if(trim($line)=='') continue;
+            
+            $parts = explode('|', $line);
+            $renaes = $parts[0]?? null;
+            $lote = $parts[1]?? null;
+            $correlativo = $parts[2]?? null;
+            $descripcion = $parts[3]?? null;
+
+            // buscar posicion de los dos puntos de derecha a izquierda
+            // $pos = strrpos($text, ':');
+            // $codigo = trim(substr($text, 0, $pos));
+            // $message = trim(substr($text, $pos+1));
+
+            $data[] = [
+                'Renaes' => $renaes,
+                'Lote' => $lote,
+                'Correlativo' => $correlativo,
+                'Descripcion' => $descripcion,
+            ];
+        }
+
+        return [
+            'success' => true,
+            'message' => 'Consulta exitosa',
+            'data' => $data,
+        ];
     }
 
 }
