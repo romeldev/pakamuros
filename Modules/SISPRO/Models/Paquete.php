@@ -424,7 +424,8 @@ class Paquete extends ModelSISPRO {
     public function enviar()
     {
         $arfsis = new Arfsis();
-        $res = $arfsis->enviarPaquete($this->filepath);
+        // $res = $arfsis->enviarPaquete($this->filepath);
+        $res = $arfsis->enviarPaquete($this->filepathGenerados);
 
         if($res['success']) {
             $this->RespuestaEnvio = $res['data'];
