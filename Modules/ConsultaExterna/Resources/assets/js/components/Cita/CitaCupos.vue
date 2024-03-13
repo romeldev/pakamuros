@@ -38,7 +38,14 @@
                                     <span v-if="item.IdCita">
                                         <span class="mr-3">H: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
-                                        <span> {{ item.TipoFinanciamiento }}</span>
+                                        <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
+                                        <v-chip small color="orange"
+                                            text-color="white"
+                                            v-if="item.EsCitaAdicional"
+                                        >
+                                            <v-icon left small> mdi-star</v-icon>
+                                            Adicional
+                                        </v-chip>
                                     </span>
                                     <span v-else>.</span>
                                 </v-col>
@@ -51,6 +58,12 @@
                             v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
                             <v-list-item-title>
                                 Nuevo
+                            </v-list-item-title>
+                        </v-list-item>
+                        <v-list-item @click="clickCrud('transfer', item)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
+                            <v-list-item-title>
+                                Asignar Cita
                             </v-list-item-title>
                         </v-list-item>
                         <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
@@ -99,6 +112,7 @@
         </v-card-actions>
 
         <AdmisionForm ref="AdmisionForm" @submited="submited" />
+        <BuscarCita ref="BuscarCita" :programcion="programacion"/>
         <PrintTicket ref="PrintTicket" />
     </v-card>
 </template>
@@ -106,6 +120,8 @@
 <script>
 import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 import PrintTicket from '@moduleCE/components/Admision/PrintTicket.vue'
+import BuscarCita from './BuscarCita.vue'
+
 
 export default {
     props: {
@@ -115,6 +131,7 @@ export default {
     components: {
         AdmisionForm,
         PrintTicket,
+        BuscarCita
     },
 
     props: {
@@ -211,7 +228,7 @@ export default {
             });
         },
         displayEvent(data) {
-            
+
             if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
                 if(data['cita']['EsCitaAdicional']){
                     this.$emit('updateCupo',data['cita'],data['action'])
@@ -219,11 +236,11 @@ export default {
                 }
                 if(data['action']=='create'){
                     const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
-                    this.citas.splice(index, 1)
+                    if(index >= 0)this.citas.splice(index, 1)
                     this.citas.push(data['cita'])
                 }else if(data['action']=='delete'){
-                    const index = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
-                    this.citas.splice(index, 1)
+                    const indexDelete = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
+                    if(indexDelete >= 0)this.citas.splice(indexDelete, 1)
                 }
                 this.$emit('updateCupo',data['cita'],data['action'])
             }  
@@ -246,7 +263,7 @@ export default {
                     index >= 0 ? this.citas.splice(index, 1) : ''
                     // eliminamos cupo de la lista de cupos
                     const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
-                    index2 >=0 ? this.ocupados.splice(index2, 1) : ''
+                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''
                     
                 }
             }   
@@ -258,9 +275,15 @@ export default {
 
         async clickCrud(action, item, ocupado) {
             // registro cupo y lanzo websocket  
-            if (action=='create' && ocupado != 1 && !item.EsCitaAdicional) {
+            if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
+                
                 if(!await this.lanzarEvento(item,'abrir'))return
+                if (action=='transfer'){
+                    await this.$refs.BuscarCita.open(this.programacion, item);
+                    return
+                }
             }
+
             this.$refs.AdmisionForm.open({ action: action, item: item})
         },
 

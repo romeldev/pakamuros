@@ -57,18 +57,7 @@
                 </v-autocomplete>
             </v-col>
             <v-col class="col-md-3 col-lg-3">
-                <v-autocomplete dense outlined clearable
-                    label="Paciente"
-                    :items="pacientes"
-                    placeholder="Paciente [Apellidos y Nombres]"
-                    v-model="form.pacienteId"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @change="pacienteChange()"
-                    @keyup="buscarPaciente($event)"
-                    prepend-inner-icon="mdi-account-search"
-                >
-                </v-autocomplete>
+                <CBuscadorPaciente @selected="selected" />
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field dense outlined clearable
@@ -104,6 +93,15 @@
                 </v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
+                <v-select hide-details dense
+                    :items="tipoFiltro"
+                    v-model="form.filtroFecha"
+                    outlined
+                    label="Tipo"
+                    @change="getData()"
+                ></v-select>
+            </v-col>
+            <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_desde" type="date" clearable
                     value-format="yyyy-MM-dd" 
                     format="dd/MM/yyyy" 
@@ -115,12 +113,30 @@
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field v-model="form.fecha_hasta" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Fin" 
+                    hide-details 
+                    dense
+                    @keyup.enter="getData()"
                     outlined></v-text-field>
             </v-col>
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+
+            <template v-slot:[`item.ApellidosNombre`]="{ item }">
+                {{ item.ApellidosNombre | capitalize }}
+            </template>
+            <!--template v-slot:[`item.ServicioIngreso.Nombre`]="{ item }">
+                {{ item.ServicioIngreso.Nombre | capitalize }}
+            </template-->
+            <template v-slot:[`item.FechaIngreso`]="{ item }">
+                {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+            </template>
+            <template v-slot:[`item.FechaEgreso`]="{ item }">
+                {{ $moment(item.FechaEgreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+            </template>
             <template v-slot:[`item.CuentaDescripcion`]="{ item }" >
                 <v-chip x-small dark
                     :color="item.CuentaColor"
@@ -142,7 +158,10 @@
   </template>
   
   <script>
-  export default {
+import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
+
+
+export default {
     props: {
         tipo: String,
     },
@@ -154,11 +173,13 @@
         headers: [],
         pacientes: [],
         form : new Form({
+            filtroFecha: 'I',
             archivo: null,
             departamentoId: null,
             especialidadId: null,
             servicioId: null,
             tipoServicio: null,
+            pacienteId: null,
             fecha_desde : Moment().format("YYYY-MM-DD"),
             fecha_hasta: Moment().format("YYYY-MM-DD"),
         }),
@@ -178,6 +199,11 @@
         pageCount: 0,
         itemsPerPage: 10,
         pageOptions: [10, 25, 50, 100],
+
+        tipoFiltro : [
+            { text: "Ingreso", value: "I" },
+            { text: "Egreso", value: "E" },
+        ],
 
         headers: [
             { text: "Nro Cuenta", value: "IdCuentaAtencion" },
@@ -205,6 +231,11 @@
        
     },
     methods: {
+        selected(pacienteId){
+            this.form.pacienteId = pacienteId
+            this.getData();
+        },
+
         departamentoChange(){
             this.getData()
             this.servicios = []
@@ -220,27 +251,6 @@
         },
         exportPdf(item) {
             window.open(`/emergencia/reportes/${item.IdAtencion}/formato`, '_blank')
-        },
-        pacienteChange(){
-            this.getData()
-            if (!this.form.pacienteId) {
-                this.pacientes = []
-            }
-            
-        },
-        async buscarPaciente(event){
-            const dato = event.target.value
-            if (dato.length >= 3) {
-                try {
-                    const {data} = await axios.post('/emergencia/buscar-paciente',{
-                        data : event.target.value
-                    });
-                    this.pacientes = data
-                } catch (error) {
-                    this.$toast("error", error.message);
-                }
-            }
-  
         },
         exportExcel(){
 
