@@ -54,9 +54,17 @@
                     mobile-breakpoint="0"
                 >
                     <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn @click="onSelect(item)" icon small title="Transferir Cita">
+                        <v-btn v-if="item.EstadoFecha && item.EstadoEspecialidad && item.EstadoCodigoServicioRenaes && item.EstadoTiempoPromedioAtencion "  @click="onSelect(item)" icon small title="Transferir Cita">
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
+                        <v-tooltip v-if="!item.EstadoFecha || !item.EstadoEspecialidad || !item.EstadoCodigoServicioRenaes || !item.EstadoTiempoPromedioAtencion " top >
+                                  <template v-slot:activator="{ on, attrs }">
+                                    <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
+                                      <v-icon>mdi-alert </v-icon>
+                                    </v-btn>
+                                  </template>
+                                  <span>{{mostrarMensaje(item)}}</span>
+                        </v-tooltip>
                     </template>
                     <template v-slot:[`item.FechaNacimiento`]="{ item }" >
                         {{  item.FechaNacimiento? $moment(item.FechaNacimiento).format('DD/MM/YYYY'): null }}
@@ -105,6 +113,8 @@ export default {
             pageCount: 0,
             itemsPerPage: 10,
 
+            message: null,
+
             headers: [
                 { text: '', value: 'actions', width: '50px', align: 'center' },
                 { text: 'N° Historia', value: 'NroHistoria' },
@@ -129,9 +139,22 @@ export default {
     },
 
     methods: {
-        onNew() {
-            this.$emit('click:new')
-            this.close()
+        
+        mostrarMensaje(item){
+            let mensaje = ''
+            if(!item.EstadoFecha){
+                mensaje += 'Cita con fecha pasada, '
+            }
+            if(!item.EstadoEspecialidad){
+                mensaje += 'Especialidades diferentes, '
+            }
+            if(!item.EstadoCodigoServicioRenaes){
+                mensaje += 'Servicios diferentes, '
+            }
+            if(!item.EstadoTiempoPromedioAtencion){
+                mensaje += 'Tiempo de atención diferente'
+            }
+            return mensaje
         },
 
         async onSelect(data) {
@@ -175,8 +198,13 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                this.estadoModal = true
-                this.close()
+                if (data.data) {
+                    this.estadoModal = true
+                    this.close()
+                }else {
+                    this.$toast('info', 'Cita no cumple con requisitos de Reprogramación')
+                }
+                
             } catch (error) {
                 console.log(error);
             }

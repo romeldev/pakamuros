@@ -2,6 +2,8 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use Carbon\Carbon;
+use Modules\Programacion\Models\Consultorio;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class BuscarCitaTransferResource extends JsonResource
@@ -13,10 +15,15 @@ class BuscarCitaTransferResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   
+        $servicioOrigen = Consultorio::find($request->servicioOrigen);
+
+        $codigoServicioRenaes   = $servicioOrigen->codigoServicioRenaes;
+        $tiempoPromedioAtencion = $servicioOrigen->TiempoPromedioAtencion;
         return [
             'IdCita' => $this->IdCita,
             'Fecha' => $this->Fecha->format('d/m/Y'),
+            'EstadoFecha' => $this->Fecha >=  Carbon::today() ? true : false,
             'HoraInicio' => $this->HoraInicio,
             'HoraFin' => $this->HoraFin,
             'IdPaciente' => $this->IdPaciente,
@@ -24,6 +31,7 @@ class BuscarCitaTransferResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdMedico' => $this->IdMedico,
             'IdEspecialidad' => $this->IdEspecialidad,
+            'EstadoEspecialidad' => $this->IdEspecialidad == $request->especialidadId ? true : false,
             'IdServicio' => $this->IdServicio,
             'IdProgramacion' => $this->IdProgramacion,
             'IdProducto' => $this->IdProducto,
@@ -33,6 +41,8 @@ class BuscarCitaTransferResource extends JsonResource
             'FechaReferencia' => $this->FechaReferencia,
             'ServicioNombre'    => $this->servicio->Nombre,
 
+            'EstadoCodigoServicioRenaes' => $this->servicio->codigoServicioRenaes == $codigoServicioRenaes ? true : false,
+            'EstadoTiempoPromedioAtencion' => $this->servicio->TiempoPromedioAtencion == $tiempoPromedioAtencion ? true : false,
 
             'IdCuenta' => $this->Atencion->IdCuenta,
             'Especialidad' => $this->Especialidad->Nombre,

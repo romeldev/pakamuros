@@ -1,0 +1,66 @@
+<template>
+    <v-card flat class="d-flex">
+        <v-autocomplete dense outlined clearable
+                    label="Médico"
+                    :items="medicos"
+                    placeholder="Médico"
+                    v-model="medicoId"
+                    hide-details="auto"
+                    class="input-prepend"
+                    @keyup="buscarMedico($event)"
+                    @change="medicoChange()"
+                    prepend-inner-icon="mdi-account-search"
+                >
+        </v-autocomplete>
+    </v-card>
+</template>
+
+<script>
+
+export default {
+    data() {
+        return {
+            medicos: [],
+            medicoId: null,
+
+            loading: false,
+        }
+    },
+
+    methods: {
+
+        async buscarMedico(event){
+            const dato = event.target.value
+            if (dato.length >= 3) {
+                this.loading = true
+                try {
+                const {data} = await axios.post('/programacion/buscar-medico',{
+                    data : event.target.value
+                });
+                this.medicos = data
+                } catch (error) {
+                    this.$toast("error", error.message);
+                } finally {
+                    this.loading = false
+                }
+            }
+            
+        },
+
+        medicoChange(){
+            if (!this.medicoId) {
+                this.medicos = []
+            }
+            this.$emit('selected',this.medicoId)
+            
+        },
+
+    }
+}
+</script>
+
+<style>
+    .select-prepend > .v-input__prepend-outer {
+        margin-top: 0px !important;
+    }
+</style>

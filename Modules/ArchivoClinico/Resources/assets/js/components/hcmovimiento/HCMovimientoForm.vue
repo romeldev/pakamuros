@@ -302,6 +302,7 @@
   
   <script>
   import { mapActions } from "vuex";
+
   export default {
     data() {
       return {
@@ -557,7 +558,6 @@
           }
           this.closeForm();
         } catch (error) {
-          console.log(error);
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
           }

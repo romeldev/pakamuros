@@ -57,18 +57,7 @@
                 </v-autocomplete>
             </v-col>
             <v-col class="col-md-3 col-lg-3">
-                <v-autocomplete dense outlined clearable
-                    label="Paciente"
-                    :items="pacientes"
-                    placeholder="Paciente [Apellidos y Nombres]"
-                    v-model="form.pacienteId"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @change="pacienteChange()"
-                    @keyup="buscarPaciente($event)"
-                    prepend-inner-icon="mdi-account-search"
-                >
-                </v-autocomplete>
+                <CBuscadorPaciente @selected="selected" />
             </v-col>
             <v-col class="col-md-2 col-lg-2">
                 <v-text-field dense outlined clearable
@@ -169,6 +158,8 @@
   </template>
   
   <script>
+import CBuscadorPaciente from '../../../../../../../resources/js/components/common/CBuscadorPaciente.vue';
+
 
 export default {
     props: {
@@ -188,6 +179,7 @@ export default {
             especialidadId: null,
             servicioId: null,
             tipoServicio: null,
+            pacienteId: null,
             fecha_desde : Moment().format("YYYY-MM-DD"),
             fecha_hasta: Moment().format("YYYY-MM-DD"),
         }),
@@ -239,6 +231,11 @@ export default {
        
     },
     methods: {
+        selected(pacienteId){
+            this.form.pacienteId = pacienteId
+            this.getData();
+        },
+
         departamentoChange(){
             this.getData()
             this.servicios = []
@@ -254,27 +251,6 @@ export default {
         },
         exportPdf(item) {
             window.open(`/emergencia/reportes/${item.IdAtencion}/formato`, '_blank')
-        },
-        pacienteChange(){
-            this.getData()
-            if (!this.form.pacienteId) {
-                this.pacientes = []
-            }
-            
-        },
-        async buscarPaciente(event){
-            const dato = event.target.value
-            if (dato.length >= 3) {
-                try {
-                    const {data} = await axios.post('/emergencia/buscar-paciente',{
-                        data : event.target.value
-                    });
-                    this.pacientes = data
-                } catch (error) {
-                    this.$toast("error", error.message);
-                }
-            }
-  
         },
         exportExcel(){
 

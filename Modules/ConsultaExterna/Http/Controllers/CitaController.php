@@ -139,17 +139,7 @@ class CitaController extends Controller
 
     public function listarCitaPeriodoServicio(Request $request){
 
-        $servicioOrigen = Consultorio::find($request->servicioOrigen);
-
-        $codigoServicioRenaes   = $servicioOrigen->codigoServicioRenaes;
-        $tiempoPromedioAtencion = $servicioOrigen->TiempoPromedioAtencion;
-
-        $citas = Cita::whereDate('Fecha', '>=', Carbon::today())
-                    ->where('IdEspecialidad',$request->especialidadId)
-                    ->whereHas('servicio', function($q) use ($codigoServicioRenaes, $tiempoPromedioAtencion){
-                        $q->where('codigoServicioRenaes',$codigoServicioRenaes);
-                        $q->where('TiempoPromedioAtencion',$tiempoPromedioAtencion);
-                    })
+        $citas = Cita::where('IdEstadoCita',1)
                     ->when($request->buscarTexto,function($q, $value){
                         $q->where(function ($query) use ($value) {
                             $query->whereHas('paciente', function ($q) use ($value) {
@@ -163,9 +153,14 @@ class CitaController extends Controller
     }
 
     public function transferirCita(Request $request){
-
+        
         $cita = $request->cita;
         $cupo = $request->cupo;
+
+        if (!$cita['EstadoFecha'] || !$cita['EstadoEspecialidad'] || !$cita['EstadoCodigoServicioRenaes']  || !$cita['EstadoTiempoPromedioAtencion']) {
+            return response()->json(['data' => null]);
+        }
+
         DB::connection('sigh')->beginTransaction();
         try {
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);

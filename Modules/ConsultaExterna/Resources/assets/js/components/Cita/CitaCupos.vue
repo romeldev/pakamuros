@@ -263,7 +263,7 @@ export default {
                     index >= 0 ? this.citas.splice(index, 1) : ''
                     // eliminamos cupo de la lista de cupos
                     const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
-                    index2 >=0 ? this.ocupados.splice(index2, 1) : ''
+                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''
                     
                 }
             }   
