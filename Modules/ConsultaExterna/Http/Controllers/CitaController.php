@@ -139,8 +139,8 @@ class CitaController extends Controller
     }
 
     public function listarCitaPeriodoServicio(Request $request){
-
         $citas = Cita::where('IdEstadoCita',1)
+                    ->whereDate('Fecha','>=',Carbon::today() )
                     ->when($request->buscarTexto,function($q, $value){
                         $q->where(function ($query) use ($value) {
                             $query->whereHas('paciente', function ($q) use ($value) {
