@@ -99,6 +99,7 @@
                                 :error=" servicioDestinomsg ? servicioDestinomsg : form.errors.has('servicio_destino')"
                                 :error-messages="form.errors.get('servicio_destino')"
                                 @change="selectServicioDestino()"
+                                @keyup.enter="getDataCitasAsignadas()"
                             ></v-autocomplete>           
                         </v-col>
                         <v-col class="d-flex pb-0 pt-1 pr-4" cols="12" md="4">
@@ -137,24 +138,19 @@
                           v-model="form.fecha" 
                           label="Fecha"
                           :error="form.errors.has('fecha')"
+                          @keyup.enter="getDataCitasAsignadas()"
                           type="date">
+                          
                         </v-text-field>
                       </v-col>
                       <v-col class="d-flex pb-0 pt-1 pr-0" cols="12" md="4" v-if="form.operadorFiltro == 'entre'">
                         <v-text-field dense outlined clearable 
                           v-model="form.fecha_hasta" 
-                          label="Hasta" 
+                          label="Hasta"
+                          @keyup.enter="getDataCitasAsignadas()" 
                           type="date">
                         </v-text-field>
                       </v-col>
-                      <!--v-col class="d-flex pb-0 pt-1" cols="12" md="5" v-if="form.operadorFiltro != 'entre'">
-                          <v-checkbox 
-                              :disabled="readonly"
-                              v-model="form.EsUsadoEnCaja"
-                              label="Solo Servicios con Solicitud"
-                              class="small-label"
-                              ></v-checkbox>
-                      </v-col-->
                     </v-row>
                 </fieldset>
             </v-col>
@@ -193,8 +189,8 @@
                                 {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
-                              <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
-                              <td class="text-truncate">{{ item.fecha_cita }}</td>
+                              <td class="text-truncate"> {{ $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
+                              <td class="text-truncate">{{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
                               <td class="text-truncate">{{ item.servicio.Nombre }}</td>
                               <td>
@@ -306,13 +302,14 @@
   
   <script>
   import { mapActions } from "vuex";
+
   export default {
     data() {
       return {
         ApiFilter : { // url de acuerdo al tipo de movimineto
           1 : '/archivoclinico/cita-asignada-list',
-          2 : '/archivoclinico/hospitalizacion-list',
-          3 : '/archivoclinico/hospitalizacion-list',
+          2 : '/archivoclinico/cita-asignada-list',
+          3 : '/archivoclinico/cita-asignada-list',
           9 : '/archivoclinico/devolucion-hc',
         },
         noGenerico : { // tipos de motivo , para ocultar ciertos formularios
@@ -331,7 +328,7 @@
         loadingForm: false,   
         tab: 0,
         items: [],
-        IdServicioArchivo: 48, // ID FIJO DEL SERVICIO ARCHIVO
+        IdServicioArchivo: null,
         empleadosTransporte: [],
         empleadosRecepcion: [],
         message: null,
@@ -375,7 +372,6 @@
           Observacion: null,
           empleadoTransporte: null,
           empleadoRecepcion: null,
-          //IdGrupoMovimiento: ,
         }),
         meta: {
             motivoMovimiento: [],
@@ -464,7 +460,7 @@
               const itemTemp=  JSON.parse(JSON.stringify(item));
               this.form.fill(itemTemp);
           }catch(error){
-              this.toast('error', 'No se pudo recuperar la informacion!!.')
+              this.toast('error', 'No se pudo recuperar la información!!.')
           }finally{
               this.loading=false
           }
@@ -562,7 +558,6 @@
           }
           this.closeForm();
         } catch (error) {
-          console.log(error);
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
           }
@@ -650,6 +645,7 @@
           this.loadingMeta = true;
           const { data } = await this.fetchCommon('getMetaMovimientoHCForm');
           this.meta = data;
+          this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
           this.loadedMeta = true;
           
         } catch (error) {
@@ -710,27 +706,23 @@
         const key = this.form.IdMotivo;
         switch (key) {
           case 1:
-            if (item.facturacionCuentaAtencion) { // SOLO SE FILTRA PAGO SI ES POR CE
-              if (item.facturacionCuentaAtencion.IdEstado == 4)return true;
+            if (item.facturacionCuentaAtencion && item.forma_pago.GeneraPago==1 ) { // SOLO SE FILTRA PAGO SI ES POR CE
+              if (item.ordenServicio[0].IdEstadoFacturacion == 4)return true;
               else return false;
             }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)) {
               return true;
             }else{
               return false;
             }
-            break;
           case 7:
             return true
-            break;
           case 9:
               if(item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)   return false;
               else  return true;
-            break;
         
           default: // 4,5,6,8,10
             if(item.ultimoMovimiento !=null && item.ultimoMovimiento.IdServicioDestino != this.IdServicioArchivo)   return false;
             else  return true;
-            break;
         }
       },
       mostrarMensaje(item){
@@ -746,7 +738,7 @@
         if (item.forma_pago) {
           if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
             if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-            else if (item.facturacionCuentaAtencion.IdEstado != 4) message += ' Falta realizar pago';
+            else if (item.ordenServicio[0].IdEstadoFacturacion != 4) message += ' Falta realizar pago';
           }
         }
         
@@ -762,7 +754,7 @@
       height: 48px;
     }
     .fila-invalida {
-      background-color: #fff5f0 !important; /* Puedes ajustar el color según tus preferencias */
+      background-color: #fff5f0 !important;
     }
     .text-info {
       color: blue;

@@ -13,6 +13,7 @@ use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use Modules\Hospitalizacion\Entities\AtencionEstanciaHospitalaria;
 use App\SIGH\Models\Common\Cita;
+use App\SIGH\Models\Facturacion\OrdenServicio;
 
 class Atencion extends Model
 {
@@ -166,6 +167,11 @@ class Atencion extends Model
 
     public function ultimoMovimiento(){ //all
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
+    }
+
+    public function ordenesServicio() //all
+    {
+        return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
 
     public function cita(){
