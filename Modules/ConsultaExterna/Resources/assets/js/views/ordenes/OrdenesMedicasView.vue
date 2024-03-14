@@ -68,7 +68,8 @@ export default {
     mounted() {
         this.headers = [
             { text: "N° Cuenta", align: "start", sortable: false, value: "IdCuentaAtencion", },
-            { text: "HC", align: "start", sortable: false, value: "HC", },
+            { text: "N° Archivo", align: "start", sortable: false, value: "NumeroArchivo", },
+            { text: "N° Historia", align: "start", sortable: false, value: "NumeroHistoria", },
             { text: "Paciente", align: "start", sortable: false, value: "Paciente", },
             { text: "ServicioIngreso", align: "start", sortable: false, value: "ServicioIngreso", },
             { text: "MedicoIngreso", align: "start", sortable: false, value: "MedicoIngreso", },

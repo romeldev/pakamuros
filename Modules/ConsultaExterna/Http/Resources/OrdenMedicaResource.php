@@ -45,6 +45,9 @@ class OrdenMedicaResource extends JsonResource
 
             'DestinoAtencion'           => $this->DestinoAtencion->Descripcion,
             'Observaciones'             => $this->AtencionCe->CitaObservaciones,
+            "NumeroHistoria"            => $this->paciente->NumeroHistoria,
+            "NumeroArchivo"             => $this->paciente->NumeroArchivo,
+
         ];
     }
 }
