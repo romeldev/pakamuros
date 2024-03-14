@@ -12,6 +12,17 @@ class ArchivoController extends Controller
 {
     public function bajar(Archivo $archivo)
     {
+        $documento = $archivo->Documentos->first();
+
+        $contents = $documento->Original;
+
+        $title = 'ARCHIVO-'.$archivo->IdArchivo.'.pdf';
+
+        header('Content-Type: application/pdf');
+        header('Content-Disposition: attachment; filename="'.$title.'"');
+        echo $contents;
+        return;
+
         $documentos = $archivo->Documentos;
 
         $zipPath = Archivo::zipPath();
@@ -35,7 +46,6 @@ class ArchivoController extends Controller
         $zip->addFromString('config.txt', json_encode($config));
 
         $zip->close();
-
 
         // Descarga el archivo ZIP
         return response()->download($zipPath,  basename($zipPath))->deleteFileAfterSend(true);
@@ -84,6 +94,8 @@ class ArchivoController extends Controller
 
         $token = $archivo->Token;
 
+        // dd($token);
+
         $data = [
             "token" => $token,
             "rutabajada" => url("/firma/archivos/$id/bajar"),
@@ -106,7 +118,7 @@ class ArchivoController extends Controller
             "fechastamp" => "Cajamarca, 07 de febrero de 2024",
             "local" => "Hospital Jaén - UCTI - Ing. Sist. ANALISTA DE DATOS",
             "localfull" => "Hospital General Jaén - UNIDAD DE COMUNICACIONES Y TECNOLOGIAS DE LA INFORMACION - Ingeniero de Sistemas ANALISTA DE DATOS",
-            "firmamasiva" => true,
+            "firmamasiva" => false,
             "firmatitularavanzada" => false,
             "esmultiple" => false,
             "esmultipledestino" => false,
@@ -121,7 +133,7 @@ class ArchivoController extends Controller
             "novalidarfirmante" => true
         ];
 
-        $data64 = base64_encode(json_encode($data));
+        $data64 = base64_encode(json_encode($data, JSON_UNESCAPED_SLASHES));
 
         return response()->json(['data' => $data64]);
     }
