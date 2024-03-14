@@ -93,12 +93,13 @@ class CitaController extends Controller
                     ->table('CuposTemp as c')
                     ->join('ProgramacionMedica as pm','pm.IdProgramacion','=','c.IdProgramacion')
                     ->join('Especialidades as esp','esp.IdEspecialidad','=','pm.IdEspecialidad')
+                    ->join('Servicios as serv','serv.IdServicio','=','pm.IdServicio')
                     ->join('Medicos as m','m.IdMedico','=','pm.IdMedico')
                     ->join('Empleados as e','e.IdEmpleado','=','m.IdEmpleado')
                     ->join('Empleados as eu','eu.IdEmpleado','=','c.IdEmpleado')
-                    ->select('c.Id','pm.IdProgramacion','esp.Nombre as Especialidad',
-                            DB::raw("concat(e.ApellidoPaterno,' ',e.ApellidoMaterno,' ',e.Nombres) as medico "),
-                            DB::raw("concat(eu.ApellidoPaterno,' ',eu.ApellidoMaterno,' ',eu.Nombres) as empleado "),
+                    ->select('c.Id','pm.IdProgramacion','esp.Nombre as Especialidad','serv.Nombre as Servicio',
+                            DB::raw("concat(e.ApellidoPaterno,' ',e.ApellidoMaterno,' ',e.Nombres) as Medico "),
+                            DB::raw("concat(eu.ApellidoPaterno,' ',eu.ApellidoMaterno,' ',eu.Nombres) as Empleado "),
                             'c.Fecha','c.HoraInicio','c.HoraFin','c.FechaRegistro','c.HoraRegistro')
                     ->when($request->Fecha, function($q, $value){
                         $q->where('c.Fecha',$value);

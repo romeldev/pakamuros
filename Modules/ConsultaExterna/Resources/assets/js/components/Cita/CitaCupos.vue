@@ -157,7 +157,11 @@ export default {
         },
 
         showBtnAdicional() {
+            //let now = this.$moment().format('HH:mm')
             return this.cupos.length > 0 && !this.citasInCupos.some(item => item.IdCita == null)
+            /*return this.cupos.length > 0 && !this.citasInCupos.some(item => {
+                return this.$moment(item.HoraInicio,'HH:mm').format('HH:mm') >= now && item.IdCita == null
+            })*/
         },
 
         citasInCupos() {

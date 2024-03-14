@@ -324,11 +324,13 @@ class MovimientoHCController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
 
+            $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             MovimientoHistoria::find($request->IdMovimiento)->update([
                 'IdEmpleadoTransporte'  => $request->IdEmpleadoTransporte,
                 'IdEmpleadoRecepcion'   => $request->IdEmpleadoRecepcion,
                 'Observacion'           => $request->Observacion,
             ]);
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray() );
             DB::connection('sigh')->commit();
             return response()->json(['message'=>true , 'data'=> $request->all()]);
         } catch (\Exception $e) {
