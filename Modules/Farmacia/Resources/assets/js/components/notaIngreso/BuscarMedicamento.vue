@@ -47,7 +47,7 @@ export default {
             type: Boolean,
             default: true,
         },
-        tipoPrecioNiN: {
+        tipoPrecioNiNs: {
             type: Number,
         }
     },
@@ -110,10 +110,10 @@ export default {
                 this.items = []
                 const params = {
                     ...this.filtro.data(),
-                    tipoPrecioNiN: this.tipoPrecioNiN,
+                    tipoPrecioNiNs: this.tipoPrecioNiNs,
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
-                    service: 'getMedicamentosSegunConcepto'
+                    service: 'medicamentosNiFarm'
                 }
                 const { data } = await axios.get(`/farmacia/common`, { params })
                 this.items = data.data

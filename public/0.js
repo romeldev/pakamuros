@@ -2215,14 +2215,14 @@ __webpack_require__.r(__webpack_exports__);
       name: "farmacia.nota.ingreso"
     },
     clave: "NIF"
-  }
-  // {
-  //     icon: "mdi-clipboard-arrow-up-outline",
-  //     title: "Nota Salida Farmacia",
-  //     to: { name: "farmacia.nota.salida" },
-  //     clave: "NSF",
-  // },
-  ]
+  }, {
+    icon: "mdi-clipboard-arrow-up-outline",
+    title: "Nota Salida Farmacia",
+    to: {
+      name: "farmacia.nota.salida"
+    },
+    clave: "NSF"
+  }]
 });
 
 /***/ }),

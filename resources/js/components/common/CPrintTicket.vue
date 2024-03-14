@@ -59,10 +59,11 @@
                         <v-text-field dense outlined
                             label="Copias"
                             v-model="form.Reportes[0].copies"
+                            v-mask="'#'"
                             hide-details="auto"
+                            @change="changeCopies"
                             :error="form.errors.has('Reportes.0.copies')"
                             :error-messages="form.errors.get('Reportes.0.copies')"
-                            disabled
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -122,16 +123,21 @@ export default {
         changePrinter() {
             localStorage.setItem('common.IdPrinterTicket', this.form.IdPrinterTicket)
         },
+        changeCopies(value) {
+            localStorage.setItem('common.CopiesTicket', value)
+        },
 
-        open(Url, copies = 1) {
+        open(Url) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
 
             this.form.Reportes[0].url = `${Url}?session=${this.$user().session_id}`
-            this.form.Reportes[0].copies = copies
             if(localStorage.getItem('common.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))
+            }
+            if (localStorage.getItem('common.CopiesTicket')) {
+                this.form.Reportes[0].copies = parseInt(localStorage.getItem('common.CopiesTicket'))
             }
         },
 

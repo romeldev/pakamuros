@@ -23,6 +23,7 @@ use Modules\Common\Models\Empleado;
 use Modules\Common\Models\ListBarGrupo;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Maestro\Models\TipoServicio as ModelsTipoServicio;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
@@ -32,10 +33,56 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $openClinic = new OpenClinic();
-        $res = $openClinic->consultarObservaciones('0000421020240310012.zip');
+        // $openClinic = new OpenClinic();
+        // $res = $openClinic->consultarObservaciones('0000421020240310012.zip');
+        // dd($res);
 
-        dd($res);
+
+        $data = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->where(function($q) {
+                $q->whereHas('SolicitudesEspecialidades', function($q){
+                    $q->where('IdEstado', 1);
+                })
+                ->orWhereHas('AtencionInterconsultas', function($q){
+                    $q->where('Estado', 1);
+                })
+                ->orWhereHas('Recetas', function($q){
+                    $q->where('idEstado', '<>', 0);
+                });
+            })
+
+            ->when($request->user_medico_id, function($value){
+                $value->whereHas('MedicoIngreso', function($value){
+                    $value->where('IdEmpleado', $request->user_medico_id);
+                });
+            })
+            ->when($request->user_medico_id, function($value){
+                $value->whereHas('Paciente', function($value){
+                    $value->where('NroHistoriaClinica', $value);
+                });
+            })
+
+            ->with([
+                'Paciente',
+                'MedicoIngreso.Empleado',
+                'ServicioIngreso',
+                'SolicitudesEspecialidades' => function ($query) {
+                    $query->where('IdEstado', 1)->with(['Especialidad', 'Diagnostico']);
+                },
+                'AtencionInterconsultas' => function ($query) {
+                    $query->where('Estado', 1)->with(['EspecialidadSolicitada', 'InterconsultaDiagnosticos.Diagnostico']);
+                },
+                'Recetas' => function ($query) {
+                    $query->where('idEstado', '!=', 0)->with(['PuntoCarga', 'Detalles']);
+                }
+            ])
+            ->limit(10)
+            ->get()
+            ;
+
+        dd($data->toArray());
+
+
     }
 
     public function copiarWindows()
