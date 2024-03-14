@@ -85468,10 +85468,15 @@ __webpack_require__.r(__webpack_exports__);
       sortable: false,
       value: "IdCuentaAtencion"
     }, {
-      text: "HC",
+      text: "N° Archivo",
       align: "start",
       sortable: false,
-      value: "HC"
+      value: "NumeroArchivo"
+    }, {
+      text: "N° Historia",
+      align: "start",
+      sortable: false,
+      value: "NumeroHistoria"
     }, {
       text: "Paciente",
       align: "start",
@@ -85502,6 +85507,16 @@ __webpack_require__.r(__webpack_exports__);
       align: "start",
       sortable: false,
       value: "Recetas"
+    }, {
+      text: "Destino",
+      align: "start",
+      sortable: false,
+      value: "DestinoAtencion"
+    }, {
+      text: "Observacion",
+      align: "start",
+      sortable: false,
+      value: "Observaciones"
     }, {
       text: "",
       align: "start",
