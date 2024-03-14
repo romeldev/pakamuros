@@ -119,6 +119,11 @@
                         {{ interconsulta }}
                     </v-chip>
                 </template>
+                <template  v-slot:[`item.actions`]="{ item }" >
+                    <v-btn icon small color="primary" @click="openCuenta(item)">
+                        <v-icon> mdi-arrow-right-drop-circle </v-icon>
+                    </v-btn>
+                </template>
             </v-data-table>
         </v-card-text>
 
