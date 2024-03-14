@@ -19,7 +19,7 @@ class OrdenesMedicasController extends Controller
         return response()->json($data);
     }
 
-    public function records(Request $request)
+    public function records0(Request $request)
     {
         $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d');
         $desdeFecha = $periodo->start;
@@ -80,7 +80,7 @@ class OrdenesMedicasController extends Controller
         return OrdenMedicaResource::collection($data);
     }
 
-    public function recordsOld(Request $request)
+    public function records(Request $request)
     {
         $raw = $this->getRecords($request);
         return OrdenMedicaResource::collection($raw->paginate());
