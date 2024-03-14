@@ -75,6 +75,8 @@ export default {
             { text: "FechaConsulta", align: "start", sortable: false, value: "FechaIngreso", },
             { text: "Interconsultas", align: "start", sortable: false, value: "Interconsultas", },
             { text: "Solicitudes", align: "start", sortable: false, value: "Recetas", },
+            { text: "Destino", align: "start", sortable: false, value: "DestinoAtencion", },
+            { text: "Observacion", align: "start", sortable: false, value: "Observaciones", },
             { text: "", align: "start", sortable: false, value: "actions", with: "2rem" },
         ];
     },

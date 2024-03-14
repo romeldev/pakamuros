@@ -43,8 +43,8 @@ class OrdenMedicaResource extends JsonResource
             "Interconsultas"            => $intenconsultas,
             "Recetas"                   => implode(', ', $recetasText),
 
-            // '_DestinoAtencion'           => $this->DestinoAtencion->Descripcion,
-            // '_Observaciones'             => $this->AtencionCe->CitaObservaciones,
+            'DestinoAtencion'           => $this->DestinoAtencion->Descripcion,
+            'Observaciones'             => $this->AtencionCe->CitaObservaciones,
         ];
     }
 }
