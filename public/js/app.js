@@ -76551,7 +76551,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     loadingItems: false,
     // cupos: [],
     citas: [],
-    ocupados: []
+    ocupados: [],
+    now: null //this.$moment().format('YYYY-MM-DD HH:mm')
   };
 }), _defineProperty(_props$components$pro, "computed", {
   citasTipoProcedimiento: function citasTipoProcedimiento() {
@@ -76619,6 +76620,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   Echo.leave("cita");
   Echo.leave("cupo");
 }), _defineProperty(_props$components$pro, "methods", {
+  getDate: function getDate() {
+    //this.hoy = this.$moment().format('YYYY-MM-DD HH:mm')
+    this.now = this.$moment().format('YYYY-MM-DD');
+  },
   citaSocket: function citaSocket() {
     var _this2 = this;
     Echo["private"]('cita').listen(".cita", function (e) {
@@ -178311,6 +178316,11 @@ var render = function render() {
         "offset-x": "",
         "max-width": "15rem"
       },
+      on: {
+        input: function input($event) {
+          return _vm.getDate();
+        }
+      },
       scopedSlots: _vm._u([{
         key: "activator",
         fn: function fn(_ref) {
@@ -178388,7 +178398,7 @@ var render = function render() {
           return _vm.clickCrud("create", item);
         }
       }
-    }, [_c("v-list-item-title", [_vm._v("\n                            Nuevo\n                        ")])], 1) : _vm._e(), _vm._v(" "), item.IdCita == null && _vm.$can("AdmisionCE", "A") && item.Ocupado == undefined ? _c("v-list-item", {
+    }, [_c("v-list-item-title", [_vm._v("\n                            Nuevo\n                        ")])], 1) : _vm._e(), _vm._v(" "), item.IdCita == null && _vm.$can("AdmisionCE", "A") && item.Fecha >= _vm.now /*$moment(item.Fecha+' '+item.HoraInicio).format('YYYY-MM-DD HH:mm')>=hoy*/ && item.Ocupado == undefined ? _c("v-list-item", {
       on: {
         click: function click($event) {
           return _vm.clickCrud("transfer", item);
@@ -178412,7 +178422,7 @@ var render = function render() {
           return _vm.clickCrud("edit", item);
         }
       }
-    }, [_c("v-list-item-title", [_vm._v("\n                            Editar\n                        ")])], 1) : _vm._e(), _vm._v(" "), _vm.isNotNull(item.IdCita) && _vm.$can("AdmisionCE", "E") ? _c("v-list-item", {
+    }, [_c("v-list-item-title", [_vm._v("\n                            Editar\n                        ")])], 1) : _vm._e(), _vm._v(" "), _vm.isNotNull(item.IdCita) && _vm.$can("AdmisionCE", "E") && item.Fecha >= _vm.now ? _c("v-list-item", {
       on: {
         click: function click($event) {
           return _vm.clickCrud("delete", item);

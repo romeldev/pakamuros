@@ -13,7 +13,7 @@
 
         <v-card-text class="pa-0 cupos-scroll">
             <template v-for="(item, key) in citasInCupos">
-                <v-menu offset-x max-width="15rem">
+                <v-menu offset-x max-width="15rem" @input="getDate()">
                     <template v-slot:activator="{ on, attrs }">
                         <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : (item?.Ocupado == '1' ? '#FFB74D' :'#B2EDB2')" v-bind="attrs"
                             v-on="on">
@@ -61,7 +61,7 @@
                             </v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('transfer', item)"
-                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Fecha>=now /*$moment(item.Fecha+' '+item.HoraInicio).format('YYYY-MM-DD HH:mm')>=hoy*/ &&  item.Ocupado == undefined" >
                             <v-list-item-title>
                                 Asignar Cita
                             </v-list-item-title>
@@ -87,7 +87,7 @@
                             </v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('delete', item)"
-                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E') && item.Fecha>=now">
                             <v-list-item-title>
                                 Eliminar
                             </v-list-item-title>
@@ -147,6 +147,7 @@ export default {
             // cupos: [],
             citas: [],
             ocupados: [],
+            now: null//this.$moment().format('YYYY-MM-DD HH:mm')
         }
     },
 
@@ -211,7 +212,6 @@ export default {
     },
 
     created() {
-       
         this.citaSocket()
         this.cupoSocket()
         
@@ -222,6 +222,11 @@ export default {
     },
 
     methods: {
+        getDate(){
+            //this.hoy = this.$moment().format('YYYY-MM-DD HH:mm')
+            this.now = this.$moment().format('YYYY-MM-DD')
+        },
+
         citaSocket() {
             Echo.private('cita').listen(".cita", (e) => {
                 this.displayEvent(e);
