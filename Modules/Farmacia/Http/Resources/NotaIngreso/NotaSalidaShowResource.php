@@ -32,7 +32,7 @@ class NotaSalidaShowResource extends JsonResource
             'AlmacenDestino'        => $this->destino->descripcion,
             'IdTipoConcepto'        => $this->idTipoConcepto,
             //
-            'DocumentoId'           => $this->DocumentoIdtipo,
+            'DocumentoIdTipo'       => $this->DocumentoIdtipo,
             'Observaciones'         => $this->Observaciones,
             //
             'DocumentoNumero'       => $this->DocumentoNumero,

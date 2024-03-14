@@ -189,7 +189,7 @@ export default {
         metaLoaded: false,
         form: new Form({
             MovNumero: null,
-            MovTipo: null,
+            MovTipo: 'S',
             FechaCreacion: null,
             Estado: null,
             IdAlmacenOrigen: null,
@@ -204,7 +204,7 @@ export default {
             IdMotivoAnulacion: null,
             // PRODUCTOS
             TipoPrecioNiNs: null,
-            EsUnaDonacionOestrategico: null,
+            DocumentoEsAutomatico: null,
             Total: 0,
         }),
         disable: new Form({
@@ -331,7 +331,6 @@ export default {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
-            console.log(item)
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -344,6 +343,7 @@ export default {
                 FechaVencimiento: item.FechaVencimiento,
                 RegistroSanitario: item.RegistroSanitario,
                 SaldoFarm: item.Saldo,
+                DocumentoNumero: null
             });
         },
         async submit() {
@@ -414,7 +414,8 @@ export default {
                 this.form.busy = true;
                 let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
                 this.form.IdTipoConcepto = data.IdTipoConcepto;
-                await this.changeConcepto();
+                this.form.IdAlmacenOrigen = data.IdAlmacenOrigen;
+                await this.getAlmacenesByConcept();
                 this.form.fillMatch(data);
             } catch (error) {
                 this.$toast2('error', error);
@@ -469,14 +470,16 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
+            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
             this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
             this.form.MuestraLoteParaDespachoNS = item.MuestraLoteParaDespachoNS === 'S';
+            this.form.DocumentoEsAutomatico = item.DocumentoEsAutomatico === 'S';
 
-            if (this.isCreate && item.DocumentoEsAutomatico === 'S') {
+            if (this.isCreate && this.form.DocumentoEsAutomatico) {
                 this.form.DocumentoNumero = item?.DocumentoUltimoNumero + 1;
             }
         },
@@ -494,6 +497,17 @@ export default {
             if (item.Cantidad > item.CantidadMax) {
                 item.Cantidad = item.CantidadMax;
             }
+            let total = item.Cantidad * item.Precio;
+            item.Total = total.toFixed(2);
+            this.calcTotal();
+        },
+
+        calcTotal(){
+            let total = 0;
+            this.form.Detalles.forEach(x => {
+                total += parseFloat(x.Total);
+            });
+            this.form.Total = total.toFixed(2);
         },
 
         removeDetail(index) {

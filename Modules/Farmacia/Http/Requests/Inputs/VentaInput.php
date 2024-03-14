@@ -14,7 +14,7 @@ class VentaInput
         $prodIds = array_column($detalles, 'IdProducto');
         $idTipoSalida = 1; //Venta
         if ($method === 'POST') {
-            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
+            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensarVarios($inputs['IdAlmacen'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
@@ -23,7 +23,7 @@ class VentaInput
             $inputs['Detalles'] = $detalles;
         }
         if ($method === 'DELETE' && $inputs['Despachado']) {
-            $allSaldos = SaldoDetallado::WhereIsInput($prodIds, $inputs['IdAlmacen'], $idTipoSalida)->lockForUpdate()->get();
+            $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacen'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);

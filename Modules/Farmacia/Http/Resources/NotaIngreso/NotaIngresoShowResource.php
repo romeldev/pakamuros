@@ -38,7 +38,7 @@ class NotaIngresoShowResource extends JsonResource
             'AlmacenDestino'        => $this->destino->descripcion,
             'IdTipoConcepto'        => $this->idTipoConcepto,
             //
-            'DocumentoId'           => $this->DocumentoIdtipo,
+            'DocumentoIdTipo'       => $this->DocumentoIdtipo,
             'DocumentoOrigenId'     => $notaIngreso->OrigenIdTipo,
             'TipoCompraId'          => $notaIngreso->idTipoCompra,
             'Observaciones'         => $this->Observaciones,

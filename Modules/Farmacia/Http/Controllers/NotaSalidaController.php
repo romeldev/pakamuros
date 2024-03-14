@@ -6,16 +6,18 @@ use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Http\Requests\NotaSalidaRequest;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaShowResource;
 use Modules\Farmacia\Models\MovSalida;
+use Modules\Farmacia\Models\NotaSalida;
 
 class NotaSalidaController extends Controller
 {
     public function __construct()
     {
         //lock saldos on store and destroy
-        // $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
+        $this->middleware('farm.input.request:notaSalida,api', ['only' => ['store', 'destroy']]);
     }
 
     public function index(Request $request)
@@ -38,29 +40,11 @@ class NotaSalidaController extends Controller
         return response()->json(NotaSalidaShowResource::make($salida));
     }
 
-    public function fix()
-    {
-        $records = MovSalida::select('idTipoConcepto')
-            ->with('tipoConcepto')
-            ->whereHas('notaIngreso')
-            ->whereHas('origen', function ($q) {
-                $q->where('idTipoLocales', 'F');
-            })
-            ->groupBy('idTipoConcepto')
-            ->get();
-        dd($records->toArray());
-        foreach ($records as $key => $row) {
-            $row->idPaciente = $row->atencion->IdPaciente;
-            $row->save();
-        }
-        return response()->json('Ok', 200);
-    }
-
-    public function store(NotaIngresoStoreRequest $request)
+    public function store(NotaSalidaRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $ingreso = NotaIngreso::store($request);
+            $salida = NotaSalida::store($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
@@ -69,7 +53,7 @@ class NotaSalidaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function destroy(NotaIngreso $ingreso, Request $request)
+    public function destroy(NotaSalida $ingreso, Request $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {

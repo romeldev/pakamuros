@@ -271,7 +271,7 @@ class CommonController extends Controller
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
             ->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)
-            ->whereHas('saldoNsfarm')
+            ->whereHasSaldoCab()
             ->when($request->Codigo, function ($q, $value) {
                 $q->where('Codigo', 'like', "%$value%");
             })

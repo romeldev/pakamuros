@@ -486,7 +486,6 @@ export default {
         async openForm(action = 'create', data) {
             this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.action = action;
-            console.log(data, action);
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
@@ -615,7 +614,9 @@ export default {
                 this.form.busy = true;
                 let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
                 this.form.IdTipoConcepto = data.IdTipoConcepto;
-                await this.changeConcepto();
+                this.form.IdAlmacenDestino = data.IdAlmacenDestino;
+                // await this.changeConcepto();
+                await this.getAlmacenesByConcept();
                 this.form.fillMatch(data);
             } catch (error) {
                 this.$toast2('error', error);
@@ -763,7 +764,6 @@ export default {
             } else {
                 this.form.EsUnaDonacionOestrategico = 0;
             }
-            console.log(item);
         },
 
         async getAlmacenesByConcept() {

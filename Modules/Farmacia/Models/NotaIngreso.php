@@ -103,32 +103,31 @@ class NotaIngreso extends ModelSIGH
 
     public static function store($request)
     {
-        $detalles = $request->Detalles;
-        if ($request->IdCuenta > 0) {
-            $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
-            $request->IdPaciente = $cuenta->IdPaciente;
-            $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
-            $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+        $detalles = $request['Detalles'];
+        if ($request['IdCuenta'] > 0) {
+            $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
+            $request['IdPaciente'] = $cuenta->IdPaciente;
+            $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
+            $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
         }
-        if ($request->IdComprobantePago > 0) {
-            $DocumentoNumero = strtoupper($request->Serie) . '-' . cajaDocNumeroFormat($request->Correlativo);
-            // $request->DocumentoNumero = $DocumentoNumero;
+        if ($request['IdComprobantePago'] > 0) {
+            $DocumentoNumero = strtoupper($request['Serie']) . '-' . cajaDocNumeroFormat($request['Correlativo']);
             foreach ($detalles as $key => $item) {
                 $detalles[$key]['DocumentoNumero'] = $DocumentoNumero;
             }
         }
         /**********  graba tabla correlativos farmTipoDocumentos  ***************/
         $numDoc = TipoDocumento::devuelveYActualizaCorrelativo(1);
-        $request->MovNumero = $numDoc;
-        $request->MovTipo = 'E';
-        $request->Total = collect($request->Detalles)->sum('Total');
+        $request['MovNumero'] = $numDoc;
+        $request['MovTipo'] = 'E';
+        $request['Total'] = collect($detalles)->sum('Total');
         $movIngreso = new MovIngreso();
         $movIngreso->saveData($request);
         /************** Graba nuevo proveedor ***************/
-        if (isset($request->RUC)) {
+        if (isset($request['RUC'])) {
             //register provider if not exists
-            $proveedor = Proveedor::where('Ruc', $request->RUC)->first();
-            $request->IdProveedor = $proveedor->IdProveedor;
+            $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
+            $request['IdProveedor'] = $proveedor->IdProveedor;
         }
         $notaIngreso = new NotaIngreso();
         $notaIngreso = $notaIngreso->saveData($request);
@@ -136,17 +135,20 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0 && !isset($request->IdComprobantePago)) {
+        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && !isset($request['IdComprobantePago'])) {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
-        if ($request->IdTipoConcepto == 1 || $request->IdTipoConcepto == 2) {
+        if ($request['IdTipoConcepto'] == 1 || $request['IdTipoConcepto'] == 2) {
             foreach ($detalles as $key => $item) {
                 $producto = CatalogoBienInsumo::find($item['IdProducto']);
                 $producto->PrecioUltimaCompra = $item['Precio'];
                 $producto->save();
             }
         }
+
+        return $notaIngreso;
+
     }
 
     public function anular($request)
@@ -177,24 +179,24 @@ class NotaIngreso extends ModelSIGH
 
     public function saveData($request): NotaIngreso
     {
-        $this->DocumentoFechaRecepcion = $request->FechaRecepcion;
-        $this->OrigenIdTipo = $request->DocumentoOrigenId;
-        $this->OrigenNumero = $request->DocumentoOrigenNumero;
-        $this->OrigenFecha = $request->FechaDocOrigen;
-        $this->idProveedor = $request->IdProveedor;
-        $this->idTipoCompra = $request->IdTipoCompra;
-        $this->idTipoProceso = $request->IdTipoProceso;
-        $this->NumeroProceso = $request->NumeroProceso;
-        $this->idPaciente = $request->IdPaciente;
-        $this->idCuentaAtencion = $request->IdCuenta;
-        $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
-        $this->idComprobantePago = $request->IdComprobantePago;
+        $this->DocumentoFechaRecepcion = $request['FechaRecepcion'];
+        $this->OrigenIdTipo = $request['DocumentoOrigenId'];
+        $this->OrigenNumero = $request['DocumentoOrigenNumero'];
+        $this->OrigenFecha = $request['FechaDocOrigen'];
+        $this->idProveedor = $request['IdProveedor'];
+        $this->idTipoCompra = $request['IdTipoCompra'];
+        $this->idTipoProceso = $request['IdTipoProceso'];
+        $this->NumeroProceso = $request['NumeroProceso'];
+        $this->idPaciente = $request['IdPaciente'];
+        $this->idCuentaAtencion = $request['IdCuenta'];
+        $this->idFuenteFinanciamiento = $request['IdFuenteFinanciamiento'];
+        $this->idComprobantePago = $request['IdComprobantePago'];
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
-            $this->FechaModificacion = $request->FechaModificacion;
-            $this->idUsuarioModifica = $request->idUsuarioModifica;
+            $this->FechaModificacion = $request['FechaModificacion'];
+            $this->idUsuarioModifica = $request['idUsuarioModifica'];
         } else {
-            $this->MovNumero = $request->MovNumero;
-            $this->MovTipo = $request->MovTipo;
+            $this->MovNumero = $request['MovNumero'];
+            $this->MovTipo = $request['MovTipo'];
         }
         $this->save();
         return $this;
