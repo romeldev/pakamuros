@@ -31,9 +31,21 @@ import printer from './printer';
 import system from './system';
 
 const dataState = new createPersistedState({
-    paths: ['auth.user', 'auth.cargos', 'auth.items', 'auth.groups', 'auth.reportPermissions',
-        'lab.paciente', 'lab.pruebaOrden', 'config.env', 'log.logs','caja.config.defaultPrinter',
-        'farmacia.maestras.IdFarmVenta', 'labv1.orden'
+    paths: [
+        'auth.user',
+        'auth.cargos',
+        'auth.items',
+        'auth.groups',
+        'auth.reportPermissions',
+        'lab.paciente',
+        'lab.pruebaOrden',
+        'config.env',
+        'log.logs',
+        'caja.config.defaultPrinter',
+        'farmacia.maestras.IdFarmVenta',
+        'farmacia.maestras.IdFarmNIF',
+        'farmacia.maestras.IdFarmNSF',
+        'labv1.orden'
     ],
     storage: {
         getItem: (key) => ls.get(key),

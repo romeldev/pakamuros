@@ -13,12 +13,19 @@ class NotaIngresoInput
         $detalles = $inputs['Detalles'];
         $prodIds = array_column($detalles, 'IdProducto');
         $idTipoSalida = array_unique(array_column($detalles, 'IdTipoSalidaBienInsumo'));
+        /**PARAMETROS*/
+        $inputs['Parametros'] = Parametros::getValues([
+            220, //DiasMinDespacho
+            347, //acepta saldos de VENTAS en opción INTERV.SANITARIAS para tipoSismed='Soporte','Estrategicos'
+        ]);
+        $param347 = $inputs['Parametros'][347]['ValorTexto'] === 'S';
+
         if (count($idTipoSalida) > 1) {
             throw new \Exception("No se puede realizar una Nota de Ingreso con diferentes tipos de salidas");
         }
-        $idTipoSalida = reset($idTipoSalida) ? : null;
+        $idTipoSalida = reset($idTipoSalida) ?: null;
         if ($method === 'POST') {
-            $allSaldos = SaldoDetallado::WhereIsInput($prodIds, $inputs['IdAlmacenDestino'], $idTipoSalida)->lockForUpdate()->get();
+            $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacenDestino'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
@@ -27,17 +34,13 @@ class NotaIngresoInput
             $inputs['Detalles'] = $detalles;
         }
         if ($method === 'DELETE') {
-            $allSaldos = SaldoDetallado::WhereFarmPuedeDispensar($prodIds, $inputs['IdAlmacenDestino'], $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $saldos = SaldoDetallado::WhereFarmPuedeDispensar($inputs['IdAlmacenDestino'], $detalle['IdProducto'], $param347,  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
             }
             $inputs['Detalles'] = $detalles;
         }
-        $inputs['Parametros'] = Parametros::getValues([
-            220, //DiasMinDespacho
-        ]);
         return $inputs->all();
     }
 }

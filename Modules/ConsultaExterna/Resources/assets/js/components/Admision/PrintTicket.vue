@@ -138,8 +138,8 @@ export default {
 
             this.form.Reportes[0].url = `${Url}?session_id=${this.$user().session_id}`
             this.form.Reportes[0].copies = copies
-            if(localStorage.getItem('common.IdPrinterTicket')) {
-                this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))
+            if(localStorage.getItem('cita.IdPrinterTicket')) {
+                this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
             }
         },
 
