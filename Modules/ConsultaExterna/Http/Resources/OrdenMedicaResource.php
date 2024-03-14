@@ -42,6 +42,12 @@ class OrdenMedicaResource extends JsonResource
             "ServicioIngreso"           => $this->servicioIngreso->Nombre ?? null,
             "Interconsultas"            => $intenconsultas,
             "Recetas"                   => implode(', ', $recetasText),
+
+            'DestinoAtencion'           => $this->DestinoAtencion->Descripcion,
+            'Observaciones'             => $this->AtencionCe->CitaObservaciones,
+            "NumeroHistoria"            => $this->paciente->NumeroHistoria,
+            "NumeroArchivo"             => $this->paciente->NumeroArchivo,
+
         ];
     }
 }
