@@ -26,54 +26,54 @@ class OrdenesMedicasController extends Controller
         $hastaFecha = $periodo->end;
 
         $data = Atencion::where('IdTipoServicio', 1)
-        ->where(function($q) {
-            $q->whereHas('SolicitudesEspecialidades', function($q){
-                $q->where('IdEstado', 1);
+            ->where(function ($q) {
+                $q->whereHas('SolicitudesEspecialidades', function ($q) {
+                    $q->where('IdEstado', 1);
+                })
+                    ->orWhereHas('AtencionInterconsultas', function ($q) {
+                        $q->where('Estado', 1);
+                    })
+                    ->orWhereHas('Recetas', function ($q) {
+                        $q->where('idEstado', '<>', 0);
+                    });
             })
-            ->orWhereHas('AtencionInterconsultas', function($q){
-                $q->where('Estado', 1);
+
+            ->when($request->user_medico_id, function ($value) use ($request) {
+                $value->whereHas('MedicoIngreso', function ($value) use ($request) {
+                    $value->where('IdEmpleado', $request->user_medico_id);
+                });
             })
-            ->orWhereHas('Recetas', function($q){
-                $q->where('idEstado', '<>', 0);
-            });
-        })
+            ->when($request->hc, function ($value) {
+                $value->whereHas('Paciente', function ($value) {
+                    $value->where('NroHistoriaClinica', $value);
+                });
+            })
 
-        ->when($request->user_medico_id, function($value){
-            $value->whereHas('MedicoIngreso', function($value){
-                $value->where('IdEmpleado', $request->user_medico_id);
-            });
-        })
-        ->when($request->user_medico_id, function($value){
-            $value->whereHas('Paciente', function($value){
-                $value->where('NroHistoriaClinica', $value);
-            });
-        })
+            ->whereDate('FechaIngreso', '>=', $desdeFecha)
+            ->whereDate('FechaIngreso', '<=', $hastaFecha)
 
-        ->whereDate('FechaIngreso', '>=', $desdeFecha)
-        ->whereDate('FechaIngreso', '<=', $hastaFecha)
-
-        ->with([
-            'Paciente',
-            'MedicoIngreso.Empleado',
-            'ServicioIngreso',
-            'SolicitudesEspecialidades' => function ($query) {
-                $query->where('IdEstado', 1)->with(['Especialidad', 'Diagnostico']);
-            },
-            'AtencionInterconsultas' => function ($query) {
-                $query->where('Estado', 1)->with([
-                    'EspecialidadSolicitada',
-                    'MotivoInterconsulta',
-                    'InterconsultaDiagnosticos.Diagnostico'
-                ]);
-            },
-            'Recetas' => function ($query) {
-                $query->where('idEstado', '!=', 0)->with(['PuntoCarga', 'Detalles']);
-            },
-            'DestinoAtencion',
-            'AtencionCe'
-        ])
-        ->OrderByDesc('IdAtencion')
-        ->paginate();
+            ->with([
+                'Paciente',
+                'MedicoIngreso.Empleado',
+                'ServicioIngreso',
+                'SolicitudesEspecialidades' => function ($query) {
+                    $query->where('IdEstado', 1)->with(['Especialidad', 'Diagnostico']);
+                },
+                'AtencionInterconsultas' => function ($query) {
+                    $query->where('Estado', 1)->with([
+                        'EspecialidadSolicitada',
+                        'MotivoInterconsulta',
+                        'InterconsultaDiagnosticos.Diagnostico'
+                    ]);
+                },
+                'Recetas' => function ($query) {
+                    $query->where('idEstado', '!=', 0)->with(['PuntoCarga', 'Detalles']);
+                },
+                'DestinoAtencion',
+                'AtencionCe'
+            ])
+            ->OrderByDesc('IdAtencion')
+            ->paginate();
 
         // return $data;
 
