@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\NotaSalidaRequest;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaResource;
 use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaShowResource;
-use Modules\Farmacia\Models\MovSalida;
 use Modules\Farmacia\Models\NotaSalida;
 
 class NotaSalidaController extends Controller
@@ -28,7 +27,7 @@ class NotaSalidaController extends Controller
 
     public function show($salida)
     {
-        $salida = MovSalida::where('MovNumero', $salida)->first();
+        $salida = NotaSalida::where('MovNumero', $salida)->first();
         $salida->load([
             'detalles.bien.saldos',
             'estado',
@@ -53,12 +52,12 @@ class NotaSalidaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function destroy(NotaSalida $ingreso, Request $request)
+    public function destroy(NotaSalida $salida, Request $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $ingreso->load('Movimiento.Detalles');
-            $ingreso->anular($request);
+            $salida->load('Movimiento.Detalles');
+            $salida->anular($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
@@ -67,22 +66,26 @@ class NotaSalidaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(NotaIngreso $ingreso, $formato = '70')
+    public function ticket($salida, $formato = '70')
     {
-        $ingreso->load([
-            "Movimiento.Detalles",
-            "Movimiento.Origen",
-            "Movimiento.Destino",
-            "Atencion.Cuenta",
+        $salida = NotaSalida::where('MovNumero', $salida)->first();
+        $salida->load([
+            "Detalles",
+            "Origen",
+            "Destino",
+            "TipoConcepto",
+            "Estado",
+            "Empleado",
+            "TipoDocumento",
         ]);
-        // dd($ingreso->toArray());
-        $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
+        // dd($salida->toArray());
+        $html = view('farmacia::reports.notaSalida.ticket', compact('salida'))->render();
         return MPDFClass::makeTicket($html,  $formato);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
-        $query = MovSalida::query()
+        $query = NotaSalida::query()
             ->whereHas('origen', function ($q) {
                 $q->where('idTipoLocales', 'F');
             })

@@ -25,6 +25,7 @@ class NotaIngresoResource extends JsonResource
             'Estado'                => $this->estado->Estado,
             'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'error',
             'EstadoId'              => $this->idEstadoMovimiento,
+            'IdTipoConcepto'        => $this->idTipoConcepto,
             'TipoConcepto'          => $this->tipoConcepto->Concepto,
             'Total'                 => $this->Total,
             'Cuenta'                => $this->notaIngreso->idCuentaAtencion,

@@ -48,6 +48,7 @@ class NotaSalida extends MovSalida
         $movSalida->storeMSDetalles($detalles, $param220);
         if ($movSalida->generNIenFormaAutomatica()) {
             $request['DocumentoOrigenId'] = $request['DocumentoIdTipo'];
+            $request['DocumentoOrigenNumero'] = $request['DocumentoNumero'];
             $request['FechaRecepcion'] = Carbon::now()->format(('Y-m-d H:i'));
             NotaIngreso::store($request);
         }

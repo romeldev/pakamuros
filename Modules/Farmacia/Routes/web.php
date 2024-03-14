@@ -69,5 +69,6 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('test/fix', 'NotaIngresoController@fix');
         //nota de salida
         Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/ticket', 'NotaSalidaController@ticket');
     });
 });
