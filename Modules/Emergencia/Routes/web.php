@@ -140,8 +140,8 @@ Route::prefix('emergencia')->group(function() {
     Route::get('reporte/ingresos', 'ReporteController@ingresos');
 
     // REPORTE ATENCIONES INGRESOS
-    Route::get('reporte/atencion-diagnostico','ReporteController@hospitalizacionIngreso');
-    Route::get('reportes/{atencion}/{formato}', 'ReporteController@hospitalizacionIngresoExport');
+    Route::get('reporte/atencion-diagnostico','ReporteController@emergenciaHospitalizacionIngreso');
+    Route::get('reportes/{atencion}/{formato}', 'ReporteController@emergenciaHospitalizacionIngresoExport');
     Route::get('excel/', 'ReporteController@excel');
     Route::post('buscar-paciente/', 'ReporteController@buscarPaciente');
     //Route::get('', 'ReporteController@atencionDiagnosticoExport');
