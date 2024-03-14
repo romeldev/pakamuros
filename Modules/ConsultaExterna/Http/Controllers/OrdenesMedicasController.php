@@ -4,6 +4,8 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\Exports\CommonExport;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -19,38 +21,59 @@ class OrdenesMedicasController extends Controller
         return response()->json($data);
     }
 
-    public function records0(Request $request)
+    public function records(Request $request)
     {
-        $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d');
-        $desdeFecha = $periodo->start;
-        $hastaFecha = $periodo->end;
+        $data = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
+            ->where('IdEstadoAtencion', '<>', EstadoAtencion::ANULADO)
 
-        $data = Atencion::where('IdTipoServicio', 1)
-            ->where(function ($q) {
-                $q->whereHas('SolicitudesEspecialidades', function ($q) {
-                    $q->where('IdEstado', 1);
-                })
+            ->when($request->SoloConOrdenes, function ($q) {
+
+                $q->where(function($q) {
+                    $q->whereHas('SolicitudesEspecialidades', function ($q) {
+                        $q->where('IdEstado', 1);
+                    })
                     ->orWhereHas('AtencionInterconsultas', function ($q) {
                         $q->where('Estado', 1);
                     })
                     ->orWhereHas('Recetas', function ($q) {
                         $q->where('idEstado', '<>', 0);
                     });
-            })
-
-            ->when($request->user_medico_id, function ($value) use ($request) {
-                $value->whereHas('MedicoIngreso', function ($value) use ($request) {
-                    $value->where('IdEmpleado', $request->user_medico_id);
-                });
-            })
-            ->when($request->hc, function ($value) {
-                $value->whereHas('Paciente', function ($value) {
-                    $value->where('NroHistoriaClinica', $value);
                 });
             })
 
-            ->whereDate('FechaIngreso', '>=', $desdeFecha)
-            ->whereDate('FechaIngreso', '<=', $hastaFecha)
+            ->when($request->DesdeFecha, function ($q, $value) {
+                $q->whereDate('FechaIngreso', '>=', $value);
+            })
+            ->when($request->HastaFecha, function ($q, $value) {
+                $q->whereDate('FechaIngreso', '<=', $value);
+            })
+
+            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($q) use($request) {
+                $q->where('IdCuentaAtencion', $request->BuscarTexto);
+            })
+
+            ->when($request->BuscarPor=='NroHistoria' && $request->BuscarTexto, function($q) use($request) {
+                $q->whereHas('Paciente', function($q) use($request){
+                    $q->where('NroDocumento', $request->BuscarTexto);
+                });
+            })
+
+            ->when($request->BuscarPor=='NroArchivo' && $request->BuscarTexto, function($q) use($request) {
+                $q->whereHas('Paciente', function($q) use($request){
+                    $q->where('NroHistoriaClinica', $request->BuscarTexto);
+                });
+            })
+
+            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($q) use($request) {
+                $q->whereHas('Paciente', function($q) use($request){
+                    $value = str_replace(" ", "", $request->BuscarTexto);
+                    return $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$value%'");
+                });
+            })
+
+            ->when($request->IdMedico, function ($q, $value) {
+                $q->where('IdMedicoIngreso', $value);
+            })
 
             ->with([
                 'Paciente',
@@ -80,7 +103,7 @@ class OrdenesMedicasController extends Controller
         return OrdenMedicaResource::collection($data);
     }
 
-    public function records(Request $request)
+    public function records0(Request $request)
     {
         $raw = $this->getRecords($request);
         return OrdenMedicaResource::collection($raw->paginate());
