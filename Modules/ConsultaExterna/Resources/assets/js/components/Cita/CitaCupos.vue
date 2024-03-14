@@ -212,7 +212,6 @@ export default {
     },
 
     created() {
-       console.log(this.hoy);
         this.citaSocket()
         this.cupoSocket()
         

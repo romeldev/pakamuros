@@ -76614,7 +76614,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   }
 }), _defineProperty(_props$components$pro, "created", function created() {
-  console.log(this.hoy);
   this.citaSocket();
   this.cupoSocket();
 }), _defineProperty(_props$components$pro, "beforeDestroy", function beforeDestroy() {
