@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Farmacia\Http\Resources;
+namespace Modules\Farmacia\Http\Resources\Venta;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

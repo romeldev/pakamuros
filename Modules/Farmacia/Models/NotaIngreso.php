@@ -124,7 +124,7 @@ class NotaIngreso extends ModelSIGH
         $movIngreso = new MovIngreso();
         $movIngreso->saveData($request);
         /************** Graba nuevo proveedor ***************/
-        if (isset($request['RUC'])) {
+        if (trim($request['RUC']) != "") {
             //register provider if not exists
             $proveedor = Proveedor::where('Ruc', $request['RUC'])->first();
             $request['IdProveedor'] = $proveedor->IdProveedor;
@@ -135,7 +135,7 @@ class NotaIngreso extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $movDetalles = $movIngreso->storeDetalles($detalles);
         /*********  graba Devoluciones  de Pacientes***************/
-        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && !isset($request['IdComprobantePago'])) {
+        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
             $temps = $notaIngreso->storeBienDevoluciones($detalles, $request);
         }
         /********* solo actualiza PRECIO ULTIMA COMPRA para CONCEPTOS=Compra/Encargo***/
@@ -148,27 +148,26 @@ class NotaIngreso extends ModelSIGH
         }
 
         return $notaIngreso;
-
     }
 
     public function anular($request)
     {
-        $request->IdEstadoMovimiento = 0;
-        $request->FechaAnulacion = Carbon::now()->format('Y-m-d H:i:s');
-        $request->IdUsuarioAnulacion = auth()->id();
+        $request['IdEstadoMovimiento'] = 0;
+        $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
+        $request['IdUsuarioAnulacion'] = auth()->id();
         $movIngreso = $this->movimiento;
         if ($movIngreso->idEstadoMovimiento == 0) {
             throw new \Exception("El movimiento ya se encuentra anulado");
         }
         $movIngreso->saveData($request);
-        $detalles = collect($request->Detalles);
-        $params = $request->Parametros;
+        $detalles = collect($request['Detalles']);
+        $params = $request['Parametros'];
         $param220 = $params->where('IdParametro', 220)->first()->ValorTexto;
         /*********  Elimina Devoluciones del Paciente ***************/
-        if ($request->IdTipoConcepto == 21 && $request->IdCuenta > 0 && !isset($request->IdComprobantePago)) {
-            $cuenta = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
-            $request->IdFuenteFinanciamiento = $cuenta->idFuenteFinanciamiento;
-            $request->IdTipoFinanciamiento = $cuenta->IdTipoFinanciamiento;
+        if ($request['IdTipoConcepto'] == 21 && $request['IdCuenta'] > 0 && trim($request['IdComprobantePago']) == "") {
+            $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
+            $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
+            $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
             $this->anularBienDevoluciones($detalles, $request);
         }
         /*********  devuelve saldos de farmSaldo,farmSaldoDetalle  ***************/
@@ -204,7 +203,7 @@ class NotaIngreso extends ModelSIGH
 
     public function storeBienDevoluciones($detalles, $request)
     {
-        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
+        $tipoFinanciamiento = TipoFinanciamiento::find($request['IdTipoFinanciamiento']);
         $new = new FacturacionBienesDevoluciones();
         $new->MovNumeroE = $this->MovNumero;
         $new->MovTipoE = $this->MovTipo;
@@ -247,14 +246,14 @@ class NotaIngreso extends ModelSIGH
 
     public function anularBienDevoluciones($detalles, $request)
     {
-        $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
+        $tipoFinanciamiento = TipoFinanciamiento::find($request['IdTipoFinanciamiento']);
         $devoluciones = $this->devoluciones;
         foreach ($devoluciones as $key => $row) {
             $items = $detalles->where('IdProducto', $row->idProducto);
             $cantidad = $items->sum('Cantidad');
             $item = $items->first();
             if ($tipoFinanciamiento->GeneraReciboPago) {
-                dd("IdOrden");
+                throw new \Exception("HGJ ANULAR ORDEN QUE GENERA RECIBO PENDIENTE DE IMPLEMENTAR", 1);
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
                     ->where('IdProducto', $item['IdProducto'])->first();
                 $bienPago->CantidadPagar = $bienPago->CantidadPagar + $cantidad;

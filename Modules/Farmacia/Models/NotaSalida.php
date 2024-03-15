@@ -61,4 +61,13 @@ class NotaSalida extends MovSalida
             || ($this->idTipoConcepto >= 4 && $this->idTipoConcepto <= 7 && $this->origen->idTipoLocales == 'F')
             || ($this->idTipoConcepto == 3 && $this->destino->idTipoLocales == 'F');
     }
+
+    public function anular($request){
+        $request['IdEstadoMovimiento'] = 0;
+        $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
+        $request['IdUsuarioAnulacion'] = auth()->id();
+        $this->saveData($request);
+
+        dd($request->toArray());
+    }
 }

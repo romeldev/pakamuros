@@ -1,10 +1,10 @@
 <?php
 
-namespace Modules\Farmacia\Http\Resources;
+namespace Modules\Farmacia\Http\Resources\Venta;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class VentaDetalleResource extends JsonResource
+class PreventaDetalleResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -19,9 +19,9 @@ class VentaDetalleResource extends JsonResource
             'Codigo'        => $this->bien->Codigo,
             'Nombre'        => $this->bien->Nombre,
             'SaldoFarm'     => $this->bien->saldos->sum('cantidad'),
-            'Cantidad'      => $this->cantidad,
-            'Precio'        => $this->precio,
-            'Total'         => $this->total,
+            'Cantidad'      => $this->Cantidad,
+            'Precio'        => $this->Precio,
+            'Total'         => $this->Importe,
         ];
     }
 }

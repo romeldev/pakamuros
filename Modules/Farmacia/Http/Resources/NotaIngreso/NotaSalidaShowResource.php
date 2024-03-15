@@ -14,22 +14,22 @@ class NotaSalidaShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        $detalles = $this->detalles->sortBy('Item');
-        $detalles = $detalles->map(function ($detalle) {
-            $detalle->bien->saldos = $detalle->bien->saldos->where('idAlmacen', $this->idAlmacenOrigen)->where('cantidad', '>', 0);
-            return $detalle;
-        });
+        $detalles = $this->Detalles->sortBy('Item');
+        // $detalles = $detalles->map(function ($detalle) {
+        //     $detalle->bien->saldos = $detalle->bien->saldos->where('idAlmacen', $this->idAlmacenOrigen)->where('cantidad', '>', 0);
+        //     return $detalle;
+        // });
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
             'FechaCreacion'         => $this->fechaCreacion->format('d-m-Y H:i'),
             'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'danger',
             'EstadoId'              => $this->idEstadoMovimiento,
-            'Estado'                => $this->estado->Estado,
+            'Estado'                => $this->Estado->Estado,
             'IdAlmacenOrigen'       => $this->idAlmacenOrigen,
-            'AlmacenOrigen'         => $this->origen->descripcion,
+            'AlmacenOrigen'         => $this->Origen->descripcion,
             'IdAlmacenDestino'      => $this->idAlmacenDestino,
-            'AlmacenDestino'        => $this->destino->descripcion,
+            'AlmacenDestino'        => $this->Destino->descripcion,
             'IdTipoConcepto'        => $this->idTipoConcepto,
             //
             'DocumentoIdTipo'       => $this->DocumentoIdtipo,

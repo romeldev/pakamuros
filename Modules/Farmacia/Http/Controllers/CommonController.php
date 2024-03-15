@@ -284,7 +284,7 @@ class CommonController extends Controller
                         ->where('idTipoFinanciamiento', 1);
                 }]);
             })
-            ->with('tipoSalida')
+            ->with(['TipoSalida'])
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 

@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\Models\Parametros;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Support\Facades\DB;
 
 class SaldoDetallado extends ModelSIGH
 {
@@ -22,6 +23,7 @@ class SaldoDetallado extends ModelSIGH
         "IdTipoSalidaBienInsumo",
         "Cantidad",
         "Precio",
+        "RegistroSanitario",
     ];
 
     protected $casts = [
@@ -35,7 +37,11 @@ class SaldoDetallado extends ModelSIGH
 
     public function scopeWhereLote($query, $lote)
     {
-        return $query->where("Lote", $lote);
+        return $query->where('Lote', $lote);
+        // if (isset($lote)) {
+        // } else {
+        //     return $query->where(DB::raw('Lote'), trim($lote));
+        // }
     }
 
     public function scopeWhereProductoIn($query, array $idsProducto)
@@ -87,10 +93,10 @@ class SaldoDetallado extends ModelSIGH
     {
         return $query->whereProducto($idProducto)
             ->whereAlmacen($idAlmacen)
-            ->whereLote($lote)
+            ->WhereLote($lote)
             ->whereHasSaldo()
-            ->whereDate('FechaVencimiento', $fVencimiento)
             ->whereHasSaldoCab()
+            ->whereDate('FechaVencimiento', $fVencimiento)
             ->when($param347, function ($query) use ($idTipoSalida) {
                 return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
             });
@@ -107,13 +113,22 @@ class SaldoDetallado extends ModelSIGH
             });
     }
 
-    public function scopeWhereIsInput($query, array $idsProducto, int $idAlmacen, ?int $idTipoSalida)
+    public function scopeWhereIsInputLote($query, int $idAlmacen, int $idProducto, string $lote, string $fVencimiento, int $idTipoSalida)
     {
-        return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
-            ->when($idTipoSalida, function ($query) use ($idTipoSalida) {
-                return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
-            });
+        return $query->whereProducto($idProducto)
+            ->whereAlmacen($idAlmacen)
+            ->WhereLote($lote)
+            ->whereDate('FechaVencimiento', $fVencimiento)
+            ->where("IdTipoSalidaBienInsumo", $idTipoSalida);
     }
+
+    // public function scopeWhereIsInput($query, int $idAlmacen, array $idsProducto, ?int $idTipoSalida)
+    // {
+    //     return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
+    //         ->when($idTipoSalida, function ($query) use ($idTipoSalida) {
+    //             return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
+    //         });
+    // }
 
     public function getLoteAttribute($value)
     {
@@ -130,9 +145,9 @@ class SaldoDetallado extends ModelSIGH
         return $this->belongsTo(CatalogoBienInsumo::class, "idProducto", "IdProducto");
     }
 
-    public function registroSanitario()
+    public function registroSanitarioView()
     {
-        return $this->hasOne(RegistroSanitarioView::class, ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
+        return $this->hasOne(RegistroSanitarioView::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
     }
 
     public function saldoCab()

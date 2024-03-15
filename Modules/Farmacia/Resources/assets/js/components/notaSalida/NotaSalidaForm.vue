@@ -524,6 +524,11 @@ export default {
                     pass = false;
                 }
             });
+            if (this.form.IdAlmacenDestino == this.form.IdAlmacenOrigen) {
+                this.form.errors.set('IdAlmacenDestino', 'Debe ser diferente que la farmacia origen');
+                this.form.errors.set('IdAlmacenOrigen', 'Debe ser diferente que la farmacia destino');
+                pass = false;
+            }
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
                 pass = false;

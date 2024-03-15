@@ -28,13 +28,18 @@ class NotaSalidaController extends Controller
     public function show($salida)
     {
         $salida = NotaSalida::where('MovNumero', $salida)->first();
+        $idAlmacen = $salida->idAlmacenOrigen;
         $salida->load([
-            'detalles.bien.saldos',
-            'estado',
-            'tipoConcepto',
-            'tipoDocumento',
-            'origen',
-            'destino',
+            'Estado',
+            'TipoConcepto',
+            'TipoDocumento',
+            'Origen',
+            'Destino',
+            "Detalles.Bien" => function ($q) use ($idAlmacen) {
+                $q->with(['Saldos' => function ($q) use ($idAlmacen) {
+                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+                }]);
+            },
         ]);
         return response()->json(NotaSalidaShowResource::make($salida));
     }
@@ -52,11 +57,12 @@ class NotaSalidaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function destroy(NotaSalida $salida, Request $request)
+    public function destroy($salida, Request $request)
     {
+        $salida = NotaSalida::where('MovNumero', $salida)->first();
         DB::connection('sigh')->beginTransaction();
         try {
-            $salida->load('Movimiento.Detalles');
+            $salida->load('Detalles');
             $salida->anular($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
