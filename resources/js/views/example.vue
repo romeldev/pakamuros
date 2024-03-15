@@ -44,6 +44,7 @@ export default {
                 const url = `https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application?data=${data.data}`
 
                 // window.open(url, "_blank");
+                
 
                 this.openFirma(url)
             } catch (error) {

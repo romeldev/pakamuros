@@ -5,6 +5,8 @@ namespace Modules\Firma\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Firma\Events\FirmaErrorEvent;
+use Modules\Firma\Events\FirmaSuccessEvent;
 use Modules\Firma\Models\Archivo;
 use ZipArchive;
 
@@ -67,6 +69,8 @@ class ArchivoController extends Controller
 
     public function subir(Request $request, Archivo $archivo)
     {
+        event(new FirmaSuccessEvent(4792, 'Se firmo el documento!!!'));
+        
         $headers = $request->header();
         $file = $request->file('file');
 
@@ -81,6 +85,9 @@ class ArchivoController extends Controller
 
     public function error(Request $request, Archivo $archivo)
     {
+        event(new FirmaErrorEvent(4792, 'Error al firmar el documento'));
+
+        
         $path = storage_path('app/firma/error_get.txt');
         $file = fopen($path, "w");
         fwrite($file, json_encode($request->all()));

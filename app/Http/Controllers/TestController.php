@@ -14,51 +14,22 @@ use Maatwebsite\Excel\Facades\Excel;
 use Modules\Common\Models\TipoEmpleado;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\OrdenServicio;
+use Modules\Firma\Events\FirmaErrorEvent;
+use Modules\Firma\Events\FirmaSuccessEvent;
 use Modules\Firma\Models\Archivo;
 use Modules\Firma\Models\ArchivoDocumento;
 use Modules\Firma\Models\Paquete as FirmaPaquete;
 use Modules\Firma\Models\Documento as FirmaDocumento;
 use Modules\SISPRO\Models\Fua;
+use PhpOffice\PhpWord\Writer\HTML\Style\Generic;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-
-        $archivo = Archivo::create([
-            'token' => '123456',
-        ]);
-
-
-        $archivo = Archivo::first();
-
-        $documento = FirmaDocumento::first();
-
-
-        // $file = 'C:/Users/romel/OneDrive/Documentos/a6f819e6-448a-424a-ac95-8e31e5099dbb.pdf';
-        // $contents = file_get_contents($file);
-        // $documento->saveBinary('Original', $contents);
-
-        // $documento = FirmaDocumento::create([
-        //     'FechaCreacion' => now(),   
-        // ]);
-
-        dd($documento);
-
-        ArchivoDocumento::create([
-            'IdArchivo' => $archivo->IdArchivo,
-            'IdDocumento' => 1,
-        ]);
-
-        dd($archivo->toArray());
-
-
-
-
-        $documentos = FirmaDocumento::with('Documentable')->get(['IdDocumento', 'FechaCreacion', 'DocumentableType', 'DocumentableId']);
-
-        dd($documentos->toArray());
+        // event(new FirmaErrorEvent(4792, 'Error al firmar el documento'));
+        event(new FirmaSuccessEvent(4792, 'Documento firmado correctamente'));
+        dd('Evento emitido');
     }
 
     public function migrarUps()

@@ -5,21 +5,26 @@
         scrollable
         width="500"
     >
-        <v-card>
-            <v-card-title>
+        <v-card :loading="loading">
+            <v-card-title class="info white--text">
                 <v-icon v-if="icon" left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
-                <v-btn @click="closeForm()" icon>
+                <v-btn @click="close()" icon dark>
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text>
-                <div class="col-12 d-flex justify-content-center align-items-center">
-                    <div class="imagen-animada w-60px h-60px mb-10 mt-4">
-                        <img src="https://mad3.hospitaljaen.gob.pe/static/images/icono_firmagrc.png" class="w-100" alt="">
-                    </div>
-                </div>
+            <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" class="text-center" v-if="firmaImage">
+                        <img :src="firmaImage" alt="" width="80px">
+                    </v-col>
+                    <v-col cols="12" class="text-center">
+                        <span class="font-weight-bold text-h6">{{ firma.message }}</span>
+                    </v-col>
+                </v-row>
+
+                <iframe :src="url" frameborder="0" style="display: none;"></iframe>
             </v-card-text>
         </v-card>
     </v-dialog>
@@ -32,13 +37,101 @@ export default {
             icon: null,
             title: 'Firma',
             dialog: false,
+            loading: false,
             img: 'https://mad3.hospitaljaen.gob.pe/static/images/icono_firmagrc.png',
+
+            url: null,
+
+            appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
+
+            message: null,
+
+            firma: {
+                status: null, // signing , error, success
+                message: null,
+                image: null,
+            }
+        }
+    },
+
+    mounted() {
+        console.log('usuario', this.userId)
+        this.open()
+    },
+
+    computed: {
+        userId() {
+            return this.$user().IdEmpleado
+        },
+
+
+        firmaImage() {
+            if( this.firma.status === 'signing') {
+                return 'https://mad3.hospitaljaen.gob.pe/static/images/icono_firmagrc.png'
+            }
+
+            if( this.firma.status === 'error') {
+                return 'https://mad3.hospitaljaen.gob.pe/static/images/icono_error.png'
+            }
+
+            if( this.firma.status === 'success') {
+                return 'https://mad3.hospitaljaen.gob.pe/static/images/icono_check.png'
+            }
+
+            return null
         }
     },
 
     methods: {
         open() {
             this.dialog = true
+            this.getData()
+        },
+
+        close() {
+            this.dialog = false
+            this.url = null
+            this.finishSocket()
+        },
+
+        startSocket() {
+            Echo.private(`private-channel.${this.userId}`)
+            .listen('.firma-error', (e) => {
+                // console.log('firma error', e)
+                this.firma.status = 'error'
+                this.firma.message = 'Documento no firmado'
+            })
+            .listen('.firma-success', (e) => {
+                // console.log('firma success', e)
+                this.firma.status = 'success'
+                this.firma.message = 'Documento firmado'
+            });
+        },
+
+
+        finishSocket() {
+            Echo.leave(`private-channel.${this.userId}`);
+        },
+
+
+        async getData() {
+            this.firma.status = 'signing'
+            this.firma.message = 'Firmando su documento...'
+            try {
+                this.loading = true
+                const {data} = await axios.get('/firma/archivos/1')
+                const url = `${this.appFirma}?data=${data.data}`
+
+                this.url = url
+                this.startSocket()
+            } catch (error) {
+                // console.error(error.message)
+                // this.$toast('error', 'Ocurrio un error al obtener los datos para firmar')
+                this.firma.status = 'error'
+                this.firma.message = 'Ocurrio un error al obtener los datos para firmar'
+            } finally {
+                this.loading = false;
+            }
         },
     }
 }
