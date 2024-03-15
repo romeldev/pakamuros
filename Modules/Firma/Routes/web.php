@@ -17,4 +17,6 @@ Route::prefix('firma')->group(function() {
     Route::get('/archivos/{archivo}/bajar', 'ArchivoController@bajar');
     Route::post('/archivos/{archivo}/subir', 'ArchivoController@subir');
     Route::post('/archivos/{archivo}/error', 'ArchivoController@error');
+
+    // Route::post('/api/ordenes', 'OrdenController@store');
 });

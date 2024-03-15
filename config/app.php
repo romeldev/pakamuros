@@ -184,6 +184,7 @@ return [
 
         Mccarlosen\LaravelMpdf\LaravelMpdfServiceProvider::class,
         Rap2hpoutre\LaravelLogViewer\LaravelLogViewerServiceProvider::class,
+        Tymon\JWTAuth\Providers\LaravelServiceProvider::class,
     ],
 
     /*

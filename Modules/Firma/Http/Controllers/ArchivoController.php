@@ -34,7 +34,6 @@ class ArchivoController extends Controller
             abort(500, 'No se pudo crear el archivo ZIP');
         }
 
-        $config = [];
         foreach ($documentos as $documento) {
             $codigo = 'doc_'.$documento->IdDocumento.'.pdf';
             $zip->addFromString($codigo, $documento->Original);
@@ -50,7 +49,7 @@ class ArchivoController extends Controller
         $zip->close();
 
         // Descarga el archivo ZIP
-        return response()->download($zipPath,  basename($zipPath))->deleteFileAfterSend(true);
+        return response()->download($zipPath,  basename($zipPath))->deleteFileAfterSend(false);
     }
 
     public function bajarOne(Archivo $archivo)

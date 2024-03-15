@@ -38,11 +38,12 @@ export default {
             title: 'Firma',
             dialog: false,
             loading: false,
-            img: 'https://mad3.hospitaljaen.gob.pe/static/images/icono_firmagrc.png',
 
             url: null,
 
             appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
+            // appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
+            // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application?data=https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application',
 
             message: null,
 
@@ -119,9 +120,8 @@ export default {
             this.firma.message = 'Firmando su documento...'
             try {
                 this.loading = true
-                const {data} = await axios.get('/firma/archivos/1')
-                const url = `${this.appFirma}?data=${data.data}`
-
+                const {data} = await axios.get('/api/firma/ordenes/aa4a4e86-8e5a-4b15-9a19-a6dc41e44206')
+                const url = `${this.appFirma}?data=${data.dataB64}`
                 this.url = url
                 this.startSocket()
             } catch (error) {

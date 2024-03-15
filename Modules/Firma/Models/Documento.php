@@ -3,8 +3,10 @@
 namespace Modules\Firma\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\RecetaFarm;
 use App\Traits\UpdateColumn;
 use Illuminate\Support\Facades\DB;
+use Modules\SISPRO\Models\Fua;
 use PDO;
 
 class Documento extends ModelBase {
@@ -101,5 +103,41 @@ class Documento extends ModelBase {
         }
 
         return $conn;
+    }
+
+    public static function generateDemoFiles()
+    {
+        $fua = Fua::first();
+        $documento = Documento::firstWhere([
+            'DocumentableId' => $fua->IdFua,
+            'DocumentableType' => get_class($fua),
+        ]);
+        if(!$documento) {
+            $documento = new Documento();
+            $documento->DocumentableId = $fua->IdFua;
+            $documento->DocumentableType = get_class($fua);
+            $documento->FechaCreacion = now();
+            $documento->save();
+        }
+        $documento->saveBinary('Original', $fua->generarPdf('output'));
+
+
+        $receta = RecetaFarm::first();
+        $documento = Documento::firstWhere([
+            'DocumentableId' => $receta->idReceta,
+            'DocumentableType' => get_class($receta),
+        ]);
+
+        if(!$documento) {
+            $documento = new Documento();
+            $documento->DocumentableId = $receta->idReceta;
+            $documento->DocumentableType = get_class($receta);
+            $documento->FechaCreacion = now();
+            $documento->save();
+        }
+
+        $documento->saveBinary('Original', $receta->generarPdf('output'));
+
+        return true;
     }
 }
