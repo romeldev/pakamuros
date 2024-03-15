@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\SIGH\Models\Common\FarmAlmacen;
 use Carbon\Carbon;
+use Modules\Caja\Models\FactOrdenBien;
 
 class NotaSalida extends MovSalida
 {
@@ -62,12 +63,19 @@ class NotaSalida extends MovSalida
             || ($this->idTipoConcepto == 3 && $this->destino->idTipoLocales == 'F');
     }
 
-    public function anular($request){
+    public function anular($request)
+    {
         $request['IdEstadoMovimiento'] = 0;
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
         $request['IdUsuarioAnulacion'] = auth()->id();
         $this->saveData($request);
 
-        dd($request->toArray());
+        /*********  anula tabla FactOrdenesBienes  ***************/
+        $ordenBien = FactOrdenBien::where('MovNumero', $this->MovNumero)->where('MovTipo', $this->MovTipo)->first();
+        if ($ordenBien) {
+            $ordenBien->anular();
+        }
+        // dd($ordenBien, $this->MovNumero, $this->MovTipo);
+        // dd($ordenBien->toArray());
     }
 }
