@@ -5,7 +5,7 @@
         $tiposRaiz = $dientesOriginales['sup']->map(function ($diente) {
             return $diente->Raiz->clave;
         })->unique();
-        dd($dientes);
+        // dd($dientes);
     @endphp
    <!-- <svg viewBox="0 0 500 200" class="svg-container">
         <line class="svg-pieza-dentaria-ausente" x1="0" y1="100" x2="500" y2="100"></line>
