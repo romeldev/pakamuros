@@ -437,6 +437,10 @@ export default {
           multiplo = minutosDiferencia % 60 === 0;
         }
       }
+      if(this.form.TiempoPromedioAtencion == 45){
+        multiplo =true;
+      }
+
       // Verificar si la diferencia es un múltiplo de 60
       return multiplo;
     },
