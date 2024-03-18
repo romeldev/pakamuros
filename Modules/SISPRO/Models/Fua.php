@@ -158,6 +158,11 @@ class Fua extends ModelSISPRO {
         'IdDigitador' => 'integer',
     ];
 
+    public function getTituloAttribute()
+    {
+        return "FUA {$this->Numero}";
+    }
+
     public function generarPdf($output='inline', $format='pdf')
     {
         $fua = $this;

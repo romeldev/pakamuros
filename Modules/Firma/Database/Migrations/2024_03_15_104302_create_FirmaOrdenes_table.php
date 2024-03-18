@@ -18,6 +18,7 @@ class CreateFirmaOrdenesTable extends Migration
             $table->foreignId('IdUsuario');
             $table->datetime('FechaCreacion');
             $table->string('Uuid')->nullable();
+            $table->text('Token')->nullable();
             $table->json('Info')->nullable();
         });
     }

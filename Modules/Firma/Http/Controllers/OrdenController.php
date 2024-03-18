@@ -2,6 +2,7 @@
 
 namespace Modules\Firma\Http\Controllers;
 
+use App\Core\Pktool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Artisan;
@@ -10,7 +11,6 @@ use Modules\Firma\Models\Archivo;
 use Modules\Firma\Models\Documento;
 use Modules\Firma\Models\Orden;
 use ZipArchive;
-
 
 class OrdenController extends Controller
 {
@@ -25,34 +25,10 @@ class OrdenController extends Controller
     public function bajar($id)
     {
         $orden = Orden::findByUuid($id);
-        $documentos = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->get();
 
-        $folder = storage_path('app/firma/tmp/orden_'. uniqid());
-        if (!file_exists($folder)) mkdir($folder, 0777, true);
+        $folder7z = $orden->generate7z();
 
-        $config = $this->getDocConfig();
-        $config = json_encode($config, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES);
-
-        file_put_contents($folder . '/config.txt', $config);
-
-        $index = 5;
-        foreach ($documentos as $documento) {
-            $codigo = "documento_{$index}.pdf";
-            $contents = $documento->Original;
-            file_put_contents($folder . "/{$codigo}", $contents);
-            $index++;
-        }
-
-        $folder7z = $folder.'.7z';
-
-        Artisan::call('compress:7z', [
-            'rutaOrigen' => $folder.'\\*',
-            'rutaDestino' => $folder7z,
-        ]);
-        
-        // dd($folder7z, basename($folder7z));
-     
-        return response()->download($folder7z,  basename($folder7z))->deleteFileAfterSend(true);
+        return response()->download($folder7z,  basename($folder7z))->deleteFileAfterSend(false);
     }
 
     public function subir()
@@ -70,9 +46,10 @@ class OrdenController extends Controller
     {
         $orden = Orden::findByUuid($id);
 
-        $id = $orden->Uuid;
+        $data = $orden->config();
 
-        $data = [
+        $id = $orden->Uuid;
+        $data0 = [
                 "token" => "e999205aa53b55e628a012ed1f939d366e84b655",
                 "fecha" => "2024-03-15 14:42:44",
                 "ruc" => "20453744168",
@@ -112,6 +89,8 @@ class OrdenController extends Controller
                 ],
         ];
 
+        dd($data, $data0);
+
         $data64 = base64_encode(json_encode($data, JSON_UNESCAPED_SLASHES));
 
         return response()->json([
@@ -131,8 +110,8 @@ class OrdenController extends Controller
                     "dni" => "41051886",
                     "pagina" => 1,
                     "expedientestamp" => "",
-                    "numerostamp" => " Solicitud de Viáticos",
-                    "fechastamp" => "Cajamarca, 15 de marzo de 2024",
+                    "numerostamp" => "FUA N° 04210-23-00180002",
+                    "fechastamp" => "Jaén, 18 de marzo de 2024",
                     "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
                     "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
                     "firmamasiva" => false,
@@ -158,8 +137,8 @@ class OrdenController extends Controller
                     "dni" => "41051886",
                     "pagina" => 1,
                     "expedientestamp" => "",
-                    "numerostamp" => " Declaración Jurada",
-                    "fechastamp" => "Cajamarca, 15 de marzo de 2024",
+                    "numerostamp" => "Receta N° 4",
+                    "fechastamp" => "Jaén, 18 de marzo de 2024",
                     "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
                     "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
                     "firmamasiva" => false,

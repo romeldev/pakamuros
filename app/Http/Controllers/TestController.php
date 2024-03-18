@@ -1,30 +1,23 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\Pktool;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Artisan;
 use Modules\Firma\Models\Documento;
+use Modules\Firma\Services\GRC\Parametro;
 use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $rutaOrigen = "C:\\Users\\romel\\Desktop\\test firma grc\\65f4c526085c1_tmp";
-        // $rutaDestino = "C:\\Users\\romel\\Desktop\\test firma grc\\65f4c526085c1_tmp.7z";
-        $rutaOrigen = "C:\\laragon\www\\65f4c526085c1_tmp";
-        $rutaDestino = "C:\\laragon\www\\65f4c526085c1_tmp.7z";
+        $parametro = new Parametro(123);
 
-        Artisan::call('compress:7z', [
-            'rutaOrigen' => $rutaOrigen,
-            'rutaDestino' => $rutaDestino,
-        ]);
-
-        $output = Artisan::output();
-        dd($output);
+        dd($parametro->toArray());
     }
 
     public function execFirma()

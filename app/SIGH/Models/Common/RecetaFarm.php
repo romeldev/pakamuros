@@ -6,6 +6,10 @@ use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class RecetaFarm extends Receta
 {
+    public function getTituloAttribute()
+    {
+        return "RECETA N° {$this->idReceta}";
+    }
 
     protected static function booted()
     {
