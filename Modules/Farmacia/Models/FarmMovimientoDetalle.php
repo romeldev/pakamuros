@@ -5,17 +5,18 @@ namespace Modules\Farmacia\Models;
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 use Carbon\Carbon;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class FarmMovimientoDetalle extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimientoDetalle";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+    protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
     protected $dates        = ["FechaVencimiento"];
 
     protected $fillable = [
@@ -80,7 +81,12 @@ class FarmMovimientoDetalle extends ModelSIGH
 
     public function saldosLote()
     {
-        return $this->hasMany(SaldoDetallado::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo']);
+        return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
+    }
+
+    public function saldosLoteView()
+    {
+        return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
     }
 
     public function getLoteTrimAttribute()

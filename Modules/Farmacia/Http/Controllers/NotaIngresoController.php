@@ -39,7 +39,7 @@ class NotaIngresoController extends Controller
             'origen',
             'destino',
             'detalles.bien',
-            "detalles.SaldosLote" => function ($q) use ($idAlmacen) {
+            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
                 $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
             },
         ]);
