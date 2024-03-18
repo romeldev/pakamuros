@@ -4,6 +4,7 @@ namespace Modules\Firma\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Artisan;
 use Modules\Firma\Http\Requests\OrdenRequest;
 use Modules\Firma\Models\Archivo;
 use Modules\Firma\Models\Documento;
@@ -26,35 +27,32 @@ class OrdenController extends Controller
         $orden = Orden::findByUuid($id);
         $documentos = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->get();
 
+        $folder = storage_path('app/firma/tmp/orden_'. uniqid());
+        if (!file_exists($folder)) mkdir($folder, 0777, true);
+
         $config = $this->getDocConfig();
         $config = json_encode($config, JSON_UNESCAPED_UNICODE, JSON_UNESCAPED_SLASHES);
 
-        $zipPath = Orden::zipPath();
-
-        $zip = new ZipArchive();
-        if ($zip->open($zipPath, ZipArchive::CREATE | ZipArchive::OVERWRITE) !== true) {
-            abort(500, 'No se pudo crear el archivo ZIP');
-        }
+        file_put_contents($folder . '/config.txt', $config);
 
         $index = 5;
         foreach ($documentos as $documento) {
             $codigo = "documento_{$index}.pdf";
-            // $contents = $documento->Original;
-            $contents = file_get_contents("C:\\Users\\romel\\Desktop\\test firma grc\\documentos\\{$codigo}");
-
-            $zip->addFromString($codigo, $contents);
+            $contents = $documento->Original;
+            file_put_contents($folder . "/{$codigo}", $contents);
             $index++;
         }
-        $zip->addFromString('config.txt', $config);
-        $zip->close();
 
-        return response()->download($zipPath,  basename($zipPath))->deleteFileAfterSend(false);
+        $folder7z = $folder.'.7z';
 
-
-
-
-        // $pathZip = 'C:/Users/romel/OneDrive/Documentos/af0a3e790aec4138ab3304aba0f15796.7z';
-        // return response()->download($pathZip, 'documentos.7z');
+        Artisan::call('compress:7z', [
+            'rutaOrigen' => $folder.'\\*',
+            'rutaDestino' => $folder7z,
+        ]);
+        
+        // dd($folder7z, basename($folder7z));
+     
+        return response()->download($folder7z,  basename($folder7z))->deleteFileAfterSend(true);
     }
 
     public function subir()
