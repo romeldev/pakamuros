@@ -78,6 +78,11 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
     }
 
+    public function saldosLote()
+    {
+        return $this->hasMany(SaldoDetallado::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo']);
+    }
+
     public function getLoteTrimAttribute()
     {
         return trim($this->Lote);
@@ -96,43 +101,44 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $movVtaDet;
     }
 
-    public static function storeIngreso($data){
-            $farmMovDet = new FarmMovimientoDetalle();
-            $farmMovDet->MovNumero      = $data['MovNumero'];
-            $farmMovDet->MovTipo        = 'E';
-            $farmMovDet->idProducto     = $data['IdProducto'];
-            $farmMovDet->Lote             = $data['Lote'];
-            $farmMovDet->FechaVencimiento = $data['FechaVencimiento'];
-            $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
-            $farmMovDet->Cantidad        = $data['Cantidad'];
-            $farmMovDet->Precio           = $data['Precio'];
-            $farmMovDet->Total            = $data['Total'];
-            $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
-            $farmMovDet->DocumentoNumero = $data['DocumentoNumero'];
-            $farmMovDet->Item            = $data['Item'];
-            $farmMovDet->save();
-            $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);
-            Saldo::actualizaSaldosPorProducto(
-                'E',
-                $data['IdAlmanceDestino'],
-                $data['IdProducto'],
-                $data['Lote'],
-                $fechaVencimiento->format('d-m-Y'),
-                $data['Cantidad'],
-                $data['Precio'],
-                $data['IdTipoSalidaBienInsumo']
-            );
-            Saldo::actualizaSaldosMensual(
-                'E',
-                $data['IdAlmanceDestino'],
-                $data['IdProducto'],
-                $data['Cantidad'],
-                $data['FechaMovimiento'],
-                $data['Lote'],
-                $fechaVencimiento->format('d-m-Y'),
-                $data['Precio'],
-                $data['IdTipoSalidaBienInsumo']
-            );
-            return $farmMovDet;
+    public static function storeIngreso($data)
+    {
+        $farmMovDet = new FarmMovimientoDetalle();
+        $farmMovDet->MovNumero      = $data['MovNumero'];
+        $farmMovDet->MovTipo        = 'E';
+        $farmMovDet->idProducto     = $data['IdProducto'];
+        $farmMovDet->Lote             = $data['Lote'];
+        $farmMovDet->FechaVencimiento = $data['FechaVencimiento'];
+        $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
+        $farmMovDet->Cantidad        = $data['Cantidad'];
+        $farmMovDet->Precio           = $data['Precio'];
+        $farmMovDet->Total            = $data['Total'];
+        $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
+        $farmMovDet->DocumentoNumero = $data['DocumentoNumero'];
+        $farmMovDet->Item            = $data['Item'];
+        $farmMovDet->save();
+        $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);
+        Saldo::actualizaSaldosPorProducto(
+            'E',
+            $data['IdAlmanceDestino'],
+            $data['IdProducto'],
+            $data['Lote'],
+            $fechaVencimiento->format('d-m-Y'),
+            $data['Cantidad'],
+            $data['Precio'],
+            $data['IdTipoSalidaBienInsumo']
+        );
+        Saldo::actualizaSaldosMensual(
+            'E',
+            $data['IdAlmanceDestino'],
+            $data['IdProducto'],
+            $data['Cantidad'],
+            $data['FechaMovimiento'],
+            $data['Lote'],
+            $fechaVencimiento->format('d-m-Y'),
+            $data['Precio'],
+            $data['IdTipoSalidaBienInsumo']
+        );
+        return $farmMovDet;
     }
 }

@@ -1,6 +1,7 @@
 <?php
 
 namespace Modules\Farmacia\Models;
+
 use Carbon\Carbon;
 
 class MovSalida extends FarmMovimiento
@@ -111,6 +112,35 @@ class MovSalida extends FarmMovimiento
                     $farmMovDet->save();
                 }
             }
+        }
+    }
+
+    public function anularMSDetalles($detalles)
+    {
+        $current = Carbon::now()->format('d-m-Y H:i:s');
+        foreach ($detalles as $detalle) {
+            $fechaVenc = Carbon::parse($detalle['FechaVencimiento'])->format('d-m-Y H:i:s');
+            Saldo::actualizaSaldosPorProducto(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle['IdProducto'],
+                $detalle['Lote'],
+                $fechaVenc,
+                $detalle['Cantidad'],
+                $detalle['Precio'],
+                $detalle['IdTipoSalidaBienInsumo']
+            );
+            Saldo::actualizaSaldosMensual(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle['IdProducto'],
+                $detalle['Cantidad'],
+                $current,
+                $detalle['Lote'],
+                $fechaVenc,
+                $detalle['Precio'],
+                $detalle['IdTipoSalidaBienInsumo']
+            );
         }
     }
 

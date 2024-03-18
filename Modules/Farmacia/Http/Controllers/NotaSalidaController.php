@@ -35,10 +35,9 @@ class NotaSalidaController extends Controller
             'TipoDocumento',
             'Origen',
             'Destino',
-            "Detalles.Bien" => function ($q) use ($idAlmacen) {
-                $q->with(['Saldos' => function ($q) use ($idAlmacen) {
-                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
-                }]);
+            "Detalles.Bien",
+            "Detalles.SaldosLote" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
             },
         ]);
         return response()->json(NotaSalidaShowResource::make($salida));

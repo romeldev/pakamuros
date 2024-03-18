@@ -4,6 +4,8 @@ namespace Modules\Farmacia\Models;
 
 use App\SIGH\Models\Common\FarmAlmacen;
 use Carbon\Carbon;
+use Modules\Caja\Models\FactOrdenBien;
+use Modules\Facturacion\Models\FacturacionBienFinanciamiento;
 
 class NotaSalida extends MovSalida
 {
@@ -62,12 +64,63 @@ class NotaSalida extends MovSalida
             || ($this->idTipoConcepto == 3 && $this->destino->idTipoLocales == 'F');
     }
 
-    public function anular($request){
+    public function anular($request)
+    {
+        $detalles = $request['Detalles'];
         $request['IdEstadoMovimiento'] = 0;
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
         $request['IdUsuarioAnulacion'] = auth()->id();
         $this->saveData($request);
 
-        dd($request->toArray());
+        /*********  anula tabla FactOrdenesBienes  ***************/
+        FactOrdenBien::where('MovNumero', $this->MovNumero)
+            ->where('MovTipo', $this->MovTipo)
+            ->where('idEstadoFacturacion', 1)
+            ->update(['idEstadoFacturacion' => 9]);
+
+        FacturacionBienFinanciamiento::where('MovNumero', $this->MovNumero)
+            ->where('MovTipo', $this->MovTipo)
+            ->update(['idEstadoFacturacion' => 9]);
+
+        $this->anularMSDetalles($detalles);
+        if ($this->generNIenFormaAutomatica()) {
+            $this->anularNotaIngresoAutomatica($request);
+        }
+    }
+
+    public function anularNotaIngresoAutomatica($request)
+    {
+        $date = $this->fechaCreacion->format('Y-m-d H:i:s');
+        $mov = MovIngreso::where('DocumentoNumero', $this->DocumentoNumero)
+            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
+            ->where('idAlmacenDestino', $this->idAlmacenDestino)
+            ->where('Total', $this->Total)
+            ->where('idUsuario', $this->idUsuario)
+            // ->whereRaw("fechaCreacion = {ts'$date'}")
+            ->first();
+        if ($mov) {
+            // dd($mov);
+            $newData['Parametros'] = $request['Parametros'];
+            $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
+            $newData['IdAlmacenDestino'] = $mov->idAlmacenDestino;
+            $newData['IdTipoConcepto'] = $mov->idTipoConcepto;
+            $newData['DocumentoIdTipo'] = $mov->DocumentoIdtipo;
+            $newData['DocumentoNumero'] = $mov->DocumentoNumero;
+            $newData['Observaciones'] = $mov->Observaciones;
+            $newData['Total'] = $mov->Total;
+
+            $newData['IdMotivoAnulacion'] = $request['IdMotivoAnulacion'];
+            $newData['Detalles'] = collect($request['Detalles'])->map(function ($detalle) {
+                $detalle['DBSaldos'] = $detalle['DBSaldosNI'];
+                return $detalle;
+            })->toArray();
+
+            //anular la nota de ingreso
+            $notaIngreso = $mov->notaIngreso;
+            $notaIngreso = $notaIngreso->anular($newData);
+            // dd($notaIngreso);
+        } else {
+            throw new \Exception("No se encontró la nota de ingreso");
+        }
     }
 }
