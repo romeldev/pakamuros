@@ -21,10 +21,6 @@ class NotaIngresoShowResource extends JsonResource
         }
         $atencion = $notaIngreso->atencion;
         $detalles = $this->detalles->sortBy('Item');
-        $detalles = $detalles->map(function ($detalle) {
-            $detalle->bien->saldos = $detalle->bien->saldos->where('idAlmacen', $this->idAlmacenDestino)->where('cantidad', '>', 0);
-            return $detalle;
-        });
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,

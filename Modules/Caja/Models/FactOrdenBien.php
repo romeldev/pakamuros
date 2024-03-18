@@ -139,13 +139,6 @@ class FactOrdenBien extends ModelSIGH
         return $this;
     }
 
-    public function anular()
-    {
-        $this->idEstadoFacturacion = self::ESTADO_ANULADO;
-        $this->save();
-        return $this;
-    }
-
     // public function saveOrden($request){
     //     $this->idPuntoCarga = Self::PTO_CARGA_FARM;
     //     $this->IdPaciente = $request->IdPaciente;
