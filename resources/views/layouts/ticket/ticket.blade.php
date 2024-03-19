@@ -36,6 +36,7 @@
         <div>Paciente: @yield('paciente')</div>
         <div>Edad: @yield('edad')</div>
         <div>N° Historia: @yield('historia')</div>
+        {{-- <div>N° Cuenta: @yield('cuenta')</div> --}}
         <div>N° Cuenta: @yield('cuenta')</div>
         <div>Financiamiento: @yield('financiamiento')</div>
         @yield('bottom')

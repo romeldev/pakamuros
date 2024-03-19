@@ -21,6 +21,7 @@
 @section('edad', $atencion->EdadText)
 @section('historia', $atencion->Paciente->NumeroHistoria)
 {{-- @section('cuenta', $atencion->IdCuenta) --}}
+@section('cuenta', 'Usar cupo de cita')
 @section('archivo', $atencion->Paciente->NumeroArchivo)
 @section('financiamiento', $atencion->TipoFinanciamiento->Descripcion)
 
