@@ -21,7 +21,9 @@
 @section('edad', $atencion->EdadText)
 @section('historia', $atencion->Paciente->NumeroHistoria)
 {{-- @section('cuenta', $atencion->IdCuenta) --}}
-@section('cuenta', 'Usar cupo de cita')
+@section('cuenta')
+    <span class="cuenta-cita">USAR CUPO DE CITA</span>
+@endsection
 @section('archivo', $atencion->Paciente->NumeroArchivo)
 @section('financiamiento', $atencion->TipoFinanciamiento->Descripcion)
 
@@ -53,6 +55,17 @@
     {{ $orden->Indicaciones }}
 </div>
 
+
+<style>
+    .cuenta-cita {
+        font-size: 14px;
+        color: white;
+        background-color: #000000;
+        padding: 2px 5px;
+        border-radius: 5px !important;
+        font-weight: bold
+    }
+</style>
 
 @endsection
 
