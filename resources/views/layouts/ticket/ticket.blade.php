@@ -1,6 +1,5 @@
 @php
     //$usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
-    
 @endphp
 <!DOCTYPE html>
 <html lang="en">
@@ -20,7 +19,6 @@
         <div>@yield('puntoCarga')</div>
         <div style="font-size:18px;">@yield('adicional')</div>
         <div style="font-size:26px; padding-bottom:5px">@yield('cupo')</div>
-
     </div>
     <div style="font-size: 17px"><!-- cuerpo -->
         @yield('top')
@@ -37,9 +35,9 @@
         <div class="text-bold" style="font-size: 19px">N° Archivo: @yield('archivo')</div>
         <div>Paciente: @yield('paciente')</div>
         <div>Edad: @yield('edad')</div>
-        <div>N° Historia Clínica: @yield('historia')</div>
+        <div>N° Historia: @yield('historia')</div>
         <div>N° Cuenta: @yield('cuenta')</div>
-        <div>Tipo Financiamiento: @yield('financiamiento')</div>
+        <div>Financiamiento: @yield('financiamiento')</div>
         @yield('bottom')
     </div><!-- fin cuerpo -->
     <hr class="line">
