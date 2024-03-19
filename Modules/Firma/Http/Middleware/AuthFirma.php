@@ -4,6 +4,7 @@ namespace Modules\Firma\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Modules\Firma\Models\Orden;
 
 class AuthFirma
 {
@@ -18,9 +19,14 @@ class AuthFirma
     {
         $authorization = $request->header('authorization');
 
-        $token = substr($authorization, 7);
-        dd('aki', $request->header('authorization'));
+        $token = explode(' ', $authorization)[1];
 
-        return $next($request);
+        $orden = Orden::where('Token', $token)->first();
+
+        if($orden == null) {
+            return response()->json(['error' => 'Token no válido'], 401);
+        }else {
+            return $next($request);
+        }
     }
 }
