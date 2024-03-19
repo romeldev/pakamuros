@@ -14,12 +14,14 @@ class CreateFirmaOrdenesTable extends Migration
     public function up()
     {
         Schema::create('FirmaOrdenes', function (Blueprint $table) {
-            $table->id();
+            $table->id('IdOrden');
             $table->foreignId('IdUsuario');
             $table->datetime('FechaCreacion');
             $table->string('Uuid')->nullable();
             $table->text('Token')->nullable();
             $table->json('Info')->nullable();
+            $table->json('Error')->nullable();
+            $table->json('Success')->nullable();
         });
     }
 

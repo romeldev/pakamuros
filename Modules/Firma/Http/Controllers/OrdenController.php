@@ -2,15 +2,13 @@
 
 namespace Modules\Firma\Http\Controllers;
 
-use App\Core\Pktool;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Artisan;
 use Modules\Firma\Http\Requests\OrdenRequest;
-use Modules\Firma\Models\Archivo;
-use Modules\Firma\Models\Documento;
 use Modules\Firma\Models\Orden;
-use ZipArchive;
+use Illuminate\Http\Request;
+use Modules\Firma\Events\FirmaErrorEvent;
+use Modules\Firma\Events\FirmaSuccessEvent;
+use Modules\Firma\Models\Documento;
 
 class OrdenController extends Controller
 {
@@ -21,24 +19,54 @@ class OrdenController extends Controller
         return response()->json($orden);
     }
 
-
     public function bajar($id)
     {
+        // $path = 'D:\af0a3e790aec4138ab3304aba0f15796.7z';
+        // return response()->download($path, 'af0a3e790aec4138ab3304aba0f15796.7z')->deleteFileAfterSend(false);
+
         $orden = Orden::findByUuid($id);
-
         $folder7z = $orden->generate7z();
-
         return response()->download($folder7z,  basename($folder7z))->deleteFileAfterSend(false);
     }
 
-    public function subir()
+    public function subir(Request $request, $id)
     {
+        $orden = Orden::findByUuid($id);
 
+        $response = [
+            'headers' => $request->header(),
+            'body' => $request->all(),
+        ];
+
+        // $path = storage_path('app/firma/success.log');
+        // file_put_contents($path, json_encode($response, JSON_PRETTY_PRINT));
+
+        $documento = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->first();
+        $documento->saveBinary('Firmado', $file->get());
+
+        $orden->Success = $response;
+        $orden->save();
+
+        event(new FirmaSuccessEvent($orden->IdUsuario, $response['body']));
+        return response()->json(['message' => 'recibido!']);
     }
 
-    public function error()
+    public function error(Request $request, $id)
     {
+        $orden = Orden::findByUuid($id);
 
+        $response = [
+            'headers' => $request->header(),
+            'body' => $request->all(),
+        ];
+
+        // $path = storage_path('app/firma/error.log');
+        // file_put_contents($path, json_encode($response, JSON_PRETTY_PRINT));
+
+        $orden->Error = $response;
+        $orden->save();
+        event(new FirmaErrorEvent($orden->IdUsuario, $response['body']));
+        return response()->json(['message' => 'recibido!']);
     }
 
     // para un zip
@@ -48,55 +76,92 @@ class OrdenController extends Controller
 
         $data = $orden->config();
 
-        $id = $orden->Uuid;
-        $data0 = [
-                "token" => "e999205aa53b55e628a012ed1f939d366e84b655",
-                "fecha" => "2024-03-15 14:42:44",
-                "ruc" => "20453744168",
-                "dni" => "41051886",
-                "pagina" => 1,
-                "expedientestamp" => "",
-                "numerostamp" => "",
-                "fechastamp" => "Cajamarca, 15 de marzo de 2024",
-                "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
-                "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
-                "firmamasiva" => true,
-                "firmatitularavanzada" => false,
-                "esmultiple" => false,
-                "esmultipledestino" => false,
-                "modo" => "FTauto",
-                "razon" => "Soy el autor del documento",
-                "numerar" => false,
-                "stampposxy" => true,
-                "firmax" => -200,
-                "firmay" => 500,
-                "firmaw" => 140,
-                "firmah" => 34,
-                "novalidarfirmante" => true,
-
-                "rutabajada" => url("/api/firma/ordenes/$id/bajar"),
-                "rutasubida" => url("/api/firma/ordenes/$id/subir"),
-                "rutaerror" => url("/api/firma/ordenes/$id/error"),
-                "rutalogos" => "https://testmad3.hospitaljaen.gob.pe",
-                
-
-                "logos" => [
-                  "firma" => "/media/firmas/firma.png",
-                  "sello_cargo" => "/media/firmas/sello_cargo.png",
-                  "sello_observado" => "/media/firmas/sello_observado.png",
-                  "sello_vb" => "/media/firmas/sello_vb.png",
-                  "sello_firma_ad" => "/media/firmas/sello_firma_ad.png"
-                ],
-        ];
-
-        dd($data, $data0);
+        $dataDemo = $this->demoOrdenConfig($orden->Uuid);
 
         $data64 = base64_encode(json_encode($data, JSON_UNESCAPED_SLASHES));
 
         return response()->json([
+            'dataDemo' => $dataDemo,
             'data' => $data,
             'dataB64' => $data64,
         ]);
+    }
+
+    public function demoOrdenConfig($id)
+    {
+        // return [
+        //     "token" => "123456",
+        //     "fecha" => "2024-03-19 10:26:36",
+        //     "ruc" => "20165645325",
+        //     "dni" => "72918104",
+        //     "pagina" => 1,
+        //     "expedientestamp" => "",
+        //     "numerostamp" => "",
+        //     "fechastamp" => "Jaen, 19 de marzo de 2024",
+        //     "local" => "Hospital General de Jaén",
+        //     "localfull" => "Hospital General de Jaén",
+        //     "firmamasiva" => true,
+        //     "firmatitularavanzada" => false,
+        //     "esmultiple" => false,
+        //     "esmultipledestino" => false,
+        //     "modo" => "FTauto",
+        //     "razon" => "Soy el autor del documento",
+        //     "numerar" => false,
+        //     "stampposxy" => true,
+        //     "firmax" => -200,
+        //     "firmay" => 500,
+        //     "firmaw" => 140,
+        //     "firmah" => 34,
+        //     "rutabajada" => url("/api/firma/ordenes/$id/bajar"),
+        //     "rutasubida" => url("/api/firma/ordenes/$id/subir"),
+        //     "rutaerror" => url("/api/firma/ordenes/$id/error"),
+        //     "rutalogos" => "https://testmad3.hospitaljaen.gob.pe",
+        //     "logos" => [
+        //         "firma" => "/media/firmas/firma.png",
+        //         "sello_cargo" => "/media/firmas/sello_cargo.png",
+        //         "sello_observado" => "/media/firmas/sello_observado.png",
+        //         "sello_vb" => "/media/firmas/sello_vb.png",
+        //         "sello_firma_ad" => "/media/firmas/sello_firma_ad.png"
+        //         ],
+        //     "novalidarfirmante" => true,
+        // ];
+
+        return [
+            "token" => "e999205aa53b55e628a012ed1f939d366e84b655",
+            "fecha" => "2024-03-15 14:42:44",
+            "ruc" => "20453744168",
+            "dni" => "41051886",
+            "pagina" => 1,
+            "expedientestamp" => "",
+            "numerostamp" => "",
+            "fechastamp" => "Cajamarca, 15 de marzo de 2024",
+            "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
+            "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
+            "firmamasiva" => true,
+            "firmatitularavanzada" => false,
+            "esmultiple" => false,
+            "esmultipledestino" => false,
+            "modo" => "FTauto",
+            "razon" => "Soy el autor del documento",
+            "numerar" => false,
+            "stampposxy" => true,
+            "firmax" => -200,
+            "firmay" => 500,
+            "firmaw" => 140,
+            "firmah" => 34,
+            "rutabajada" => url("/api/firma/ordenes/$id/bajar"),
+            "rutasubida" => url("/api/firma/ordenes/$id/subir"),
+            "rutaerror" => url("/api/firma/ordenes/$id/error"),
+            "rutalogos" => "https://testmad3.hospitaljaen.gob.pe",
+            "logos" => [
+                "firma" => "/media/firmas/firma.png",
+                "sello_cargo" => "/media/firmas/sello_cargo.png",
+                "sello_observado" => "/media/firmas/sello_observado.png",
+                "sello_vb" => "/media/firmas/sello_vb.png",
+                "sello_firma_ad" => "/media/firmas/sello_firma_ad.png"
+                ],
+            "novalidarfirmante" => true,
+        ];
     }
 
     public function getDocConfig()

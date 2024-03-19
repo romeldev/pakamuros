@@ -95,10 +95,12 @@ class Parametro extends Model
         'rutalogos',
 
         //	JSON	Es  un  diccionario  con  datos  de  los  logos,  esto  se complementa con la rutalogos: "firma": url o “”, "sello_cargo": url o “”, "sello_observado": url o “”, "sello_vb":  url o "", "sello_firma_ad": url o "",
-        'Logos',
+        'logos',
 
         //	Booleano	True o False
         'visible',
+
+        'novalidarfirmante',
 
         'codigo',
         'titulo',
@@ -106,7 +108,6 @@ class Parametro extends Model
 
     // Establecer valores por defecto
     public $attributes = [
-        'visible' => null,
         'token' => null,
         'fecha' => null,
         'ruc' => null,
@@ -133,14 +134,15 @@ class Parametro extends Model
         'rutasubida' => null,
         'rutaerror' => null,
         'rutalogos' => "https://testmad3.hospitaljaen.gob.pe",
-        'Logos' => [
+        'logos' => [
             "firma" => "/media/001047/firmas/firma.png",
             "sello_cargo" => "/media/001047/firmas/sello_cargo.png",
             "sello_observado" => "/media/001047/firmas/sello_observado.png",
             "sello_vb" => "/media/001047/firmas/sello_vb.png",
             "sello_firma_ad" => "/media/001047/firmas/sello_firma_ad.png"
         ],
-        'visible' => null,
+        'novalidarfirmante' => false,
+        'visible' => false,
         'codigo' => null,
         // 'titulo' => 'Ninguno',
     ];

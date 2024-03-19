@@ -26,6 +26,9 @@
 
                 <iframe :src="url" frameborder="0" style="display: none;"></iframe>
             </v-card-text>
+            <v-card-actions>
+                <span class="text-caption font-weight-bold">{{ appFirma }}</span>
+            </v-card-actions>
         </v-card>
     </v-dialog>
 </template>
@@ -41,8 +44,8 @@ export default {
 
             url: null,
 
-            appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
-            // appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
+            // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
+            appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
             // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application?data=https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application',
 
             message: null,
@@ -120,7 +123,7 @@ export default {
             this.firma.message = 'Firmando su documento...'
             try {
                 this.loading = true
-                const {data} = await axios.get('/api/firma/ordenes/aa4a4e86-8e5a-4b15-9a19-a6dc41e44206')
+                const {data} = await axios.get('/api/firma/ordenes/00cec03b-da5c-4c8c-9e5e-49caac9a0cca')
                 const url = `${this.appFirma}?data=${data.dataB64}`
                 this.url = url
                 this.startSocket()

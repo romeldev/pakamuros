@@ -44,8 +44,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       loading: false,
       url: null,
-      appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
-      // appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
+      // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
+      appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
       // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application?data=https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application',
 
       message: null,
@@ -115,7 +115,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 2;
               _this2.loading = true;
               _context.next = 6;
-              return axios.get('/api/firma/ordenes/aa4a4e86-8e5a-4b15-9a19-a6dc41e44206');
+              return axios.get('/api/firma/ordenes/00cec03b-da5c-4c8c-9e5e-49caac9a0cca');
             case 6:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
@@ -252,7 +252,9 @@ var render = function render() {
       src: _vm.url,
       frameborder: "0"
     }
-  })], 1)], 1)], 1);
+  })], 1), _vm._v(" "), _c("v-card-actions", [_c("span", {
+    staticClass: "text-caption font-weight-bold"
+  }, [_vm._v(_vm._s(_vm.appFirma))])])], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

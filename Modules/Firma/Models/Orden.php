@@ -24,12 +24,16 @@ class Orden extends ModelBase {
         'Info',
         'Uuid',
         'Token',
+        'Error',
+        'Success',
     ];
 
     protected $casts = [
         'IdUsuario' => 'integer',
         'Info' => 'array',
         'FechaCreacion' => 'datetime',
+        'Error' => 'array',
+        'Success' => 'array',
     ];
 
     public function usuario()
@@ -48,6 +52,7 @@ class Orden extends ModelBase {
         $orden->FechaCreacion = now();
         $orden->Info = $info;
         $orden->Uuid = Uuid::uuid4()->toString();
+        $orden->Token = \Str::random(32);
         $orden->save();
         return $orden;
     }
@@ -76,7 +81,8 @@ class Orden extends ModelBase {
 
         $fecha = now()->format('Y-m-d H:i:s');
 
-        $dni = $this->usuario->NroDocumento;
+        // $dni = $this->usuario->NroDocumento;
+        $dni = '74436568';
 
         $local = $estab->Nombre;
 
@@ -87,6 +93,7 @@ class Orden extends ModelBase {
         {
             $IdDocumento = $documento->IdDocumento;
             $parametro = new Parametro($this->Uuid);
+            $parametro->token = $this->Token;
             $parametro->codigo = $IdDocumento;
             $parametro->fechastamp = $fechastamp;
             $parametro->ruc = $ruc;
@@ -95,14 +102,40 @@ class Orden extends ModelBase {
             $parametro->local = $local;
             $parametro->localfull = $local;
             $parametro->titulo = $documento->Documentable->Titulo?? 'Ninguno';
+
+            $parametro->pagina = 1;
+            $parametro->modo = 'FTauto';
+            $parametro->expedientestamp = "";
+            $parametro->numerostamp = "Solicitud de Viáticos";
+            $parametro->novalidarfirmante = true;
+
+
+            $parametro->stampposxy = true;
+            $parametro->firmax = 115;
+            $parametro->firmay = -105;
+            $parametro->firmaw = 140;
+            $parametro->firmah = 34;
+
             // $parametro->numerostamp = $documento->Documentable->Titulo?? 'Ninguno';
             // $parametro->numerostamp = 'RECETA';
+            // $parametro->visible = true;
+            // $parametro->attributes['visible'] = true;
+
+            $param = $parametro->toArray();
+
+            unset($param['visible']);
+            unset($param['rutabajada']);
+            unset($param['rutasubida']);
+            unset($param['rutaerror']);
+            unset($param['rutalogos']);
+            unset($param['logos']);
+
             
             $codigo = "documento_{$IdDocumento}.pdf";
             $contents = $documento->Original;
             file_put_contents($folder . "/{$codigo}", $contents);
 
-            $configDocs[] = $parametro->toArray();
+            $configDocs[] = $param;
         }
 
         $config['documentos'] = $configDocs;
@@ -135,7 +168,8 @@ class Orden extends ModelBase {
         $fechastamp = $estab->Distrito->Nombre . ', ' . now()->locale('es')->isoFormat('LL');
         $ruc = param('DATOS_GENERALES.RUC_EESS');
         $fecha = now()->format('Y-m-d H:i:s');
-        $dni = $this->usuario->NroDocumento;
+        // $dni = $this->usuario->NroDocumento;
+        $dni = '74436568';
         $local = $estab->Nombre;
 
         $parametro = new Parametro($this->Uuid);
@@ -155,7 +189,14 @@ class Orden extends ModelBase {
         $parametro->firmaw = 140;
         $parametro->firmah = 34;
         $parametro->novalidarfirmante = true;
+        $parametro->expedientestamp = "";
+        $parametro->numerostamp = "";
+        $parametro->attributes['visible'] = true;
 
-        return $parametro->toArray();
+        $config = $parametro->toArray();
+        // unset($config['visible']);
+        // unset($config['codigo']);
+
+        return $config;
     }
 }
