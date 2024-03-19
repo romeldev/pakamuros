@@ -20,7 +20,7 @@
 @section('paciente', ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('edad', $atencion->EdadText)
 @section('historia', $atencion->Paciente->NumeroHistoria)
-@section('cuenta', $atencion->IdCuenta)
+{{-- @section('cuenta', $atencion->IdCuenta) --}}
 @section('archivo', $atencion->Paciente->NumeroArchivo)
 @section('financiamiento', $atencion->TipoFinanciamiento->Descripcion)
 
