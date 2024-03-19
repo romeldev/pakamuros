@@ -33,7 +33,8 @@ class MovSalida extends FarmMovimiento
             $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'));
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle['Cantidad']) {
-                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
+                $almacenDesc = $this->origen->descripcion;
+                throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle['Codigo']}' en el Almacen: '{$almacenDesc}'");
             }
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
