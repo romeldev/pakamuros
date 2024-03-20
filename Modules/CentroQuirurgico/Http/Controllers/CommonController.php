@@ -135,4 +135,29 @@ class CommonController extends Controller
 
         return response()->json($meta);
     }
+
+    private function getMetaReporteAnastesiologo()
+    {
+        $data['tiposRecuentoGasas'] = [
+            [ 'value' => 'C', 'text' => 'Completas' ],
+            [ 'value' => 'I', 'text' => 'Incompletas' ],
+        ];
+
+        $data['tiposDrenaje'] = [
+            [ 'value' => 'T', 'text' => 'Tabular' ],
+            [ 'value' => 'L', 'text' => 'Laminar' ],
+            [ 'value' => 'M', 'text' => 'Mixto' ],
+            [ 'value' => 'O', 'text' => 'Otros' ],
+        ];
+
+        $data['destinosPaciente'] = [
+            [ 'value' => 'urpa', 'text' => 'URPA' ],
+            [ 'value' => 'ucin', 'text' => 'UCIN' ],
+            [ 'value' => 'uci', 'text' => 'UCI' ],
+            [ 'value' => 'hosp', 'text' => 'HOSPITALIZACÓN' ],
+            [ 'value' => 'otro', 'text' => 'OTRO' ],
+        ];
+
+        return response(['data' => $data]);
+    }
 }
