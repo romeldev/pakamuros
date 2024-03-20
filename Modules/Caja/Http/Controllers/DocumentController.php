@@ -212,12 +212,11 @@ class DocumentController extends Controller
                     $receta->idComprobantePago = $comprobante->IdComprobantePago;
                     $receta->save();
                 }
-
-                //new NuevoComprobanteFarmacia job
-                if ($sendApiFact) {
-                    $job = new ComprobantePagoJob($comprobante->IdComprobantePago);
-                    dispatch($job);
-                }
+            }
+            //new NuevoComprobanteFarmacia job
+            if ($sendApiFact) {
+                $job = new ComprobantePagoJob($comprobante->IdComprobantePago);
+                dispatch($job);
             }
             $nrocomprobante++;
             $documentoLocked->actualizarNroDocumento($nrocomprobante);
