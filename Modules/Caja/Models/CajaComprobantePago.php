@@ -310,6 +310,10 @@ class CajaComprobantePago extends ModelSIGH
         return $this->hasMany(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago');
     }
 
+    public function devolucion(){
+        return $this->hasOne(CajaDevoluciones::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
     public function ordenSrvPago(){
         return $this->belongsTo(FactOrdenServicioPago::class,'IdOrdenPago', 'idOrdenPago')->withDefault();
     }

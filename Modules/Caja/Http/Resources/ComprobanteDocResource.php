@@ -18,7 +18,6 @@ class ComprobanteDocResource extends JsonResource
         $farmacia = needle($this->farmacia);
         $haveDataAdic = isset($this->datoAdicional);
         $datoAdicional = needle($this->datoAdicional);
-       // dd($this->turno);
         return [
             'IdComprobantePago'     => $this->IdComprobantePago,
             'NroSerie'              => $this->NroSerie,
@@ -53,6 +52,7 @@ class ComprobanteDocResource extends JsonResource
             'Total'                 => formatMoney($this->Total),
             'UrlEmisionFactControl' => $this->UrlEmisionFactControl,
             'NotaCreditoUrl'        => $this->UrlAnulacionFactControl,
+            'IdDevolucion'          => $this->devolucion->idDevolucion,
             'NotaCreditoNumero'     => $this->NumeroNotaCredito,
             'NotaCreditoFilename'   => $this->FileNameNotaCredito,
             'IdPreventa'            => $this->IdPreventa,

@@ -14,6 +14,7 @@ use App\Models\Facturacion\Proveedor;
 use Carbon\Carbon;
 use Exception;
 use Illuminate\Http\Request;
+use Modules\Caja\Models\CajaDevoluciones;
 
 class IntegracionFacturacionController extends Controller
 {
@@ -184,11 +185,10 @@ class IntegracionFacturacionController extends Controller
         $comprobanteAPI["pagos"][] = $pagosRest;
 
         // :: DATOS ADICIONALES
-        $objDetalle = $objDetalles[0];
-        $adicional_idCajero = "ID Cajero: {$objDetalle->IdCajero}";
-        $adicional_idCajaGestion = "ID Gestión Caja: {$objDetalle->IdGestionCaja}";
-        $adicional_nombreCaja = "Nombre caja: {$objDetalle->nombreCaja}";
-        $adicional_usuarioDespacho = "Usuario caja: {$objDetalle->UsuarioDespacho}";
+        $adicional_idCajero = "ID Cajero: {$objComprobante->IdCajero}";
+        $adicional_idCajaGestion = "ID Gestión Caja: {$objComprobante->IdGestionCaja}";
+        $adicional_nombreCaja = "Nombre caja: {$objComprobante->caja->Descripcion}";
+        $adicional_usuarioDespacho = "Usuario caja: {$objComprobante->cajero->ApellidosNombres}";
         $comprobanteAPI["informacion_adicional"] = "$adicional_idCajero|$adicional_idCajaGestion|$adicional_nombreCaja|$adicional_usuarioDespacho";
         if (isset($objComprobante->paciente)) {
             $adicional_nombrepaciente =  "Nombre Paciente: " . needle($objComprobante->paciente)->FullName;
@@ -199,7 +199,7 @@ class IntegracionFacturacionController extends Controller
 
         // Codificar JSON
         $comprobanteAPIJSON = json_encode($comprobanteAPI);
-        $respuestaAPI = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $objDetalle->IdCajero);
+        $respuestaAPI = $this->curlRequestAPI($comprobanteAPIJSON, 'documents', $objComprobante->IdCajero);
         return $respuestaAPI;
     }
 
@@ -210,32 +210,38 @@ class IntegracionFacturacionController extends Controller
     // *****************************************************************************************************************
     // *****************************************************************************************************************
 
-    public function newCreditNote($idCajaComprobantePago, $idTipoNota, $motivo, $idCajero, $idGestionCaja)
+    public function newCreditNote(int $idDevolucion)
     {
         // Obtener el comprobante de pago
-        $objComprobante = CajaComprobantePago::find($idCajaComprobantePago);
-
-        if (empty($objComprobante)) {
-            throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
+        $devolucion = CajaDevoluciones::find($idDevolucion);
+        if (empty($devolucion)) {
+            throw new \Exception("No se ha encontrado la devolución con el ID $idDevolucion");
         }
+        $idTipoNota = $devolucion->IdTipoNotaFact;
+        $objComprobante = $devolucion->comprobante;
+        $motivo = $devolucion->motivo;
+        $idCajero = $devolucion->idUsuario;
+        $idGestionCaja = $devolucion->IdGestionCaja;
+        $serieNota = $devolucion->Serie;
+        $nroNota = $devolucion->Correlativo;
 
         // OBTENER DATOS DE CAJA
         $cajero = Empleado::find($idCajero);
         $gestionCaja = CajaGestion::find($idGestionCaja);
         $caja = Caja::find($gestionCaja->IdCaja);
 
-        // Crear serie de nota de crédito acorde a la serie del documento oficial
-        $letraComprobante = substr($objComprobante->NroSerie, 0, 1);
-        $nroComprobante = substr($objComprobante->NroSerie, -2);
+        // // Crear serie de nota de crédito acorde a la serie del documento oficial
+        // $letraComprobante = substr($objComprobante->NroSerie, 0, 1);
+        // $nroComprobante = substr($objComprobante->NroSerie, -2);
 
-        // Crear serie nota de credito
-        $serieNota = $letraComprobante . 'C' . $nroComprobante;
+        // // Crear serie nota de credito
+        // $serieNota = $letraComprobante . 'C' . $nroComprobante;
 
 
         // DATOS GENERALES ---------------------------------------------------------------------------------------------
         $comprobanteAPI = array();
         $comprobanteAPI["serie_documento"] = $serieNota;
-        $comprobanteAPI["numero_documento"] = "#";
+        $comprobanteAPI["numero_documento"] = $nroNota;
         $comprobanteAPI["fecha_de_emision"] = date('Y-m-d');
         $comprobanteAPI["hora_de_emision"] = date('H:i:s');
         $comprobanteAPI["codigo_tipo_documento"] = "07";
@@ -417,7 +423,6 @@ class IntegracionFacturacionController extends Controller
         $comprobanteAPI["items"] = $itemsRest;
 
         // DATOS ADICIONALES -------------------------------------------------------------------------------------------
-        $objDetalle = $objDetalles[0];
         $adicional_idCajero = "ID Cajero: {$idCajero}";
         $adicional_idCajaGestion = "ID Gestión Caja: {$idGestionCaja}";
         $adicional_nombreCaja = "Nombre caja: {$caja->Descripcion}";
