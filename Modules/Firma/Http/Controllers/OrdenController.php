@@ -2,6 +2,7 @@
 
 namespace Modules\Firma\Http\Controllers;
 
+use App\Core\Pktool;
 use Illuminate\Routing\Controller;
 use Modules\Firma\Http\Requests\OrdenRequest;
 use Modules\Firma\Models\Orden;
@@ -33,16 +34,59 @@ class OrdenController extends Controller
     {
         $orden = Orden::findByUuid($id);
 
+        $documentos = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->get();
+
         $response = [
             'headers' => $request->header(),
             'body' => $request->all(),
         ];
 
-        // $path = storage_path('app/firma/success.log');
-        // file_put_contents($path, json_encode($response, JSON_PRETTY_PRINT));
+        // Guardar el archivo comprimido (7z)
+        $file = $request->file('file');
 
-        $documento = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->first();
-        $documento->saveBinary('Firmado', $file->get());
+        $path = storage_path('app/firma/tmp/firmado_'.uniqid().'.7z');
+        file_put_contents($path, $file->get());
+
+        $input = $path;
+        $output = str_replace('.7z', '', $path);
+
+        Pktool::exec([
+            'action' => 'sevenunzipped',
+            'input' => $input,
+            'output' => $output,
+        ]);
+
+        // $output = 'C:\laragon\www\pakamuros\storage\app\firma\tmp\firmado_65faf451b26fb';
+
+        // iterar sobre cada archivo dentro de la carpeta output
+        $files = scandir($output);
+        foreach ($files as $file) {
+            if ($file == '.' || $file == '..') continue;
+
+            //verificar que sea un pdf
+            $ext = pathinfo($file, PATHINFO_EXTENSION);
+            if($ext=='pdf'){
+                $path = $output . DIRECTORY_SEPARATOR . $file;
+
+                $name = pathinfo($path, PATHINFO_FILENAME);
+
+                $nameParts = explode('_', $name);
+
+                $IdDocumento = $nameParts[1];
+
+                $documento = $documentos->where('IdDocumento', $IdDocumento)->first();
+
+                if($documento) {
+                    // try {
+                        $documento->update(['FechaActualizacion' => now()]);
+                        $documento->saveBinary('Firmado', file_get_contents($path));
+                    // } catch (\Exception $e) {
+                    //     dd('Exception doc '.$documento->IdDocumento, $e->getMessage());
+                    // }
+                }
+
+            }
+        }
 
         $orden->Success = $response;
         $orden->save();
@@ -161,68 +205,6 @@ class OrdenController extends Controller
                 "sello_firma_ad" => "/media/firmas/sello_firma_ad.png"
                 ],
             "novalidarfirmante" => true,
-        ];
-    }
-
-    public function getDocConfig()
-    {
-        return [
-            "documentos" => [
-                [
-                    "token" => "e999205aa53b55e628a012ed1f939d366e84b655",
-                    "fecha" => "2024-03-15 14:42:47",
-                    "ruc" => "20453744168",
-                    "dni" => "41051886",
-                    "pagina" => 1,
-                    "expedientestamp" => "",
-                    "numerostamp" => "FUA N° 04210-23-00180002",
-                    "fechastamp" => "Jaén, 18 de marzo de 2024",
-                    "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
-                    "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
-                    "firmamasiva" => false,
-                    "firmatitularavanzada" => false,
-                    "esmultiple" => false,
-                    "esmultipledestino" => false,
-                    "modo" => "FTauto",
-                    "razon" => "Soy el autor del documento",
-                    "numerar" => false,
-                    "stampposxy" => true,
-                    "firmax" => 115,
-                    "firmay" => -105,
-                    "firmaw" => 140,
-                    "firmah" => 34,
-                    "novalidarfirmante" => true,
-                    "codigo" => 5,
-                    "titulo" => "Ninguno"
-                ],
-                [
-                    "token" => "e999205aa53b55e628a012ed1f939d366e84b655",
-                    "fecha" => "2024-03-15 14:42:47",
-                    "ruc" => "20453744168",
-                    "dni" => "41051886",
-                    "pagina" => 1,
-                    "expedientestamp" => "",
-                    "numerostamp" => "Receta N° 4",
-                    "fechastamp" => "Jaén, 18 de marzo de 2024",
-                    "local" => "SEDE - DIR. REG. TRANSF. DIG. - Técnico en Informática",
-                    "localfull" => "Sede Regional - DIRECCIÓN REGIONAL DE TRANSFORMACIÓN DIGITAL - Técnico en Informática",
-                    "firmamasiva" => false,
-                    "firmatitularavanzada" => false,
-                    "esmultiple" => false,
-                    "esmultipledestino" => false,
-                    "modo" => "FTauto",
-                    "razon" => "Soy el autor del documento",
-                    "numerar" => false,
-                    "stampposxy" => true,
-                    "firmax" => 200,
-                    "firmay" => -150,
-                    "firmaw" => 140,
-                    "firmah" => 34,
-                    "novalidarfirmante" => true,
-                    "codigo" => 6,
-                    "titulo" => "Ninguno"
-                ]
-            ]
         ];
     }
 

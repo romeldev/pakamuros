@@ -54,7 +54,9 @@ export default {
                 status: null, // signing , error, success
                 message: null,
                 image: null,
-            }
+            },
+
+            IdOrden: '4d326143-f3e4-4caa-8533-30ab84a2b74a',
         }
     },
 
@@ -123,7 +125,7 @@ export default {
             this.firma.message = 'Firmando su documento...'
             try {
                 this.loading = true
-                const {data} = await axios.get('/api/firma/ordenes/00cec03b-da5c-4c8c-9e5e-49caac9a0cca')
+                const {data} = await axios.get(`/api/firma/ordenes/${this.IdOrden}`)
                 const url = `${this.appFirma}?data=${data.dataB64}`
                 this.url = url
                 this.startSocket()

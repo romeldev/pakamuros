@@ -19,14 +19,20 @@ class AuthFirma
     {
         $authorization = $request->header('authorization');
 
-        $token = explode(' ', $authorization)[1];
+        $token = explode(' ', $authorization)[1]?? null;
 
-        $orden = Orden::where('Token', $token)->first();
-
-        if($orden == null) {
-            return response()->json(['error' => 'Token no válido'], 401);
+        if($token == null) {
+            return response()->json(['error' => 'Token no enviado'], 401);
         }else {
-            return $next($request);
+
+            $orden = Orden::where('Token', $token)->first();
+    
+            if($orden == null) {
+                return response()->json(['error' => 'Token inválido'], 401);
+            }else {
+                return $next($request);
+            }
         }
+
     }
 }

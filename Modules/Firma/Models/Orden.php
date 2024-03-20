@@ -62,9 +62,10 @@ class Orden extends ModelBase {
         return self::where('Uuid', $uuid)->first();
     }
 
-    public function generateFolder()
+    public static function generateFolder($prefix='orden')
     {
-        $folder = storage_path('app/firma/tmp/orden_'. uniqid());
+        $path = 'app/firma/tmp/'.$prefix.'_'. uniqid();
+        $folder = storage_path($path);
         if (!file_exists($folder)) mkdir($folder, 0777, true);
         return $folder;
     }
@@ -86,7 +87,7 @@ class Orden extends ModelBase {
 
         $local = $estab->Nombre;
 
-        $folder = $this->generateFolder();
+        $folder = self::generateFolder();
 
         $configDocs = [];
         foreach ($documentos as $documento) 

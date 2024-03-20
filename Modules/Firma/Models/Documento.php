@@ -36,11 +36,6 @@ class Documento extends ModelBase {
         // 'DocumentableType' => 'string',
     ];
 
-    public function paquete()
-    {
-        return $this->belongsTo(Paquete::class, 'IdPaquete', 'IdPaquete');
-    }
-
     // documentable
     public function documentable()
     {

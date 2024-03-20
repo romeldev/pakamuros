@@ -8,6 +8,6 @@ Route::prefix('firma')->group(function() {
     
     Route::get('/ordenes/{id}', 'OrdenController@urlData');
     Route::get('/ordenes/{id}/bajar', 'OrdenController@bajar')->middleware('auth.firma');
-    Route::post('/ordenes/{id}/subir', 'OrdenController@subir')->middleware('auth.firma');
-    Route::post('/ordenes/{id}/error', 'OrdenController@error');
+    Route::post('/ordenes/{id}/subir', 'OrdenController@subir');
+    Route::post('/ordenes/{id}/error', 'OrdenController@error')->middleware('auth.firma');
 });

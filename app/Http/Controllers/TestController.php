@@ -1,23 +1,18 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\Core\Pktool;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\Artisan;
 use Modules\Firma\Models\Documento;
-use Modules\Firma\Services\GRC\Parametro;
-use Modules\SISPRO\Models\Fua;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $parametro = new Parametro(123);
-
-        dd($parametro->toArray());
+        Documento::generateDemoFiles();
+        dd('ok');
     }
 
     public function execFirma()
@@ -54,6 +49,7 @@ class TestController extends Controller
             $atencion->CondServ = $condServ;
             $atencion->save();
         }
+        
         dd('Atenciones homologadas', $data->count());
 
        

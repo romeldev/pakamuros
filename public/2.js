@@ -54,7 +54,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         // signing , error, success
         message: null,
         image: null
-      }
+      },
+      IdOrden: '4d326143-f3e4-4caa-8533-30ab84a2b74a'
     };
   },
   mounted: function mounted() {
@@ -115,7 +116,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 2;
               _this2.loading = true;
               _context.next = 6;
-              return axios.get('/api/firma/ordenes/00cec03b-da5c-4c8c-9e5e-49caac9a0cca');
+              return axios.get("/api/firma/ordenes/".concat(_this2.IdOrden));
             case 6:
               _yield$axios$get = _context.sent;
               data = _yield$axios$get.data;
