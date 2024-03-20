@@ -35,6 +35,7 @@ class ComprobantePagoJob implements ShouldQueue
     public function handle()
     {
         $comprobante = CajaComprobantePago::find($this->IdComprobantePago);
+        $objFacturacionControl = $comprobante->facturacionElectronicaEmitida;
         try {
             if ($comprobante->idFarmacia) {
                 $objetoFacturador = new IntegracionFacturacionFarmaciaController();
@@ -42,8 +43,6 @@ class ComprobantePagoJob implements ShouldQueue
                 $objetoFacturador = new IntegracionFacturacionController();
             }
             $respuestaJSON = $objetoFacturador->newInvoice($this->IdComprobantePago);
-            // dd('tezt', $comprobante->idFarmacia);
-            $objFacturacionControl = $comprobante->facturacionElectronicaEmitida;
             if (gettype($respuestaJSON) === "integer") {
                 $respuestaJSON = (string) $respuestaJSON;
             }
@@ -55,6 +54,8 @@ class ComprobantePagoJob implements ShouldQueue
             $objFacturacionControl->save();
         } catch (\Exception $e) {
             $this->failed($e);
+            $objFacturacionControl->respuesta   = $e->getMessage();
+            $objFacturacionControl->save();
         }
     }
 
