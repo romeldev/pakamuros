@@ -34,6 +34,10 @@
                         <th>Sexo</th>
                         <td>{{ paciente.Sexo }}</td>
                     </tr>
+                    <tr>
+                        <th>Telefono</th>
+                        <td>{{ paciente.Telefono }}</td>
+                    </tr>
                 </tbody>
             </template>
         </v-simple-table>

@@ -1,6 +1,8 @@
 @php
     $tipoServicio = $fua->Atencion->IdTipoServicio==1?'CE': ($fua->Atencion->IdTipoServicio==2? 'EMER': ($fua->Atencion->IdTipoServicio==3? 'HOSP': null));
     $CodigoIpress = $fua->IpressRenaes;
+
+    $CodigoIpress = fill($CodigoIpress, '0', 8);
 @endphp
 
 <table>
