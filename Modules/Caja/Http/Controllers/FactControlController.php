@@ -24,7 +24,9 @@ class FactControlController extends Controller
 
     public function store()
     {
-        $data = HGJFacturacionElectronicaControl::where('enviado', 0)->get();
+        $data = HGJFacturacionElectronicaControl::where('enviado', 0)
+        ->orderBy('id', 'asc')
+        ->get();
         $data->each(function ($item) {
             if (isset($item->respuesta)) {
                 $respuesta = $item->respuesta;
@@ -34,7 +36,7 @@ class FactControlController extends Controller
                 $item->enviado = 1;
                 $item->save();
             } else {
-                if ($item->id_tipo_comprobante == 2) {
+                if ($item->tipo_operacion == 2) {
                     $job = new NotaCreditoJob($item->IdDevolucion);
                     dispatch($job);
                 } else {
