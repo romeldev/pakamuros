@@ -49,20 +49,21 @@ class MovIngreso extends FarmMovimiento
             $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)->first();
             $saldos = $saldos['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
-            $saldos = $saldos->where('Lote', $detalle->LoteTrim)->where('FechaVencimiento', $detalle->FechaVencimiento);
+            $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento);
             $saldosPorVencer = $saldos->where('FechaVencimiento', '<=', $fechaMinDespacho->format('Y-m-d'));
             if ($saldosPorVencer->count() != 0) {
                 throw new \Exception("Stock del producto {$detalle->bien->Codigo} está vencido o por vencer");
             }
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle->Cantidad) {
-                throw new \Exception("No hay suficiente stock del producto {$detalle->bien->Codigo}");
+                $almacenDesc = $this->destino->descripcion;
+                throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle->bien->Codigo}' en el Almacen: '{$almacenDesc}'");
             }
             Saldo::actualizaSaldosPorProducto(
                 'S',
                 $idAlmacen,
                 $detalle->idProducto,
-                $detalle->LoteTrim,
+                $detalle->Lote,
                 $detalle->FechaVencimiento->format('d-m-Y'),
                 $detalle->Cantidad,
                 $detalle->Precio,
@@ -74,7 +75,7 @@ class MovIngreso extends FarmMovimiento
                 $detalle->idProducto,
                 $detalle->Cantidad,
                 $currentDate,
-                $detalle->LoteTrim,
+                $detalle->Lote,
                 $detalle->FechaVencimiento->format('d-m-Y'),
                 $detalle->Precio,
                 $detalle->IdTipoSalidaBienInsumo

@@ -37,8 +37,9 @@ class NotaSalidaInput
                 $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacenOrigen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
                 if (!$generaNIAuto) continue;
-                $saldos = SaldoDetallado::WhereFarmPuedeDispensarLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
-                $detalle['DBSaldosNI'] = $saldos;
+                $saldosNI = SaldoDetallado::WhereFarmPuedeDispensarLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
+                $detalle['DBSaldosNI'] = $saldosNI;
+                // dd($saldos->toArray(), $saldosNI->toArray(), $inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo']);
             }
             $inputs['Detalles'] = $detalles;
         }
