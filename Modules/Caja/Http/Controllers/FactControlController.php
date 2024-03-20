@@ -14,6 +14,7 @@ class FactControlController extends Controller
     public function index(Request $request)
     {
         $query = $this->getData($request);
+        $data = $query->get();
         return FactControlResource::collection($query->paginate($request->input('per_page', 10)));
     }
 
@@ -57,6 +58,7 @@ class FactControlController extends Controller
             "enviado",
             "procesado",
             "origen",
+            "respuesta",
         ])
             ->with([
                 "tipoOperacionModel",

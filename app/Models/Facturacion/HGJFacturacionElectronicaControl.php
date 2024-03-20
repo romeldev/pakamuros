@@ -57,7 +57,7 @@ class HGJFacturacionElectronicaControl extends Model
     }
 
     public function comprobante() {
-        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago');
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago')->withDefault();
     }
 
     public function tipoOperacionModel() {
