@@ -2,12 +2,12 @@
 
 namespace Modules\Caja\Http\Controllers;
 
-use App\Jobs\NuevoComprobante;
-use App\Jobs\NuevoComprobanteFarmacia;
 use App\Models\Facturacion\HGJFacturacionElectronicaControl;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Caja\Http\Resources\FactControlResource;
+use Modules\Caja\Jobs\ComprobantePagoJob;
+use Modules\Caja\Jobs\NotaCreditoJob;
 
 class FactControlController extends Controller
 {
@@ -25,26 +25,29 @@ class FactControlController extends Controller
     public function store()
     {
         $data = HGJFacturacionElectronicaControl::where('enviado', 0)->get();
-        $data->each(function($item){
-            if (isset($item->respuesta)){
+        $data->each(function ($item) {
+            if (isset($item->respuesta)) {
                 $respuesta = $item->respuesta;
-                if (isset($respuesta->success) && $respuesta->success){
+                if (isset($respuesta->success) && $respuesta->success) {
                     $item->procesado = 1;
                 }
                 $item->enviado = 1;
                 $item->save();
-            }else{
-                if ($item->respuesta == 'FARMACIA'){
-                    $job = new NuevoComprobanteFarmacia($item->idComprobantePago);
-                }else{
-                    $job = new NuevoComprobante($item->idComprobantePago);
+            } else {
+                if ($item->id_tipo_comprobante == 2) {
+                    $job = new NotaCreditoJob($item->IdDevolucion);
+                    dispatch($job);
+                } else {
+                    $job = new ComprobantePagoJob($item->idComprobantePago);
+                    dispatch($job);
                 }
             }
         });
         return response()->json("ok");
     }
 
-    public function getData($request){
+    public function getData($request)
+    {
         $query = HGJFacturacionElectronicaControl::select([
             "id",
             "id_tipo_comprobante",
@@ -55,15 +58,14 @@ class FactControlController extends Controller
             "procesado",
             "origen",
         ])
-        ->with([
-            "tipoOperacionModel",
-            "tipoComprobante",
-            "comprobante"
-        ])
-        ->OrderBy('id','desc');
-        isset($request->sync) && $query->where('enviado', $request->sync );
-        isset($request->procesado) && $query->where('procesado', $request->procesado );
+            ->with([
+                "tipoOperacionModel",
+                "tipoComprobante",
+                "comprobante"
+            ])
+            ->OrderBy('id', 'desc');
+        isset($request->sync) && $query->where('enviado', $request->sync);
+        isset($request->procesado) && $query->where('procesado', $request->procesado);
         return $query;
     }
-
 }

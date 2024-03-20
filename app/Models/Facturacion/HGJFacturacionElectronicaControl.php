@@ -23,7 +23,8 @@ class HGJFacturacionElectronicaControl extends Model
         "enviado",
         "procesado",
         "origen",
-        "respuesta"
+        "respuesta",
+        "IdDevolucion",
     ];
 
     protected $casts = [
@@ -31,7 +32,8 @@ class HGJFacturacionElectronicaControl extends Model
         "idComprobantePago" => "integer",
         "enviado" => "boolean",
         "fecha" => "datetime",
-        "procesado" => "boolean"
+        "procesado" => "boolean",
+        "IdDevolucion" => "integer",
     ];
 
     public function scopePendiente($query)
