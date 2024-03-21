@@ -3,10 +3,13 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
 
-class Saldo extends ModelSIGH {
+class Saldo extends ModelSIGH
+{
 
+    use Compoships;
     protected $table = 'farmSaldo';
     protected $primaryKey = null;
     public $incrementing = false;
@@ -38,7 +41,7 @@ class Saldo extends ModelSIGH {
     /**
      * @param $fechaVencimiento d-m-Y
      */
-    public static function actualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento,int $cantidad, $precio,int $idTipoSalidaBienInsumo)
+    public static function actualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento, int $cantidad, $precio, int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
             $entradaSalida,
@@ -56,7 +59,7 @@ class Saldo extends ModelSIGH {
         return DB::connection("sigh")->statement("EXEC FarmActualizaSaldosPorProducto ?,?,?,?,?,?,?,?", $upd_data);
     }
 
-    public static function actualizaSaldosMensual($entradaSalida, $idAlmacen, $idProducto,int $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio,int $idTipoSalidaBienInsumo)
+    public static function actualizaSaldosMensual($entradaSalida, $idAlmacen, $idProducto, int $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio, int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
             $entradaSalida,

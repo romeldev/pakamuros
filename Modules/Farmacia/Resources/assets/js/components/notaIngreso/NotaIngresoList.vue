@@ -68,7 +68,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial hiddeEdit :hiddeDelete="hiddeDelete(item)" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
@@ -164,6 +164,9 @@ export default {
         ticket(item) {
             let url = `${this.apiUrl}/${item.MovNumero}/ticket`
             this.$refs.PrintTicket.open(url)
+        },
+        hiddeDelete(item){
+            return item.EstadoId == 0 || ([4, 19].includes(item.IdTipoConcepto));
         },
     },
 };

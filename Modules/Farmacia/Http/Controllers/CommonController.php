@@ -131,7 +131,7 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    public function getCRUDNotaIngreso($request)
+    public function CRUDNotaIngreso($request)
     {
         $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
@@ -236,7 +236,7 @@ class CommonController extends Controller
         return $meta;
     }
 
-    public function getMedicamentosSegunConcepto(Request $request)
+    public function medicamentosNiFarm(Request $request)
     {
         $data = CatalogoBienInsumo::query()
             ->whereHas('puntoCargaBienInsumo', function ($q) {
@@ -252,16 +252,67 @@ class CommonController extends Controller
             ->when($request->Descripcion, function ($q, $value) {
                 $q->where('Nombre', 'like', "%$value%");
             })
-            ->when($request->tipoPrecioNiN == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
+            ->when($request->tipoPrecioNiNs == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
                 $q->with(['precios' => function ($q) {
                     $q->where('Activo', true)
                         ->where('idTipoFinanciamiento', 1);
                 }]);
             })
-            ->with('tipoSalida')
+            ->with(['TipoSalida'])
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
-        return \Modules\Farmacia\Http\Resources\MedicamentosSegunConceptoResource::collection($data)->additional([]);
+        return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
+    }
+
+    public function medicamentosNsFarm(Request $request)
+    {
+        $data = \Modules\Farmacia\Models\SaldoDetallado::query()
+            ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
+            ->where('Cantidad', '>', 0)
+            ->where('idAlmacen', $request->idAlmacen)
+            ->whereHasSaldoCab()
+            ->when($request->Codigo, function ($q, $value) {
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function ($q, $value) {
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->tipoPrecioNiNs == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
+                $q->with(['Producto.Precios' => function ($q) {
+                    $q->where('Activo', true)
+                        ->where('idTipoFinanciamiento', 1);
+                }]);
+            })
+            ->with(['TipoSalida'])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Farmacia\Http\Resources\MedicamentosNsFarmResource::collection($data);
+    }
+
+    public function getListNotaSalida()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDNotaSalida($request)
+    {
+        $params = Parametros::GetValues([282, 102]);
+        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
     }
 }

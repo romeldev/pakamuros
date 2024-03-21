@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\TipoComprobante;
 use Modules\Farmacia\Http\Requests\VentaDeleteRequest;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
-use Modules\Farmacia\Http\Resources\VentaListResource;
-use Modules\Farmacia\Http\Resources\VentaResource;
+use Modules\Farmacia\Http\Resources\Venta\VentaListResource;
+use Modules\Farmacia\Http\Resources\Venta\VentaShowResource;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class VentaController extends Controller
@@ -32,19 +32,24 @@ class VentaController extends Controller
     {
         $idAlmacen = $venta->movimiento->idAlmacenOrigen;
         $venta->load([
-            "atencion",
-            "movimiento.origen",
-            "preventa",
-            "paciente",
-            "tipoFinanciamiento",
-            "detalles.bien" => function ($q) use ($idAlmacen) {
-                $q->with(['saldos' => function ($q) use ($idAlmacen) {
+            "Atencion.Cuenta.Estado",
+            "Atencion.DatosAdicionales",
+            "FuenteFinanciamiento",
+            "TipoFinanciamiento",
+            "Preventa",
+            "Paciente",
+            "Movimiento.Origen",
+            "Movimiento.Empleado",
+            "Movimiento.Estado",
+            "TipoFinanciamiento",
+            "MovDetalles.Bien" => function ($q) use ($idAlmacen) {
+                $q->with(['Saldos' => function ($q) use ($idAlmacen) {
                     $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
                 }]);
             },
         ]);
 
-        return response()->json(new VentaResource($venta));
+        return response()->json(new VentaShowResource($venta));
     }
 
     public function store(VentaStoreRequest $request)

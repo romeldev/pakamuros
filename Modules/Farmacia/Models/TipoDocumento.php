@@ -26,7 +26,10 @@ class TipoDocumento extends ModelSIGH
         return $query->orderBy('Nombre', 'ASC')->get()->transform(function ($row) {
             return [
                 'value' => $row->idTipoDocumento,
-                'text' => $row->Nombre
+                'text' => $row->Nombre,
+                'CodigoMINSA' => $row->CodigoMINSA,
+                'Abreviatura' => $row->Abreviatura,
+                'Correlativo' => $row->Correlativo,
             ];
         });
     }

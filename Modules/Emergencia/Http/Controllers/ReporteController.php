@@ -142,14 +142,14 @@ class ReporteController extends Controller
         }
     }
 
-    public function hospitalizacionIngreso(Request $request){
+    public function emergenciaHospitalizacionIngreso(Request $request){
         $data = $this->getRecortsHospitalizacion($request)->paginate($request->itemsPerPage);
 
         return AtencionDiagnosticoReportResource::collection($data);
     }
 
     public function getRecortsHospitalizacion($request){
-
+        $parametroFecha = $request->filtroFecha == 'I' ? 'FechaIngreso' : 'FechaEgreso';
         $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia',
                                 'condicionAlta:IdCondicionAlta,Descripcion',
                                 'tipoEdad:IdTipoEdad,Codigo',
@@ -214,13 +214,13 @@ class ReporteController extends Controller
                     })
                     //->where('EsPacienteExterno', '<>', 1)
                     
-                    ->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request) {
+                    ->when(($request->fecha_desde || $request->fecha_hasta), function($q) use ($request, $parametroFecha) {
                         if ($request->fecha_desde && $request->fecha_hasta) {
-                            $q->whereDate('FechaIngreso', '>=', $request->fecha_desde)
-                            ->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
+                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde)
+                            ->whereDate($parametroFecha, '<=', $request->fecha_hasta);
                         }else if($request->desde){
-                            $q->whereDate('FechaIngreso', '>=', $request->fecha_desde);
-                        }else $q->whereDate('FechaIngreso', '<=', $request->fecha_hasta);
+                            $q->whereDate($parametroFecha, '>=', $request->fecha_desde);
+                        }else $q->whereDate($parametroFecha, '<=', $request->fecha_hasta);
                         
                     });
                     
@@ -228,7 +228,7 @@ class ReporteController extends Controller
 
     }
 
-    public function hospitalizacionIngresoExport( Atencion $atencion, $formato){
+    public function emergenciaHospitalizacionIngresoExport( Atencion $atencion, $formato){
         try {
             return $this->$formato($atencion);
         } catch (\Exception $e) {

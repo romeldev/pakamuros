@@ -9,6 +9,7 @@ use App\Models\Servicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
@@ -54,9 +55,15 @@ class CommonController extends Controller
 
     private function buscarCatalogoServicios(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'searchText' => 'required',
+            'IdTipoFinanciamiento' => 'required|integer',
+            'ptsCarga' => 'nullable|string',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
         $query = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
             ->withoutAccentsColumn("Nombre")
-            ->whereHas('FactCatalogoServiciosHosp', function ($q) use($request) {
+            ->whereHas('FactCatalogoServiciosHosp', function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             })
             ->where('idEstado', '<>', 0);
@@ -113,13 +120,15 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    private function getCRUDProgramacionCab(){
+    private function getCRUDProgramacionCab()
+    {
         $meta['turnos'] = Turno::IsSOP()->DisplaySelect();
 
         return response()->json($meta);
     }
 
-    private function getCRUDProgramacion(){
+    private function getCRUDProgramacion()
+    {
         $meta['turnos'] = Turno::IsNotSOP()->DisplaySelect();
         $meta['estados'] = SOPPEstado::DisplaySelect();
         $meta['tipos_edad'] = TipoEdad::DisplaySelect();

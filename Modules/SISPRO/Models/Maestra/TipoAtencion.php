@@ -10,6 +10,7 @@ class TipoAtencion extends ModelSISPRO
 
     protected $primaryKey =  'IdTipoAtencion';
 
+    const SIN_TIPO = 0;
     const AMBULATORIA = 1;
     const REFERENCIA = 2;
     const EMERGENCIA = 3;

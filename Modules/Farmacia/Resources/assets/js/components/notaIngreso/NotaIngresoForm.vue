@@ -35,23 +35,23 @@
                     </v-col>
                 </template>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
-                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
-                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
+                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
+                        :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenOrigen"
+                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
+                        :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
-                        :items="conceptos" :readonly="readonly" :loading="form.busy"
+                        :items="conceptos" :readonly="readonly" :loading="form.busy" :disabled="isNull(form.IdAlmacenDestino)"
                         :error-messages="form.errors.get('IdTipoConcepto')" @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
-                        :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
-                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdAlmacenOrigen')">
+                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
+                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
+                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
+                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -219,7 +219,7 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiN="form.TipoPrecioNiN" />
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -303,7 +303,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscarMedicamento from '../BuscarMedicamento.vue'
+import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
     components: {
         BuscarMedicamento
@@ -351,7 +351,7 @@ export default {
             Detalles: [],
             IdMotivoAnulacion: null,
             // PRODUCTOS
-            TipoPrecioNiN: null,
+            TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
         }),
@@ -380,7 +380,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
+            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
         respHeaders() {
@@ -464,7 +464,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
         },
         clearCuenta() {
             this.form.IdCuenta = null;
@@ -484,9 +484,8 @@ export default {
             this.form.Detalles = [];
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.action = action;
-            console.log(data, action);
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
@@ -551,7 +550,7 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
+                let { data } = await this.fetchCommon('CRUDNotaIngreso');
                 this.meta = data;
                 this.metaLoaded = true;
             } catch (error) {
@@ -615,7 +614,9 @@ export default {
                 this.form.busy = true;
                 let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
                 this.form.IdTipoConcepto = data.IdTipoConcepto;
-                await this.changeConcepto();
+                this.form.IdAlmacenDestino = data.IdAlmacenDestino;
+                // await this.changeConcepto();
+                await this.getAlmacenesByConcept();
                 this.form.fillMatch(data);
             } catch (error) {
                 this.$toast2('error', error);
@@ -675,7 +676,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NIF", value);
             }
             this.form.IdAlmacenDestino = value;
         },
@@ -752,7 +753,7 @@ export default {
             }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
-            this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
+            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
             if (item.value == 3) {
                 //Donaciones
                 this.form.EsUnaDonacionOestrategico = 4;
@@ -763,7 +764,6 @@ export default {
             } else {
                 this.form.EsUnaDonacionOestrategico = 0;
             }
-            console.log(item);
         },
 
         async getAlmacenesByConcept() {

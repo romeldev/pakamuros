@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,s){"use strict";s.r(t);var e={},i=s("KHd+"),u=Object(i.a)(e,(function(){this._self._c;return this._m(0)}),[function(){var n=this._self._c;return n("div",[n("h1",[this._v("Destinos de atención")])])}],!1,null,null,null);t.default=u.exports}}]);
+>>>>>>> 0cf32f41f50b8e3568ae165e50a5b4326892593d

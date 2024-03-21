@@ -13,15 +13,15 @@ class CreateRegistrosSanitariosViewTable extends Migration
      */
     public function up()
     {
-        DB::connection('sigh')->statement("CREATE VIEW RegistrosSanitarios AS
-        SELECT IdProducto, Lote, RegistroSanitario
+        DB::connection('sigh')->statement("CREATE VIEW RegistrosSanitariosView AS
+        SELECT IdProducto, Lote, RegistroSanitario, FechaVencimiento, IdTipoSalidaBienInsumo
         FROM farmMovimientoDetalle as md
         INNER JOIN farmMovimiento AS m ON md.MovTipo = m.MovTipo AND md.MovNumero = m.MovNumero
         WHERE m.idEstadoMovimiento = 1
         AND md.MovTipo = 'E'
         AND RegistroSanitario IS NOT NULL
         AND RegistroSanitario != 'NULL'
-        GROUP BY IdProducto, RegistroSanitario, Lote;");
+        GROUP BY IdProducto, RegistroSanitario, Lote, FechaVencimiento, IdTipoSalidaBienInsumo;");
     }
 
     /**
@@ -31,6 +31,6 @@ class CreateRegistrosSanitariosViewTable extends Migration
      */
     public function down()
     {
-        DB::connection('sigh')->statement("DROP VIEW RegistrosSanitarios");
+        DB::connection('sigh')->statement("DROP VIEW RegistrosSanitariosView");
     }
 }

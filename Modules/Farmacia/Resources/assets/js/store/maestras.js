@@ -4,6 +4,8 @@ export default {
     state: () => ({
         meta: new Object(),
         IdFarmVenta: null,
+        IdFarmNIF: null,
+        IdFarmNSF: null,
     }),
     mutations: {
         SET_MAESTRAS(state, value) {
@@ -11,6 +13,12 @@ export default {
         },
         SET_ID_FARM_VENTA(state, value) {
             state.IdFarmVenta = value;
+        },
+        SET_ID_FARM_NIF(state, value) {
+            state.IdFarmNIF = value;
+        },
+        SET_ID_FARM_NSF(state, value) {
+            state.IdFarmNSF = value;
         },
         RESET(state) {
             state.meta = new Object();

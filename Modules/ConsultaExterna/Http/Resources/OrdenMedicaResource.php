@@ -17,12 +17,12 @@ class OrdenMedicaResource extends JsonResource
         $intenconsultas = (new BothInterconsultaResource($this))->resolve();
 
         $intenconsultas = array_unique(array_column($intenconsultas, 'EspecialidadSolicitada'));
-        $recetas = $this->recetas->groupBy('puntoCarga.Descripcion');
+        $recetas = $this->Recetas->groupBy('puntoCarga.Descripcion');
         $recetasText = [];
         foreach ($recetas as $key => $receta) {
             $total = 0;
             $receta->each(function ($item) use (&$total) {
-                $total += $item->detalles->count();
+                $total += $item->Detalles->count();
             });
             $text = $key . ' (' . $total . ')';
             $recetasText[] = $text;
@@ -31,17 +31,22 @@ class OrdenMedicaResource extends JsonResource
             'IdAtencion'                => $this->IdAtencion,
             'IdCuentaAtencion'          => $this->IdCuentaAtencion,
             'IdPaciente'                => $this->IdPaciente,
-            "Paciente"                  => $this->paciente->ApellidosNombres,
-            "HC"                        => $this->paciente->NroHistoriaClinica,
+            "Paciente"                  => $this->Paciente->ApellidosNombres,
+            "HC"                        => $this->Paciente->NroHistoriaClinica,
             "Edad"                      => $this->Edad,
             "FechaIngreso"              => dateFormat($this->FechaIngreso, 'd-m-Y'),
             "IdDestinoAtencion"         => $this->IdDestinoAtencion,
             "IdServicioIngreso"         => $this->IdServicioIngreso,
             "IdMedicoIngreso"           => $this->IdMedicoIngreso,
-            "MedicoIngreso"             => $this->medicoIngreso->empleado->ApellidosNombres,
-            "ServicioIngreso"           => $this->servicioIngreso->Nombre ?? null,
+            "MedicoIngreso"             => $this->MedicoIngreso->Empleado->ApellidosNombres,
+            "ServicioIngreso"           => $this->ServicioIngreso->Nombre ?? null,
             "Interconsultas"            => $intenconsultas,
             "Recetas"                   => implode(', ', $recetasText),
+
+            'DestinoAtencion'           => $this->DestinoAtencion->Descripcion,
+            'Observaciones'             => $this->AtencionCe->CitaObservaciones,
+            "NumeroHistoria"            => $this->paciente->NumeroHistoria,
+            "NumeroArchivo"             => $this->paciente->NumeroArchivo,
         ];
     }
 }

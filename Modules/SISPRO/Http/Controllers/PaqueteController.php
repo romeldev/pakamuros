@@ -2,6 +2,7 @@
 
 namespace Modules\SISPRO\Http\Controllers;
 
+use App\Services\OpenClinic;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class PaqueteController extends Controller
     public function index(Request $request)
     {
         $data = Paquete::query()
-            ->with(['Resumen', 'EstadoEnvio'])
+            ->with(['Resumen', 'EstadoEnvio', 'SisTrama'])
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
@@ -114,7 +115,9 @@ class PaqueteController extends Controller
 
     public function downloadZip(Paquete $paquete)
     {
-        $filepath = $paquete->Filepath;
+        // $filepath = $paquete->Filepath;
+        // $filepath = $paquete->FilepathRespaldo;
+        $filepath = $paquete->FilepathGenerados;
 
         $archivo = file_get_contents($filepath);
 
@@ -123,6 +126,14 @@ class PaqueteController extends Controller
         return response($archivo, 200)
             ->header('Content-Type', $contentType)
             ->header('Content-Disposition', 'attachment; filename="'.$paquete->Nombre.'"');  
+    }
+
+    public function consultarObservacionesOc(Paquete $paquete)
+    {
+        $openClinic = new OpenClinic();
+        $res = $openClinic->consultarObservaciones($paquete->Nombre);
+        $res['paquete'] = new PaqueteResource($paquete);
+        return response()->json(['data' => $res]);
     }
 
     

@@ -15,11 +15,11 @@ class BothInterconsultaResource extends JsonResource
     public function toArray($request)
     {
         $temp = [];
-        if ($this->atencionInterconsultas->count() > 0) {
-            $temp = $this->atencionInterconsultas;
+        if ($this->AtencionInterconsultas->count() > 0) {
+            $temp = $this->AtencionInterconsultas;
         } else {
             //DEPRECATED
-            $temp = $this->solicitudesEspecialidades;
+            $temp = $this->SolicitudesEspecialidades;
         }
         $temp2 = [];
         foreach ($temp as $key => $value) {
@@ -48,8 +48,8 @@ class BothInterconsultaResource extends JsonResource
         $old = $interconsulta->IdSolicitudEspecialidad > 0;
         return $old ? [(object)[
             "IdDiagnostico" => $interconsulta->IdDiagnostico,
-            "CodigoDiagnostico" => $interconsulta->diagnostico->Codigo,
-            "Diagnostico" => $interconsulta->diagnostico->Descripcion,
+            "CodigoDiagnostico" => $interconsulta->Diagnostico->Codigo,
+            "Diagnostico" => $interconsulta->Diagnostico->Descripcion,
             "Tipo" => null
         ]] : $interconsulta->InterconsultaDiagnosticos->map(function ($interconsultaDiagnostico) {
             return [

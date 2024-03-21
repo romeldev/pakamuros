@@ -88,8 +88,8 @@ class ConsultaSis {
 
     public function consulta($opcion, $tipoDocumento=null, $nroDocumento=null, $disa=null, $tipoFormato=null, $nroContrato=null, $correlativo=null)
     {
-        $res = $this->consultarSis($opcion, $tipoDocumento, $nroDocumento, $disa, $tipoFormato, $nroContrato, $correlativo);
-        return $res;
+        // $res = $this->consultarSis($opcion, $tipoDocumento, $nroDocumento, $disa, $tipoFormato, $nroContrato, $correlativo);
+        // return $res;
 
         $res = [
             'success' => false,

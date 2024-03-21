@@ -29,8 +29,8 @@ class NotaIngresoController extends Controller
     public function show($ingreso)
     {
         $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
+        $idAlmacen = $ingreso->idAlmacenDestino;
         $ingreso->load([
-            'detalles.bien.saldos',
             'notaIngreso.atencion.cuenta',
             'notaIngreso.comprobante',
             'estado',
@@ -38,6 +38,10 @@ class NotaIngresoController extends Controller
             'tipoDocumento',
             'origen',
             'destino',
+            'detalles.bien',
+            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            },
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }

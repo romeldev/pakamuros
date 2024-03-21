@@ -170,6 +170,7 @@ export default {
             if (metaSeccion) {
                 metaCondicion.seccion_id = metaSeccion.id;
                 metaCondicion.seccion_clave = metaSeccion.clave;
+                metaCondicion.seccion_nombre = metaSeccion.nombre;
             }
             metaCondicion.estado = this.estado;
             let alter = insertConditionDiente(this.condiciones, metaCondicion, seccion);
