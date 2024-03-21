@@ -1,6 +1,6 @@
 <template>
     <div>
-        <ReporteAnastesiologo ref="ReporteAnastesiologo" />
+        <ReporteAnestesiologo ref="ReporteAnestesiologo" />
 
         <v-text-field class="pa-5"
             outlined
@@ -19,10 +19,10 @@
 </template>
 
 <script>
-import ReporteAnastesiologo from '@moduleCQX/components/ReporteAnastesiologo/ReporteAnastesiologo.vue'
+import ReporteAnestesiologo from '@moduleCQX/components/ReporteAnestesiologo/ReporteAnestesiologo.vue'
 export default {
     components: {
-        ReporteAnastesiologo,
+        ReporteAnestesiologo,
     },
 
     data() {
@@ -33,7 +33,7 @@ export default {
 
     mounted() {
         this.$nextTick(() => {
-            this.$refs.ReporteAnastesiologo.open({ action: 'create', item: null })
+            this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
         })
     },
 

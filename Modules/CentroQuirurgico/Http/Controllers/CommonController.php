@@ -14,9 +14,13 @@ use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\DestinoPaciente;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Models\TipoAnestesia;
 use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\TipoDrenaje;
+use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
 use Modules\CentroQuirurgico\Models\Turno;
 
 class CommonController extends Controller
@@ -136,28 +140,12 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    private function getMetaReporteAnastesiologo()
+    private function getMetaReporteAnestesiologo()
     {
-        $data['tiposRecuentoGasas'] = [
-            [ 'value' => 'C', 'text' => 'Completas' ],
-            [ 'value' => 'I', 'text' => 'Incompletas' ],
-        ];
-
-        $data['tiposDrenaje'] = [
-            [ 'value' => 'T', 'text' => 'Tabular' ],
-            [ 'value' => 'L', 'text' => 'Laminar' ],
-            [ 'value' => 'M', 'text' => 'Mixto' ],
-            [ 'value' => 'O', 'text' => 'Otros' ],
-        ];
-
-        $data['destinosPaciente'] = [
-            [ 'value' => 'urpa', 'text' => 'URPA' ],
-            [ 'value' => 'ucin', 'text' => 'UCIN' ],
-            [ 'value' => 'uci', 'text' => 'UCI' ],
-            [ 'value' => 'hosp', 'text' => 'HOSPITALIZACÓN' ],
-            [ 'value' => 'otro', 'text' => 'OTRO' ],
-        ];
-
+        $data['tiposAnestesia'] = TipoAnestesia::displaySelect();
+        $data['tiposRecuentoGasa'] = TipoRecuentoGasa::displaySelect();
+        $data['tiposDrenaje'] = TipoDrenaje::displaySelect();
+        $data['destinosPaciente'] = DestinoPaciente::displaySelect();
         return response(['data' => $data]);
     }
 }

@@ -30,4 +30,9 @@ Route::prefix('cqx')->group(function () {
         Route::resource('programacion-cab', SOPProgramacionCabController::class);
         Route::resource('programacion', SOPProgramacionController::class);
     });
+
+    Route::apiResource('reportes-anestesiologicos', ReporteAnestesiologoController::class)->parameters([
+        'reportes-anestesiologicos' => 'reporteAnestesiologo'
+    ]);
+
 });

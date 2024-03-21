@@ -19,118 +19,119 @@
                 <v-row>
                     <!-- DatosPaciente -->
                     <v-col cols="12">
-                        <v-alert class="mb-0" outlined color="red lighten-2">
-                            <div class="text-h6">
-                                JALAR AQUI LOS DATOS DEL PACIENTE
-                            </div>
-                        </v-alert>
-                    </v-col>
-                    <!-- IdDiagnosticoPreSop -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined
-                            label="Diagnostico pre SOP"
-                            v-model="form.IdDiagnosticoPreSop"
-                            hide-details="auto"
-                            :error="form.errors.has('IdDiagnosticoPreSop')"
-                            :error-messages="form.errors.get('IdDiagnosticoPreSop')"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- IdCirugiaPropuesta -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined
-                            label="Cirugia Propuesta"
-                            v-model="form.IdCirugiaPropuesta"
-                            hide-details="auto"
-                            :error="form.errors.has('IdCirugiaPropuesta')"
-                            :error-messages="form.errors.get('IdCirugiaPropuesta')"
-                        ></v-text-field>
-                    </v-col>
-                    <!-- IdDiagnosticoPostSop -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined
-                            clearable
-                            readonly
-                            label="Diagnostico post SOP"
-                            v-model="form.DiagnosticoPostSop"
-                            hide-details="auto"
-                            :error="form.errors.has('IdDiagnosticoPostSop')"
-                            :error-messages="form.errors.get('IdDiagnosticoPostSop')"
-                            @click:clear="() => {
-                                this.form.IdDiagnosticoPostSop = null
-                                this.form.DiagnosticoPostSop = null
-                            }"
-                        >
-                            <template v-slot:append-outer>
-                                <BuscarDiagnosticoDialog ref="BuscarDiagnosticoDialog" @select="handleBuscarDiagnostico" close-after-select/>
-                            </template>
-                        </v-text-field>
-                    </v-col>
-                    <!-- IdCirugiaRealizada -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined
-                            clearable
-                            readonly
-                            label="Cirugia Realizada"
-                            v-model="form.CirugiaRealizada"
-                            hide-details="auto"
-                            :error="form.errors.has('IdCirugiaRealizada')"
-                            :error-messages="form.errors.get('IdCirugiaRealizada')"
-                        >
-                            <template v-slot:append-outer>
-                                <BuscarServicioDialog ref="BuscarServicioDialog" @select="handleBuscarServicio" close-after-select/>
-                            </template>
-                        </v-text-field>
+                        <Paciente ref="Paciente" :paciente="paciente"/>
                     </v-col>
 
-                    <!-- UltimoAnastEnSala -->
+                    <!-- DiagnosticosPreSop -->
+                    <v-col cols="12">
+                        <Diagnosticos
+                            title="DIAGNÓSTICOS PRE SOP"
+                            :form="form"
+                            dxKey="DiagnosticosPreSop"
+                            cirugiasKey="CirugiasPropuestas"
+                            :readonly="false"
+                        />
+                    </v-col>
+
+                    <!-- CirugiasPropuestas -->
+                    <v-col cols="12">
+                        <Cirugias
+                            title="CIRUGIAS PROPUESTAS"
+                            :form="form"
+                            cirugiasKey="CirugiasPropuestas"
+                            dxKey="DiagnosticosPreSop"
+                            :readonly="false"
+                        />
+                    </v-col>
+
+                    <!-- DiagnosticosPostSop -->
+                    <v-col cols="12">
+                        <Diagnosticos
+                            title="DIAGNÓSTICOS POST SOP"
+                            :form="form"
+                            dxKey="DiagnosticosPostSop"
+                            cirugiasKey="CirugiasRealizadas"
+                        />
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('DiagnosticosPostSop')"
+                            v-html="form.errors.get('DiagnosticosPostSop')"
+                        ></div>
+                    </v-col>
+
+                    <!-- CirugiasRealizadas -->
+                    <v-col cols="12">
+                        <Cirugias
+                            title="CIRUGIAS REALIZADAS"
+                            :form="form"
+                            cirugiasKey="CirugiasRealizadas"
+                            dxKey="DiagnosticosPostSop"
+                        />
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('CirugiasRealizadas')"
+                            v-html="form.errors.get('CirugiasRealizadas')"
+                        ></div>
+                    </v-col>
+
+                    <!-- UltimoAnestEnSala -->
                     <v-col cols="12" class="d-flex">
-                        <span class="font-weight-bold pt-1 ml-3">¿Fue usted el último anastesiólogo en la sala?</span>
+                        <span class="font-weight-bold pt-1 ml-3">¿Fue usted el último anestesiólogo en la sala?</span>
                         <div style="width: 100px;" class="ml-2">
                             <v-switch dense outlined
                                 class="custom-switch"
-                                :label="form.UltimoAnastEnSala? 'SI': 'NO'"
-                                v-model="form.UltimoAnastEnSala"
+                                :label="form.UltimoAnestEnSala? 'SI': 'NO'"
+                                v-model="form.UltimoAnestEnSala"
                                 hide-details="auto"
-                                :error="form.errors.has('UltimoAnastEnSala')"
-                                :error-messages="form.errors.get('UltimoAnastEnSala')"
+                                :error="form.errors.has('UltimoAnestEnSala')"
+                                :error-messages="form.errors.get('UltimoAnestEnSala')"
                             ></v-switch>
                         </div>
                     </v-col>
-                    <!-- IdUltimoAnastesiologo -->
+
+                    <!-- IdUltimoAnestesiologo -->
                     <v-col cols="12" class="d-flex">
                         <v-autocomplete dense outlined
                             :items="medicos"
-                            label="Ultimo Anastesiólogo"
-                            v-model="form.IdUltimoAnastesiologo"
+                            label="Ultimo Anestesiólogo"
+                            v-model="form.IdUltimoAnestesiologo"
                             hide-details="auto"
-                            :error="form.errors.has('IdUltimoAnastesiologo')"
-                            :error-messages="form.errors.get('IdUltimoAnastesiologo')"
+                            :error="form.errors.has('IdUltimoAnestesiologo')"
+                            :error-messages="form.errors.get('IdUltimoAnestesiologo')"
                         ></v-autocomplete>
                     </v-col>
 
-                    <!-- IdAnestesiaAplicada -->
+                    <!-- IdTipoAnestesiaAplicada -->
                     <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
+                        <v-select dense outlined
+                            :items="meta.tiposAnestesia"
                             label="Anestesia aplicada"
-                            v-model="form.IdAnestesiaAplicada"
+                            v-model="form.IdTipoAnestesiaAplicada"
                             hide-details="auto"
-                            :error="form.errors.has('IdAnestesiaAplicada')"
-                            :error-messages="form.errors.get('IdAnestesiaAplicada')"
-                            readonly
-                        ></v-text-field>
+                            :error="form.errors.has('IdTipoAnestesiaAplicada')"
+                            :error-messages="form.errors.get('IdTipoAnestesiaAplicada')"
+                        ></v-select>
                     </v-col>
-                    <!-- IdAnestesiaAplicada -->
+
+                    <!-- Grafica -->
                     <v-col cols="12" sm="3">
                         <v-btn-toggle dense>
-                            <v-btn>
+                            <v-btn :class="{ 'primary': !!form.Grafica }">
                                 GRAFICA
                             </v-btn>
-                            <v-btn class="primary">
+                            <v-btn class="primary" @click="openUploadGrafica()" v-if="!form.Grafica">
                                 <v-icon class="white--text" dark>mdi-cloud-upload</v-icon>
                             </v-btn>
+                            <v-btn class="primary" @click="deleteUploadGrafica()" v-else>
+                                <v-icon class="white--text" dark>mdi-delete</v-icon>
+                            </v-btn>
                         </v-btn-toggle>
+
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('Grafica')"
+                            v-html="form.errors.get('Grafica')"
+                        ></div>
                     </v-col>
-                    <!-- IdAnestesiaAplicada -->
+
+                    <!-- Balance -->
                     <v-col cols="12" sm="3">
                         <v-btn-toggle dense>
                             <v-btn>
@@ -140,25 +141,32 @@
                                 <v-icon class="white--text" dark>mdi-cloud-upload</v-icon>
                             </v-btn>
                         </v-btn-toggle>
+
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('Balance')"
+                            v-html="form.errors.get('Balance')"
+                        ></div>
                     </v-col>
 
-                     <!-- CodigoRecuentoGasas Y RecuentoGasasObservacion-->
+                     <!-- IdTipoRecuentoGasa Y RecuentoGasasObservacion-->
                      <v-col cols="12" sm="6">
                         <v-row>
+                            <!-- IdTipoRecuentoGasa -->
                             <v-col cols="12">
                                 <v-select dense outlined
-                                    :items="meta.tiposRecuentoGasas"
+                                    :items="meta.tiposRecuentoGasa"
                                     label="Recuento de Gasas"
-                                    v-model="form.CodigoRecuentoGasas"
+                                    v-model="form.IdTipoRecuentoGasa"
                                     hide-details="auto"
-                                    :error="form.errors.has('CodigoRecuentoGasas')"
-                                    :error-messages="form.errors.get('CodigoRecuentoGasas')"
+                                    :error="form.errors.has('IdTipoRecuentoGasa')"
+                                    :error-messages="form.errors.get('IdTipoRecuentoGasa')"
                                     @change="() => {
-                                        form.RecuentoGasaObservacion = null
+                                        form.RecuentoGasasObservacion = null
                                     }"
                                 ></v-select>
                             </v-col>
-                            <v-col cols="12" v-if="form.CodigoRecuentoGasas=='I'">
+                            <!-- RecuentoGasasObservacion -->
+                            <v-col cols="12" v-if="form.IdTipoRecuentoGasa==2">
                                 <v-textarea dense outlined rows="3"
                                     label="Recuento de Gasas (observación)"
                                     v-model="form.RecuentoGasasObservacion"
@@ -172,23 +180,22 @@
 
                      <!-- Drenajes -->
                      <v-col cols="12" sm="6">
-
                         <v-row>
-                            <!-- CodigosDrenajes -->
+                            <!-- IdDrenajes -->
                             <v-col cols="12">
                                 <v-select dense outlined
                                     multiple
                                     :items="meta.tiposDrenaje"
                                     label="Drenaje"
-                                    v-model="form.CodigosDrenajes"
+                                    v-model="form.IdDrenajes"
                                     hide-details="auto"
-                                    :error="form.errors.has('CodigosDrenajes')"
-                                    :error-messages="form.errors.get('CodigosDrenajes')"
+                                    :error="form.errors.has('IdDrenajes')"
+                                    :error-messages="form.errors.get('IdDrenajes')"
                                 ></v-select>
                             </v-col>
 
                             <!-- NroDrenajeTabular -->
-                            <v-col cols="12" v-if="form.CodigosDrenajes.includes('T')">
+                            <v-col cols="12" v-if="form.IdDrenajes.includes(1)">
                                 <v-text-field dense outlined
                                     label="N° Drenaje Tabular"
                                     v-model="form.NroDrenajeTabular"
@@ -197,8 +204,9 @@
                                     :error-messages="form.errors.get('NroDrenajeTabular')"
                                 ></v-text-field>
                             </v-col>
+
                             <!-- OtrosDrenajes -->
-                            <v-col cols="12" v-if="form.CodigosDrenajes.includes('O')">
+                            <v-col cols="12" v-if="form.IdDrenajes.includes(4)">
                                 <v-textarea dense outlined
                                     rows="1"
                                     label="Otros drenajes"
@@ -221,6 +229,7 @@
                             :error-messages="form.errors.get('Induccion')"
                         ></v-textarea>
                     </v-col>
+
                     <!-- Mantenimiento -->
                     <v-col cols="12" sm="6">
                         <v-textarea dense outlined rows="1"
@@ -231,6 +240,7 @@
                             :error-messages="form.errors.get('Mantenimiento')"
                         ></v-textarea>
                     </v-col>
+
                     <!-- RecuperacionPostAnestesica -->
                     <v-col cols="12" sm="6">
                         <v-textarea dense outlined rows="1"
@@ -241,6 +251,7 @@
                             :error-messages="form.errors.get('RecuperacionPostAnestesica')"
                         ></v-textarea>
                     </v-col>
+
                     <!-- CondicionAbandonarSop -->
                     <v-col cols="12" sm="6">
                         <v-textarea dense outlined rows="1"
@@ -251,6 +262,7 @@
                             :error-messages="form.errors.get('CondicionAbandonarSop')"
                         ></v-textarea>
                     </v-col>
+
                     <!-- Indicaciones -->
                     <v-col cols="12">
                         <v-textarea dense outlined rows="2"
@@ -261,16 +273,31 @@
                             :error-messages="form.errors.get('Indicaciones')"
                         ></v-textarea>
                     </v-col>
-                    <!-- CodigoDestinoPaciente -->
+
+                    <!-- IdDestinoPaciente -->
                     <v-col cols="12">
                         <v-select dense outlined
                             :items="meta.destinosPaciente"
                             label="Destino del paciente"
-                            v-model="form.CodigoDestinoPaciente"
+                            v-model="form.IdDestinoPaciente"
                             hide-details="auto"
-                            :error="form.errors.has('CodigoDestinoPaciente')"
-                            :error-messages="form.errors.get('CodigoDestinoPaciente')"
+                            :error="form.errors.has('IdDestinoPaciente')"
+                            :error-messages="form.errors.get('IdDestinoPaciente')"
+                            @change="() => {
+                                form.OtroDestinoPaciente = null
+                            }"
                         ></v-select>
+                    </v-col>
+                    <!-- OtroDestinoPaciente -->
+                    <v-col cols="12" v-if="form.IdDestinoPaciente==5">
+                        <v-textarea dense outlined
+                            rows="1"
+                            label="Otro destino del paciente"
+                            v-model="form.OtroDestinoPaciente"
+                            hide-details="auto"
+                            :error="form.errors.has('OtroDestinoPaciente')"
+                            :error-messages="form.errors.get('OtroDestinoPaciente')"
+                        ></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -307,32 +334,38 @@
 
 import { mapState } from 'vuex'
 
+import Diagnosticos from './Diagnosticos.vue';
+import Cirugias from './Cirugias.vue';
+import Paciente from './Paciente.vue';
+
 export default {
+    components: {
+        Diagnosticos,
+        Cirugias,
+        Paciente,
+    },
+
     data() {
         return {
             icon: 'mdi-table',
-            title: 'CQX - REPORTE ANASTESIÓLOGO',
-            apiResource: '/common/cqx/reporte-anastesiologo',
-            apiMeta: '/common/cqx/reporte-anastesiologo/meta',
+            title: 'CQX - REPORTE ANESTESIÓLOGO',
+            apiResource: '/cqx/reportes-anestesiologicos',
+            apiMeta: '/common/cqx/reporte-anestesiologo/meta',
             dialog: false,
             saving: false,
             loading: false,
 
             form: new Form({
-                IdReporteAnastesiologo: null,
-                IdDiagnosticoPreSop: null,
-                IdCirugiaPropuesta: null,
-                IdDiagnosticoPostSop: null,
-                IdCirugiaRealizada: null,
-                UltimoAnastEnSala: false,
-                IdUltimoAnastesiologo: null,
-
-                IdAnestesiaAplicada: null,
+                IdReporteAc: null,
+                IdSolicitudSop: null,
+                UltimoAnestEnSala: false,
+                IdUltimoAnestesiologo: null,
+                IdTipoAnestesiaAplicada: null,
                 Grafica: null,
                 Balance: null,
-                CodigoRecuentoGasas: null, // C: completas, I: incompletas
+                IdTipoRecuentoGasa: null,
                 RecuentoGasasObservacion: null,
-                CodigosDrenajes: [],
+                IdDrenajes: [],
                 NroDrenajeTabular: null,
                 OtrosDrenajes: null,
 
@@ -341,7 +374,13 @@ export default {
                 RecuperacionPostAnestesica: null,
                 CondicionAbandonarSop: null,
                 Indicaciones: null,
-                CodigoDestinoPaciente: null,
+                IdDestinoPaciente: null,
+
+
+                DiagnosticosPreSop: [],
+                CirugiasPropuestas: [],
+                DiagnosticosPostSop: [],
+                CirugiasRealizadas: [],
 
                 // relaciones
                 DiagnosticoPreSop: null,
@@ -352,18 +391,24 @@ export default {
             action: null,
 
             meta: {
-                tiposRecuentoGasas: [],
+                tiposAnestesia: [],
+                tiposRecuentoGasa: [],
                 tiposDrenaje: [],
                 destinosPaciente: [],
             },
             loadingMeta: false,
             loadedMeta: false,
+
+            loadingSolicitudSop: false,
+
+
+            paciente: {},
         }
     },
 
     computed: {
         readonly() {
-            return ['delelte', 'show'].includes(this.action)
+            return ['delete', 'show'].includes(this.action)
         },
 
         ...mapState({
@@ -373,13 +418,40 @@ export default {
 
     methods: {
 
+        deleteUploadGrafica() {
+            this.form.Grafica = null
+        },
+
+        openUploadGrafica() {
+            // agrir un dialogo para subir un pdf de forma programatica (generado el input file y simulando el click)
+            const input = document.createElement('input')
+            input.type = 'file'
+            input.style.display = 'none'
+            input.accept = 'application/pdf'
+            document.body.appendChild(input)
+            input.click()
+
+            const vm = this
+            input.onchange = (e) => {
+                const file = e.target.files[0]
+                var reader = new FileReader();
+                reader.onload = function(event) {
+                    const contenidoBase64 = event.target.result;
+                    vm.form.Grafica = contenidoBase64
+                    document.body.removeChild(input);
+                };
+                // Leer el archivo como base64
+                reader.readAsDataURL(file);
+            }
+
+        },
+
         handleBuscarDiagnostico(data) {
             this.form.IdDiagnosticoPostSop = data.IdDiagnostico
             this.form.DiagnosticoPostSop = `${data.Codigo} - ${data.Descripcion}`
         },
 
         handleBuscarServicio(data) {
-            console.log('handleBuscarServicio', data)
             this.form.IdCirugiaRealizada = data.IdProducto
             this.form.CirugiaRealizada = `${data.Codigo} - ${data.Nombre}`
         },
@@ -395,6 +467,40 @@ export default {
             if(this.action!=='create'){
                 const itemTmp = JSON.parse(JSON.stringify(item))
                 this.form.fill(itemTmp)
+            }else {
+                const solicitudSoap = await this.getSolicitudSop(item.IdSolicitudSop)
+
+                if(solicitudSoap){
+
+                    this.form.IdSolicitudSop = solicitudSoap.id
+
+                    solicitudSoap.diagnosticos.forEach(dx => {
+                        this.form.DiagnosticosPreSop.push({
+                            IdDiagnostico: dx.IdDiagnostico,
+                            Codigo: dx.CodigoCIE10,
+                            Descripcion: dx.Descripcion
+                        })
+                    })
+
+                    solicitudSoap.intervenciones.forEach(item => {
+                        const dx = this.form.DiagnosticosPreSop.find(x => x.Codigo === item.CodigoCIE10)
+                        this.form.CirugiasPropuestas.push({
+                            IdProducto: item.IdProducto,
+                            Codigo: item.Codigo,
+                            Nombre: item.Descripcion,
+                            IdDiagnostico: dx?.IdDiagnostico || null,
+                            Tipo: item.tipo,
+                        })
+                    })
+
+                    this.paciente = {
+                        NumeroHistoria: solicitudSoap.NroDocumento,
+                        NumeroArchivo: solicitudSoap.NroHistoriaClinica,
+                        IdPaciente: solicitudSoap.paciente_id,
+                        ApellidosNombres: solicitudSoap.paciente_text,
+                        Edad: solicitudSoap.edad_text,
+                    }
+                }
             }
         },
 
@@ -404,11 +510,24 @@ export default {
             this.dialog = false
         },
 
+        async getSolicitudSop(IdSolicitudSop) {
+            try {
+                this.loadingSolicitudSop = true
+                const {data} = await this.form.get(`/cqx/sop/solicitud/${IdSolicitudSop}`)
+                return data
+            } catch (error) {
+                this.$toast('error', 'Error al obtener los datos de la solicitud SOP')
+                return null
+            } finally {
+                this.loadingSolicitudSop = false
+            }
+        },
+
         async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaReporteAnastesiologo',
+                    service: 'getMetaReporteAnestesiologo',
                 }
                 const {data} = await this.form.get('/cqx/common', {params})
                 this.meta = data.data
@@ -427,17 +546,17 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteAnastesiologo}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteAnestesiologo}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Reporte Anastesiólogo registrado!')
+                    this.$toast('success', 'Reporte Anestesiólogo registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Reporte Anastesiólogo actualizado!')
+                    this.$toast('success', 'Reporte Anestesiólogo actualizado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Reporte Anastesiólogo eliminado!')
+                    this.$toast('info', 'Reporte Anestesiólogo eliminado!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
                 this.close()
