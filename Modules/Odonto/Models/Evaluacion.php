@@ -130,6 +130,8 @@ class Evaluacion extends ModelBase
         // SAVE CONDICIONES DENTALES
         $this->condicionesDientes()->delete();
         CondicionDiente::storeCondicionesDientes($data['DientesIni'], $this->id);
+        $action = isset($this->id) ? 'M' : 'A';
+        auditSIGH($this, $action);
 
         return $this;
     }
