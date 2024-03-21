@@ -130,6 +130,7 @@ import ResumenCondiciones from '@moduleOdonto/components/odontograma/ResumenCond
 import Historial from '@moduleOdonto/components/odontograma/Historial.vue'
 import RiesgoCaries from '@moduleOdonto/components/RiesgoCaries.vue'
 import { exportDientes, processDientesRaw, insertConditionDiente } from '@moduleOdonto/plugins/helpers'
+import DienteClass from '@moduleOdonto/plugins/DienteClass'
 // import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimientoCab/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 
