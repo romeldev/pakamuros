@@ -13,13 +13,13 @@ export default {
             icon: "mdi-clipboard-arrow-down-outline",
             title: "Nota Ingreso Almacen",
             to: { name: "farmacia.almacen.nota.ingreso" },
-            clave: "NIA",
+            clave: "NI",
         },
         {
             icon: "mdi-clipboard-arrow-up-outline",
             title: "Nota Salida Almacen",
             to: { name: "farmacia.almacen.nota.salida" },
-            clave: "NSA",
+            clave: "NS",
         },
         {
             icon: "mdi-clipboard-arrow-down-outline",
