@@ -10,14 +10,14 @@ export default {
             clave: "Ventas",
         },
         {
-            icon: "mdi-clipboard-arrow-down-outline",
-            title: "Nota Ingreso Almacen",
+            icon: "mdi-auto-download",
+            title: "Nota Ingreso Almacén",
             to: { name: "farmacia.almacen.nota.ingreso" },
             clave: "NI",
         },
         {
-            icon: "mdi-clipboard-arrow-up-outline",
-            title: "Nota Salida Almacen",
+            icon: "mdi-auto-upload",
+            title: "Nota Salida Almacén",
             to: { name: "farmacia.almacen.nota.salida" },
             clave: "NS",
         },
