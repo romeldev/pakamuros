@@ -109,6 +109,7 @@ class Evaluacion extends ModelBase
 
     public function storeOrUpdate($data)
     {
+        $action = isset($this->id) ? 'M' : 'A';
         $this->cuenta_id = $data['CuentaId'];
         $this->cariados = $data['Cariados'];
         $this->obturados = $data['Obturados'];
@@ -130,7 +131,6 @@ class Evaluacion extends ModelBase
         // SAVE CONDICIONES DENTALES
         $this->condicionesDientes()->delete();
         CondicionDiente::storeCondicionesDientes($data['DientesIni'], $this->id);
-        $action = isset($this->id) ? 'M' : 'A';
         auditSIGH($this, $action);
 
         return $this;
