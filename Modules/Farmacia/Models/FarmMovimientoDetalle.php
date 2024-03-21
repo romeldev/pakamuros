@@ -89,9 +89,9 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
     }
 
-    public function getLoteTrimAttribute()
+    public function getLoteAttribute($value)
     {
-        return trim($this->Lote);
+        return trim($value);
     }
 
     public function storeVentaDetalle()
@@ -120,7 +120,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         $farmMovDet->Precio           = $data['Precio'];
         $farmMovDet->Total            = $data['Total'];
         $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
-        $farmMovDet->DocumentoNumero = $data['DocumentoNumero'];
+        $farmMovDet->DocumentoNumero = optional($data)->DocumentoNumero;
         $farmMovDet->Item            = $data['Item'];
         $farmMovDet->save();
         $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);

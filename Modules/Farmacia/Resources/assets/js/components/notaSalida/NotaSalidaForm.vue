@@ -169,6 +169,12 @@
                 </v-col>
             </v-row>
         </template>
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
+        </template>
     </CDataForm>
 </template>
 

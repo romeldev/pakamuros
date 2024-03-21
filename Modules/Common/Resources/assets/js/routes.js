@@ -42,4 +42,11 @@ export default [
         component: require('./views/consultorios.vue').default,
         props: { clave: "Consultorios" },
     },
+
+    {
+        path: "/spa/common/establecimientos",
+        name: "common.establecimientos",
+        component: require('./views/establecimientos.vue').default,
+        props: { clave: "Establecimientos" },
+    },
 ];

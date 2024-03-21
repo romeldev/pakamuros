@@ -258,7 +258,7 @@ class CommonController extends Controller
                         ->where('idTipoFinanciamiento', 1);
                 }]);
             })
-            ->with(['TipoSalida', 'RegistroSanitario'])
+            ->with(['TipoSalida'])
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 

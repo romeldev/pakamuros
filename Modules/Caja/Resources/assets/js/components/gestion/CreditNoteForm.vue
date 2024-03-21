@@ -76,19 +76,16 @@ export default {
             idGestionCaja: "caja/opening/GET_ID_GESTION_CAJA",
         }),
         showForm() {
-            return !this.document.NotaCreditoUrl && this.idGestionCaja;
+            return !this.document.IdDevolucion && this.idGestionCaja;
         },
         haveCreditNote() {
-            return this.document.NotaCreditoUrl ? true : false;
-        },
-        fmt() {
-            return this.defPrintFmt == 80 ? "ticket" : "ticket_50";
+            return this.document.IdDevolucion ? true : false;
         },
         url() {
             let url;
             if (this.document.IdComprobantePago) {
-                if (this.document.NotaCreditoUrl) {
-                    url = this.document.NotaCreditoUrl + `/${this.fmt}`;
+                if (this.document.IdDevolucion) {
+                    url = '/caja/document/nota-credito/' + this.document.IdDevolucion + '/' + this.defPrintFmt;
                 } else {
                     var baseUrl = window.location.origin;
                     url = `${baseUrl}/caja/document/print/${this.document.IdComprobantePago}/${this.defPrintFmt}`;
