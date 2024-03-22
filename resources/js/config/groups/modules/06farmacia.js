@@ -21,5 +21,11 @@ export default {
             to: { name: "farmacia.nota.salida" },
             clave: "NSF",
         },
+        {
+            icon: "mdi-clipboard-arrow-up-outline",
+            title: "Inventarios",
+            to: { name: "inventario.nota.salida" },
+            clave: "NSF",
+        },
     ],
 };
