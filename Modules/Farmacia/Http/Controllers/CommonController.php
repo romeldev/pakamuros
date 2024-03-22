@@ -327,7 +327,9 @@ class CommonController extends Controller
     {
         $ruc = $request->ruc;
         $proveedor = \App\Models\Facturacion\Proveedor::where('Ruc', $ruc)->first();
-        if (empty($proveedor)) throw new \Exception("Proveedor no encontrado");
+        if (empty($proveedor)){
+            $proveedor = (\Modules\Caja\Models\Person::findOrFetch(6, $ruc))->proveedor;
+        }
         return response()->json(\Modules\Common\Http\Resources\ProveedorResource::make($proveedor));
     }
 

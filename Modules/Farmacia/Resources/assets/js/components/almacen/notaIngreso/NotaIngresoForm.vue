@@ -431,7 +431,7 @@ export default {
             return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
-            ).map(x => ({ ...x, disabled: [4, 19].includes(x.value) }));
+            ).map(x => ({ ...x, disabled: false }));
         },
         concepto() {
             if (!this.form.IdTipoConcepto) return null;
