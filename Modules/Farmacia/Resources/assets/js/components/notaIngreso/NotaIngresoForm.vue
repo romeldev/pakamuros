@@ -36,15 +36,16 @@
                 </template>
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
-                        :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenOrigen"
-                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdAlmacenOrigen')">
+                        :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)"
+                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesDestino']" :readonly="readonly"
+                        :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
-                        :items="conceptos" :readonly="readonly" :loading="form.busy" :disabled="isNull(form.IdAlmacenDestino)"
-                        :error-messages="form.errors.get('IdTipoConcepto')" @change="changeConcepto()">
+                        :items="conceptos" :readonly="readonly" :loading="form.busy"
+                        :disabled="isNull(form.IdAlmacenDestino)" :error-messages="form.errors.get('IdTipoConcepto')"
+                        @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -101,9 +102,8 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'" :disabled="disable.DocumentoNumero"
-                                v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoNumero')">
+                                :disabled="disable.DocumentoNumero" v-model="form.DocumentoNumero" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
@@ -144,7 +144,8 @@
                                     <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
-                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline' }}
+                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
+        'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -297,6 +298,12 @@
                     </CSlimDataTable>
                 </v-col>
             </v-row>
+        </template>
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
         </template>
     </CDataForm>
 </template>
@@ -776,9 +783,20 @@ export default {
         },
 
         changeCantidad(item) {
-            if (item.Cantidad > item.CantidadMax) {
+            if (item.hasOwnProperty('CantidadMax') && item.Cantidad > item.CantidadMax) {
                 item.Cantidad = item.CantidadMax;
             }
+            let total = item.Cantidad * item.Precio;
+            item.Total = parseFloat(total).toFixed(2);
+            this.calcTotal();
+        },
+
+        calcTotal() {
+            let total = 0;
+            this.form.Detalles.forEach(x => {
+                total += parseFloat(x.Total);
+            });
+            this.form.Total = total.toFixed(2);
         },
 
         removeDetail(index) {

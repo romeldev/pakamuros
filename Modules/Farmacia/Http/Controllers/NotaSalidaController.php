@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\NotaSalidaRequest;
-use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaResource;
-use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaShowResource;
+use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaResource;
+use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaShowResource;
 use Modules\Farmacia\Models\NotaSalida;
 
 class NotaSalidaController extends Controller

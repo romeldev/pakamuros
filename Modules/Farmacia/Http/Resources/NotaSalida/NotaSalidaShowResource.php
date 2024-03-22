@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Farmacia\Http\Resources\NotaIngreso;
+namespace Modules\Farmacia\Http\Resources\NotaSalida;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 

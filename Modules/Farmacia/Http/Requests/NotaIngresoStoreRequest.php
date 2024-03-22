@@ -63,6 +63,7 @@ class NotaIngresoStoreRequest extends FormRequest
             "Detalles.*.IdProducto" => "required|numeric",
             "Detalles.*.Cantidad" => "required|numeric|gt:0",
             "Detalles.*.Precio" => "required|numeric|gt:0",
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
         ];
     }
 
@@ -203,8 +204,9 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoNumero;
         $mov = MovIngreso::query()
-            ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
-            ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
+            // ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
+            // ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
+            ->whereNroDocumento($nroDocumento)
             ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
             ->where('idTipoConcepto', $this->IdTipoConcepto)
             ->first();
@@ -217,8 +219,9 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = NotaIngreso::query()
-            ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
-            ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
+            // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
+            // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
+            ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))
             ->where('OrigenIdTipo', $this->DocumentoOrigenId)
             ->first();
         if ($mov) {

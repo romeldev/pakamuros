@@ -1,7 +1,7 @@
 <template>
-    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..." :show-select="showSelect"
-        :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp" :items-per-page="perPage"
-        :footer-props="{ 'items-per-page-options': [perPage], }">
+    <v-data-table dense :headers="respHeaders" :items="itemsWithIndex" loading-text="Cargando..."
+        :show-select="showSelect" :item-key="itemKey" :single-select="singleSelect" v-model="selectedComp"
+        :items-per-page="perPage" :footer-props="{ 'items-per-page-options': [perPage], }">
         <template v-slot:top>
             <slot name="top"></slot>
         </template>
@@ -16,6 +16,9 @@
                     </v-btn>
                 </template>
             </slot>
+        </template>
+        <template #footer.prepend>
+            <slot name="footer.prepend"></slot>
         </template>
     </v-data-table>
 </template>
