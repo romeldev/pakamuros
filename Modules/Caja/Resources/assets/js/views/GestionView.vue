@@ -233,7 +233,8 @@ export default {
                     });
                 }
             } else {
-                let url = '/caja/document/nota-credito/' + doc.IdDevolucion;
+                var baseUrl = window.location.origin;
+                let url = `${baseUrl}/caja/document/nota-credito/` + doc.IdDevolucion;
                 this.$refs.docRef.open(url);
             }
         },
