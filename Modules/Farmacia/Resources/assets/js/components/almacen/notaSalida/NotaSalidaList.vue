@@ -6,7 +6,7 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
+                        <v-autocomplete label="Farmacia" :items="meta.almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
@@ -85,7 +85,7 @@ import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        apiUrl: "/farmacia/nota/salida",
+        apiUrl: "/farmacia/almacen/nota/salida",
         title: "ALMACEN-NOTA-SALIDA",
         icon: "mdi-auto-upload",
         permissions: "NSF",
@@ -114,9 +114,6 @@ export default {
         ],
     }),
     computed: {
-        ...mapState({
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-        }),
         headersComp() {
             let headers = this.headers;
             if (this.form.almacenId) {
@@ -146,7 +143,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListNotaSalida');
+                let { data } = await this.fetchCommon('getListAlmacenNotaSalida');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);

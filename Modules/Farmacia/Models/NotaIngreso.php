@@ -142,7 +142,7 @@ class NotaIngreso extends ModelSIGH
         if ($request['IdTipoConcepto'] == 1 || $request['IdTipoConcepto'] == 2) {
             foreach ($detalles as $key => $item) {
                 $producto = CatalogoBienInsumo::find($item['IdProducto']);
-                $producto->PrecioUltimaCompra = $item['Precio'];
+                $producto->PrecioUltCompra = $item['Precio'];
                 $producto->save();
             }
         }

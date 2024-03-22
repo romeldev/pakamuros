@@ -92,7 +92,7 @@ export default {
         apiUrl: "/farmacia/nota/ingreso",
         title: "FARMACIA-NOTA-INGRESO",
         icon: "mdi-clipboard-arrow-down-outline",
-        permissions: "NIF",
+        permissions: "NI",
         form: new Form({
             almacenId: null,
             conceptoId: null,

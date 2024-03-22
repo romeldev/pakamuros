@@ -322,4 +322,39 @@ class CommonController extends Controller
         ];
         return response()->json($meta);
     }
+
+    public function BuscarProveedor($request)
+    {
+        $ruc = $request->ruc;
+        $proveedor = \App\Models\Facturacion\Proveedor::where('Ruc', $ruc)->first();
+        if (empty($proveedor)) throw new \Exception("Proveedor no encontrado");
+        return response()->json(\Modules\Common\Http\Resources\ProveedorResource::make($proveedor));
+    }
+
+    public function getListAlmacenNotaSalida()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDAlmacenNotaSalida($request)
+    {
+        $params = Parametros::GetValues([282, 102]);
+        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
 }

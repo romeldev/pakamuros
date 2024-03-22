@@ -46,24 +46,6 @@ class NotaIngresoAlmController extends Controller
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
 
-    public function fix()
-    {
-        $records = MovIngreso::select('idTipoConcepto')
-        ->with('tipoConcepto')
-        ->whereHas('notaIngreso')
-        ->whereHas('destino', function ($q) {
-            $q->where('idTipoLocales', 'A');
-        })
-        ->groupBy('idTipoConcepto')
-        ->get();
-        dd($records->toArray());
-        foreach ($records as $key => $row) {
-            $row->idPaciente = $row->atencion->IdPaciente;
-            $row->save();
-        }
-        return response()->json('Ok', 200);
-    }
-
     public function store(NotaIngresoStoreRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
@@ -99,7 +81,6 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
-        // dd($ingreso->toArray());
         $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
         return MPDFClass::makeTicket($html,  $formato);
     }
@@ -112,7 +93,6 @@ public function destroy(NotaIngreso $ingreso, Request $request)
                 $q->where('idTipoLocales', 'A');
             })
             ->with([
-                // 'documentoView',
                 'notaIngreso',
                 'estado',
                 'tipoConcepto',

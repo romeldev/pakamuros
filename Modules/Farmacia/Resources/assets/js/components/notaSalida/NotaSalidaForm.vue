@@ -243,7 +243,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];

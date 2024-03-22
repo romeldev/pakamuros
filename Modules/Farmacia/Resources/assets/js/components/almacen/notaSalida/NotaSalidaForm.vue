@@ -38,7 +38,7 @@
                     <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
                         :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
                         :background-color="form.IdAlmacenOrigen ? 'blue lighten-5' : 'error lighten-4'"
-                        :items="almacenes" :readonly="readonly" :loading="form.busy"
+                        :items="meta.almacenes" :readonly="readonly" :loading="form.busy"
                         :error-messages="form.errors.get('IdAlmacenOrigen')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
@@ -77,9 +77,8 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'"
-                                v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoNumero')">
+                                v-mask="'################'" v-model="form.DocumentoNumero" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -90,7 +89,8 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" :idAlmacen="form.IdAlmacenOrigen"/>
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs"
+                        :idAlmacen="form.IdAlmacenOrigen" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -189,7 +189,7 @@ export default {
         title: "FORMULARIO NOTA DE SALIDA FARMACIA",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/nota/salida",
+        apiUrl: "/farmacia/almacen/nota/salida",
         IdTipoDocumentoNINGUNO: 22,
         meta: [],
         metaLoaded: false,
@@ -227,8 +227,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmNSFDefault: state => state.farmacia.maestras.IdFarmNSF,
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            idFarmNSFDefault: state => state.farmacia.maestras.IdFarmNS,
         }),
         respHeaders() {
             let headers = [
@@ -243,7 +242,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -256,9 +255,10 @@ export default {
             return headers;
         },
         conceptos() {
-            if (!this.form.IdAlmacenOrigen) return [];
-            if (!this.meta['conceptos']) return [];
-            let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenOrigen);
+            if (!this.form.IdAlmacenOrigen
+                || !this.meta['conceptos']
+                || !this.meta['almacenes']) return [];
+            let almacen = this.meta['almacenes'].find(x => x.value === this.form.IdAlmacenOrigen);
             return this.meta['conceptos'].filter(x => x.TipoMov === 'S'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
@@ -375,7 +375,7 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('CRUDNotaSalida');
+                let { data } = await this.fetchCommon('CRUDAlmacenNotaSalida');
                 this.meta = data;
                 this.metaLoaded = true;
             } catch (error) {
@@ -508,7 +508,7 @@ export default {
             this.calcTotal();
         },
 
-        calcTotal(){
+        calcTotal() {
             let total = 0;
             this.form.Detalles.forEach(x => {
                 total += parseFloat(x.Total);

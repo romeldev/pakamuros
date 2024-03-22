@@ -76,7 +76,7 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('ingreso', 'NotaIngresoAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
         Route::get('ingreso/{ingreso}/ticket', 'NotaIngresoAlmController@ticket');
         //nota de salida
-        // Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
-        // Route::get('salida/{salida}/ticket', 'NotaSalidaController@ticket');
+        Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
 });

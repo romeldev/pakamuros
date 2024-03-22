@@ -82,13 +82,14 @@
                         <v-col cols="3">
                             <v-text-field label="Ruc Proveedor" hide-details="auto" dense outlined v-model="form.RUC"
                                 :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
+                                v-mask="'###########'" @keydown.enter="fetchProveedor()"
                                 :error-messages="form.errors.get('RUC')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="9">
-                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.ProveedorI"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('ProveedorI')">
+                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.Proveedor"
+                                :disabled="disable.Proveedor" readonly :loading="form.busy"
+                                :error-messages="form.errors.get('Proveedor')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -286,7 +287,13 @@
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeItemDetail(item)"
+                                :readonly="disable.DetallesCant || readonly">
+                            </v-text-field>
+                        </template>
+                        <template #Precio="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline" type="number"
+                                v-model="item.Precio" @keyup="changeItemDetail(item)"
                                 :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
@@ -317,7 +324,7 @@ export default {
         BuscarMedicamento
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE INGRESO FARMACIA",
+        title: "FORMULARIO NOTA DE INGRESO ALMACEN",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/almacen/nota/ingreso",
@@ -346,6 +353,7 @@ export default {
             NumeroProceso: null,
             //RUC
             IdComprobantePago: null,
+            IdProveedor: null,
             RUC: null,
             Proveedor: null,
             Foraneo: false,
@@ -403,7 +411,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -418,8 +426,7 @@ export default {
         conceptos() {
             if (!this.form.IdAlmacenDestino
                 || !this.meta['conceptos']
-                || !this.meta['almacenes']
-                || !this.form.IdAlmacenDestino) return [];
+                || !this.meta['almacenes']) return [];
             let almacen = this.meta['almacenes'].find(x => x.value === this.form.IdAlmacenDestino);
             return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
@@ -568,6 +575,24 @@ export default {
                 this.form.busy = false;
             }
         },
+        async fetchProveedor() {
+            this.form.Proveedor = null;
+            this.form.IdProveedor = null;
+            if (!this.form.RUC) return;
+            try {
+                this.form.busy = true;
+                let params = { service: 'BuscarProveedor' }
+                params.params = { ruc: this.form.RUC };
+                let { data } = await this.fetchCommon(params);
+                console.log(data);
+                this.form.Proveedor = data.RazonSocial;
+                this.form.IdProveedor = data.IdProveedor;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
         async findMovVentaDetallesPorCuenta() {
             try {
                 this.form.busy = true;
@@ -691,8 +716,8 @@ export default {
         },
         changeForaneo() {
             this.form.Foraneo = !this.form.Foraneo;
-            this.form.RUC = null;
-            this.form.Proveedor = null;
+            // this.form.RUC = null;
+            // this.form.Proveedor = null;
         },
         clearByConcepto() {
             this.form.DocumentoIdTipo = null;
@@ -705,6 +730,7 @@ export default {
             this.form.FechaDocOrigen = null;
             this.form.IdTipoProceso = null;
             this.form.NumeroProceso = null;
+            this.form.IdProveedor = null;
             this.form.RUC = null;
             this.form.Proveedor = null;
             this.form.Foraneo = false;
@@ -784,7 +810,7 @@ export default {
             }
         },
 
-        changeCantidad(item) {
+        changeItemDetail(item) {
             if (item.hasOwnProperty('CantidadMax') && item.Cantidad > item.CantidadMax) {
                 item.Cantidad = item.CantidadMax;
             }
