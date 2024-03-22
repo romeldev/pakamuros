@@ -37,7 +37,7 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
                         :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)"
-                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesDestino']" :readonly="readonly"
+                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesFiltrados']" :readonly="readonly"
                         :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
@@ -51,8 +51,9 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
                         :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
-                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
+                        v-model="form.IdAlmacenDestino" :items="meta['almacenes']" :loading="form.busy"
+                        :readonly="readonly" :error-messages="form.errors.get('IdAlmacenDestino')"
+                        @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -319,7 +320,7 @@ export default {
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/nota/ingreso",
+        apiUrl: "/farmacia/almacen/nota/ingreso",
         IdTipoDocumentoNINGUNO: 22,
         meta: [],
         metaLoaded: false,
@@ -387,8 +388,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNI,
         }),
         respHeaders() {
             let headers = [
@@ -416,9 +416,11 @@ export default {
             return headers;
         },
         conceptos() {
-            if (!this.form.IdAlmacenDestino) return [];
-            if (!this.meta['conceptos']) return [];
-            let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenDestino);
+            if (!this.form.IdAlmacenDestino
+                || !this.meta['conceptos']
+                || !this.meta['almacenes']
+                || !this.form.IdAlmacenDestino) return [];
+            let almacen = this.meta['almacenes'].find(x => x.value === this.form.IdAlmacenDestino);
             return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
@@ -557,7 +559,7 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('CRUDNotaIngreso');
+                let { data } = await this.fetchCommon('CRUDAlmacenNotaIngreso');
                 this.meta = data;
                 this.metaLoaded = true;
             } catch (error) {
@@ -601,12 +603,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenOrigen = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenOrigen = data[0].value;
                 }
@@ -683,7 +685,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_NIF", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NI", value);
             }
             this.form.IdAlmacenDestino = value;
         },

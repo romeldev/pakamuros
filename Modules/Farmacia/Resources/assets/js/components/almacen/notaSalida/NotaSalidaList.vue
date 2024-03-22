@@ -86,8 +86,8 @@ import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
         apiUrl: "/farmacia/nota/salida",
-        title: "FARMACIA-NOTA-SALIDA",
-        icon: "mdi-clipboard-arrow-up-outline",
+        title: "ALMACEN-NOTA-SALIDA",
+        icon: "mdi-auto-upload",
         permissions: "NSF",
         form: new Form({
             almacenId: null,

@@ -52,7 +52,7 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
                         :disabled="isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenDestino"
-                        :items="meta['almacenesDestino']" :loading="form.busy" :readonly="readonly"
+                        :items="meta['almacenesFiltrados']" :loading="form.busy" :readonly="readonly"
                         :error-messages="form.errors.get('IdAlmacenDestino')">
                     </v-autocomplete>
                 </v-col>
@@ -400,12 +400,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenDestino = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenDestino = data[0].value;
                 }

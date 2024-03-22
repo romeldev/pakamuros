@@ -1,0 +1,140 @@
+<?php
+
+namespace Modules\Farmacia\Http\Controllers;
+
+use App\Classes\MPDFClass;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Http\Requests\NotaIngresoStoreRequest;
+use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoResource;
+use Modules\Farmacia\Http\Resources\NotaIngreso\NotaIngresoShowResource;
+use Modules\Farmacia\Models\MovIngreso;
+use Modules\Farmacia\Models\NotaIngreso;
+
+class NotaIngresoAlmController extends Controller
+{
+    public function __construct()
+    {
+        //lock saldos on store and destroy
+        $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
+    }
+
+    public function index(Request $request)
+    {
+        $records = $this->getData($request)->paginate($request->per_page ?? 10);
+        return NotaIngresoResource::collection($records);
+    }
+
+    public function show($ingreso)
+    {
+        $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
+        $idAlmacen = $ingreso->idAlmacenDestino;
+        $ingreso->load([
+            'notaIngreso.atencion.cuenta',
+            'notaIngreso.comprobante',
+            'estado',
+            'tipoConcepto',
+            'tipoDocumento',
+            'origen',
+            'destino',
+            'detalles.bien',
+            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            },
+        ]);
+        return response()->json(NotaIngresoShowResource::make($ingreso));
+    }
+
+    public function fix()
+    {
+        $records = MovIngreso::select('idTipoConcepto')
+        ->with('tipoConcepto')
+        ->whereHas('notaIngreso')
+        ->whereHas('destino', function ($q) {
+            $q->where('idTipoLocales', 'A');
+        })
+        ->groupBy('idTipoConcepto')
+        ->get();
+        dd($records->toArray());
+        foreach ($records as $key => $row) {
+            $row->idPaciente = $row->atencion->IdPaciente;
+            $row->save();
+        }
+        return response()->json('Ok', 200);
+    }
+
+    public function store(NotaIngresoStoreRequest $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $ingreso = NotaIngreso::store($request);
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
+    }
+
+public function destroy(NotaIngreso $ingreso, Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $ingreso->load('Movimiento.Detalles');
+            $ingreso->anular($request);
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
+    }
+
+    public function ticket(NotaIngreso $ingreso, $formato = '70')
+    {
+        $ingreso->load([
+            "Movimiento.Detalles",
+            "Movimiento.Origen",
+            "Movimiento.Destino",
+            "Atencion.Cuenta",
+        ]);
+        // dd($ingreso->toArray());
+        $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
+        return MPDFClass::makeTicket($html,  $formato);
+    }
+
+    private function getData($request): \Illuminate\Database\Eloquent\Builder
+    {
+        $query = MovIngreso::query()
+            ->whereHas('notaIngreso')
+            ->whereHas('destino', function ($q) {
+                $q->where('idTipoLocales', 'A');
+            })
+            ->with([
+                // 'documentoView',
+                'notaIngreso',
+                'estado',
+                'tipoConcepto',
+                'tipoDocumento',
+                'origen',
+                'destino',
+            ])
+            ->orderBy('FechaCreacion', 'desc');
+
+        isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
+        isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
+        isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
+        isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
+        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
+            $q->where('idCuentaAtencion', $request->idCuenta);
+        });
+        isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {
+            $q->where('DocumentoNumero', 'like', "%{$request->comprobante}%");
+        });
+
+        return $query;
+    }
+}

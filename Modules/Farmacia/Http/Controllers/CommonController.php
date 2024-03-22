@@ -168,26 +168,8 @@ class CommonController extends Controller
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
-            // ->whereHas('detalles', function ($q) use ($request) {
-            //     //where has more than one movDetalles
-            //     $q->whereHas('movDetalles', function ($q) {
-            //         $q->havingRaw('COUNT(*) > 1');
-            //     })
-            //         ->whereHas('devoluciones');
-            // })
             ->limit(2)
             ->get();
-        // $records = $records->map(function ($item) {
-        //     $item->detalles = $item->detalles->filter(function ($item) {
-        //         return $item->movDetalles->count() > 1 && $item->devoluciones->count() > 0;
-        //     });
-        //     return $item;
-        // });
-        // $records = $records->filter(function ($item) {
-        //     return $item->detalles->filter(function ($item) {
-        //         return $item->movDetalles->count() > 1 && $item->devoluciones->count() > 0;
-        //     })->count() > 0;
-        // });
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
     }
@@ -216,7 +198,6 @@ class CommonController extends Controller
                 $q->where('idEstadoMovimiento', 1)
                     ->where('DocumentoNumero', $DocumentoNumero);
             })
-            // ->whereNull('idCuentaAtencion')
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
@@ -312,6 +293,32 @@ class CommonController extends Controller
         $meta['config'] = [
             '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
             '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
+
+    public function getListAlmacenNotaIngreso()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'E');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDAlmacenNotaIngreso($request)
+    {
+        $params = Parametros::GetValues([282]);
+        $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
         ];
         return response()->json($meta);
     }

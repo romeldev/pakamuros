@@ -6,7 +6,7 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
+                        <v-autocomplete label="Farmacia" :items="meta.almacenes" v-model="form.almacenId" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
@@ -89,9 +89,9 @@ import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        apiUrl: "/farmacia/nota/ingreso",
-        title: "FARMACIA-NOTA-INGRESO",
-        icon: "mdi-clipboard-arrow-down-outline",
+        apiUrl: "/farmacia/almacen/nota/ingreso",
+        title: "ALMACEN-NOTA-INGRESO",
+        icon: "mdi-auto-download",
         permissions: "NIF",
         form: new Form({
             almacenId: null,
@@ -121,9 +121,6 @@ export default {
         ],
     }),
     computed: {
-        ...mapState({
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-        }),
         headersComp() {
             let headers = this.headers;
             if (this.form.almacenId) {
@@ -133,12 +130,10 @@ export default {
         },
     },
     created() {
-        this.getMaestras();
         this.getResources();
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         clearForm() {
@@ -153,7 +148,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListNotaIngreso');
+                let { data } = await this.fetchCommon('getListAlmacenNotaIngreso');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);

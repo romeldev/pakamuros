@@ -37,7 +37,7 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
                         :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)"
-                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesDestino']" :readonly="readonly"
+                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesFiltrados']" :readonly="readonly"
                         :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
@@ -601,12 +601,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenOrigen = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenOrigen = data[0].value;
                 }
