@@ -15,6 +15,16 @@ export default [
         component: require('@moduleFarm/views/NotaSalidaView.vue').default,
     },
     {
+        path: "/spa/farmacia/almacen/nota/ingreso",
+        name: "farmacia.almacen.nota.ingreso",
+        component: require('@moduleFarm/views/NotaIngresoAlmView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/almacen/nota/salida",
+        name: "farmacia.almacen.nota.salida",
+        component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
+    },
+    {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
         children: [

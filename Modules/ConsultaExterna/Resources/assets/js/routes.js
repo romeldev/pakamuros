@@ -5,11 +5,11 @@ export default [
         component: require('./views/atencion_medica/Index').default,
         props: { clave: "BS" },
     },
-    {
-        path: "/spa/consulta_externa/odonto",
-        name: "ce.odonto1",
-        component: require('./views/odonto/Index').default,
-    },
+    // {
+    //     path: "/spa/consulta_externa/odonto",
+    //     name: "ce.odonto1",
+    //     component: require('./views/odonto/Index').default,
+    // },
     {
         path: "/spa/ce/ordenes",
         name: "ce.ordenes",

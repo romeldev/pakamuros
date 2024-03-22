@@ -52,7 +52,7 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
                         :disabled="isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenDestino"
-                        :items="meta['almacenesDestino']" :loading="form.busy" :readonly="readonly"
+                        :items="meta['almacenesFiltrados']" :loading="form.busy" :readonly="readonly"
                         :error-messages="form.errors.get('IdAlmacenDestino')">
                     </v-autocomplete>
                 </v-col>
@@ -169,6 +169,12 @@
                 </v-col>
             </v-row>
         </template>
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
+        </template>
     </CDataForm>
 </template>
 
@@ -237,7 +243,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -394,12 +400,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenDestino = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenDestino = data[0].value;
                 }
