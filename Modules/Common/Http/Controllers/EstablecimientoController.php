@@ -64,7 +64,8 @@ class EstablecimientoController extends Controller
                 'IdDistrito'=>$request->IdDistrito,
                 'Estado'=>$request->Estado,
                 'IdTipo'=>$request->IdTipo,
-                'IdTipoSubsector'=>$request->IdTipoSubsector
+                'IdTipoSubsector'=>$request->IdTipoSubsector,
+                'Tipo'=>$request->Tipo
             ]);
             // $establecimiento= (new Establecimiento())->saveData($request);
             //return new TurnoResource($turno);
@@ -129,6 +130,7 @@ class EstablecimientoController extends Controller
         $est->IdDistrito = $request->IdDistrito;
         $est->IdTipo = $request->IdTipo;
         $est->IdTipoSubsector = $request->IdTipoSubsector;
+        $est->Tipo = $request->Tipo;
     
         $est->save();
         DB::connection('sigh')->commit();

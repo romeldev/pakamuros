@@ -69,7 +69,7 @@ export default {
             clave: "Especialidades",
         },
         {
-            icon: "mdi-store-cog-outline",
+            icon: "img-farmacia",
             title: "Establecimientos",
             to: { name: "general.establecimientos" },
             clave: "Especialidades", //???
