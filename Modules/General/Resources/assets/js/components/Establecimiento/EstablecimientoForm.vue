@@ -218,6 +218,25 @@
               </v-select>
             </v-col>
           </v-row> 
+
+          <v-row>
+            <v-col class="d-flex" cols="12" md="12">
+              <v-select
+                :loading="loadingMeta"
+                :items="['MINSA', 'OTROS']"
+                 v-model="form.Tipo"
+                hide-details="auto"
+                :error="form.errors.has('Tipo')"
+                :error-messages="form.errors.get('Tipo')"
+                label="Tipo"
+                dense
+                outlined
+              >
+              </v-select>
+            </v-col>
+          </v-row> 
+
+       
         
         </v-card-text>
         <v-card-actions>
@@ -285,7 +304,8 @@
           CodigoRed: null,
           CodigoMicrorred: null,
           Telefono: null,
-          Horario: null
+          Horario: null,
+          Tipo: null
         }),
         meta: {
           //TipoSubsector: [],
@@ -421,6 +441,7 @@
               })
             });
           }
+
           if (data.tipoSubsectorOptions.length > 0) {
             data.tipoSubsectorOptions.forEach(element => {
               this.meta.tipoSubsectorOptions.push({
@@ -429,6 +450,7 @@
               })
             });
           }
+          
           if (data.departamentos.length > 0) {
             data.departamentos.forEach(element => {
               this.meta.departamentos.push({
