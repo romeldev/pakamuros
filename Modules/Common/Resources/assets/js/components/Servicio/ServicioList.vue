@@ -26,6 +26,16 @@
                     <v-autocomplete label="TipoServicio" :items="meta.tipoServicioOptions" v-model="form.IdTipoServicio"
                         hide-details dense outlined clearable @change="getData()"></v-autocomplete>
                 </v-col>
+                <v-col class="flex" md="3">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Nombre"
+                        v-model="form.Nombre"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                
             </v-row>
 
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
@@ -78,6 +88,7 @@ export default {
                 IdServicioCatalogo:null,
                 IdTipoServicio: null,
                 IdDepartamento:null,
+                Nombre:null,
                 BuscarPor: "NombreServicio",
                 BuscarTexto: null,
             }),

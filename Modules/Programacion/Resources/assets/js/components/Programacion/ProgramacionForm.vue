@@ -224,7 +224,8 @@ export default {
             case 22: this.form.IdTipoServicio = 3; break;
           }
 
-          try {
+          try {         
+            
             this.saving = true;
             this.form.clear();
             const method =
@@ -414,10 +415,12 @@ export default {
     AsignaTiempoPromedio() {
       // const consultorioSeleccionado = this.servicios.find((consultorio) => consultorio.IdServicio == this.form.IdServicio);
       const consultorioSeleccionado = this.meta.consultorioOptions.find((consultorio) => consultorio.value == this.form.IdServicio);
-      if (consultorioSeleccionado) {
+      if (consultorioSeleccionado) {       
         this.form.TiempoPromedioAtencion = consultorioSeleccionado.TiempoPromedioAtencion;
+        this.form.IdTipoServicio=consultorioSeleccionado.IdTipoServicio;
       } else {
         this.form.TiempoPromedioAtencion = null;
+        this.form.IdTipoServicio=consultorioSeleccionado.IdTipoServicio;
       }
     },
 
