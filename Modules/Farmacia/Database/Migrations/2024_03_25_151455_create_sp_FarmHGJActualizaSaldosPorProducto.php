@@ -24,7 +24,7 @@ class CreateSpFarmHGJActualizaSaldosPorProducto extends Migration
         @Cantidad int,
         @Precio money,
         @IdTipoSalidaBienInsumo int,
-        @RegistroSanitario varchar(50),
+        @RegistroSanitario varchar(50)
         )
         AS
 

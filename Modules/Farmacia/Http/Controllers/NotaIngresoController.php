@@ -56,8 +56,8 @@ class NotaIngresoController extends Controller
                 ->whereDate('FechaVencimiento', $saldo->FechaVencimiento->format('Y-m-d'))
                 ->where('IdTipoSalidaBienInsumo', $saldo->IdTipoSalidaBienInsumo)
                 ->first();
-                dd($reg->toArray(), $saldo->toArray());
-            if ($reg) {
+                // dd($reg->toArray(), $saldo->toArray());
+            if (empty($reg)) {
                 $saldo->RegistroSanitario = $reg->RegistroSanitario;
                 $saldo->save();
             } else{
