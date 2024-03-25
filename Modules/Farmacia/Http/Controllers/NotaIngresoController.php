@@ -48,13 +48,15 @@ class NotaIngresoController extends Controller
 
     public function fix()
     {
-        $all = \Modules\Farmacia\Models\SaldoDetallado::all();
+        $all = \Modules\Farmacia\Models\SaldoDetallado::whereNull('RegistroSanitario')->limit(100)->get();
+        // dd($all->toArray());
         foreach ($all as $saldo) {
             $reg = \Modules\Farmacia\Models\RegistroSanitarioView::where('IdProducto', $saldo->idProducto)
                 ->whereLote($saldo->Lote)
                 ->whereDate('FechaVencimiento', $saldo->FechaVencimiento->format('Y-m-d'))
                 ->where('IdTipoSalidaBienInsumo', $saldo->IdTipoSalidaBienInsumo)
                 ->first();
+                dd($reg->toArray(), $saldo->toArray());
             if ($reg) {
                 $saldo->RegistroSanitario = $reg->RegistroSanitario;
                 $saldo->save();

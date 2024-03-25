@@ -59,6 +59,23 @@ class Saldo extends ModelSIGH
         return DB::connection("sigh")->statement("EXEC FarmActualizaSaldosPorProducto ?,?,?,?,?,?,?,?", $upd_data);
     }
 
+    public static function HGJActualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento, int $cantidad, $precio, int $idTipoSalidaBienInsumo, $registroSanitario)
+    {
+        $params = [
+            $entradaSalida,
+            $idAlmacen,
+            $idProducto,
+            $lote,
+            $fechaVencimiento,
+            $cantidad,
+            $precio,
+            $idTipoSalidaBienInsumo,
+            $registroSanitario
+        ];
+
+        return DB::connection("sigh")->statement("EXEC FarmHGJActualizaSaldosPorProducto ?,?,?,?,?,?,?,?,?", $params);
+    }
+
     public static function actualizaSaldosMensual($entradaSalida, $idAlmacen, $idProducto, int $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio, int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
