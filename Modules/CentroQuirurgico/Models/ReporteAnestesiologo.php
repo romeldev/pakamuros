@@ -51,4 +51,67 @@ class ReporteAnestesiologo extends ReporteAc
 
         return $this;
     }
+
+    public function calcReport($IdProgramacion)
+    {
+        
+        $programacion = Programacion::find($IdProgramacion);
+
+
+        $diagnosticos = collect([]);
+
+        foreach($programacion->programacionDiagnosticos as $item) {
+            $diagnosticos->push(new ReporteAcDiagnostico([
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Contexto' => 'pre-sop',
+            ]));
+            $diagnosticos->push(new ReporteAcDiagnostico([
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Contexto' => 'pos-sop',
+            ]));
+        }
+
+        $cirugias = collect([]);
+
+        foreach($programacion->programacionDiagnosticos as $item) {
+            $cirugias->push(new ReporteAcCirugia([
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Contexto' => 'pre-sop',
+            ]));
+            $cirugias->push(new ReporteAcCirugia([
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Contexto' => 'pos-sop',
+            ]));
+        }
+
+        dd($diagnosticos->toArray());
+
+        $programacion->programacionDiagnosticos->map(function($item) use ($diagnosti) {
+            return new ReporteAcDiagnostico([
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Contexto' => 'presop',
+            ]);
+        });
+
+        $cirugiasPropuestas = $programacion->programacionProcedimientos->map(function($item) {
+            return new ReporteAcCirugia([
+                'IdProducto' => $item->IdProducto,
+                'IdDiagnostico' => $item->IdDiagnostico,
+                'Tipo' => $item->Tipo,
+                'Contexto' => 'propuesta',
+            ]);
+        });
+
+        $this->IdTipoAnestesiaAplicada = $programacion->IdTipoAnestesia;
+
+        $this->setRelation('ReporteDiagnosticos', $diagnosticosPreSop);
+        $this->setRelation('ReporteCirugias', $diagnosticosPreSop);
+
+
+
+        dd($this->toArray());
+
+
+        dd('calc', $programacion->toArray());
+    }
 }

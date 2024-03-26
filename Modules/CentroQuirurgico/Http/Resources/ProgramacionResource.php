@@ -16,8 +16,21 @@ class ProgramacionResource extends JsonResource
     {
         return [
             'IdProgramacion' => $this->IdProgramacion,
+            'IdAtencion' => $this->Atencion->IdAtencion,
             'IdCuenta' => $this->Atencion->IdCuenta,
-
+            'Sala' => $this->Sala->Nombre,
+            'Paciente' => $this->Atencion->Paciente->ApellidosNombres,
+            'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
+            'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
+            'Edad' => $this->Atencion->EdadText,
+            'Diagnosticos' => $this->Diagnosticos->pluck('Descripcion')->implode(', '),
+            'Procedimientos' => $this->Procedimientos->pluck('Nombre')->implode(', '),
+            'Especialidad' => $this->Especialidad->Descripcion,
+            'TipoAnestesia' => $this->TipoAnestesia->Descripcion,
+            'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
+            'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
+            'Observaciones' => $this->Observaciones,
+            'TiempoHoras' => $this->TiempoText,
         ];
     }
 }

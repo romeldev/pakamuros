@@ -26,6 +26,7 @@ export default new Vuetify({
                 emergencia: '#C05461',
                 hospitalizacion: '#20A187',
                 enfermeria: '#F5A8C4',
+                cqx: '#2CBDB7',
             },
             options: {
                 customProperties: true,

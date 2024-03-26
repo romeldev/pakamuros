@@ -96,4 +96,11 @@ class ReporteAnestesiologoController extends Controller
         // $pdf->setOption('header-html', view('common::reports.partials.header')->render());
         // return $pdf->inline();
     }
+
+
+    public function calcReport(Request $request)
+    {
+        $reporteAnestesiologo = (new ReporteAnestesiologo())->calcReport($request->IdProgramacion);
+        return $reporteAnestesiologo;
+    }
 }

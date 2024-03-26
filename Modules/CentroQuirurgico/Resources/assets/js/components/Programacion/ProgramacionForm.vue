@@ -34,6 +34,7 @@
                     <v-col cols="12" md="6">
                         <CuentaHosp
                             :form="form"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('Atencion.IdAtencion')"
@@ -45,6 +46,7 @@
                     <v-col cols="12" sm="6">
                         <SolicitudSop
                             :form="form"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('SolicitudSop.IdSolicitudSop')"
@@ -57,6 +59,7 @@
                         <Diagnosticos
                             :form="form"
                             formKey="Diagnosticos"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('Diagnosticos')"
@@ -69,6 +72,7 @@
                         <Procedimientos
                             :form="form"
                             formKey="Procedimientos"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('Procedimientos')"
@@ -81,6 +85,7 @@
                         <Cirujanos
                             :form="form"
                             formKey="Cirujanos"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('Cirujanos')"
@@ -93,6 +98,7 @@
                         <Anestesiologos
                             :form="form"
                             formKey="Anestesiologos"
+                            :readonly="readonly"
                         />
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('Anestesiologos')"
@@ -109,6 +115,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdEspecialidad')"
                             :error-messages="form.errors.get('IdEspecialidad')"
+                            :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
                     <!-- IdTipoAnestesia -->
@@ -120,6 +127,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdTipoAnestesia')"
                             :error-messages="form.errors.get('IdTipoAnestesia')"
+                            :readonly="readonly"
                         ></v-select>
                     </v-col>
                     <!-- IdSala -->
@@ -131,6 +139,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdSala')"
                             :error-messages="form.errors.get('IdSala')"
+                            :readonly="readonly"
                         ></v-select>
                     </v-col>
                     <!-- TiempoHoras -->
@@ -142,6 +151,7 @@
                             :error="form.errors.has('TiempoHoras')"
                             :error-messages="form.errors.get('TiempoHoras')"
                             placeholder="00:00"
+                            :readonly="readonly"
                         ></v-text-field>
                     </v-col>
                     <!-- TiempoMinutos -->
@@ -163,6 +173,7 @@
                             hide-details="auto"
                             :error="form.errors.has('Observaciones')"
                             :error-messages="form.errors.get('Observaciones')"
+                            :readonly="readonly"
                         ></v-textarea>
                     </v-col>
                 </v-row>
@@ -216,7 +227,7 @@ export default {
     },
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-calendar-account-outline',
             title: 'CQX - PROGRAMACIÓN',
             apiResource: '/cqx/programaciones',
             dialog: false,
@@ -236,9 +247,10 @@ export default {
                 Cirujanos: [],
                 Anestesiologos: [],
 
-                Observaciones: null,
+                IdSala: null,
                 TiempoHoras: null,
                 TiempoMinutos: null,
+                Observaciones: null,
 
 
                 // CuentaHosp de hospitalizacion
@@ -304,8 +316,11 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(this.action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item))
-                this.form.fill(itemTmp)
+                const programacion = await this.getProgramacion(item.IdProgramacion)
+                if(programacion) {
+                    programacion.FechaProg = this.$moment(programacion.FechaProg).format('YYYY-MM-DD')
+                    this.form.fill(programacion)
+                }
             }else {
                 this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
             }
@@ -315,6 +330,20 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+        },
+
+        async getProgramacion(id) {
+            try {
+                this.loading = true
+                const {data} = await this.form.get(`${this.apiResource}/${id}`)
+                return data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos de la programación')
+                return null
+            } finally {
+                this.loading = false
+            }
         },
 
         async getMeta() {
@@ -342,34 +371,24 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEspecialidad}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdProgramacion}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Especialidad registrada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$toast('success', 'Programación registrada!')
+                    this.$emit('submited', { action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Especialidad actualizada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$toast('success', 'Programación actualizada!')
+                    this.$emit('submited', { action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Especialidad eliminada!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                    this.$toast('info', 'Programación eliminada!')
+                    this.$emit('submited', { action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
-            }
-        },
-
-        hasErrors(tab) {
-            if(tab=='paciente') {
-                const errors = this.form.errors
-                let props = Object.keys(this.form.Paciente).map( prop => `Paciente.${prop}`)
-                props.push('Paciente')
-                const hasAnyError = props.some( prop => errors.has(prop) )
-                return hasAnyError
             }
         },
     }

@@ -13,6 +13,7 @@ use Modules\CentroQuirurgico\Http\Requests\ProgramacionRequest;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarCuentasResource;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionBuscarSolicitudSopResource;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
+use Modules\CentroQuirurgico\Http\Resources\ProgramacionShowResource;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\Maestro\Models\TipoServicio;
@@ -22,6 +23,18 @@ class ProgramacionController extends Controller
     public function index(Request $request)
     {
         $data = Programacion::query()
+            ->with([
+                'Atencion.Paciente',
+                'Sala',
+                'Especialidad',
+                'TipoAnestesia',
+                'Diagnosticos',
+                'Procedimientos',
+                'Cirujanos',
+                'Anestesiologos',
+            ])
+            ->orderBy('IdSala')
+            ->orderBy('IdProgramacion')
             ->paginate($request->itemsPerPage?? 10);
 
         return ProgramacionResource::collection($data);
@@ -64,7 +77,7 @@ class ProgramacionController extends Controller
 
     public function show(Programacion $programacion)
     {
-        return new ProgramacionResource($programacion);
+        return new ProgramacionShowResource($programacion);
     }
 
     public function destroy(Programacion $programacion)
@@ -130,6 +143,27 @@ class ProgramacionController extends Controller
             ->when($request->Fecha, function ($query, $value) {
                 return $query->whereDate('fecha_estimada_qx', '>=', $value)
                     ->whereDate('fecha_estimada_qx', '<=', $value);
+            })
+            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster', function($q){
+                    $q->where('IdCuentaAtencion', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function($q){
+                    $q->where('NroDocumento', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function($q){
+                    $q->where('NroHistoriaClinica', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('AtencionMaster.Paciente', function($q){
+                    $search = str_replace(" ", "", request()->BuscarTexto);
+                    $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
+                });
             })
             ->orderBy('fecha_estimada_qx')
             ->with([

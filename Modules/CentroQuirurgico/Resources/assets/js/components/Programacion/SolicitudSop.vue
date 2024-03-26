@@ -5,7 +5,7 @@
                 {{ title }}
             </span>
 
-            <div v-if="form.Atencion.IdAtencion">
+            <div v-if="form.Atencion.IdAtencion && readonly==false">
                 <v-btn class="ml-3" icon small @click="openBuscarSolicitudSop()" v-if="!form.SolicitudSop.IdSolicitudSop">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
@@ -62,7 +62,10 @@ export default {
 
     methods: {
         openBuscarSolicitudSop(){
-            this.$refs.BuscarSolicitudSop.open({Fecha: this.form.FechaProg})
+            this.$refs.BuscarSolicitudSop.open({
+                Fecha: this.form.FechaProg,
+                NumeroHistoria: this.form.Atencion.NumeroHistoria,
+            })
         },
 
         handleBuscarSolicitudSop(data) {

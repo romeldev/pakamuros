@@ -6,7 +6,7 @@
             </span>
 
             <v-spacer></v-spacer>
-            <div style="width: 300px">
+            <div style="width: 300px"  v-if="!readonly">
                 <v-autocomplete dense outlined rounded
                     :items="medicos"
                     placeholder="Buscar..."

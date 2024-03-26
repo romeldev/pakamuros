@@ -29,7 +29,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
                         }"
-                        :readonly="readonly"
+                        :disabled="readonly"
                     >
                         <option v-for="(dx, key) in diagnosticos"
                             :key="key"
@@ -46,7 +46,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
                         }"
-                        :readonly="readonly"
+                        :disabled="readonly"
                     >
                         <option v-for="(item, key) in tiposDx"
                             :key="key"

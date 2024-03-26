@@ -58,7 +58,7 @@
                 </v-col>
                 <!-- Buscar -->
                 <v-col cols="12" sm="6" md="3">
-                    <v-btn class="info" @click="getData()">
+                    <v-btn class="cqx" @click="getData()">
                         BUSCAR
                     </v-btn>
                 </v-col>
@@ -104,6 +104,10 @@
                             </v-list-item>
                         </v-list>
                     </v-menu>
+
+                    <v-btn @click="goAtencion(item)" icon color="cqx" title="Entrar en la atencion">
+                        <v-icon >mdi-play</v-icon>
+                    </v-btn>
                 </template>
             </v-data-table>
         </v-card-text>
@@ -117,7 +121,7 @@
                     @change="getData()"
                 ></v-select>
             </div>
-            <v-pagination class="mx-auto"
+            <v-pagination class="mx-auto" color="cqx"
                 v-model="page"
                 :length="pageCount"
                 total-visible="7"
@@ -131,16 +135,17 @@
 export default {
     data() {
         return {
-            icon: 'mdi-table',
+            icon: 'mdi-calendar-account-outline',
             title: 'CQX - PROGRAMACIONES',
             apiResource: '/cqx/programaciones',
             loading: false,
 
             headers: [
                 { text: 'ID', value: 'IdProgramacion' },
+                { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Sala', value: 'Sala' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NumeroDocumento' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
                 { text: 'Edad', value: 'Edad' },
                 { text: 'Diagnostico', value: 'Diagnosticos' },
@@ -150,19 +155,28 @@ export default {
                 { text: 'T.Anestesia', value: 'TipoAnestesia' },
                 { text: 'Cirujano', value: 'Cirujanos' },
                 { text: 'Anestesiologo', value: 'Anestesiologos' },
-                { text: 'Observación', value: 'Observacion' },
-                { text: 'Tiempo', value: 'Tiempo' },
+                { text: 'Observación', value: 'Observaciones' },
+                { text: 'Tiempo', value: 'TiempoHoras' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
             ],
 
             form: new Form({
-                Fecha: null,
+                Fecha: this.$moment().format('YYYY-MM-DD'),
+                BuscarPor: null,
+                BuscarTexto: null,
             }),
 
             items: [],
             itemsPerPage: 50,
             pageCount: 0,
             page: 1,
+
+            filtros: [
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'Apellidos', value: 'ApellidosNombres' },
+            ],
         }
     },
     mounted() {
@@ -170,6 +184,10 @@ export default {
     },
 
     methods: {
+        goAtencion(item ){
+            this.$router.push({name: 'cqx.atencion.index', params: {id: item.IdAtencion}})
+        },
+
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
@@ -194,14 +212,11 @@ export default {
         },
 
         updateItem({action, item}){
-            if(action=='create'){
-                this.items.unshift(item)
-            } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
-                this.items.splice(foundIndex, 1)
-            } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdEspecialidad == item.IdEspecialidad)
+            if(action=='edit'){
+                const foundIndex = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion)
                 this.items.splice(foundIndex, 1, item)
+            }else {
+                this.getData()
             }
         },
 

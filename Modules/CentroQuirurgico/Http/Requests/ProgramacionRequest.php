@@ -2,7 +2,9 @@
 
 namespace Modules\CentroQuirurgico\Http\Requests;
 
+use App\Models\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\CentroQuirurgico\Models\SOPSolicitud;
 
 class ProgramacionRequest extends FormRequest
 {
@@ -50,5 +52,28 @@ class ProgramacionRequest extends FormRequest
         ];
         
         return $rules;
+    }
+
+    public function withValidator($validator)
+    {
+        if( !$validator->fails() ) {
+            $validator->after(function ($validator) {
+                $this->validarPaciente();
+                
+            });
+        }
+    }
+
+    public function validarPaciente()
+    {
+        $atencion = Atencion::find($this->Atencion['IdAtencion']);
+        $solicitudSop = SOPSolicitud::find($this->SolicitudSop['IdSolicitudSop']);
+
+        if($atencion->IdPaciente !== $solicitudSop->paciente_id){
+            $message = "El paciente de la solicitud no coincide con el paciente de la atención.";
+            $this->validator->errors()->add('SolicitudSop.IdSolicitudSop', $message);
+        }
+
+        return true;
     }
 }

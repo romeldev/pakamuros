@@ -12,6 +12,7 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\CentroQuirurgico\Http\Controllers\AtencionController;
 use Modules\CentroQuirurgico\Http\Controllers\ProgramacionController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteAnestesiologoController;
 
@@ -40,6 +41,7 @@ Route::prefix('cqx')->group(function () {
         'reportes-anestesiologicos' => 'reporteAnestesiologo'
     ]);
 
+    Route::get('reportes-anestesiologicos/calc/report', [ ReporteAnestesiologoController::class, 'calcReport' ]);
     Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ ReporteAnestesiologoController::class, 'report' ]);
 
 
@@ -50,5 +52,7 @@ Route::prefix('cqx')->group(function () {
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
         'programaciones' => 'programacion'
     ]);
+
+    Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
 
 });

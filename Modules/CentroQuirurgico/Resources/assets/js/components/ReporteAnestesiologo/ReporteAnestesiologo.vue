@@ -465,6 +465,8 @@ export default {
                 Cirugias: [],
                 Paciente: {},
             }),
+
+            calculating: false,
         }
     },
 
@@ -555,7 +557,9 @@ export default {
                     this.form.fill(reporteAcTmp)
                 }
             }else {
-                await this.getSolicitudSop(item.IdSolicitudSop)
+                // await this.getSolicitudSop(item.IdSolicitudSop)
+                // this.form.IdSolicitudSop = this.solicitudSop.IdSolicitudSop
+                await this.calReport(item.IdProgramacion)
                 this.form.IdSolicitudSop = this.solicitudSop.IdSolicitudSop
             }
         },
@@ -564,6 +568,20 @@ export default {
             this.form.clear()
             this.form.reset()
             this.dialog = false
+        },
+
+        async calReport(IdProgramacion) {
+            try {
+                this.calculating = true
+                const params = {
+                    IdProgramacion: IdProgramacion
+                }
+                const {data} = await this.form.get(`${this.apiResource}/calc/report`, {params})
+            } catch (error) {
+                this.$toast('error', 'Error al calcular los datos del reporte')
+            } finally {
+                this.calculating = false
+            }
         },
 
         async getSolicitudSop(IdSolicitudSop) {

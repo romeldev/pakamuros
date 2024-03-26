@@ -15,11 +15,14 @@ class ReporteAcCirugia extends ModelBase
     protected $fillable = [
         'IdReporteAc',
         'IdProducto',
+        'IdDiagnostico',
+        'Tipo',
         'Contexto',
     ];
 
     protected $casts = [
         'IdReporteAc' => 'integer',
+        'IdDiagnostico' => 'integer',
         'IdProducto' => 'integer',
     ];
 

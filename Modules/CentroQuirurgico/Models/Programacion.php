@@ -5,10 +5,11 @@ namespace Modules\CentroQuirurgico\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\VEmpleado;
+use Modules\Common\Models\CatalogoEspecialidad;
 
 class Programacion extends ModelBase
 {
-    protected $table = 'cqx_programaciones';
+    protected $table = 'SISJAEN.dbo.cqx_programaciones';
 
     public $primaryKey = 'IdProgramacion';
 
@@ -38,9 +39,50 @@ class Programacion extends ModelBase
         'IdSala' => 'integer',
     ];
 
+    public function getTiempoTextAttribute()
+    {
+        $parts = explode(':', $this->TiempoHoras);
+
+        $horas = (int) $parts[0]?? '00';
+
+        $minutos = (int) $parts[1]?? '00';
+
+        $value = "";
+
+        if($horas > 0) {
+            $value .= $horas . "H";
+        }
+
+        if($minutos > 0) {
+            $value .= $minutos . "M";
+        }
+
+        return $value;
+    }
+
+    public function solicitudSop()
+    {
+        return $this->belongsTo(SOPSolicitud::class, 'IdSolicitudSop', 'id')->withDefault();
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function sala()
+    {
+        return $this->belongsTo(Sala::class, 'IdSala', 'IdSala')->withDefault();
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(CatalogoEspecialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
+    }
+
+    public function tipoAnestesia()
+    {
+        return $this->belongsTo(TipoAnestesia::class, 'IdTipoAnestesia', 'IdTipoAnestesia')->withDefault();
     }
 
     public function programacionDiagnosticos()
@@ -73,6 +115,25 @@ class Programacion extends ModelBase
         return $this->belongsToMany(VEmpleado::class, ProgramacionProfesional::class, 'IdProgramacion', 'IdEmpleado', 'IdProgramacion', 'IdEmpleado');
     }
 
+    public function cirujanos()
+    {
+        return $this->profesionales()->where('Tipo', ProgramacionProfesional::TIPO_CIRUJANO);
+    }
+
+    public function anestesiologos()
+    {
+        return $this->profesionales()->where('Tipo', ProgramacionProfesional::TIPO_ANESTESIOLOGO);
+    }
+
+    public function deleteData()
+    {
+        $this->programacionDiagnosticos()->delete();
+        $this->programacionProcedimientos()->delete();
+        $this->programacionProfesionales()->delete();
+        $this->delete();
+        return true;
+    }
+
     public function saveData($request)
     {
         $this->IdAtencion = $request->Atencion['IdAtencion'];
@@ -88,8 +149,6 @@ class Programacion extends ModelBase
 
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveProcedimientos($request->Procedimientos);
-        // $this->saveProfesionales($request->Cirujanos, ProgramacionProfesional::TIPO_CIRUJANO);
-        // $this->saveProfesionales($request->Anestesiologos, ProgramacionProfesional::TIPO_ANESTESIOLOGO);
         $this->saveCirujanosAnestesiologos($request->Cirujanos, $request->Anestesiologos);
 
         // $this->load([
@@ -97,9 +156,7 @@ class Programacion extends ModelBase
         //     'ProgramacionProcedimientos.Procedimiento',
         //     'programacionProfesionales.Profesional',
         // ]);
-
         // dd($this->toArray());
-
         return $this;
     }
 

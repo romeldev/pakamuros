@@ -29,6 +29,7 @@ class ProgramacionShowResource extends JsonResource
             'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
                 return [
                     'IdDiagnostico' => $item->IdDiagnostico,
+                    'Codigo' => $item->Diagnostico->Codigo,
                     'Descripcion' => $item->Diagnostico->Descripcion,
                 ];
             }),
@@ -36,6 +37,7 @@ class ProgramacionShowResource extends JsonResource
             'Procedimientos' => $this->ProgramacionProcedimientos->map(function($item) {
                 return [
                     'IdProducto' => $item->IdProducto,
+                    'Codigo' => $item->Procedimiento->Codigo,
                     'Nombre' => $item->Procedimiento->Nombre,
                     'IdDiagnostico' => $item->IdDiagnostico,
                     'Tipo' => $item->Tipo,
@@ -45,16 +47,40 @@ class ProgramacionShowResource extends JsonResource
             'Cirujanos' => $this->ProgramacionProfesionales->where('Tipo', 'cirujano')->map(function($item) {
                 return [
                     'IdEmpleado' => $item->IdEmpleado,
-                    'Nombre' => $item->Profesional->ApellidosNombres,
+                    'ApellidosNombres' => $item->Profesional->ApellidosNombres,
                 ];
-            }),
+            })->toArray(),
 
             'Anestesiologos' => $this->ProgramacionProfesionales->where('Tipo', 'anestesiologo')->map(function($item) {
                 return [
                     'IdEmpleado' => $item->IdEmpleado,
-                    'Nombre' => $item->Profesional->ApellidosNombres,
+                    'ApellidosNombres' => $item->Profesional->ApellidosNombres,
                 ];
-            }),
+            })->toArray(),
+
+            'Atencion' => [
+                'IdAtencion' => $this->Atencion->IdAtencion,
+                'IdCuenta' => $this->Atencion->IdCuenta,
+                'ApellidosNombres' => $this->Atencion->Paciente->ApellidosNombres,
+                'Edad' => $this->Atencion->EdadText,
+                'Sexo' => $this->Atencion->Paciente->Sexo->Descripcion,
+                'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
+                'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
+            ],
+
+            'SolicitudSop' => [
+                'IdSolicitudSop' => $this->SolicitudSop->id,
+                'IdPaciente' => $this->SolicitudSop->paciente_id,
+                'Paciente' => $this->SolicitudSop->paciente->Fullname,
+                'ServicioOrigen' => $this->SolicitudSop->Servicio->Nombre,
+                'IdCirujano' => $this->SolicitudSop->Especialista->IdEmpleado,
+                'Cirujano' => $this->SolicitudSop->Especialista->ApellidosNombres,
+            ],
+
+            'Especialidad' => $this->Especialidad->Descripcion,
+            'TipoAnestesia' => $this->TipoAnestesia->Descripcion,
+            'Sala' => $this->Sala->Nombre,
+            'Tiempo' => $this->TiempoText,
         ];
     }
 }
