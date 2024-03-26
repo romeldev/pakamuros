@@ -39,7 +39,6 @@ class KardexController extends Controller
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
         $codigo = isset($request['codigo']) ? explode(",", $request['codigo']) : null;
-        $almacenId = $request['almacenId'];
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
               farmMovimientoDetalle.*
@@ -120,9 +119,9 @@ class KardexController extends Controller
         isset($request['codigo']) && $query->whereIn('INS.Codigo', $codigo);
         isset($request['empleadosId']) && $query = $query->whereIn('IdEmpleadoArchivo', json_decode($request['empleadosId']));
         isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
-        isset($almacenId) &&  $query->where(function ($q) use ($almacenId) {
-            $q->where('FM.idAlmacenDestino', $almacenId);
-            $q->orWhere('FM.idAlmacenOrigen', $almacenId);
+        isset($request['almacenId']) &&  $query->where(function ($q) use ($request) {
+            $q->where('FM.idAlmacenDestino', $request['almacenId']);
+            $q->orWhere('FM.idAlmacenOrigen', $request['almacenId']);
         });
 
         return $query;
