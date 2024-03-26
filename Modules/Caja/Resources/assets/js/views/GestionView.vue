@@ -196,7 +196,7 @@ export default {
             { text: "Caja", value: "caja_text" },
             { text: "Cajero", value: "cajero_text" },
             { text: "Forma Pago", value: "formaPago_text" },
-            { text: "Paciente", value: "paciente_text" },
+            // { text: "Paciente", value: "paciente_text" },
             { text: "N° Archivo", value: "NroHistoriaClinica" },
             { text: "N° Cuenta", value: "IdCuentaAtencion" },
             { text: "Fecha Emisión", value: "FechaCobranza" },
