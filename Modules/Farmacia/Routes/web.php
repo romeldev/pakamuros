@@ -79,4 +79,6 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
+    Route::get('kardex', 'KardexController@index');
+    Route::get('kardex/export/{format}', 'KardexController@export');
 });

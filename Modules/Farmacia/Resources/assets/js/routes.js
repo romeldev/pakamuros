@@ -81,7 +81,7 @@ export default [
             {
                 path: "kardex",
                 name: "farmacia.reporte.kardex",
-                component: require('@moduleFarm/components/kardex/KardexView').default,
+                component: require('@moduleFarm/views/KardexView').default,
             },
         ],
     },

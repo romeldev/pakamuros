@@ -74,5 +74,12 @@ export default {
             clave: "id_saldos",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Kardex",
+            to: { name: "farmacia.reporte.kardex" },
+            clave: "id_kardex",
+            color: "error",
+        },
     ],
 };

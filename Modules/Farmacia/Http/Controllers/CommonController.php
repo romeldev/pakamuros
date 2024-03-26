@@ -359,4 +359,13 @@ class CommonController extends Controller
         ];
         return response()->json($meta);
     }
+
+    public function getListKardex()
+    {
+        $meta['almacenes'] = FarmAlmacen::where('idEstado', 1)->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
 }
