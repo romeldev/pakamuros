@@ -78,6 +78,11 @@ export default [
                 name: "farmacia.reporte.saldos.detallado",
                 component: require('@moduleFarm/components/reports/ReporteSaldoDetallado').default,
             },
+            {
+                path: "kardex",
+                name: "farmacia.reporte.kardex",
+                component: require('@moduleFarm/components/kardex/KardexView').default,
+            },
         ],
     },
 
