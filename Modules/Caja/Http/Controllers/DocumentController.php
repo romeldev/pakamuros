@@ -134,7 +134,7 @@ class DocumentController extends Controller
                 $ordenFarm->idEstadoFacturacion = 4;
                 $ordenFarm->save();
 
-                $this->storeDetailsFarm($detalles, $numDoc,  $currentDateAlter);
+                $this->storeDetailsFarm($detalles, $numDoc,  $currentDateAlter, $farMov->DocumentoNumero);
                 $factControl->save();
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
@@ -232,7 +232,7 @@ class DocumentController extends Controller
         return response()->json($comprobante);
     }
 
-    private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter)
+    private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter, $documentoNumero = null)
     {
         $itemNumber = 1;
         foreach ($detalles as $detalle) {
@@ -255,6 +255,7 @@ class DocumentController extends Controller
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
                 $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
+                $farmMovDet->DocumentoNumero = $documentoNumero;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
                     //FarmActualizaSaldosPorProducto
