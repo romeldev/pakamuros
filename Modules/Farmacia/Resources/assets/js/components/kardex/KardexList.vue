@@ -80,7 +80,7 @@ import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        apiUrl: "/farmacia/kardex",
+        apiUrl: "/farmacia/reportes/kardex",
         title: "FARMACIA-KARDEX",
         icon: "mdi-swap-vertical",
         permissions: "NS",

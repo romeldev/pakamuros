@@ -48,6 +48,13 @@ Route::group(['prefix' => 'farmacia'], function () {
             Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
+
+        //KARDEX
+        Route::get('kardex', 'KardexController@index');
+        Route::get('kardex/export/{format}', 'KardexController@export');
+        //DEVOLUCION-PACIENTES
+        Route::get('devolucion-paciente', 'DevolucionPacienteController@index');
+        Route::get('devolucion-paciente/export/{format}', 'DevolucionPacienteController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
@@ -79,6 +86,4 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
-    Route::get('kardex', 'KardexController@index');
-    Route::get('kardex/export/{format}', 'KardexController@export');
 });

@@ -81,5 +81,12 @@ export default {
             clave: "id_kardex",
             color: "error",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Devoluciones Paciente",
+            to: { name: "farmacia.reporte.devoluciones.paciente" },
+            clave: "id_saldos",
+            color: "error",
+        },
     ],
 };

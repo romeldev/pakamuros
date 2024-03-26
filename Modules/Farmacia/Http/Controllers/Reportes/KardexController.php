@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Farmacia\Http\Controllers;
+namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
 use App\Exports\CommonExport;
