@@ -1,0 +1,162 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Models;
+
+use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\VEmpleado;
+
+class Programacion extends ModelBase
+{
+    protected $table = 'cqx_programaciones';
+
+    public $primaryKey = 'IdProgramacion';
+
+    public $timestamps = false;
+
+    protected $fillable = [
+        'IdProgramacion',
+        'IdAtencion',
+        'IdSolicitudSop',
+        'FechaProg',
+        'FechaRegistro',
+        'IdEspecialidad',
+        'IdTipoAnestesia',
+        'IdSala',
+        'TiempoHoras',
+        'Observaciones',
+    ];
+
+    protected $casts = [
+        'IdProgramacion' => 'integer',
+        'IdAtencion' => 'integer',
+        'IdSolicitudSop' => 'integer',
+        'FechaProg' => 'date',
+        'FechaRegistro' => 'datetime',
+        'IdEspecialidad' => 'integer',
+        'IdTipoAnestesia' => 'integer',
+        'IdSala' => 'integer',
+    ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function programacionDiagnosticos()
+    {
+        return $this->hasMany(ProgramacionDiagnostico::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function programacionProcedimientos()
+    {
+        return $this->hasMany(ProgramacionProcedimiento::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function programacionProfesionales()
+    {
+        return $this->hasMany(ProgramacionProfesional::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function diagnosticos()
+    {
+        return $this->belongsToMany(CatalogoDiagnostico::class, ProgramacionDiagnostico::class, 'IdProgramacion', 'IdDiagnostico', 'IdProgramacion', 'IdDiagnostico');
+    }
+
+    public function procedimientos()
+    {
+        return $this->belongsToMany(CatalogoServicio::class, ProgramacionProcedimiento::class, 'IdProgramacion', 'IdProducto', 'IdProgramacion', 'IdProducto');
+    }
+
+    public function profesionales()
+    {
+        return $this->belongsToMany(VEmpleado::class, ProgramacionProfesional::class, 'IdProgramacion', 'IdEmpleado', 'IdProgramacion', 'IdEmpleado');
+    }
+
+    public function saveData($request)
+    {
+        $this->IdAtencion = $request->Atencion['IdAtencion'];
+        $this->IdSolicitudSop = $request->SolicitudSop['IdSolicitudSop'];
+        $this->FechaProg = $request->FechaProg;
+        $this->FechaRegistro = now();
+        $this->IdEspecialidad = $request->IdEspecialidad;
+        $this->IdTipoAnestesia = $request->IdTipoAnestesia;
+        $this->IdSala = $request->IdSala;
+        $this->TiempoHoras = $request->TiempoHoras;
+        $this->Observaciones = $request->Observaciones;
+        $this->save();
+
+        $this->saveDiagnosticos($request->Diagnosticos);
+        $this->saveProcedimientos($request->Procedimientos);
+        // $this->saveProfesionales($request->Cirujanos, ProgramacionProfesional::TIPO_CIRUJANO);
+        // $this->saveProfesionales($request->Anestesiologos, ProgramacionProfesional::TIPO_ANESTESIOLOGO);
+        $this->saveCirujanosAnestesiologos($request->Cirujanos, $request->Anestesiologos);
+
+        // $this->load([
+        //     'ProgramacionDiagnosticos.Diagnostico',
+        //     'ProgramacionProcedimientos.Procedimiento',
+        //     'programacionProfesionales.Profesional',
+        // ]);
+
+        // dd($this->toArray());
+
+        return $this;
+    }
+
+    public function saveDiagnosticos($data)
+    {
+        $detalles = collect($data)->mapWithKeys(function ($row) {
+            return [
+                $row['IdDiagnostico']
+            ];
+        })->toArray();
+
+        $this->Diagnosticos()->sync($detalles);
+    }
+
+    public function saveProcedimientos($data)
+    {
+        $detalles = collect($data)->mapWithKeys(function ($row) {
+            return [
+                $row['IdProducto'] => [
+                    'IdDiagnostico' => $row['IdDiagnostico'],
+                    'Tipo' => $row['Tipo'],
+                ]
+            ];
+        })->toArray();
+
+        $this->Procedimientos()->sync($detalles);
+    }
+
+    public function saveCirujanosAnestesiologos($dataCirujanos, $dataAnestesiologos)
+    {
+        $data = [];
+
+        foreach ($dataCirujanos as $row) {
+            $data[$row['IdEmpleado']] = [
+                'Tipo' => ProgramacionProfesional::TIPO_CIRUJANO,
+            ];
+        }
+
+        foreach ($dataAnestesiologos as $row) {
+            $data[$row['IdEmpleado']] = [
+                'Tipo' => ProgramacionProfesional::TIPO_ANESTESIOLOGO,
+            ];
+        }
+
+        $this->Profesionales()->sync($data);
+    }
+
+    public function saveProfesionales($data, $tipo)
+    {
+        $detalles = collect($data)->mapWithKeys(function ($row) use($tipo) {
+            return [
+                $row['IdEmpleado'] => [
+                    'Tipo' => $tipo,
+                ]
+            ];
+        })->toArray();
+
+        $this->Profesionales()->sync($detalles);
+    }
+}

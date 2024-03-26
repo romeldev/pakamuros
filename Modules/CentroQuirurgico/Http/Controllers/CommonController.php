@@ -15,6 +15,7 @@ use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DestinoPaciente;
+use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
 use Modules\CentroQuirurgico\Models\TipoAnestesia;
@@ -22,6 +23,9 @@ use Modules\CentroQuirurgico\Models\TipoComplicacion;
 use Modules\CentroQuirurgico\Models\TipoDrenaje;
 use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
 use Modules\CentroQuirurgico\Models\Turno;
+use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\Consultorio;
+use Modules\Maestro\Models\TipoServicio;
 
 class CommonController extends Controller
 {
@@ -146,6 +150,15 @@ class CommonController extends Controller
         $data['tiposRecuentoGasa'] = TipoRecuentoGasa::displaySelect();
         $data['tiposDrenaje'] = TipoDrenaje::displaySelect();
         $data['destinosPaciente'] = DestinoPaciente::displaySelect();
+        $data['consultoriosHosp'] = Consultorio::where('IdTipoServicio', TipoServicio::HOSPITALIZACION)->displaySelect();
+        return response(['data' => $data]);
+    }
+
+    private function getMetaProgramacionForm()
+    {
+        $data['tiposAnestesia'] = TipoAnestesia::displaySelect();
+        $data['especialidades'] = CatalogoEspecialidad::displaySelect();
+        $data['salas'] = Sala::displaySelect();
         return response(['data' => $data]);
     }
 }

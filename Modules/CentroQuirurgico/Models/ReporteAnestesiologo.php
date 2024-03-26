@@ -10,33 +10,44 @@ class ReporteAnestesiologo extends ReporteAc
 
     public function saveData($request)
     {
-        // guardar diagnosticos post sop
-        // guardar cirugias realizaadas
-
         $this->IdSolicitudSop = $request->IdSolicitudSop;
+
+        $this->FechaInicioAnestesia = $request->FechaInicioAnestesia;
+        $this->FechaFinAnestesia = $request->FechaFinAnestesia;
+        $this->FechaInicioCirugia = $request->FechaInicioCirugia;
+        $this->FechaFinCirugia = $request->FechaFinCirugia;
+
         $this->UltimoAnestEnSala = $request->UltimoAnestEnSala;
         $this->IdUltimoAnestesiologo = $request->IdUltimoAnestesiologo;
         $this->IdTipoAnestesiaAplicada = $request->IdTipoAnestesiaAplicada;
+        $this->OtraAnestesiaAplicada = $request->OtraAnestesiaAplicada;
         $this->Grafica = $request->Grafica;
         $this->Balance = $request->Balance;
         $this->IdTipoRecuentoGasa = $request->IdTipoRecuentoGasa;
-        $this->RecuentoGasasObservacion = $request->RecuentoGasasObservacion;
-        $this->NroDrenajeTabular = $request->NroDrenajeTabular;
-        $this->OtrosDrenajes = $request->OtrosDrenajes;
+        $this->RecuentoGasasObservacion = $this->IdTipoRecuentoGasa==2 ? $request->RecuentoGasasObservacion : null;
         $this->Induccion = $request->Induccion;
         $this->Mantenimiento = $request->Mantenimiento;
         $this->RecuperacionPostAnestesica = $request->RecuperacionPostAnestesica;
         $this->CondicionAbandonarSop = $request->CondicionAbandonarSop;
         $this->Indicaciones = $request->Indicaciones;
         $this->IdDestinoPaciente = $request->IdDestinoPaciente;
+        $this->IdServicioDestino = $this->IdDestinoPaciente == 4 ? $request->IdServicioDestino : null;
+        $this->OtroDestinoPaciente = $this->IdDestinoPaciente == 5 ? $request->OtroDestinoPaciente : null;
+
         $this->save();
 
-        $this->saveCirugias('post-sop', $request->CirugiasRealizadas);
+
         $this->saveDiagnosticos('post-sop', $request->DiagnosticosPostSop);
-        $this->saveDrenajes('post-sop', $request->IdDrenajes);
+        $this->saveCirugias('realizada', $request->CirugiasRealizadas);
+        $this->saveDrenajes('anest', $request->Drenajes);
 
-        dd('reporte', $this->toArray());
+        // $this->load([
+        //     'ReporteAcDiagnosticos.Diagnostico',
+        //     'ReporteAcCirugias.Cirugia',
+        //     'ReporteAcDrenajes.Drenaje',
+        // ]);
 
+        // dd('reporteAnestesiologo', $this->toArray());
 
         return $this;
     }

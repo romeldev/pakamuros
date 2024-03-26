@@ -13,7 +13,13 @@ export default {
             icon: "img-programacion",
             title: "Programación SOP",
             to: { name: "CQ.programacionSOP" },
-            clave: "PCMX",
+            clave: "SalaOp",
+        },
+        {
+            icon: "img-programacion",
+            title: "Programaciones",
+            to: { name: "cqx.programaciones" },
+            clave: "SalaOp",
         },
     ],
 };

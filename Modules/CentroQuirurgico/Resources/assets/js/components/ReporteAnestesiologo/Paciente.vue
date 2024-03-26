@@ -1,5 +1,6 @@
 <template>
-    <v-card outlined color="red lighten-5">
+    <!-- <v-card outlined color="red lighten-5" :loading="loading"> -->
+    <v-card outlined  :loading="loading">
         <v-card-subtitle class="py-2">
             <span class="font-weight-bold">
                 {{ paciente.ApellidosNombres || null }}
@@ -28,6 +29,11 @@ export default {
             type: Object,
             defaul: () => {}
         },
+
+        loading: {
+            type: Boolean,
+            default: false
+        }
     }
 
 }

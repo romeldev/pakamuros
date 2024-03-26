@@ -12,6 +12,8 @@
 */
 
 use Illuminate\Support\Facades\Route;
+use Modules\CentroQuirurgico\Http\Controllers\ProgramacionController;
+use Modules\CentroQuirurgico\Http\Controllers\ReporteAnestesiologoController;
 
 Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
@@ -31,8 +33,22 @@ Route::prefix('cqx')->group(function () {
         Route::resource('programacion', SOPProgramacionController::class);
     });
 
-    Route::apiResource('reportes-anestesiologicos', ReporteAnestesiologoController::class)->parameters([
+
+    Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
+
+    Route::apiResource('reportes-anestesiologicos', 'ReporteAnestesiologoController')->parameters([
         'reportes-anestesiologicos' => 'reporteAnestesiologo'
+    ]);
+
+    Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ ReporteAnestesiologoController::class, 'report' ]);
+
+
+    Route::get('/programaciones/buscar/cuentas-hosp', [ ProgramacionController::class, 'buscarCuentasHosp' ]);
+    Route::get('/programaciones/buscar/solicitudes-sop', [ ProgramacionController::class, 'buscarSolicitudesSop' ]);
+
+
+    Route::apiResource('programaciones', 'ProgramacionController')->parameters([
+        'programaciones' => 'programacion'
     ]);
 
 });

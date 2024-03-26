@@ -28,7 +28,7 @@ class ReporteAnestesiologoController extends Controller
         DB::beginTransaction();
         try {
             $reporteAnestesiologo = (new ReporteAnestesiologo())->saveData($request);
-            return new ReporteAnestesiologoResource($reporteAnestesiologo);
+            // return new ReporteAnestesiologoResource($reporteAnestesiologo);
             DB::commit();
             return new ReporteAnestesiologoResource($reporteAnestesiologo);
         } catch (\Exception $e) {
@@ -68,5 +68,32 @@ class ReporteAnestesiologoController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
+    {
+        $reporte = $reporteAnestesiologo;
+
+        $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporte'))->render();
+
+        if($request->format=='html') return $view;
+
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        // $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '0');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        $pdf->loadHTML($view);
+
+        return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+
+        // $pdf = \App::make('snappy.pdf.wrapper');
+        // $pdf->setOption('margin-top', '30mm');
+        // $pdf->setOption('header-html', view('common::reports.partials.header')->render());
+        // return $pdf->inline();
     }
 }

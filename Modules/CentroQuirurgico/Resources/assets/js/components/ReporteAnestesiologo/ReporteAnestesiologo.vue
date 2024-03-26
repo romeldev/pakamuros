@@ -6,7 +6,7 @@
         persistent
         :fullscreen="$vuetify.breakpoint.smAndDown"
     >
-        <v-card outlined>
+        <v-card outlined :loading="loadingReporte">
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
@@ -19,17 +19,17 @@
                 <v-row>
                     <!-- DatosPaciente -->
                     <v-col cols="12">
-                        <Paciente ref="Paciente" :paciente="paciente"/>
+                        <Paciente ref="Paciente" :paciente="solicitudSop.Paciente" :loading="loadingSolicitudSop"/>
                     </v-col>
 
                     <!-- DiagnosticosPreSop -->
                     <v-col cols="12">
                         <Diagnosticos
                             title="DIAGNÓSTICOS PRE SOP"
-                            :form="form"
-                            dxKey="DiagnosticosPreSop"
-                            cirugiasKey="CirugiasPropuestas"
-                            :readonly="false"
+                            :form="solicitudSop"
+                            dxKey="Diagnosticos"
+                            cirugiasKey="Cirugias"
+                            :readonly="true"
                         />
                     </v-col>
 
@@ -37,11 +37,59 @@
                     <v-col cols="12">
                         <Cirugias
                             title="CIRUGIAS PROPUESTAS"
-                            :form="form"
-                            cirugiasKey="CirugiasPropuestas"
-                            dxKey="DiagnosticosPreSop"
-                            :readonly="false"
+                            :form="solicitudSop"
+                            cirugiasKey="Cirugias"
+                            dxKey="Diagnosticos"
+                            :readonly="true"
                         />
+                    </v-col>
+
+                    <!-- FechaInicioAnestesia -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Anestesia - Inicio"
+                            v-model="form.FechaInicioAnestesia"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaInicioAnestesia')"
+                            :error-messages="form.errors.get('FechaInicioAnestesia')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- FechaFinAnestesia -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Anestesia - Fin"
+                            v-model="form.FechaFinAnestesia"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaFinAnestesia')"
+                            :error-messages="form.errors.get('FechaFinAnestesia')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- FechaInicioCirugia -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Cirugía - Inicio"
+                            v-model="form.FechaInicioCirugia"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaInicioCirugia')"
+                            :error-messages="form.errors.get('FechaInicioCirugia')"
+                        ></v-text-field>
+                    </v-col>
+
+                    <!-- FechaFinCirugia -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Cirugía - Fin"
+                            v-model="form.FechaFinCirugia"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaFinCirugia')"
+                            :error-messages="form.errors.get('FechaFinCirugia')"
+                        ></v-text-field>
                     </v-col>
 
                     <!-- DiagnosticosPostSop -->
@@ -111,6 +159,19 @@
                         ></v-select>
                     </v-col>
 
+                    <!-- OtraAnestesiaAplicada -->
+                    <v-col cols="12" sm="6">
+                        <v-textarea dense outlined
+                            rows="1"
+                            :items="meta.tiposAnestesia"
+                            label="Otra anestesia aplicada"
+                            v-model="form.OtraAnestesiaAplicada"
+                            hide-details="auto"
+                            :error="form.errors.has('OtraAnestesiaAplicada')"
+                            :error-messages="form.errors.get('OtraAnestesiaAplicada')"
+                        ></v-textarea>
+                    </v-col>
+
                     <!-- Grafica -->
                     <v-col cols="12" sm="3">
                         <v-btn-toggle dense>
@@ -133,90 +194,54 @@
 
                     <!-- Balance -->
                     <v-col cols="12" sm="3">
-                        <v-btn-toggle dense>
-                            <v-btn>
-                                BALANCE
-                            </v-btn>
-                            <v-btn class="warning">
-                                <v-icon class="white--text" dark>mdi-cloud-upload</v-icon>
-                            </v-btn>
-                        </v-btn-toggle>
-
-                        <div class="red--text text-caption ml-3"
-                            v-if="form.errors.has('Balance')"
-                            v-html="form.errors.get('Balance')"
-                        ></div>
+                        <v-text-field dense outlined
+                            rows="1"
+                            :items="meta.tiposAnestesia"
+                            label="Balance"
+                            v-model="form.Balance"
+                            hide-details="auto"
+                            :error="form.errors.has('Balance')"
+                            :error-messages="form.errors.get('Balance')"
+                        ></v-text-field>
                     </v-col>
 
-                     <!-- IdTipoRecuentoGasa Y RecuentoGasasObservacion-->
+                     <!-- IdTipoRecuentoGasa-->
                      <v-col cols="12" sm="6">
-                        <v-row>
-                            <!-- IdTipoRecuentoGasa -->
-                            <v-col cols="12">
-                                <v-select dense outlined
-                                    :items="meta.tiposRecuentoGasa"
-                                    label="Recuento de Gasas"
-                                    v-model="form.IdTipoRecuentoGasa"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdTipoRecuentoGasa')"
-                                    :error-messages="form.errors.get('IdTipoRecuentoGasa')"
-                                    @change="() => {
-                                        form.RecuentoGasasObservacion = null
-                                    }"
-                                ></v-select>
-                            </v-col>
-                            <!-- RecuentoGasasObservacion -->
-                            <v-col cols="12" v-if="form.IdTipoRecuentoGasa==2">
-                                <v-textarea dense outlined rows="3"
-                                    label="Recuento de Gasas (observación)"
-                                    v-model="form.RecuentoGasasObservacion"
-                                    hide-details="auto"
-                                    :error="form.errors.has('RecuentoGasasObservacion')"
-                                    :error-messages="form.errors.get('RecuentoGasasObservacion')"
-                                ></v-textarea>
-                            </v-col>
-                        </v-row>
+                        <v-select dense outlined
+                            :items="meta.tiposRecuentoGasa"
+                            label="Recuento de Gasas"
+                            v-model="form.IdTipoRecuentoGasa"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoRecuentoGasa')"
+                            :error-messages="form.errors.get('IdTipoRecuentoGasa')"
+                            @change="() => {
+                                form.RecuentoGasasObservacion = null
+                            }"
+                        ></v-select>
+                    </v-col>
+
+                    <!-- RecuentoGasasObservacion -->
+                    <v-col cols="12" v-if="form.IdTipoRecuentoGasa==2">
+                        <v-textarea dense outlined rows="1"
+                            label="Observacion de Recuento de Gasas"
+                            v-model="form.RecuentoGasasObservacion"
+                            hide-details="auto"
+                            :error="form.errors.has('RecuentoGasasObservacion')"
+                            :error-messages="form.errors.get('RecuentoGasasObservacion')"
+                        ></v-textarea>
                     </v-col>
 
                      <!-- Drenajes -->
-                     <v-col cols="12" sm="6">
-                        <v-row>
-                            <!-- IdDrenajes -->
-                            <v-col cols="12">
-                                <v-select dense outlined
-                                    multiple
-                                    :items="meta.tiposDrenaje"
-                                    label="Drenaje"
-                                    v-model="form.IdDrenajes"
-                                    hide-details="auto"
-                                    :error="form.errors.has('IdDrenajes')"
-                                    :error-messages="form.errors.get('IdDrenajes')"
-                                ></v-select>
-                            </v-col>
-
-                            <!-- NroDrenajeTabular -->
-                            <v-col cols="12" v-if="form.IdDrenajes.includes(1)">
-                                <v-text-field dense outlined
-                                    label="N° Drenaje Tabular"
-                                    v-model="form.NroDrenajeTabular"
-                                    hide-details="auto"
-                                    :error="form.errors.has('NroDrenajeTabular')"
-                                    :error-messages="form.errors.get('NroDrenajeTabular')"
-                                ></v-text-field>
-                            </v-col>
-
-                            <!-- OtrosDrenajes -->
-                            <v-col cols="12" v-if="form.IdDrenajes.includes(4)">
-                                <v-textarea dense outlined
-                                    rows="1"
-                                    label="Otros drenajes"
-                                    v-model="form.OtrosDrenajes"
-                                    hide-details="auto"
-                                    :error="form.errors.has('OtrosDrenajes')"
-                                    :error-messages="form.errors.get('OtrosDrenajes')"
-                                ></v-textarea>
-                            </v-col>
-                        </v-row>
+                     <v-col cols="12">
+                        <Drenajes
+                            :tiposDrenaje="meta.tiposDrenaje"
+                            :form="form"
+                            formKey="Drenajes"
+                        />
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('Drenajes')"
+                            v-html="form.errors.get('Drenajes')"
+                        ></div>
                     </v-col>
 
                     <!-- Induccion -->
@@ -284,9 +309,21 @@
                             :error="form.errors.has('IdDestinoPaciente')"
                             :error-messages="form.errors.get('IdDestinoPaciente')"
                             @change="() => {
+                                form.IdServicioDestino = null
                                 form.OtroDestinoPaciente = null
                             }"
                         ></v-select>
+                    </v-col>
+                    <!-- IdServicioDestino -->
+                    <v-col cols="12" v-if="form.IdDestinoPaciente==4">
+                        <v-autocomplete dense outlined
+                            :items="serviciosHos"
+                            label="Servicio de destino"
+                            v-model="form.IdServicioDestino"
+                            hide-details="auto"
+                            :error="form.errors.has('IdServicioDestino')"
+                            :error-messages="form.errors.get('IdServicioDestino')"
+                        ></v-autocomplete>
                     </v-col>
                     <!-- OtroDestinoPaciente -->
                     <v-col cols="12" v-if="form.IdDestinoPaciente==5">
@@ -303,22 +340,30 @@
             </v-card-text>
 
             <v-card-actions>
+                <v-btn text class="warning"
+                    @click="goReporte()"
+                    v-if="form.IdReporteAc"
+                >
+                    <v-icon class="mr-1">mdi-file-pdf-box</v-icon>
+                    Reporte
+                </v-btn>
+
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn text class="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Agregar
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn text class="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Modificar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn text class="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -337,12 +382,14 @@ import { mapState } from 'vuex'
 import Diagnosticos from './Diagnosticos.vue';
 import Cirugias from './Cirugias.vue';
 import Paciente from './Paciente.vue';
+import Drenajes from './Drenajes.vue';
 
 export default {
     components: {
         Diagnosticos,
         Cirugias,
         Paciente,
+        Drenajes,
     },
 
     data() {
@@ -355,19 +402,27 @@ export default {
             saving: false,
             loading: false,
 
+
             form: new Form({
                 IdReporteAc: null,
                 IdSolicitudSop: null,
+
+                FechaInicioAnestesia: null,
+                FechaFinAnestesia: null,
+                FechaInicioCirugia: null,
+                FechaFinCirugia: null,
+
                 UltimoAnestEnSala: false,
                 IdUltimoAnestesiologo: null,
                 IdTipoAnestesiaAplicada: null,
+
+                OtraAnestesiaAplicada: null,
+
                 Grafica: null,
                 Balance: null,
                 IdTipoRecuentoGasa: null,
                 RecuentoGasasObservacion: null,
-                IdDrenajes: [],
-                NroDrenajeTabular: null,
-                OtrosDrenajes: null,
+                Drenajes: [],
 
                 Induccion: null,
                 Mantenimiento: null,
@@ -375,7 +430,8 @@ export default {
                 CondicionAbandonarSop: null,
                 Indicaciones: null,
                 IdDestinoPaciente: null,
-
+                IdServicioDestino: null,
+                OtroDestinoPaciente: null,
 
                 DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
@@ -400,9 +456,15 @@ export default {
             loadedMeta: false,
 
             loadingSolicitudSop: false,
-
-
+            loadingReporte: false,
             paciente: {},
+
+            solicitudSop: new Form({
+                IdSolicitudSop: null,
+                Diagnosticos: [],
+                Cirugias: [],
+                Paciente: {},
+            }),
         }
     },
 
@@ -413,10 +475,21 @@ export default {
 
         ...mapState({
             medicos: state => state.repo.maestras.medicos,
+            servicios: state => state.repo.maestras.servicios,
         }),
+
+        serviciosHos() {
+            return this.servicios.filter(s => s.IdTipoServicio==3)
+        }
     },
 
     methods: {
+
+        goReporte() {
+            // abrir el reporte en una nueva pestaña
+            const url = `/cqx/reportes-anestesiologicos/${this.form.IdReporteAc}/reporte`
+            window.open(url, '_blank')
+        },
 
         deleteUploadGrafica() {
             this.form.Grafica = null
@@ -427,7 +500,9 @@ export default {
             const input = document.createElement('input')
             input.type = 'file'
             input.style.display = 'none'
-            input.accept = 'application/pdf'
+            // input.accept = 'application/pdf'
+            input.accept = 'image/*'
+
             document.body.appendChild(input)
             input.click()
 
@@ -462,45 +537,26 @@ export default {
             this.dialog = true
             this.action = action
 
-            if(!this.loadedMeta) await this.getMeta()
+            if(!this.loadedMeta) this.getMeta()
+
+            // cargar datos de la solicitud
 
             if(this.action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item))
-                this.form.fill(itemTmp)
-            }else {
-                const solicitudSoap = await this.getSolicitudSop(item.IdSolicitudSop)
+                const reporteAc = await this.getReporteAc(item.IdReporteAc)
+                if(reporteAc) {
+                    this.solicitudSop.fill(reporteAc.InfoSolicitudSop)
+                    delete reporteAc.InfoSolicitudSop
 
-                if(solicitudSoap){
-
-                    this.form.IdSolicitudSop = solicitudSoap.id
-
-                    solicitudSoap.diagnosticos.forEach(dx => {
-                        this.form.DiagnosticosPreSop.push({
-                            IdDiagnostico: dx.IdDiagnostico,
-                            Codigo: dx.CodigoCIE10,
-                            Descripcion: dx.Descripcion
-                        })
-                    })
-
-                    solicitudSoap.intervenciones.forEach(item => {
-                        const dx = this.form.DiagnosticosPreSop.find(x => x.Codigo === item.CodigoCIE10)
-                        this.form.CirugiasPropuestas.push({
-                            IdProducto: item.IdProducto,
-                            Codigo: item.Codigo,
-                            Nombre: item.Descripcion,
-                            IdDiagnostico: dx?.IdDiagnostico || null,
-                            Tipo: item.tipo,
-                        })
-                    })
-
-                    this.paciente = {
-                        NumeroHistoria: solicitudSoap.NroDocumento,
-                        NumeroArchivo: solicitudSoap.NroHistoriaClinica,
-                        IdPaciente: solicitudSoap.paciente_id,
-                        ApellidosNombres: solicitudSoap.paciente_text,
-                        Edad: solicitudSoap.edad_text,
-                    }
+                    const reporteAcTmp = reporteAc
+                    reporteAcTmp.FechaInicioAnestesia = reporteAc.FechaInicioAnestesia? this.$moment(reporteAc.FechaInicioAnestesia).format('YYYY-MM-DDTHH:mm'): null
+                    reporteAcTmp.FechaFinAnestesia = reporteAc.FechaFinAnestesia? this.$moment(reporteAc.FechaFinAnestesia).format('YYYY-MM-DDTHH:mm'): null
+                    reporteAcTmp.FechaInicioCirugia = reporteAc.FechaInicioCirugia? this.$moment(reporteAc.FechaInicioCirugia).format('YYYY-MM-DDTHH:mm'): null
+                    reporteAcTmp.FechaFinCirugia = reporteAc.FechaFinCirugia? this.$moment(reporteAc.FechaFinCirugia).format('YYYY-MM-DDTHH:mm'): null
+                    this.form.fill(reporteAcTmp)
                 }
+            }else {
+                await this.getSolicitudSop(item.IdSolicitudSop)
+                this.form.IdSolicitudSop = this.solicitudSop.IdSolicitudSop
             }
         },
 
@@ -511,15 +567,29 @@ export default {
         },
 
         async getSolicitudSop(IdSolicitudSop) {
+            this.solicitudSop.clear()
+            this.solicitudSop.reset()
             try {
                 this.loadingSolicitudSop = true
-                const {data} = await this.form.get(`/cqx/sop/solicitud/${IdSolicitudSop}`)
-                return data
+                const {data} = await this.form.get(`/cqx/solicitudes-sop/${IdSolicitudSop}`)
+                this.solicitudSop.fill(data.data)
             } catch (error) {
                 this.$toast('error', 'Error al obtener los datos de la solicitud SOP')
-                return null
             } finally {
                 this.loadingSolicitudSop = false
+            }
+        },
+
+        async getReporteAc(IdReporteAc) {
+            try {
+                this.loadingReporte = true
+                const {data} = await this.form.get(`${this.apiResource}/${IdReporteAc}`)
+                return data.data
+            } catch (error) {
+                this.$toast('error', 'Error al obtener los datos del reporte anestesiólogo')
+                return null
+            } finally {
+                this.loadingReporte = false
             }
         },
 
@@ -546,7 +616,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteAnestesiologo}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReporteAc}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

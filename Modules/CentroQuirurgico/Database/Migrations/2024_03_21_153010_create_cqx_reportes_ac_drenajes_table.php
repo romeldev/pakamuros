@@ -17,6 +17,9 @@ class CreateCqxReportesAcDrenajesTable extends Migration
             $table->id('IdReporteAcDrenaje');
             $table->foreignId("IdReporteAc")->constrained("cqx_reportes_ac", 'IdReporteAc');
             $table->foreignId("IdTipoDrenaje")->constrained("cqx_tipos_drenaje", 'IdTipoDrenaje');
+            $table->integer("Cantidad")->nullable();
+            $table->text("Observacion")->nullable();
+            $table->string("Contexto")->nullable();
         });
     }
 

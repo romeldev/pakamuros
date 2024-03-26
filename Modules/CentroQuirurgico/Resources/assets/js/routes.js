@@ -10,4 +10,10 @@ export default [
         props: true,
         component: require('@moduleCQX/views/SOPProgramacionView').default,
     },
+
+    {
+        path: "/spa/cqx/programaciones",
+        name: "cqx.programaciones",
+        component: require('./views/programaciones').default,
+    },
 ];

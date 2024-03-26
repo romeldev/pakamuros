@@ -17,7 +17,7 @@ class CreateCqxReportesAcDiagnosticosTable extends Migration
             $table->id('IdReporteAcDiagnostico');
             $table->foreignId("IdReporteAc")->constrained("cqx_reportes_ac", 'IdReporteAc');
             $table->foreignId("IdDiagnostico");
-            $table->string("Contexto");
+            $table->string("Contexto")->nullable();
         });
     }
 

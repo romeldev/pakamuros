@@ -33,7 +33,15 @@ export default {
 
     mounted() {
         this.$nextTick(() => {
-            this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
+            // this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
+            // return 
+
+            const item = {
+                IdSolicitudSop: 11470,
+                IdReporteAc: 3,
+            }
+
+            this.$refs.ReporteAnestesiologo.open({ action: 'edit', item })
         })
     },
 

@@ -19,7 +19,7 @@ class CreateCqxReportesAcCirugiasTable extends Migration
             $table->foreignId("IdProducto");
             $table->foreignId("IdDiagnostico");
             $table->string("Tipo");
-            $table->string("Contexto");
+            $table->string("Contexto")->nullable();
         });
     }
 
