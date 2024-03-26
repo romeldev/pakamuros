@@ -317,7 +317,7 @@ export default {
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
             if (this.isCreate) {
-                items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
+                return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
         }
