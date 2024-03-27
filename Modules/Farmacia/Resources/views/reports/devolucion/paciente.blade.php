@@ -77,6 +77,10 @@
     @endforeach
 </body>
 <style>
+    table th {
+        border: 1px solid #ddd;
+    }
+
     th,
     td {
         border: 1px solid #ddd;
