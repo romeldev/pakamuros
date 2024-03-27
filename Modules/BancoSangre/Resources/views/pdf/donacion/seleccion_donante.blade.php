@@ -27,7 +27,7 @@
                 N° POSTULANTE:
             </td>
             <td>
-                <strong style="font-size: 12">{{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}</strong>
+                {{ str_pad($solicitud->codigoPostulante, 7, '0', STR_PAD_LEFT) }}
             </td>
             <td>
                 HEMATOCRITO: {{ $examPreDon->hematocrito }}
@@ -38,7 +38,7 @@
                 CÓDIGO DONANTE:
             </td>
             <td>
-                <strong style="font-size: 12">{{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}</strong>
+                <strong style="font-size: 15">{{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}</strong>
             </td>
             <td>
                 HEMOGLOBINA: {{ $examPreDon->hemoglobina }}
