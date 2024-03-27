@@ -16,7 +16,7 @@
         <table width="100%">
             <tr>
                 <td class="text-center">
-                    <strong><span class="font-size-10">DEVOLUCIONES DE MEDICAMENTOS POR PACIENTES</span></strong> <br>
+                    <strong><span class="font-size-10">MEDICAMENTOS INGRESADOS POR (DEVOLUCIÓNES DE PACIENTES)</span></strong> <br>
                     <strong class="font-size-12">{{ $filtros['fechaInicio'] }} - {{ $filtros['fechaFin'] }}</strong>
                     <br>
                 </td>
@@ -33,6 +33,7 @@
             $detalles = collect();
             foreach ($group as $mov) {
                 foreach ($mov->detalles as $detalle) {
+                    $detalle->IdCuenta = $mov->notaIngreso->idCuentaAtencion;
                     $detalles->push($detalle);
                 }
             }
@@ -54,22 +55,27 @@
             <table>
                 <thead>
                     <tr>
+                        <th width="5%">Codigo</th>
                         <th>Medicamento</th>
-                        <th width="10%">Lote</th>
-                        <th width="10%">F.Vencimiento</th>
-                        <th width="3%">Cant</th>
+                        <th width="10%" class="text-center">Cuentas</th>
+                        <th width="10%" class="text-center">Lote</th>
+                        <th width="10%" class="text-center">F.Vencimiento</th>
+                        <th width="3%" class="text-center">Cant</th>
                     </tr>
                 </thead>
                 <tbody>
                     @foreach ($medGrouped as $detalles)
                         @php
                             $item = $detalles->first();
+                            $cuenta = $detalles->implode('IdCuenta', ', ');
                         @endphp
                         <tr>
+                            <td class="text-center">{{ $item->bien->Codigo }}</td>
                             <td>{{ $item->bien->Nombre }}</td>
-                            <td>{{ $item->Lote }}</td>
-                            <td>{{ $item->FechaVencimiento->format('d-m-Y') }}</td>
-                            <td>{{ $detalles->sum('Cantidad') }}</td>
+                            <td>{{ $cuenta }}</td>
+                            <td class="text-center">{{ $item->Lote }}</td>
+                            <td class="text-center">{{ $item->FechaVencimiento->format('d-m-Y') }}</td>
+                            <td class="text-center">{{ $detalles->sum('Cantidad') }}</td>
                         </tr>
                     @endforeach
                 </tbody>
