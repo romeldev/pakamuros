@@ -8,11 +8,11 @@
                         <v-spacer></v-spacer>
                         <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
                             <VueIcon icon="mdi-microsoft-excel" left></VueIcon>
-                            EXCEL
+                            EXPORTAR EXCEL
                         </v-btn>
                         <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy">
                             <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
-                            PDF
+                            EXPORTAR PDF
                         </v-btn>
                     </v-col>
                 </template>

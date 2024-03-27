@@ -86,7 +86,7 @@ export default [
             {
                 path: "devoluciones-paciente",
                 name: "farmacia.reporte.devoluciones.paciente",
-                component: require('@moduleFarm/views/KardexView').default,
+                component: require('@moduleFarm/views/DevolucionPacienteView').default,
             },
         ],
     },

@@ -15,12 +15,14 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
+use App\User;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\Venta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\MotivoAnulacion;
+use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoProceso;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
@@ -366,6 +368,14 @@ class CommonController extends Controller
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
+        return $meta;
+    }
+
+    public function getListDevolucionesPaciente()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $empleadosIds = MovIngreso::select('idUsuario')->distinct()->get()->pluck('idUsuario');
+        $meta['empleados'] = User::whereIn('IdEmpleado', $empleadosIds)->DisplaySelect();
         return $meta;
     }
 }

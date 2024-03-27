@@ -53,8 +53,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('kardex', 'KardexController@index');
         Route::get('kardex/export/{format}', 'KardexController@export');
         //DEVOLUCION-PACIENTES
-        Route::get('devolucion-paciente', 'DevolucionPacienteController@index');
-        Route::get('devolucion-paciente/export/{format}', 'DevolucionPacienteController@export');
+        Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
+        Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
