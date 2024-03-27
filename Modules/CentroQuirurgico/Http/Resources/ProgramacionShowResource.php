@@ -81,6 +81,8 @@ class ProgramacionShowResource extends JsonResource
             'TipoAnestesia' => $this->TipoAnestesia->Descripcion,
             'Sala' => $this->Sala->Nombre,
             'Tiempo' => $this->TiempoText,
+
+            'ReporteChequeoPreSop' => $this->ReporteChequeoPreSop,
         ];
     }
 }

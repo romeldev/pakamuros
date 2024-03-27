@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Route;
 use Modules\CentroQuirurgico\Http\Controllers\AtencionController;
 use Modules\CentroQuirurgico\Http\Controllers\ProgramacionController;
 use Modules\CentroQuirurgico\Http\Controllers\ReporteAnestesiologoController;
+use Modules\CentroQuirurgico\Http\Controllers\ReporteChequeoPreSopController;
 
 Route::prefix('cqx')->group(function () {
     Route::get('common', 'CommonController@index');
@@ -54,5 +55,14 @@ Route::prefix('cqx')->group(function () {
     ]);
 
     Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
+
+
+    Route::apiResource('/reportes-chequeos-pre-sop', 'ReporteChequeoPreSopController')->parameters([
+        'reportes-chequeos-pre-sop' => 'reporteChequeoPreSop'
+    ]);
+
+    Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ ReporteChequeoPreSopController::class, 'reporte' ]);
+
+
 
 });

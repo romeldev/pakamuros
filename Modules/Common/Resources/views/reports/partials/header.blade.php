@@ -10,8 +10,6 @@
 
     $logoHospital = logoHospital('base64');
     $logoRegion = logoRegion('base64');
-
-
 @endphp
     <table width="100%">
         <tr>
@@ -36,7 +34,8 @@
                     <img src="{{ $logoRegion }}" alt="Logo" style="width: 100px; height: 100px;">
                 </td>
             @endif
-
         </tr>
     </table>
+
+    <div style="border-top: 1px solid black; margin-top: 10px"></div>
 @endsection

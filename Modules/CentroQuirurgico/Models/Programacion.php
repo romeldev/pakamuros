@@ -125,6 +125,13 @@ class Programacion extends ModelBase
         return $this->profesionales()->where('Tipo', ProgramacionProfesional::TIPO_ANESTESIOLOGO);
     }
 
+    public function ReporteChequeoPreSop()
+    {
+        return $this->hasOne(ReporteChequeoPreSop::class, 'IdProgramacion', 'IdProgramacion')
+            ->where('Tipo', 'chequeo-pre-sop')
+            ->withDefault();
+    }
+
     public function deleteData()
     {
         $this->programacionDiagnosticos()->delete();

@@ -47,7 +47,7 @@ class AtencionShowResource extends JsonResource
                 'ApellidosNombres' => $this->Paciente->ApellidosNombres,
                 'NumeroHistoria' => $this->Paciente->NumeroHistoria,
                 'NumeroArchivo' => $this->Paciente->NumeroArchivo,
-                'FechaNacimiento' => $this->Paciente->FechaNacimiento,
+                'FechaNacimiento' => $this->Paciente->FechaNacimiento? $this->Paciente->FechaNacimiento->format('Y-m-d') : null,
                 'Sexo' => $this->Paciente->Sexo->Descripcion,
                 'Telefono' => $this->Paciente->Telefono,
             ],

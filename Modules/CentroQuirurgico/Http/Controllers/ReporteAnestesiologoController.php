@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
+use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoShowResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 
 class ReporteAnestesiologoController extends Controller
@@ -101,6 +102,7 @@ class ReporteAnestesiologoController extends Controller
     public function calcReport(Request $request)
     {
         $reporteAnestesiologo = (new ReporteAnestesiologo())->calcReport($request->IdProgramacion);
-        return $reporteAnestesiologo;
+
+        return new ReporteAnestesiologoShowResource($reporteAnestesiologo);
     }
 }
