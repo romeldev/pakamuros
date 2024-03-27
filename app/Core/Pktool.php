@@ -26,12 +26,14 @@ class Pktool
 
         $cmd = "\"{$bin}\" {$cmd}";
 
+        // exit($cmd);
         exec($cmd, $output, $return);
+        // dd($cmd, $output, $return);
 
         if($return !== 0) {
             throw new \Exception('Error al ejecutar el comando');
         }
 
-        return true;
+        return $output;
     }
 }
