@@ -110,7 +110,7 @@ export default {
             { text: 'N° Cuenta', value: 'Cuenta' },
             { text: 'Empleado', value: 'Empleado' },
             { text: 'Fecha', value: 'FechaCreacion' },
-            { text: '', value: 'actions', sortable: false, "width": "1rem" },
+            // { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
     computed: {
