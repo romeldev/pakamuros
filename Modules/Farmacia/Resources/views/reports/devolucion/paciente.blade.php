@@ -48,6 +48,7 @@
             // dd($medGrouped);
         @endphp
         <div>
+            <br>
             <strong>{{ $first->empleado->ApellidosNombres }}</strong>
             <hr>
             <table>
