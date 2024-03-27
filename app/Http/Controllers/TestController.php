@@ -12,21 +12,12 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $mensaje = 'Este documento esta firmado digitalmente puede verificar la firma en el siguiente enlace: https://pkcenter.hospitaljaen.gob.pe';
-
-
         $input = "C:\\Users\\romel\\Desktop\\ReporteAnestesiologo.pdf";
 
+        $mensajes[] = str_repeat(" ", 30).'Este documento esta firmado digitalmente puede verificar la firma en el siguiente enlace';
+        $mensajes[] = str_repeat(" ", 50).'https://pkcenter.hospitaljaen.gob.pe/verify/signature/651023';
 
-        $res = Pktool::exec([
-            'action' => 'inserttext',
-            'input' => $input,
-            'text' => $mensaje,
-            'text-size' => 12,
-        ]);
-
-        $res = json_decode($res[0], true);
-        $contentB64 = $res['output'];
+        $contentB64 = Pktool::writeLines($input, $mensajes, 10, 10);
 
         $content = base64_decode($contentB64);
 
@@ -36,6 +27,21 @@ class TestController extends Controller
         header('Content-Length: '.strlen($content));
         echo $content;
         exit;
+    }
+
+    public function insertTextAtCoordinates($pdfPath, $x, $y, $text)
+    {
+        // Crear una instancia de TCPDF
+        $pdf = new TCPDF();
+
+        // Establecer las coordenadas
+        $pdf->setXY($x, $y);
+
+        // Agregar texto al PDF
+        $pdf->Cell(0, 0, $text);
+
+        // Salvar el PDF
+        $pdf->Output($pdfPath, 'F');
     }
 
     public function execFirma()
