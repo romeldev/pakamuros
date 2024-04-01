@@ -6,7 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\TipoServicio;
 
 /*El servio es un alias vinculado a la tabla especialidades */
-class Servicio  extends ModelSIGH
+class Distrito  extends ModelSIGH
 {
     protected $table = 'VServicios';
 

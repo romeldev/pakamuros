@@ -39,14 +39,16 @@
                     <th>CPMS</th>
                     <th>DESCRIPCIÓN</th>
                     <th>CANT</th>
+                    <th>DX</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody style="font-size: 15px">
                 @foreach ($receta->Detalles as $detalle)
                     <tr>
-                        <td>{{ $detalle->Item->Codigo }}</td>
-                        <td>{{ $detalle->Item->Nombre }}</td>
-                        <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
+                        <td class="text-center">{{ $detalle->Item->Codigo }}</td>
+                        <td class="text-center">{{ $detalle->Item->Nombre }}</td>
+                        <td class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>
+                        <td class="text-right">{{$diagnostico->Codigo}}</td>
                     </tr>
                 @endforeach
             </tbody>

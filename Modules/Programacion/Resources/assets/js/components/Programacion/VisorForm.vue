@@ -45,6 +45,14 @@
                 </v-select>
               </v-col>
             </v-row>
+            <v-row>
+              <v-col>
+                <v-select :loading="loadingMeta" :items="_medicoOptions" label="Prof. Salud" hide-details="auto"
+                  v-model="form.IdMedico"  dense outlined @change="getData()">
+                </v-select>
+              </v-col>
+            </v-row>
+
           </v-col>
           <v-col class="flex" md="9">
             <v-row>
@@ -128,6 +136,7 @@ export default {
         upsDepartamentoHospitalOptions: [],
         departamentoOptions: [],
         periodoOptions: [],
+        medicoOptions:[],
       },
 
       loadingMeta: false,
@@ -156,6 +165,11 @@ export default {
     },
     _servicioOptions() {
       return this.meta.servicioOptions.filter(x => x.IdUps == this.form.IdUps && x.IdDepartamento == this.form.IdDepartamento);
+    },
+    _medicoOptions() {
+      console.log(this.form.IdEspecialidad);
+      console.log(this.meta.medicoOptions);
+      return this.meta.medicoOptions.filter(x => x.MedicoEspecialidad.IdEspecialidad==this.form.IdEspecialidad);
     },
   },
 
@@ -353,7 +367,8 @@ export default {
           params,
         });
         this.meta = data;
-        this.loadedMeta = true;
+        this.loadedMeta = true;        
+
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

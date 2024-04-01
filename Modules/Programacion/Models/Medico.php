@@ -29,7 +29,8 @@ class Medico extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdMedico,
-                'text'  => $item->DatoMedico,                
+                'text'  => $item->DatoMedico,     
+                'MedicoEspecialidad'=>$item->MedicoEspecialidad,           
             ];
         });
     }
