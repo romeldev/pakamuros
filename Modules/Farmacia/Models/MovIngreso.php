@@ -67,7 +67,8 @@ class MovIngreso extends FarmMovimiento
                 $detalle->FechaVencimiento->format('d-m-Y'),
                 $detalle->Cantidad,
                 $detalle->Precio,
-                $detalle->IdTipoSalidaBienInsumo
+                $detalle->IdTipoSalidaBienInsumo,
+                $detalle->RegistroSanitario
             );
             Saldo::actualizaSaldosMensual(
                 'S',

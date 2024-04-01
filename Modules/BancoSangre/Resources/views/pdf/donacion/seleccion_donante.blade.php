@@ -38,7 +38,7 @@
                 CÓDIGO DONANTE:
             </td>
             <td>
-                {{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}
+                <strong style="font-size: 15">{{ str_pad($solicitud->codigoDonante, 7, '0', STR_PAD_LEFT) }}</strong>
             </td>
             <td>
                 HEMOGLOBINA: {{ $examPreDon->hemoglobina }}
@@ -242,7 +242,9 @@
     {{-- Cuestionario examinador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasExaminador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasExaminador)->toArray($request);
+        $respuestasExaminador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection(
+            $solicitud->respuestasExaminador,
+        )->toArray($request);
     @endphp
     @includeWhen(count($respuestasExaminador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasExaminador,
@@ -250,7 +252,9 @@
     {{-- Cuestionario entrevistador --}}
     @php
         $request = new \Illuminate\Http\Request();
-        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection($solicitud->respuestasEntrevistador)->toArray($request);
+        $respuestasEntrevistador = Modules\BancoSangre\Http\Resources\Seleccion\RespuestaEncuestaResource::collection(
+            $solicitud->respuestasEntrevistador,
+        )->toArray($request);
     @endphp
     @includeWhen(count($respuestasEntrevistador) > 0, 'bancosangre::pdf.donacion.layouts.cuetionario', [
         'respuestas' => $respuestasEntrevistador,

@@ -15,6 +15,16 @@ export default [
         component: require('@moduleFarm/views/NotaSalidaView.vue').default,
     },
     {
+        path: "/spa/farmacia/almacen/nota/ingreso",
+        name: "farmacia.almacen.nota.ingreso",
+        component: require('@moduleFarm/views/NotaIngresoAlmView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/almacen/nota/salida",
+        name: "farmacia.almacen.nota.salida",
+        component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
+    },
+    {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
         children: [
@@ -67,6 +77,16 @@ export default [
                 path: "saldos-detallado",
                 name: "farmacia.reporte.saldos.detallado",
                 component: require('@moduleFarm/components/reports/ReporteSaldoDetallado').default,
+            },
+            {
+                path: "kardex",
+                name: "farmacia.reporte.kardex",
+                component: require('@moduleFarm/views/KardexView').default,
+            },
+            {
+                path: "devoluciones-paciente",
+                name: "farmacia.reporte.devoluciones.paciente",
+                component: require('@moduleFarm/views/DevolucionPacienteView').default,
             },
         ],
     },
