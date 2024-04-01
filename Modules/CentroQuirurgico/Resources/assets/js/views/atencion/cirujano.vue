@@ -1,10 +1,13 @@
 <template>
-    <h1>cirujano</h1>
+        <ReporteCirujano />
 </template>
 
 <script>
+import ReporteCirujano from '../../components/ReporteCirujano/Index.vue'
 export default {
-
+    components: {
+        ReporteCirujano
+    },
 }
 </script>
 

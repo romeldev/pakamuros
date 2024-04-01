@@ -33,14 +33,14 @@
                 <v-card-title>
                     CIRUGÍA SEGURA
                     <v-spacer></v-spacer>
-                    <v-btn class="cqx" @click="openChequeoPreSop()" v-if="!IdReporte">
+                    <v-btn class="cqx" @click="openCirugiaSegura()" v-if="true">
                         GENERAR
                     </v-btn>
                     <v-btn-toggle v-else dense>
-                        <v-btn @click="openChequeoPreSop('delete')">
+                        <v-btn @click="openCirugiaSegura('delete')">
                             <v-icon>mdi-delete-empty-outline</v-icon>
                         </v-btn>
-                        <v-btn @click="openChequeoPreSop('edit')">
+                        <v-btn @click="openCirugiaSegura('edit')">
                             <v-icon>mdi-pencil</v-icon>
                         </v-btn>
                     </v-btn-toggle>

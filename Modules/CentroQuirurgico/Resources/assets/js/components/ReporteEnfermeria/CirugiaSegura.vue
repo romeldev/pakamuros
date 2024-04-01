@@ -85,53 +85,32 @@
                             </v-card-text>
                         </v-card>
                     </v-col>
-                    <!-- Items -->
+
                     <v-col cols="12">
-                        <v-card outlined>
-                            <v-card-text class="pa-0">
-                                <v-data-table dense
-                                    :headers="headers"
-                                    :items="form.Items"
-                                    hide-default-footer
-                                    disable-filtering
-                                    disable-sort
-                                    disable-pagination
-                                    mobile-breakpoint="0"
-                                >
-                                    <template v-slot:[`item.Descripcion`]="{ item, index }" >
-                                        <input
-                                            v-model="item.Descripcion"
-                                            :class="{
-                                                'input-cell': true,
-                                                'input-invalid': form.errors.has(`Items.${index}.Descripcion`)
-                                            }"
-                                            :title="form.errors.get(`Items.${index}.Descripcion`)"
-                                            :disabled="item.Original==1"
-                                        >
-                                        
-                                    </template>
-                                    <template v-slot:[`item.Respuesta`]="{ item }" >
-                                        <v-switch dense inset
-                                            true-value="SI"
-                                            false-value="NO"
-                                            v-model="item.Respuesta"
-                                            hide-details="auto"
-                                            style="margin-top: 0"
-                                        ></v-switch>
-                                    </template>
-                                    <template v-slot:[`item.Delete`]="{ item, index }" >
-                                        <v-icon v-if="item.Original==1">mdi-apps</v-icon>
-                                        <v-btn icon small @click="removeItem(index)" color="error" v-else tabindex="-1">
-                                            <v-icon>mdi-close</v-icon>
-                                        </v-btn>
-                                    </template>
-                                </v-data-table>
-                            </v-card-text>
-                            <v-card-actions>
-                                <v-btn class="cqx" x-small @click="addItem()">Nuevo</v-btn>
-                            </v-card-actions>
-                        </v-card>
+                        <v-tabs
+                            fixed-tabs
+                            background-color="cqx"
+                            dark
+                            v-model="tab"
+                        >
+                            <v-tab>ENTRADA</v-tab>
+                            <v-tab>PAUSA</v-tab>
+                            <v-tab>SALIDA</v-tab>
+                        </v-tabs>
+
+                        <v-tabs-items v-model="tab" class="pa-3">
+                            <v-tab-item>
+                                <CirugiaSeguraEntrada :form="form"/>
+                            </v-tab-item>
+                            <v-tab-item>
+                                <CirugiaSeguraPausa :form="form" />
+                            </v-tab-item>
+                            <v-tab-item>
+                                <CirugiaSeguraSalida :form="form" />
+                            </v-tab-item>
+                        </v-tabs-items>
                     </v-col>
+                
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -163,10 +142,19 @@
 </template>
 
 <script>
+import CirugiaSeguraEntrada from './CirugiaSeguraEntrada.vue';
+import CirugiaSeguraPausa from './CirugiaSeguraPausa.vue';
+import CirugiaSeguraSalida from './CirugiaSeguraSalida.vue';
+
 export default {
+    components: {
+        CirugiaSeguraEntrada,
+        CirugiaSeguraPausa,
+        CirugiaSeguraSalida,
+    },
     data() {
         return {
-            title: 'CHEQUEO PRE SOP',
+            title: 'LISTA DE VERIFICACIÓN DE CIRUGÍA SEGURA',
             dialog: false,
             saving: false,
             action: null,
@@ -177,10 +165,35 @@ export default {
                 IdReporte: null,
                 IdProgramacion: null,
                 FechaRegistro: null,
+
                 DiagnosticosPreSop: [],
                 CirugiasPropuestas: [],
                 Paciente: {},
-                Items: [],
+            
+                entrada_1: null,
+                entrada_2: null,
+                entrada_3: null,
+                entrada_4: null,
+                entrada_5: null,
+                entrada_6: null,
+                entrada_7: null,
+                entrada_8: null,
+
+                pausa_1: null,
+                pausa_2: null,
+                pausa_3: null,
+                pausa_4: null,
+                pausa_5: null,
+                pausa_6: null,
+                pausa_7: null,
+
+                salida_1: null,
+                salida_2: null,
+                salida_3: null,
+                salida_4: null,
+                salida_5: null,
+                salida_6: null,
+
             }),
 
             headers: [
@@ -189,27 +202,15 @@ export default {
                 { text: 'SI/NO', value: 'Respuesta', width: '80' },
             ],
 
-            items: [
-                { value: 1, text: 'HISTORIA CLÍNICA COMPLETA' },
-                { value: 2, text: 'SOLICITUD DE SOP' },
-                { value: 3, text: 'CONSENTIMIENTO INFORMADO DE CIRUGÍA' },
-                { value: 4, text: 'CONSENTIMIENTO INFORMADO DE ANESTESISTA' },
-                { value: 5, text: 'RETIRO DE PROTESIS' },
-                { value: 6, text: 'RETIRO DE JOYAS' },
-                { value: 7, text: 'SONDA NASOGÁSTRICA' },
-                { value: 8, text: 'SONDA FOLEY' },
-                { value: 9, text: 'VÍA PERIFERICA PERMEABLE' },
-                { value: 10, text: 'RIESGO QUIRÚRGICO' },
-                { value: 11, text: 'PREPARACIÓN GASTROINTESTINAL' },
-                { value: 12, text: 'DEPÓSITO DE SANGRE' },
-                { value: 13, text: 'RECETAS DE MEDICAMENTOS DE CIRUGÍA COMPLETA' },
-                { value: 14, text: 'RECETA DE ANESTESIA COMPLETA' },
-                { value: 15, text: 'EVALUACIÓN ANESTESIOLOGICO' },
-                { value: 16, text: 'EVALUACIÓN NUTRICIONAL' },
-                { value: 17, text: 'PREPARACIÓN PSICOLOGICA' },
-                { value: 18, text: 'PACIENTE LIMPIO Y UÑAS CORTADAS' },
-                { value: 19, text: 'VENDAJE DE MIEMBROS INFERIORES' },
-            ],
+            meta: {
+                itemsEntrada: [],
+                itemsPausa: [],
+                itemsSalida: [],
+            },
+            loadingMeta: false,
+            loadedMeta: false,
+
+            tab: 0,
         }
     },
 
@@ -232,10 +233,13 @@ export default {
         removeItem(index){
             this.form.Items.splice(index, 1)
         },
+
         
         async open({action, id, atencion}) {
             this.dialog = true
             this.action = action
+
+            if(!this.loadedMeta) await this.getMeta()
 
             if(action=='create'){
                 this.form.IdProgramacion = atencion.Programacion.IdProgramacion
@@ -254,10 +258,10 @@ export default {
                 this.form.DiagnosticosPreSop = JSON.parse(JSON.stringify(atencion.Programacion.Diagnosticos))
                 this.form.CirugiasPropuestas = JSON.parse(JSON.stringify(atencion.Programacion.Procedimientos))
             }else {
-                const reporte = await this.getItem(id)
-                if(reporte) {
-                    this.form.fill(reporte)
-                }
+                // const reporte = await this.getItem(id)
+                // if(reporte) {
+                //     this.form.fill(reporte)
+                // }
             }
         },
 
@@ -267,6 +271,24 @@ export default {
             this.form.reset()
             this.action = null
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaCirugiaSeguraForm',
+                }
+                const {data} = await this.form.get('/cqx/common', {params})
+                this.meta = data.data
+                this.loadedMeta = true
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los meta datos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+        
 
         async getItem(id) {
             try {
@@ -319,21 +341,18 @@ export default {
         margin: 0;
     }
 
-    .input-cell {
-        width: 100% !important;
-        outline: 0 !important;
-        /* text-align-last:center !important; */
+    .custom-checkbox >>> label {
+        margin-bottom: 0 !important;
     }
 
-    .input-cell:focus {
-        border: solid;
-        border-width: 1px !important;
-        border-color: #2B81D6 !important
+    .custom-radio >>> label {
+        margin-bottom: 0 !important;
     }
 
-    .input-invalid {
-        border: solid;
-        border-width: 1px !important;
-        border-color: red !important
+    .custom-label {
+        margin-left: 30px;
+        margin-top: 8px;
+        font-size: 16px;
+        display: block;
     }
 </style>

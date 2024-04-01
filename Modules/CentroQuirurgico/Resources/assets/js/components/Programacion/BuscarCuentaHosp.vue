@@ -116,7 +116,7 @@ export default {
 
             form: new Form({
                 Fecha: null,
-                BuscarPor: null,
+                BuscarPor: 'NumeroHistoria',
                 BuscarTexto: null,
             }),
 
@@ -164,7 +164,7 @@ export default {
                 this.form.BuscarPor = 'NumeroHistoria'
                 this.form.BuscarTexto = data.NumeroHistoria
             }else {
-                this.form.BuscarPor = null
+                this.form.BuscarPor = 'NumeroHistoria'
                 this.form.BuscarTexto = null
             }
 

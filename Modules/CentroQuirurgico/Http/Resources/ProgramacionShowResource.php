@@ -82,7 +82,7 @@ class ProgramacionShowResource extends JsonResource
             'Sala' => $this->Sala->Nombre,
             'Tiempo' => $this->TiempoText,
 
-            'ReporteChequeoPreSop' => $this->ReporteChequeoPreSop,
+            // 'ReporteChequeoPreSop' => $this->ReporteChequeoPreSop,
         ];
     }
 }

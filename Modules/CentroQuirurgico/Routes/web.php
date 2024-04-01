@@ -54,6 +54,12 @@ Route::prefix('cqx')->group(function () {
         'programaciones' => 'programacion'
     ]);
 
+
+    Route::apiResource('reporte-crirujano', 'ReporteCirujanoController')->parameters([
+        'reporte-crirujano' => 'reporteCirujano'
+    ]);
+
+
     Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
 
 

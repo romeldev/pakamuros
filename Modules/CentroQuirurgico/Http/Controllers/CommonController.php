@@ -161,4 +161,29 @@ class CommonController extends Controller
         $data['salas'] = Sala::displaySelect();
         return response(['data' => $data]);
     }
+
+    public function getMetaCirugiaSeguraForm()
+    {
+        $data['itemsEntrada']  = [
+            [
+                'Tipo' => 'check',
+                'Label' => 'Se ha marcado la zona a ser operada',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'No se aplica',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'Se ha completado la revisión de seguridad de la anestesia',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'Oxímetro colocado en el panciente y funcionando',
+            ],
+        ];
+        $data['itemsPausa']  = [];
+        $data['itemsSalida']  = [];
+        return response(['data' => $data]);
+    }
 }

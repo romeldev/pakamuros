@@ -163,17 +163,17 @@ class Programacion extends ModelBase
         //     'ProgramacionProcedimientos.Procedimiento',
         //     'programacionProfesionales.Profesional',
         // ]);
-        // dd($this->toArray());
         return $this;
     }
 
     public function saveDiagnosticos($data)
     {
-        $detalles = collect($data)->mapWithKeys(function ($row) {
-            return [
-                $row['IdDiagnostico']
-            ];
-        })->toArray();
+        // $detalles = collect($data)->mapWithKeys(function ($row) {
+        //     return [
+        //         $row['IdDiagnostico']
+        //     ];
+        // })->toArray();
+        $detalles = collect($data)->pluck('IdDiagnostico')->toArray();
 
         $this->Diagnosticos()->sync($detalles);
     }

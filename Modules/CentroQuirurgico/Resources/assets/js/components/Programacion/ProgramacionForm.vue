@@ -26,7 +26,6 @@
                             hide-details="auto"
                             :error="form.errors.has('FechaProg')"
                             :error-messages="form.errors.get('FechaProg')"
-                            readonly
                         ></v-text-field>
                     </v-col>
 
@@ -181,21 +180,21 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="cqx"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Agregar
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Modificar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -322,7 +321,8 @@ export default {
                     this.form.fill(programacion)
                 }
             }else {
-                this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
+                // this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
+                this.form.FechaProg = this.$moment().format('YYYY-MM-DD')
             }
         },
 

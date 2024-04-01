@@ -23,14 +23,31 @@ class ProgramacionResource extends JsonResource
             'NumeroArchivo' => $this->Atencion->Paciente->NumeroArchivo,
             'NumeroHistoria' => $this->Atencion->Paciente->NumeroHistoria,
             'Edad' => $this->Atencion->EdadText,
-            'Diagnosticos' => $this->Diagnosticos->pluck('Descripcion')->implode(', '),
-            'Procedimientos' => $this->Procedimientos->pluck('Nombre')->implode(', '),
             'Especialidad' => $this->Especialidad->Descripcion,
             'TipoAnestesia' => $this->TipoAnestesia->Descripcion,
             'Cirujanos' => $this->Cirujanos->pluck('ApellidosNombres')->implode(', '),
             'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
             'Observaciones' => $this->Observaciones,
             'TiempoHoras' => $this->TiempoText,
+
+            'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
+                return [
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'Codigo' => $item->Diagnostico->Codigo,
+                    'Descripcion' => $item->Diagnostico->Descripcion,
+                ];
+            }),
+
+            'Procedimientos' => $this->ProgramacionProcedimientos->map(function($item) {
+                return [
+                    'IdProducto' => $item->IdProducto,
+                    'Codigo' => $item->Procedimiento->Codigo,
+                    'Nombre' => $item->Procedimiento->Nombre,
+                    'IdDiagnostico' => $item->IdDiagnostico,
+                    'Tipo' => $item->Tipo,
+                ];
+            }),
+
         ];
     }
 }

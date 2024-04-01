@@ -4,22 +4,22 @@ export default {
     title: "Centro Quirúrgico",
     items: [
         {
-            icon: "img-sala-de-operaciones",
+            icon: "mdi-file-document-outline",
             title: "Solicitud SOP",
             to: { name: "CQ.solicitudSOP" },
             clave: "SalaOp",
         },
+        // {
+        //     icon: "img-programacion",
+        //     title: "Programación SOP",
+        //     to: { name: "CQ.programacionSOP" },
+        //     clave: "SalaOp",
+        // },
         {
-            icon: "img-programacion",
-            title: "Programación SOP",
-            to: { name: "CQ.programacionSOP" },
-            clave: "SalaOp",
-        },
-        {
-            icon: "img-programacion",
+            icon: "mdi-calendar-account-outline",
             title: "Programaciones",
             to: { name: "cqx.programaciones" },
-            clave: "SalaOp",
+            clave: "ProgramacionCqx",
         },
     ],
 };

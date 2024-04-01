@@ -28,10 +28,10 @@ class ProgramacionController extends Controller
                 'Sala',
                 'Especialidad',
                 'TipoAnestesia',
-                'Diagnosticos',
-                'Procedimientos',
                 'Cirujanos',
                 'Anestesiologos',
+                'ProgramacionDiagnosticos.Diagnostico',
+                'ProgramacionProcedimientos.Procedimiento',
             ])
             ->orderBy('IdSala')
             ->orderBy('IdProgramacion')

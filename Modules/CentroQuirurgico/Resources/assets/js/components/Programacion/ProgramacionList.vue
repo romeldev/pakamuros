@@ -3,11 +3,13 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small icon color="primary" class="ml-3"
+            <v-btn x-small color="cqx" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('CatalogoEspecialidades', 'Agregar')"
+                v-if="$canItem('ProgramacionCqx', 'Agregar')"
+                rounded
             >
-                <v-icon>mdi-plus</v-icon>
+                <v-icon left>mdi-plus</v-icon>
+                Nueva
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -72,6 +74,17 @@
                 hide-default-footer
                 :loading="loading"
             >
+                <template v-slot:[`item.Diagnosticos`]="{ item }" >
+                    <div v-html="diagnosticosText(item.Diagnosticos)"
+                        :title="item.Diagnosticos.map(x => `${x.Codigo}: ${x.Descripcion}`).join('\n')"
+                    ></div>
+                </template>
+                <template v-slot:[`item.Procedimientos`]="{ item }" >
+                    <div v-html="procedimientosText(item.Procedimientos)"
+                        :title="item.Procedimientos.map(x => `${x.Codigo}: ${x.Nombre}`).join('\n')"
+                    ></div>
+                </template>
+
                 <template v-slot:[`item.EsColegiatura`]="{ item }" >
                     <v-icon small color="success" v-if="item.EsColegiatura">mdi-check</v-icon>
                     <v-icon small color="error" v-else>mdi-close</v-icon>
@@ -80,26 +93,25 @@
                     <v-icon small color="success" v-if="item.EsProgramado">mdi-check</v-icon>
                     <v-icon small color="error" v-else>mdi-close</v-icon>
                 </template>
-
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('CatalogoEspecialidades', 'Consultar') || $canItem('CatalogoEspecialidades', 'Modificar') || $canItem('CatalogoEspecialidades', 'Eliminar')"
+                                v-if="$canItem('ProgramacionCqx', 'Consultar') || $canItem('ProgramacionCqx', 'Modificar') || $canItem('ProgramacionCqx', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('ProgramacionCqx', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('ProgramacionCqx', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('CatalogoEspecialidades', 'Eliminar')">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('ProgramacionCqx', 'Eliminar')">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                         </v-list>
@@ -162,7 +174,7 @@ export default {
 
             form: new Form({
                 Fecha: this.$moment().format('YYYY-MM-DD'),
-                BuscarPor: null,
+                BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
             }),
 
@@ -184,6 +196,30 @@ export default {
     },
 
     methods: {
+        procedimientosText(items) {
+            let lines = []
+            for(let item of items){
+                let text = `${item.Codigo}: ${item.Nombre}`
+                if(text.length > 30){
+                    text = text.substring(0, 30) + '...'
+                }
+                lines.push(text)
+            }
+            return lines.join('<br>')
+        },
+
+        diagnosticosText(items) {
+            let lines = []
+            for(let item of items){
+                let text = `${item.Codigo}: ${item.Descripcion}`
+                if(text.length > 30){
+                    text = text.substring(0, 30) + '...'
+                }
+                lines.push(text)
+            }
+            return lines.join('<br>')
+        },
+
         goAtencion(item ){
             this.$router.push({name: 'cqx.atencion.index', params: {id: item.IdAtencion}})
         },

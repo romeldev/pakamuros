@@ -151,7 +151,10 @@ export default {
 
         async open(data) {
             this.dialog = true
+
             this.form.Fecha = data?.Fecha? data.Fecha: this.$moment().format('YYYY-MM-DD')
+
+            this.form.Fecha = this.$moment(this.form.Fecha).add(1 , 'days').format('YYYY-MM-DD')
 
             if(data?.NumeroHistoria) {
                 this.form.BuscarPor = 'NumeroHistoria'
