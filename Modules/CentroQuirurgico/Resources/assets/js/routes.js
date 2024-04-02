@@ -10,4 +10,49 @@ export default [
         props: true,
         component: require('@moduleCQX/views/SOPProgramacionView').default,
     },
+
+    {
+        path: "/spa/cqx/programaciones",
+        name: "cqx.programaciones",
+        component: require('./views/programaciones').default,
+    },
+
+
+    // ATENCION
+    {
+        path: "/spa/cqx/atencion/:id",
+        component: require('./views/atencion/panel.vue').default,
+        children: [
+            {
+                path: "",
+                redirect: "filiacion",
+                name: "cqx.atencion.index",
+            },
+            {
+                path: "filiacion",
+                name: "cqx.atencion.filiacion",
+                component: require('./views/atencion/filiacion.vue').default,
+            },
+            {
+                path: "anestesiologo",
+                name: "cqx.atencion.anestesiologo",
+                component: require('./views/atencion/anestesiologo.vue').default,
+            },
+            {
+                path: "cirujano",
+                name: "cqx.atencion.cirujano",
+                component: require('./views/atencion/cirujano.vue').default,
+            },
+            {
+                path: "enfermeria",
+                name: "cqx.atencion.enfermeria",
+                component: require('./views/atencion/enfermeria.vue').default,
+            },
+            {
+                path: "urpa",
+                name: "cqx.atencion.urpa",
+                component: require('./views/atencion/urpa.vue').default,
+            },
+        ],
+    },
 ];

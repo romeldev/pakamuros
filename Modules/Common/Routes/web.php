@@ -55,6 +55,9 @@ Route::prefix('common')->group(function() {
     Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
+    Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+
+
 
     Route::prefix('seguridad')->group(function() {
 

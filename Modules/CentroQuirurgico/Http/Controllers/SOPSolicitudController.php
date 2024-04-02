@@ -32,7 +32,7 @@ class SOPSolicitudController extends Controller
     {
         $solic = SOPSolicitud::with([
             'paciente.TipoDocIdentidad', 'servicio', 'especialista', 'diagnosticos',
-            'comorbilidades', 'intervencionesPivot.producto'
+            'comorbilidades', 'intervencionesPivot.producto', 'intervencionesPivot.diagnostico'
         ])->findOrFail($id);
         return response()->json(new SOPSolicitudResource($solic));
     }
