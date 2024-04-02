@@ -23,6 +23,7 @@ class ProgramacionShowResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'IdTipoAnestesia' => $this->IdTipoAnestesia,
             'IdSala' => $this->IdSala,
+            'Orden' => $this->Orden,
             'TiempoHoras' => $this->TiempoHoras,
             'Observaciones' => $this->Observaciones,
 

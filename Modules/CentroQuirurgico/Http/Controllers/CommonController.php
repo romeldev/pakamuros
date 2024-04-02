@@ -15,6 +15,7 @@ use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
 use Modules\CentroQuirurgico\Models\DestinoPaciente;
+use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
@@ -185,5 +186,33 @@ class CommonController extends Controller
         $data['itemsPausa']  = [];
         $data['itemsSalida']  = [];
         return response(['data' => $data]);
+    }
+
+
+    public function getDisponibilidadOrdenSala($request)
+    {
+        $data = [];
+        if($request->Fecha && $request->IdSala){
+
+            $programaciones = Programacion::whereDate('FechaProg', $request->Fecha)
+                ->where('IdSala', $request->IdSala)
+                ->when($request->IdProgramacion, function($q, $value){
+                    return $q->where('IdProgramacion', '<>', $value);
+                })
+                ->get()
+                ;
+
+            $maxOrden = 10;
+            for ($i = 1; $i <= $maxOrden; $i++) {
+                $programacion = $programaciones->firstWhere('Orden', $i);
+                $data[] = [
+                    'Orden' => $i,
+                    'Disponible' => $programacion==null,
+                    'IdProgramacion' => $programacion? $programacion->IdProgramacion : null,
+                ];
+            }
+        }
+
+        return response()->json(['data' => $data]);
     }
 }

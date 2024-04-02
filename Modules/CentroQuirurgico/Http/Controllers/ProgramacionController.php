@@ -33,8 +33,37 @@ class ProgramacionController extends Controller
                 'ProgramacionDiagnosticos.Diagnostico',
                 'ProgramacionProcedimientos.Procedimiento',
             ])
+            ->when($request->Fecha, function ($q, $value) {
+                return $q->whereDate('FechaProg', '>=', $value)
+                    ->whereDate('FechaProg', '<=', $value);
+            })
+            ->when($request->IdSala, function ($q, $value) {
+                return $q->where('IdSala', $value);
+            })
+            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Atencion', function($q){
+                    $q->where('IdCuentaAtencion', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Atencion.Paciente', function($q){
+                    $q->where('NroHistoriaClinica', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Atencion.Paciente', function($q){
+                    $q->where('NroDocumento', request()->BuscarTexto);
+                });
+            })
+            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function ($q) {
+                $q->whereHas('Atencion.Paciente', function($q){
+                    $search = str_replace(" ", "", request()->BuscarTexto);
+                    $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
+                });
+            })
+            ->orderBy('FechaProg', 'desc')
             ->orderBy('IdSala')
-            ->orderBy('IdProgramacion')
+            ->orderBy('Orden')
             ->paginate($request->itemsPerPage?? 10);
 
         return ProgramacionResource::collection($data);
