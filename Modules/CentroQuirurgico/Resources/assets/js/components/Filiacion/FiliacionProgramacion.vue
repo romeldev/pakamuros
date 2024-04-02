@@ -80,7 +80,7 @@
 <script>
 export default {
     props: {
-        atencion: {
+        programacion: {
             type: Object,
             required: true,
         },
@@ -89,16 +89,6 @@ export default {
     data() {
         return {
             title: 'III.- PROGRAMACIÓN',
-        }
-    },
-
-    computed: {
-        paciente() {
-            return this.atencion.Paciente || {}
-        },
-
-        programacion() {
-            return this.atencion.Programacion || {}
         }
     },
 }

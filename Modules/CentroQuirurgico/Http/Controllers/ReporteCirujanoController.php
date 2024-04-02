@@ -36,6 +36,11 @@ class ReporteCirujanoController extends Controller
         DB::beginTransaction();
         try {
             $reporteCirujano = (new ReporteCirujano())->saveData($request);
+            $reporteCirujano->load([
+                'ReporteCirujanoDiagnosticos.Diagnostico',
+                'ReporteCirujanoProcedimientos.Procedimiento',
+                'ReporteCirujanoDrenajes.Drenaje',
+            ]);
             // return new ReporteCirujanoResource($reporteCirujano);
             DB::commit();
             return new ReporteCirujanoResource($reporteCirujano);

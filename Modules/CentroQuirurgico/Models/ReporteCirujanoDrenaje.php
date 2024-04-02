@@ -4,16 +4,16 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 
-class ReporteAcDrenaje extends ModelBase
+class ReporteCirujanoDrenaje extends ModelBase
 {
-    protected $table = 'cqx_reportes_ac_drenajes';
+    protected $table = 'cqx_reportes_cirujano_drenajes';
 
-    public $primaryKey = 'IdReporteAcDrenaje';
+    public $primaryKey = 'IdDetalle';
     
     public $timestamps = false;
     
     protected $fillable = [
-        'IdReporteAc',
+        'IdReporteCirujano',
         'IdTipoDrenaje',
         'Cantidad',
         'Observacion',
@@ -21,12 +21,12 @@ class ReporteAcDrenaje extends ModelBase
     ];
 
     protected $casts = [
-        'IdReporteAc' => 'integer',
+        'IdReporteCirujano' => 'integer',
         'IdTipoDrenaje' => 'integer',
         'Cantidad' => 'integer',
     ];
 
-    public function tipoDrenaje()
+    public function drenaje()
     {
         return $this->belongsTo(TipoDrenaje::class, 'IdTipoDrenaje', 'IdTipoDrenaje')->withDefault();
     }

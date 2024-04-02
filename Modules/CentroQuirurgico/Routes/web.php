@@ -55,7 +55,7 @@ Route::prefix('cqx')->group(function () {
     ]);
 
 
-    Route::apiResource('reporte-crirujano', 'ReporteCirujanoController')->parameters([
+    Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([
         'reporte-crirujano' => 'reporteCirujano'
     ]);
 

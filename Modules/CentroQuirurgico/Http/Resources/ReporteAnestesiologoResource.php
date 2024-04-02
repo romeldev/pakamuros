@@ -14,8 +14,6 @@ class ReporteAnestesiologoResource extends JsonResource
      */
     public function toArray($request)
     {
-
-        
         return [
             'IdReporteAc' => $this->IdReporteAc,
             'IdSolicitudSop' => $this->IdSolicitudSop,

@@ -70,6 +70,11 @@ class Programacion extends ModelBase
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function reporteCirujano()
+    {
+        return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    }
+
     public function sala()
     {
         return $this->belongsTo(Sala::class, 'IdSala', 'IdSala')->withDefault();

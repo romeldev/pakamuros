@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCqxReportesAcTable extends Migration
+class CreateCqxReportesCirujanoTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,8 +13,8 @@ class CreateCqxReportesAcTable extends Migration
      */
     public function up()
     {
-        Schema::create('cqx_reportes_ac', function (Blueprint $table) {
-            $table->id('IdReporteAc');
+        Schema::create('cqx_reportes_cirujano', function (Blueprint $table) {
+            $table->id('IdReporteCirujano');
             $table->string('TipoReporte')->nullable();
 
             $table->datetime('FechaInicioAnestesia')->nullable();

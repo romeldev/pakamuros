@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateCqxReportesAcCirugiasTable extends Migration
+class CreateCqxReportesCirujanoProcedimientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,13 +13,12 @@ class CreateCqxReportesAcCirugiasTable extends Migration
      */
     public function up()
     {
-        Schema::create('cqx_reportes_ac_cirugias', function (Blueprint $table) {
-            $table->id('IdReporteAcCirugia');
-            $table->foreignId("IdReporteAc")->constrained("cqx_reportes_ac", 'IdReporteAc');
+        Schema::create('cqx_reportes_cirujano_procedimientos', function (Blueprint $table) {
+            $table->id('IdDetalle');
+            $table->foreignId("IdReporteCirujano")->constrained("cqx_reportes_cirujano", 'IdReporteCirujano')->cascadeOnDelete();
             $table->foreignId("IdProducto");
             $table->foreignId("IdDiagnostico");
             $table->string("Tipo");
-            $table->string("Contexto")->nullable();
         });
     }
 
@@ -30,6 +29,6 @@ class CreateCqxReportesAcCirugiasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('cqx_reportes_ac_cirugias');
+        Schema::dropIfExists('cqx_reportes_cirujano_procedimientos');
     }
 }
