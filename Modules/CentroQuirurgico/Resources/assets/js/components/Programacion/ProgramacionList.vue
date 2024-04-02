@@ -31,6 +31,19 @@
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
+                <!-- IdSala -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-select dense outlined
+                        clearable
+                        :items="[1,2,3,4,5,6]"
+                        label="Sala"
+                        v-model="form.IdSala"
+                        hide-details="auto"
+                        :error="form.errors.has('IdSala')"
+                        :error-message="form.errors.get('IdSala')"
+                        @change="getData()"
+                    ></v-select>
+                </v-col>
                 <!-- BuscarTexto -->
                 <v-col cols="12" sm="6" md="6">
                     <v-text-field dense outlined
@@ -74,6 +87,9 @@
                 hide-default-footer
                 :loading="loading"
             >
+                <template v-slot:[`item.FechaProg`]="{ item }" >
+                    {{  $moment(item.FechaProg).format('DD/MM/YYYY') }}
+                </template>
                 <template v-slot:[`item.Diagnosticos`]="{ item }" >
                     <div v-html="diagnosticosText(item.Diagnosticos)"
                         :title="item.Diagnosticos.map(x => `${x.Codigo}: ${x.Descripcion}`).join('\n')"
@@ -154,15 +170,17 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdProgramacion' },
+                { text: 'Fecha', value: 'FechaProg' },
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Sala', value: 'Sala' },
+                { text: 'Orden', value: 'Orden' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'N° Historia', value: 'NumeroHistoria' },
                 { text: 'Edad', value: 'Edad' },
                 { text: 'Diagnostico', value: 'Diagnosticos' },
                 { text: 'Procedimiento', value: 'Procedimientos' },
-                { text: 'Comorbilidad', value: 'Comorbilidades' },
+                // { text: 'Comorbilidad', value: 'Comorbilidades' },
                 { text: 'Especialidad', value: 'Especialidad' },
                 { text: 'T.Anestesia', value: 'TipoAnestesia' },
                 { text: 'Cirujano', value: 'Cirujanos' },
@@ -176,6 +194,7 @@ export default {
                 Fecha: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
+                IdSala: null,
             }),
 
             items: [],

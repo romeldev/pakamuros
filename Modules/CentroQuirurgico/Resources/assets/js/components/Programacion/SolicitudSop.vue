@@ -68,8 +68,13 @@ export default {
             })
         },
 
-        handleBuscarSolicitudSop(data) {
+        convertMinutesToHours(minutes) {
+            const horas = Math.floor(minutes / 60)
+            const minutosRestantes = minutes % 60
+            return this.pad(horas, 2) + ":" + this.pad(minutosRestantes, 2);
+        },
 
+        handleBuscarSolicitudSop(data) {
             this.form.SolicitudSop.IdSolicitudSop = data.IdSolicitudSop
             this.form.SolicitudSop.IdPaciente = data.Paciente.IdPaciente
             this.form.SolicitudSop.Paciente = data.Paciente.ApellidosNombres
@@ -77,14 +82,13 @@ export default {
             this.form.SolicitudSop.IdCirujano = data.IdCirujano
             this.form.SolicitudSop.Cirujano = data.Cirujano
 
-            this.form.TiempoHoras = data.TiempoHoras
+            this.form.TiempoHoras = this.convertMinutesToHours(data.TiempoHoras*60)
             this.form.Diagnosticos = data.Diagnosticos
             this.form.Procedimientos = data.Procedimientos
             this.form.Cirujanos.push({
                 IdEmpleado: data.IdCirujano,
                 ApellidosNombres: data.Cirujano,
             })
-
         },
 
         clearSolicitudSop() {
@@ -99,7 +103,13 @@ export default {
             this.form.Diagnosticos = []
             this.form.Procedimientos = []
             this.form.Cirujanos = []
-        }
+        },
+
+        pad(num, size) {
+            var s = num + "";
+            while (s.length < size) s = "0" + s;
+            return s;
+        },
     }
 }
 </script>

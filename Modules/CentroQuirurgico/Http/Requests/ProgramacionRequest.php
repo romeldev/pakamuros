@@ -34,6 +34,7 @@ class ProgramacionRequest extends FormRequest
             'IdEspecialidad' => 'required',
             'IdTipoAnestesia' => 'required',
             'IdSala' => 'required',
+            'Orden' => 'required|integer',
             'TiempoHoras' => ['required', 'regex:/^(0[0-9]|1[0-9]|2[0-3]):[0-5][0-9]$/'],
 
             'Diagnosticos' => 'required|array|min:1',

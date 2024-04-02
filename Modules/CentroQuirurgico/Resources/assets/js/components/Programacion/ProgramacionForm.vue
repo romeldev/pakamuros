@@ -130,7 +130,7 @@
                         ></v-select>
                     </v-col>
                     <!-- IdSala -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-select dense outlined
                             :items="meta.salas"
                             label="Sala"
@@ -141,8 +141,23 @@
                             :readonly="readonly"
                         ></v-select>
                     </v-col>
+                    <!-- Orden -->
+                    <v-col cols="12" sm="4">
+                        <v-select dense outlined
+                            :items="ordenOptions"
+                            :item-text="item => `N° ${item.Orden}`"
+                            item-value="Orden"
+                            label="Orden"
+                            v-model="form.Orden"
+                            hide-details="auto"
+                            :error="form.errors.has('Orden')"
+                            :error-messages="form.errors.get('Orden')"
+                            :readonly="readonly"
+                            :item-disabled="disableOption"
+                        ></v-select>
+                    </v-col>
                     <!-- TiempoHoras -->
-                    <v-col cols="12" sm="6">
+                    <v-col cols="12" sm="4">
                         <v-text-field dense outlined
                             label="Tiempo en horas"
                             v-model="form.TiempoHoras"
@@ -153,16 +168,6 @@
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
-                    <!-- TiempoMinutos -->
-                    <!-- <v-col cols="12" sm="3">
-                        <v-text-field dense outlined
-                            label="Tiempo(Min)"
-                            v-model="form.TiempoMinutos"
-                            hide-details="auto"
-                            :error="form.errors.has('TiempoMinutos')"
-                            :error-messages="form.errors.get('TiempoMinutos')"
-                        ></v-text-field>
-                    </v-col> -->
                     <!-- Observaciones -->
                     <v-col cols="12">
                         <v-textarea dense outlined
@@ -247,6 +252,7 @@ export default {
                 Anestesiologos: [],
 
                 IdSala: null,
+                Orden: null,
                 TiempoHoras: null,
                 TiempoMinutos: null,
                 Observaciones: null,
@@ -296,6 +302,8 @@ export default {
                 { text: 'Anestesiologos', value: 'anestesiologos' },
             ],
 
+
+            ordenOptions: [],
         }
     },
 
@@ -306,6 +314,10 @@ export default {
     },
 
     methods: {
+        disableOption(item) {
+            return item.Disponible==false
+        },
+
         async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
@@ -324,6 +336,8 @@ export default {
                 // this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
                 this.form.FechaProg = this.$moment().format('YYYY-MM-DD')
             }
+
+            this.getOrdenOptions()
         },
 
         close() {
@@ -389,6 +403,25 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
+            }
+        },
+
+        async getOrdenOptions() {
+            try {
+                this.loadingOrdenOptions = true
+                const params = {
+                    service: 'getDisponibilidadOrdenSala',
+                    Fecha: this.form.FechaProg,
+                    IdSala: this.form.IdSala,
+                    IdProgramacion: this.form.IdProgramacion,
+                }
+                const {data} = await this.form.get('/cqx/common', {params})
+                this.ordenOptions = data.data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los la disponibilidad del orden de la sala')
+            } finally {
+                this.loadingOrdenOptions = false
             }
         },
     }
