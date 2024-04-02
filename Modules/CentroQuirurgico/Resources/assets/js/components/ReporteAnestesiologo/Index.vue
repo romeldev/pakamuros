@@ -5,7 +5,6 @@
         </v-card-title>
         <v-divider class="my-0"></v-divider>
         <v-card-text>
-
             <v-row>
                 <v-col cols="12" md="6">
                     <v-row>
@@ -68,6 +67,8 @@
                                     hide-details="auto"
                                     :error="form.errors.has('UltimoAnestEnSala')"
                                     :error-messages="form.errors.get('UltimoAnestEnSala')"
+                                    @change="changeUltimoAnestEnSala"
+                                    ref="UltimoAnestEnSala"
                                 ></v-switch>
                             </div>
                         </v-col>
@@ -76,6 +77,8 @@
                         <v-col cols="12" class="d-flex">
                             <v-autocomplete dense outlined
                                 :items="medicos"
+                                item-value="IdEmpleado"
+                                item-text="text"
                                 label="Ultimo Anestesiólogo"
                                 v-model="form.IdUltimoAnestesiologo"
                                 hide-details="auto"
@@ -87,7 +90,7 @@
                         <!-- IdTipoAnestesiaAplicada -->
                         <v-col cols="12">
                             <v-select dense outlined
-                                :items="meta.tiposAnestesia"
+                                :items="tiposAnestesia"
                                 label="Anestesia aplicada"
                                 v-model="form.IdTipoAnestesiaAplicada"
                                 hide-details="auto"
@@ -100,7 +103,6 @@
                         <v-col cols="12">
                             <v-textarea dense outlined
                                 rows="1"
-                                :items="meta.tiposAnestesia"
                                 label="Otra anestesia aplicada"
                                 v-model="form.OtraAnestesiaAplicada"
                                 hide-details="auto"
@@ -110,7 +112,7 @@
                         </v-col>
 
                         <!-- Grafica -->
-                        <v-col cols="12" sm="3">
+                        <v-col cols="12" sm="6">
                             <v-btn-toggle dense>
                                 <v-btn :class="{ 'primary': !!form.Grafica }">
                                     GRAFICA
@@ -130,10 +132,9 @@
                         </v-col>
 
                         <!-- Balance -->
-                        <v-col cols="12" sm="3">
+                        <v-col cols="12" sm="6">
                             <v-text-field dense outlined
                                 rows="1"
-                                :items="meta.tiposAnestesia"
                                 label="Balance"
                                 v-model="form.Balance"
                                 hide-details="auto"
@@ -166,24 +167,24 @@
                                 :error-messages="form.errors.get('Mantenimiento')"
                             ></v-textarea>
                         </v-col>
-                        <!-- RecuperacionPosAnestesica -->
+                        <!-- RecuperacionPostAnestesica -->
                         <v-col cols="12" sm="6">
                             <v-textarea dense outlined rows="3"
                                 label="Recuperacion pos anestésica"
-                                v-model="form.RecuperacionPosAnestesica"
+                                v-model="form.RecuperacionPostAnestesica"
                                 hide-details="auto"
-                                :error="form.errors.has('RecuperacionPosAnestesica')"
-                                :error-messages="form.errors.get('RecuperacionPosAnestesica')"
+                                :error="form.errors.has('RecuperacionPostAnestesica')"
+                                :error-messages="form.errors.get('RecuperacionPostAnestesica')"
                             ></v-textarea>
                         </v-col>
-                        <!-- CondicionesAbandonoSop -->
+                        <!-- CondicionAbandonarSop -->
                         <v-col cols="12" sm="6">
                             <v-textarea dense outlined rows="3"
                                 label="Condiciones al abandonar SOP"
-                                v-model="form.CondicionesAbandonoSop"
+                                v-model="form.CondicionAbandonarSop"
                                 hide-details="auto"
-                                :error="form.errors.has('CondicionesAbandonoSop')"
-                                :error-messages="form.errors.get('CondicionesAbandonoSop')"
+                                :error="form.errors.has('CondicionAbandonarSop')"
+                                :error-messages="form.errors.get('CondicionAbandonarSop')"
                             ></v-textarea>
                         </v-col>
                         <!-- Indicaciones -->
@@ -200,7 +201,7 @@
                         <!-- IdDestinoPaciente -->
                         <v-col cols="12">
                             <v-select dense outlined
-                                :items="meta.destinosPaciente"
+                                :items="destinosPaciente"
                                 label="Destino del paciente"
                                 v-model="form.IdDestinoPaciente"
                                 hide-details="auto"
@@ -244,20 +245,23 @@
         <v-divider class="my-0"></v-divider>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn>
-            <v-btn color="info" @click="submitForm">Documento</v-btn> -->
+            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn> -->
+            <v-btn color="info" @click="goReport()"
+                v-if="form.IdReporteAnestesiologo"
+            >Documento</v-btn>
+
             <v-btn
                 color="success"
                 @click="onUpdate()"
                 :loading="saving"
-                v-if="form.IdReporteCirujano"
+                v-if="form.IdReporteAnestesiologo"
             >Actualizar</v-btn>
 
             <v-btn
                 color="cqx"
                 @click="onSave()"
                 :loading="saving"
-                v-if="!form.IdReporteCirujano"
+                v-if="!form.IdReporteAnestesiologo"
             >Guardar</v-btn>
         </v-card-actions>
     </v-card>
@@ -277,22 +281,28 @@ export default {
 
     data() {
         return {
-            title: 'Reporte Anestesiologo',
-            apiResource: '/cqx/reporte-cirujano',
+            title: 'Reporte Anestesiólogo',
+            apiResource: '/cqx/reporte-anestesiologo',
             saving: false,
 
             form: new Form({
+                IdReporteAnestesiologo: null,
+                IdProgramacion: null,
+
                 InicioAnestesia: null,
                 FinAnestesia: null,
                 InicioCirugia: null,
                 FinCirugia: null,
 
-                IdReporteAnestesiologo: null,
-                IdProgramacion: null,
+                UltimoAnestEnSala: false,
+                IdUltimoAnestesiologo: null,
+                IdTipoAnestesiaAplicada: null,
+                OtraAnestesiaAplicada: null,
+
                 Induccion: null,
                 Mantenimiento: null,
-                RecuperacionPosAnestesica: null,
-                CondicionesAbandonoSop: null,
+                RecuperacionPostAnestesica: null,
+                CondicionAbandonarSop: null,
                 Indicaciones: null,
                 IdDestinoPaciente: null,
                 IdServicioDestino: null,
@@ -301,35 +311,39 @@ export default {
                 Grafica: null,
                 Balance: null,
             }),
-
-            meta: {
-                tiposRecuentoGasas: [
-                    { text: 'Completo', value: 1 },
-                    { text: 'Incompleto', value: 2 },
-                ],
-
-                tiposDrenajes: [
-                    { text: 'Tubular', value: 1 },
-                    { text: 'Laminar', value: 2 },
-                    { text: 'Mixto', value: 3 },
-                    { text: 'Otros', value: 4 },
-                ]
-            }
         }
     },
 
     computed: {
         ...mapState({
+            reporteAnestesiologo: state => state.cqx.atencion.reporteAnestesiologo,
+
             programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
-        })
+            medicos: state => state.repo.maestras.medicos,
+
+            tiposAnestesia: state => state.cqx.meta.tiposAnestesia,
+            destinosPaciente: state => state.cqx.meta.destinosPaciente,
+            servicios: state => state.repo.maestras.servicios,
+
+
+        }),
+
+        serviciosHos() {
+            return this.servicios.filter(x => x.IdTipoServicio==3)
+        }
     },
 
     watch: {
         'reporteAnestesiologo': {
             handler(value) {
                 if(value?.IdReporteAnestesiologo) {
-                    this.form.fill(value)
+                    let reporte = JSON.parse(JSON.stringify(value))
+                    reporte.InicioAnestesia = this.$moment(reporte.InicioAnestesia).format('YYYY-MM-DDTHH:mm')
+                    reporte.FinAnestesia = this.$moment(reporte.FinAnestesia).format('YYYY-MM-DDTHH:mm')
+                    reporte.InicioCirugia = this.$moment(reporte.InicioCirugia).format('YYYY-MM-DDTHH:mm')
+                    reporte.FinCirugia = this.$moment(reporte.FinCirugia).format('YYYY-MM-DDTHH:mm')
+                    this.form.fill(reporte)
                 } else {
                     this.form.reset()
                     this.form.IdProgramacion = this.programacion.IdProgramacion
@@ -344,6 +358,27 @@ export default {
     },
 
     methods: {
+        goReport() {
+            const url = `${this.apiResource}/${this.form.IdReporteAnestesiologo}/report`
+            window.open(url, '_blank')
+        },
+
+        changeUltimoAnestEnSala(value) {
+            if(value===true){
+                let IdEmpleado = this.$user().IdEmpleado
+                // IdEmpleado = 4526
+                const medico = this.medicos.find(x => x.IdEmpleado==IdEmpleado)
+                if(medico) {
+                    this.form.IdUltimoAnestesiologo = medico.IdEmpleado
+                }else {
+                    this.$nextTick(() => {
+                        this.form.UltimoAnestEnSala = false
+                    })
+                    this.$toast('warning', 'No se encontro su usuario en el listado de médicos')
+                }
+            } 
+        },
+
         deleteUploadGrafica() {
             this.form.Grafica = null
         },
@@ -376,8 +411,8 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`${this.apiResource}`)
-                this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
-                this.$toast('success', 'Reporte Cirujano guardado correctamente');
+                this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
+                this.$toast('success', 'Reporte anestesiólogo guardado correctamente');
             } catch (error) {
                 console.error(error)
             } finally {
@@ -388,9 +423,9 @@ export default {
         async onUpdate() {
             try {
                 this.saving = true
-                const {data} = await this.form.put(`${this.apiResource}/${this.form.IdReporteCirujano}`)
-                this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
-                this.$toast('success', 'Reporte Cirujano actualizado correctamente');
+                const {data} = await this.form.put(`${this.apiResource}/${this.form.IdReporteAnestesiologo}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_ANESTESIOLOGO', data.data)
+                this.$toast('success', 'Reporte anestesiólogo actualizado correctamente');
             } catch (error) {
                 console.error(error)
             } finally {

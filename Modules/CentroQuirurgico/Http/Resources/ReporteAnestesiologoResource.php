@@ -15,24 +15,16 @@ class ReporteAnestesiologoResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'IdReporteAc' => $this->IdReporteAc,
-            'IdSolicitudSop' => $this->IdSolicitudSop,
-
-            'FechaInicioAnestesia' => $this->FechaInicioAnestesia,
-            'FechaFinAnestesia' => $this->FechaFinAnestesia,
-            'FechaInicioCirugia' => $this->FechaInicioCirugia,
-            'FechaFinCirugia' => $this->FechaFinCirugia,
-
+            'IdReporteAnestesiologo' => $this->IdReporteAnestesiologo,
+            'IdProgramacion' => $this->IdProgramacion,
+            'InicioAnestesia' => $this->InicioAnestesia,
+            'FinAnestesia' => $this->FinAnestesia,
+            'InicioCirugia' => $this->InicioCirugia,
+            'FinCirugia' => $this->FinCirugia,
             'UltimoAnestEnSala' => $this->UltimoAnestEnSala,
             'IdUltimoAnestesiologo' => $this->IdUltimoAnestesiologo,
             'IdTipoAnestesiaAplicada' => $this->IdTipoAnestesiaAplicada,
             'OtraAnestesiaAplicada' => $this->OtraAnestesiaAplicada,
-            'Grafica' => $this->Grafica,
-            'Balance' => $this->Balance,
-            'IdTipoRecuentoGasa' => $this->IdTipoRecuentoGasa,
-            'RecuentoGasasObservacion' => $this->RecuentoGasasObservacion,
-            'NroDrenajeTabular' => $this->NroDrenajeTabular,
-            'OtrosDrenajes' => $this->OtrosDrenajes,
             'Induccion' => $this->Induccion,
             'Mantenimiento' => $this->Mantenimiento,
             'RecuperacionPostAnestesica' => $this->RecuperacionPostAnestesica,
@@ -41,36 +33,8 @@ class ReporteAnestesiologoResource extends JsonResource
             'IdDestinoPaciente' => $this->IdDestinoPaciente,
             'IdServicioDestino' => $this->IdServicioDestino,
             'OtroDestinoPaciente' => $this->OtroDestinoPaciente,
-
-            'DiagnosticosPostSop' => $this->DiagnosticosPostSop->map(function($item) {
-                return [
-                    'IdDiagnostico' => $item->IdDiagnostico,
-                    'Codigo' => $item->Diagnostico->Codigo,
-                    'Descripcion' => $item->Diagnostico->Descripcion,
-                ];
-            }),
-            'CirugiasRealizadas' => $this->CirugiasRealizadas->map(function($item) {
-                return [
-                    'IdProducto' => $item->IdProducto,
-                    'Codigo' => $item->Cirugia->Codigo,
-                    'Nombre' => $item->Cirugia->Nombre,
-                    'IdDiagnostico' => $item->IdDiagnostico,
-                    'Tipo' => $item->Tipo,
-                ];
-            }),
-
-            'Drenajes' => $this->DrenajesAnest->map(function($item) {
-                return [
-                    'IdTipoDrenaje' => $item->IdTipoDrenaje,
-                    'Descripcion' => $item->TipoDrenaje->Descripcion,
-                    'Cantidad' => $item->Cantidad,
-                    'Observacion' => $item->Observacion,
-                ];
-            }),
-
-
-            // encabezado de la solicitud
-            'InfoSolicitudSop' => new SolicitudSopInfoResource($this->SolicitudSop),
+            'Grafica' => $this->Grafica,
+            'Balance' => $this->Balance,
         ];
     }
 }

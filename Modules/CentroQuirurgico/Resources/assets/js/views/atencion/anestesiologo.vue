@@ -1,6 +1,5 @@
 <template>
-    <!-- <ReporteAnestesiologo/> -->
-    <h1>ReporteAnestesiologo.vue</h1>
+    <ReporteAnestesiologo/>
 </template>
 
 <script>

@@ -35,7 +35,7 @@
                             <Drenajes
                                 :form="form"
                                 formKey="Drenajes"
-                                :tiposDrenaje="meta.tiposDrenajes"
+                                :tiposDrenaje="tiposDrenaje"
                             />
                             <div class="red--text text-caption ml-3"
                                 v-if="form.errors.has('Drenajes')"
@@ -69,7 +69,7 @@
                         <!-- IdTipoRecuentoGasa -->
                         <v-col cols="12">
                             <v-select dense outlined
-                                :items="meta.tiposRecuentoGasas"
+                                :items="tiposRecuentoGasas"
                                 label="Recuento de gasas"
                                 v-model="form.IdTipoRecuentoGasa"
                                 hide-details="auto"
@@ -119,8 +119,10 @@
         <v-divider class="my-0"></v-divider>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn>
-            <v-btn color="info" @click="submitForm">Documento</v-btn> -->
+            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn> -->
+            <v-btn color="info" @click="goReport()"
+                v-if="form.IdReporteCirujano"
+            >Documento</v-btn>
             <v-btn
                 color="success"
                 @click="onUpdate()"
@@ -169,20 +171,6 @@ export default {
                 Procedimientos: [],
                 Drenajes: [],
             }),
-
-            meta: {
-                tiposRecuentoGasas: [
-                    { text: 'Completo', value: 1 },
-                    { text: 'Incompleto', value: 2 },
-                ],
-
-                tiposDrenajes: [
-                    { text: 'Tubular', value: 1 },
-                    { text: 'Laminar', value: 2 },
-                    { text: 'Mixto', value: 3 },
-                    { text: 'Otros', value: 4 },
-                ]
-            }
         }
     },
 
@@ -190,6 +178,9 @@ export default {
         ...mapState({
             programacion: state => state.cqx.atencion.programacion,
             reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+
+            tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
+            tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
         })
     },
 
@@ -208,6 +199,11 @@ export default {
     },
 
     methods: {
+        goReport() {
+            const url = `${this.apiResource}/${this.form.IdReporteCirujano}/report`
+            window.open(url, '_blank')
+        },
+
         async onSave() {
             this.form.IdProgramacion = this.programacion.IdProgramacion
             try {

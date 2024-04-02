@@ -77,6 +77,11 @@ class Programacion extends ModelBase
         return $this->hasOne(ReporteCirujano::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
     }
 
+    public function reporteAnestesiologo()
+    {
+        return $this->hasOne(ReporteAnestesiologo::class, 'IdProgramacion', 'IdProgramacion')->withDefault();
+    }
+
     public function sala()
     {
         return $this->belongsTo(Sala::class, 'IdSala', 'IdSala')->withDefault();

@@ -69,7 +69,7 @@ class ReporteCirujanoController extends Controller
         return new ReporteCirujanoResource($reporteCirujano);
     }
 
-    public function destroy(ReporteCirujano $reporteCirujano)
+    public function destroy(ReporteCirujano $ReporteCirujano)
     {
         DB::beginTransaction();
         try {
@@ -83,31 +83,16 @@ class ReporteCirujanoController extends Controller
         }
     }
 
-    // public function reporte(ReporteCirujano $ReporteCirujano)
-    // {
-    //     $path = 'C:\Users\romel\OneDrive\Documentos\ConstanciasPago230007601500.pdf';
-
-    //     // ver pdf en el navegador
-    //     return response()->file($path);
-    // }
-
-
-    public function reporte(Request $request, ReporteCirujano $reporteCirujano)
+    public function report(Request $request, ReporteCirujano $reporteCirujano)
     {
-        $reporte = $reporteCirujano;
+        $config = [
+            'output' => request()->format?? 'inline',
+            'title' => 'ReporteCirujano-'. time(),
+            'options' => [
+                'margin-top' => '30mm',
+            ]
+        ];
 
-        $view = view('centroquirurgico::reports.reporte-chequeo-pre-sop', compact('reporte'))->render();
-
-        if($request->format=='html') return $view;
-
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->setOption('margin-left', '5mm');
-        $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '20');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
-        $pdf->loadHTML($view);
-        return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
+        return $reporteCirujano->generate($config);
     }
-
 }

@@ -10,6 +10,7 @@ export default {
         programacion: null,
 
         reporteCirujano: null,
+        reporteAnestesiologo: null,
     },
 
     getters: {
@@ -34,12 +35,17 @@ export default {
             state.reporteCirujano = value
         },
 
+        SET_REPORTE_ANESTESIOLOGO: (state, value) => {
+            state.reporteAnestesiologo = value
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = null
             state.atencionLoaded = false
             state.programacion = null
             state.reporteCirujano = null
+            state.reporteAnestesiologo = null
         },
     },
 
@@ -61,6 +67,10 @@ export default {
                     const reporteCirujano = programacion.ReporteCirujano
                     delete programacion.ReporteCirujano
 
+                    const reporteAnestesiologo = programacion.ReporteAnestesiologo
+                    delete programacion.ReporteAnestesiologo
+
+                    commit('SET_REPORTE_ANESTESIOLOGO', reporteAnestesiologo)
                     commit('SET_REPORTE_CIRUJANO', reporteCirujano)
                     commit('SET_PROGRAMACION', programacion)
                     commit('SET_PROGRAMACION', programacion)
@@ -75,6 +85,12 @@ export default {
 
         // ***************** GET ACTIONS *********************
         getData({dispatch, state}, IdAtencion) {
+
+            //llamar a getData de la tienda meta.js
+            dispatch('cqx/meta/getData', null, {root: true})
+
+
+
             if(state.dataLoaded) {
                 return new Promise((resolve) => {
                     resolve(state.data)

@@ -59,6 +59,14 @@ Route::prefix('cqx')->group(function () {
         'reporte-crirujano' => 'reporteCirujano'
     ]);
 
+    Route::post('reporte-cirujano', 'ReporteCirujanoController@store');
+    Route::put('reporte-cirujano/{reporteCirujano}', 'ReporteCirujanoController@update');
+    Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
+
+    Route::post('reporte-anestesiologo', 'ReporteAnestesiologoController@store');
+    Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
+    Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
+
 
     Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
 

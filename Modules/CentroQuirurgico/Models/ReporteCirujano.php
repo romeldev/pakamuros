@@ -3,19 +3,20 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
+use Modules\CentroQuirurgico\Traits\Reportable;
 
 class ReporteCirujano extends ModelBase
 {
+    use Reportable;
+
     protected $table = 'cqx_reportes_cirujano';
 
     public $primaryKey = 'IdReporteCirujano';
     
     public $timestamps = false;
 
-    const TIPO_ANESTESIOLOGO = 'anestesiologo';
+    public $reportView = 'centroquirurgico::reports.reporte-cirujano';
 
-    const TIPO_CIRUJANO = 'cirujano';
-    
     protected $fillable = [
         'IdProgramacion',
         'HallazgosQuirurgicos',
@@ -31,6 +32,11 @@ class ReporteCirujano extends ModelBase
         'IdTipoRecuentoGasa' => 'integer',
         'TieneMuestraQuirurgica' => 'integer',
     ];
+
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
+    }
 
     public function recuentoGasa()
     {
