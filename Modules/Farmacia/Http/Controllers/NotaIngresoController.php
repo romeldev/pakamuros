@@ -56,11 +56,11 @@ class NotaIngresoController extends Controller
                 ->whereDate('FechaVencimiento', $saldo->FechaVencimiento->format('Y-m-d'))
                 ->where('IdTipoSalidaBienInsumo', $saldo->IdTipoSalidaBienInsumo)
                 ->first();
-                // dd($reg->toArray(), $saldo->toArray());
+            // dd($reg->toArray(), $saldo->toArray());
             if (empty($reg)) {
                 $saldo->RegistroSanitario = $reg->RegistroSanitario;
                 $saldo->save();
-            } else{
+            } else {
                 $saldo->RegistroSanitario = 'S/R';
                 $saldo->save();
             }
@@ -81,7 +81,7 @@ class NotaIngresoController extends Controller
         return response()->json('Ok', 200);
     }
 
-public function destroy(NotaIngreso $ingreso, Request $request)
+    public function destroy(NotaIngreso $ingreso, Request $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -95,7 +95,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
         return response()->json('Ok', 200);
     }
 
-    public function ticket(NotaIngreso $ingreso, $formato = '70')
+    public function export(NotaIngreso $ingreso, $formato = 'ticket')
     {
         $ingreso->load([
             "Movimiento.Detalles",
@@ -103,9 +103,15 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
-        // dd($ingreso->toArray());
-        $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        if ($formato === 'ticket') {
+            $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
+            return MPDFClass::makeTicket($html,  70);
+        }else{
+            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
+            return $mpdf->stream();
+        }
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

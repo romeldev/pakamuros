@@ -72,7 +72,7 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::group(['prefix' => 'nota'], function () {
         //nota de ingreso
         Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
-        Route::get('ingreso/{ingreso}/ticket', 'NotaIngresoController@ticket');
+        Route::get('ingreso/{ingreso}/{formato}', 'NotaIngresoController@export');
         Route::get('test/fix', 'NotaIngresoController@fix');
         //nota de salida
         Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
@@ -86,4 +86,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
+    //intervencion-sanitaria
+    Route::apiResource('intervencion-sanitaria', 'IntervencionSanitariaController')
+        ->only(['index', 'show', 'store', 'destroy'])
+        ->parameters(['intervencion-sanitaria' => 'programa']);
+    Route::get('intervencion-sanitaria/{salida}/ticket', 'IntervencionSanitariaController@ticket');
 });

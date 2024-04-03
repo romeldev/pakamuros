@@ -77,9 +77,8 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'"
-                                v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoNumero')">
+                                v-mask="'################'" v-model="form.DocumentoNumero" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -90,7 +89,8 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" :idAlmacen="form.IdAlmacenOrigen"/>
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs"
+                        :idAlmacen="form.IdAlmacenOrigen" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -309,12 +309,13 @@ export default {
             this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
+            } else {
+                this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             }
         },
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
@@ -508,7 +509,7 @@ export default {
             this.calcTotal();
         },
 
-        calcTotal(){
+        calcTotal() {
             let total = 0;
             this.form.Detalles.forEach(x => {
                 total += parseFloat(x.Total);
