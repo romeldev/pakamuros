@@ -222,6 +222,19 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+
+        'doc' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SIGH_DOC', 'localhost'),
+            'port' => env('DB_PORT_SIGH_DOC', '1433'),
+            'database' => env('DB_DATABASE_SIGH_DOC', 'forge'),
+            'username' => env('DB_USERNAME_SIGH_DOC', 'forge'),
+            'password' => env('DB_PASSWORD_SIGH_DOC', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
     ],
 
     /*

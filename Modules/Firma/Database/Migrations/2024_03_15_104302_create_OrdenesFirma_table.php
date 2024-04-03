@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateFirmaOrdenesTable extends Migration
+class CreateOrdenesFirmaTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class CreateFirmaOrdenesTable extends Migration
      */
     public function up()
     {
-        Schema::create('FirmaOrdenes', function (Blueprint $table) {
+        Schema::connection('doc')->create('OrdenesFirma', function (Blueprint $table) {
             $table->id('IdOrden');
             $table->foreignId('IdUsuario');
             $table->datetime('FechaCreacion');
@@ -32,6 +32,6 @@ class CreateFirmaOrdenesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('FirmaOrdenes');
+        Schema::connection('doc')->dropIfExists('OrdenesFirma');
     }
 }
