@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
 use Modules\Caja\Models\FactBienPago;
@@ -74,5 +75,10 @@ class FarmMovimientoVentaDetalle extends ModelSIGH
     public function bienesFinanciados()
     {
         return $this->hasMany(FacturacionBienFinanciamiento::class, ['MovNumero', 'MovTipo', 'IdProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
+    }
+
+    public function catalogoBienInsumoHosp() // all
+    {
+        return $this->hasMany( CatalogoBienInsumoHosp::class , 'IdProducto', 'idProducto');
     }
 }

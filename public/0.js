@@ -2686,6 +2686,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.transacciones"
     },
     clave: "Sistema"
+  }, {
+    icon: "mdi-clipboard-account",
+    title: "Estado Cuenta",
+    to: {
+      name: "general.estado.cuenta"
+    },
+    clave: "Sistema"
   }]
 });
 

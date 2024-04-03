@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\EstadoFacturacion;
 use App\Traits\HasAudit;
+use Modules\Caja\Models\CajaComprobantePago;
 
 class OrdenServicioPago extends ModelSIGH {
 
@@ -60,6 +61,10 @@ class OrdenServicioPago extends ModelSIGH {
 
     public function estado(){
         return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
+    }
+
+    public function comprobante(){
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago');
     }
 
     // public static function boot()

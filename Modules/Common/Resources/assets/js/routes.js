@@ -42,4 +42,10 @@ export default [
         component: require('./views/consultorios.vue').default,
         props: { clave: "Consultorios" },
     },
+
+    {
+        path: "/spa/common/estado-cuenta",
+        name: "general.estado.cuenta",
+        component: require('./views/EstadoCuenta.vue').default,
+    },
 ];

@@ -9,4 +9,10 @@ Route::group(['prefix' => 'facturacion'], function () {
     Route::get('ordenes-servicio/buscar/cuenta', 'OrdenServicioController@buscarCuenta');
     Route::get('ordenes-servicio/buscar/productos', 'OrdenServicioController@buscarProductos');
 
+    Route::get('estado-cuenta', 'EstadoCuentaController@index');
+    Route::get('estado-cuenta/cuenta', 'EstadoCuentaController@byAtencion');
+
+    Route::post('alta-administrativa','AltaAdministrativaController@index');
+    Route::post('cambio-financiamiento','CambioFuenteFinanciamientoController@cambiarFinanciamiento');
+
 });

@@ -105,5 +105,11 @@ export default {
             to: { name: "general.transacciones" },
             clave:"Sistema",
         },
+        {
+            icon: "mdi-clipboard-account",
+            title: "Estado Cuenta",
+            to: { name: "general.estado.cuenta" },
+            clave:"Sistema",
+        },
     ],
 };

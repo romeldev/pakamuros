@@ -21,7 +21,7 @@ class FacturacionCuentaAtencionPto extends ModelSIGH {
         'idPuntoCarga',
         'TotalConsumos',
         'TotalPagos',
-        'TotalReembolso',
+        'TotalPagosReembolso',
     ];
 
     protected $casts = [
@@ -29,7 +29,7 @@ class FacturacionCuentaAtencionPto extends ModelSIGH {
         'idPuntoCarga' => 'integer',
         'TotalConsumos' => 'float',
         'TotalPagos' => 'float',
-        'TotalReembolso' => 'float',
+        'TotalPagosReembolso' => 'float',
     ];
 
 
