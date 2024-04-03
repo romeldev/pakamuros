@@ -136,8 +136,9 @@ export default {
             this.ordenes.forEach(orden => {
                 //if(orden.Financiamiento.IdTipoFinanciamiento == 2){
                 if(this.cabecera.IdTipoFinanciamiento == 2 || this.cabecera.IdTipoFinanciamiento == 19 ){ // SIS
+                    this.cabecera.IdTipoFinanciamiento == 2 ? total+= parseFloat(orden.Total) : total+= parseFloat(orden.TotalPag);
                     //total+= parseFloat(orden.Total)
-                    total+= parseFloat(orden.TotalPag)
+                    //total+= parseFloat(orden.TotalPag)
                 }
   
             });

@@ -103,6 +103,10 @@ class EstadoCuentaController extends Controller
                 ->whereHas('producto', function($q){
                     $q->whereIn('NoCubreSIS',[0,1]);
                 })
+                ->whereHas('ordenServicio', function($q){
+                    $q->where('IdEstadoFacturacion','<>',9);
+                    $q->where('IdEstadoFacturacion','<>',12);
+                })
                 ->get();
 
             $data = $data->map(function ($data) use ($tipoFinanciamiento) {
