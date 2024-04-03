@@ -869,19 +869,19 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
-    
+
+
     public function getIdProvincia(Request $request)
     {
 
        $departamentoId = $request->input('departamentoId');
 
        $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
-       
+
        return response()->json($provincias);
 
     }
-    
+
     public function getIdDistrito(Request $request)
     {
 
@@ -889,7 +889,7 @@ class CommonController extends Controller
 
        //select * from Distritos where IdProvincia = 103;
        $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
-       
+
        return response()->json($distritos);
 
     }

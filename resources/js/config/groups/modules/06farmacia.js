@@ -22,6 +22,12 @@ export default {
             clave: "Ventas",
         },
         {
+            icon: "img-informe-medico",
+            title: "Intervenciones Sanitarias",
+            to: { name: "farmacia.intervencion_sanitaria" },
+            clave: "IntervencionS",
+        },
+        {
             icon: "mdi-clipboard-arrow-down-outline",
             title: "Nota Ingreso Farmacia",
             to: { name: "farmacia.nota.ingreso" },

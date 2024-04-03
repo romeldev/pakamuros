@@ -25,6 +25,11 @@ export default [
         component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
     },
     {
+        path: "/spa/farmacia/intervencion-sanitaria",
+        name: "farmacia.intervencion_sanitaria",
+        component: require('@moduleFarm/views/IntervencionSanitaria.vue').default,
+    },
+    {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
         children: [

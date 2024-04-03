@@ -86,4 +86,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
+    //intervencion-sanitaria
+    Route::apiResource('intervencion-sanitaria', 'IntervencionSanitariaController')
+        ->only(['index', 'show', 'store', 'destroy'])
+        ->parameters(['intervencion-sanitaria' => 'programa']);
 });
