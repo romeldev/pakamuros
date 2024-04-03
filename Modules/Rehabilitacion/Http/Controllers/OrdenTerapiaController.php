@@ -3,6 +3,7 @@
 namespace Modules\Rehabilitacion\Http\Controllers;
 
 use App\Services\Ticket;
+use App\Services\TicketGenerator;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\ConsultaExterna\TriajeCe;
@@ -118,11 +119,16 @@ class OrdenTerapiaController extends Controller
         return $pdf->inline();
     }
 
-    public function ticketMedico(OrdenTerapia $ordenTerapia)
+    public function ticketMedico(Request $request, OrdenTerapia $ordenTerapia)
     {
-        $view = view('rehabilitacion::reports.ordenTerapia.ticket_medico', compact('ordenTerapia'))->render();
-        // return $view;
-        return Ticket::generate($view, 76, null, 'Triaje.pdf');
+        $usuarioImprime = auth()->user();
+        $usuarioImprime = $usuarioImprime? $usuarioImprime->Nombres.' '.$usuarioImprime->ApellidoPaterno: 'Desconocido';
+
+        $view = view('rehabilitacion::reports.ordenTerapia.ticket_medico', compact('ordenTerapia', 'usuarioImprime'))->render();
+
+        if( $request->format=='html' ) return $view;
+
+        return TicketGenerator::make($view, 80, 90);
     }
 
     public function hojaTecnologo(OrdenTerapia $ordenTerapia)

@@ -3,6 +3,7 @@
 namespace Modules\CentroQuirurgico\Models;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Configuracion\FactCatalogoServicios;
+use App\SIGH\Models\Common\Diagnostico;
 
 class IntervencionSSOP extends Model
 {
@@ -21,4 +22,8 @@ class IntervencionSSOP extends Model
         return $this->belongsTo(FactCatalogoServicios::class, 'producto_id');
     }
 
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'CodigoCIE10', 'CodigoCIE10');
+    }
 }

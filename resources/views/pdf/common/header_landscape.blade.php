@@ -1,17 +1,33 @@
 <!DOCTYPE html>
 <html>
-@php($headerPage = getDatosEncabezadoPdf())
+    @php
+    $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+    $getValue = function($codigo) use($datosGenerales) {
+        return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+    };
+    $nombre =  $getValue('NOMBRE');
+    $ruc =  $getValue('RUC_EESS');
+    $direccion =  $getValue('DIRECCION');
+    $telefono =  $getValue('TELEFONO');
+    $logoHospital = logoHospital('base64');    
+    @endphp
+
+
 <body>
 <header>
     <table width="100%">
         <tr class="">
             <td width="15%" rowspan="3" class="border-bottom">
-                <img src="{{ asset('img/hosp-svg.jpg') }}" alt="" style="width: 120px; height: 40px;">
+                @if ($logoHospital)
+                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 60px;">
+                @endif
+
+               
             </td>
             <td width="70%" class="text-center border-bottom">
-                <strong class="title">{{ $headerPage->nombre_establecimiento }}</strong> <br>
-                <span class="">RUC: {{ $headerPage->ruc }}</span> <br>
-                <span class="">{{ $headerPage->direccion }}</span> <br>
+                <strong class="title">{{ $nombre}}</strong> <br>
+                <span class="">RUC : {{ $ruc }}</span> <br>
+                <span class="">{{$direccion}}</span> <br>
             </td>
             <td width="15%" class="border-bottom mr-0">
                 <span>{{ date('d-m-Y') }}</span> <br>

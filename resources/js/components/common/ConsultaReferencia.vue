@@ -163,7 +163,7 @@ export default {
         canSelectEstado(item) {
             const estado = item.Estado?.Descripcion || null
 
-            return ['RECIBIDO', 'CITADO'].includes(estado)
+            return ['RECIBIDO', 'CITADO', 'ACEPTADO'].includes(estado)
         },
 
         onSelect(referencia) {

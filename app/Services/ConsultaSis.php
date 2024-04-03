@@ -101,25 +101,25 @@ class ConsultaSis {
 		if($sessionRes['success']===false) return $sessionRes;
 		$session = $sessionRes['data']['session'];
 
+
         $body =
         '<?xml version="1.0" encoding="utf-8"?>
-			<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-				xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-				<soap:Body>
-					<ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
-						<intOpcion>1</intOpcion>
-						<strAutorizacion>'.$session.'</strAutorizacion>
-						<strDni>'.$this->dni.'</strDni>
-						<strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
-						<strNroDocumento>'.$nroDocumento.'</strNroDocumento>
+            <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+                <soap:Body>
+                    <ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
+                        <intOpcion>'.$opcion.'</intOpcion>
+                        <strAutorizacion>'.$session.'</strAutorizacion>
+                        <strDni>'.$this->dni.'</strDni>
+                        <strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
+                        <strNroDocumento>'.$nroDocumento.'</strNroDocumento>
                         <strDisa>'.$disa.'</strDisa>
-						<strTipoFormato>'.$tipoFormato.'</strTipoFormato>
-						<strNroContrato>'.$nroContrato.'</strNroContrato>
-						<strCorrelativo>'.$correlativo.'></strCorrelativo>
-					</ConsultarAfiliadoFuaE>
-				</soap:Body>
+                        <strTipoFormato>'.$tipoFormato.'</strTipoFormato>
+                        <strNroContrato>'.$nroContrato.'</strNroContrato>
+                        <strCorrelativo>'.$correlativo.'></strCorrelativo>
+                    </ConsultarAfiliadoFuaE>
+                </soap:Body>
         </soap:Envelope>';
-
         
         try {
             $fetchService = config('sis.bridge');

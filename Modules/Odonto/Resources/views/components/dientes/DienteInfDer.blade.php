@@ -1,5 +1,5 @@
 @php
-$cond = needle($customDiente)->preProcCond;
+    $cond = needle($customDiente)->preProcCond;
 @endphp
 <svg viewBox="0 0 53 160" class="svg-odonto-container {{ $diente->transform_svg }}">
     <text x="23" y="152">
@@ -215,7 +215,7 @@ $cond = needle($customDiente)->preProcCond;
     @endif
     @if (needle($cond)->pieza_dentaria_clavija)
         <g class="svg-blue {{ needle(needle($cond)->pieza_dentaria_clavija)->getClasses }}">
-            <polygon points="18,120 30,140 42,120"/>
+            <polygon points="18,120 30,140 42,120" />
         </g>
     @endif
     @if (needle($cond)->pieza_dentaria_supernumeraria)
@@ -227,7 +227,7 @@ $cond = needle($customDiente)->preProcCond;
         </g>
     @endif
     @if (needle($cond)->pulpotomia)
-        <g  class="{{ needle(needle($cond)->pulpotomia)->getClasses }}">
+        <g class="{{ needle(needle($cond)->pulpotomia)->getClasses }}">
             <polygon points="20,50 40,50 40,70 20,70" />
         </g>
     @endif
@@ -263,6 +263,18 @@ $cond = needle($customDiente)->preProcCond;
         <g class="{{ needle(needle($cond)->sellantes)->getClasses }}">
             <line x1="20" y1="60" x2="40" y2="60"></line>
             <line x1="30" y1="50" x2="30" y2="70"></line>
+        </g>
+    @endif
+    @if (needle($cond)->giroversion_der)
+        <g class="svg-blue">
+            <path fill="none" stroke-width="3" d="M10 35 C 20 15, 40 15, 50 35"></path>
+            <path fill="none" stroke-width="3" d="M40 35 L 50 35 L 50 20"></path>
+        </g>
+    @endif
+    @if (needle($cond)->giroversion_izq)
+        <g class="svg-blue">
+            <path fill="none" stroke-width="3" d="M10 35 C 20 15, 40 15, 50 35"></path>
+            <path fill="none" stroke-width="3" d="M20 35 L 10 35 L 10 20"></path>
         </g>
     @endif
 </svg>

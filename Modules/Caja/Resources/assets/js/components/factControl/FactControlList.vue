@@ -1,8 +1,8 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION" @click:search="$refs.dataTable.getRecords()"
-                filter crud>
+            <CDataFilter iconTag="gif-recibo" textTag="CONTROL DE FACTURACION"
+                @click:search="$refs.dataTable.getRecords()" filter crud>
                 <template #body.append>
                     <v-col cols="12" md="2">
                         <VCheckbox3 v-model="form.sync" valueTrue="1" valueFalse="0" label="SYNC"
@@ -26,13 +26,20 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch :filters="form" showExpand
+                singleExpand>
                 <template #enviado="{ item }">
-                    <v-chip :color="item.enviado ? 'success' : 'error'" x-small>{{ item.enviado ? 'SI' : 'NO' }}</v-chip>
+                    <v-chip :color="item.enviado ? 'success' : 'error'" x-small>{{ item.enviado ? 'SI' : 'NO'
+                        }}</v-chip>
                 </template>
                 <template #procesado="{ item }">
                     <v-chip :color="item.procesado ? 'success' : 'error'" x-small>{{ item.procesado ? 'SI' : 'NO'
-                    }}</v-chip>
+                        }}</v-chip>
+                </template>
+                <template #expandedItem="{ item, headers }">
+                    <td :colspan="headers.length" class="px-0">
+                        {{item.respuesta}}
+                    </td>
                 </template>
             </CDataTable>
         </v-card-text>

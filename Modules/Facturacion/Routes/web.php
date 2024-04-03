@@ -8,5 +8,6 @@ Route::group(['prefix' => 'facturacion'], function () {
 
     Route::get('ordenes-servicio/buscar/cuenta', 'OrdenServicioController@buscarCuenta');
     Route::get('ordenes-servicio/buscar/productos', 'OrdenServicioController@buscarProductos');
+    Route::get('validate', 'FacturacionController@getValidate');
 
 });

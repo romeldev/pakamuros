@@ -31,7 +31,7 @@ class MedicamentosNsFarmResource extends JsonResource
             'Cantidad' => (float)$this->Cantidad,
             'IdAlmacen' => (int)$this->idAlmacen,
             'Saldo' => (float)$this->Cantidad,
-            'RegistroSanitario' => $this->RegistroSanitario->RegistroSanitario,
+            'RegistroSanitario' => $this->RegistroSanitarioView->RegistroSanitario,
             'Precio' => $this->precio($TipoPrecioNiNs),
         ];
     }

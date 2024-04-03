@@ -29,8 +29,8 @@ class NotaIngresoController extends Controller
     public function show($ingreso)
     {
         $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
+        $idAlmacen = $ingreso->idAlmacenDestino;
         $ingreso->load([
-            'detalles.bien.saldos',
             'notaIngreso.atencion.cuenta',
             'notaIngreso.comprobante',
             'estado',
@@ -38,24 +38,32 @@ class NotaIngresoController extends Controller
             'tipoDocumento',
             'origen',
             'destino',
+            'detalles.bien',
+            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            },
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
 
     public function fix()
     {
-        $records = MovIngreso::select('idTipoConcepto')
-        ->with('tipoConcepto')
-        ->whereHas('notaIngreso')
-        ->whereHas('destino', function ($q) {
-            $q->where('idTipoLocales', 'F');
-        })
-        ->groupBy('idTipoConcepto')
-        ->get();
-        dd($records->toArray());
-        foreach ($records as $key => $row) {
-            $row->idPaciente = $row->atencion->IdPaciente;
-            $row->save();
+        $all = \Modules\Farmacia\Models\SaldoDetallado::whereNull('RegistroSanitario')->limit(100)->get();
+        // dd($all->toArray());
+        foreach ($all as $saldo) {
+            $reg = \Modules\Farmacia\Models\RegistroSanitarioView::where('IdProducto', $saldo->idProducto)
+                ->whereLote($saldo->Lote)
+                ->whereDate('FechaVencimiento', $saldo->FechaVencimiento->format('Y-m-d'))
+                ->where('IdTipoSalidaBienInsumo', $saldo->IdTipoSalidaBienInsumo)
+                ->first();
+            // dd($reg->toArray(), $saldo->toArray());
+            if (empty($reg)) {
+                $saldo->RegistroSanitario = $reg->RegistroSanitario;
+                $saldo->save();
+            } else {
+                $saldo->RegistroSanitario = 'S/R';
+                $saldo->save();
+            }
         }
         return response()->json('Ok', 200);
     }
@@ -73,7 +81,7 @@ class NotaIngresoController extends Controller
         return response()->json('Ok', 200);
     }
 
-public function destroy(NotaIngreso $ingreso, Request $request)
+    public function destroy(NotaIngreso $ingreso, Request $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -87,7 +95,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
         return response()->json('Ok', 200);
     }
 
-    public function ticket(NotaIngreso $ingreso, $formato = '70')
+    public function export(NotaIngreso $ingreso, $formato = 'ticket')
     {
         $ingreso->load([
             "Movimiento.Detalles",
@@ -95,9 +103,15 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
-        // dd($ingreso->toArray());
-        $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        if ($formato === 'ticket') {
+            $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
+            return MPDFClass::makeTicket($html,  70);
+        }else{
+            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
+            return $mpdf->stream();
+        }
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

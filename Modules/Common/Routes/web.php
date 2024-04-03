@@ -55,6 +55,9 @@ Route::prefix('common')->group(function() {
     Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
 
+    Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+
+
 
     Route::prefix('seguridad')->group(function() {
 
@@ -120,6 +123,10 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
+
+        Route::apiResource('/establecimientos','EstablecimientoController')
+        ->parameters(['establecimientos' => 'establecimientos']);
+
 
     Route::apiResource('/tipos-empleados','TipoEmpleadoController')
         ->parameters(['tipos-empleados' => 'tipoEmpleado']);

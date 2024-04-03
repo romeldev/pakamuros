@@ -15,7 +15,7 @@ class MovDetalleValueResource extends JsonResource
     public function toArray($request)
     {
         return [
-            'Lote'              => $this->LoteTrim,
+            'Lote'              => $this->Lote,
             'FechaVencimiento'  => $this->FechaVencimiento->format('Y-m-d'),
             'Cantidad'          => $this->Cantidad,
             'Precio'            => $this->Precio,

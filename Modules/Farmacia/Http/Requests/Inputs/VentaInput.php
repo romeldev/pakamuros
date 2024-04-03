@@ -23,10 +23,9 @@ class VentaInput
             $inputs['Detalles'] = $detalles;
         }
         if ($method === 'DELETE' && $inputs['Despachado']) {
-            $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacen'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
             }
             $inputs['Detalles'] = $detalles;

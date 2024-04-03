@@ -135,7 +135,8 @@ class FuaRequest extends FormRequest
 
         if( $this->IdTipoAtencion == TipoAtencion::REFERENCIA){
             $rules['OrigenRefRenaes'] = 'required';
-            $rules['OrigenRefNumero'] = 'required|digits_between:1,20';
+            // $rules['OrigenRefNumero'] = 'required|digits_between:1,20';
+            $rules['OrigenRefNumero'] = 'required|max:20|regex:/^\d+-\d+$/';
         }
 
         if( in_array($this->IdModalidadAtencion, [2,3,6]) ){
@@ -145,7 +146,8 @@ class FuaRequest extends FormRequest
 
         if( in_array($this->IdDestinoAsegurado, [3,4,5,6]) ){
             $rules['DestinoRefRenaes'] = 'required';
-            $rules['DestinoRefNumero'] = 'nullable|digits_between:0,20';
+            // $rules['DestinoRefNumero'] = 'nullable|digits_between:0,20';
+            $rules['DestinoRefNumero'] = 'nullable|max:20|regex:/^\d+-\d+$/';
         }
 
         if(in_array($this->IdCondicionMaterna, [1, 2])){

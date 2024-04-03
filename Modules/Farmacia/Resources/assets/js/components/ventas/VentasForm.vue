@@ -6,10 +6,11 @@
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
             <div style="width: 20rem;">
-                <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false" v-model="form.IdReceta"
-                    :background-color="form.IdAlmacen ? 'blue lighten-5' : null" :readonly="readonly"
-                    :disabled="disabled.IdReceta" :loading="form.busy" :errorMessages="form.errors.get('IdReceta')"
-                    @handleItem="handleReceta" @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
+                <RecetaField ref="recetaFieldRef" clearable disabledSearched :onlyVigente="false"
+                    v-model="form.IdReceta" :background-color="form.IdAlmacen ? 'blue lighten-5' : null"
+                    :readonly="readonly" :disabled="disabled.IdReceta" :loading="form.busy"
+                    :errorMessages="form.errors.get('IdReceta')" @handleItem="handleReceta"
+                    @keydown:enter="searchReceta('enter')" @click:clear="clearReceta()">
                 </RecetaField>
             </div>
         </template>
@@ -51,14 +52,14 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
-                            <v-text-field label="Fecha Registro" type="datetime-local" hide-details="auto" dense outlined
-                                readonly v-model="form.FechaCreacion" :loading="form.busy"
+                            <v-text-field label="Fecha Registro" type="datetime-local" hide-details="auto" dense
+                                outlined readonly v-model="form.FechaCreacion" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaCreacion')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="2">
-                            <v-text-field label="Estado" hide-details="auto" dense outlined readonly v-model="form.Estado"
-                                :loading="form.busy" :error-messages="form.errors.get('Estado')">
+                            <v-text-field label="Estado" hide-details="auto" dense outlined readonly
+                                v-model="form.Estado" :loading="form.busy" :error-messages="form.errors.get('Estado')">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -123,11 +124,11 @@
                         <v-col cols="3">
                         </v-col>
                         <v-col cols="2">
-                            <PacienteField clearable returnObject ref="pacienteFieldRef" v-model="form.NroHistoriaClinica"
-                                :disabled="disabled.IdPaciente" :loading="form.busy"
+                            <PacienteField clearable returnObject ref="pacienteFieldRef"
+                                v-model="form.NroHistoriaClinica" :disabled="disabled.IdPaciente" :loading="form.busy"
                                 :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
-                                @keydown:enter="searchPaciente()" @change="searchPaciente()" @handleItem="handlePaciente"
-                                @click:clear="clearPaciente()">
+                                @keydown:enter="searchPaciente()" @change="searchPaciente()"
+                                @handleItem="handlePaciente" @click:clear="clearPaciente()">
                             </PacienteField>
                         </v-col>
                         <v-col cols="3">
@@ -137,8 +138,8 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field hide-details="auto" dense outlined readonly v-model="IAFAMsg" :loading="form.busy"
-                                :error-messages="form.errors.get('IAFA')" class="pt-0-fix">
+                            <v-text-field hide-details="auto" dense outlined readonly v-model="IAFAMsg"
+                                :loading="form.busy" :error-messages="form.errors.get('IAFA')" class="pt-0-fix">
                                 <template #prepend>
                                     <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA No Cubre"
                                         class="fix-check-lbl" :disabled="disabled.IAFANoCubre"
@@ -156,8 +157,8 @@
                         </v-col>
                         <v-col cols="2" class="text-left">
                             <BuscadorServMed :TienePaquetes="true" :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5"
-                                :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar" title="Farmacia"
-                                v-if="showFarmBtn" ref="BuscadorServMed" hideStockZero />
+                                :IdTipoFinanciamiento="form.IdTipoFinanciamiento" @click:row="handleBuscar"
+                                title="Farmacia" v-if="showFarmBtn" ref="BuscadorServMed" hideStockZero />
 
                             <!-- <SelectorPaqueteFarmacia class="ml-3" ref="SelectorPaqueteFarmacia" :IdPuntoCarga="5"
                                 :IdFarmacia="form.IdAlmacen" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
@@ -173,6 +174,12 @@
                                     <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                         :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                         v-model="item.Nombre">
+                                    </v-text-field>
+                                </template>
+                                <template #FechaVencimiento="{ item }">
+                                    <v-text-field dense hide-details="auto" class="rm-inputline"
+                                        :background-color="detailsColor" v-model="item.FechaVencimiento"
+                                        :readonly="disableDetails || readonly" type="date">
                                     </v-text-field>
                                 </template>
                                 <template #Cantidad="{ item }">
@@ -240,16 +247,6 @@ export default {
             /*DETALLES*/
             Detalles: [],
         }),
-        respHeaders: [
-            { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
-            { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-            { text: "NombreProducto", value: "Nombre", sortable: false },
-            { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
-            { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-            { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
-            { text: "Total", value: "Total", sortable: false, "width": "5rem" },
-            { text: "", value: "actions", sortable: false, "width": "3rem" }
-        ],
     }),
     computed: {
         ...mapState({
@@ -259,8 +256,8 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
-            prescriptores: state => state.repo.maestras.medicos || [],
-            // medicos: state => state.repo.maestras.medicos,
+            // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
+            prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
@@ -303,11 +300,27 @@ export default {
         atencionErrorMessages() {
             let err1 = this.form.errors.get('IdCuenta');
             let err2 = this.form.errors.get('FuaCodigoPrestacion');
-            // if (!this.isNull(err1) && !this.isNull(err2)) {
-            //     return err1.concat(err2);
-            // }
             return err1 || err2 || null;
         },
+        respHeaders() {
+            let items = [
+                { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
+                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
+                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
+                { text: "F.Venc", value: "FechaVencimiento", sortable: false, "width": "5rem" },
+                { text: "TipoSalida", value: "TipoSalida", sortable: false, "width": "5rem" },
+                { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
+                { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
+                { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Total", value: "Total", sortable: false, "width": "5rem" },
+                { text: "", value: "actions", sortable: false, "width": "3rem" }
+            ];
+            if (this.isCreate) {
+                return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
+            }
+            return items;
+        }
     },
     mounted() {
     },

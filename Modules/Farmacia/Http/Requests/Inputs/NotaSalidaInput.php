@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Requests\Inputs;
 
 use App\Models\Parametros;
+use Modules\Farmacia\Models\NotaSalida;
 use Modules\Farmacia\Models\SaldoDetallado;
 
 class NotaSalidaInput
@@ -28,12 +29,17 @@ class NotaSalidaInput
             }
             $inputs['Detalles'] = $detalles;
         }
-        if ($method === 'DELETE' && $inputs['Despachado']) {
-            $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacen'], $prodIds, $idTipoSalida)->lockForUpdate()->get();
+        if ($method === 'DELETE') {
+            $salida = NotaSalida::where('MovNumero', $inputs['MovNumero'])->first();
+            $generaNIAuto = $salida->generNIenFormaAutomatica();
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = $allSaldos->where('idProducto', $detalle['IdProducto']);
+                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacenOrigen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
+                if (!$generaNIAuto) continue;
+                $saldosNI = SaldoDetallado::WhereFarmPuedeDispensarLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
+                $detalle['DBSaldosNI'] = $saldosNI;
+                // dd($saldos->toArray(), $saldosNI->toArray(), $inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo']);
             }
             $inputs['Detalles'] = $detalles;
         }

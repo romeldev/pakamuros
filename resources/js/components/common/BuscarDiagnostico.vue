@@ -176,8 +176,10 @@ export default {
                     ...this.form.data(),
                     page: this.options.page,
                     itemsPerPage: this.options.itemsPerPage,
+                    servicio: 'diagnosticos'
                 }
                 const {data} = await this.form.get('/buscar/diagnosticos', {params})
+                console.log(data)
                 this.items = data.data
                 this.totalItems = data.total
             } catch (error) {
