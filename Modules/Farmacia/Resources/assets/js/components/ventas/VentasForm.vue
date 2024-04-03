@@ -512,7 +512,7 @@ export default {
             this.form.IdServicioPaciente = item.IdServicio;
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
-            this.form.IdPrescriptor = item.IdMedico;
+            this.form.IdPrescriptor = item.IdUserMedico;
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
