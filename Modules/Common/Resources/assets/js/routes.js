@@ -44,8 +44,15 @@ export default [
     },
 
     {
+<<<<<<< HEAD
         path: "/spa/common/estado-cuenta",
         name: "general.estado.cuenta",
         component: require('./views/EstadoCuenta.vue').default,
+=======
+        path: "/spa/common/establecimientos",
+        name: "common.establecimientos",
+        component: require('./views/establecimientos.vue').default,
+        props: { clave: "Establecimientos" },
+>>>>>>> b6dd40bb268b3b5ee41cfe0f814534313faee12c
     },
 ];

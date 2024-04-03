@@ -29,8 +29,8 @@ class NotaIngresoController extends Controller
     public function show($ingreso)
     {
         $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
+        $idAlmacen = $ingreso->idAlmacenDestino;
         $ingreso->load([
-            'detalles.bien.saldos',
             'notaIngreso.atencion.cuenta',
             'notaIngreso.comprobante',
             'estado',
@@ -38,24 +38,32 @@ class NotaIngresoController extends Controller
             'tipoDocumento',
             'origen',
             'destino',
+            'detalles.bien',
+            "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            },
         ]);
         return response()->json(NotaIngresoShowResource::make($ingreso));
     }
 
     public function fix()
     {
-        $records = MovIngreso::select('idTipoConcepto')
-        ->with('tipoConcepto')
-        ->whereHas('notaIngreso')
-        ->whereHas('destino', function ($q) {
-            $q->where('idTipoLocales', 'F');
-        })
-        ->groupBy('idTipoConcepto')
-        ->get();
-        dd($records->toArray());
-        foreach ($records as $key => $row) {
-            $row->idPaciente = $row->atencion->IdPaciente;
-            $row->save();
+        $all = \Modules\Farmacia\Models\SaldoDetallado::whereNull('RegistroSanitario')->limit(100)->get();
+        // dd($all->toArray());
+        foreach ($all as $saldo) {
+            $reg = \Modules\Farmacia\Models\RegistroSanitarioView::where('IdProducto', $saldo->idProducto)
+                ->whereLote($saldo->Lote)
+                ->whereDate('FechaVencimiento', $saldo->FechaVencimiento->format('Y-m-d'))
+                ->where('IdTipoSalidaBienInsumo', $saldo->IdTipoSalidaBienInsumo)
+                ->first();
+                // dd($reg->toArray(), $saldo->toArray());
+            if (empty($reg)) {
+                $saldo->RegistroSanitario = $reg->RegistroSanitario;
+                $saldo->save();
+            } else{
+                $saldo->RegistroSanitario = 'S/R';
+                $saldo->save();
+            }
         }
         return response()->json('Ok', 200);
     }

@@ -7,8 +7,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\NotaSalidaRequest;
-use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaResource;
-use Modules\Farmacia\Http\Resources\NotaIngreso\NotaSalidaShowResource;
+use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaResource;
+use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaShowResource;
 use Modules\Farmacia\Models\NotaSalida;
 
 class NotaSalidaController extends Controller
@@ -28,13 +28,17 @@ class NotaSalidaController extends Controller
     public function show($salida)
     {
         $salida = NotaSalida::where('MovNumero', $salida)->first();
+        $idAlmacen = $salida->idAlmacenOrigen;
         $salida->load([
-            'detalles.bien.saldos',
-            'estado',
-            'tipoConcepto',
-            'tipoDocumento',
-            'origen',
-            'destino',
+            'Estado',
+            'TipoConcepto',
+            'TipoDocumento',
+            'Origen',
+            'Destino',
+            "Detalles.Bien",
+            "Detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+                $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            },
         ]);
         return response()->json(NotaSalidaShowResource::make($salida));
     }
@@ -52,11 +56,12 @@ class NotaSalidaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function destroy(NotaSalida $salida, Request $request)
+    public function destroy($salida, Request $request)
     {
+        $salida = NotaSalida::where('MovNumero', $salida)->first();
         DB::connection('sigh')->beginTransaction();
         try {
-            $salida->load('Movimiento.Detalles');
+            $salida->load('Detalles');
             $salida->anular($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {

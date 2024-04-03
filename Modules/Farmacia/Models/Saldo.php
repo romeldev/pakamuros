@@ -41,7 +41,7 @@ class Saldo extends ModelSIGH
     /**
      * @param $fechaVencimiento d-m-Y
      */
-    public static function actualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento, int $cantidad, $precio, int $idTipoSalidaBienInsumo)
+    public static function actualizaSaldosPorProductoDeprecated($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento, int $cantidad, $precio, int $idTipoSalidaBienInsumo)
     {
         $upd_data = [
             $entradaSalida,
@@ -57,6 +57,23 @@ class Saldo extends ModelSIGH
         //dd($fechaVencimiento, $idProducto, $idAlmacen);
 
         return DB::connection("sigh")->statement("EXEC FarmActualizaSaldosPorProducto ?,?,?,?,?,?,?,?", $upd_data);
+    }
+
+    public static function actualizaSaldosPorProducto($entradaSalida, $idAlmacen, $idProducto, $lote, $fechaVencimiento, int $cantidad, $precio, int $idTipoSalidaBienInsumo, $registroSanitario)
+    {
+        $params = [
+            $entradaSalida,
+            $idAlmacen,
+            $idProducto,
+            $lote,
+            $fechaVencimiento,
+            $cantidad,
+            $precio,
+            $idTipoSalidaBienInsumo,
+            $registroSanitario
+        ];
+
+        return DB::connection("sigh")->statement("EXEC FarmHGJActualizaSaldosPorProducto ?,?,?,?,?,?,?,?,?", $params);
     }
 
     public static function actualizaSaldosMensual($entradaSalida, $idAlmacen, $idProducto, int $cantidad, $fechaMov, $lote, $fechaVencimiento, $precio, int $idTipoSalidaBienInsumo)

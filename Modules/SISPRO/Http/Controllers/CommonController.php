@@ -42,7 +42,7 @@ class CommonController extends Controller
 
         $data['lugaresAtencion'] = LugarAtencion::displaySelect();
 
-        $data['tiposAtencion'] = TipoAtencion::displaySelect();
+        $data['tiposAtencion'] = TipoAtencion::where('IdTipoAtencion', '<>', TipoAtencion::SIN_TIPO)->displaySelect();
 
         $data['tiposDocumentos'] = TipoDocumento::whereIn('IdTipoDocumento', [1, 3, 4, 2])->displaySelect();
 

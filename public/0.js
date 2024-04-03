@@ -2111,19 +2111,26 @@ __webpack_require__.r(__webpack_exports__);
   clave: "CQ",
   title: "Centro Quirúrgico",
   items: [{
-    icon: "img-sala-de-operaciones",
+    icon: "mdi-file-document-outline",
     title: "Solicitud SOP",
     to: {
       name: "CQ.solicitudSOP"
     },
     clave: "SalaOp"
-  }, {
-    icon: "img-programacion",
-    title: "Programación SOP",
+  },
+  // {
+  //     icon: "img-programacion",
+  //     title: "Programación SOP",
+  //     to: { name: "CQ.programacionSOP" },
+  //     clave: "SalaOp",
+  // },
+  {
+    icon: "mdi-calendar-account-outline",
+    title: "Programaciones",
     to: {
-      name: "CQ.programacionSOP"
+      name: "cqx.programaciones"
     },
-    clave: "PCMX"
+    clave: "ProgramacionCqx"
   }]
 });
 
@@ -2202,12 +2209,33 @@ __webpack_require__.r(__webpack_exports__);
   clave: "SG",
   title: "Farmacia",
   items: [{
+    icon: "mdi-auto-download",
+    title: "Nota Ingreso Almacén",
+    to: {
+      name: "farmacia.almacen.nota.ingreso"
+    },
+    clave: "NI"
+  }, {
+    icon: "mdi-auto-upload",
+    title: "Nota Salida Almacén",
+    to: {
+      name: "farmacia.almacen.nota.salida"
+    },
+    clave: "NS"
+  }, {
     icon: "img-ventas",
     title: "Ventas",
     to: {
       name: "farmacia.ventas"
     },
     clave: "Ventas"
+  }, {
+    icon: "img-informe-medico",
+    title: "Intervenciones Sanitarias",
+    to: {
+      name: "farmacia.intervencion_sanitaria"
+    },
+    clave: "IntervencionS"
   }, {
     icon: "mdi-clipboard-arrow-down-outline",
     title: "Nota Ingreso Farmacia",
@@ -2220,6 +2248,13 @@ __webpack_require__.r(__webpack_exports__);
     title: "Nota Salida Farmacia",
     to: {
       name: "farmacia.nota.salida"
+    },
+    clave: "NSF"
+  }, {
+    icon: "mdi-clipboard-arrow-up-outline",
+    title: "Inventarios",
+    to: {
+      name: "inventario.nota.salida"
     },
     clave: "NSF"
   }]
@@ -2644,6 +2679,13 @@ __webpack_require__.r(__webpack_exports__);
       name: "general.consultorios"
     },
     clave: "Especialidades"
+  }, {
+    icon: "img-farmacia",
+    title: "Establecimientos",
+    to: {
+      name: "general.establecimientos"
+    },
+    clave: "Especialidades" //???
   }, {
     icon: "mdi-monitor",
     title: "Sistema",
@@ -3303,6 +3345,22 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "id_saldos",
     color: ""
+  }, {
+    icon: "mdi-file-document",
+    title: "Kardex",
+    to: {
+      name: "farmacia.reporte.kardex"
+    },
+    clave: "id_kardex",
+    color: "error"
+  }, {
+    icon: "mdi-file-document",
+    title: "Devoluciones Paciente",
+    to: {
+      name: "farmacia.reporte.devoluciones.paciente"
+    },
+    clave: "id_saldos",
+    color: "error"
   }]
 });
 

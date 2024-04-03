@@ -42,8 +42,9 @@ Route::prefix('caja')->group(function() {
 
     Route::group(['prefix' => 'document'], function () {
         Route::get('print/{doc}/{format}', 'GestionController@document');
-        Route::post('registrar-notacredito', 'DocumentController@registrarNotaCredito');
         Route::post('store', 'DocumentController@store');
+        Route::post('registrar-notacredito', 'NotaCreditoController@store');
+        Route::get('nota-credito/{devolucion}/{format}', 'NotaCreditoController@formato');
     });
 
     Route::apiResource('fact-control', 'FactControlController')->only(['index', 'show','store']);

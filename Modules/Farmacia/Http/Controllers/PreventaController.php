@@ -6,8 +6,8 @@ use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Farmacia\Http\Requests\VentaStoreRequest;
-use Modules\Farmacia\Http\Resources\PreventaListResource;
-use Modules\Farmacia\Http\Resources\PreventaResource;
+use Modules\Farmacia\Http\Resources\Venta\PreventaListResource;
+use Modules\Farmacia\Http\Resources\Venta\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class PreventaController extends Controller
