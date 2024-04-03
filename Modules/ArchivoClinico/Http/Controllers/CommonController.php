@@ -15,6 +15,7 @@ use Modules\ArchivoClinico\Models\EstadoBusquedaHC;
 use Modules\ArchivoClinico\Models\Gestion;
 use Modules\ArchivoClinico\Models\MotivoHCNoUbicada;
 use Modules\ArchivoClinico\Models\MotivoMovimientoHistoria;
+use Modules\Common\Models\Parametro;
 use Modules\Hospitalizacion\Entities\TipoServicio;
 use Modules\Programacion\Models\Consultorio;
 
@@ -140,6 +141,7 @@ class CommonController extends Controller
             'RecetasFarm.Detalles.Item',
 
             'RecetasServ',
+            'RecetasServ.OrdenLab',
             'RecetasServ.Estado',
             'RecetasServ.PuntoCarga',
             'RecetasServ.Detalles.Item',
@@ -162,7 +164,11 @@ class CommonController extends Controller
                                             'EmpleadoNombres' => auth()->user()->Nombres .' '.auth()->user()->ApellidoPaterno .' '.auth()->user()->ApellidoMaterno,
                                             'Usuario' => auth()->user()->Usuario,
                                         ];
-        
+        $meta['idArchivoClinico']         = Parametro::where('Tipo','ID')
+                                                    ->where('Codigo','ARCHIVO_CLINICO')
+                                                    ->select('ValorInt')
+                                                    ->first();
+
 
 
         return response()->json($meta);
@@ -170,7 +176,7 @@ class CommonController extends Controller
 
    public function getMetaArchiveroHCForm(){
         $meta['servicioOptions']               = Consultorio::where('idEstado',1)->displaySelect();
-        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();      
+        $meta['tipoServicioOptions']           = TipoServicio::displaySelect();
         return response()->json($meta);
     }
 

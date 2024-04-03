@@ -9,7 +9,14 @@
 </head>
 
 <body>
-    <watermarkimage src="{{ public_path('img/hosp-svg.jpg') }}" alpha="0.1" size="140,80" />
+    @php
+         $logoHospital = logoHospital('base64');
+    @endphp
+    @if ($logoHospital)
+        <watermarkimage src="{{ $logoHospital }}" alt="Marca de Agua" alpha="0.1" size="140,80">
+    @endif
+
+    
     <div class="container">
         @foreach ($records as $date => $services)
             <div class="title-general">{{ $date }}</div>

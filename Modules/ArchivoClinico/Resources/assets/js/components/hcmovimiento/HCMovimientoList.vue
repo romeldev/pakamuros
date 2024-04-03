@@ -23,8 +23,8 @@
                 <v-col cols="12" sm="2">
                     <v-text-field dense outlined clearable
                         type="number"
-                        label="Hc"
-                        placeholder="Hc"
+                        label="N° Archivo"
+                        placeholder="N° Archivo"
                         v-model="form.nroHistoria"
                         hide-details
                         @keyup.enter="getData()"
@@ -58,16 +58,33 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable v-model="form.desde" label="Desde" type="date"></v-text-field>
+                    <v-text-field dense outlined clearable v-model="form.desde" label="Fecha Inicio" type="date"></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="2">
-                    <v-text-field dense outlined clearable v-model="form.hasta" label="Hasta" type="date"></v-text-field>
+                    <v-text-field dense outlined clearable v-model="form.hasta" label="Fecha Fin" type="date"></v-text-field>
                 </v-col>
                 
                 
             </v-row>
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
+
+                <template v-slot:[`item.pacienteNombre`]="{ item }">
+                    {{ item.pacienteNombre | capitalize }}
+                </template>
+
+                <template v-slot:[`item.FechaMovimiento`]="{ item }">
+                    {{ $moment(item.FechaMovimiento).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.origen.Nombre`]="{ item }">
+                    {{ item.origen.Nombre | capitalize }}
+                </template>
+
+                <template v-slot:[`item.destino.Nombre`]="{ item }">
+                    {{ item.destino.Nombre | capitalize }}
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item }">
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
@@ -124,7 +141,7 @@ export default {
             headers: [
                 { text: "ID", value: "IdMovimiento" },
                 { text: "Paciente", value: "pacienteNombre" },
-                { text: "Nro Historia", value: "paciente.NroHistoriaClinica" },
+                { text: "Nro Archivo", value: "paciente.NroHistoriaClinica" },
                 { text: "Fecha Movimiento", value: "FechaMovimiento" },
                 { text: "Origen", value: "origen.Nombre" },
                 { text: "Destino", value: "destino.Nombre" },

@@ -9,15 +9,15 @@ use Illuminate\Foundation\Validation\ValidatesRequests;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\ArchivoClinico\Http\Resources\CitaResource;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
-use App\Models\Atencion;
 use App\Models\Paciente;
-use Modules\ArchivoClinico\Http\Resources\AtencionHospResource;
+use App\Models\Parametros;
+use App\SIGH\Models\Common\Auditoria;
+use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
-use Modules\ConsultaExterna\Models\Cita;
+use Modules\ArchivoClinico\Http\Resources\HistoriaSolicitadaResource;
 
 class MovimientoHCController extends Controller
 {
@@ -80,12 +80,26 @@ class MovimientoHCController extends Controller
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
 
-        $data = Cita::with(['atencion:IdAtencion,IdFormaPago,idFuenteFinanciamiento',
+        //$data2 = HistoriaSolicitada::
+
+        $tipoMotivoServicio = [
+            1 =>  1, //CE
+            2 =>  3, // HOSPI
+            3 =>  2// EMER
+        ];
+        $tipoServicio = $tipoMotivoServicio[intval($request->IdMotivo)];
+
+        $data = HistoriaSolicitada::with(['atencion:IdAtencion,IdCuentaAtencion,IdFormaPago,idFuenteFinanciamiento',
                                     'servicio:IdServicio,Nombre',
+                                    'atencion.cuenta:IdCuentaAtencion',
+                                    'atencion.ordenesServicio:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
-                                    'atencion.formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago'])
+                                    'atencion.tipoFinanciamiento:IdTipoFinanciamiento,Descripcion,GeneraPago'])
+                                    ->whereHas('atencion', function($q) use($tipoServicio){
+                                            $q->where('IdTipoServicio',$tipoServicio);
+                                    })
                                     ->when($request->hc, function($q, $value){
                                         $q->whereHas('paciente', function ($q) use ($value) {
                                             $q->where('NroHistoriaClinica','=', $value);
@@ -94,13 +108,13 @@ class MovimientoHCController extends Controller
                                     ->when($request->fecha, function($q) use($request){
                                         if ($request->operadorFiltro) {
                                             if ($request->operadorFiltro == 'entre') {
-                                                $q->whereDate('Fecha', '>=', $request->fecha)
-                                                    ->whereDate('Fecha', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
+                                                $q->whereDate('FechaRequerida', '>=', $request->fecha)
+                                                    ->whereDate('FechaRequerida', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha );
                                             }else {
-                                                $q->whereDate('Fecha',$request->operadorFiltro,$request->fecha);
+                                                $q->whereDate('FechaRequerida',$request->operadorFiltro,$request->fecha);
                                             }
                                         }else{
-                                            $q->whereDate('Fecha','=',$request->fecha);
+                                            $q->whereDate('FechaRequerida','=',$request->fecha);
                                         }
                                         
                                     })
@@ -109,23 +123,18 @@ class MovimientoHCController extends Controller
                                     })
                                     ->when($request->turno != 'X', function($q)use ($request){
                                         if($request->turno == 'M'){
-                                            $q->whereTime('HoraInicio', '<=', '12:59:00');
+                                            $q->whereTime('HoraRequerida', '<=', '12:59:00');
                                         }else{
-                                            $q->whereTime('HoraInicio', '>=', '13:00:00');
+                                            $q->whereTime('HoraRequerida', '>=', '13:00:00');
                                         }
                                     })
-                                    ->with(['facturacionCuentaAtencion' => function ($query) {
-                                        $query->whereHas('atencion.formaPago', function ($subquery) {
-                                            $subquery->where('GeneraPago', '1');
-                                        });
-                                    },'facturacionCuentaAtencion.estadosCuenta'])
-                                    ->orderBy('Fecha')
-                                    ->orderBy('HoraInicio')
-                                    ->get();                          
-        return CitaResource::collection($data);
+                                    ->orderBy('FechaRequerida')
+                                    ->orderBy('HoraRequerida')
+                                    ->get();                        
+        return HistoriaSolicitadaResource::collection($data);
     }
 
-    public function listHospitalizacionFilter( Request $request){
+    /*public function listHospitalizacionFilter( Request $request){
         $this->validate($request, [
             'IdMotivo' => 'required',
             'fecha' => 'required',
@@ -181,7 +190,7 @@ class MovimientoHCController extends Controller
 
         return AtencionHospResource::collection($data);
 
-    }
+    }*/
 
     public function listEmpleadoFilter(Request $request){
         $data = trim($request->data);
@@ -261,28 +270,21 @@ class MovimientoHCController extends Controller
         return HistoriaMovimientoResource::collection($data);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('archivoclinico::create');
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
     public function store(Request $request)
     {   
         $formData = $request->input('formData');
-        DB::beginTransaction();
+        $generaHistoriaSolicitada = array(4,5,6,8,10);
+        $idMotivo = intval($formData['IdMotivo']);
+        DB::connection('sigh')->beginTransaction();
+        
         try {
+            $grupoMovimiento = $this->parametroGrupoMovimiento();
             $cant = 0;
+            $historiaSolicitada = null;
             foreach ($request->input('elementos') as $data) {
-                MovimientoHistoria::create([
+                if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($formData, $data);
+                $movimiento = MovimientoHistoria::create([
                     'IdPaciente' => $data['paciente_id'],
                     'FechaMovimiento'=> Carbon::now(),
                     'IdMotivo'  => $formData['IdMotivo'],
@@ -292,49 +294,34 @@ class MovimientoHCController extends Controller
                     'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdGrupoMovimiento' => 516342,
+                    'IdGrupoMovimiento' => $grupoMovimiento,
                     'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
 
                 ]);
+                
+                if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
+                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];
+                    HistoriaSolicitada::find($idHistoriaSolicitud)->update([
+                        'IdMovimiento' => $movimiento->IdMovimiento,
+                    ]);
+                }
+                    
+                Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray() );
                 $cant++;
             }
-            DB::commit();
-            return response()->json(['message'=>true , 'cant'=> $cant]);// new MovimientoHCResource($data);
+
+            DB::connection('sigh')->commit();
+            return response()->json(['message'=>true , 'cant'=> $cant]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
         }
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('archivoclinico::show');
-    }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('archivoclinico::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
     public function update(Request $request)
     {   
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
 
             MovimientoHistoria::find($request->IdMovimiento)->update([
@@ -342,30 +329,66 @@ class MovimientoHCController extends Controller
                 'IdEmpleadoRecepcion'   => $request->IdEmpleadoRecepcion,
                 'Observacion'           => $request->Observacion,
             ]);
-            DB::commit();
+            DB::connection('sigh')->commit();
             return response()->json(['message'=>true , 'data'=> $request->all()]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
         }
 
     }
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
+
     public function destroy(Request $request)
     {   
-        DB::beginTransaction();
+        DB::connection('sigh')->beginTransaction();
         try {
+
+            HistoriaSolicitada::where('IdMovimiento',$request->IdMovimiento)
+                                ->update([
+                                    'IdMovimiento' => null
+                                ]);
+
+            $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             $deleted = MovimientoHistoria::find($request->IdMovimiento)->delete();
-            DB::commit();
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray());                    
+            DB::connection('sigh')->commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
-            DB::rollBack();
+            DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function parametroGrupoMovimiento(){
+        $parametro = Parametros::where('Tipo','Correlativo')
+                    ->where('Codigo','AGRUP_MOV_HC')
+                    ->first();
+
+        $grupoMovimiento = $parametro->ValorInt +1;
+        DB::connection('sigh')->table('Parametros')
+                            ->where('IdParametro',$parametro->IdParametro)
+                            ->update(['ValorInt' => $grupoMovimiento]);
+        
+        return $grupoMovimiento;
+    }
+
+    public function historiaSolicitadaAgregar($formData, $historia){
+
+        $fecha = Carbon::now();
+        $hora = Carbon::now()->format('H:i');
+        return HistoriaSolicitada::create([
+            'IdMotivo'          => $formData['IdMotivo'],
+            'HoraRequerida'     => $hora,
+            'FechaRequerida'    => $fecha,
+            'HoraSolicitud'     => $hora,
+            'FechaSolicitud'    => $fecha,
+            'IdPaciente'        => $historia['paciente_id'],
+            'IdEmpleadoSolicita'=> auth()->user()->IdEmpleado,
+            'IdMovimiento'      => null,
+            'IdServicio'        => $historia['servicio_id'],
+            'IdAtencion'        => isset($historia['atencion_id']) ? $historia['atencion_id'] : null
+        ]);
+        //dd('xx');
     }
 }

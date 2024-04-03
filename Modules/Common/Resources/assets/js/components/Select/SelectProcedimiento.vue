@@ -5,6 +5,7 @@
         :items="items"
         :value="value"
         @input="$emit('input', $event)"
+        @change="onAdd"
         :loading="loading"
         :search-input.sync="search"
         hide-details="auto"
@@ -90,7 +91,7 @@ export default {
                     this.$refs.autocomplete.selectItem(this.items[0])
                     this.$emit('input', id)
                 })
-                
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al consultar y seleccionar el procedimientos')
@@ -126,6 +127,21 @@ export default {
                 this.loading = false
             }
         },
+
+        onAdd(id) {
+            if (this.isNull(id)) return
+            let item = this.items.find(x => x.IdProducto==id)
+            this.$emit('change', item)
+            // this.reset()
+        },
+
+        reset() {
+            this.items = []
+            this.page = 0
+            this.pageCount = 0
+            this.search = ''
+            this.$refs.autocomplete.reset()
+        }
     }
 }
 </script>

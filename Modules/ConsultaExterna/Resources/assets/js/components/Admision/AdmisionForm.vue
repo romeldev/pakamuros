@@ -9,6 +9,10 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
+
+
+
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -272,13 +276,32 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>REFERENCIA</b>
+
+                                        <v-spacer></v-spacer>
+                                        <v-btn color="#339DBF" x-small rounded outlined
+                                            @click="openBuscarReferencia()"
+                                            v-if="form.IdTipoReferenciaOrigen==1 && action=='create' && !form.IdReferenciaOrigen"
+                                        >
+                                            <v-icon small>mdi-magnify</v-icon>REFCON
+                                        </v-btn>
+
+                                        <!-- IdReferenciaOrigen -->
+                                        <v-chip color="#339DBF" small rounded outlined
+                                            v-if="form.IdReferenciaOrigen"
+                                        >
+                                            <span class="font-weight-bold">
+                                                ID: {{ form.IdReferenciaOrigen }}
+                                            </span>
+                                            <v-icon small right @click="removeReferencia()" v-if="action=='create'">mdi-close-circle</v-icon>
+                                        </v-chip>
+
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
                                             <!-- IdTipoReferenciaOrigen -->
                                             <v-col cols="12">
-                                                <v-select dense outlined clearable
+                                                <v-select dense outlined
                                                     :items="meta.tiposReferencia"
                                                     label="Tipo"
                                                     v-model="form.IdTipoReferenciaOrigen"
@@ -291,6 +314,8 @@
                                                         form.NroReferenciaOrigen = null
                                                         form.FechaReferencia = null
                                                     }"
+                                                    :readonly="form.IdReferenciaOrigen"
+                                                    :clearable="!form.IdReferenciaOrigen"
                                                 ></v-select>
                                             </v-col>
                                             <!-- IdEstablecimientoOrigen -->
@@ -301,7 +326,7 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('IdEstablecimientoOrigen')"
                                                     :error-messages="form.errors.get('IdEstablecimientoOrigen')"
-                                                    :append-icon="form.IdTipoReferenciaOrigen? 'mdi-magnify': null"
+                                                    :append-icon="form.IdTipoReferenciaOrigen? ( !form.IdReferenciaOrigen? 'mdi-magnify': null): null"
                                                     @click:append="openSearchEstablecimiento()"
                                                     readonly
                                                     :disabled="!form.IdTipoReferenciaOrigen"
@@ -311,11 +336,13 @@
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Numero"
+                                                    placeholder="00000-00000"
                                                     v-model="form.NroReferenciaOrigen"
                                                     hide-details="auto"
                                                     :error="form.errors.has('NroReferenciaOrigen')"
                                                     :error-messages="form.errors.get('NroReferenciaOrigen')"
                                                     :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :readonly="form.IdReferenciaOrigen"
                                                 ></v-text-field>
                                             </v-col>
                                             <!-- FechaReferencia -->
@@ -327,8 +354,14 @@
                                                     hide-details="auto"
                                                     :error="form.errors.has('FechaReferencia')"
                                                     :error-messages="form.errors.get('FechaReferencia')"
-                                                    :disabled="!form.IdTipoReferenciaOrigen"
+                                                    :disabled="!form.IdTipoReferenciaOrigen "
+                                                    :readonly="form.IdReferenciaOrigen"
                                                 ></v-text-field>
+                                            </v-col>
+                                            <v-col cols="12" v-if="form.errors.has('IdReferenciaOrigen')">
+                                                <v-alert dense outlined type="error">
+                                                    {{ form.errors.get('IdReferenciaOrigen') }}
+                                                </v-alert>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -350,6 +383,14 @@
             </v-card-text>
 
             <v-card-actions>
+
+                <v-btn small class="info"
+                    v-if="form.Paciente.IdPaciente"
+                    @click="goHojaFiliacion(form.Paciente.IdPaciente)"
+                >
+                    Hoja de filiación
+                </v-btn>
+
                 <v-chip color="orange"
                     text-color="white"
                     v-if="form.EsCitaAdicional"
@@ -410,6 +451,8 @@
         <BuscarEstablecimiento ref="BuscarEstablecimiento"
             @click:select="setEstablecimiento($event)"
         />
+
+        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
     </v-dialog>
 </template>
 
@@ -466,6 +509,7 @@ export default {
                 NroReferenciaOrigen: null,
                 FechaReferencia: null, // (citas)
                 NroExpediente: null,
+                IdReferenciaOrigen: null,
 
                 IdProgramacion: null,
 
@@ -481,6 +525,7 @@ export default {
                     NumeroHistoria: null,
                     NumeroArchivo: null,
                     Imagen: null,
+                    Telefono: null,
                 },
 
                 Filiacion: {
@@ -525,10 +570,16 @@ export default {
 
             loadingHistorial: false,
             historial: [],
+
+            itemAux: null, // pra websocket
+            ocupado: null,
         }
     },
 
     mounted() {
+    },
+    created(){
+        //this.websocket();
     },
 
     computed: {
@@ -567,9 +618,50 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+        
+        async lanzarEvento(item,action){
+            try {
+                await axios.post(`${this.apiResource}/evento/message`,{
+                    formData: { ...item, 'action':action }
+                })
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al eliminar cupo')
+            } finally {
+                this.loadingHistorial = false
+            }
+        },
+        openBuscarReferencia() {
+            const payload = {
+                IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
+                NumeroDocumento: this.form.Paciente.NroDocumento,
+                blockNumeroDocumento: true,
+            }
+            this.$refs.ConsultaReferencia.open(payload)
+        },
+
+        handleConsultaReferencia(data) {
+            this.form.IdEstablecimientoOrigen = data.IdEstabOrigen;
+            this.form.NroReferenciaOrigen = data.NumeroReferencia;
+            this.form.FechaReferencia = data.FechaEnvio;
+            this.form.EstablecimientoOrigen = `${data.CodigoEstabOrigen} - ${data.DescEstabOrigen}`
+            this.form.IdReferenciaOrigen = data.IdReferencia
+        },
+
+        removeReferencia(){
+            this.form.IdEstablecimientoOrigen = null
+            this.form.NroReferenciaOrigen = null
+            this.form.FechaReferencia = null
+            this.form.EstablecimientoOrigen = null
+            this.form.IdReferenciaOrigen = null
+        },
+
         openFuaForm() {
             if(!this.form.IdFua) {
-                this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.form.IdAtencion, Manual: true}})
+                this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.form.IdAtencion], Manual: true}})
             }else {
                 // this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.form.IdFua}})
                 // abrir path en otra ventana
@@ -599,6 +691,19 @@ export default {
             this.form.Paciente.ApellidosNombres = null
             this.form.Paciente.FechaNacimiento = null
 
+            this.IdPaciente = null
+            this.DocIdentidad = null
+            this.IdDocIdentidad = null
+            this.NroDocumento = null
+            this.ApellidosNombres = null
+            this.FechaNacimiento = null
+            this.IdTipoSexo = null
+            this.TipoSexo = null
+            this.NumeroHistoria = null
+            this.NumeroArchivo = null
+            this.Imagen = null
+            this.Telefono = null
+
             this.form.IdTipoEdad = null
             this.form.Edad = null
 
@@ -620,6 +725,7 @@ export default {
             this.form.Paciente.NumeroHistoria = data.NumeroHistoria
             this.form.Paciente.NumeroArchivo = data.NumeroArchivo
             this.form.Paciente.Imagen = data.Imagen
+            this.form.Paciente.Telefono = data.Telefono
 
             this.form.IdTipoEdad = data.IdTipoEdad
             this.form.Edad = data.Edad
@@ -646,6 +752,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.itemAux = item
 
 
             if(action=='create') {
@@ -656,6 +763,7 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
+                
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
@@ -684,13 +792,16 @@ export default {
                 this.getHistorial(this.form.Paciente.IdPaciente)
             }
         },
-
-        close() {
+        async close() {
+            //elimino el cupo creado y lanzo websocket
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+                await this.lanzarEvento(this.itemAux,'cerrar')
+            }
             this.form.clear()
             this.form.reset()
             this.dialog = false
+            this.historial = []
         },
-
 
         async getHistorial(IdPaciente) {
             try {
@@ -757,6 +868,8 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
+
+                    this.form.IdOrigenAtencion = 12 // Referencia
                 }
             }
         },

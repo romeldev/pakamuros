@@ -223,6 +223,29 @@ return [
             'prefix_indexes' => true,
         ],
 
+
+
+        'openclinic' => [
+            'driver' => 'mysql',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_OC', '127.0.0.1'),
+            'port' => env('DB_PORT_OC', '3306'),
+            'database' => env('DB_DATABASE_OC', 'forge'),
+            'username' => env('DB_USERNAME_OC', 'forge'),
+            'password' => env('DB_PASSWORD_OC', ''),
+            'unix_socket' => env('DB_SOCKET', ''),
+            'charset' => 'utf8mb4',
+            'collation' => 'utf8mb4_unicode_ci',
+            'prefix' => '',
+            'prefix_indexes' => true,
+            'strict' => true,
+            'engine' => null,
+            'options' => extension_loaded('pdo_mysql') ? array_filter([
+                PDO::MYSQL_ATTR_SSL_CA => env('MYSQL_ATTR_SSL_CA'),
+            ]) : [],
+        ],
+
+
         'doc' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),

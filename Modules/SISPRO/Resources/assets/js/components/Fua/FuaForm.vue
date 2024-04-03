@@ -6,7 +6,7 @@
                 {{ title }}
 
                 <span class="ml-3">
-                    CUENTA: {{form.IdAtencion}}
+                    CUENTA: {{ form.IdCuentas }}
                 </span>
                 <span class="error--text text-caption ml-3 font-weight-bold"
                     v-if="form.errors.has('IdAtencion')"
@@ -80,6 +80,7 @@
                             <v-tab>FARMACIA</v-tab>
                             <v-tab>PROCEDIMIENTOS</v-tab>
                             <v-tab>PREVENTIVOS</v-tab>
+                            <v-tab>OBSERVACIÓN</v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -135,13 +136,18 @@
                                     form-key="Smis"
                                 />
                             </v-tab-item>
+                            <v-tab-item>
+                                <FuaObservacion
+                                    :form="form"
+                                />
+                            </v-tab-item>
                         </v-tabs-items>
 
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                <v-chip color="warning" v-if="form.Manual">
+                <v-chip class="mr-3" color="warning" v-if="form.Manual">
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
@@ -155,7 +161,7 @@
                 </v-btn>
                 <v-btn color="externa" dark
                     @click="goHistoria()"
-                    v-if="form.IdAtencion"
+                    v-if="form.IdCuentas.length"
                     title="HISTORIA"
                 >
                     <v-icon>mdi-file-pdf-box</v-icon>
@@ -201,6 +207,7 @@ import FuaVacunas from './FuaVacunas.vue'
 import FuaServiciosPreventivos from './FuaServiciosPreventivos.vue'
 import FuaSmis from './FuaSmis.vue'
 import FuaObservaciones from './FuaObservaciones.vue'
+import FuaObservacion from './FuaObservacion.vue'
 
 export default {
     props: {
@@ -218,6 +225,7 @@ export default {
         FuaServiciosPreventivos,
         FuaSmis,
         FuaObservaciones,
+        FuaObservacion,
     },
 
     data() {
@@ -292,9 +300,15 @@ export default {
                 AfiliacionNroFormato: null,
                 IdSiasis: null,
 
+                AfiliacionCodigo: null,
+                AfiliacionNroIntegrante: null,
+                AfiliacionIdPlan: null,
+                IdDistritoDomicilio: null,
+
                 // Datos de la atencion
                 IdAtencion: null,
-                IdCuenta: null,
+                IdAtenciones: [],
+                IdCuentas: [],
                 FechaAtencion: null,
                 CodigoUps: null,
                 CodigoAutorizacion: null,
@@ -332,6 +346,7 @@ export default {
 
                 Manual: false,
                 Observaciones: [],
+                Observacion: null,
             }),
 
             meta: {
@@ -374,7 +389,7 @@ export default {
 
     methods: {
         goHistoria(){
-            window.open(`/externa/reportes/${this.form.IdCuenta}/formato`, '_blank')
+            window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
         },
 
         openFuaObservaciones() {
@@ -382,7 +397,7 @@ export default {
         },
 
         handleBuscadorIE(data) {
-            // console.log('handleBuscadorIE', data)
+            // console.log('handleBuscadorIE', data)|
             this.form.CodigoIE = data.Codigo
             this.form.IE = `${data.Codigo} - ${data.Nombre}`
         },
@@ -397,7 +412,8 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                this.buildItem(item.IdAtencion, item.Manual?? false)
+                console.error('manejar solo la primera atencion', item.IdAtenciones)
+                this.buildItem(item.IdAtenciones)
             }else {
                 this.getItem(item.IdFua)
             }
@@ -428,15 +444,15 @@ export default {
             }
         },
 
-        async buildItem(IdAtencion, Manual=false){
+        async buildItem(IdAtenciones){
             try {
                 this.loading = true
                 const params = {
-                    IdAtencion
+                    IdAtenciones
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
-                this.form.Manual = Manual
+                // this.form.Manual = Manual
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
@@ -484,7 +500,7 @@ export default {
                     this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'FUA Eliminado!')
-                    this.$emit('submited', {action: this.action, item: data.data })
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {

@@ -4,16 +4,19 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\Farmacia\FactCatalogoBienesInsumos;
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\Traits\HasCompositePrimaryKey;
 use Awobaz\Compoships\Compoships;
+use Carbon\Carbon;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class FarmMovimientoDetalle extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmMovimientoDetalle";
     public $incrementing    = false;
     public $timestamps      = false;
-    protected $primaryKey   = "MovNumero";
+    protected $primaryKey   = ['MovNumero', 'MovTipo', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
     protected $dates        = ["FechaVencimiento"];
 
     protected $fillable = [
@@ -56,9 +59,39 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->belongsTo(FactCatalogoBienesInsumos::class, 'idProducto', 'IdProducto');
     }
 
+    public function bien()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
+    }
+
+    public function ventaDetalle()
+    {
+        return $this->belongsTo(FarmMovimientoVentaDetalle::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto'])->withDefault();
+    }
+
     public function tipoSalida()
     {
         return $this->belongsTo(TipoSalidaBienInsumo::class, 'IdTipoSalidaBienInsumo', 'idTipoSalidaBienInsumo');
+    }
+
+    public function devoluciones()
+    {
+        return $this->hasMany(FacturacionBienesDevoluciones::class, ['MovNumero', 'MovTipo', 'idProducto'], ['MovNumero', 'MovTipo', 'idProducto']);
+    }
+
+    public function saldosLote()
+    {
+        return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
+    }
+
+    public function saldosLoteView()
+    {
+        return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
+    }
+
+    public function getLoteAttribute($value)
+    {
+        return trim($value);
     }
 
     public function storeVentaDetalle()
@@ -72,5 +105,47 @@ class FarmMovimientoDetalle extends ModelSIGH
         $movVtaDet->total = $this->Total;
         $movVtaDet->save();
         return $movVtaDet;
+    }
+
+    public static function storeIngreso($data)
+    {
+        $farmMovDet = new FarmMovimientoDetalle();
+        $farmMovDet->MovNumero      = $data['MovNumero'];
+        $farmMovDet->MovTipo        = 'E';
+        $farmMovDet->idProducto     = $data['IdProducto'];
+        $farmMovDet->Lote             = $data['Lote'];
+        $farmMovDet->FechaVencimiento = $data['FechaVencimiento'];
+        $farmMovDet->IdTipoSalidaBienInsumo = $data['IdTipoSalidaBienInsumo'];
+        $farmMovDet->Cantidad        = $data['Cantidad'];
+        $farmMovDet->Precio           = $data['Precio'];
+        $farmMovDet->Total            = $data['Total'];
+        $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
+        $farmMovDet->DocumentoNumero = optional($data)->DocumentoNumero;
+        $farmMovDet->Item            = $data['Item'];
+        $farmMovDet->save();
+        $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);
+        Saldo::actualizaSaldosPorProducto(
+            'E',
+            $data['IdAlmanceDestino'],
+            $data['IdProducto'],
+            $data['Lote'],
+            $fechaVencimiento->format('d-m-Y'),
+            $data['Cantidad'],
+            $data['Precio'],
+            $data['IdTipoSalidaBienInsumo'],
+            $farmMovDet->RegistroSanitario
+        );
+        Saldo::actualizaSaldosMensual(
+            'E',
+            $data['IdAlmanceDestino'],
+            $data['IdProducto'],
+            $data['Cantidad'],
+            $data['FechaMovimiento'],
+            $data['Lote'],
+            $fechaVencimiento->format('d-m-Y'),
+            $data['Precio'],
+            $data['IdTipoSalidaBienInsumo']
+        );
+        return $farmMovDet;
     }
 }

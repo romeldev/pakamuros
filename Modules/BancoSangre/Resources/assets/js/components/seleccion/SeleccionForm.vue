@@ -1,5 +1,4 @@
 <template>
-    <!-- <v-dialog v-model="dialog" scrollable persistent :fullscreen="fullscreen" width="80rem"> -->
     <div>
         <v-toolbar dense class="fixed-bar" elevation="0">
             <v-btn small class="mr-2" @click="back()" :loading="form.busy" text color="error">
@@ -10,10 +9,6 @@
             </v-btn>
         </v-toolbar>
         <v-card elevation="0">
-            <!-- <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
-                absolute right>
-                <v-icon color="white">mdi-close</v-icon>
-            </v-btn> -->
             <v-card-title>
                 <fieldset class="border-none">
                     <legend class="full-width">
@@ -70,19 +65,19 @@
                         <v-icon left> mdi-card-account-details-outline </v-icon>
                         DATOS PERSONALES
                     </v-tab>
-                    <v-tab href="#tab-2" :disabled="!show.labo && itemAltered">
+                    <v-tab href="#tab-2" :disabled="!show.labo || itemAltered">
                         <v-icon left> mdi-biohazard </v-icon>
                         PRUEBAS PRE-DONANCIÓN
                     </v-tab>
-                    <v-tab href="#tab-3" :disabled="!show.labo && itemAltered">
+                    <v-tab href="#tab-3" :disabled="!show.labo || itemAltered">
                         <v-icon left> mdi-heart-pulse </v-icon>
                         EXAMEN FISICO
                     </v-tab>
-                    <v-tab href="#tab-4" :disabled="!show.cuestionario && itemAltered">
+                    <v-tab href="#tab-4" :disabled="!show.cuestionario || itemAltered">
                         <v-icon left> mdi-order-bool-ascending-variant </v-icon>
                         CUESTIONARIO
                     </v-tab>
-                    <v-tab href="#tab-5" :disabled="!show.cuestionario && itemAltered">
+                    <v-tab href="#tab-5" :disabled="!show.cuestionario || itemAltered">
                         <v-icon left> mdi-checkbox-multiple-outline </v-icon>
                         PRECALIFICACIÓN
                     </v-tab>
@@ -117,20 +112,7 @@
                 <v-btn color="primary" block x-large @click="saveItems()"> GUARDAR</v-btn>
             </v-card-actions>
         </v-card>
-
-        <!-- <v-footer fixed app class="text--accent-3 sticky-element py-3" style="height: 3rem">
-            <v-btn color="error" class="mx-3" @click="back()" :loading="form.busy">
-                <v-icon left dark class="mr-1">
-                    mdi-arrow-left-bold-box-outline
-                </v-icon>
-                Atrás
-            </v-btn>
-            <v-spacer></v-spacer>
-            <v-btn color="success" @click="saveItems()"> GUARDAR</v-btn>
-        </v-footer> -->
-
     </div>
-    <!-- </v-dialog> -->
 </template>
 
 <script>
@@ -195,7 +177,7 @@ export default {
         show() {
             return {
                 labo: this.isNotNull(this.form.PostulanteId) && this.isNotNull(this.form.id) && !this.form.busy,
-                cuestionario: this.form.EstadoExamenFisicoId == 2 && !this.form.busy,
+                cuestionario: this.isNotNull(this.form.ExamenPreDonacionId) && !this.form.busy,
             }
         },
         readonly() {

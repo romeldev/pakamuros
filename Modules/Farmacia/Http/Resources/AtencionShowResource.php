@@ -39,6 +39,7 @@ class AtencionShowResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdEstado' => $this->idEstadoAtencion,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
@@ -98,7 +99,8 @@ class AtencionShowResource extends JsonResource
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
             'FuenteFinanciamiento' => $this->fuenteFinanciamiento->Descripcion,
             'TipoFinanciamiento' => $this->tipoFinanciamiento->Descripcion,
-            'TipoVenta' =>  $this->tipoFinanciamiento->tipoVenta,
+            'GeneraReciboPago' =>  $this->tipoFinanciamiento->GeneraReciboPago,
+            'GeneraPago' => $this->tipoFinanciamiento->GeneraPago,
             'TipoReferenciaOrigen' => $this->DatosAdicionales->TipoReferenciaOrigen->Descripcion,
             'CodigoAsegurado' => $this->DatosAdicionales->SisFiliacion->CodigoAsegurado,
 
@@ -145,13 +147,7 @@ class AtencionShowResource extends JsonResource
                 'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
                 'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
             ],
-            'CuentaInfo' => implode(' ', [
-                "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
-                "(" . $this->tipoFinanciamiento->Descripcion . ")",
-                "(" . $this->Cuenta->Estado->Descripcion . ")",
-                "(" . $ServicioActual->TipoServicio->Abreviatura . ")",
-                "(" . $ServicioActual->Nombre . ")",
-            ])
+            'CuentaInfo' => $this->InfoText,
         ];
     }
 }

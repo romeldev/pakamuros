@@ -39,6 +39,7 @@ class AdmisionResource extends JsonResource
             'IdOrdenPago' => $this->OrdenServicioAdmisionCe->IdOrden,
 
             // Referencia (datos adicionales):
+            'IdReferenciaOrigen' => $this->DatosAdicionales->IdReferenciaOrigen,
             'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
             'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $this->DatosAdicionales->IdEstablecimientoOrigen: $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen,
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
@@ -95,7 +96,8 @@ class AdmisionResource extends JsonResource
                 'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
                 'Estado' => $this->DatosAdicionales->SisFiliacion->Estado,
                 'FechaCaducidad' => $this->DatosAdicionales->SisFiliacion->FechaCaducidad,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre,
+                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Distrito->Descripcion,
             ];
         }
 

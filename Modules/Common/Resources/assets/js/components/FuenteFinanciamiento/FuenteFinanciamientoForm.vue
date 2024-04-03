@@ -173,7 +173,7 @@
               <v-row>
                 <v-col class="d-flex pb-0"  cols="12" md="9">
                   <v-autocomplete dense outlined
-                        label="Area Tramita Seguro (Reembolso)"
+                        label="Tipo Financiamiento"
                         clearable
                         :items="meta.tipoFinanciamiento"
                         v-model="tarifa"

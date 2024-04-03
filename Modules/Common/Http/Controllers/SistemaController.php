@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Services\SystemUpdateService;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -15,6 +16,7 @@ class SistemaController extends Controller
     public function show()
     {
         $sistema = new Sistema();
+
         return new SistemaResource($sistema);
     }
 
@@ -108,6 +110,23 @@ class SistemaController extends Controller
         }
     }
 
+    public function updateRefcon(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveRefcon($request);
+            // return response()->json(['data' => $sistema->Refcon]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Refcon]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+
+
     public function parametros()
     {
         $data = Parametro::where('Manual', true)
@@ -127,6 +146,51 @@ class SistemaController extends Controller
             // return new SistemaParametroResource($parametro);
             DB::connection('sigh')->commit();
             return new SistemaParametroResource($parametro);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function updatePkCenter(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->savePkCenter($request);
+            // return response()->json(['data' => $sistema->PkCenter]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->PkCenter]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function checkUpdates(Request $request)
+    {
+        $systemUpdateService = new SystemUpdateService();
+        $res = $systemUpdateService->checkForUpdates();
+        return response()->json($res);
+    }
+
+    public function makeUpdates(Request $request)
+    {
+        $systemUpdateService = new SystemUpdateService();
+        // dd('making updates');
+        $res = $systemUpdateService->update();
+        return response()->json($res);
+    }
+
+    public function updateArfsis(Request $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $sistema = new Sistema();
+            $sistema->saveArfsis($request);
+            // return response()->json(['data' => $sistema->Arfsis]);
+            DB::connection('sigh')->commit();
+            return response()->json(['data' => $sistema->Arfsis]);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

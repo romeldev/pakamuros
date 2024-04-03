@@ -11,7 +11,7 @@ if ($diente->id == 16) {
         {{ $diente->Name }}
     </text>
     <!--START RAIZ-->
-    @switch(needle($diente->tipoRaiz)->clave)
+    @switch(needle($diente->Raiz)->clave)
         @case('raiz_tipo_1')
             <g value="raiz_uno">
                 <polygon points="15,80 30,45 45,80" class="svg-raiz" />
@@ -67,7 +67,7 @@ if ($diente->id == 16) {
         <text x="13" y="100" class="svg-text-sm">M</text>
     </g>
     <!--OCLUSALES-->
-    @switch(needle($diente->tipoOclusal)->clave)
+    @switch(needle($diente->Oclusal)->clave)
         @case('oclusal_tipo_1d1m')
             <g>
                 <polygon points="20,90 30,90 30,110 20,110"

@@ -1,0 +1,182 @@
+<?php
+
+namespace Modules\Farmacia\Models;
+
+use Carbon\Carbon;
+
+class MovSalida extends FarmMovimiento
+{
+
+    protected $attributes = [
+        'MovTipo' => 'S',
+    ];
+
+    protected static function booted()
+    {
+        static::addGlobalScope('MovSalida', function ($query) {
+            $query->where('MovTipo', 'S');
+        });
+    }
+
+    /**
+     * USE IN: VentaFarm, NotaSalidaFarm
+     */
+    public function storeMSDetalles($detalles, int $param220)
+    {
+
+        $currentDate = Carbon::now()->format('d-m-Y H:i:s');
+        $itemNumber = 1;
+        foreach ($detalles as $detalle) {
+            //farmMovimientoDetalleAgregar
+            $saldos = $detalle['DBSaldos'];
+            $fechaMinDespacho = Carbon::now()->addDays($param220);
+            $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'));
+            $stockTotal = $saldos->sum('Cantidad');
+            if ($stockTotal < $detalle['Cantidad']) {
+                $almacenDesc = $this->origen->descripcion;
+                throw new \Exception("Stock insuficiente del Producto Codigo: '{$detalle['Codigo']}' en el Almacen: '{$almacenDesc}'");
+            }
+            foreach ($saldos as $saldo) {
+                $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
+                $farmMovDet = new FarmMovimientoDetalle();
+                $farmMovDet->MovNumero      = $this->MovNumero;
+                $farmMovDet->MovTipo        = 'S';
+                $farmMovDet->idProducto     = $detalle['IdProducto'];
+                $farmMovDet->Precio           = $detalle['Precio'];
+                $farmMovDet->Lote             = $saldo->Lote;
+                $farmMovDet->FechaVencimiento = $fechaVenc;
+                $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
+                // $farmMovDet->RegistroSanitario = $detalle['RegistroSanitario'];
+                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
+                $farmMovDet->Item            = $itemNumber;
+                $itemNumber++;
+                if ($saldo->Cantidad >= $detalle['Cantidad']) {
+                    //FarmActualizaSaldosPorProducto
+                    $saldo->Cantidad -= $detalle['Cantidad'];
+                    Saldo::actualizaSaldosPorProducto(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Cantidad'],
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $saldo->RegistroSanitario
+                    );
+                    Saldo::actualizaSaldosMensual(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $detalle['Cantidad'],
+                        $currentDate,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo
+                    );
+
+                    $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
+                    $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->save();
+                    break;
+                } else {
+                    //FarmActualizaSaldosPorProducto
+                    $cantidadActual = $saldo->Cantidad;
+                    $detalle['Cantidad'] -= $cantidadActual;
+                    $saldo->Cantidad = 0;
+
+                    Saldo::actualizaSaldosPorProducto(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $cantidadActual,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $saldo->RegistroSanitario
+                    );
+                    Saldo::actualizaSaldosMensual(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $cantidadActual,
+                        $currentDate,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo
+                    );
+
+                    //$saldo->save();
+
+                    $farmMovDet->Cantidad         = (int)$cantidadActual;
+                    $farmMovDet->Total            = $cantidadActual * $detalle['Precio'];
+                    $farmMovDet->save();
+                }
+            }
+        }
+    }
+
+    public function anularMSDetalles($detalles)
+    {
+        $current = Carbon::now()->format('d-m-Y H:i:s');
+        foreach ($detalles as $detalle) {
+            $fechaVenc = Carbon::parse($detalle['FechaVencimiento'])->format('d-m-Y H:i:s');
+            Saldo::actualizaSaldosPorProducto(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle['IdProducto'],
+                $detalle['Lote'],
+                $fechaVenc,
+                $detalle['Cantidad'],
+                $detalle['Precio'],
+                $detalle['IdTipoSalidaBienInsumo'],
+                $detalle['RegistroSanitario']
+            );
+            Saldo::actualizaSaldosMensual(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle['IdProducto'],
+                $detalle['Cantidad'],
+                $current,
+                $detalle['Lote'],
+                $fechaVenc,
+                $detalle['Precio'],
+                $detalle['IdTipoSalidaBienInsumo']
+            );
+        }
+    }
+
+    public function anularVentaDetalles()
+    {
+        $detalles = $this->detalles;
+        $current = Carbon::now()->format('d-m-Y H:i:s');
+        foreach ($detalles as $detalle) {
+            $fechaVenc = $detalle->FechaVencimiento->format('d-m-Y H:i:s');
+            Saldo::actualizaSaldosPorProducto(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle->idProducto,
+                $detalle->Lote,
+                $fechaVenc,
+                $detalle->Cantidad,
+                $detalle->Precio,
+                $detalle->IdTipoSalidaBienInsumo,
+                $detalle->RegistroSanitario
+            );
+            Saldo::actualizaSaldosMensual(
+                'E',
+                $this->idAlmacenOrigen,
+                $detalle->idProducto,
+                $detalle->Cantidad,
+                $current,
+                $detalle->Lote,
+                $fechaVenc,
+                $detalle->Precio,
+                $detalle->IdTipoSalidaBienInsumo
+            );
+        }
+    }
+}

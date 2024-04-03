@@ -24,7 +24,8 @@ class FuaShowResource extends JsonResource
             'Correlativo' => $this->Correlativo,
 
             'IdAtencion' => $this->IdAtencion,
-            'IdCuenta' => $this->Atencion->IdCuenta,
+            'IdAtenciones' => $this->Atenciones->pluck('IdAtencion'),
+            'IdCuentas' => $this->Atenciones->pluck('IdCuenta'),
             'IpressRenaes' => $this->IpressRenaes,
             'IpressNombre' => $this->Ipress->Nombre,
 
@@ -66,6 +67,11 @@ class FuaShowResource extends JsonResource
             'AfiliacionTipoFormato' => $this->AfiliacionTipoFormato,
             'AfiliacionNroFormato' => $this->AfiliacionNroFormato,
             'IdSiasis' => $this->IdSiasis,
+
+            'AfiliacionCodigo' => $this->AfiliacionCodigo,
+            'AfiliacionNroIntegrante' => $this->AfiliacionNroIntegrante,
+            'AfiliacionIdPlan' => $this->AfiliacionIdPlan,
+            'IdDistritoDomicilio' => $this->IdDistritoDomicilio,
 
             // Datos de la atencion
             'FechaAtencion' => $this->FechaAtencion,
@@ -166,7 +172,9 @@ class FuaShowResource extends JsonResource
                 ];
             }),
 
-            'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones)
+            'Observaciones' =>  FuaObservacionResource::collection($this->FuaObservaciones),
+            'Observacion' => $this->Observacion,
+            'Manual' => $this->Manual,
         ];
     }
 

@@ -62,7 +62,10 @@ class Consultorio extends ModelSIGH
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->where('idEstado',1)
+                       ->orderBy('Nombre')
+                       ->get()
+                       ->transform(function ($item) {
             return [
                 'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
@@ -80,6 +83,7 @@ class Consultorio extends ModelSIGH
                 'value' => $item->IdServicio,
                 'text'  => $item->Nombre,
                 'IdDepartamentoId'=>$item->Especialidades->IdDepartamento,
+                'IdEspecialidad'=>$item->IdEspecialidad,
             ];
         });
     } 

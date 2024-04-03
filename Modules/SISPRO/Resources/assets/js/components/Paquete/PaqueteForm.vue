@@ -76,6 +76,7 @@
                             @keyup.enter="getFuas()"
                         ></v-text-field>
                     </v-col>
+                    
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             type="date"
@@ -114,6 +115,11 @@
                                         :color="`#${item.Estado.Color}`"
                                     >{{item.Estado.Descripcion}}</v-chip>
                                 </template>
+                                <template v-slot:[`item.actions`]="{ item }" >
+                                    <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-btn>
+                                </template>
                             </v-data-table>
 
                             <error-message class="ml-3"
@@ -147,12 +153,19 @@
                 >Guardar</v-btn>
             </v-card-actions>
         </v-card>
+
+        <FuaForm ref="FuaForm" />
     </v-dialog>
 </template>
 
 <script>
+import FuaForm from './../Fua/FuaForm.vue'
+
 import {mapState} from 'vuex'
 export default {
+    components: {
+        FuaForm,
+    },
     data() {
         return {
             tab: 0,
@@ -196,7 +209,7 @@ export default {
                 { text: 'SERVICIO', value: 'Servicio' },
                 { text: 'PERIODO', value: 'Periodo' },
                 { text: 'ESTADO', value: 'Estado' },
-                { text: 'OPCIONES', value: '' },
+                { text: 'OPCIONES', value: 'actions' },
             ],
         }
     },

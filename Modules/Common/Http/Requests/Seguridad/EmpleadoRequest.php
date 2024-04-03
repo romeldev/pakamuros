@@ -25,8 +25,9 @@ class EmpleadoRequest extends FormRequest
 
         $rules = [
             'IdTipoDocumento' => "required|integer",
-            'NroDocumento' => "required|unique:sigh.Empleados,DNI,$id,IdEmpleado,idTipoDocumento,$this->IdTipoDocumento",
-            'CodigoPlanilla' => "required|unique:sigh.Empleados,CodigoPlanilla,$id,IdEmpleado",
+            'NroDocumento' => "required|unique:sigh.Empleados,NroDocumento,$id,IdEmpleado,idTipoDocumento,$this->IdTipoDocumento",
+            // 'CodigoPlanilla' => "required|unique:sigh.Empleados,CodigoPlanilla,$id,IdEmpleado",
+            'Dni' => "required|unique:sigh.Empleados,DNI,$id,IdEmpleado",
             'ApellidoPaterno' => "required",
             'ApellidoMaterno' => "required",
             'Nombres' => "required",

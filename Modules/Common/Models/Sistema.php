@@ -113,6 +113,28 @@ class Sistema extends ModelSIGH {
         $this->updateValue('SOASIS.PASSWORD_ZIP', $request->PasswordZip);
     }
 
+    public function saveRefcon($request)
+    {
+        $this->updateValue('REFCON.IP_CLIENT', $request->IpClient);
+        $this->updateValue('REFCON.USERNAME', $request->Username);
+        $this->updateValue('REFCON.URL_INTEROP', $request->UrlInterop);
+        $this->updateValue('REFCON.URL_INTEGRA', $request->UrlIntegra);
+    }
+
+    public function savePkCenter($request)
+    {
+        $this->updateValue('PKCENTER.URL', $request->Url);
+        $this->updateValue('PKCENTER.TOKEN', $request->Token);
+    }
+
+    public function saveArfsis($request)
+    {
+        $this->updateValue('ARFSIS.URL', $request->Url);
+        $this->updateValue('ARFSIS.USUARIO', $request->Usuario);
+        $this->updateValue('ARFSIS.CLAVE', $request->Clave);
+        $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -169,6 +191,34 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('SOASIS.USUARIO'),
             'Autorizacion' => $this->getValue('SOASIS.AUTORIZACION'),
             'PasswordZip' => $this->getValue('SOASIS.PASSWORD_ZIP'),
+        ];
+    }
+
+    public function getRefconAttribute()
+    {
+        return (object)[
+            'IpClient' => $this->getValue('REFCON.IP_CLIENT'),
+            'Username' => $this->getValue('REFCON.USERNAME'),
+            'UrlInterop' => $this->getValue('REFCON.URL_INTEROP'),
+            'UrlIntegra' => $this->getValue('REFCON.URL_INTEGRA'),
+        ];
+    }
+
+    public function getPkCenterAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('PKCENTER.URL'),
+            'Token' => $this->getValue('PKCENTER.TOKEN'),
+        ];
+    }
+
+    public function getArfsisAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('ARFSIS.URL'),
+            'Usuario' => $this->getValue('ARFSIS.USUARIO'),
+            'Clave' => $this->getValue('ARFSIS.CLAVE'),
+            'Activo' => $this->getValue('ARFSIS.ACTIVO'),
         ];
     }
 

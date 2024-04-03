@@ -17,9 +17,19 @@
         </v-col>
         <v-col cols="12" sm="6">
             <Soasis :data-form="form.Soasis" @update="updateSoasis"/>
+            <Refcon :data-form="form.Refcon" @update="updateRefcon" class="mt-3"/>
         </v-col>
         <v-col cols="12" sm="6">
             <Parametros />
+        </v-col>
+        <v-col cols="12" sm="6">
+            <PkCenter :data-form="form.PkCenter"  @update="updatePkCenter" />
+        </v-col>
+        <v-col cols="12" sm="6">
+            <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
+        </v-col>
+        <v-col cols="12" sm="6">
+            <SystemUpdate />
         </v-col>
     </v-row>
 </template>
@@ -32,6 +42,10 @@ import Logos from '../components/Sistema/Logos.vue'
 import Facturacion from '../components/Sistema/Facturacion.vue'
 import Parametros from '../components/Sistema/Parametros.vue'
 import Soasis from '../components/Sistema/Soasis.vue'
+import Refcon from '../components/Sistema/Refcon.vue'
+import PkCenter from '../components/Sistema/PkCenter.vue'
+import Arfsis from '../components/Sistema/Arfsis.vue'
+import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
 
 export default {
     components: {
@@ -42,6 +56,10 @@ export default {
         Facturacion,
         Parametros,
         Soasis,
+        Refcon,
+        PkCenter,
+        Arfsis,
+        SystemUpdate,
     },
 
     data() {
@@ -53,6 +71,9 @@ export default {
                 ConsultaSis: {},
                 Facturacion: {},
                 Soasis: {},
+                Refcon: {},
+                PkCenter: {},
+                Arfsis: {},
             })
         }
     },
@@ -62,6 +83,10 @@ export default {
     },
 
     methods: {
+        updatePkCenter(data) {
+            this.form.PkCenter = data
+        },
+
         updateGeneral(data) {
             this.form.General = data
         },
@@ -84,6 +109,14 @@ export default {
 
         updateSoasis(data) {
             this.form.Soasis = data
+        },
+
+        updateRefcon(data) {
+            this.form.Refcon = data
+        },
+
+        updateArfsis(data) {
+            this.form.Arfsis = data
         },
 
         async getData() {

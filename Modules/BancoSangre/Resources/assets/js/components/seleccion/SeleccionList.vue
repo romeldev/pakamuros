@@ -1,25 +1,25 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+            <CDataFilter v-model="form.see_more" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('bs.seleccion', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="1">
-                        <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="HC Paciente">
+                    <v-col cols="12" md="2">
+                        <PacienteField v-model="form.hc" @keydown:enter="getData()" clearable label="N° Archivo">
                         </PacienteField>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N°DOCUMENTO POSTULANTE" v-model="form.nroDocumento" hide-details dense
+                        <v-text-field label="N° Documento Postulante" v-model="form.nroDocumento" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="FECHA INICIAL" type="date" v-model="form.fechaInicio" hide-details dense
-                            outlined clearable @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="FECHA FINAL" type="date" v-model="form.fechaFin" hide-details dense outlined
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
@@ -28,16 +28,56 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery loadQuery
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+
+                <template slot="fechaSolicitud" slot-scope="{ item }">
+                    {{ $moment(item.fechaSolicitud).format('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template slot="postulante" slot-scope="{ item }">
+                    {{ item.postulante | capitalize }}
+                </template>
+
+                <template slot="tipodonante_text" slot-scope="{ item }">
+                    {{ item.tipodonante_text | capitalize }}
+                </template>
+
+                <template slot="motivo_diferido" slot-scope="{ item }">
+                    {{ item.motivo_diferido | capitalize }}
+                </template>
+
                 <template #estadoexamenfisico="{ item }">
                     <CState :values="item.estadoexamenfisico" xsmall></CState>
+                </template>
+
+                <template #edad_postulante_anos="{ item }">
+                    <v-chip class="ma-2 py-0 my-0" label small outlined :set="isMen = (item.idTipoSexo == 1)"
+                        :color="isMen ? 'primary' : 'error'">
+                        <v-icon left>
+                            {{ isMen ? 'mdi-face-man' : 'mdi-face-woman' }}
+                        </v-icon>
+                        <b>{{ item.edad_postulante_anos }}</b>
+                    </v-chip>
                 </template>
                 <template #precalificacion="{ item }">
                     <CState :values="item.precalificacion" xsmall></CState>
                 </template>
                 <template #actions="{ item }">
-                    <CEmptyActionsBtn>
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" hiddeWatch permissions="bs.seleccion">
+                        <template #opt.delete>
+                            <v-btn @click="eliminar(item)" :disabled="!$can('bs.seleccion', 'E')" fab x-small
+                                color="error" title="ELIMINAR">
+                                <v-icon>mdi-delete</v-icon>
+                            </v-btn>
+                        </template>
+                        <template #body.append>
+                            <v-btn fab x-small color="warning" title="TICKET" @click="generateDoc(item.id)">
+                                <v-icon>mdi-file-document </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
+                    <!-- <CEmptyActionsBtn>
                         <template slot="appends">
                             <v-list-item :disabled="!item.show_btns.edit" v-if="barItem('bs.seleccion', 'Modificar')"
                                 @click="$emit('click:crud', 'edit', item)">
@@ -56,7 +96,7 @@
                                     ELIMINAR</v-list-item-title>
                             </v-list-item>
                         </template>
-                    </CEmptyActionsBtn>
+                    </CEmptyActionsBtn> -->
                 </template>
             </CDataTable>
         </v-card-text>
@@ -76,21 +116,25 @@ export default {
             nroDocumento: null,
             fechaInicio: Moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: Moment().format('YYYY-MM-DD'),
+            see_more: false,
         }),
         headers: [
-            { text: "F. Solicitud", sortable: false, value: "fechaSolicitud" },
-            { text: "Codigo Post.", sortable: false, value: "codigoPostulante" },
-            { text: "Codigo Donan.", sortable: false, value: "codigoDonante" },
+            { text: "Fecha Solicitud", sortable: false, value: "fechaSolicitud" },
+            { text: "Código Postulante", sortable: false, value: "codigoPostulante" },
+            { text: "Código Donante", sortable: false, value: "codigoDonante" },
+            { text: "N° Documento", sortable: false, value: "nroDocumento" },
             { text: "Postulante", sortable: false, value: "postulante" },
-            { text: "E.Años", sortable: false, value: "edad_postulante_anos", },
-            { text: "Tip. Don.", sortable: false, value: "tipodonante_text", },
+            { text: "Edad Años", sortable: false, value: "edad_postulante_anos", },
+            { text: "Tipo Donante", sortable: false, value: "tipodonante_text", },
             { text: "Diferido", sortable: false, value: "motivo_diferido", },
-            { text: "Exam. Fisico", sortable: false, value: "estadoexamenfisico", },
+            { text: "Exámen Fisico", sortable: false, value: "estadoexamenfisico", },
             { text: "Precalificación", sortable: false, value: "precalificacion", },
-            { text: "", sortable: false, value: "actions", },
+            { text: "", sortable: false, value: "actions", width: "2rem"},
         ]
     }),
-    mounted() {
+    created() {
+        // let temp = this.loadQueryFilter(this.form);
+        // this.form = temp
         this.connectSocket();
     },
     beforeDestroy() {

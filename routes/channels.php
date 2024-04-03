@@ -41,6 +41,18 @@ Broadcast::channel('emergencia', function ($user) {
     }
 });
 
+Broadcast::channel('cita', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});
+
+Broadcast::channel('cupo', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});
+
 Broadcast::channel('auth', function ($user) {
     return auth()->check();
 });

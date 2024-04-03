@@ -95,8 +95,17 @@
                 hide-default-footer
                 mobile-breakpoint="0"
             >
+
                 <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
                     {{ item.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm') }}
+                </template>
+
+                <template v-slot:[`item.Paciente`]="{ item }" >
+                    {{ item.Paciente | capitalize }}
+                </template>
+
+                <template v-slot:[`item.ServicioActual`]="{ item }" >
+                    {{ item.ServicioActual | capitalize }}
                 </template>
 
                 <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
@@ -115,6 +124,12 @@
                     >{{item.Estado}}</v-chip>
                 </template>
 
+                <template v-slot:[`item.Filiacion`]="{ item }" >
+                    <v-btn @click="goHojaFiliacion(item.IdPaciente)" icon small title="Hoja de Filiación">
+                        <v-icon small>mdi-file-pdf-box</v-icon>
+                    </v-btn>
+                </template>
+
                 <template v-slot:[`item.actions`]="{ item, index }" >
                     <v-btn @click="clickCrud('edit', item, index )" icon small title="Ver Admision">
                         <v-icon small>mdi-eye</v-icon>
@@ -125,6 +140,7 @@
                     <v-btn @click="printHistoria(item)" icon small title="HC.Emergencia">
                         <v-icon small>mdi-file</v-icon>
                     </v-btn>
+
 
                     <v-btn
                         v-if="item.Estancias.length < 2"
@@ -227,24 +243,25 @@ export default {
             itemsPerPage: 10,
 
             filtros: [
-                { text: 'Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
-                { text: 'Apellidos', value: 'ApellidosNombres' },
+                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
 
             headers: [
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
-                { text: 'F.Ingreso', value: 'FechaHoraIngreso' },
+                { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Historia', value: 'NumeroHistoria' },
+                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
                 { text: 'Llego AS', value: 'LlegoAlServicio' },
-                { text: 'Plan', value: 'Plan' },
-                { text: 'C.Estado', value: 'EstadoCuenta', align: 'center' },
-                { text: 'A.Estado', value: 'Estado', align: 'center' },
+                { text: 'Tipo Financiamiento', value: 'Plan' },
+                { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+                { text: 'Estado Atención', value: 'Estado', align: 'center' },
                 { text: 'Usuario', value: 'UsuarioCrea' },
+                { text: 'Filiacion', value: 'Filiacion' },
                 { text: '', value: 'actions', width: 140, align: 'center' },
             ],
 
@@ -277,6 +294,10 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+
         startSocket() {
             Echo.private('auth').listen('.nuevo-triaje', (e) => {
                 const data = e.payload
@@ -310,7 +331,7 @@ export default {
         },
 
         printInvoice(item) {
-            const url = `/emergencia/admisiones/${item.IdAtencion}/bill`
+            const url = `/emergencia/admisiones/${item.IdAtencion}/bill?session=${this.$user().session_id}`
             window.open(url,'_blank');
         },
 

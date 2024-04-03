@@ -4,6 +4,7 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\Especialidad;
 use Carbon\Carbon;
 use Modules\Facturacion\Models\CatalogoServicio;
 
@@ -48,6 +49,7 @@ class Cita extends ModelSIGH {
 
     public function getCupoAttribute()
     {
+        // dd('aki');
         $cupos = $this->Programacion->Cupos;
         $index = 0;
         foreach($cupos as $key => $cupo)
@@ -95,6 +97,11 @@ class Cita extends ModelSIGH {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 
     public function paciente(){

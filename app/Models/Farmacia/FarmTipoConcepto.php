@@ -12,13 +12,18 @@ class FarmTipoConcepto extends Model
     protected $table        = 'farmTipoConceptos';
     public $incrementing = false;
 
+    protected $fillable = [
+        'codigoMINSA',
+        'Concepto',
+    ];
+
     protected $casts = [
         'idTipoConcepto' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('Concepto')->get()->transform(function ($item) {
             return [
                 'value' => $item->idTipoConcepto,
                 'text'  => $item->Concepto

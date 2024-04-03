@@ -63,6 +63,7 @@
                     chips
                     deletable-chips
                     hide-details="auto"
+                    :error="form.errors.has('IdServicio')"
                     :disabled="form.check || action=='delete'"
                 ></v-autocomplete>
               </v-col>
@@ -85,7 +86,6 @@
             hide-details="auto"
             dense
             outlined 
-            :readonly="action!='create'"
             append-icon="mdi-magnify"
             @keyup.enter="getData()"
           >

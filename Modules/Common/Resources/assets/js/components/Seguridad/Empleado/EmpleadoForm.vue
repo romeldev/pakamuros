@@ -50,8 +50,18 @@
                                             :append-icon="action=='create' || action=='edit'? 'mdi-magnify': null"
                                         ></v-text-field>
                                     </v-col>
-                                    <!-- CodigoPlanilla -->
+                                    <!-- DNI -->
                                     <v-col cols="12" sm="6">
+                                        <v-text-field dense outlined
+                                            label="DNI"
+                                            v-model="form.Dni"
+                                            hide-details="auto"
+                                            :error="form.errors.has('Dni')"
+                                            :error-messages="form.errors.get('Dni')"
+                                        ></v-text-field>
+                                    </v-col>
+                                    <!-- CodigoPlanilla -->
+                                    <!-- <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
                                             label="CodigoPlanilla"
                                             v-model="form.CodigoPlanilla"
@@ -60,7 +70,7 @@
                                             :error-messages="form.errors.get('CodigoPlanilla')"
                                             :readonly="readonly"
                                         ></v-text-field>
-                                    </v-col>
+                                    </v-col> -->
                                      <!-- Nombres -->
                                     <v-col cols="12" sm="6">
                                         <v-text-field dense outlined
@@ -203,7 +213,6 @@
                             :error="form.errors.has('Password')"
                             :error-messages="form.errors.get('Password')"
                             :readonly="readonly"
-                            :disabled="!this.$hasRol(1)"
                         ></v-text-field>
                     </v-col>
 
@@ -326,6 +335,7 @@ export default {
                 IdEmpleado: null,
                 CodigoPlanilla: null,
                 IdTipoDocumento: 1, // DNI
+                Dni: null,
                 NroDocumento: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
@@ -419,6 +429,8 @@ export default {
                     this.form.Firma = data.data.Firma
                     this.form.Imagen = data.data.Imagen
                     this.form.IdTipoSexo = data.data.IdTipoSexo
+
+                    if(this.form.IdTipoDocumento==1) this.form.Dni = data.data.NroDocumento
 
                     // console.log('identidad', data.data)
 

@@ -23,7 +23,8 @@ class HGJFacturacionElectronicaControl extends Model
         "enviado",
         "procesado",
         "origen",
-        "respuesta"
+        "respuesta",
+        "IdDevolucion",
     ];
 
     protected $casts = [
@@ -31,7 +32,8 @@ class HGJFacturacionElectronicaControl extends Model
         "idComprobantePago" => "integer",
         "enviado" => "boolean",
         "fecha" => "datetime",
-        "procesado" => "boolean"
+        "procesado" => "boolean",
+        "IdDevolucion" => "integer",
     ];
 
     public function scopePendiente($query)
@@ -55,7 +57,7 @@ class HGJFacturacionElectronicaControl extends Model
     }
 
     public function comprobante() {
-        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago');
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago')->withDefault();
     }
 
     public function tipoOperacionModel() {

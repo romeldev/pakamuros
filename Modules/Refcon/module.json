@@ -1,0 +1,13 @@
+{
+    "name": "Refcon",
+    "alias": "refcon",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Refcon\\Providers\\RefconServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

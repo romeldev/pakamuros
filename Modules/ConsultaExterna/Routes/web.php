@@ -46,6 +46,7 @@ Route::group(['prefix' => 'externa'], function () {
     Route::apiResource('atenciones', 'AtencionController')->only(['index', 'show'])->parameters(['atenciones' => 'atencion']);
 
     Route::put('atenciones/{atencion}/consulta', 'AtencionController@saveConsulta');
+    Route::put('atenciones/{atencion}/odonto/evaluacion', 'AtencionController@saveEvaluacionOdonto');
     Route::get('atenciones/{atencion}/consulta', 'AtencionController@getConsulta');
     Route::get('atenciones/{atencion}/hoja-atencion', 'AtencionController@hojaAtencion');
     Route::get('reportes/{atencion}/{formato}', 'ReportesController@index');
@@ -85,4 +86,12 @@ Route::group(['prefix' => 'externa'], function () {
         ->parameters(['admisiones' => 'admision']);
 
     Route::get('admisiones/paciente/{paciente}/historial', 'AdmisionController@pacienteHistorial');
+    Route::post('admisiones/evento/message', 'AdmisionController@eventoCita');
+    Route::get('cupos-ocupados', 'CitaController@buscarCuposOcupados');
+    Route::get('cupos-ocupados-list', 'CitaController@listarCuposOcupados');
+    Route::get('cupo-ocupado-delete', 'CitaController@cupoOcupadoDelete');
+
+    // transferencia cita
+    Route::get('citas-periodo-servicio','CitaController@listarCitaPeriodoServicio');
+    Route::post('transferir-cita','CitaController@transferirCita');
 });

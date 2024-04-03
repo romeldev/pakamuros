@@ -2,10 +2,12 @@
 
 namespace Modules\SISPRO\Traits;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\Consultorio;
 use Modules\Common\Models\Medico;
 use Modules\SIS\Models\Fua as FuaGenerator;
 use Modules\SISPRO\Models\FuaDiagnostico;
@@ -40,8 +42,7 @@ trait FuaBuilder
         }
 
         $fuaGenerator = FuaGenerator::first();
-
-        $ipress = Establecimiento::firstWhere('Codigo', parametro('280'));
+        $ipress = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
 
         $this->IdEstado = EstadoFua::ABIERTO;
         $this->FuaDisa = $fuaGenerator->FuaDisa;
@@ -64,12 +65,8 @@ trait FuaBuilder
         $this->OrigenRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaOrigen;
 
         // Datos del asegurado/Usuario
-        // $this->IdTipoDocumento = $this->Atencion->Paciente->IdDocIdentidad;
         $this->IdTipoDocumento = $this->Atencion->Paciente->DocIdentidad->CodigoSIS;
-
-
         $this->NumeroDocumento = $this->Atencion->Paciente->NroDocumento;
-        // $this->NumeroHistoria = $this->Atencion->Paciente->NroHistoriaClinica;
         $this->NumeroHistoria = $this->Atencion->Paciente->NroDocumento;
         $this->ApellidoPaterno = $this->Atencion->Paciente->ApellidoPaterno;
         $this->ApellidoMaterno = $this->Atencion->Paciente->ApellidoMaterno;
@@ -96,6 +93,13 @@ trait FuaBuilder
         $this->AfiliacionTipoFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionTipoFormato;
         $this->AfiliacionNroFormato = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroFormato;
         $this->IdSiasis = $this->Atencion->DatosAdicionales->sisFiliacion->idSiasis;
+
+        // New columns
+        $this->AfiliacionCodigo = $this->Atencion->DatosAdicionales->sisFiliacion->Codigo;
+        $this->AfiliacionNroIntegrante = $this->Atencion->DatosAdicionales->sisFiliacion->AfiliacionNroIntegrante;
+        $this->AfiliacionIdPlan = $this->Atencion->DatosAdicionales->sisFiliacion->IdPlan;
+        $this->IdDistritoDomicilio = $this->Atencion->DatosAdicionales->sisFiliacion->IdDistritoDomicilio;
+
         // Datos de la atencion
         $this->FechaAtencion = $this->Atencion->FechaHoraIngreso->format('Y-m-d\TH:i');
         $this->CodigoUps = $this->calCodigoUps();
@@ -121,7 +125,17 @@ trait FuaBuilder
             $this->DestinoRefNumero = null;
         }
 
-        $this->Observaciones = null;
+        $obs = trim($this->Atencion->AtencionCe->CitaObservaciones);
+        $this->Observacion = $obs? substr($obs, 0, 250): null;
+
+
+        $consultorio = Consultorio::find($this->Atencion->IdServicioIngreso);
+        // dd($consultorio->toArray());
+
+        $this->Manual = $consultorio->GeneraFuaEnCita?? false;
+
+
+        $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
 
         // Diagnosticos
         $fuaDiagnosticos = $this->calDiagnosticos()->map(function($detalle, $index){
@@ -433,14 +447,14 @@ trait FuaBuilder
                     'Resultado' => $this->Atencion->EdadGestacionalSemanas
                 ];
                 // 010	Altura Uterina
-                $data[] = [
-                    'Codigo' => '010',
-                    'Resultado' => $this->Atencion->AlturaUterina
-                ];
+                if($this->Atencion->AlturaUterina){
+                    $data[] = [
+                        'Codigo' => '010',
+                        'Resultado' => $this->Atencion->AlturaUterina
+                    ];
+                }
             }
-
             return collect($data); 
-
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {

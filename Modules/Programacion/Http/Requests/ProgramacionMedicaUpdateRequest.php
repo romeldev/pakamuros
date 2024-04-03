@@ -43,7 +43,7 @@ class ProgramacionMedicaUpdateRequest extends FormRequest
             'IdPeriodoProgramacion'=> 'required',
             'IdEspecialidad'=> 'required',
             'IdServicio'=> 'required',
-            'IdTipoServicio'=>'required',
+           // 'IdTipoServicio'=>'required',
             'IdTurno'=> 'required',
             'IdTipoProgramacion'=>'',
             // Fecha: null,

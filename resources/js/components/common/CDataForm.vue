@@ -29,8 +29,9 @@
                     </div>
                 </div>
             </v-card-text>
+            <slot name="prepend.actions">
+            </slot>
             <v-divider></v-divider>
-
             <v-card-actions>
                 <v-spacer></v-spacer>
                 <slot name="actions">

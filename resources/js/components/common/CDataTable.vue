@@ -3,10 +3,14 @@
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
                 @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
+                mobile-breakpoint="0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
+                :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
                 :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
                     <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
+                </template>
+                <template v-slot:expanded-item="{ headers, item, index }">
+                    <slot name="expandedItem" :item="item" :headers="headers" :index="index">test</slot>
                 </template>
             </v-data-table>
         </v-col>
@@ -17,7 +21,8 @@
         </v-col>
         <v-col cols="10">
             <v-pagination v-model="pagination.current_page" :length="pagination.last_page" :total-visible="5"
-                :disabled="loading" @input="handlePageChange" dense></v-pagination>
+                :disabled="loading" @input="handlePageChange" dense>
+            </v-pagination>
         </v-col>
     </v-row>
 </template>
@@ -28,15 +33,19 @@ export default {
     props: {
         apiResource: String,
         headers: { type: Array, required: false, },
-        filters: { type: Object, required: false, },
+        filters: { type: Object, required: false, default: new Object() },
         height: { type: String, required: false, },
         busy: { type: Boolean, default: false, },
         autoSearch: { type: Boolean, default: false, },
         sortBy: { type: String / Array, default: null, },
         sortDesc: { type: Boolean / Array, default: null, },
         perPage: { type: Number, default: 15, },
-        saveQuery: { type: Boolean, default: false, },
-        loadQuery: { type: Boolean, default: false, },
+        // saveQuery: { type: Boolean, default: false, },
+        // loadQuery: { type: Boolean, default: false, },
+        queryActions: { type: Boolean, default: false, },
+        showExpand: { type: Boolean, default: false, },
+        singleExpand: { type: Boolean, default: false, },
+        itemKey: { type: String },
     },
     data: () => ({
         loading: false,
@@ -100,31 +109,32 @@ export default {
             this.$emit('update:busy', val);
         }
     },
-    created() {
+    async created() {
 
-        if (this.perPage) {
-            this.pagination.per_page = this.perPage;
-        }
         this.addPerPageOption(this.perPage);
-        if (this.loadQuery) {
-            this.pagination = this.loadQueryFilter(this.pagination);
-            if (isNaN(parseInt(this.pagination?.per_page))) {
-                this.pagination.per_page = 15;
-            }
-        }
-
-        if (this.autoSearch) {
-            this.getRecords(false);
-        }
+        await this.$nextTick();
+        await this.processQueryOpt();
+        if (!this.autoSearch) return;
+        this.getRecords(false);
     },
     methods: {
         addPerPageOption(option) {
-            //check if option already exists
+            if (this.perPage) {
+                this.pagination.per_page = this.perPage;
+            }
             let exists = this.pagesOpts.find((x) => x.value == option);
             if (!exists) {
                 this.pagesOpts.push({ text: option, value: option });
             }
-
+        },
+        async processQueryOpt() {
+            if (!this.queryActions) return;
+            await this.$nextTick();
+            this.pagination = this.loadQueryFilter(this.pagination);
+            if (isNaN(parseInt(this.pagination?.per_page))) {
+                this.pagination.per_page = 15;
+            }
+            this.loadQueryFilter(this.filters);
         },
         handlePageChange(page) {
             this.pagination.page = page;
@@ -140,11 +150,11 @@ export default {
             if (resetPage) this.pagination.current_page = 1;
             this.loading = true;
             let apiResource = this.apiResource;
-            if (this.saveQuery) this.saveQueryFilter(this.filtersComp);
+            if (this.queryActions) this.saveQueryFilter(this.filtersComp);
             let params = this.filtersComp.depureEmpty();
             try {
                 let { data } = await axios.get(apiResource, { params: params });
-                this.records = data.data;
+                this.records = data.data || data;
                 if (data?.data?.length === 1) {
                     this.$emit('handleItem', data.data[0])
                 }
@@ -200,6 +210,9 @@ export default {
         },
         clear() {
             this.records = [];
+            this.clearFilters();
+        },
+        clearFilters() {
             this.pagination = { per_page: 15 };
             if (this.perPage) {
                 this.pagination.per_page = this.perPage;

@@ -4,6 +4,14 @@
     $FAteAnio = $fua->FechaAtencion->format('Y');
     $FAteHora = $fua->FechaAtencion->format('H:i');
 
+
+    if($esManual){
+        $FAteDia = null;
+        $FAteMes = null;
+        $FAteAnio = null;
+        $FAteHora = null;
+    }
+
     $AteUps = $fua->CodigoUps;
     $CodPres = $fua->CodigoPrestacion;
 

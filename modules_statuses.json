@@ -23,6 +23,13 @@
     "Facturacion": true,
     "General": true,
     "SISPRO": true,
+<<<<<<< HEAD
     "Programacion": true,
     "Firma": true
+=======
+    "Refcon": true,
+    "Programacion": true,
+    "Odonto": true,
+    "OpenClinic": true
+>>>>>>> 0dba03cd78a16ee9c26b2cac58c6b66829ef5417
 }

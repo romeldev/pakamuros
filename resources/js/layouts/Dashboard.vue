@@ -80,19 +80,32 @@
             </v-toolbar-title>
             <v-spacer />
             <v-chip class="ma-2" color="#3FB27F" outlined v-if="VueEnv === 'development' ? true : false">
-                <v-icon left> mdi-vuejs</v-icon>
-                Dev
+                <v-icon> mdi-vuejs</v-icon>
+                <!-- Dev -->
             </v-chip>
             <v-chip class="ma-2" color="#FF2D20" outlined v-if="LaravelEnv === 'local' ? true : false">
-                <v-icon left> mdi-laravel</v-icon>
-                Dev
+                <v-icon> mdi-laravel</v-icon>
+                <!-- Dev -->
             </v-chip>
 
+            <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
+            <v-btn icon>
+                <v-avatar color="#7e0047" size="38" @click="$refs.ConsultaReniec.open()" title="Buscar Reniec">
+                    <span class="white--text"> <b>RE</b></span>
+                </v-avatar>
+            </v-btn>
 
             <ConsultaFiliacionSis ref="ConsultaFiliacion" :show-open-btn="false" hide-button-accept />
             <v-btn icon>
-                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()">
+                <v-avatar color="#00609A" size="38" @click="$refs.ConsultaFiliacion.open()" title="Buscar Filiación">
                     <span class="white--text"> <b>SIS</b></span>
+                </v-avatar>
+            </v-btn>
+
+            <ConsultaReferencia ref="ConsultaReferencia" />
+            <v-btn icon>
+                <v-avatar color="#339DBF" size="38" @click="$refs.ConsultaReferencia.open()" title="Buscar Referencia">
+                    <span class="white--text"> <b>RC</b></span>
                 </v-avatar>
             </v-btn>
 
@@ -118,18 +131,15 @@
             :rightDrawer.sync="rightDrawer"></navegation-drawer-right>
 
         <password-form :showDialog.sync="showPassForm" :return.sync="returnPassForm"></password-form>
-        <v-footer fixed app>
-            <!-- <v-row dense no-gutters>
-                <v-col cols="12" md="9">
-                </v-col>
-                <v-col cols="12" md="3">
-                    <div></div>
-                </v-col>
-            </v-row> -->
-            {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+        <v-footer fixed app inset id="footer-wrapper">
+            <strong>{{ new Date().getFullYear() }} - Pakamuros Soft</strong>
             <v-spacer></v-spacer>
             <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
             <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img>
+            <!-- {{ new Date().getFullYear() }} — <strong>Pakamuros Soft</strong>
+            <v-spacer></v-spacer>
+            <v-img src="/img/BuenasPracticasServir.png" max-width="11rem" max-height="2rem"></v-img>
+            <v-img src="/img/PcmLogo.png" max-width="11rem" max-height="2rem"></v-img> -->
         </v-footer>
 
 
@@ -269,5 +279,13 @@ export default {
 /* .fade-leave-active below version 2.1.8 */
     {
     opacity: 0;
+}
+
+#footer-wrapper * {
+    display: none;
+}
+
+#footer-wrapper:hover * {
+    display: block;
 }
 </style>

@@ -1,7 +1,7 @@
 <template>
     <v-menu bottom offset-y :close-on-content-click="false" :value="show" :close-on-click="false">
         <template v-slot:activator="{ }">
-            <v-text-field hide-details="auto" dense outlined label="N°CUENTA" v-mask="'############'" v-model="valueCmp"
+            <v-text-field hide-details="auto" dense outlined label="N° Cuenta" v-mask="'############'" v-model="valueCmp"
                 :readonly="readonly" :disabled="disabled || disabledSearchedCmp" :loading="loading"
                 :error-messages="errorMessages" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')">
                 <template v-slot:append>
@@ -19,7 +19,7 @@
                 </template>
             </v-text-field>
         </template>
-        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject>
+        <SearchAtencionV2 @click:close="closeEvent" @selected="handleItem" :apiUrl="apiUrl" returnObject :disableSelectFunction="disableSelectFunction">
         </SearchAtencionV2>
     </v-menu>
 </template>
@@ -33,6 +33,7 @@ export default {
         readonly: { type: Boolean, default: false },
         disabled: { type: Boolean, default: false },
         disabledSearched: { type: Boolean, default: false },
+        disableSelectFunction: { default: null },
         loading: { type: Boolean, default: false },
         error: { type: Boolean, default: false },
         errorMessages: { type: Array / String, default: () => Array() },

@@ -184,8 +184,8 @@ class RecetaFarm extends Receta
                 RecetaDetalle::where('idReceta', $farmDetalle->idReceta)
                     ->where('idItem', $farmDetalle->idItem)
                     ->update([
-                        'idEstadoDetalle' => $detalle['Cantidad'],
-                        'CantidadDespachada' => 1,
+                        'idEstadoDetalle' => 1,
+                        'CantidadDespachada' => $detalle['Cantidad'],
                     ]);
                 $many[] = new RecetaDetalleItem([
                     'idItem' => $detalle['IdProducto'],

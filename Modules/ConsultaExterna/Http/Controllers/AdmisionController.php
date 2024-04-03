@@ -4,12 +4,18 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\ArchivoClinico\Jobs\CitaAsignadaJob;
+use Modules\ConsultaExterna\Events\CitaEvent;
+use Modules\ConsultaExterna\Events\CupoEvent;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionResource;
 use Modules\ConsultaExterna\Http\Requests\AdmisionRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
 use Modules\ConsultaExterna\Models\Admision;
 
 class AdmisionController extends Controller
@@ -20,10 +26,13 @@ class AdmisionController extends Controller
         try {
             $admision = (new Admision())->saveAdmision($request);
 
-            $cita = $admision->Cita->load('Atencion');
+            $cita = $admision->Cita->load('Atencion.Cuenta');
+            CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
 
             // return new AdmisionResource($admision);
+            $this->deleteCupoOcupado($admision->Cita->IdProgramacion, $admision->Cita->Fecha, $admision->Cita->HoraInicio, $admision->Cita->HoraFin, $request->user()->id); // elimino el cupoOcupado
+            event(new CitaEvent(new BuscarCitaResource($admision->Cita)));
             DB::connection('sigh')->commit();
             return new AdmisionResource($admision);
         } catch (\Exception $e) {
@@ -55,12 +64,12 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion');
+            $cita = $admision->Cita->load('Atencion.Cuenta');
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
 
-            // return response(['data' => $data]);
+            event(new CitaEvent(new BuscarCitaResource($admision->Cita),'delete'));
             DB::connection('sigh')->commit();
             return response(['data' => $data]);
         } catch (\Exception $e) {
@@ -73,11 +82,50 @@ class AdmisionController extends Controller
     {
         $data = Admision::where('IdPaciente', $paciente->IdPaciente)
             ->with('ServicioIngreso')
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('FechaEgreso', 'desc')
             ->get();
 
         return AdmisionHistorialResource::collection($data);
+    }
+
+    public function eventoCita(Request $request){
+
+        $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
+        $data = $request->formData;
+        try {
+            if ($data['action']=='abrir') {
+                DB::connection('sigh')->table('CuposTemp')->insert([
+                    'IdProgramacion'    => $data['IdProgramacion'],
+                    'Fecha'             => $data['Fecha'],
+                    'HoraInicio'        => $data['HoraInicio'],
+                    'HoraFin'           => $data['HoraFin'],
+                    'IdEmpleado'        => $request->user()->id,
+                    'NombreEmpleado'    => $nombreEmpleado,
+                    'FechaRegistro'    => now()->format('Y-m-d'),
+                    'HoraRegistro'     => now()->format('H:i'),
+                ]);
+            }else if($data['action']=='cerrar'){
+                $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
+            }
+            event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
+            DB::connection('sigh')->commit();
+        }catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+       
+    }
+
+    public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){
+        return DB::connection('sigh')->table('CuposTemp')
+                                    ->where('IdProgramacion', $idProgramacion)
+                                    ->where('Fecha',$fecha)
+                                    ->where('HoraInicio',$horaInicio)
+                                    ->where('HoraFin',$horaFin)
+                                    ->where('IdEmpleado',$idEmpleado)
+                                    ->delete();
     }
 
 }

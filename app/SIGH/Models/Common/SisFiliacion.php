@@ -44,6 +44,7 @@ class SisFiliacion extends ModelEXT {
         'MotivoBaja',
         'FbajaOK',
         'canal',
+        'IdPlan',
         'Payload',
 
         // (new)

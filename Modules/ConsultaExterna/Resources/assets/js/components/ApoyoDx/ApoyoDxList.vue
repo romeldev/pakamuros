@@ -68,8 +68,15 @@
 
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small outlined
-                        :color="item.EstadoColor"
-                    >{{item.Estado}}</v-chip>
+                        :color="item.EstadoColor">
+                        {{item.Estado}}
+                    </v-chip>
+                </template>
+                <template v-slot:[`item.Seguimiento`]="{ item }" >
+                    <v-chip x-small outlined v-if="item.Seguimiento"
+                        :color="item.SeguimientoColor">
+                        {{ item.Seguimiento }}
+                    </v-chip>
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
@@ -126,7 +133,7 @@ export default {
     data() {
         return {
             icon: 'mdi-ab-testing',
-            title: 'SOLICITUDES - APOYO DX Y PROCEDIMIENTOS ',            
+            title: 'SOLICITUDES - APOYO DX Y PROCEDIMIENTOS ',
             apiResource: '/common/receta-servs',
 
             form: new Form({
@@ -144,6 +151,7 @@ export default {
                 { text: 'Codigo', value: 'IdReceta' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Estado', value: 'Estado', align: 'center' },
+                { text: 'Seguimiento', value: 'Seguimiento', align: 'center' },
                 { text: 'Punto', value: 'PuntoCarga' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],

@@ -10,6 +10,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Emergencia\Models\TriajeValorNormal;
 use Modules\Emergencia\Models\TriajeVariable;
 use Illuminate\Validation\Rule;
+use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\FuenteFinanciamiento;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -93,9 +94,13 @@ class TriajeRequest extends FormRequest
     {
         $atencion = Atencion::find($this->IdAtencion);
 
+        $consultorio = Consultorio::find($atencion->IdServicioIngreso);
+
+        $costoCeroCe = $consultorio->CostoCeroCE==='S';
+
         $generaPago = $atencion->TipoFinanciamiento->GeneraPago==1;
 
-        if($generaPago) {
+        if($generaPago && $costoCeroCe==false) {
             $ordenServicio = OrdenServicio::where('IdCuentaAtencion', $atencion->IdCuenta)
                 ->where('IdPuntoCarga', PuntoCarga::ADMISION_CE)
                 ->first();

@@ -7,14 +7,17 @@ use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaDetalle;
+use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Laboratorio\Models\InterLabCabecera;
 
+use function PHPUnit\Framework\returnSelf;
+
 class Orden extends ModelBase
 {
 
-    protected $table      = 'OrdenesLaboratorio';
+    protected $table      = 'SISJAEN.dbo.OrdenesLaboratorio';
     protected $primaryKey = 'IdOrdenLaboratorio';
     public $timestamps = false;
 
@@ -52,6 +55,7 @@ class Orden extends ModelBase
         'NumeroImpresion',
         'id_atencion',
         'empleado_id',
+        'IdReceta',
     ];
 
     protected $casts = [
@@ -98,6 +102,10 @@ class Orden extends ModelBase
         return $this->hasOne(InterLabCabecera::class, 'num_orden', 'IdOrdenLaboratorio')->withDefault();
     }
 
+    public function receta(){
+        return $this->belongsTo(RecetaServ::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
     public function tipoServicio()
     {
         return $this->hasOneThrough(
@@ -108,6 +116,15 @@ class Orden extends ModelBase
             'IdServicio',
             'IdTipoServicio' // Local key on tipo servicio table...
         );
+    }
+
+    public function getEstadoColorTextAttribute(){
+        $data = [
+            'Procesando' => 'warning',
+            'Completado' => 'success',
+            'Ingresado' => 'primary',
+        ];
+        return $this->Estado ? $data[$this->Estado] : 'error';
     }
 
     public function updateEstado(){
@@ -135,7 +152,8 @@ class Orden extends ModelBase
 
     public function despacharReceta(){
         if ($this->TipoReferencia != 'N° Orden') return;
-        $receta = \App\SIGH\Models\Common\RecetaServ::find($this->CodigoReferencia);
+        $receta = $this->receta;
+        if (!$receta->idReceta) return;
         $receta->idEstado = 2;
         $receta->save();
 
@@ -153,7 +171,8 @@ class Orden extends ModelBase
 
     public function revertirReceta(){
         if ($this->TipoReferencia != 'N° Orden') return;
-        $receta = \App\SIGH\Models\Common\RecetaServ::find($this->CodigoReferencia);
+        $receta =  $this->receta;
+        if (!$receta->idReceta) return;
         $receta->idEstado = 1;
         $receta->save();
 

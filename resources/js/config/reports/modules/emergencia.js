@@ -23,5 +23,14 @@ export default {
             clave: "ID_Emergencia",
             color: "",
         },
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Diagnóstico Ingreso / Egreso",
+            to: {
+                name: "emer.reportes.diagnostico-emergencia",
+            },
+            clave: "ID_Emergencia",
+            color: "",
+        },
     ],
 };

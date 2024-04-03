@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCivil;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\GradoInstruccion;
@@ -129,6 +130,24 @@ class Paciente extends ModelSIGH {
         'padreTipoDocumento' => 'integer',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value'  => $item->IdPaciente,
+                'text'   => $item->NombreCompleto,
+            ];
+        });
+    }
+    public function getNombreCompletoAttribute()
+    {
+        $apellidoPaterno    = $this->ApellidoPaterno ?? "";
+        $apellidoMaterno    = $this->ApellidoMaterno ?? "";
+        $primerNombre       = $this->PrimerNombre ?? "";
+        $segundoNombre      = $this->SegundoNombre ?? "";
+        $tercerNombre       = $this->TercerNombre ?? "";
+        return trim("$apellidoPaterno $apellidoMaterno $primerNombre $segundoNombre $tercerNombre");
+    }
 
     //calcular la condicion en el establecimiento
     public static function calCondEstab($IdPaciente, $Fecha=null, $IdAtencion=null)
@@ -145,6 +164,7 @@ class Paciente extends ModelSIGH {
         $ts = $Fecha->format('Y-m-d H:i').':00';
 
         $atencionesAnio = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
@@ -159,6 +179,7 @@ class Paciente extends ModelSIGH {
         }
 
         $atencionesAnioPasado = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
@@ -193,6 +214,7 @@ class Paciente extends ModelSIGH {
         $ts = $Fecha->format('Y-m-d H:i').':00';
 
         $atencionesAnio = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
@@ -211,6 +233,7 @@ class Paciente extends ModelSIGH {
         }
 
         $atencionesAnioPasado = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
@@ -314,6 +337,15 @@ class Paciente extends ModelSIGH {
             $this->TercerNombre,
         ]));
     }
+    
+    public function getNombresAttribute()
+    {
+        return trim(implode(" ", [
+            $this->PrimerNombre,
+            $this->SegundoNombre,
+            $this->TercerNombre,
+        ]));
+    }
 
 
     public function getOtrosNombresAttribute()
@@ -364,6 +396,12 @@ class Paciente extends ModelSIGH {
         }
         return null;
     }
+    
+    public function getEdadDescripcionAttribute(){
+        $edad = Edad::find($this->IdTipoEdad);
+        return $edad->Codigo.'-'.$edad->Descripcion;
+    }
+    
 
     public function getIdTipoEdadAttribute()
     {

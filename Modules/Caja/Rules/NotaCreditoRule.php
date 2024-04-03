@@ -35,13 +35,6 @@ class NotaCreditoRule implements Rule
         }
 
         $isPreventa = $comprobante->IdPreventa > 0;
-        // if ($comprobante->IdCuentaAtencion > 0) {
-        //     $atencion = Atencion::FindCuenta($comprobante->IdCuentaAtencion);
-        //     /*IdTipoServicio = (Consulta Externa) y IdEstado = 4 (Pagado) */
-        //     if ($atencion->IdTipoServicio == 1 && $atencion->cuenta->IdEstado == 4) {
-        //         return false;
-        //     }
-        // }
 
         if ($isPreventa) {
             $movIngreso = FarmMovimiento::where('idEstadoMovimiento', 1)

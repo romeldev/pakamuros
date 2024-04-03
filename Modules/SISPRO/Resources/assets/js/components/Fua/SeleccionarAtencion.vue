@@ -154,7 +154,7 @@ export default {
 
         async onSelect(item){
             const data = {
-                IdAtencion: item.IdAtencion
+                IdAtenciones: [item.IdAtencion, '123456'],
             }
             this.$emit('selected', data)
             this.close()

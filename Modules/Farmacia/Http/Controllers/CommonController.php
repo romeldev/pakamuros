@@ -12,13 +12,20 @@ use Modules\Farmacia\Models\TipoDocumento;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
+use App\User;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\Venta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
+use Modules\Farmacia\Models\MotivoAnulacion;
+use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoProceso;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class CommonController extends Controller
 {
@@ -102,6 +109,10 @@ class CommonController extends Controller
         isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroDocumento', $request->doc);
         });
+        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
+            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
+            $q->whereRaw("$condition like '%$request->apellidos%'");
+        });
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return AtencionShowResource::collection($meta);
@@ -122,31 +133,249 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    public function getCRUDNotaIngreso($request)
+    public function CRUDNotaIngreso($request)
     {
         $params = Parametros::GetValues([282]);
+        $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
         $meta['documentos'] = TipoDocumento::DisplaySelect();
         $meta['procesos'] = TipoProceso::DisplaySelect();
-        $meta['conceptos'] = RelMod::with('concepto')->get();
-        $meta['conceptos'] = collect(RelModConceptoResource::collection($meta['conceptos'])->resolve())->sortBy('text')->values()->all();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
             '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
         ];
         return response()->json($meta);
     }
 
-    public function findMovVentaDetallesCuenta($request)
+    public function findMovVentaDetallesPorCuenta($request)
     {
-        $records = FarmMovimientoVentaDetalle::query()
-            ->whereHas('venta', function ($q) use ($request) {
-                $q->where('idCuentaAtencion', $request->Cuenta);
-            })
-            ->whereHas('movimiento', function ($q) use ($request) {
+        //VALIDATE REQUEST
+        $request->validate([
+            'IdCuenta' => 'required|integer',
+        ]);
+        $records = Venta::query()
+            ->with([
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'tipoFinanciamiento',
+                'movDetalles.devoluciones.detalles',
+                'movDetalles.bien.saldos',
+                'movDetalles.ventaDetalle.ordenBien',
+                'movDetalles.ventaDetalle.BienesFinanciados',
+            ])
+            ->where('idCuentaAtencion', $request->IdCuenta)
+            ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
+            })
+            ->limit(2)
+            ->get();
+
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
+    }
+
+    public function findMovVentaPorComprobante($request)
+    {
+        //VALIDATE REQUEST
+        $request->validate([
+            'Serie' => 'required|string',
+            'Correlativo' => 'required',
+        ]);
+        $DocumentoNumero = $request->Serie . '-' . cajaDocNumeroFormat($request->Correlativo);
+        $record = Venta::query()
+            ->with([
+                'ordenBien.comprobantePago',
+                'movimiento.destino',
+                'movimiento.origen',
+                'detalles.bien',
+                'detalles.ordenBien',
+                'detalles.ordenBienDetalle',
+                'detalles.bienesFinanciados',
+                'detalles.devoluciones'
+            ])
+            // ->whereHas('detalles.bienesFinanciados')
+            ->whereHas('movimiento', function ($q) use ($DocumentoNumero) {
+                $q->where('idEstadoMovimiento', 1)
+                    ->where('DocumentoNumero', $DocumentoNumero);
             })
             ->get();
 
-        return response()->json($records);
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($record));
+    }
+
+    public function metaSaldoDetallado()
+    {
+        $meta['almacenOptions'] = Almacen::where('idEstado', 1)->displaySelect();
+        return $meta;
+    }
+
+    public function getListNotaIngreso()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'E');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function medicamentosNiFarm(Request $request)
+    {
+        $data = CatalogoBienInsumo::query()
+            ->whereHas('puntoCargaBienInsumo', function ($q) {
+                $q->where('IdPuntoCarga', 5);
+            })
+            ->whereHas('precios', function ($q) {
+                $q->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', 1);
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function ($q, $value) {
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->tipoPrecioNiNs == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
+                $q->with(['precios' => function ($q) {
+                    $q->where('Activo', true)
+                        ->where('idTipoFinanciamiento', 1);
+                }]);
+            })
+            ->with(['TipoSalida'])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
+    }
+
+    public function medicamentosNsFarm(Request $request)
+    {
+        $data = \Modules\Farmacia\Models\SaldoDetallado::query()
+            ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
+            ->where('Cantidad', '>', 0)
+            ->where('idAlmacen', $request->idAlmacen)
+            ->whereHasSaldoCab()
+            ->when($request->Codigo, function ($q, $value) {
+                $q->where('Codigo', 'like', "%$value%");
+            })
+            ->when($request->Descripcion, function ($q, $value) {
+                $q->where('Nombre', 'like', "%$value%");
+            })
+            ->when($request->tipoPrecioNiNs == CatalogoBienInsumo::PRECIO_VENTA_CONTADO, function ($q) {
+                $q->with(['Producto.Precios' => function ($q) {
+                    $q->where('Activo', true)
+                        ->where('idTipoFinanciamiento', 1);
+                }]);
+            })
+            ->with(['TipoSalida'])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \Modules\Farmacia\Http\Resources\MedicamentosNsFarmResource::collection($data);
+    }
+
+    public function getListNotaSalida()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDNotaSalida($request)
+    {
+        $params = Parametros::GetValues([282, 102]);
+        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
+
+    public function getListAlmacenNotaIngreso()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'E');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDAlmacenNotaIngreso($request)
+    {
+        $params = Parametros::GetValues([282]);
+        $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
+
+    public function BuscarProveedor($request)
+    {
+        $ruc = $request->ruc;
+        $proveedor = \App\Models\Facturacion\Proveedor::where('Ruc', $ruc)->first();
+        if (empty($proveedor)){
+            $proveedor = (\Modules\Caja\Models\Person::findOrFetch(6, $ruc))->proveedor;
+        }
+        return response()->json(\Modules\Common\Http\Resources\ProveedorResource::make($proveedor));
+    }
+
+    public function getListAlmacenNotaSalida()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDAlmacenNotaSalida($request)
+    {
+        $params = Parametros::GetValues([282, 102]);
+        $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        $meta['documentos'] = TipoDocumento::DisplaySelect();
+        $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['config'] = [
+            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+        ];
+        return response()->json($meta);
+    }
+
+    public function getListKardex()
+    {
+        $meta['almacenes'] = FarmAlmacen::where('idEstado', 1)->DisplaySelect();
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function getListDevolucionesPaciente()
+    {
+        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $empleadosIds = MovIngreso::select('idUsuario')->distinct()->get()->pluck('idUsuario');
+        $meta['empleados'] = User::whereIn('IdEmpleado', $empleadosIds)->DisplaySelect();
+        return $meta;
     }
 }

@@ -10,6 +10,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
         Route::get('saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
         Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
+        Route::get('saldo-detallado', 'FarmaciaReporteController@reporteSaldoDetallado');
+        Route::get('saldo-detallado/excel', 'FarmaciaReporteController@reporteSaldoDetalladoExcel');
+        Route::get('buscar-producto', 'FarmaciaReporteController@buscarProducto');
     });
 
     // Peticiones asociadas a reportes
@@ -45,6 +48,13 @@ Route::group(['prefix' => 'farmacia'], function () {
             Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
+
+        //KARDEX
+        Route::get('kardex', 'KardexController@index');
+        Route::get('kardex/export/{format}', 'KardexController@export');
+        //DEVOLUCION-PACIENTES
+        Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
+        Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
@@ -55,9 +65,25 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 
-    Route::apiResource('venta', 'VentaController')->only(['index', 'show','store','destroy']);
+    Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
+    Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
+    Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
     Route::group(['prefix' => 'nota'], function () {
-        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show'])->parameters(['ingreso' => 'ingreso']);
+        //nota de ingreso
+        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('ingreso/{ingreso}/ticket', 'NotaIngresoController@ticket');
+        Route::get('test/fix', 'NotaIngresoController@fix');
+        //nota de salida
+        Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/ticket', 'NotaSalidaController@ticket');
+    });
+    Route::group(['prefix' => 'almacen/nota'], function () {
+        //nota de ingreso
+        Route::apiResource('ingreso', 'NotaIngresoAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('ingreso/{ingreso}/ticket', 'NotaIngresoAlmController@ticket');
+        //nota de salida
+        Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
     });
 });

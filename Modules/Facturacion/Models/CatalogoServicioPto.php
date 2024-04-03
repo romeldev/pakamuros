@@ -22,4 +22,9 @@ class CatalogoServicioPto extends ModelSIGH {
         'EsPreVenta' => 'boollean',
     ];
 
+    public function puntoCarga()
+    {
+        return $this->belongsTo(PuntoCarga::class, 'idPuntoCarga');
+    }
+
 }

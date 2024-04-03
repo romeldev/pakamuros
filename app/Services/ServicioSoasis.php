@@ -14,6 +14,8 @@ class ServicioSoasis
 	protected $autorizacion;
 	protected $passwordZip;
 
+	protected $webserviceOriginal;
+
 	function __construct()
 	{
 		$this->webservice = param('SOASIS.WEBSERVICE');
@@ -23,9 +25,45 @@ class ServicioSoasis
 		$this->passwordZip = param('SOASIS.PASSWORD_ZIP');
 
 		$this->webservice = urlIp($this->webservice);
+		$this->webserviceOriginal = param('SOASIS.WEBSERVICE');
 	}
 
-	public function consultaPaquete($nombrePaquete)
+    public function consultaPaquete($nombrePaquete)
+    {
+        try {
+            // https://ws01.sis.gob.pe/cxf/rest/v1/paquete/0000421020240210016
+            $url = $this->webserviceOriginal;
+            $url = explode('cxf', $url)[0];
+            $url = "{$url}cxf/rest/v1/paquete/{$nombrePaquete}";
+
+            $res = Http::withoutVerifying()
+    			->withBasicAuth($this->usuario, $this->autorizacion)
+                ->get($url);
+
+                
+            if($res->status()==200){
+                $data = $res->json();
+				return [
+					'success' => true,
+					'message' => 'Consulta exitosa',
+					'data' => $data,
+				];
+			}else {
+				return [
+					'success' => false,
+					'message' => "Error: (code:{$code})",
+				];
+			}
+
+        } catch (\Exception $th) {
+            return [
+                'status' => false,
+                'message' => "Exception: {$e->getMessage()}",
+            ];
+        }
+    }
+
+	public function consultaPaqueteOld($nombrePaquete)
     {
 		$body = '
 		<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:v2="http://sis.gob.pe/esb/negocio/registroFuaBatch/v2/">

@@ -59,10 +59,11 @@
                         <v-text-field dense outlined
                             label="Copias"
                             v-model="form.Reportes[0].copies"
+                            v-mask="'#'"
                             hide-details="auto"
+                            @change="changeCopies"
                             :error="form.errors.has('Reportes.0.copies')"
                             :error-messages="form.errors.get('Reportes.0.copies')"
-                            disabled
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -109,7 +110,7 @@ export default {
                         name: `Ticket de Cita`,
                         url: null,
                         format: 'TICKET',
-                        copies: 1,
+                        copies: 2,
                     }
                 ],
             }),
@@ -126,6 +127,21 @@ export default {
         changePrinter() {
             localStorage.setItem('cita.IdPrinterTicket', this.form.IdPrinterTicket)
         },
+        changeCopies(value) {
+            localStorage.setItem('cita.CopiesTicket', value)
+        },
+
+        openCommon(Url, copies = 1) {
+            this.form.clear()
+            this.form.reset()
+            this.dialog = true
+
+            this.form.Reportes[0].url = `${Url}?session_id=${this.$user().session_id}`
+            this.form.Reportes[0].copies = copies
+            if(localStorage.getItem('cita.IdPrinterTicket')) {
+                this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
+            }
+        },
 
         open(IdAtencion) {
             this.form.clear()
@@ -135,6 +151,9 @@ export default {
             this.form.Reportes[0].url = `${window.location.protocol}//${window.location.host}/externa/atenciones/${IdAtencion}/ticket?user=${this.$user().IdEmpleado}`
             if(localStorage.getItem('cita.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
+            }
+            if (localStorage.getItem('cita.CopiesTicket')) {
+                this.form.Reportes[0].copies = parseInt(localStorage.getItem('cita.CopiesTicket'))
             }
         },
 

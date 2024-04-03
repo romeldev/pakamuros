@@ -14,6 +14,7 @@ class FuenteFinanciamiento extends ModelSIGH {
     protected $primaryKey = 'IdFuenteFinanciamiento';
 
     const SIS = 3;
+    
     const UTILIZADOEN = [
         ['value'    => 1,   'text'=>'CONSULTORIO EXTERNOS'],
         ['value'    => 2,   'text'=> 'Hospitalización/Emergencia'],

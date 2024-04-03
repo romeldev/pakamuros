@@ -11,41 +11,43 @@
     <table width="100%">
         <tr>
             <td class="text-center">
-                <span class="font-size-10">{{ $document->TipoComprobanteText }}</span> <br>
+                <strong><span class="font-size-10">{{ $document->TipoComprobanteText }}</span></strong> <br>
                 <strong class="font-size-12">{{ $resource->NroSerie }}-{{ $resource->NroDocumento }}</strong> <br>
             </td>
         </tr>
     </table>
-    <table width="100%">
+    <hr class="line" style="margin: 4px">
+    <table width="100%" style="margin-bottom: 2px:">
         <tr>
             <td colspan="2">
-                <span class="font-size-9">F.H.EMISIÓN:
-                    {{ date('d-m-Y h:i A', strtotime($resource->FechaCobranza)) }}
-                </span>
+                <div class="font-size-11">Fecha Emisión:
+                    {{ date('d-m-Y', strtotime($resource->FechaCobranza)) }}
+                    Hora: {{ date('h:i A', strtotime($resource->FechaCobranza)) }}
+                </div>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
+                <span class="font-size-11">{{ $resource->tipo_doc_receptor . ': ' . $resource->nro_doc_receptor }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">CLIENTE: {{ $resource->razon_social_receptor }}</span>
+                <span class="font-size-11">Cliente: {{ ucwords(mb_convert_case($resource->razon_social_receptor, MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         <tr>
             <td colspan="2">
-                <span class="font-size-9">PACIENTE: {{ $resource->paciente_text ?? $resource->RazonSocial }}</span>
+                <span class="font-size-11">Paciente: {{ ucwords(mb_convert_case($resource->paciente_text ?? $resource->RazonSocial,MB_CASE_LOWER, "UTF-8")) }}</span>
             </td>
         </tr>
         @if ($resource->paciente_text)
             <tr>
                 <td>
-                    <span class="font-size-9">N°H.C: {{ $resource->NroHistoriaClinica }}</span>
+                    <span class="font-size-11">N° Historia Clínica: {{ $resource->NroHistoriaClinica }}</span>
                 </td>
                 <td>
-                    <span class="font-size-9">N°CUENTA: {{ $resource->IdCuentaAtencion }}</span>
+                    <span class="font-size-11">N° Cuenta: {{ $resource->IdCuentaAtencion }}</span>
                 </td>
             </tr>
         @endif
@@ -107,10 +109,10 @@
     <table class="mt-10" width="100%">
         <tbody>
             <tr>
-                <td class="font-size-9">CAJERO(A): {{ $resource->cajero_abrev }}</td>
+                <td class="font-size-9">Cajero(a): {{ $resource->cajero_nombre }}</td>
             </tr>
             <tr>
-                <td class="font-size-9">CAJA: {{ $resource->caja_text }}</td>
+                <td class="font-size-9">Caja: {{ $resource->caja_text }}</td>
             </tr>
             <tr>
                 <td>
@@ -130,7 +132,7 @@
         <tbody>
             <tr>
                 <td class="font-size-9">
-                    OBSERVACIONES: {{ $document->Observaciones }}
+                    Observaciones: {{ $document->Observaciones }}
                 </td>
             </tr>
         </tbody>

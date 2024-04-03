@@ -26,3 +26,16 @@ Vue.filter('calEdadYYYYMMDD', function(date) {
 Vue.filter('breakline', function(value) {
     return value!==null? value.replace(/\n/g, '<br>'): ''
 })
+
+Vue.filter('capitalize', function(value) {
+    /*return value.toLowerCase().replace(/\b\w/g, function(char) {
+        return char.toUpperCase();
+    });*/
+    if (value) {
+        return value.toLowerCase().split(' ').map(word => {
+            return word.charAt(0).toUpperCase() + word.slice(1);
+          }).join(' ');
+    }else return '';
+
+    
+})

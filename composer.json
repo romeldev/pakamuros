@@ -45,8 +45,13 @@
         "robgridley/zebra": "^2.0",
         "setasign/fpdi": "^2.4",
         "spatie/image": "^2.0",
+<<<<<<< HEAD
         "tecnickcom/tcpdf": "^6.6",
         "tymon/jwt-auth": "^1.0"
+=======
+        "symfony/process": "^5.4",
+        "tecnickcom/tcpdf": "^6.6"
+>>>>>>> 0dba03cd78a16ee9c26b2cac58c6b66829ef5417
     },
     "require-dev": {
         "barryvdh/laravel-ide-helper": "^2.7",

@@ -33,6 +33,12 @@ export default [
         props: { clave: "FacturacionCatalogoServicios" },
     },
     {
+        path: "/spa/general/establecimientos",
+        name: "general.establecimientos",
+        component: require('./views/establecimientos.vue').default,
+        //props: { clave: "FacturacionCatalogoServicios" },
+    },
+    {
         path: "/spa/general/tareas-programadas",
         name: "general.tareas-programadas",
         component: require('./views/TareaProgramadaView.vue').default,
@@ -48,5 +54,10 @@ export default [
         name: "general.catalogo-especialidades",
         component: require('./views/catalogo-especialidades.vue').default,
         props: { clave: "CatalogoEspecialidades" },
+    },
+    {
+        path: "/spa/general/transacciones",
+        name: "general.transacciones",
+        component: require('./views/TransaccionView').default,
     },
 ];

@@ -33,7 +33,7 @@ Route::prefix('archivoclinico')->group(function () {
     //     Route::get('', 'ArchiveroController@records');
     // });
 
-    Route::apiResource('movimiento-hc', 'MovimientoHCController');
+    Route::apiResource('movimiento-hc', 'MovimientoHCController'); //cambiar aqui
     Route::get('cita-asignada-list','MovimientoHCController@listCitasAsignadasFilter');// MovimientoHCController::class, 'listCitasAsignadasFilter');
     Route::get('hospitalizacion-list','MovimientoHCController@listHospitalizacionFilter');
     Route::get('devolucion-hc','MovimientoHCController@devolucionHc');
@@ -44,4 +44,9 @@ Route::prefix('archivoclinico')->group(function () {
     Route::apiResource('archivero-hc','ArchiveroHCController');
     Route::get('archivero-servicio','ArchiveroHCController@archiveroServiciosPaginate');
     Route::get('servicios','ArchiveroHCController@archiveroServicios');
+
+
+
+    Route::get('pacientes/{paciente}/hoja-filiacion','PacienteController@hojaFiliacion');
+
 });

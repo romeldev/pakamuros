@@ -3,98 +3,105 @@
 namespace Modules\Common\Http\Controllers;
 
 use App\Classes\RENIEC;
-use App\Http\Controllers\Controller;
-use App\Http\Resources\CAtencionResource;
-use App\Http\Resources\CDiagnosticoResource;
-use App\Http\Resources\CFullAtencionResource;
-use App\Http\Resources\CFullPacienteResource;
-use App\Http\Resources\CTratamientoResource;
-use App\Http\Resources\Farm\InsumosResource;
-use App\Http\Resources\PacienteResource;
-use App\Models\Admision\CentroPoblado;
-use App\Models\Admision\Distrito;
-use App\Models\Admision\Provincia;
-use App\Models\Admision\TipoEstadoCivil;
-use App\Models\Admision\TipoOcupacion;
 use App\Models\Atencion;
-use App\Models\Auditoria;
-use App\Models\Configuracion\FactCatalogoServicios;
-use App\Models\Diagnostico;
-use App\Models\Farmacia\FactCatalogoBienesInsumos;
-use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\Paciente;
 use App\Models\TipoSexo;
+use App\Models\Auditoria;
+use App\Models\Diagnostico;
 use App\Services\Procedure;
-use App\Services\ProcedureSIS;
-use App\SIGH\Models\Common\Atencion as AtencionCommon;
-use App\SIGH\Models\Common\FarmAlmacen;
-use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Common\RecetaFarm;
-use App\SIGH\Models\Common\TipoFinanciador;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Facturacion\PuntoCarga;
-use App\SIGH\Models\Maestra\AreaTramitaSeguro;
-use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
-use App\SIGH\Models\Maestra\CondicionTrabajo;
-use App\SIGH\Models\Maestra\Departamento;
-use App\SIGH\Models\Maestra\DepartamentoHospital;
-use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
-use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\HisColegio;
-use App\SIGH\Models\Maestra\RecetaDosis;
-use App\SIGH\Models\Maestra\RecetaVia;
-use App\SIGH\Models\SIS\TipoDocumento;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Validator;
-use Modules\BancoSangre\Models\TiposDonante;
-
-use App\SIGH\Models\Maestra\MotivoInterconsulta;
-use App\SIGH\Models\Maestra\Pais;
-use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
-use App\SIGH\Models\Maestra\RecetaFrecuencia;
-use App\SIGH\Models\Maestra\Sexo;
-use App\SIGH\Models\Maestra\TipoCargo;
-use App\SIGH\Models\Maestra\TipoDestacado;
-use App\SIGH\Models\Maestra\TipoEmpleado;
-use App\SIGH\Models\Maestra\TipoInterconsulta;
-use App\SIGH\Models\Maestra\TipoServicio;
-use App\SIGH\Models\Maestra\TipoProductoSismed;
-use Modules\Caja\Models\TipoComprobante;
-use Modules\Common\Http\Resources\AtencionShowResource;
-use Modules\Common\Http\Resources\RecetaFarmGlobResource;
-use Modules\Common\Models\BarItem;
-use Modules\Common\Models\BarReporte;
-use Modules\Common\Models\CatalogoEspecialidad;
-use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
-use Modules\Common\Models\EmpleadoLugarTrabajo;
-use Modules\Common\Models\HisProfesion;
-use Modules\Common\Models\Interconsulta;
-use Modules\Common\Models\Parametro as ModelsParametro;
-use Modules\Common\Models\Permiso;
+use App\Services\ProcedureSIS;
 use Modules\Common\Models\Rol;
-use Modules\Common\Models\Servicio;
-use Modules\Common\Models\ServicioCatalogo;
-use Modules\Facturacion\Models\CatalogoServicioGrupo;
-use Modules\Facturacion\Models\CatalogoServicioSeccion;
-use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
-use Modules\Facturacion\Models\CatalogoServicioSubSeccion;
-use Modules\Facturacion\Models\CentroCosto;
-use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
-use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
-use Modules\Facturacion\Models\PartidaPresupuestal;
-use Modules\Facturacion\Models\TipoFinanciamiento;
-use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Common\Models\Ups;
-use Modules\Common\Models\UpsDepartamentoHospital;
-use Modules\Facturacion\Models\CatalogoServicio;
-use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
-use Modules\Maestro\Models\TipoSexo as TipoSexoMaestro;
+use App\Models\Admision\Distrito;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Pais;
+use App\SIGH\Models\Maestra\Sexo;
+use App\Models\Admision\Provincia;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\BarItem;
+use Modules\Common\Models\Permiso;
+use Modules\Common\Models\Servicio;
+use App\Http\Controllers\Controller;
+use Modules\Common\Models\Distritos;
+use Modules\Common\Models\Subsector;
+use App\SIGH\Models\Common\Parametro;
+use Modules\Common\Models\BarReporte;
+use Modules\Common\Models\Provincias;
+use App\Models\Admision\CentroPoblado;
+use App\Models\Admision\TipoOcupacion;
+use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Maestra\RecetaVia;
+use App\SIGH\Models\Maestra\TipoCargo;
+use App\SIGH\Models\SIS\TipoDocumento;
+use App\SIGH\Models\Common\FarmAlmacen;
+use App\SIGH\Models\Maestra\HisColegio;
+use Modules\Common\Models\HisProfesion;
+use App\Http\Resources\PacienteResource;
+use App\Models\Admision\TipoEstadoCivil;
+use App\SIGH\Models\Maestra\RecetaDosis;
+use Modules\Caja\Models\TipoComprobante;
+use Modules\Common\Models\Departamentos;
+use Modules\Common\Models\Interconsulta;
+use App\Http\Resources\CAtencionResource;
+use App\Models\Farmacia\FarmTipoConcepto;
+use App\SIGH\Models\Maestra\Departamento;
+use App\SIGH\Models\Maestra\DocIdentidad;
+use App\SIGH\Models\Maestra\TipoEmpleado;
+use App\SIGH\Models\Maestra\TipoServicio;
+
+use Illuminate\Support\Facades\Validator;
+use App\SIGH\Models\Maestra\TipoDestacado;
+use App\SIGH\Models\Common\TipoFinanciador;
+use App\SIGH\Models\Facturacion\PuntoCarga;
+use Modules\Common\Models\ServicioCatalogo;
+use Modules\Facturacion\Models\CentroCosto;
+use App\Http\Resources\CDiagnosticoResource;
+use App\Http\Resources\CTratamientoResource;
+use App\Http\Resources\Farm\InsumosResource;
+use Modules\BancoSangre\Models\TiposDonante;
 use Modules\Programacion\Models\Consultorio;
-use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
+use App\Http\Resources\CFullAtencionResource;
+use App\Http\Resources\CFullPacienteResource;
+use App\SIGH\Models\Maestra\CondicionTrabajo;
+use App\SIGH\Models\Maestra\RecetaFrecuencia;
+use App\SIGH\Models\Maestra\AreaTramitaSeguro;
+use App\SIGH\Models\Maestra\TipoInterconsulta;
+use Modules\Common\Models\TipoEstablecimiento;
+use App\SIGH\Models\Maestra\TipoProductoSismed;
+use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\EmpleadoLugarTrabajo;
+use App\SIGH\Models\Maestra\MotivoInterconsulta;
+use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\Maestra\DepartamentoHospital;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use App\Models\Farmacia\FactCatalogoBienesInsumos;
+use Modules\Common\Models\UpsDepartamentoHospital;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use App\Models\Configuracion\FactCatalogoServicios;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Facturacion\Models\CatalogoServicioGrupo;
+use App\SIGH\Models\Common\Atencion as AtencionCommon;
+use Modules\Common\Http\Resources\AtencionShowResource;
+use Modules\Common\Models\Parametro as ModelsParametro;
+use Modules\Facturacion\Models\CatalogoServicioSeccion;
+use Modules\Maestro\Models\TipoSexo as TipoSexoMaestro;
+use Modules\Refcon\Models\Profesion as ProfesionRefcon;
+use App\SIGH\Models\Maestra\Distrito as MaestraDistrito;
+use Modules\Facturacion\Models\CatalogoServicioSubGrupo;
+use Modules\Facturacion\Models\InsumoGrupoFarmacologico;
+use Modules\Common\Http\Resources\RecetaFarmGlobResource;
+use App\SIGH\Models\Maestra\Provincia as MaestraProvincia;
+use Modules\Facturacion\Models\CatalogoServicioSubSeccion;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
+use Modules\Facturacion\Models\InsumoSubGrupoFarmacologico;
+use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
+use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
+use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
+use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
@@ -113,6 +120,7 @@ class CommonController extends Controller
     private function getMetaCatalogoEspecialidadForm(Request $request)
     {
         $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();
+        $data['especialidadesRefcon'] = ProfesionRefcon::orderBy('Descripcion')->displaySelect();
         return response()->json(['data' => $data]);
     }
 
@@ -128,7 +136,7 @@ class CommonController extends Controller
         $data['servicios'] = Servicio::orderBy('Nombre')->displaySelect();
         $data['edades'] = Edad::displaySelect();
         $data['sexos'] = Sexo::displaySelect();
-        $data['serviciosSis'] = ServicioSis::orderBy('Descripcion')->get()->map(function($item) {
+        $data['serviciosSis'] = ServicioSis::orderBy('Descripcion')->get()->map(function ($item) {
             return [
                 'IdServicio' => $item->IdServicio,
                 'Descripcion' => $item->Descripcion,
@@ -204,67 +212,76 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    private function getMetaUpsForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsOptions']=Ups::displaySelect();
+    private function getMetaUpsForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsOptions'] = Ups::displaySelect();
 
 
 
         return response()->json($meta);
     }
 
-    private function getMetaServicioForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
-        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
-        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
-        $meta['servicioMedicoOptions']=[['value'=>0,'text'=>'No Medico'],['value'=>1,'text'=>'Medico'] ];
-        $meta['catalogoServicioOptions']=CatalogoServicio::displaySelect();
+    private function getMetaServicioForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions'] = UpsDepartamentoHospital::displaySelect();
+        $meta['servicioCatalogoOptions'] = ServicioCatalogo::displaySelect();
+        $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
+        $meta['servicioMedicoOptions'] = [['value' => 0, 'text' => 'No Medico'], ['value' => 1, 'text' => 'Medico']];
+        $meta['catalogoServicioOptions'] = CatalogoServicio::displaySelect();
 
         return response()->json($meta);
     }
 
-    private function getMetaFiltroServicioForm($request){
-        $meta['tipoServicioOptions']=TipoServicio::displaySelect();
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['servicioCatalogoOptions']=ServicioCatalogo::displaySelect();
+    private function getMetaFiltroServicioForm($request)
+    {
+        $meta['tipoServicioOptions'] = TipoServicio::displaySelect();
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['servicioCatalogoOptions'] = ServicioCatalogo::displaySelect();
         return response()->json($meta);
     }
-    private function getMetaPuntoCargaForm($request){
-        $meta['departamentosHospitalOptions']=ModelsDepartamentoHospital::displaySelect();
-        $meta['upsDepartamentoOptions']=UpsDepartamentoHospital::displaySelect();
-        $meta['servicioOptions']=Consultorio::displaySelectPc();
+    private function getMetaPuntoCargaForm($request)
+    {
+        $meta['departamentosHospitalOptions'] = ModelsDepartamentoHospital::displaySelect();
+        $meta['upsDepartamentoOptions'] = UpsDepartamentoHospital::displaySelect();
+        $meta['servicioOptions'] = Consultorio::displaySelectPc();
 
         return response()->json($meta);
     }
-    private function getMetaPuntoCargaList($request){
-        $meta['upsOptions']=Ups::displaySelect();
-        $meta['servicioOptions']=Consultorio::displaySelect();
+    private function getMetaPuntoCargaList($request)
+    {
+        $meta['upsOptions'] = Ups::displaySelect();
+        $meta['servicioOptions'] = Consultorio::displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaTipoFinanciamientoForm($request){
+    private function getMetaTipoFinanciamientoForm($request)
+    {
         $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
         $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
         $meta['tipoConcepto']   = FarmTipoConcepto::displaySelect();
-        $meta['tipoComprobante']= TipoComprobante::whereIn('IdTipoComprobante',['2','4'])->displaySelect();
+        $meta['tipoComprobante'] = TipoComprobante::whereIn('IdTipoComprobante', ['2', '4'])->displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaTipoFinanciamientoList($request){
+    private function getMetaTipoFinanciamientoList($request)
+    {
         $meta['tipoVenta']      = TipoFinanciamiento::TIPOVENTA;
         $meta['generaPago']     = TipoFinanciamiento::GENERAPAGO;
 
         return response()->json($meta);
     }
-    private function getMetaFuenteFinanciamientoForm($request){
+    private function getMetaFuenteFinanciamientoForm($request)
+    {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
         $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
 
         return response()->json($meta);
     }
-    private function getMetaFuenteFinanciamientoList($request){
+    private function getMetaFuenteFinanciamientoList($request)
+    {
         $meta['tipoFinanciador']    = TipoFinanciador::displaySelect();
         $meta['tipoConcepto']       = FarmTipoConcepto::displaySelect();
 
@@ -310,7 +327,7 @@ class CommonController extends Controller
             ->get();
 
         $meta['catalogoEspecialidades'] = CatalogoEspecialidad::orderBy('Descripcion')->displaySelect();
-        
+
         return response()->json($meta);
     }
 
@@ -445,6 +462,10 @@ class CommonController extends Controller
         });
         isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroDocumento', $request->doc);
+        });
+        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
+            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
+            $q->whereRaw("$condition like '%$request->apellidos%'");
         });
 
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
@@ -678,7 +699,7 @@ class CommonController extends Controller
 
     public function getMetaConsultaFiliacionSis(Request $request)
     {
-        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function($item) {
+        $data['documentos'] = DocIdentidad::whereIn('IdDocIdentidad', [1, 2])->get()->map(function ($item) {
             return [
                 'value' => $item->CodigoSIS,
                 'text' => $item->Descripcion
@@ -815,8 +836,8 @@ class CommonController extends Controller
         isset($request->IdReceta) && $query->where('idReceta', $request->IdReceta);
         isset($request->IdEstado) && $query->where('idEstado', $request->IdEstado);
         isset($request->IdCuenta) && $query->where('idCuentaAtencion', $request->IdCuenta);
-        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga','!=', 5);
-        isset($request->PuntosCarga) && $query->whereIn('IdPuntoCarga',$request->PuntosCarga);
+        isset($request->IdPuntoCarga) && $query->where('IdPuntoCarga', '!=', 5);
+        isset($request->PuntosCarga) && $query->whereIn('IdPuntoCarga', $request->PuntosCarga);
         isset($request->IdMedico) && $query->where('idMedicoReceta', $request->IdMedico);
         isset($request->FechaInicio) && $query->whereDate('FechaReceta', '>=', $request->FechaInicio);
         isset($request->FechaFin) && $query->whereDate('FechaReceta', '<=', $request->FechaFin);
@@ -831,5 +852,45 @@ class CommonController extends Controller
         });
         $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
         return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
+    }
+
+    private function getAtencionFilesMetaCRUD(){
+        $meta['Grupos'] = \Modules\Common\Models\GrupoFile::DisplaySelect();
+        $meta['PuntosCarga'] = \App\SIGH\Models\Facturacion\PuntoCarga::DisplaySelect();
+
+        return response()->json($meta);
+    }
+    public function getMetaSelectForm($request)
+    {
+        $data['tipoSubsectorOptions'] = Subsector::displaySelect();
+        $data['tipoEstablecimiento'] = TipoEstablecimiento::displaySelect();
+        $data['distritos'] = Distritos::displaySelect();
+        $data['provincias'] = Provincias::displaySelect();
+        $data['departamentos'] = Departamentos::displaySelect();
+        return response()->json($data);
+    }
+    
+    
+    public function getIdProvincia(Request $request)
+    {
+
+       $departamentoId = $request->input('departamentoId');
+
+       $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
+       
+       return response()->json($provincias);
+
+    }
+    
+    public function getIdDistrito(Request $request)
+    {
+
+       $provinciaid = $request->input('provinciaId');
+
+       //select * from Distritos where IdProvincia = 103;
+       $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
+       
+       return response()->json($distritos);
+
     }
 }

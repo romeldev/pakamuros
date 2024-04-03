@@ -69,6 +69,12 @@ export default {
             clave: "Especialidades",
         },
         {
+            icon: "img-farmacia",
+            title: "Establecimientos",
+            to: { name: "general.establecimientos" },
+            clave: "Especialidades", //???
+        },
+        {
             icon: "mdi-monitor",
             title: "Sistema",
             to: { name: "general.sistema" },
@@ -98,6 +104,12 @@ export default {
             title: "Tipos de Empleados",
             to: { name: "general.tipos-empleados" },
             clave:"TiposEmpleado",
+        },
+        {
+            icon: "mdi-monitor",
+            title: "Transacciones DB",
+            to: { name: "general.transacciones" },
+            clave:"Sistema",
         },
     ],
 };

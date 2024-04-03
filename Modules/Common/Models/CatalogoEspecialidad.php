@@ -20,7 +20,7 @@ class CatalogoEspecialidad extends ModelBase {
 
     protected $casts = [
         'IdEspecialidadSis' => 'string',
-        'IdEspecialidadRefcon' => 'string',
+        'IdEspecialidadRefcon' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

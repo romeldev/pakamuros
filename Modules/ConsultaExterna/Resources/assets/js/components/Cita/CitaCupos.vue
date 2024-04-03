@@ -13,9 +13,9 @@
 
         <v-card-text class="pa-0 cupos-scroll">
             <template v-for="(item, key) in citasInCupos">
-                <v-menu offset-x max-width="15rem">
+                <v-menu offset-x max-width="15rem" @input="getDate()">
                     <template v-slot:activator="{ on, attrs }">
-                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : '#B2EDB2'" v-bind="attrs"
+                        <v-card flat tile :key="`item-${key}`" :color="item.IdCita ? '#9C8DD1' : (item?.Ocupado == '1' ? '#FFB74D' :'#B2EDB2')" v-bind="attrs"
                             v-on="on">
                             <v-row no-gutters class="pa-1">
                                 <v-col cols="12">
@@ -32,13 +32,20 @@
                                     <span v-if="item.IdCita">
                                         <span>{{ item.ApellidosNombres }}</span>
                                     </span>
-                                    <span v-else>.</span>
+                                    <span v-else>.{{item?.Ocupado == '1' ? 'Ocupado Por: '+(item.NombreEmpleado) :''}}</span>
                                 </v-col>
                                 <v-col cols="12">
                                     <span v-if="item.IdCita">
                                         <span class="mr-3">H: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
-                                        <span> {{ item.TipoFinanciamiento }}</span>
+                                        <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
+                                        <v-chip small color="orange"
+                                            text-color="white"
+                                            v-if="item.EsCitaAdicional"
+                                        >
+                                            <v-icon left small> mdi-star</v-icon>
+                                            Adicional
+                                        </v-chip>
                                     </span>
                                     <span v-else>.</span>
                                 </v-col>
@@ -48,11 +55,25 @@
                     </template>
                     <v-list dense class="py-0" v-if="!loadingItems">
                         <v-list-item @click="clickCrud('create', item)"
-                            v-if="item.IdCita == null && $can('AdmisionCE', 'A')">
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
                             <v-list-item-title>
                                 Nuevo
                             </v-list-item-title>
                         </v-list-item>
+                        <v-list-item @click="clickCrud('transfer', item)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Fecha>=now /*$moment(item.Fecha+' '+item.HoraInicio).format('YYYY-MM-DD HH:mm')>=hoy*/ &&  item.Ocupado == undefined" >
+                            <v-list-item-title>
+                                Asignar Cita
+                            </v-list-item-title>
+                        </v-list-item>
+                        <!-- agregado para  que el usuario que genero el cupo tenga habilitada la opcion -->
+                        <v-list-item @click="clickCrud('create', item, 1)"
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == '1' && item.IdEmpleado == $user().IdEmpleado">
+                            <v-list-item-title>
+                                Nuevo
+                            </v-list-item-title>
+                        </v-list-item>
+                        <!-- fin -->
                         <v-list-item @click="clickCrud('show', item)"
                             v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'C')">
                             <v-list-item-title>
@@ -66,7 +87,7 @@
                             </v-list-item-title>
                         </v-list-item>
                         <v-list-item @click="clickCrud('delete', item)"
-                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E')">
+                            v-if="isNotNull(item.IdCita) && $can('AdmisionCE', 'E') && item.Fecha>=now">
                             <v-list-item-title>
                                 Eliminar
                             </v-list-item-title>
@@ -91,6 +112,7 @@
         </v-card-actions>
 
         <AdmisionForm ref="AdmisionForm" @submited="submited" />
+        <BuscarCita ref="BuscarCita" :programcion="programacion"/>
         <PrintTicket ref="PrintTicket" />
     </v-card>
 </template>
@@ -98,6 +120,8 @@
 <script>
 import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 import PrintTicket from '@moduleCE/components/Admision/PrintTicket.vue'
+import BuscarCita from './BuscarCita.vue'
+
 
 export default {
     props: {
@@ -107,6 +131,7 @@ export default {
     components: {
         AdmisionForm,
         PrintTicket,
+        BuscarCita
     },
 
     props: {
@@ -121,6 +146,8 @@ export default {
             loadingItems: false,
             // cupos: [],
             citas: [],
+            ocupados: [],
+            now: null//this.$moment().format('YYYY-MM-DD HH:mm')
         }
     },
 
@@ -137,7 +164,9 @@ export default {
             if (this.citas?.length == 0) return this.cupos;
             return this.cupos.map(item => {
                 const cita = this.citas.find(cita => cita.Fecha == item.Fecha && cita.HoraInicio == item.HoraInicio)
-                return cita ?? item
+                const ocupado = this.ocupados.find(ocupado => ocupado.Fecha == item.Fecha && ocupado.HoraInicio == item.HoraInicio) // agreagado
+                return cita ? cita : (ocupado ?? item) // agreagado
+                //return cita ?? item
             })
         },
 
@@ -182,18 +211,90 @@ export default {
         }
     },
 
+    created() {
+        this.citaSocket()
+        this.cupoSocket()
+        
+    },
+    beforeDestroy() {
+        Echo.leave("cita");
+        Echo.leave("cupo");
+    },
+
     methods: {
+        getDate(){
+            //this.hoy = this.$moment().format('YYYY-MM-DD HH:mm')
+            this.now = this.$moment().format('YYYY-MM-DD')
+        },
+
+        citaSocket() {
+            Echo.private('cita').listen(".cita", (e) => {
+                this.displayEvent(e);
+            });
+        },
+        displayEvent(data) {
+
+            if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
+                if(data['cita']['EsCitaAdicional']){
+                    this.$emit('updateCupo',data['cita'],data['action'])
+                    return false;
+                }
+                if(data['action']=='create'){
+                    const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
+                    if(index >= 0)this.citas.splice(index, 1)
+                    this.citas.push(data['cita'])
+                }else if(data['action']=='delete'){
+                    const indexDelete = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
+                    if(indexDelete >= 0)this.citas.splice(indexDelete, 1)
+                }
+                this.$emit('updateCupo',data['cita'],data['action'])
+            }  
+        },
+        cupoSocket() {
+            Echo.private('cupo').listen(".cupo", (e) => {
+                this.displayEventCupo(e);
+            });
+        },
+        displayEventCupo(data) {
+            if(this.programacion?.['IdProgramacion'] == data['data']['IdProgramacion']){
+                const action = data['data']['action'] // verifica action del modal
+                if (action=='abrir') {
+                    data['data']['Ocupado'] = '1'
+                    data['data']['NombreEmpleado'] = data['nombreEmpleado']
+                    this.citas.push(data['data'])
+                }else if(action == 'cerrar'){
+                    // eliminamos cupo que se encuentra en las citas
+                    const index = this.citas.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
+                    index >= 0 ? this.citas.splice(index, 1) : ''
+                    // eliminamos cupo de la lista de cupos
+                    const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
+                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''
+                    
+                }
+            }   
+        },
+
         goTicket(item) {
             this.$refs.PrintTicket.open(item.IdAtencion)
         },
 
-        clickCrud(action, item) {
-            this.$refs.AdmisionForm.open({ action: action, item: item })
+        async clickCrud(action, item, ocupado) {
+            // registro cupo y lanzo websocket  
+            if ((action=='create' || action=='transfer') && ocupado != 1 && !item.EsCitaAdicional) {
+                
+                if(!await this.lanzarEvento(item,'abrir'))return
+                if (action=='transfer'){
+                    await this.$refs.BuscarCita.open(this.programacion, item);
+                    return
+                }
+            }
+
+            this.$refs.AdmisionForm.open({ action: action, item: item})
         },
 
-        goTicket(item) {
-            window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
-        },
+        // goTicket(item) {
+        //     window.open(`/externa/atenciones/${item.IdAtencion}/ticket`, '_blank')
+        // },
 
         openFormCita(cupo) {
 
@@ -219,8 +320,21 @@ export default {
                 this.$refs.CitaForm.open({ action: 'update', item: cupo.Cita })
             }
         },
+        async lanzarEvento(item,action){
+            try {
+                await axios.post(`/externa/admisiones/evento/message`,{
+                    formData: { ...item, 'action':action }
+                })
+                return true
+            } catch (error) {
+                console.error(error)
+                this.$toast('info', 'Cupo Ocupado!!')
+                return false
+            }
+        },
 
         async getCitas(IdProgramacion) {
+            await this.cuposOcupados(IdProgramacion);
             try {
                 this.loadingItems = true
                 const params = {
@@ -230,6 +344,10 @@ export default {
                 const { data } = await axios.get('/externa/citas/buscar/citas', { params })
                 this.$emit('input', data.data)
                 this.citas = data.data
+                this.ocupados.forEach(element =>{ // agrego los ocupados como si fueran citas
+                    this.citas.push(element);
+                })
+                //console.log('CITAS::'+JSON.stringify(this.citas));
                 // 1. Genera los cupos en base al horario de la programacion
                 // this.cupos = this.generarCupos(this.programacion)
 
@@ -241,6 +359,20 @@ export default {
                 this.citas = []
             } finally {
                 this.loadingItems = false
+            }
+            
+        },
+
+        async cuposOcupados(IdProgramacion){
+            try {
+                const params = {
+                    IdProgramacion: IdProgramacion,
+                }
+                const { data } = await axios.get('/externa/cupos-ocupados', { params })
+                this.ocupados = data.data
+            } catch (error) {
+                console.log('error::'+error);
+                this.$toast('error', 'Error al extraer los cupos ocupados')
             }
         },
 

@@ -67,5 +67,26 @@ export default {
             clave: "ID_MovimientodeDocumentosdeEntradaySalida",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Saldos por Almacen Detallado",
+            to: { name: "farmacia.reporte.saldos.detallado" },
+            clave: "id_saldos",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Kardex",
+            to: { name: "farmacia.reporte.kardex" },
+            clave: "id_kardex",
+            color: "error",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Devoluciones Paciente",
+            to: { name: "farmacia.reporte.devoluciones.paciente" },
+            clave: "id_saldos",
+            color: "error",
+        },
     ],
 };

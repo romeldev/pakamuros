@@ -32,7 +32,7 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form">
+            <CDataTable :apiResource="apiResource" ref="dataTable" :headers="headers" autoSearch :filters="form" queryActions>
                 <template #index="{ index }">
                     {{ index + 1 }}
                 </template>
@@ -43,7 +43,7 @@
                 </template>
                 <template #actions="{ item }">
                     <CDataActionsDial hiddeWatch @click="triggerEvent($event, item)">
-                        <template #body.preprend>
+                        <template #body.prepend>
                             <v-btn @click="test(item.IdImpresora)" :disabled="hiddeWatch && can('C')" fab x-small color="primary"
                                 title="IMPRESIÓN DE PRUEBA">
                                 <v-icon>mdi-printer-pos-play-outline</v-icon>

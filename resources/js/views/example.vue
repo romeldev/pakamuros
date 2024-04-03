@@ -6,23 +6,32 @@
 </template>
 
 <script>
-
-import Firma from './Firma.vue'
-
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 export default {
     components: {
-        Firma,
+        AdmisionForm
     },
 
     data() {
         return {
-            
+
         }
     },
 
     methods: {
         
     },
+
+    mounted() {
+        this.$nextTick(() => {
+            this.$refs.AdmisionForm.open({
+                action: 'edit',
+                item: {
+                    IdAtencion: '631557'
+                }
+            })
+        })
+    }
 }
 </script>
 

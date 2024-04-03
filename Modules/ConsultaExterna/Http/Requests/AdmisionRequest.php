@@ -2,7 +2,11 @@
 
 namespace Modules\ConsultaExterna\Http\Requests;
 
+use App\Services\ServicioRefcon;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
@@ -41,7 +45,7 @@ class AdmisionRequest extends FormRequest
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
 
-            'FechaIngreso' => 'required|date',
+            'FechaIngreso' => 'required|date|after_or_equal:' . now()->format('Y-m-d'),
             'HoraInicio' => 'required',
             'HoraFin' => 'required',
 
@@ -65,8 +69,12 @@ class AdmisionRequest extends FormRequest
 
         if($this->IdTipoReferenciaOrigen) {
             $rules['IdEstablecimientoOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = 'required';
+            $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
             $rules['FechaReferencia'] = 'nullable|date';
+
+            if(param('ADMISION.VALIDA_REFERENCIA') && $this->IdTipoReferenciaOrigen==TipoReferencia::MINSA) {
+                $rules['IdReferenciaOrigen'] = 'required';
+            }
         }
 
         if($this->IdTipoFinanciamiento==TipoFinanciamiento::SIS) {
@@ -74,7 +82,7 @@ class AdmisionRequest extends FormRequest
             if($this->Filiacion['CodigoEstab']!=$codigoEstab){
                 $rules['IdTipoReferenciaOrigen'] = 'required';
                 $rules['IdEstablecimientoOrigen'] = 'required';
-                $rules['NroReferenciaOrigen'] = 'required';
+                $rules['NroReferenciaOrigen'] = 'required|regex:/^\d{4,5}-\d{5}$/';
                 $rules['FechaReferencia'] = 'nullable|date';
             }
         }
@@ -83,6 +91,8 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
 
+        
+
         return $rules;
     }
 
@@ -90,6 +100,7 @@ class AdmisionRequest extends FormRequest
     {
         return [
             'Filiacion.FechaCaducidad.after_or_equal' => 'La fecha de caducidad debe ser mayor o igual a la fecha de ingreso',
+            'IdReferenciaOrigen.required' => 'El ID de referencia REFCON es requerido',
         ];
     }
 
@@ -97,6 +108,9 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                // if( !$this->validarReferenciaRefcon($validator) ) return;
+
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
 
@@ -119,6 +133,32 @@ class AdmisionRequest extends FormRequest
                     return;
                 }
             });
+        }
+    }
+
+    public function validarReferenciaRefcon($validator)
+    {
+        $validarReferenciaCita = true; // DB params
+
+        if($validarReferenciaCita==false) return;
+
+        $servicioRefcon = new ServicioRefcon();
+
+        $paciente = Paciente::find($this['Paciente.IdPaciente']);
+
+        // dd($estab->Codigo, $paciente->IdDocIdentidad, $paciente->NroDocumento);
+
+        $res = $servicioRefcon->consultaReferenciaPaciente(
+            param('DATOS_GENERALES.CODIGO'),
+            $paciente->IdDocIdentidad,
+            $paciente->NroDocumento,
+        );
+
+        if($res['success']){
+            $referencia = collect($res['data'])->where('numeroReferencia', $this->NroReferenciaOrigen);
+            dd('no se puede verificar que el paciente de la cita sea el mismo ya que no se puede consultar la referencia solo con el numero');
+        }else {
+            dd('no se encontro la referencia');
         }
     }
 

@@ -21,9 +21,12 @@
     $peso = $resultadoActividad('003');
     $talla = $resultadoActividad('004');
     $presion = $resultadoActividad('301');
-
+    
     $edadGestacional = $resultadoActividad('005');
     $alturaUterina = $resultadoActividad('010');
+    $tamizajeSaludMental = $resultadoActividad('407');
+
+    $consejeriaNutricional = $resultadoActividad('307');
 
     $imc = null;
     if( $peso && $talla){
@@ -108,7 +111,7 @@
         <td colspan="2" class="bbr bold dark">BAJO PESO AL NACER</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">CONSEJERIA NUTRICIONAL</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{ $consejeriaNutricional }}</td>
         <td colspan="1" class="bbr bold dark">VACAM</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
@@ -122,7 +125,7 @@
         <td colspan="1" class="bbr bold dark">CONSEJERIA INTEGRAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">TAMIZAJE DE SALUD MENTAL</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{$tamizajeSaludMental}}</td>
     </tr>
     <tr>
         <td colspan="1" class="bbrl bold dark">CONTROL PUERP (N°)</td>

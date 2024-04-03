@@ -5,11 +5,11 @@ export default [
         component: require('./views/atencion_medica/Index').default,
         props: { clave: "BS" },
     },
-    {
-        path: "/spa/consulta_externa/odonto",
-        name: "ce.odonto1",
-        component: require('./views/odonto/Index').default,
-    },
+    // {
+    //     path: "/spa/consulta_externa/odonto",
+    //     name: "ce.odonto1",
+    //     component: require('./views/odonto/Index').default,
+    // },
     {
         path: "/spa/ce/ordenes",
         name: "ce.ordenes",
@@ -34,6 +34,11 @@ export default [
         path: "/spa/externa/atenciones",
         name: "externa.atenciones",
         component: require('@moduleCE/views/atenciones').default,
+    },
+    {
+        path: "/spa/externa/cupos-ocupados",
+        name: "externa.cupos.ocupados",
+        component: require('@moduleCE/views/CuposOcupados.vue').default,
     },
 
     // ANTENCION
@@ -90,6 +95,11 @@ export default [
                 path: "materno",
                 name: "externa.atencion.materno",
                 component: require('@moduleCE/views/atencion/materno').default,
+            },
+            {
+                path: "odonto",
+                name: "externa.atencion.odonto",
+                component: require('@moduleCE/views/atencion/odonto').default,
             },
         ],
     },

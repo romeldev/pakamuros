@@ -1,0 +1,32 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class UpdatePaquetesFuasTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::connection('sispro')->table('paquetes_fuas', function (Blueprint $table) {
+            $table->text('Observaciones')->nullable();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::connection('sispro')->table('paquetes_fuas', function (Blueprint $table) {
+            $table->dropColumn('Observaciones');
+        });
+    }
+}

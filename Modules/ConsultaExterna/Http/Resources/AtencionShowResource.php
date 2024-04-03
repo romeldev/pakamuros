@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Common\Http\Resources\AtencionFileResource;
 use Modules\Common\Http\Resources\InterconsultaOldShowResource;
@@ -12,6 +13,7 @@ use Modules\Common\Http\Resources\RecetaFarmResource;
 use Modules\Common\Http\Resources\RecetaServResource;
 use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
 use Modules\Emergencia\Http\Resources\EstanciaResource;
+use Modules\Odonto\Http\Resources\EvaluacionShowResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
@@ -33,6 +35,7 @@ class AtencionShowResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdEstado' => $this->idEstadoAtencion,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
             'IdPuntoCargaSI' => $this->ServicioIngreso->PuntoCarga->IdPuntoCarga,
             'FechaHoraIngreso' => $this->FechaHoraIngreso,
             'FechaHoraEgreso' => $this->FechaHoraEgreso,
@@ -131,6 +134,11 @@ class AtencionShowResource extends JsonResource
 
             //ESTANCIA ACTUAL
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+
+
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
+            'OdontoEvaluacion' => EvaluacionShowResource::make($this->ultimaOdontoEvaluacion),
         ];
     }
 }
