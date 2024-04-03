@@ -104,7 +104,7 @@
                         </v-col>
                         <v-col cols="3">
                             <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined
-                                v-model="form.IdPrescriptor" :items="prescriptores" :loading="form.busy"
+                                v-model="form.IdPrescriptor" :items="meta['prescriptores']" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPrescriptor')">
                             </v-autocomplete>
                         </v-col>

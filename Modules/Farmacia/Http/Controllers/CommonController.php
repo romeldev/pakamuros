@@ -50,7 +50,7 @@ class CommonController extends Controller
         $meta = [];
         $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
-        $meta['prescriptores'] = [];
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
@@ -394,6 +394,8 @@ class CommonController extends Controller
     {
         $params = Parametros::GetValues([282, 102]);
         $meta['almacenes'] = FarmAlmacen::where('descripcion', "like", "%estra%")->where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
+        $meta['coordinadores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 3); })->DisplaySelect();
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['componentes'] = Componente::DisplaySelect();

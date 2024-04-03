@@ -58,7 +58,7 @@
                         </v-col>
                         <v-col cols="4">
                             <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined
-                                v-model="form.IdPrescriptor" :items="prescriptores" :loading="form.busy"
+                                v-model="form.IdPrescriptor" :items="meta['prescriptores']" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPrescriptor')">
                             </v-autocomplete>
                         </v-col>
@@ -70,7 +70,7 @@
                         </v-col>
                         <v-col cols="4">
                             <v-autocomplete label="Coordinador" hide-details="auto" dense outlined
-                                v-model="form.IdCoordinador" :items="prescriptores" :loading="form.busy"
+                                v-model="form.IdCoordinador" :items="meta['coordinadores']" :loading="form.busy"
                                 :error-messages="form.errors.get('IdCoordinador')">
                             </v-autocomplete>
                         </v-col>
@@ -198,7 +198,6 @@ export default {
             config: state => state.farmacia.maestras.meta.config || [],
             idFarmIntevSanDefault: state => state.farmacia.maestras.IdFarmIntevSan,
             almacenesCmp: state => state.farmacia.maestras.meta.almacenes || [],
-            prescriptores: state => state.repo.maestras.medicos || [],
         }),
         almacenes() {
             if (this.isNull(this.meta['almacenes'])) return [];
