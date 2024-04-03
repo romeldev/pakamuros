@@ -43,7 +43,6 @@
     39 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
     40 => 'Nwidart\\Modules\\LaravelModulesServiceProvider',
     41 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-<<<<<<< HEAD
     42 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
     43 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
     44 => 'Milon\\Barcode\\BarcodeServiceProvider',
@@ -54,19 +53,8 @@
     49 => 'App\\Providers\\RouteServiceProvider',
     50 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     51 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-    52 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
-=======
-    42 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
-    43 => 'Milon\\Barcode\\BarcodeServiceProvider',
-    44 => 'App\\Providers\\AppServiceProvider',
-    45 => 'App\\Providers\\AuthServiceProvider',
-    46 => 'App\\Providers\\BroadcastServiceProvider',
-    47 => 'App\\Providers\\EventServiceProvider',
-    48 => 'App\\Providers\\RouteServiceProvider',
-    49 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
-    50 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-    51 => 'Barryvdh\\Snappy\\ServiceProvider',
->>>>>>> 0dba03cd78a16ee9c26b2cac58c6b66829ef5417
+    52 => 'Barryvdh\\Snappy\\ServiceProvider',
+    53 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
   ),
   'eager' => 
   array (
@@ -98,7 +86,6 @@
     25 => 'NunoMaduro\\Collision\\Adapters\\Laravel\\CollisionServiceProvider',
     26 => 'Nwidart\\Modules\\LaravelModulesServiceProvider',
     27 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-<<<<<<< HEAD
     28 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
     29 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
     30 => 'Milon\\Barcode\\BarcodeServiceProvider',
@@ -109,19 +96,8 @@
     35 => 'App\\Providers\\RouteServiceProvider',
     36 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     37 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-    38 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
-=======
-    28 => 'Maatwebsite\\Excel\\ExcelServiceProvider',
-    29 => 'Milon\\Barcode\\BarcodeServiceProvider',
-    30 => 'App\\Providers\\AppServiceProvider',
-    31 => 'App\\Providers\\AuthServiceProvider',
-    32 => 'App\\Providers\\BroadcastServiceProvider',
-    33 => 'App\\Providers\\EventServiceProvider',
-    34 => 'App\\Providers\\RouteServiceProvider',
-    35 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
-    36 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
-    37 => 'Barryvdh\\Snappy\\ServiceProvider',
->>>>>>> 0dba03cd78a16ee9c26b2cac58c6b66829ef5417
+    38 => 'Barryvdh\\Snappy\\ServiceProvider',
+    39 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
   ),
   'deferred' => 
   array (
