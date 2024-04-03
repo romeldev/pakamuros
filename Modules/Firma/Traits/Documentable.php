@@ -1,15 +1,13 @@
 <?php
 
-namespace Modules\CentroQuirurgico\Traits;
+namespace Modules\Firma\Traits;
 
-use Dompdf\Options;
-use Illuminate\Support\Str;
-use Ramsey\Uuid\Uuid;
+use Modules\Firma\Models\Documento;
 
-trait Reportable
+trait Documentable
 {
     // output: html, inline, download, content, b64
-    public function generate($config=[])
+    public function makeDocumento($config=[])
     {
         $title = $config['title'] ?? null;
         $title = $this->getReportTitle($title);
@@ -79,5 +77,21 @@ trait Reportable
     public function getClassName()
     {
         return class_basename($this);
+    }
+
+    public function documento()
+    {
+        return $this->morphOne(Documento::class, 'documentable', 'DocumentableType', 'DocumentableId')->withDefault();
+    }
+
+    public function saveDocumento()
+    {
+        $this->documento->FechaCreacion = now();
+        $this->documento->FechaActualizacion = now();
+        $this->documento->Original = $this->makeDocumento(['output' => 'b64']);
+        $this->documento->Firmado = null;
+        $this->documento->save();
+
+        return $this->documento;
     }
 }

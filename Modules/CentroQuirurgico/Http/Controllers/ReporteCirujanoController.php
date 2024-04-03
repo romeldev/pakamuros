@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\ReporteCirujanoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteCirujanoResource;
 use Modules\CentroQuirurgico\Models\ReporteCirujano;
+use Modules\Firma\Models\Documento;
 
 class ReporteCirujanoController extends Controller
 {
@@ -93,6 +94,15 @@ class ReporteCirujanoController extends Controller
             ]
         ];
 
-        return $reporteCirujano->generate($config);
+        return $reporteCirujano->makeDocumento($config);
+    }
+
+    public function generate(ReporteCirujano $reporteCirujano)
+    {
+        $doc = $reporteCirujano->saveDocumento();
+
+        dd($doc);
+  
+        
     }
 }

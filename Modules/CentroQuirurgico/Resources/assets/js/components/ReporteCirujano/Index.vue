@@ -120,9 +120,18 @@
         <v-card-actions>
             <v-spacer></v-spacer>
             <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn> -->
+            <v-btn color="info" @click="generateDoc()"
+                v-if="form.IdReporteCirujano"
+                :loading="generating"
+            >
+                Generar Documento
+            </v-btn>
             <v-btn color="info" @click="goReport()"
                 v-if="form.IdReporteCirujano"
-            >Documento</v-btn>
+            >
+                Ver
+                <v-icon class="ml-2">mdi-file-pdf-box</v-icon>
+            </v-btn>
             <v-btn
                 color="success"
                 @click="onUpdate()"
@@ -171,6 +180,8 @@ export default {
                 Procedimientos: [],
                 Drenajes: [],
             }),
+
+            generating: false,
         }
     },
 
@@ -199,6 +210,19 @@ export default {
     },
 
     methods: {
+        async generateDoc(){
+            try {
+                this.generating = true
+                const {data} = await this.form.get(`${this.apiResource}/${this.form.IdReporteCirujano}/generate`)
+                this.$toast('success', 'Documento Generado correctamente');
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al generar documento');
+            } finally {
+                this.generating = false
+            }
+        },
+
         goReport() {
             const url = `${this.apiResource}/${this.form.IdReporteCirujano}/report`
             window.open(url, '_blank')
