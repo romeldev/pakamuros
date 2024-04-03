@@ -256,8 +256,8 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
-            prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
-            // medicos: state => state.repo.maestras.medicos,
+            // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
+            prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
@@ -512,7 +512,7 @@ export default {
             this.form.IdServicioPaciente = item.IdServicio;
             this.form.FechaHoraPrescribe = this.$moment(item.Fecha, "YYYY-MM-DD HH:mm").format("YYYY-MM-DDTHH:mm");
             this.form.IdTipoReceta = 1;
-            this.form.IdPrescriptor = item.IdUserMedico;
+            this.form.IdPrescriptor = item.IdMedico;
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
