@@ -12,6 +12,7 @@ use App\Services\SystemUpdate;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CondicionPaciente;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\VEmpleado;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\Impresora;
 use App\SIGH\Models\Maestra\TipoServicio;
@@ -28,60 +29,62 @@ use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\CatalogoManual;
 use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
+use setasign\Fpdi\Tcpdf\Fpdi;
+use Mpdf\Mpdf;
 
 class TestController extends Controller
 {
+
     public function index(Request $request)
     {
-        // $openClinic = new OpenClinic();
-        // $res = $openClinic->consultarObservaciones('0000421020240310012.zip');
-        // dd($res);
+        
+        dd(VEmpleado::where('NroDocumento', '72918104')->first());
+    }
+    
+    public function index2(Request $request)
+    {
+        
+        $pdfPath = 'C:\\Users\\romel\\Desktop\\Reporte Anestesiologo 3.pdf';
 
+        // Crear una nueva instancia de FPDI
+        $pdf = new Fpdi();
 
-        $data = Atencion::where('IdTipoServicio', TipoServicio::CONSULTA_EXTERNA)
-            ->where(function($q) {
-                $q->whereHas('SolicitudesEspecialidades', function($q){
-                    $q->where('IdEstado', 1);
-                })
-                ->orWhereHas('AtencionInterconsultas', function($q){
-                    $q->where('Estado', 1);
-                })
-                ->orWhereHas('Recetas', function($q){
-                    $q->where('idEstado', '<>', 0);
-                });
-            })
+        // Establecer el pie de página con el texto deseado
+        $text = 'Este documento está firmado digitalmente.';
 
-            ->when($request->user_medico_id, function($value){
-                $value->whereHas('MedicoIngreso', function($value){
-                    $value->where('IdEmpleado', $request->user_medico_id);
-                });
-            })
-            ->when($request->user_medico_id, function($value){
-                $value->whereHas('Paciente', function($value){
-                    $value->where('NroHistoriaClinica', $value);
-                });
-            })
+        // Importar la página existente
+        $pageCount = $pdf->setSourceFile($pdfPath);
 
-            ->with([
-                'Paciente',
-                'MedicoIngreso.Empleado',
-                'ServicioIngreso',
-                'SolicitudesEspecialidades' => function ($query) {
-                    $query->where('IdEstado', 1)->with(['Especialidad', 'Diagnostico']);
-                },
-                'AtencionInterconsultas' => function ($query) {
-                    $query->where('Estado', 1)->with(['EspecialidadSolicitada', 'InterconsultaDiagnosticos.Diagnostico']);
-                },
-                'Recetas' => function ($query) {
-                    $query->where('idEstado', '!=', 0)->with(['PuntoCarga', 'Detalles']);
-                }
-            ])
-            ->limit(10)
-            ->get()
-            ;
+        // Añadir una nueva página fuera del bucle
+        $pdf->AddPage();
 
-        dd($data->toArray());
+        for ($pageNumber = 1; $pageNumber <= $pageCount; $pageNumber++) {
+            $templateId = $pdf->importPage($pageNumber);
+            $pdf->useTemplate($templateId);
 
+            // Obtener las dimensiones de la página actual
+            $pageSize = $pdf->getTemplateSize($templateId);
+            $pageWidth = $pageSize['width'];
+            $pageHeight = $pageSize['height'];
+
+            // Establecer la posición XY del texto en el pie de página
+            $textX = 5; // Coordenada X
+            $textY = $pageHeight - 50; // Coordenada Y (10 unidades desde la parte inferior de la página)
+
+            // Establecer la posición XY del texto
+            $pdf->SetXY($textX, $textY);
+
+            // Agregar el texto en el pie de página
+            $pdf->Cell(0, 10, $text, 0, 0, 'L');
+
+            // Si no es la última página, añadir una nueva página para la siguiente iteración
+            // if ($pageNumber < $pageCount) {
+            //     $pdf->AddPage();
+            // }
+        }
+
+        // Generar el PDF
+        return $pdf->Output('I');
 
     }
 

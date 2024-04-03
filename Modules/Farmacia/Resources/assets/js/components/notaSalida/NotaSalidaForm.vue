@@ -52,7 +52,7 @@
                 <v-col cols="4">
                     <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
                         :disabled="isNull(form.IdTipoConcepto)" v-model="form.IdAlmacenDestino"
-                        :items="meta['almacenesDestino']" :loading="form.busy" :readonly="readonly"
+                        :items="meta['almacenesFiltrados']" :loading="form.busy" :readonly="readonly"
                         :error-messages="form.errors.get('IdAlmacenDestino')">
                     </v-autocomplete>
                 </v-col>
@@ -77,9 +77,8 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'"
-                                v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoNumero')">
+                                v-mask="'################'" v-model="form.DocumentoNumero" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -90,7 +89,8 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" :idAlmacen="form.IdAlmacenOrigen"/>
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs"
+                        :idAlmacen="form.IdAlmacenOrigen" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -169,6 +169,12 @@
                 </v-col>
             </v-row>
         </template>
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
+        </template>
     </CDataForm>
 </template>
 
@@ -237,7 +243,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -303,12 +309,13 @@ export default {
             this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
+            } else {
+                this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             }
         },
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
@@ -394,12 +401,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenDestino = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenDestino = data[0].value;
                 }
@@ -502,7 +509,7 @@ export default {
             this.calcTotal();
         },
 
-        calcTotal(){
+        calcTotal() {
             let total = 0;
             this.form.Detalles.forEach(x => {
                 total += parseFloat(x.Total);
@@ -524,6 +531,11 @@ export default {
                     pass = false;
                 }
             });
+            if (this.form.IdAlmacenDestino == this.form.IdAlmacenOrigen) {
+                this.form.errors.set('IdAlmacenDestino', 'Debe ser diferente que la farmacia origen');
+                this.form.errors.set('IdAlmacenOrigen', 'Debe ser diferente que la farmacia destino');
+                pass = false;
+            }
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
                 pass = false;

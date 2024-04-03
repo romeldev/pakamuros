@@ -1,14 +1,29 @@
 <html>
 
 <body>
+    @php
+        $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+        $getValue = function($codigo) use($datosGenerales) {
+            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+        };
+        $nombre =  $getValue('NOMBRE');
+        $ruc =  $getValue('RUC_EESS');
+        $direccion =  $getValue('DIRECCION');
+        $telefono =  $getValue('TELEFONO');
+        $logoHospital = logoHospital('base64');    
+    @endphp
+
     <header>
         <table width="100%">
             <tr>
                 <td width="20%" rowspan="3">
-                    <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 160px; height: 60px;">
+                    @if ($logoHospital)
+                        <img src="{{ $logoHospital }}" alt="Logo" style="width: 120px; height: 80px;">
+                    @endif
+                    
                 </td>
                 <td width="80%" class="title-general text-center">
-                    HOSPITAL GENERAL JAÉN
+                    {{$nombre}}
                 </td>
                 <td width="20%" class="sub-title text-left">
                     EDICION N° 01
@@ -17,7 +32,7 @@
             </tr>
             <tr>
                 <td width="80%" class="title text-center">
-                    ESTADISTICA E INFORMATICA
+                    RUC: {{$ruc}}
                 </td>
                 <td width="20%" class="sub-title text-left">
                     IMPRESION N° 01

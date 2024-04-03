@@ -69,6 +69,12 @@ export default {
             clave: "Especialidades",
         },
         {
+            icon: "img-farmacia",
+            title: "Establecimientos",
+            to: { name: "general.establecimientos" },
+            clave: "Especialidades", //???
+        },
+        {
             icon: "mdi-monitor",
             title: "Sistema",
             to: { name: "general.sistema" },

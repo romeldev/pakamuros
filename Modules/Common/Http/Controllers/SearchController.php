@@ -5,6 +5,7 @@ namespace Modules\Common\Http\Controllers;
 use App\Services\ConsultaReniec;
 use App\Services\ConsultaSis;
 use App\Services\PkCenter;
+use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
@@ -18,11 +19,13 @@ use Modules\Common\Http\Requests\Search\ConsultaSisRequest;
 use Modules\Common\Http\Resources\Search\CentroPobladoResource;
 use Modules\Common\Http\Resources\Search\ConsultaPacienteReniecResource;
 use Modules\Common\Http\Resources\Search\CpmsResource;
+use Modules\Common\Http\Resources\Search\DiagnosticoResource;
 use Modules\Common\Http\Resources\Search\DistritoResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Search\EstablecimientoResource;
 use Modules\Common\Http\Resources\Search\PacienteResource;
 use Modules\Common\Http\Resources\Search\PreventivoResource;
+use Modules\Common\Http\Resources\Search\ServicioResource;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\SISPRO\Models\Maestra\Cpms;
 use Modules\SISPRO\Models\Maestra\Preventivo;
@@ -227,5 +230,30 @@ class SearchController extends Controller
         );
 
         return response()->json($data);
+    }
+
+
+    public function diagnosticos(Request $request)
+    {
+        $data = Diagnostico::query()
+            ->when($request->search, function($q, $value){
+                $q->where('Descripcion', 'like', "%{$value}%")
+                    ->orWhere('CodigoCIE10', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return DiagnosticoResource::collection($data);
+    }
+
+    public function servicios(Request $request)
+    {
+        $data = CatalogoServicio::query()
+            ->when($request->search, function($q, $value){
+                $q->where('Nombre', 'like', "%{$value}%")
+                    ->orWhere('Codigo', 'like', "%{$value}%");
+            })
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return ServicioResource::collection($data);
     }
 }

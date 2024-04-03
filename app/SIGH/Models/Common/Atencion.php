@@ -35,6 +35,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
@@ -204,6 +205,11 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public function programacionCqx()
+    {
+        return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function getTieneEgresoAttribute()

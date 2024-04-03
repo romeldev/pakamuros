@@ -26,7 +26,10 @@ class ServicioController extends Controller
         })
         ->when($request->IdServicioCatalogo,function($query, $value){          
             $query->where('IdServicioCatalogo',$value);
-        });        
+        })
+        ->when($request->Nombre, function($query, $value){
+            $query->where("Nombre", "like", "%{$value}%");
+        });       
         $query
             ->orderBy('IdDepartamento')
             ->orderBy('Nombre');

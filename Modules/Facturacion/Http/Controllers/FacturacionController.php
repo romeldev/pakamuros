@@ -5,75 +5,55 @@ namespace Modules\Facturacion\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use GuzzleHttp\Client;
+use Modules\Facturacion\Models\Core\Api\AuthApi;
+use Modules\Facturacion\Models\Core\Api\ConsultaApi;
+use Modules\Facturacion\Models\Core\CpeFilter;
+use Modules\Facturacion\Models\Core\Helpers\Configuration;
 
 class FacturacionController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
-    {
-        return view('facturacion::index');
-    }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('facturacion::create');
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+    public function getValidate(Request $request){
+        $codigo = $request->codigo;
+        $serie = $request->serie;
+        $numero = $request->numero;
+        $emision = $request->emision;
+        $total = $request->total;
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('facturacion::show');
-    }
+        $rucAuth = '20230089630';
+        $client = new Client();
+        $apiInstance = new AuthApi($client);
+        $result = $apiInstance->getToken(
+            'client_credentials',
+            'https://api.sunat.gob.pe/v1/contribuyente/contribuyentes',
+        '20230089630H6JFACT1',
+        'H6JFACT1');
+        $token = $result->getAccessToken();
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('facturacion::edit');
-    }
+        $config = Configuration::getDefaultConfiguration()
+                    ->setAccessToken($token);
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
+        $cpeInstance = new ConsultaApi(
+            $client,
+            $config->setHost($config->getHostFromSettings(1))
+        );
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        $filter = new CpeFilter();
+        $filter
+            ->setNumRuc('20230089630')
+            ->setCodComp('01')
+            ->setNumeroSerie('E001')
+            ->setNumero('5')
+            ->setFechaEmision('20/10/2020')
+            ->setMonto('100.00');
+
+        $result = $cpeInstance->consultarCpe($rucAuth, $filter);
+        dd($result->getSuccess());
+
+        $this->assertTrue($result->getSuccess());
+
+        return response()->json($request->all());
     }
 }

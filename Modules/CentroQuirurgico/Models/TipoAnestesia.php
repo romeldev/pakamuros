@@ -7,17 +7,21 @@ use App\Models\ModelBase;
 class TipoAnestesia extends ModelBase
 {
     protected $table = 'cqx_tipos_anestesia';
+
+    public $primaryKey = 'IdTipoAnestesia';
+
+    public $timestamps = false;
+
     protected $fillable = [
-        "descripcion",
-        "activo"
+        "Descripcion",
     ];
 
     public function scopeDisplaySelect($query)
     {
-        return $query->orderBy('descripcion')->get()->transform(function ($row) {
+        return $query->get()->transform(function ($row) {
             return [
-                'value' => $row->id,
-                'text' =>  $row->descripcion
+                'value' => $row->IdTipoAnestesia,
+                'text' =>  $row->Descripcion
             ];
         });
     }

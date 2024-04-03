@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(o,e,t){"use strict";t.r(e);var n={components:{ReporteAnestesiologo:t("FqB1").a},data:function(){return{diagnostico:null}},mounted:function(){var o=this;this.$nextTick((function(){o.$refs.ReporteAnestesiologo.open({action:"edit",item:{IdSolicitudSop:11470,IdReporteAc:3}})}))},methods:{handleBuscarDiagnostico:function(o){console.log(o)}}},i=t("KHd+"),s=Object(i.a)(n,(function(){var o=this,e=o._self._c;return e("div",[e("ReporteAnestesiologo",{ref:"ReporteAnestesiologo"}),o._v(" "),e("v-text-field",{staticClass:"pa-5",attrs:{outlined:"",dense:"","hide-details":"auto",placeholder:"Seleccione diagnostico"},scopedSlots:o._u([{key:"append-outer",fn:function(){return[e("BuscarDiagnosticoDialog",{ref:"BuscarDiagnosticoDialog",on:{select:o.handleBuscarDiagnostico}})]},proxy:!0}]),model:{value:o.diagnostico,callback:function(e){o.diagnostico=e},expression:"diagnostico"}})],1)}),[],!1,null,null,null);e.default=s.exports}}]);
+>>>>>>> f944c965f97576a79f4b42a87de2df7b75986187

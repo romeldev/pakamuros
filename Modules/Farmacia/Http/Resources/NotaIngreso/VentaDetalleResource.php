@@ -32,7 +32,7 @@ class VentaDetalleResource extends JsonResource
             'BienesFinanciados'         => $this->BienesFinanciados,
             'IdTipoSalidaBienInsumo'    => $movDetail->IdTipoSalidaBienInsumo,
             'TipoSalidaBienInsumo'      => $movDetail->tipoSalida->tipo,
-            'Lote'                     => implode(', ', $this->movDetalles->pluck('LoteTrim')->unique()->values()->toArray()),
+            'Lote'                     => implode(', ', $this->movDetalles->pluck('Lote')->unique()->values()->toArray()),
             'MovDetalles'               => MovDetalleValueResource::collection($this->movDetalles),
             'CantidadDevuelta'          => $cantDevuelta,
             'Devuelto'                  => $this->cantidad - $cantDevuelta == 0 ? true : false,

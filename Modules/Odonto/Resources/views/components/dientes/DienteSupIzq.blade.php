@@ -283,4 +283,16 @@ if ($diente->id == 16) {
             <line x1="30" y1="90" x2="30" y2="110"></line>
         </g>
     @endif
+    @if (needle($cond)->giroversion_der)
+        <g class="svg-blue">
+            <path fill="none" stroke-width="3" d="M10 125 C 20 145, 40 145, 50 125"></path>
+            <path fill="none" stroke-width="3" d="M40 125 L 50 125 L 50 135"></path>
+        </g>
+    @endif
+    @if (needle($cond)->giroversion_izq)
+    <g class="svg-blue">
+        <path fill="none" stroke-width="3" d="M10 125 C 20 145, 40 145, 50 125"></path>
+        <path fill="none" stroke-width="3" d="M20 125 L 10 125 L 10 135"></path>
+    </g>
+    @endif
 </svg>

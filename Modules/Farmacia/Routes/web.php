@@ -48,6 +48,13 @@ Route::group(['prefix' => 'farmacia'], function () {
             Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
+
+        //KARDEX
+        Route::get('kardex', 'KardexController@index');
+        Route::get('kardex/export/{format}', 'KardexController@export');
+        //DEVOLUCION-PACIENTES
+        Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
+        Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
@@ -71,4 +78,17 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaController@ticket');
     });
+    Route::group(['prefix' => 'almacen/nota'], function () {
+        //nota de ingreso
+        Route::apiResource('ingreso', 'NotaIngresoAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('ingreso/{ingreso}/ticket', 'NotaIngresoAlmController@ticket');
+        //nota de salida
+        Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/ticket', 'NotaSalidaAlmController@ticket');
+    });
+    //intervencion-sanitaria
+    Route::apiResource('intervencion-sanitaria', 'IntervencionSanitariaController')
+        ->only(['index', 'show', 'store', 'destroy'])
+        ->parameters(['intervencion-sanitaria' => 'programa']);
+    Route::get('intervencion-sanitaria/{salida}/ticket', 'IntervencionSanitariaController@ticket');
 });
