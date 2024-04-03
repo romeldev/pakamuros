@@ -1490,9 +1490,13 @@ var render = function render() {
       outlined: "",
       type: "warning"
     }
+<<<<<<< HEAD
+  }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e()], 1);
+=======
   }, [_c("strong", [_vm._v("Alerta:")]), _vm._v(" El postulante no se encuentra apto para donar, hasta que pasen\n                    "), _c("strong", [_vm._v(_vm._s(_vm.diasParaHabilitacion * -1) + " días")])]) : _vm._e()], 1)], 1)], 1) : _vm._e(), _vm._v(" "), _c("PDFDialog", {
     ref: "pdfDialog"
   })], 1);
+>>>>>>> 0dba03cd78a16ee9c26b2cac58c6b66829ef5417
 };
 var staticRenderFns = [];
 render._withStripped = true;
