@@ -134,7 +134,7 @@ class DocumentController extends Controller
                 $ordenFarm->idEstadoFacturacion = 4;
                 $ordenFarm->save();
 
-                $this->storeDetailsFarm($detalles, $numDoc,  $currentDateAlter);
+                $this->storeDetailsFarm($detalles, $numDoc,  $currentDateAlter, $farMov->DocumentoNumero);
                 $factControl->save();
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
@@ -232,7 +232,7 @@ class DocumentController extends Controller
         return response()->json($comprobante);
     }
 
-    private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter)
+    private function storeDetailsFarm(array $detalles, $movNumero, $currentDateAlter, $documentoNumero = null)
     {
         $itemNumber = 1;
         foreach ($detalles as $detalle) {
@@ -254,12 +254,34 @@ class DocumentController extends Controller
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
                 $farmMovDet->Item            = $itemNumber;
+                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario ?? 'S/R';
+                $farmMovDet->DocumentoNumero = $documentoNumero;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
                     //FarmActualizaSaldosPorProducto
                     $saldo->Cantidad -= $detalle['Cantidad'];
-                    Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $detalle['Cantidad'], $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
-                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $detalle['Cantidad'], $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosPorProducto(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Cantidad'],
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $farmMovDet->RegistroSanitario
+                    );
+                    Saldo::actualizaSaldosMensual(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $detalle['Cantidad'],
+                        $currentDateAlter,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo
+                    );
 
                     $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
                     $farmMovDet->Total            = $detalle['Total'];
@@ -271,8 +293,28 @@ class DocumentController extends Controller
                     $detalle['Cantidad'] -= $cantidadActual;
                     $saldo->Cantidad = 0;
 
-                    Saldo::actualizaSaldosPorProducto('S', $saldo->idAlmacen, $saldo->idProducto, $saldo->Lote, $fechaVenc, $cantidadActual, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
-                    Saldo::actualizaSaldosMensual('S', $saldo->idAlmacen, $saldo->idProducto, $cantidadActual, $currentDateAlter, $saldo->Lote, $fechaVenc, $detalle['Precio'], $saldo->IdTipoSalidaBienInsumo);
+                    Saldo::actualizaSaldosPorProducto(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $cantidadActual,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $farmMovDet->RegistroSanitario
+                    );
+                    Saldo::actualizaSaldosMensual(
+                        'S',
+                        $saldo->idAlmacen,
+                        $saldo->idProducto,
+                        $cantidadActual,
+                        $currentDateAlter,
+                        $saldo->Lote,
+                        $fechaVenc,
+                        $detalle['Precio'],
+                        $saldo->IdTipoSalidaBienInsumo
+                    );
 
                     //$saldo->save();
 

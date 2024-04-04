@@ -4,12 +4,6 @@ export default {
     title: "Farmacia",
     items: [
         {
-            icon: "img-ventas",
-            title: "Ventas",
-            to: { name: "farmacia.ventas" },
-            clave: "Ventas",
-        },
-        {
             icon: "mdi-auto-download",
             title: "Nota Ingreso Almacén",
             to: { name: "farmacia.almacen.nota.ingreso" },
@@ -21,6 +15,18 @@ export default {
             title: "Nota Salida Almacén",
             to: { name: "farmacia.almacen.nota.salida" },
             clave: "NS",
+        },
+        {
+            icon: "img-ventas",
+            title: "Ventas",
+            to: { name: "farmacia.ventas" },
+            clave: "Ventas",
+        },
+        {
+            icon: "img-informe-medico",
+            title: "Intervenciones Sanitarias",
+            to: { name: "farmacia.intervencion_sanitaria" },
+            clave: "IntervencionS",
         },
         {
             icon: "mdi-clipboard-arrow-down-outline",

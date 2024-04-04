@@ -132,7 +132,12 @@ export default {
             this.form.reset()
             this.dialog = true
 
-            this.form.Reportes[0].url = `${Url}?session=${this.$user().session_id}`
+            let parts = Url.split('?');
+            Url = parts[0];
+            let query = parts[1] || '';
+            let params = QueryString.parse('?' + query);
+            params.session = this.$user().session_id;
+            this.form.Reportes[0].url = `${Url}?${QueryString.stringify(params)}`
             if(localStorage.getItem('common.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))
             }

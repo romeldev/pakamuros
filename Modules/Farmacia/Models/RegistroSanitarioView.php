@@ -4,6 +4,7 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use Awobaz\Compoships\Compoships;
+use Illuminate\Support\Facades\DB;
 
 class RegistroSanitarioView extends ModelSIGH
 {
@@ -27,6 +28,11 @@ class RegistroSanitarioView extends ModelSIGH
                 'text'  => $item->tipoReceta
             ];
         });
+    }
+
+    public function scopeWhereLote($query, $lote)
+    {
+        return $query->where(DB::raw("RTRIM(Lote)"), trim($lote));
     }
 
     public function getRegistroSanitarioAttribute($value)

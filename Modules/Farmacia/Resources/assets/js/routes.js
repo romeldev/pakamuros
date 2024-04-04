@@ -31,6 +31,11 @@ export default [
     },
  
     {
+        path: "/spa/farmacia/intervencion-sanitaria",
+        name: "farmacia.intervencion_sanitaria",
+        component: require('@moduleFarm/views/IntervencionSanitaria.vue').default,
+    },
+    {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
         children: [
@@ -83,6 +88,16 @@ export default [
                 path: "saldos-detallado",
                 name: "farmacia.reporte.saldos.detallado",
                 component: require('@moduleFarm/components/reports/ReporteSaldoDetallado').default,
+            },
+            {
+                path: "kardex",
+                name: "farmacia.reporte.kardex",
+                component: require('@moduleFarm/views/KardexView').default,
+            },
+            {
+                path: "devoluciones-paciente",
+                name: "farmacia.reporte.devoluciones.paciente",
+                component: require('@moduleFarm/views/DevolucionPacienteView').default,
             },
         ],
     },

@@ -19,6 +19,7 @@ class RecetaFarmGlobResource extends JsonResource
             'IdCuenta' => $this->idCuentaAtencion,
             'IdServicio' => $this->idServicioReceta,
             'IdMedico' => $this->idMedicoReceta,
+            'IdUserMedico' => $this->medico->IdEmpleado,
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'Fecha' => $this->FechaReceta->format('Y-m-d H:i'),
             'FechaVigencia' => $this->fechaVigencia->format('Y-m-d H:i'),
