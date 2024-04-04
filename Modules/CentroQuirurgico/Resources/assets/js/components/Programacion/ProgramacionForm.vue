@@ -31,7 +31,7 @@
 
                     <!-- IdAtencion -->
                     <v-col cols="12" md="6">
-                        <CuentaHosp
+                        <Cuenta
                             :form="form"
                             :readonly="readonly"
                         />
@@ -139,6 +139,10 @@
                             :error="form.errors.has('IdSala')"
                             :error-messages="form.errors.get('IdSala')"
                             :readonly="readonly"
+                            @change="() => {
+                                this.form.Orden = null
+                                this.getDisponibilidadSala()
+                            }"
                         ></v-select>
                     </v-col>
                     <!-- Orden -->
@@ -213,7 +217,7 @@
 </template>
 
 <script>
-import CuentaHosp from './CuentaHosp.vue'
+import Cuenta from './Cuenta.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Procedimientos from './Procedimientos.vue'
 import Cirujanos from './Cirujanos.vue'
@@ -222,7 +226,7 @@ import SolicitudSop from './SolicitudSop.vue'
 
 export default {
     components: {
-        CuentaHosp,
+        Cuenta,
         Diagnosticos,
         Procedimientos,
         Cirujanos,
@@ -258,7 +262,7 @@ export default {
                 Observaciones: null,
 
 
-                // CuentaHosp de hospitalizacion
+                // Cuenta de hospitalizacion
                 Atencion: {
                     IdAtencion: null,
                     IdCuenta: null,
@@ -304,6 +308,8 @@ export default {
 
 
             ordenOptions: [],
+
+            loadingDisponibilidadSala: false,
         }
     },
 
@@ -314,6 +320,8 @@ export default {
     },
 
     methods: {
+
+
         disableOption(item) {
             return item.Disponible==false
         },
@@ -331,13 +339,13 @@ export default {
                 if(programacion) {
                     programacion.FechaProg = this.$moment(programacion.FechaProg).format('YYYY-MM-DD')
                     this.form.fill(programacion)
+                    this.getDisponibilidadSala()
                 }
             }else {
                 // this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
                 this.form.FechaProg = this.$moment().format('YYYY-MM-DD')
             }
 
-            this.getOrdenOptions()
         },
 
         close() {
@@ -369,8 +377,6 @@ export default {
                 const {data} = await this.form.get('/cqx/common', {params})
                 this.meta = data.data
                 this.loadedMeta = true
-
-                console.log(this.meta)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los meta datos')
@@ -406,11 +412,11 @@ export default {
             }
         },
 
-        async getOrdenOptions() {
+        async getDisponibilidadSala() {
             try {
                 this.loadingOrdenOptions = true
                 const params = {
-                    service: 'getDisponibilidadOrdenSala',
+                    service: 'getDisponibilidadSala',
                     Fecha: this.form.FechaProg,
                     IdSala: this.form.IdSala,
                     IdProgramacion: this.form.IdProgramacion,
