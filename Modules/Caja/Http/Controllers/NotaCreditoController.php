@@ -53,6 +53,14 @@ class NotaCreditoController extends Controller
             $cajaDevolucion->Serie = $serieNota;
             $cajaDevolucion->Correlativo = $correlativo;
             $cajaDevolucion->save();
+            if ($objComprobante->IdOrdenPago > 0) {
+                $ordenSrvPago = $objComprobante->ordenSrvPago;
+                $ordenSrvPago->IdEstadoFacturacion = 3;
+                $ordenSrvPago->save();
+                $ordenSrv = $ordenSrvPago->ordenSrv;
+                $ordenSrv->IdEstadoFacturacion = 3;
+                $ordenSrv->save();
+            }
 
             //FACT CONTROL
             $control = new HGJFacturacionElectronicaControl();
