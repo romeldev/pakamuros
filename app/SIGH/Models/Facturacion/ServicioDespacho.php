@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Facturacion;
 use App\Models\ModelSIGH;
 use App\Traits\HasCompositePrimaryKey;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
+use Modules\Facturacion\Models\ServicioFinanciamiento;
 
 class ServicioDespacho extends ModelSIGH {
     
@@ -51,6 +52,11 @@ class ServicioDespacho extends ModelSIGH {
     public function catalogoServicioHosp() // all
     {
         return $this->hasMany( CatalogoServicioHosp::class , 'IdProducto', 'IdProducto');
+    }
+
+    public function servicioFinanciamiento() //all
+    {
+        return $this->hasMany( ServicioFinanciamiento::class , [ 'idOrden','idProducto'], ['idOrden', 'IdProducto']);   
     }
     
 }

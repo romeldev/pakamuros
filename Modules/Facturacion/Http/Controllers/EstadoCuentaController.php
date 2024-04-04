@@ -2,6 +2,7 @@
 
 namespace Modules\Facturacion\Http\Controllers;
 
+use App\Models\Configuracion\TiposFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
@@ -84,6 +85,9 @@ class EstadoCuentaController extends Controller
     }
 
     public function servicioList($cuenta, $tipoFinanciamiento){
+
+        //$financiamiento     = TiposFinanciamiento::find($tipoFinanciamiento);
+        //$generaPago          = $financiamiento->GeneraPago;
 
         $data = ServicioDespacho::with([
                                 'ordenServicio.tipoFinanciamiento',
