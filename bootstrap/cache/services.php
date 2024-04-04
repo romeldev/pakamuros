@@ -54,6 +54,7 @@
     50 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     51 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     52 => 'Barryvdh\\Snappy\\ServiceProvider',
+    53 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
   ),
   'eager' => 
   array (
@@ -96,6 +97,7 @@
     36 => 'Mccarlosen\\LaravelMpdf\\LaravelMpdfServiceProvider',
     37 => 'Rap2hpoutre\\LaravelLogViewer\\LaravelLogViewerServiceProvider',
     38 => 'Barryvdh\\Snappy\\ServiceProvider',
+    39 => 'Tymon\\JWTAuth\\Providers\\LaravelServiceProvider',
   ),
   'deferred' => 
   array (
