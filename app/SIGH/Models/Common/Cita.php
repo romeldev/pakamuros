@@ -7,6 +7,7 @@ use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
 use App\SIGH\Models\Maestra\Especialidad;
 use Carbon\Carbon;
 use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 
 class Cita extends ModelSIGH {
 
@@ -77,6 +78,11 @@ class Cita extends ModelSIGH {
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function atencionCe()
+    {
+        return $this->hasOne(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
     }
 
     public function cuenta(){

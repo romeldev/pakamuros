@@ -139,7 +139,7 @@ class CitaController extends Controller
     }
 
     public function listarCitaPeriodoServicio(Request $request){
-        $citas = Cita::where('IdEstadoCita',1)
+        $citas = Cita::with(['atencionCe'])->where('IdEstadoCita',1)
                     ->whereDate('Fecha','>=',Carbon::today() )
                     ->when($request->buscarTexto,function($q, $value){
                         $q->where(function ($query) use ($value) {
@@ -157,8 +157,8 @@ class CitaController extends Controller
         
         $cita = $request->cita;
         $cupo = $request->cupo;
-
-        if (!$cita['EstadoFecha'] || !$cita['EstadoEspecialidad'] || !$cita['EstadoCodigoServicioRenaes']  || !$cita['EstadoTiempoPromedioAtencion']) {
+        if (!$cita['EstadoFecha'] || !$cita['EstadoEspecialidad'] || !$cita['EstadoCodigoServicioRenaes']  
+                                    || !$cita['EstadoTiempoPromedioAtencion']  || $cita['FechaEgreso'] || $cita['Triaje']) {
             return response()->json(['data' => null]);
         }
 
