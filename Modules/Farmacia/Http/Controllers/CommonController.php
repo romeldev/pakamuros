@@ -2,13 +2,9 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Models\Farmacia\FarmAlmacen;
-use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\RelMod;
 use App\Models\Farmacia\FarmAlmacen;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
@@ -17,7 +13,6 @@ use App\SIGH\Models\Farmacia\Almacen;
 use Modules\Farmacia\Models\TipoVenta;
 use Modules\Farmacia\Models\Inventario;
 use Modules\Farmacia\Models\TipoReceta;
-use Modules\Farmacia\Models\TipoProceso;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use App\User;
@@ -26,6 +21,7 @@ use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\Componente;
+use Modules\Farmacia\Models\EstadoInventario;
 use Modules\Farmacia\Models\SubComponente;
 use Modules\Farmacia\Models\Venta;
 use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
@@ -33,6 +29,8 @@ use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\MotivoAnulacion;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Models\TipoInventario;
 use Modules\Farmacia\Models\TipoProceso;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
@@ -170,7 +168,7 @@ class CommonController extends Controller
           $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
           $meta['tipoInventario'] = TipoInventario::DisplaySelect();
       //  $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
-      
+
         return response()->json($meta);
     }
 
@@ -331,7 +329,7 @@ class CommonController extends Controller
         })->DisplaySelect();
         return $meta;
     }
-   
+
 
     public function CRUDAlmacenNotaIngreso($request)
     {
@@ -540,7 +538,7 @@ class CommonController extends Controller
         $data['almacen'] = Almacen::displaySelect();
         $data['tipoInventario'] = TipoInventario::displaySelect();
         $data['estadoInventario'] = EstadoInventario::displaySelect();
-       
+
         return response()->json($data);
     }
 }
