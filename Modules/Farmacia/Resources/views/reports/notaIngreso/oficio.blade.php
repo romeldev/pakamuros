@@ -14,7 +14,7 @@
                 {{ '(' . $mov->destino->codigoSISMED . ') ' . capitalize($mov->destino->descripcion) }}
             </td>
             <td width="30%">
-                <b>N°MOVIMIENTO: </b>
+                <b>N°MOV: </b>
                 {{ $ingreso->MovNumero }}
             </td>
         </tr>
