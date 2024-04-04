@@ -145,7 +145,7 @@
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
                                             {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                          'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>

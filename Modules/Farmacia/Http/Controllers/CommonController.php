@@ -2,28 +2,31 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Models\Farmacia\FarmAlmacen;
-use App\Models\Farmacia\FarmTipoConcepto;
 use App\Models\Parametros;
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Farmacia\Models\TipoDocumento;
-use Modules\Farmacia\Models\TipoReceta;
-use Modules\Farmacia\Models\TipoVenta;
+use Modules\Farmacia\Models\Venta;
+use Modules\Farmacia\Models\RelMod;
+use App\Models\Farmacia\FarmAlmacen;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Farmacia\Almacen;
+use Modules\Farmacia\Models\TipoVenta;
+use Modules\Farmacia\Models\Inventario;
+use Modules\Farmacia\Models\TipoReceta;
+use Modules\Farmacia\Models\TipoProceso;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\RecetaEstado;
+use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Models\FarmTipoCompra;
+use Modules\Farmacia\Models\TipoInventario;
+use Modules\Farmacia\Models\MotivoAnulacion;
+use Modules\Farmacia\Models\EstadoInventario;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
-use Modules\Farmacia\Models\FarmTipoCompra;
-use Modules\Farmacia\Models\MotivoAnulacion;
-use Modules\Farmacia\Models\RelMod;
-use Modules\Farmacia\Models\TipoProceso;
-use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
 class CommonController extends Controller
 {
@@ -43,6 +46,8 @@ class CommonController extends Controller
     {
         $meta = [];
         $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = [];
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
@@ -144,6 +149,20 @@ class CommonController extends Controller
         $meta['config'] = [
             '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
         ];
+        return response()->json($meta);
+    }
+    public function CRUDInventario($request)
+    {
+       // $params = Parametros::GetValues([282]);
+          $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+       // $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+     //   $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+      //  $meta['documentos'] = TipoDocumento::DisplaySelect();
+       // $meta['procesos'] = TipoProceso::DisplaySelect();
+          $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+          $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+      //  $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+      
         return response()->json($meta);
     }
 
@@ -305,6 +324,7 @@ class CommonController extends Controller
         })->DisplaySelect();
         return $meta;
     }
+   
 
     public function CRUDAlmacenNotaIngreso($request)
     {
@@ -358,5 +378,14 @@ class CommonController extends Controller
             '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
         ];
         return response()->json($meta);
+    }
+
+    public function getMetaSelectForm($request)
+    {
+        $data['almacen'] = Almacen::displaySelect();
+        $data['tipoInventario'] = TipoInventario::displaySelect();
+        $data['estadoInventario'] = EstadoInventario::displaySelect();
+       
+        return response()->json($data);
     }
 }

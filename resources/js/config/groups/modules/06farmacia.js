@@ -15,6 +15,7 @@ export default {
             to: { name: "farmacia.almacen.nota.ingreso" },
             clave: "NI",
         },
+    
         {
             icon: "mdi-auto-upload",
             title: "Nota Salida Almacén",
@@ -35,9 +36,10 @@ export default {
         },
         {
             icon: "mdi-clipboard-arrow-up-outline",
-            title: "Inventarios",
-            to: { name: "inventario.nota.salida" },
-            clave: "NSF",
+            title: "Inventario",
+            to: { name: "farmacia.inventario" },
+            clave: "NI",
         },
+      
     ],
 };

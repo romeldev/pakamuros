@@ -5,6 +5,11 @@ export default [
         component: require('@moduleFarm/views/VentasView.vue').default,
     },
     {
+        path: "/spa/farmacia/inventario",
+        name: "farmacia.inventario",
+        component: require('@moduleFarm/views/InventarioView.vue').default,
+    },
+    {
         path: "/spa/farmacia/nota/ingreso",
         name: "farmacia.nota.ingreso",
         component: require('@moduleFarm/views/NotaIngresoView.vue').default,
@@ -24,6 +29,7 @@ export default [
         name: "farmacia.almacen.nota.salida",
         component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
     },
+ 
     {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
