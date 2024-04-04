@@ -1,0 +1,58 @@
+@extends('farmacia::layouts.oficio.body')
+@php
+    // $atencion = $receta->Atencion;
+    // $paciente = $atencion->Paciente;
+    // $diagnosticos = $receta->Diagnosticos;
+    // $formatCant = function($cant) {
+    //     //formatear a dos digitos, llenar de ceros a la izquierda si es necesario
+    //     return str_pad($cant, 2, '0', STR_PAD_LEFT);
+    // };
+
+@endphp
+@section('documento','NOTA DE INGRESO')
+@section('documentoSc','DEVOLUCIÓN DEL PACIENTE - 20123144554')
+{{-- @section('puntoCarga',strtoupper($receta->PuntoCarga->Descripcion))
+@section('cupo',$receta->idReceta)
+@section('fecha',$receta->FechaReceta ? $receta->FechaReceta->format('d/m/Y'): null)
+@section('hora',$receta->FechaReceta ? $receta->FechaReceta->format('h:i A'): null)
+@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre, MB_CASE_LOWER, "UTF-8")))
+@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
+@section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
+@section('edad', $atencion->EdadText)
+@section('historia',$atencion->Paciente->NumeroHistoria)
+@section('cuenta',$atencion->IdCuenta)
+@section('archivo',$atencion->Paciente->NumeroArchivo)
+@section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
+@section('bottom')
+    <div>
+        <b>Diagnosticos:</b> <br>
+        <div style="margin-left: 10px;">
+            @foreach ($diagnosticos as $diagnostico)
+                {{ $diagnostico->Codigo.' - '.$diagnostico->Descripcion }} <br>
+            @endforeach
+        </div>
+    </div>
+    <hr class="line">
+    <div>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>CPMS</th>
+                    <th>DESCRIPCIÓN</th>
+                    <th>CANT</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($receta->Detalles as $detalle)
+                    <tr>
+                        <td>{{ $detalle->Item->Codigo }}</td>
+                        <td>{{ $detalle->Item->Nombre }}</td>
+                        <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+@endsection --}}
+
+@section('mensaje','Conserve su TIKET-CENTRAL')

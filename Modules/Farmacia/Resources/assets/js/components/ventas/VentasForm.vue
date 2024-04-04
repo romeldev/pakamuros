@@ -104,7 +104,7 @@
                         </v-col>
                         <v-col cols="3">
                             <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined
-                                v-model="form.IdPrescriptor" :items="meta['prescriptores']" :loading="form.busy"
+                                v-model="form.IdPrescriptor" :items="prescriptores" :loading="form.busy"
                                 :error-messages="form.errors.get('IdPrescriptor')">
                             </v-autocomplete>
                         </v-col>
@@ -256,8 +256,8 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
-            prescriptores: state => state.repo.maestras.medicos || [],
-            // medicos: state => state.repo.maestras.medicos,
+            // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
+            prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
