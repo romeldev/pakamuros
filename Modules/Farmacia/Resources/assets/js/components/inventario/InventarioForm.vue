@@ -1,0 +1,839 @@
+<template>
+    <CDataForm dialogWidth="110rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit" fullscreen>
+        <template #title.prepend>
+            <span class="headline">
+                <v-icon left> {{ icon }} </v-icon> {{ title }}
+            </span>
+        </template>
+
+        <template v-slot:body>
+            <v-row dense>
+                <v-col cols="4">
+                  <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
+                       :items="almacenes" :readonly="readonly" :loading="form.busy"
+                      :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
+                  </v-autocomplete>
+              </v-col>
+                <v-col cols="8">
+                    <v-row dense>
+                        <v-col cols="4">
+                            <v-text-field label="N° Inventario" hide-details="auto" dense outlined
+                                v-model="form.numeroInventario"  :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('numeroInventario')" :disabled="disabledForm">
+                            </v-text-field>
+                        </v-col>
+                    </v-row>
+                </v-col>
+                <v-col cols="8">
+                    <v-row dense>
+                        <v-col cols="6">
+                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined
+                                :disabled="disable.FechaCreacion" :readonly="readonly" v-model="form.FechaCreacion"
+                                :loading="form.busy" type="date" :error-messages="form.errors.get('FechaCreacion')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="4">
+                            <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
+                                :readonly="action !='create'"
+                                v-model="form.FechaModificacion" :loading="form.busy"
+                                :error-messages="form.errors.get('FechaModificacion')" >
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="4">
+                            <v-autocomplete label="Tipo Inventario" hide-details="auto" dense outlined
+                                v-model="form.idTipoInventario" :items="tipoInventario" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('idTipoInventario')">
+                            </v-autocomplete>
+                        </v-col>
+                    </v-row>
+                </v-col>
+                 <!-- DATOS HISTORIA -->
+                 <v-col cols="12" sm="6">
+                    <v-card outlined>
+                        <v-card-subtitle class="mb-3">DATOS</v-card-subtitle>
+                        <v-card-text>
+                            <v-row>
+                                <!-- Estado -->
+                                <v-col cols="3">
+                                    <v-text-field label="Estado" hide-details="auto" dense outlined
+                                        :disabled="true" :readonly="readonly" v-model="form.idEstadoInventario"
+                                        :loading="form.busy" :error-messages="form.errors.get('idEstadoInventario')" >
+                                    </v-text-field>
+                                </v-col>
+                                <!-- Fecha Cierre -->
+                                <v-col cols="6">
+                                    <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
+                                        :readonly="readonly" v-model="form.FechaCierre"
+                                        :loading="form.busy" :error-messages="form.errors.get('FechaCierre')" :disabled="disabledForm">
+                                    </v-text-field>
+                                </v-col>
+                                <!-- Botón Cierre -->
+                                <v-col cols="3">
+                                    <v-btn @click="addAll" :loading="saving" :disabled="disabledForm"
+                                        color="primary"><v-col><v-row>Cierre</v-row></v-col></v-btn>
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+                </v-col>
+                <v-col cols="2" class="text-left" v-if="showFarmBtn">
+                    <v-btn color="info" dark rounded small @click="$refs.BuscarMedicamento.open()">
+                        <v-icon left>mdi-magnify</v-icon>
+                        FARMACIA
+                    </v-btn>
+                    <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
+                </v-col>
+                <v-col cols="12">
+                    <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
+                        :readonly="readonly || disable.DetallesCant" :perPage="-1">
+                        <template #Nombre="{ item, index }">
+                            <span>
+                                <strong class="primary--text">({{ item.Item ?? index + 1 }})
+                                </strong> {{ item.Nombre }}
+                            </span><br>
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
+                              :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
+                              v-model="item.Nombre">
+                          </v-text-field> -->
+                        </template>
+
+                        <template #TipoSalidaBienInsumo="{ item }">
+                            <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
+                                :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
+                                :readonly="disableDetails || readonly">
+                            </v-select>
+                        </template>
+
+                        <!-- <template #Lote="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline"
+                                :background-color="detailsColor" v-model="item.Lote"
+                                :readonly="disableDetails || readonly">
+                            </v-text-field>
+                        </template> -->
+
+                        <!-- <template #FechaVencimiento="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline"
+                                :background-color="detailsColor" v-model="item.FechaVencimiento"
+                                :readonly="disableDetails || readonly" type="date">
+                            </v-text-field>
+                        </template> -->
+
+                        <template #RegistroSanitario="{ item }">
+                            <v-text-field dense hide-details="auto" class="rm-inputline"
+                                :background-color="detailsColor" v-model="item.RegistroSanitario"
+                                :readonly="disableDetails || readonly">
+                            </v-text-field>
+                        </template>
+
+                        <!-- <template #Cantidad="{ item }">
+                            <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
+                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :readonly="disable.DetallesCant || readonly">
+                            </v-text-field>
+                        </template> -->
+
+                        <template #actions="{ item }">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                                <v-icon color="error">mdi-delete</v-icon>
+                            </v-btn>
+                        </template>
+                    </CSlimDataTable>
+                </v-col>
+                <v-col cols="10">
+                    <v-row dense>
+                        <v-col cols="3">
+                            <v-text-field label="Reg. Sanitario" hide-details="auto" dense outlined
+                                v-model="form.RegistroSanitario" :disabled="disable.RegistroSanitario"
+                                :error-messages="form.errors.get('RegistroSanitario')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="6">
+                            <v-text-field label="F. Vencimiento" hide-details="auto" dense outlined
+                                :disabled="disable.FechaVencimiento" :readonly="readonly" v-model="form.FechaVencimiento"
+                                :loading="form.busy" type="date" :error-messages="form.errors.get('FechaVencimiento')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="3">
+                            <v-text-field label="Tipo Salida" hide-details="auto" dense outlined
+                                v-model="form.IdTipoSalidaBienInsumo" :disabled="disable.IdTipoSalidaBienInsumo"
+                                :error-messages="form.errors.get('IdTipoSalidaBienInsumo')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="3">
+                            <v-text-field label="Cantidad" hide-details="auto" dense outlined v-model="form.Cantidad"
+                                :disabled="disable.Cantidad" :error-messages="form.errors.get('Cantidad')">
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="3">
+                            <v-text-field label="Precio Venta" hide-details="auto" dense outlined v-model="form.PrecioDistribucion"
+                                :disabled="disable.PrecioDistribucion" :error-messages="form.errors.get('PrecioDistribucion')">
+                            </v-text-field>
+                        </v-col>
+                        <v-btn @click="addAll" :loading="saving" :disabled="loadingForm"
+                            color="primary"><v-col><v-row>Agregar</v-row></v-col></v-btn>
+                    </v-row>
+                </v-col>
+            </v-row>
+            <v-row class="ma-2">
+                <v-col cols="12">
+                    <DetalleProductos :form="form.DetallesProductos" :detallePr="meta.detallePr" />
+                </v-col>
+            </v-row>
+        </template>
+
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
+        </template>
+
+    </CDataForm>
+</template>
+
+<script>
+import { mapActions, mapState } from "vuex";
+import BuscarMedicamento from './BuscarMedicamento.vue'
+import DetalleProductos from './DetalleProductos.vue'
+export default {
+    components: {
+        BuscarMedicamento,
+        DetalleProductos,
+    },
+    data: () => ({
+        disabledForm: true,
+        title: "FORMULARIO INVENTARIO",
+        dialog: false,
+        action: "create",
+        apiUrl: "/farmacia/inventario",
+        IdTipoDocumentoNINGUNO: 22,
+        meta: [],
+        detalleProductos: [],
+        metaLoaded: false,
+        form: new Form({
+            idInventario: null,
+            idUsuario:738,
+            numeroInventario:null,
+           // MovTipo: null,
+            FechaCreacion: Moment().format('YYYY-MM-DD'),
+            Estado: null,
+            idAlmacen:null,
+            idEstadoInventario:1,
+            IdAlmacenOrigen: null,
+            IdAlmacenDestino: null,
+            //
+            RegistroSanitario: null,
+           // Lote: null,
+            FechaVencimiento: null,
+            IdTipoSalidaBienInsumo: null,
+            //Cantidad: null,
+            PrecioDistribucion: null,
+
+            //idTipoInventario:null,
+
+
+            //
+            IdTipoConcepto: null,
+            DocumentoIdTipo: null,
+            DocumentoOrigenId: null,
+            IdTipoCompra: null,
+            Observaciones: null,
+            //
+            DocumentoNumero: null,
+            DocumentoOrigenNumero: null,
+            IdTipoProceso: null,
+            FechaRecepcion: Moment().format('YYYY-MM-DD'),
+            FechaDocOrigen: null,
+            NumeroProceso: null,
+            //RUC
+            IdComprobantePago: null,
+            IdProveedor: null,
+            RUC: null,
+            Proveedor: null,
+            Foraneo: false,
+            Serie: null,
+            Correlativo: null,
+            RazonSocial: null,
+            IdCuenta: null,
+            CuentaInfo: null,
+            HC: null,
+            Paciente: null,
+            Detalles: [],
+            IdMotivoAnulacion: null,
+            // PRODUCTOS
+            TipoPrecioNiNs: null,
+            EsUnaDonacionOestrategico: null,
+            Total: 0,
+            DetallesProductos: []
+        }),
+        detallePr: [],
+        disable: new Form({
+            IdAlmacenOrigen: false,
+            IdAlmacenDestino: false,
+            idAlmacen: false,
+            IdTipoConcepto: false,
+            DocumentoIdTipo: true,
+            DocumentoOrigenId: true,
+            DocumentoNumero: true,
+            FechaRecepcion: true,
+            DocumentoOrigenNumero: true,
+            FechaDocOrigen: true,
+            Observaciones: false,
+            IdTipoProceso: true,
+            IdTipoCompra: true,
+            NumeroProceso: true,
+            RUC: true,
+            Foraneo: true,
+            HC: true,
+            IdCuenta: true,
+            Detalles: false,
+            DetallesCant: false,
+            DetallesHeaderAdd: false,
+        })
+    }),
+    computed: {
+        ...mapState({
+            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
+            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
+            tipoInventario: state => state.farmacia.maestras.meta.tipoInventario || [],
+
+        }),
+        respHeaders() {
+            let headers = [
+                //{ text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
+                { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
+                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
+             //   { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
+              //  { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
+              //  { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
+               // { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
+               // { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
+              //  { text: "Total", value: "Total", sortable: false, "width": "5rem" },
+                { text: "", value: "actions", sortable: false, "width": "24px" }
+            ];
+            // if (this.action !== 'create') {
+            //     return headers.filter(x => ![ 'AlmacenOrigen', 'actions'].includes(x.value));
+            // }
+            // if (this.disable.DetallesHeaderAdd) {
+            //     return headers.filter(x => ![ 'AlmacenOrigen'].includes(x.value));
+            // }
+            return headers;
+        },
+
+        conceptos() {
+            if (!this.form.idAlmacen) return [];
+            if (!this.meta['conceptos']) return [];
+            let almacen = this.almacenes.find(x => x.value === this.form.idAlmacen);
+            return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
+                && x.TipoAlmacen === almacen.TipoAlmacen
+                && x.TipoSuministro === almacen.TipoSuministro
+            ).map(x => ({ ...x, disabled: [4, 19].includes(x.value) }));
+        },
+        concepto() {
+            if (!this.form.IdTipoConcepto) return null;
+            return this.conceptos.find(x => x.value === this.form.IdTipoConcepto);
+        },
+        tiposCompra() {
+            if (!this.concepto) return [];
+            if (this.concepto.NiEsCompra) return this.meta['tiposCompra'].filter(x => x.value != 1);
+            return this.meta['tiposCompra'] || [];
+        },
+        procesos() {
+            if (!this.concepto) return [];
+            if (this.concepto.NiEsCompra) return this.meta['procesos'].filter(x => x.value != 1);
+            return this.meta['procesos'] || [];
+        },
+        readonly() {
+            return this.action === 'read' || this.action === 'delete';
+        },
+        isCreate() {
+            return this.action === 'create';
+        },
+        icon() {
+            return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
+        },
+        isCentroSalud() {
+            return this.meta['config']?.[282] === 'S';
+        },
+        disableDetails() {
+            return this.disable.Detalles || this.readonly;
+        },
+        detailsColor() {
+            return this.disableDetails ? null : 'blue lighten-5';
+        },
+        showFarmBtn() {
+            return this.isCreate && this.form.idAlmacen && this.form.IdTipoConcepto && !(!this.isNull(this.form.CuentaInfo) || !this.isNull(this.form.IdComprobantePago))
+        }
+    },
+    created() {
+        this.getResources();
+    },
+    methods: {
+        ...mapActions({
+            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
+        }),
+        clearForm() {
+            this.form.reset();
+            this.form.clear();
+            this.form.errors.clear();
+           // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
+           this.form.idAlmacen = this.idFarmNIFDefault;
+        },
+        clearCuenta() {
+            this.form.IdCuenta = null;
+            this.form.CuentaInfo = null;
+            this.form.HC = null;
+            this.form.Paciente = null;
+            this.form.Detalles = [];
+            this.$refs.atencionFieldRef.clear();
+            this.disable.HC = false;
+        },
+        clearComprobante() {
+            this.form.IdComprobantePago = null;
+            this.form.Serie = null;
+            this.form.Correlativo = null;
+            this.form.RazonSocial = null;
+            this.clearCuenta();
+            this.form.Detalles = [];
+        },
+        addAll() {
+            this.form.DetallesProductos.push({
+                // IdPuntoCarga: e.value,
+                // RegistroSanitario: text,
+                // EsPreVenta: false,
+                RegistroSanitario: this.form.RegistroSanitario,
+              //  Lote: this.form.Lote,
+                FechaVencimiento: this.form.FechaVencimiento,
+                IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
+                Cantidad: this.form.Cantidad,
+                PrecioDistribucion: this.form.PrecioDistribucion,
+            })
+        },
+        async openForm(action = 'create', data) {
+           // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
+            this.form.idAlmacen = this.idFarmNIFDefault;
+            this.form.idTipoInventario = this.idTipoInventario;
+            this.action = action;
+            this.dialog = true;
+            if (data) {
+                this.form.fillMatch(data);
+                //await this.find(data.MovNumero);
+                await this.find(data.idInventario);
+            }
+        },
+        async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
+            //sghVentaEstrategico
+            if (IdTipoSalidaBienInsumo == 3) {
+                let { value } = await Swal.fire({
+                    text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
+                    icon: 'question',
+                    showDenyButton: true,
+                    confirmButtonText: "Si, solo VENTA!",
+                    denyButtonText: "No, solo ESTRATEGICO!",
+                });
+                if (value) return 1;
+                return 2;
+            } else {
+                return IdTipoSalidaBienInsumo;
+            }
+        },
+        async handleBuscarMedicamento({ item }) {
+            this.disable.DetallesHeaderAdd = true;
+            let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            this.form.Detalles.push({
+                IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
+                Nombre: item.Descripcion,
+                Codigo: item.Codigo,
+                IdProducto: item.IdProducto,
+                PrecioDistribucion: item.PrecioDistribucion,
+                Cantidad: 0,
+              //  Cantidad: item.Cantidad,
+                Total: 0,
+            });
+            this.form.IdTipoSalidaBienInsumo = item.Descripcion
+            this.form.PrecioDistribucion = item.PrecioDistribucion
+        },
+        closeForm() {
+            this.clearForm();
+           // this.reset()
+            this.dialog = false;
+            this.tab = 'tab-1';
+        },
+        async submit() {
+            try {
+               // if (!this.validateForm()) return;
+                  if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
+                    return;
+                  if (this.action === 'create') {
+                    let { data } = await this.form.post(this.apiUrl);
+                    this.$emit("event:success", data);  
+                } 
+                // if (this.action === 'edit') {
+                //     let { data } = await this.form.get(this.apiUrl);
+                //     this.$emit("event:success", data);
+                    
+                // }
+                if (this.action === 'edit') {
+                    let { data } = await this.form.get(this.apiUrl);
+                    this.$emit("event:success", data);
+                }
+                if (this.action === 'delete') {
+                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.idInventario);
+                    this.$emit("event:success", data);
+                }
+                
+                this.$toast('success', "Operación realizada con éxito");
+                this.closeForm();
+            }
+            catch (error) {
+                this.$toast2('error', error);
+            }
+        },
+        // async onSubmit() {
+        //     try {
+        //         this.saving = true
+        //         this.form.clear()
+
+        //         const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
+        //         const url = method=='POST'? `/farmacia/inventario`: `/farmacia/pacientes/${this.idInventario}`
+        //         const { data } = await this.form.submit(method, url)
+        //         // return
+        //         if( this.action== 'create'){
+        //             this.$toast('success', 'Paciente Registrado!')
+        //             this.$emit('submited', {action: this.action, item: data.data })
+        //         }else if( this.action== 'edit'){
+        //             this.$toast('success', 'Paciente Actualizado!')
+        //             this.$emit('submited', {action: this.action, item: data.data })
+        //         }else if( this.action== 'delete'){
+        //             this.$toast('info', 'Paciente Eliminado!')
+        //             this.$emit('submited', {action: this.action, item: this.form.data() })
+        //         }
+        //         this.close()
+        //     } catch (error) {
+        //         if(error.response && error.response.status == 422){
+        //             if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
+        //         }else {
+        //             this.$toast('error', error.message)
+        //         }
+        //     } finally {
+        //         this.saving = false
+        //     }
+        // },
+        
+       
+        async getResources() {
+            if (this.metaLoaded) return;
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('CRUDInventario');
+                this.meta = data;
+                this.metaLoaded = true;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async fetchProveedor() {
+            this.form.Proveedor = null;
+            this.form.IdProveedor = null;
+            if (!this.form.RUC) return;
+            try {
+                this.form.busy = true;
+                let params = { service: 'BuscarProveedor' }
+                params.params = { ruc: this.form.RUC };
+                let { data } = await this.fetchCommon(params);
+                this.form.Proveedor = data.RazonSocial;
+                this.form.IdProveedor = data.IdProveedor;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async findMovVentaDetallesPorCuenta() {
+            try {
+                this.form.busy = true;
+                let params = { service: 'findMovVentaDetallesPorCuenta' }
+                params.params = { IdCuenta: this.form.IdCuenta };
+                let { data } = await this.fetchCommon(params);
+                this.handleVentasWithDetails(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async searchComprobante() {
+            try {
+                this.form.busy = true;
+                let params = { service: 'findMovVentaPorComprobante' }
+                params.params = { Serie: this.form.Serie };
+                params.params.Correlativo = this.form.Correlativo;
+                let { data } = await this.fetchCommon(params);
+                if (data.length > 0) {
+                    this.form.RazonSocial = data[0].RazonSocial;
+                    this.form.IdComprobantePago = data[0].IdComprobantePago;
+                    this.form.IdCuenta = data[0].IdCuenta;
+                    this.handleVentasWithDetails(data);
+                }
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async getAlmacenesFiltrados(filter) {
+            try {
+                this.form.busy = true;
+                this.meta['almacenesFiltrados'] = [];
+                this.form.IdAlmacenOrigen = null;
+                let params = { service: 'almacenesFiltrar' }
+                params.params = { filter: filter };
+                let { data } = await this.fetchCommon(params);
+                this.meta['almacenesFiltrados'] = data;
+                if (data.length === 1) {
+                    this.form.IdAlmacenOrigen = data[0].value;
+                }
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async find(numero) {
+            try {
+                this.form.busy = true;
+                let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
+                this.form.IdTipoConcepto = data.IdTipoConcepto;
+                //this.form.IdAlmacenDestino = data.IdAlmacenDestino;
+                  this.form.idAlmacen = data.idAlmacen;
+                // await this.changeConcepto();
+                await this.getAlmacenesByConcept();
+                this.form.fillMatch(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async searchCuenta() {
+            if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
+            await this.$refs.atencionFieldRef.search()
+        },
+        async handleAtencion(item) {
+            if (item.IdEstadoCuenta != 1) {
+                this.$toast2('warning', 'La cuenta no se encuentra ABIERTA');
+                this.form.IdCuenta = null;
+                return;
+            }
+            this.form.IdCuenta = item.IdCuenta;
+            this.form.CuentaInfo = item.CuentaInfo;
+            this.form.HC = item.Paciente.NroHistoriaClinica;
+            this.form.Paciente = item.Paciente.ApellidosNombres;
+            this.disable.HC = true;
+            if (this.form.IdTipoConcepto == 21) {
+                //DEVOLUCION PACIENTE
+                await this.findMovVentaDetallesPorCuenta();
+            }
+        },
+        handleVentasWithDetails(ventas) {
+            this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
+            this.form.Detalles = [];
+            for (let venta of ventas) {
+                for (let item of venta.Detalles) {
+                    // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) continue;
+                    let Cantidad = item.Cantidad - item.CantidadDevuelta;
+                    if (Cantidad <= 0) continue;
+                    let Total = Cantidad * item.Precio;
+                    Total = parseFloat(Total).toFixed(2);
+                    let CantidadMax = Cantidad;
+                    let DocumentoNumero = venta.DocumentoNumero;
+                    let FechaDocumento = venta.FechaDocumento;
+                    let AlmacenOrigen = venta.AlmacenOrigen;
+                    let IdAlmacenOrigen = venta.IdAlmacenOrigen;
+                    this.form.Detalles.push({
+                        ...item,
+                        Cantidad,
+                        Total,
+                        CantidadMax,
+                        DocumentoNumero,
+                        FechaDocumento,
+                        AlmacenOrigen,
+                        IdAlmacenOrigen,
+                    });
+                }
+            }
+        },
+        changeAlmacen(value) {
+            this.clearForm();
+            if (value) {
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NIF", value);
+            }
+           // this.form.IdAlmacenDestino = value;
+              this.form.idAlmacen = value;
+        },
+        changeForaneo() {
+            this.form.Foraneo = !this.form.Foraneo;
+            // this.form.RUC = null;
+            // this.form.Proveedor = null;
+        },
+        clearByConcepto() {
+            this.form.DocumentoIdTipo = null;
+            this.form.DocumentoOrigenId = null;
+            this.form.IdTipoCompra = null;
+            this.form.Observaciones = null;
+            this.form.DocumentoNumero = null;
+            this.form.FechaRecepcion = Moment().format('YYYY-MM-DD');
+            this.form.DocumentoOrigenNumero = null;
+            this.form.FechaDocOrigen = null;
+            this.form.IdTipoProceso = null;
+            this.form.NumeroProceso = null;
+            this.form.IdProveedor = null;
+            this.form.RUC = null;
+            this.form.Proveedor = null;
+            this.form.Foraneo = false;
+            this.form.IdCuenta = null;
+            this.form.CuentaInfo = null;
+            this.form.HC = null;
+            this.form.Paciente = null;
+            this.form.Detalles = [];
+        },
+        async changeConcepto() {
+            this.clearByConcepto();
+            //if (!this.form.IdTipoConcepto) return;
+            if (!this.form.idAlmacen) return;
+            //if (!this.concepto) return;
+           // let item = this.concepto;
+            this.disable.Detalles = false;
+            this.form.DocumentoIdTipo = item.DocumentoId;
+            this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
+
+            /**NINGUN DOCUMENTO */
+            let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
+            let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
+            this.disable.DocumentoNumero = docNinguno;
+            this.disable.FechaRecepcion = docNinguno;
+            this.disable.DocumentoOrigenNumero = docONinguno;
+            this.disable.FechaDocOrigen = docONinguno;
+
+            /**ES COMPRA */
+            let NiEsCompra = this.concepto?.NiEsCompra;
+            if (NiEsCompra) {
+                let notConcept01 = item.ConceptoCodigo != '01';
+                this.disable.IdTipoProceso = notConcept01;
+                this.disable.IdTipoCompra = notConcept01;
+                this.disable.NumeroProceso = notConcept01;
+                this.disable.RUC = false;
+            } else {
+                this.disable.IdTipoProceso = true;
+                this.disable.IdTipoCompra = true;
+                this.disable.NumeroProceso = true;
+                this.disable.RUC = true;
+                this.form.IdTipoCompra = 1;
+                this.form.IdTipoProceso = 1;
+            }
+
+            /**ES DEVOLUCION PACIENTE*/
+            this.form.Foraneo = false;
+            this.disable.Foraneo = true;
+            let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
+            this.disable.Foraneo = !NiEsDevolucionPaciente;
+            this.disable.HC = !NiEsDevolucionPaciente;
+            this.disable.IdCuenta = !NiEsDevolucionPaciente;
+            if (NiEsDevolucionPaciente) {
+                this.disable.DocumentoOrigenNumero = true;
+                this.disable.FechaDocOrigen = true;
+                this.disable.FechaRecepcion = false;
+            }
+            await this.getAlmacenesByConcept();
+            /**PRODUCTOS*/
+            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
+            if (item.value == 3) {
+                //Donaciones
+                this.form.EsUnaDonacionOestrategico = 4;
+                this.disable.RUC = false;
+            } else if (item.value == 8) {
+                //Estrategicos
+                this.form.EsUnaDonacionOestrategico = 2;
+            } else {
+                this.form.EsUnaDonacionOestrategico = 0;
+            }
+        },
+
+        async getAlmacenesByConcept() {
+            if (!this.concepto) return;
+            if (this.isCentroSalud) {
+                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigenCS);
+            } else {
+                await this.getAlmacenesFiltrados(this.concepto.NiFiltroAlmacenOrigen);
+            }
+        },
+
+        changeCantidad(item) {
+            if (item.hasOwnProperty('CantidadMax') && item.Cantidad > item.CantidadMax) {
+                item.Cantidad = item.CantidadMax;
+            }
+            let total = item.Cantidad * item.Precio;
+            item.Total = parseFloat(total).toFixed(2);
+            this.calcTotal();
+        },
+
+        calcTotal() {
+            let total = 0;
+            this.form.Detalles.forEach(x => {
+                total += parseFloat(x.Total);
+            });
+            this.form.Total = total.toFixed(2);
+        },
+
+        removeDetail(index) {
+            let rm = this.form.Detalles.splice(index, 1);
+           
+        },
+
+        validateForm() {
+            this.form.errors.clear();
+            let pass = true;
+            //validate only one farmacia
+            // this.form.Detalles.forEach(x => {
+            //     if (!this.isNull(x.IdAlmacenOrigen) && x.IdAlmacenOrigen != this.form.IdAlmacenDestino) {
+            //         this.form.errors.set(`Detalles.${x.idx_xyz}.IdAlmacenOrigen`, 'Debe ser igual que la farmacia destino');
+            //         pass = false;
+            //     }
+            // });
+            if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
+                this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
+                pass = false;
+            }
+            return pass;
+        },
+    },
+}
+</script>
+
+<style scoped>
+.rm-inputline>>> ::before,
+::after {
+    content: none !important;
+}
+
+.rm-inputline>>>.v-input__slot::after {
+    content: none !important;
+}
+
+.pt-0-fix>>>.v-input__prepend-outer {
+    margin-top: 0px !important;
+}
+
+.fix-check-lbl>>>label {
+    margin-bottom: 20px !important;
+}
+</style>

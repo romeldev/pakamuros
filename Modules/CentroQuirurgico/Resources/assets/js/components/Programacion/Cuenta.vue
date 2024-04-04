@@ -8,7 +8,7 @@
             <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
                 <v-icon>mdi-magnify</v-icon>
             </v-btn>
-            <v-btn class="ml-3" icon small @click="clearCuentaHosp()" v-if="form.Atencion.IdAtencion && !form.SolicitudSop.IdSolicitudSop">
+            <v-btn class="ml-3" icon small @click="clearCuenta()" v-if="form.Atencion.IdAtencion && !form.SolicitudSop.IdSolicitudSop">
                 <v-icon>mdi-delete-outline</v-icon>
             </v-btn>
         </v-card-subtitle>
@@ -34,16 +34,16 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <BuscarCuentaHosp ref="BuscarCuentaHosp" @select="handleBuscarCuentaHosp" />
+        <BuscarCuenta ref="BuscarCuenta" @select="handleBuscarCuenta" />
     </v-card>
 </template>
 
 <script>
-import BuscarCuentaHosp from './BuscarCuentaHosp.vue'
+import BuscarCuenta from './BuscarCuenta.vue'
 
 export default {
     components: {
-        BuscarCuentaHosp
+        BuscarCuenta
     },
 
     props: {
@@ -60,18 +60,18 @@ export default {
 
     data() {
         return {
-            title: 'CUENTA - HOSPITALIZACIÓN',
+            title: 'CUENTA',
         }
     },
 
     methods: {
         openBuscarCuentaHosp() {
             this.$nextTick(() => {
-                this.$refs.BuscarCuentaHosp.open({Fecha: this.form.FechaProg })
+                this.$refs.BuscarCuenta.open({Fecha: this.form.FechaProg })
             })
         },
 
-        handleBuscarCuentaHosp(data) {
+        handleBuscarCuenta(data) {
             this.form.Atencion.IdAtencion = data.IdAtencion
             this.form.Atencion.IdCuenta = data.IdCuenta
             this.form.Atencion.ApellidosNombres = data.ApellidosNombres
@@ -81,7 +81,7 @@ export default {
             this.form.Atencion.NumeroArchivo = data.NumeroArchivo
         },
 
-        clearCuentaHosp() {
+        clearCuenta() {
             this.form.Atencion.IdAtencion = null
             this.form.Atencion.IdCuenta = null
             this.form.Atencion.ApellidosNombres = null

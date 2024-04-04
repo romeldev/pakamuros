@@ -65,10 +65,15 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 
+
+
     Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
+    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy','update'])->parameters(['inventario' => 'inventario']);
+    Route::get('inventario/{inventario}/index', 'InventarioController@index');
+   
     Route::group(['prefix' => 'nota'], function () {
         //nota de ingreso
         Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
@@ -77,6 +82,7 @@ Route::group(['prefix' => 'farmacia'], function () {
         //nota de salida
         Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/ticket', 'NotaSalidaController@ticket');
+     
     });
     Route::group(['prefix' => 'almacen/nota'], function () {
         //nota de ingreso

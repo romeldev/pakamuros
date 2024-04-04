@@ -124,10 +124,16 @@ class ProgramacionController extends Controller
     }
 
 
-    public function buscarCuentasHosp(ProgramacionBuscarCuentasRequest $request)
+    public function buscarCuentas(ProgramacionBuscarCuentasRequest $request)
     {
-        $data = Atencion::where('IdTipoServicio', TipoServicio::HOSPITALIZACION)
-            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+        $data = Atencion::where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+
+            ->when($request->IdTipoServicio, function ($q, $value) {
+                return $q->where('IdTipoServicio', $value);
+            })
+            ->when($request->IdServicio, function ($q, $value) {
+                return $q->where('IdServicioIngreso', $value);
+            })
 
             ->when($request->Fecha, function ($q, $value) {
                 return $q->whereDate('FechaIngreso', '>=', $value)
@@ -154,8 +160,8 @@ class ProgramacionController extends Controller
                 });
             })
 
-            ->orderBy('FechaIngreso')
-            ->orderBy('HoraIngreso')
+            ->orderBy('FechaIngreso', 'desc')
+            ->orderBy('HoraIngreso', 'asc')
             ->with([
                 'Paciente.Sexo',
                 'ServicioIngreso',
@@ -172,6 +178,16 @@ class ProgramacionController extends Controller
             ->when($request->Fecha, function ($query, $value) {
                 return $query->whereDate('fecha_estimada_qx', '>=', $value)
                     ->whereDate('fecha_estimada_qx', '<=', $value);
+            })
+            ->when($request->IdTipoServicio, function ($q, $value) {
+                return $q->whereHas('AtencionMaster', function($q) use ($value){
+                    $q->where('IdTipoServicio', $value);
+                });
+            })
+            ->when($request->IdServicio, function ($q, $value) {
+                return $q->whereHas('AtencionMaster', function($q) use ($value){
+                    $q->where('IdServicioIngreso', $value);
+                });
             })
             ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
                 $q->whereHas('AtencionMaster', function($q){
@@ -194,7 +210,7 @@ class ProgramacionController extends Controller
                     $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
                 });
             })
-            ->orderBy('fecha_estimada_qx')
+            ->orderBy('fecha_estimada_qx', 'desc')
             ->with([
                 'Especialista',
                 'Servicio',
