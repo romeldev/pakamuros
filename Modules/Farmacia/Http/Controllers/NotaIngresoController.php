@@ -101,6 +101,7 @@ class NotaIngresoController extends Controller
             "Movimiento.Detalles",
             "Movimiento.Origen",
             "Movimiento.Destino",
+            "Movimiento.TipoDocumento",
             "Atencion.Cuenta",
         ]);
         if ($formato === 'ticket') {

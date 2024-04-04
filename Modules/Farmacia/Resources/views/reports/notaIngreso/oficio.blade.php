@@ -1,12 +1,8 @@
 @extends('farmacia::layouts.oficio.body')
 @php
-    // $atencion = $receta->Atencion;
-    // $paciente = $atencion->Paciente;
-    // $diagnosticos = $receta->Diagnosticos;
-    // $formatCant = function($cant) {
-    //     //formatear a dos digitos, llenar de ceros a la izquierda si es necesario
-    //     return str_pad($cant, 2, '0', STR_PAD_LEFT);
-    // };
+    $mov = $ingreso->movimiento;
+    $documento = $mov->tipoConcepto->Concepto . ' - N°' . $ingreso->MovNumero;
+@endphp
 @endphp
 @section('documento', 'NOTA DE INGRESO')
 @section('documentoSc', 'DEVOLUCIÓN DEL PACIENTE - 20123144554')
@@ -15,7 +11,7 @@
         <tr>
             <td width="70%">
                 <b>ALM.DESTINO: </b>
-                {{ '(' . $ingreso->movimiento->destino->codigoSISMED . ') ' . capitalize($ingreso->movimiento->destino->descripcion) }}
+                {{ '(' . $mov->destino->codigoSISMED . ') ' . capitalize($mov->destino->descripcion) }}
             </td>
             <td width="30%">
                 <b>N°MOVIMIENTO: </b>
@@ -25,13 +21,21 @@
         <tr>
             <td>
                 <b>ALM.ORIGEN: </b>
-                {{ '(' . $ingreso->movimiento->origen->codigoSISMED . ') ' . capitalize($ingreso->movimiento->origen->descripcion) }}
+                {{ '(' . $mov->origen->codigoSISMED . ') ' . capitalize($mov->origen->descripcion) }}
             </td>
             <td>
                 <b>FECHA MOV: </b>
-                {{ $ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
+                {{ $mov->fechaCreacion->format('d/m/Y h:i A') }}
             </td>
         </tr>
+        @if ($mov->DocumentoIdtipo != 22)
+            <tr>
+                <td colspan="2">
+                    <b>{{ $mov->TipoDocumento->Nombre }}:</b>
+                    {{ $mov->DocumentoNumero }}
+                </td>
+            </tr>
+        @endif
         @if ($ingreso->paciente)
             <tr>
                 <td colspan="2">
@@ -57,7 +61,7 @@
             <th class="text-center" width="13%">P.UNIT</th>
             <th class="text-right" width="13%">TOTAL</th>
         </tr>
-        @foreach ($ingreso->movimiento->detalles as $detalle)
+        @foreach ($mov->detalles as $detalle)
             <tr>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
                 <td class="style-detalles align-top text-center">
@@ -73,7 +77,7 @@
                 TOTAL:
             </td>
             <td colspan="4" class="style-detalles  align-top text-right">
-                {{ formatMoney($ingreso->movimiento->detalles->sum('Total')) }}
+                {{ formatMoney($mov->detalles->sum('Total')) }}
             </td>
         </tr>
     </table>
