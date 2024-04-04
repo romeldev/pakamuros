@@ -5,12 +5,15 @@
                 {{ title }}
             </span>
 
-            <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn>
-            <v-btn class="ml-3" icon small @click="clearCuenta()" v-if="form.Atencion.IdAtencion && !form.SolicitudSop.IdSolicitudSop">
-                <v-icon>mdi-delete-outline</v-icon>
-            </v-btn>
+            <div v-if="form.SolicitudSop.IdSolicitudSop">
+                <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
+                    <v-icon>mdi-magnify</v-icon>
+                </v-btn>
+                <v-btn class="ml-3" icon small @click="clearCuentaHosp()" v-else>
+                    <v-icon>mdi-delete-outline</v-icon>
+                </v-btn>
+            </div>
+
         </v-card-subtitle>
         <v-card-text>
             <v-row no-gutters>
@@ -60,18 +63,27 @@ export default {
 
     data() {
         return {
-            title: 'CUENTA',
+            title: 'CUENTA - PROGRAMACION',
         }
     },
 
     methods: {
         openBuscarCuentaHosp() {
             this.$nextTick(() => {
-                this.$refs.BuscarCuenta.open({Fecha: this.form.FechaProg })
+                this.$refs.BuscarCuenta.open({
+                    Fecha: this.form.FechaProg,
+                    NumeroHistoria: this.form.SolicitudSop.NumeroHistoria,
+                })
             })
         },
 
         handleBuscarCuenta(data) {
+
+            if(data.IdPaciente!==this.form.SolicitudSop.IdPaciente){
+                this.$toast('error', 'La cuenta seleccionada no pertenece al paciente de la solicitud.')
+                return
+            }
+
             this.form.Atencion.IdAtencion = data.IdAtencion
             this.form.Atencion.IdCuenta = data.IdCuenta
             this.form.Atencion.ApellidosNombres = data.ApellidosNombres
@@ -81,7 +93,7 @@ export default {
             this.form.Atencion.NumeroArchivo = data.NumeroArchivo
         },
 
-        clearCuenta() {
+        clearCuentaHosp() {
             this.form.Atencion.IdAtencion = null
             this.form.Atencion.IdCuenta = null
             this.form.Atencion.ApellidosNombres = null

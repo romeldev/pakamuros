@@ -29,18 +29,6 @@
                         ></v-text-field>
                     </v-col>
 
-                    <!-- IdAtencion -->
-                    <v-col cols="12" md="6">
-                        <Cuenta
-                            :form="form"
-                            :readonly="readonly"
-                        />
-                        <div class="red--text text-caption ml-3"
-                            v-if="form.errors.has('Atencion.IdAtencion')"
-                            v-html="form.errors.get('Atencion.IdAtencion')"
-                        ></div>
-                    </v-col>
-
                     <!-- SolicitudSop -->
                     <v-col cols="12" sm="6">
                         <SolicitudSop
@@ -50,6 +38,18 @@
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('SolicitudSop.IdSolicitudSop')"
                             v-html="form.errors.get('SolicitudSop.IdSolicitudSop')"
+                        ></div>
+                    </v-col>
+
+                    <!-- IdAtencion -->
+                    <v-col cols="12" md="6">
+                        <Cuenta
+                            :form="form"
+                            :readonly="readonly"
+                        />
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('Atencion.IdAtencion')"
+                            v-html="form.errors.get('Atencion.IdAtencion')"
                         ></div>
                     </v-col>
 
@@ -65,7 +65,6 @@
                             v-html="form.errors.get('Diagnosticos')"
                         ></div>
                     </v-col>
-
                     <!-- Procedimientos -->
                     <v-col cols="12">
                         <Procedimientos
@@ -78,7 +77,6 @@
                             v-html="form.errors.get('Procedimientos')"
                         ></div>
                     </v-col>
-
                     <!-- Cirujanos -->
                     <v-col cols="12" md="6">
                         <Cirujanos
@@ -91,7 +89,6 @@
                             v-html="form.errors.get('Cirujanos')"
                         ></div>
                     </v-col>
-
                     <!-- Anestesiologos -->
                     <v-col cols="12" md="6">
                         <Anestesiologos
@@ -104,7 +101,6 @@
                             v-html="form.errors.get('Anestesiologos')"
                         ></div>
                     </v-col>
-
                     <!-- IdEspecialidad -->
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
@@ -280,6 +276,8 @@ export default {
                     ServicioOrigen: null,
                     IdCirujano: null,
                     Cirujano: null,
+                    NumeroHistoria: null,
+                    NumeroArchivo: null,
                 }
             }),
 
