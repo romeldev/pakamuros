@@ -17,13 +17,13 @@ class CreateDocumentosTable extends Migration
             $table->id('IdDocumento');
             $table->datetime('FechaCreacion');
             $table->datetime('FechaActualizacion')->nullable();
-            // $table->binary('Original')->nullable();
-            // $table->binary('Firmado')->nullable();
             $table->text('Original')->nullable();
             $table->text('Firmado')->nullable();
             $table->string('DocumentableId')->nullable();
             $table->string('DocumentableType')->nullable();
             $table->json('Config')->nullable();
+            // $table->binary('Original')->nullable();
+            // $table->binary('Firmado')->nullable();
         });
     }
 

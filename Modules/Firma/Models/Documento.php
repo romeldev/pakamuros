@@ -25,13 +25,18 @@ class Documento extends ModelDOC {
     protected $casts = [
         'FechaCreacion' => 'datetime',
         'FechaActualizacion' => 'datetime',
-        'Config' => 'datetime',
+        'Config' => 'array',
     ];
 
     // documentable
     public function documentable()
     {
         return $this->morphTo(null, 'DocumentableType', 'DocumentableId');
+    }
+
+    public function getTieneFirmasAttribute()
+    {
+        return !!$this->Firmado;
     }
     
 }

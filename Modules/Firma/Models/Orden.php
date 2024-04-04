@@ -4,15 +4,16 @@ namespace Modules\Firma\Models;
 
 use App\Core\Pktool;
 use App\Models\ModelBase;
+use App\Models\ModelDOC;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\Common\Models\Empleado;
 use Modules\Firma\Services\GRC\Parametro;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Filesystem\Filesystem;
 
-class Orden extends ModelBase {
+class Orden extends ModelDOC {
 
-    protected $table = 'FirmaOrdenes';
+    protected $table = 'OrdenesFirma';
 
     protected $primaryKey = 'IdOrden';
 
@@ -57,10 +58,10 @@ class Orden extends ModelBase {
         return $orden;
     }
 
-    public static function findByUuid($uuid)
-    {
-        return self::where('Uuid', $uuid)->first();
-    }
+    // public static function findByUuid($uuid)
+    // {
+    //     return self::where('Uuid', $uuid)->first();
+    // }
 
     public static function generateFolder($prefix='orden')
     {
@@ -70,7 +71,7 @@ class Orden extends ModelBase {
         return $folder;
     }
 
-    public function generate7z()
+    public function generarPaquete()
     {
         $documentos = Documento::whereIn('IdDocumento', $this->Info['IdDocumentos'])->get();
 
@@ -92,6 +93,9 @@ class Orden extends ModelBase {
         $configDocs = [];
         foreach ($documentos as $documento) 
         {
+            $docConfig = $documento->Config?? [];
+            $titulo = $docConfig['Titulo']?? 'Documento';
+
             $IdDocumento = $documento->IdDocumento;
             $parametro = new Parametro($this->Uuid);
             $parametro->token = $this->Token;
@@ -107,7 +111,7 @@ class Orden extends ModelBase {
             $parametro->pagina = 1;
             $parametro->modo = 'FTauto';
             $parametro->expedientestamp = "";
-            $parametro->numerostamp = "Solicitud de Viáticos";
+            $parametro->numerostamp = $titulo;
             $parametro->novalidarfirmante = true;
 
 
@@ -134,6 +138,7 @@ class Orden extends ModelBase {
             
             $codigo = "documento_{$IdDocumento}.pdf";
             $contents = $documento->Original;
+            $contents = base64_decode($contents);
             file_put_contents($folder . "/{$codigo}", $contents);
 
             $configDocs[] = $param;
@@ -163,7 +168,7 @@ class Orden extends ModelBase {
         return $folder7z;
     }
 
-    public function config()
+    public function config($encode=true)
     {
         $estab = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
         $fechastamp = $estab->Distrito->Nombre . ', ' . now()->locale('es')->isoFormat('LL');
@@ -197,6 +202,10 @@ class Orden extends ModelBase {
         $config = $parametro->toArray();
         // unset($config['visible']);
         // unset($config['codigo']);
+
+        if($encode) {
+            return base64_encode(json_encode($config, JSON_UNESCAPED_SLASHES));
+        }
 
         return $config;
     }

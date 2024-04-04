@@ -84,8 +84,9 @@ trait Documentable
         return $this->morphOne(Documento::class, 'documentable', 'DocumentableType', 'DocumentableId')->withDefault();
     }
 
-    public function saveDocumento()
+    public function saveDocumento($config=null)
     {
+        $this->documento->Config = $config;
         $this->documento->FechaCreacion = now();
         $this->documento->FechaActualizacion = now();
         $this->documento->Original = $this->makeDocumento(['output' => 'b64']);

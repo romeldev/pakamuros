@@ -99,10 +99,29 @@ class ReporteCirujanoController extends Controller
 
     public function generate(ReporteCirujano $reporteCirujano)
     {
-        $doc = $reporteCirujano->saveDocumento();
+        DB::connection('doc')->beginTransaction();
+        try {
+            $doc = $reporteCirujano->saveDocumento(['Titulo' => 'Reporte Cirujano']);
+            $data = [
+                'IdDocumento' => $doc->IdDocumento,
+                'TieneFirmas' => $doc->TieneFirmas,
+            ];
+            // return response()->json(['data' => $data]);
+            DB::connection('doc')->commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::connection('doc')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
 
-        dd($doc);
-  
-        
+    public function documento(ReporteCirujano $reporteCirujano)
+    {
+        $doc = $reporteCirujano->documento;
+        $contentB64 = $doc->Original?? $doc->Firmado;
+        $contents = base64_decode($contentB64);
+        return response($contents)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="reporte-cirujano.pdf"');
     }
 }
