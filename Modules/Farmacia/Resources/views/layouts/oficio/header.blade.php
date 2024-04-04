@@ -17,20 +17,20 @@
     <header>
         <table width="100%">
             <tr class="">
-                <td width="15%" rowspan="3" class="border-bottom">
+                <td width="15%" rowspan="3" class="border-none">
                     @if ($logoHospital)
                         <img src="{{ $logoHospital }}" alt="Logo" style="width: 100px; height: 60px;">
                     @endif
 
 
                 </td>
-                <td width="70%" class="text-center border-bottom">
+                <td width="70%" class="text-center border-none" >
                     <strong class="title">{{ $nombre }}</strong> <br>
                     <span class="">TELÉFONO: {{ $telefono }}</span>
                     <span class="">| RUC: {{ $ruc }}</span> <br>
                     <span class="">{{ $direccion }}</span> <br>
                 </td>
-                <td width="15%" class="border-bottom mr-0">
+                <td width="15%" class="border-none mr-0">
                     <span>{{ date('d-m-Y') }}</span> <br>
                     <span>{{ date('H:i A') }}</span> <br>
                     <span>{PAGENO} de {nbpg}</span>

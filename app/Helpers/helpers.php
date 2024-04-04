@@ -543,3 +543,10 @@ function truncateText($text, $length = 100)
     }
     return $text;
 }
+
+if (!function_exists('capitalize')) {
+    function capitalize($text)
+    {
+        return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
+    }
+}
