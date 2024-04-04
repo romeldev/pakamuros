@@ -5,7 +5,7 @@
 @endphp
 @endphp
 @section('documento', 'NOTA DE INGRESO')
-@section('documentoSc', 'DEVOLUCIÓN DEL PACIENTE - 20123144554')
+@section('documentoSc', $documento)
 @section('body')
     <table width="100%">
         <tr>
