@@ -2206,7 +2206,7 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "img-farmacia",
-  clave: "SG",
+  clave: "FA",
   title: "Farmacia",
   items: [{
     icon: "mdi-auto-download",
