@@ -1,11 +1,14 @@
 @extends('farmacia::layouts.oficio.body')
 @php
     $mov = $ingreso->movimiento;
-    $documento = $mov->tipoConcepto->Concepto . ' - N°' . $ingreso->MovNumero;
+    $documentoSc =
+        $mov->DocumentoIdtipo != 22
+            ? $mov->TipoDocumento->Nombre . ' - N°' . $mov->DocumentoNumero
+            : $mov->tipoConcepto->Concepto . ' - N°' . $ingreso->MovNumero;
 @endphp
 @endphp
 @section('documento', 'NOTA DE INGRESO')
-@section('documentoSc', $documento)
+@section('documentoSc', $documentoSc)
 @section('body')
     <table width="100%">
         <tr>
@@ -28,14 +31,6 @@
                 {{ $mov->fechaCreacion->format('d/m/Y h:i A') }}
             </td>
         </tr>
-        @if ($mov->DocumentoIdtipo != 22)
-            <tr>
-                <td colspan="2">
-                    <b>{{ $mov->TipoDocumento->Nombre }}:</b>
-                    {{ $mov->DocumentoNumero }}
-                </td>
-            </tr>
-        @endif
         @if ($ingreso->paciente)
             <tr>
                 <td colspan="2">
@@ -49,6 +44,13 @@
                 <td colspan="2">
                     <b>N°CUENTA:</b>
                     {{ $ingreso->atencion->IdCuentaAtencion . ' - ' . $ingreso->atencion->InfoText }}
+                </td>
+            </tr>
+        @endif
+        @if (trim($ingreso->Observaciones) > 0)
+            <tr>
+                <td colspan="2">
+                    {{ $ingreso->Observaciones }}
                 </td>
             </tr>
         @endif
@@ -82,19 +84,3 @@
         </tr>
     </table>
 @endsection
-
-<style>
-    table.with-bg th {
-        border: 1px solid #ddd;
-    }
-
-    .with-bg tr th,
-    td {
-        border: 1px solid #ddd;
-        padding: 2px;
-    }
-
-    .with-bg tr:nth-child(even) {
-        background-color: #f2f2f2;
-    }
-</style>

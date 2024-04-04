@@ -18,4 +18,18 @@
         border: 1px solid #ffffff;
         background-color: #f2f2f2;
     }
+
+    table.with-bg th {
+        border: 1px solid #ddd;
+    }
+
+    .with-bg tr th,
+    td {
+        border: 1px solid #ddd;
+        padding: 2px;
+    }
+
+    .with-bg tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
 </style>
