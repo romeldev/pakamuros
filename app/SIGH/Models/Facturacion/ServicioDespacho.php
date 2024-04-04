@@ -54,9 +54,9 @@ class ServicioDespacho extends ModelSIGH {
         return $this->hasMany( CatalogoServicioHosp::class , 'IdProducto', 'IdProducto');
     }
 
-    public function servicioFinanciamiento() //all
+    public function servicioFinanciamiento() //all--+
     {
-        return $this->hasMany( ServicioFinanciamiento::class , [ 'idOrden','idProducto'], ['idOrden', 'IdProducto']);   
+        return $this->hasMany(ServicioFinanciamiento::class, 'idOrden', 'idOrden')->where('idProducto', '=', $this->IdProducto); 
     }
     
 }

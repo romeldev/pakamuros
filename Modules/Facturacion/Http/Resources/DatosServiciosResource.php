@@ -55,7 +55,8 @@ class DatosServiciosResource extends JsonResource
             'CatalogoPrecio'    => $catalagoServicio ? number_format($catalagoServicio->PrecioUnitario,2,'.','') : '0.00',
 
             'CantPag'           => $this->Cantidad,
-            'TotalPag'          => isset($ordenServicioPago->idOrdenPago) ? ($ordenServicioPago->idComprobantePago ? '0.00' : $this->Total ) : '0.00'
+            'TotalPag'          => isset($ordenServicioPago->idOrdenPago) ? ($ordenServicioPago->idComprobantePago ? '0.00' : $this->Total ) : '0.00',
+            'ServicioFinanciamiento' => $this->servicioFinanciamiento,
         ];
     }
 }

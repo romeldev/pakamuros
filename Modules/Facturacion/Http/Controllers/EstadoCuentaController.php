@@ -96,7 +96,7 @@ class EstadoCuentaController extends Controller
                                 'producto:IdProducto,Codigo,Nombre',
                                 'ordenServicio.servicioPaciente:IdServicio,Nombre',
                                 'ordenServicio.ordenServicioPago.comprobante:IdComprobantePago,NroDocumento,NroSerie',
-                                //'servicioFinanciamiento',
+                                'servicioFinanciamiento',
                                 'catalogoServicioHosp'=> function($q) use($tipoFinanciamiento){
                                     $q->where('IdTipoFinanciamiento',$tipoFinanciamiento);
                                 }
