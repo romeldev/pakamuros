@@ -54,10 +54,10 @@
                     mobile-breakpoint="0"
                 >
                     <template v-slot:[`item.actions`]="{ item }" >
-                        <v-btn v-if="item.EstadoFecha && item.EstadoEspecialidad && item.EstadoCodigoServicioRenaes && item.EstadoTiempoPromedioAtencion "  @click="onSelect(item)" icon small title="Transferir Cita">
+                        <v-btn v-if="mostrarMensaje(item) == ''"  @click="onSelect(item)" icon small title="Reprogramar Cita">
                             <v-icon>mdi-cursor-pointer</v-icon>
                         </v-btn>
-                        <v-tooltip v-if="!item.EstadoFecha || !item.EstadoEspecialidad || !item.EstadoCodigoServicioRenaes || !item.EstadoTiempoPromedioAtencion " top >
+                        <v-tooltip v-if="mostrarMensaje(item) != '' " top >
                                   <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
                                       <v-icon>mdi-alert </v-icon>
@@ -152,8 +152,15 @@ export default {
                 mensaje += 'Servicios diferentes, '
             }
             if(!item.EstadoTiempoPromedioAtencion){
-                mensaje += 'Tiempo de atención diferente'
+                mensaje += 'Tiempo de atención diferente, '
             }
+            if(item.Triaje){
+                mensaje += 'Ya pasó triaje, '
+            }
+            if(item.FechaEgreso){
+                mensaje += 'Cita atendida'
+            }
+            
             return mensaje
         },
 
