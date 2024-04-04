@@ -152,11 +152,6 @@ class DocumentController extends Controller
                 $ordenSrv->IdEstadoFacturacion = 4;
                 $ordenSrv->save();
                 $factControl->save();
-                //(SGH)UPDATE CAJACOMPROBANTEPAGO
-                $comprobante->IdOrdenPago = $IdOrdenPago;
-                $comprobante->save();
-                $datoAdicional->IdOrdenPago = $IdOrdenPago;
-                $datoAdicional->save();
             } else {
                 //FactOrdenServicioAgregar1
                 $ordenSrv = new FactOrdenServicio();
