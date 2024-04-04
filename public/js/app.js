@@ -81289,7 +81289,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         mensaje += 'Servicios diferentes, ';
       }
       if (!item.EstadoTiempoPromedioAtencion) {
-        mensaje += 'Tiempo de atención diferente';
+        mensaje += 'Tiempo de atención diferente, ';
+      }
+      if (item.Triaje) {
+        mensaje += 'Ya pasó triaje, ';
+      }
+      if (item.FechaEgreso) {
+        mensaje += 'Cita atendida';
       }
       return mensaje;
     },
@@ -191046,18 +191052,18 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [item.EstadoFecha && item.EstadoEspecialidad && item.EstadoCodigoServicioRenaes && item.EstadoTiempoPromedioAtencion ? _c("v-btn", {
+        return [_vm.mostrarMensaje(item) == "" ? _c("v-btn", {
           attrs: {
             icon: "",
             small: "",
-            title: "Transferir Cita"
+            title: "Reprogramar Cita"
           },
           on: {
             click: function click($event) {
               return _vm.onSelect(item);
             }
           }
-        }, [_c("v-icon", [_vm._v("mdi-cursor-pointer")])], 1) : _vm._e(), _vm._v(" "), !item.EstadoFecha || !item.EstadoEspecialidad || !item.EstadoCodigoServicioRenaes || !item.EstadoTiempoPromedioAtencion ? _c("v-tooltip", {
+        }, [_c("v-icon", [_vm._v("mdi-cursor-pointer")])], 1) : _vm._e(), _vm._v(" "), _vm.mostrarMensaje(item) != "" ? _c("v-tooltip", {
           attrs: {
             top: ""
           },
