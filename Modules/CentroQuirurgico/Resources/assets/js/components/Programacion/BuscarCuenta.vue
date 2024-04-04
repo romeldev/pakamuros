@@ -104,8 +104,12 @@
                     mobile-breakpoint="0"
                 >
                     <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                        <v-btn icon @click="selectItem(item)" title="Seleccionar" v-if="!item.IdProgramacion">
                             <v-icon>mdi-cursor-pointer</v-icon>
+                        </v-btn>
+
+                        <v-btn icon color="success" title="Programada" v-else @click="$toast('warning', 'La cuenta ya esta programada')">
+                            <v-icon>mdi-calendar-check</v-icon>
                         </v-btn>
                     </template>
                     <template v-slot:[`item.FechaHoraIngreso`]="{ item }" >
@@ -151,7 +155,7 @@ export default {
                 BuscarPor: 'NumeroHistoria',
                 BuscarTexto: null,
 
-                IdTipoServicio: null,
+                IdTipoServicio: 3,
                 IdServicio: null,
             }),
 

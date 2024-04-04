@@ -209,7 +209,7 @@ class Atencion extends ModelSIGH
 
     public function programacionCqx()
     {
-        return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion');
+        return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function getTieneEgresoAttribute()

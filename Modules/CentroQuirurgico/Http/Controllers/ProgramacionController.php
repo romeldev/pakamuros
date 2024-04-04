@@ -127,7 +127,7 @@ class ProgramacionController extends Controller
     public function buscarCuentas(ProgramacionBuscarCuentasRequest $request)
     {
         $data = Atencion::where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-
+            ->with(['ProgramacionCqx'])
             ->when($request->IdTipoServicio, function ($q, $value) {
                 return $q->where('IdTipoServicio', $value);
             })
@@ -175,6 +175,7 @@ class ProgramacionController extends Controller
     public function buscarSolicitudesSop(ProgramacionBuscarSolicitudesSopRequest $request)
     {
         $data = SOPSolicitud::query()
+            ->with(['Programacion'])
             ->when($request->Fecha, function ($query, $value) {
                 return $query->whereDate('fecha_estimada_qx', '>=', $value)
                     ->whereDate('fecha_estimada_qx', '<=', $value);

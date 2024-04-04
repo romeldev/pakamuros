@@ -106,8 +106,11 @@
                         {{  $moment(item.FechaEstimadaQx).format('DD/MM/YYYY') }}
                     </template>
                     <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                        <v-btn icon @click="selectItem(item)" title="Seleccionar" v-if="!item.IdProgramacion">
                             <v-icon>mdi-cursor-pointer</v-icon>
+                        </v-btn>
+                        <v-btn icon color="success" title="Programado" v-else @click="$toast('warning', 'La solicitud ya esta programada')">
+                            <v-icon>mdi-calendar-check</v-icon>
                         </v-btn>
                     </template>
                 </v-data-table>
@@ -149,7 +152,7 @@ export default {
                 Fecha: null,
                 BuscarPor: null,
                 BuscarTexto: null,
-                IdTipoServicio: null,
+                IdTipoServicio: 1,
                 IdServicio: null,
             }),
 
@@ -209,14 +212,17 @@ export default {
 
             this.form.Fecha = data?.Fecha? data.Fecha: this.$moment().format('YYYY-MM-DD')
 
-            this.form.Fecha = this.$moment(this.form.Fecha).add(1 , 'days').format('YYYY-MM-DD')
+            // if(data?.NumeroHistoria) {
+            //     this.form.BuscarPor = 'NumeroHistoria'
+            //     this.form.BuscarTexto = data.NumeroHistoria
+            // }
 
-            if(data?.NumeroHistoria) {
-                this.form.BuscarPor = 'NumeroHistoria'
-                this.form.BuscarTexto = data.NumeroHistoria
-            }
+            // if(data.NumeroHistoria){
+            //     this.getData()
+            // }
 
-            if(data.NumeroHistoria){
+
+            if(data?.Fecha){
                 this.getData()
             }
         },
