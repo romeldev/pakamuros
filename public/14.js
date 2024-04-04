@@ -1,16 +1,5 @@
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[14],{
 
-/***/ "./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/ReporteAnestesiologo.vue":
-/*!***************************************************************************************************************!*\
-  !*** ./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/ReporteAnestesiologo.vue ***!
-  \***************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, exports) {
-
-throw new Error("Module build failed (from ./node_modules/vue-loader/lib/index.js):\nError: ENOENT: no such file or directory, open 'C:\\laragon\\www\\pakamuros\\Modules\\CentroQuirurgico\\Resources\\assets\\js\\components\\ReporteAnestesiologo\\ReporteAnestesiologo.vue'");
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/Example.vue?vue&type=script&lang=js&":
 /*!*************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./resources/js/views/Example.vue?vue&type=script&lang=js& ***!
@@ -20,39 +9,7 @@ throw new Error("Module build failed (from ./node_modules/vue-loader/lib/index.j
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _moduleCQX_components_ReporteAnestesiologo_ReporteAnestesiologo_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCQX/components/ReporteAnestesiologo/ReporteAnestesiologo.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/ReporteAnestesiologo.vue");
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    ReporteAnestesiologo: _moduleCQX_components_ReporteAnestesiologo_ReporteAnestesiologo_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
-  },
-  data: function data() {
-    return {
-      diagnostico: null
-    };
-  },
-  mounted: function mounted() {
-    var _this = this;
-    this.$nextTick(function () {
-      // this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
-      // return 
-
-      var item = {
-        IdSolicitudSop: 11470,
-        IdReporteAc: 3
-      };
-      _this.$refs.ReporteAnestesiologo.open({
-        action: 'edit',
-        item: item
-      });
-    });
-  },
-  methods: {
-    handleBuscarDiagnostico: function handleBuscarDiagnostico(data) {
-      console.log(data);
-    }
-  }
-});
+/* harmony default export */ __webpack_exports__["default"] = ({});
 
 /***/ }),
 
@@ -70,36 +27,7 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_c("ReporteAnestesiologo", {
-    ref: "ReporteAnestesiologo"
-  }), _vm._v(" "), _c("v-text-field", {
-    staticClass: "pa-5",
-    attrs: {
-      outlined: "",
-      dense: "",
-      "hide-details": "auto",
-      placeholder: "Seleccione diagnostico"
-    },
-    scopedSlots: _vm._u([{
-      key: "append-outer",
-      fn: function fn() {
-        return [_c("BuscarDiagnosticoDialog", {
-          ref: "BuscarDiagnosticoDialog",
-          on: {
-            select: _vm.handleBuscarDiagnostico
-          }
-        })];
-      },
-      proxy: true
-    }]),
-    model: {
-      value: _vm.diagnostico,
-      callback: function callback($$v) {
-        _vm.diagnostico = $$v;
-      },
-      expression: "diagnostico"
-    }
-  })], 1);
+  return _c("div", [_vm._v("\n    example.vue\n")]);
 };
 var staticRenderFns = [];
 render._withStripped = true;

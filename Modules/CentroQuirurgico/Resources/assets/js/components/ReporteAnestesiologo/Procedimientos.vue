@@ -27,7 +27,7 @@
                     <select v-model="item.IdDiagnostico"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${cirugiasKey}.${index}.IdDiagnostico`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.IdDiagnostico`)
                         }"
                         :readonly="readonly"
                     >
@@ -44,7 +44,7 @@
                     <select v-model="item.Tipo"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`${cirugiasKey}.${index}.Tipo`)
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Tipo`)
                         }"
                         :readonly="readonly"
                     >
@@ -80,12 +80,7 @@ export default {
             required: true
         },
 
-        cirugiasKey: {
-            type: String,
-            required: true
-        },
-
-        dxKey: {
+        formKey: {
             type: String,
             required: true
         },
@@ -118,11 +113,11 @@ export default {
 
     computed: {
         items() {
-            return this.form[this.cirugiasKey]
+            return this.form[this.formKey]
         },
 
         diagnosticos() {
-            return this.form[this.dxKey]
+            return this.form.Diagnosticos
         },
     },
 

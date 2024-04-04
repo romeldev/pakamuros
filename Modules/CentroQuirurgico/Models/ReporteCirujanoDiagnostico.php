@@ -4,22 +4,22 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 
-class ReporteAcDiagnostico extends ModelBase
+class ReporteCirujanoDiagnostico extends ModelBase
 {
-    protected $table = 'cqx_reportes_ac_diagnosticos';
+    protected $table = 'cqx_reportes_cirujano_diagnosticos';
 
-    public $primaryKey = 'IdReporteAcDiagnostico';
+    public $primaryKey = 'IdDetalle';
     
     public $timestamps = false;
     
     protected $fillable = [
-        'IdReporteAc',
+        'IdReporteCirujano',
         'IdDiagnostico',
         'Contexto',
     ];
 
     protected $casts = [
-        'IdReporteAc' => 'integer',
+        'IdReporteCirujano' => 'integer',
         'IdDiagnostico' => 'integer',
     ];
 
