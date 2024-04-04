@@ -4,7 +4,6 @@ namespace Modules\Farmacia\Http\Controllers;
 
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
-use App\Models\Parametros;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -18,6 +17,7 @@ use App\SIGH\Models\Farmacia\Almacen;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use App\User;
 use Illuminate\Support\Facades\Validator;
+use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\Componente;
@@ -56,7 +56,7 @@ class CommonController extends Controller
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['config'] = [
-            '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
+            '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
 
         return response()->json($meta, 200);
@@ -139,7 +139,6 @@ class CommonController extends Controller
 
     public function CRUDNotaIngreso($request)
     {
-        $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -148,7 +147,8 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            'CAN_DISTRI_INVEN' => Parametro::findKey('FARMACIA.NIF_DISTRI_INVEN'),
         ];
         return response()->json($meta);
     }
@@ -288,7 +288,6 @@ class CommonController extends Controller
 
     public function CRUDNotaSalida($request)
     {
-        $params = Parametros::GetValues([282, 102]);
         $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -297,8 +296,8 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
@@ -314,7 +313,6 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaIngreso($request)
     {
-        $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
         $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
@@ -324,7 +322,7 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
         ];
         return response()->json($meta);
     }
@@ -350,7 +348,6 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $params = Parametros::GetValues([282, 102]);
         $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
         $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
@@ -360,8 +357,8 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
@@ -392,7 +389,6 @@ class CommonController extends Controller
 
     public function CRUDRegistroSanitario($request)
     {
-        $params = Parametros::GetValues([282, 102]);
         $meta['almacenes'] = FarmAlmacen::where('descripcion', "like", "%estra%")->where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
         $meta['coordinadores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 3); })->DisplaySelect();
@@ -401,8 +397,8 @@ class CommonController extends Controller
         $meta['componentes'] = Componente::DisplaySelect();
         $meta['subComponentes'] = SubComponente::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
