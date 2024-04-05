@@ -1,6 +1,6 @@
 export default {
     icon: "img-farmacia",
-    clave: "SG",
+    clave: "FA",
     title: "Farmacia",
     items: [
         {
