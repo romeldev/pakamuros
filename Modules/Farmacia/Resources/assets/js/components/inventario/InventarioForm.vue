@@ -359,6 +359,14 @@ export default {
             this.$refs.atencionFieldRef.clear();
             this.disable.HC = false;
         },
+        clearDetalleProductos() {
+            this.form.RegistroSanitario = null;
+            this.form.FechaVencimiento = null;
+            this.form.IdTipoSalidaBienInsumo = null;
+            this.form.Cantidad = null;
+            this.form.PrecioDistribucion = null;
+    
+        },
         clearComprobante() {
             this.form.IdComprobantePago = null;
             this.form.Serie = null;
@@ -367,7 +375,9 @@ export default {
             this.clearCuenta();
             this.form.Detalles = [];
         },
-        addAll() {
+        async addAll() {
+
+        try {
             this.form.DetallesProductos.push({
                 // IdPuntoCarga: e.value,
                 // RegistroSanitario: text,
@@ -378,8 +388,16 @@ export default {
                 IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
                 Cantidad: this.form.Cantidad,
                 PrecioDistribucion: this.form.PrecioDistribucion,
-                total: this.form.Cantidad * this.form.PrecioDistribucion
+                total: this.form.Cantidad * this.form.PrecioDistribucion,
+               
             })
+            this.clearDetalleProductos();
+
+        }
+            catch (error) {
+                this.$toast2('error', error);
+                
+            }
         },
         async addClose() {
             
@@ -436,10 +454,6 @@ export default {
                       this.loading=false
                   }
               }
-                
-        
-          
-
         },
         
         
@@ -484,8 +498,9 @@ export default {
             this.tab = 'tab-1';
         },
         async submit() {
-            this.saving = true;
+           
             try {
+                this.saving = true;
                // if (!this.validateForm()) return;
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
@@ -508,6 +523,7 @@ export default {
                 
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
+             
             
             }
             catch (error) {
