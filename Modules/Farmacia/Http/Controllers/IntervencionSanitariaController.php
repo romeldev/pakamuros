@@ -8,8 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\IntervSanitariaDeleteRequest;
 use Modules\Farmacia\Http\Requests\IntervSanitariaStoreRequest;
+use Modules\Farmacia\Http\Resources\IntervSanitaria\IntervSanitariaResource;
 use Modules\Farmacia\Http\Resources\IntervSanitaria\IntervSanitariaShowResource;
-use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaResource;
 use Modules\Farmacia\Models\NotaSalida;
 use Modules\Farmacia\Models\Programa;
 
@@ -24,7 +24,7 @@ class IntervencionSanitariaController extends Controller
     public function index(Request $request)
     {
         $records = $this->getData($request)->paginate($request->per_page ?? 10);
-        return NotaSalidaResource::collection($records);
+        return IntervSanitariaResource::collection($records);
     }
 
     public function show(Programa $programa)
@@ -99,6 +99,7 @@ class IntervencionSanitariaController extends Controller
                 'tipoDocumento',
                 'origen',
                 'destino',
+                'programa.paciente',
             ])
             ->orderBy('FechaCreacion', 'desc');
 

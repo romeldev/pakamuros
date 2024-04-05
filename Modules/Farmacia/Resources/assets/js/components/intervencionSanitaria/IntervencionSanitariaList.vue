@@ -95,6 +95,7 @@ export default {
             { text: 'Tipo', value: 'MovTipo' },
             { text: 'Origen', value: 'AlmacenOrigen' },
             { text: 'Destino', value: 'AlmacenDestino' },
+            { text: 'Paciente', value: 'Paciente' },
             { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
             { text: 'N° Documento', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
