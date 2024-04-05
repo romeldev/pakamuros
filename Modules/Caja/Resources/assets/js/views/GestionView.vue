@@ -72,8 +72,8 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -311,8 +311,25 @@ export default {
                 this.$store.dispatch("SHOW_ERROR", error)
             }
         },
-        async getData(){
+        async getData() {
             this.$refs.dataRef.getRecordsByFilter();
+        },
+        clearForm() {
+            this.filters = {
+                period: "between_dates",
+                tipo_periodo: "fecha_admision",
+                fechaInicio: Moment().startOf("month").format("YYYY-MM-DD"),
+                fechaFin: Moment().format("YYYY-MM-DD"),
+                razon: null,
+                serie: null,
+                numero: null,
+                RUC: null,
+                hc: null,
+                caja_id: null,
+                turno_id: null,
+                estado_id: null,
+            };
+            this.getData();
         }
     },
 };
