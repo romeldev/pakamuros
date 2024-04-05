@@ -43,7 +43,7 @@ class Inventario extends ModelSIGH
         'FechaCreacion' => 'datetime',
         'FechaModificacion' => 'datetime',
         'idEstadoInventario' => 'integer',
-        'idUsuario' => 'integer',
+        //'idUsuario' => 'integer',
         'idTipoInventario' => 'integer'
     ];
 

@@ -84,8 +84,10 @@ class InventarioController extends Controller
                 'message'=>'Procesado correctamente',       
             ],
             200);
-       
-          //  return new InventarioResource($idInventario);
+            return new InvetarioResource($nro);
+            // return redirect() ->route ('inventario.show',$inventario);
+            // $inventario = (new Inventario())->saveData($request);
+             //return new InventarioResource($idInventario);
            }catch(\Exception $e){
             DB::connection('sigh')->rollBack();
             
@@ -134,7 +136,6 @@ class InventarioController extends Controller
         // ]);
         // return response()->json(NotaIngresoShowResource::make($ingreso));
 
-
         return new InventarioResource($inventario);
     }
 
@@ -155,17 +156,18 @@ class InventarioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
+       // dd("holaaaaa"); 
         $est = Inventario::findOrFail($id);
-    
+
         $est->idAlmacen = $request->idAlmacen;
         $est->numeroInventario = $request->numeroInventario;
         $est->FechaCierre = $request->FechaCierre;
-        $est->FechaCreacion = $request->FechaCreacion;
+        $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
         $est->FechaModificacion = $request->FechaModificacion;
-        $est->idEstadoInventario = $request->idEstadoInventario;
+        $est->idEstadoInventario = ($request->idEstadoInventario == 'Registrado') ? 1 : $request->idEstadoInventario;
         $est->idUsuario = $request->idUsuario;
         $est->idTipoInventario = $request->idTipoInventario;
-    
+       
         $est->save();
         DB::connection('sigh')->commit();
    
@@ -177,12 +179,18 @@ class InventarioController extends Controller
     }
     }
 
+  
+
+
+
+
+
     public function destroy(Inventario $est, $id)
      {
          DB::connection('sigh')->beginTransaction();
          try {
              //dd($est);
-           $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
+             $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
              $result->delete();
 
          } catch (\Exception $e) {
