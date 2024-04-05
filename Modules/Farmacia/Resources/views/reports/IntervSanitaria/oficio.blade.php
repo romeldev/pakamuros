@@ -54,12 +54,12 @@
                 {{ implode(' ', [$programa->paciente->NroHistoriaClinica, capitalize($programa->paciente->ApellidosNombres)]) }}
             </td>
         </tr>
-        <tr>
+        {{-- <tr>
             <td colspan="2">
                 <b>DIAGNOSTICO:</b>
                 {{ '(' . $programa->Diagnostico->CodigoCIE10 . ') ' . $programa->Diagnostico->Descripcion }}
             </td>
-        </tr>
+        </tr> --}}
         @if (trim($salida->Observaciones) > 0)
             <tr>
                 <td colspan="2">
