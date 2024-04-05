@@ -83,6 +83,7 @@ export default {
         title: "INVENTARIOS",
         icon: "mdi-clipboard-arrow-down-outline",
         permissions: "NI",
+        loading: false,
         form: new Form({
             iddAlmacen: null,
             almacenId: null,
@@ -96,7 +97,7 @@ export default {
         meta: [],
         headers: [
             { text: 'N° Inventario', value: 'numeroInventario' },
-            { text: 'Almacen', value: 'idAlmacen'},
+            { text: 'Almacen', value: 'nombreAlmacen'},
             { text: 'F.Creacion', value: 'FechaCreacion' },
             { text: 'Estado', value: 'idEstadoInventario'},
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
@@ -123,7 +124,7 @@ export default {
     },
     created() {
         this.getMaestras();
-        this.getResources();
+       // this.getResources();
     },
     methods: {
         ...mapActions({
@@ -132,7 +133,9 @@ export default {
         }),
 
         clickCrud(action='create', item=null){
+            console.log('prueba1',item)
             this.$emit('click:crud',{action, item})
+            
         },
         clearForm() {
             this.form.reset();
@@ -154,10 +157,10 @@ export default {
         //         this.form.busy = false;
         //     }
         // },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
-            this.$refs.PrintTicket.open(url)
-        },
+        // ticket(item) {
+        //     let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        //     this.$refs.PrintTicket.open(url)
+        // },
         hiddeDelete(item){
             return item.EstadoId == 0 || ([4, 19].includes(item.IdTipoConcepto));
         },
@@ -172,7 +175,7 @@ export default {
                 this.loadedMeta = true
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Error al obtener los meta datos')
+               // this.$toast('error', 'Error al obtener los meta datos')
             } finally {
                 this.loadingMeta = false
             }
@@ -186,12 +189,12 @@ export default {
                    itemsPerPage: this.itemsPerPage,
                     page: this.page,
                 }
-               const {data} = await axios.get(`${this.apiResource}`, {params}) 
+               const {data} = await axios.get(`${this.apiUrl}`, {params}) 
                 this.items = data.data
-                console.log('=-->',this.items)
+                console.log('holaGetD',this.items)
                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
-                this.$toast('error', error.message)
+               // this.$toast('error', error.message)
              } finally {
                   this.loading = false
              }
@@ -199,6 +202,7 @@ export default {
          updateItem({action, item}){
             if(action=='create'){
                 this.items.unshift(item)
+                console.log('holaaaa'+foundIndex)
             } else if(action=='delete'){
                 const foundIndex = this.items.findIndex(x => x.idInventario == item.idInventario)
                 this.items.splice(foundIndex, 1)

@@ -1,72 +1,85 @@
 <template>
     <v-card elevation="0">
-        <v-card-title>
-            <CBasicFilters :form.sync="filters" :resource="apiResource" :donwload.sync="donwload" create :pdf="false"
-                :excel="false" @clicked="$refs.dataRef.getRecordsByFilter()" icon="mdi-cash-register">
-                <template #title>{{ cajaText }}</template>
-                <template slot="optButtons">
-                    <template v-if="!IdGestioncaja">
-                        <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
-                            :disabled="!$canPermissions('Caja - Realizar Apertura')">
-                            <v-icon left>mdi-cash-register</v-icon>
-                            ABRIR CAJA
-                        </v-btn>
-                    </template>
-                    <template v-else>
-                        <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading"
-                            :disabled="!can('GestionCaja', 'Agregar')">
-                            <v-icon left>mdi-receipt-text-plus-outline</v-icon>
-                            NUEVO COMPROBANTE
-                        </v-btn>
-                        <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading"
-                            :disabled="!$canPermissions('Caja - Realizar Cierre')">
-                            <v-icon left>mdi-cash-register</v-icon>
-                            CERRAR CAJA
-                        </v-btn>
-                    </template>
+        <v-card-subtitle>
+            <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
+                clearable crud>
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <template v-if="!IdGestioncaja">
+                            <v-btn color="primary" small class="mr-2" @click="openOpeningForm()" :loading="loading"
+                                :disabled="!$canPermissions('Caja - Realizar Apertura')">
+                                <v-icon left>mdi-cash-register</v-icon>
+                                ABRIR CAJA
+                            </v-btn>
+                        </template>
+                        <template v-else>
+                            <v-btn color="primary" small class="mr-2" @click="openDocForm()" :loading="loading"
+                                :disabled="!can('GestionCaja', 'Agregar')">
+                                <v-icon left>mdi-receipt-text-plus-outline</v-icon>
+                                NUEVO COMPROBANTE
+                            </v-btn>
+                            <v-btn color="success" small class="mr-2" @click="closeOpening()" :loading="loading"
+                                :disabled="!$canPermissions('Caja - Realizar Cierre')">
+                                <v-icon left>mdi-cash-register</v-icon>
+                                CERRAR CAJA
+                            </v-btn>
+                        </template>
+                    </v-col>
                 </template>
-                <template slot="filters" slot-scope="{ meta }">
-                    <div class="col-md-2 col-lg-2">
+                <template #body.append>
+                    <v-col md="2">
                         <v-select v-model="filters.serie" :items="meta['series']" label="Serie" hide-details outlined
                             dense clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.numero" label="N° Comprobante" hide-details outlined dense
                             clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="N° Archivo" hide-details outlined dense v-model="filters.hc"
                             append-icon="mdi-account-search-outline" clearable clear-icon="mdi-close-circle"
                             @click:append="buscarPaciente" @click:clear="limpiarVista"
                             v-on:keyup.enter="buscarPaciente" />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.RUC" label="N° Documento Identidad" hide-details outlined dense
                             clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-autocomplete v-model="filters.cajero_id" :items="meta['cajeros']" label="Cajero" hide-details
                             outlined dense clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-select v-model="filters.caja_id" :items="meta['cajas']" label="Caja" hide-details outlined
                             dense clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-select v-model="filters.turno_id" :items="meta['turnos']" label="Turno" hide-details outlined
                             dense clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field v-model="filters.razon" label="Razón Social" hide-details outlined dense
                             clearable />
-                    </div>
-                    <div class="col-md-2 col-lg-2">
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-select v-model="filters.estado_id" :items="meta['estados']" label="Estado" hide-details
                             outlined dense clearable />
-                    </div>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="filters.fechaInicio" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Fecha Fin" type="date" v-model="filters.fechaFin" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-spacer></v-spacer>
                 </template>
-            </CBasicFilters>
-        </v-card-title>
+            </CDataFilter>
+        </v-card-subtitle>
         <v-card-text class="py-1">
             <CSimpleDataTable @dblclick:row="openDoc" :apiResource="apiResource" :filters="filters"
                 :donwload.sync="donwload" height="75vh" :headers="headers" ref="dataRef">
@@ -153,18 +166,18 @@ export default {
         DocumentForm
     },
     data: () => ({
+        icon: "mdi-cash-register",
+        title: "CAJA - GESTION",
+        permissions: "GestionCaja",
         donwload: false,
         apiResource: "caja/gestion",
         headers: [],
+        meta: [],
         filters: {
             period: "between_dates",
             tipo_periodo: "fecha_admision",
-            date_start: Moment().startOf("month").format("YYYY-MM-DD"),
-            time_start: null,
-            date_end: Moment().format("YYYY-MM-DD"),
-            time_end: null,
-            month_start: Moment().format("YYYY-MM"),
-            month_end: Moment().format("YYYY-MM"),
+            fechaInicio: Moment().startOf("month").format("YYYY-MM-DD"),
+            fechaFin: Moment().format("YYYY-MM-DD"),
             razon: null,
             serie: null,
             numero: null,
@@ -186,6 +199,7 @@ export default {
     },
     created() {
         this.fetchApertura();
+        this.getMeta();
         this.headers = [
             { text: "N° Serie", value: "NroSerie" },
             { text: "N° Documento", value: "NroDocumento" },
@@ -289,6 +303,17 @@ export default {
                     return "primary";
             }
         },
+        async getMeta() {
+            try {
+                let { data } = await axios.get(`/${this.apiResource}/filter`);
+                this.meta = data;
+            } catch (error) {
+                this.$store.dispatch("SHOW_ERROR", error)
+            }
+        },
+        async getData(){
+            this.$refs.dataRef.getRecordsByFilter();
+        }
     },
 };
 </script>

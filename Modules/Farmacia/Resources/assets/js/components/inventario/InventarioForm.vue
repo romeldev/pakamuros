@@ -14,6 +14,12 @@
                        :items="almacenes" :readonly="readonly" :loading="form.busy"
                       :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
                   </v-autocomplete>
+
+                  
+                  <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined 
+                        v-model="form.idAlmacen" :items="almacenes" item-text="text" item-value="value" :readonly="readonly" 
+                        :loading="form.busy" :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
+                  </v-autocomplete> -->
               </v-col>
                 <v-col cols="8">
                     <v-row dense>
@@ -35,9 +41,9 @@
                         </v-col>
                         <v-col cols="4">
                             <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
-                                :readonly="action !='create'"
-                                v-model="form.FechaModificacion" :loading="form.busy"
-                                :error-messages="form.errors.get('FechaModificacion')" >
+                                :readonly="readonly"
+                                v-model="form.FechaModificacion" :loading="form.busy"  type="date" 
+                                :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm">
                             </v-text-field>
                         </v-col>
                         <v-col cols="4">
@@ -65,12 +71,18 @@
                                 <v-col cols="6">
                                     <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
                                         :readonly="readonly" v-model="form.FechaCierre"
-                                        :loading="form.busy" :error-messages="form.errors.get('FechaCierre')" :disabled="disabledForm">
+                                        :loading="form.busy" type="date"  :error-messages="form.errors.get('FechaCierre')" :disabled="disabledForm">
                                     </v-text-field>
                                 </v-col>
+                                <!-- <v-col cols="6">
+                                    <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
+                                        :readonly="readonly" v-model="form.FechaCierre"
+                                        :loading="form.busy" type="date" :error-messages="form.errors.get('FechaCierre')">
+                                    </v-text-field>
+                                </v-col> -->
                                 <!-- Botón Cierre -->
                                 <v-col cols="3">
-                                    <v-btn @click="addAll" :loading="saving" :disabled="disabledForm"
+                                    <v-btn @click="addClose"  :disabled="disabledForm"
                                         color="primary"><v-col><v-row>Cierre</v-row></v-col></v-btn>
                                 </v-col>
                             </v-row>
@@ -172,7 +184,9 @@
                                 :disabled="disable.PrecioDistribucion" :error-messages="form.errors.get('PrecioDistribucion')">
                             </v-text-field>
                         </v-col>
-                        <v-btn @click="addAll" :loading="saving" :disabled="loadingForm"
+                        <!-- <v-btn @click="addAll" :loading="saving" :disabled="loadingForm"
+                            color="primary"><v-col><v-row>Agregar</v-row></v-col></v-btn> -->
+                            <v-btn @click="addAll" 
                             color="primary"><v-col><v-row>Agregar</v-row></v-col></v-btn>
                     </v-row>
                 </v-col>
@@ -207,9 +221,10 @@ export default {
         disabledForm: true,
         title: "FORMULARIO INVENTARIO",
         dialog: false,
+        saving: false,
         action: "create",
         apiUrl: "/farmacia/inventario",
-        IdTipoDocumentoNINGUNO: 22,
+
         meta: [],
         detalleProductos: [],
         metaLoaded: false,
@@ -217,53 +232,26 @@ export default {
             idInventario: null,
             idUsuario:738,
             numeroInventario:null,
-           // MovTipo: null,
-            FechaCreacion: Moment().format('YYYY-MM-DD'),
-            Estado: null,
+            FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
+            FechaCierre:null,
+            FechaModificacion:null,
             idAlmacen:null,
             idEstadoInventario:1,
-            IdAlmacenOrigen: null,
+            idTipoInventario:null,
+            idFarmNIFDefault:null,
+
             IdAlmacenDestino: null,
-            //
-            RegistroSanitario: null,
-           // Lote: null,
-            FechaVencimiento: null,
-            IdTipoSalidaBienInsumo: null,
-            //Cantidad: null,
-            PrecioDistribucion: null,
+            TipoSalidaBienInsumo: null,
+           // RegistroSanitario: null,
 
-            //idTipoInventario:null,
-
-
-            //
+           // FechaVencimiento: null,
+          IdTipoSalidaBienInsumo: null,
+  
+            //PrecioDistribucion: null,
             IdTipoConcepto: null,
-            DocumentoIdTipo: null,
-            DocumentoOrigenId: null,
-            IdTipoCompra: null,
-            Observaciones: null,
-            //
-            DocumentoNumero: null,
-            DocumentoOrigenNumero: null,
-            IdTipoProceso: null,
-            FechaRecepcion: Moment().format('YYYY-MM-DD'),
-            FechaDocOrigen: null,
-            NumeroProceso: null,
-            //RUC
-            IdComprobantePago: null,
-            IdProveedor: null,
-            RUC: null,
-            Proveedor: null,
-            Foraneo: false,
-            Serie: null,
-            Correlativo: null,
-            RazonSocial: null,
-            IdCuenta: null,
-            CuentaInfo: null,
-            HC: null,
-            Paciente: null,
+            
             Detalles: [],
-            IdMotivoAnulacion: null,
-            // PRODUCTOS
+      
             TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
@@ -271,24 +259,9 @@ export default {
         }),
         detallePr: [],
         disable: new Form({
-            IdAlmacenOrigen: false,
             IdAlmacenDestino: false,
             idAlmacen: false,
             IdTipoConcepto: false,
-            DocumentoIdTipo: true,
-            DocumentoOrigenId: true,
-            DocumentoNumero: true,
-            FechaRecepcion: true,
-            DocumentoOrigenNumero: true,
-            FechaDocOrigen: true,
-            Observaciones: false,
-            IdTipoProceso: true,
-            IdTipoCompra: true,
-            NumeroProceso: true,
-            RUC: true,
-            Foraneo: true,
-            HC: true,
-            IdCuenta: true,
             Detalles: false,
             DetallesCant: false,
             DetallesHeaderAdd: false,
@@ -303,17 +276,10 @@ export default {
         }),
         respHeaders() {
             let headers = [
-                //{ text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: false },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
-             //   { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
-              //  { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
-              //  { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
-               // { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
-               // { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
-              //  { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
             // if (this.action !== 'create') {
@@ -412,7 +378,25 @@ export default {
                 IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
                 Cantidad: this.form.Cantidad,
                 PrecioDistribucion: this.form.PrecioDistribucion,
+                total: this.form.Cantidad * this.form.PrecioDistribucion
             })
+        },
+        async addClose() {
+            
+            try {
+                let fecha_cierre = this.form.FechaCierre;
+                let id_inventario = this.form.idInventario;
+                const params = { service: "getCierreInventario", fecha_cierre, id_inventario };
+                const { data } = await this.form.get("/common", { params });
+                console.log(data);
+                this.$toast('success', "Operación realizada con éxito");
+                this.closeForm();
+            }
+            catch (error) {
+                this.$toast2('error', error);
+                
+            }
+       
         },
         async openForm(action = 'create', data) {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
@@ -420,12 +404,45 @@ export default {
             this.form.idTipoInventario = this.idTipoInventario;
             this.action = action;
             this.dialog = true;
+            console.log(data);
             if (data) {
                 this.form.fillMatch(data);
+                //this.form.fill(itemTemp);
                 //await this.find(data.MovNumero);
                 await this.find(data.idInventario);
+
+                this.form.idAlmacen = data.idAlmacen;
+                this.form.IdTipoConcepto = data.idAlmacen;
+
+                if(data.idEstadoInventario != "Cerrado"){
+                    this.disabledForm = false;
+                }
+                
+            }else{
+                this.disabledForm = true;
+
             }
+            if(action!='create', data){
+                  try{                    
+                     // this.loading=true;
+                      const itemTemp=  JSON.parse(JSON.stringify(item));
+                       console.log(itemTemp);
+                      this.form.fillMatch(data);
+                     // this.form.idAlmacen = data.idFarmNIFDefault
+                    //   this.form.idTipoInventario = this.idTipoInventario;
+                  }catch(error){
+                      this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+                  }finally{
+                      this.loading=false
+                  }
+              }
+                
+        
+          
+
         },
+        
+        
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
             //sghVentaEstrategico
             if (IdTipoSalidaBienInsumo == 3) {
@@ -456,7 +473,8 @@ export default {
               //  Cantidad: item.Cantidad,
                 Total: 0,
             });
-            this.form.IdTipoSalidaBienInsumo = item.Descripcion
+            console.log('---->',item);
+            this.form.IdTipoSalidaBienInsumo = item.TipoSalida
             this.form.PrecioDistribucion = item.PrecioDistribucion
         },
         closeForm() {
@@ -466,6 +484,7 @@ export default {
             this.tab = 'tab-1';
         },
         async submit() {
+            this.saving = true;
             try {
                // if (!this.validateForm()) return;
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
@@ -473,15 +492,14 @@ export default {
                   if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);  
+                    console.log('holamundo'+data)
                 } 
-                // if (this.action === 'edit') {
-                //     let { data } = await this.form.get(this.apiUrl);
-                //     this.$emit("event:success", data);
-                    
-                // }
+ 
                 if (this.action === 'edit') {
-                    let { data } = await this.form.get(this.apiUrl);
+                    let { data } = await this.form.put(this.apiUrl + '/' + this.form.idInventario) ;
                     this.$emit("event:success", data);
+                    console.log('holaworld'+data)
+                     
                 }
                 if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.idInventario);
@@ -490,42 +508,16 @@ export default {
                 
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
+            
             }
             catch (error) {
                 this.$toast2('error', error);
             }
+            finally {
+            this.saving = false;
+      }
         },
-        // async onSubmit() {
-        //     try {
-        //         this.saving = true
-        //         this.form.clear()
-
-        //         const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-        //         const url = method=='POST'? `/farmacia/inventario`: `/farmacia/pacientes/${this.idInventario}`
-        //         const { data } = await this.form.submit(method, url)
-        //         // return
-        //         if( this.action== 'create'){
-        //             this.$toast('success', 'Paciente Registrado!')
-        //             this.$emit('submited', {action: this.action, item: data.data })
-        //         }else if( this.action== 'edit'){
-        //             this.$toast('success', 'Paciente Actualizado!')
-        //             this.$emit('submited', {action: this.action, item: data.data })
-        //         }else if( this.action== 'delete'){
-        //             this.$toast('info', 'Paciente Eliminado!')
-        //             this.$emit('submited', {action: this.action, item: this.form.data() })
-        //         }
-        //         this.close()
-        //     } catch (error) {
-        //         if(error.response && error.response.status == 422){
-        //             if(this.form.errors.has('autogenerado'))  this.$toast('error', this.form.errors.get('autogenerado'))
-        //         }else {
-        //             this.$toast('error', error.message)
-        //         }
-        //     } finally {
-        //         this.saving = false
-        //     }
-        // },
-        
+      
        
         async getResources() {
             if (this.metaLoaded) return;
@@ -709,9 +701,9 @@ export default {
         async changeConcepto() {
             this.clearByConcepto();
             //if (!this.form.IdTipoConcepto) return;
-            if (!this.form.idAlmacen) return;
-            //if (!this.concepto) return;
-           // let item = this.concepto;
+            if (!this.form.IdTipoConcepto) return;
+            if (!this.concepto) return;
+            let item = this.concepto;
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
