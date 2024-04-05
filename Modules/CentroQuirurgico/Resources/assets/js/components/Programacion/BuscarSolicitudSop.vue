@@ -16,12 +16,41 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
+                    <!-- IdTipoServicio -->
+                    <v-col cols="12" sm="4">
+                        <v-select dense outlined
+                            clearable
+                            :items="_tiposServicios"
+                            label="Tipo de servicio"
+                            v-model="form.IdTipoServicio"
+                            hide-details="auto"
+                            :error="form.errors.has('IdTipoServicio')"
+                            :error-message="form.errors.get('IdTipoServicio')"
+                            @change="() => {
+                                form.IdServicio = null
+                                getData()
+                            }"
+                        ></v-select>
+                    </v-col>
+                    <!-- IdServicio -->
+                    <v-col cols="12" sm="8">
+                        <v-autocomplete dense outlined
+                            clearable
+                            :items="_servicios"
+                            label="Servicio"
+                            v-model="form.IdServicio"
+                            hide-details="auto"
+                            :error="form.errors.has('IdServicio')"
+                            :error-message="form.errors.get('IdServicio')"
+                            @change="getData()"
+                        ></v-autocomplete>
+                    </v-col>
                     <!-- Fecha -->
                     <v-col cols="12" sm="6" md="3">
                         <v-text-field dense outlined
                             clearable
                             type="date"
-                            label="Fecha"
+                            label="Fecha Estimada Qx"
                             v-model="form.Fecha"
                             hide-details="auto"
                             :error="form.errors.has('Fecha')"
@@ -73,9 +102,15 @@
                     hide-default-footer
                     mobile-breakpoint="0"
                 >
+                    <template v-slot:[`item.FechaEstimadaQx`]="{ item }" >
+                        {{  $moment(item.FechaEstimadaQx).format('DD/MM/YYYY') }}
+                    </template>
                     <template v-slot:[`item.select`]="{ item }" >
-                        <v-btn icon @click="selectItem(item)" title="Seleccionar">
+                        <v-btn icon @click="selectItem(item)" title="Seleccionar" v-if="!item.IdProgramacion">
                             <v-icon>mdi-cursor-pointer</v-icon>
+                        </v-btn>
+                        <v-btn icon color="success" title="Programado" v-else @click="$toast('warning', 'La solicitud ya esta programada')">
+                            <v-icon>mdi-calendar-check</v-icon>
                         </v-btn>
                     </template>
                 </v-data-table>
@@ -102,6 +137,8 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
+
 export default {
     data() {
         return {
@@ -115,6 +152,8 @@ export default {
                 Fecha: null,
                 BuscarPor: null,
                 BuscarTexto: null,
+                IdTipoServicio: 1,
+                IdServicio: null,
             }),
 
             headers: [
@@ -125,6 +164,7 @@ export default {
                 { text: 'Paciente', value: 'Paciente.ApellidosNombres' },
                 { text: 'Servicio Origen', value: 'ServicioOrigen' },
                 { text: 'Cirujano', value: 'Cirujano' },
+                { text: 'F.Estimada', value: 'FechaEstimadaQx' },
             ],
 
             items: [],
@@ -141,9 +181,27 @@ export default {
         }
     },
 
-    methods: {
-       
+    computed: {
+        ...mapState({
+            tiposServicios: state => state.repo.maestras.tiposServicios,
+            servicios: state => state.repo.maestras.servicios,
+        }),
 
+        _tiposServicios() {
+            return this.tiposServicios.filter(x => [1,2,3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            const items = this.servicios.filter(x => [1,2,3].includes(x.IdTipoServicio))
+            if(this.form.IdTipoServicio == null){
+                return items
+            }else {
+                return items.filter(x => x.IdTipoServicio == this.form.IdTipoServicio)
+            }
+        },
+    },
+
+    methods: {
         selectItem(data) {
             this.$emit('select', data)
             this.close()
@@ -154,14 +212,17 @@ export default {
 
             this.form.Fecha = data?.Fecha? data.Fecha: this.$moment().format('YYYY-MM-DD')
 
-            this.form.Fecha = this.$moment(this.form.Fecha).add(1 , 'days').format('YYYY-MM-DD')
+            // if(data?.NumeroHistoria) {
+            //     this.form.BuscarPor = 'NumeroHistoria'
+            //     this.form.BuscarTexto = data.NumeroHistoria
+            // }
 
-            if(data?.NumeroHistoria) {
-                this.form.BuscarPor = 'NumeroHistoria'
-                this.form.BuscarTexto = data.NumeroHistoria
-            }
+            // if(data.NumeroHistoria){
+            //     this.getData()
+            // }
 
-            if(data.NumeroHistoria){
+
+            if(data?.Fecha){
                 this.getData()
             }
         },
