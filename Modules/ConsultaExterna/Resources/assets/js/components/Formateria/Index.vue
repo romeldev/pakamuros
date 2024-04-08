@@ -373,11 +373,11 @@ export default {
             try {
                 this.printing = true
                 this.printResults = []
-                // const resp = await this.sendToPrintMany(this.form.data())
-                // let body = await resp.json()
-                // this.printResults = body
-                const {data} = await this.form.post('/soporte/printers/print')
-                this.printResults = data.data
+                const resp = await this.sendToPrintMany(this.form.data())
+                let body = await resp.json()
+                this.printResults = body
+                // const {data} = await this.form.post('/soporte/printers/print')
+                // this.printResults = data.data
 
             } catch (error) {
                 console.error(error.message)

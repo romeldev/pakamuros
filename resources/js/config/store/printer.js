@@ -115,7 +115,6 @@ export default {
             }
 
             let userAgent = store.getters.GET_USER_ID + '|' + store.getters.GET_USER_FULLNAME
-            console.log(userAgent)
             const options = {
                 // credentials: "omit",
                 // mode: 'no-cors', // No-CORS mode
@@ -123,7 +122,7 @@ export default {
                 headers: {
                     'Content-Type': 'application/json', // Tipo de contenido que se envía en el cuerpo de la petición
                     'Access-Control-Allow-Origin': '*',
-                    'X-User-agent' : userAgent
+                    'X-User-agent': userAgent
                 },
                 referrerPolicy: 'no-referrer', // No enviar el Referer
                 body: JSON.stringify({ files }) // Convertir los datos a formato JSON antes de enviarlos
@@ -142,7 +141,35 @@ export default {
         },
 
         sendToPrintOne({ commit, state }, data) {
+            let userAgent = store.getters.GET_USER_ID + '|' + store.getters.GET_USER_FULLNAME
+            let body = {
+                url: new URL(data.Url, window.location.origin).href,
+                printer_name: data.PrintName,
+                print_settings: ['check-printer', 'scale=shrink']
+            }
+            const options = {
+                // credentials: "omit",
+                // mode: 'no-cors', // No-CORS mode
+                method: 'POST', // Método de la petición
+                headers: {
+                    'Content-Type': 'application/json', // Tipo de contenido que se envía en el cuerpo de la petición
+                    'Access-Control-Allow-Origin': '*',
+                    'X-User-agent': userAgent
+                },
+                referrerPolicy: 'no-referrer', // No enviar el Referer
+                body: JSON.stringify(body) // Convertir los datos a formato JSON antes de enviarlos
+            };
 
+            let url = new URL('/api/print', state.printerServerURL);
+
+            return new Promise((resolve, reject) => {
+                fetch(url.href, options)
+                    .then((resp) => {
+                        resolve(resp)
+                    }, error => {
+                        reject(error)
+                    })
+            })
         }
     },
 }
