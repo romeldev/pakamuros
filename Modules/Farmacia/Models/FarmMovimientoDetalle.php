@@ -132,7 +132,8 @@ class FarmMovimientoDetalle extends ModelSIGH
             $fechaVencimiento->format('d-m-Y'),
             $data['Cantidad'],
             $data['Precio'],
-            $data['IdTipoSalidaBienInsumo']
+            $data['IdTipoSalidaBienInsumo'],
+            $farmMovDet->RegistroSanitario
         );
         Saldo::actualizaSaldosMensual(
             'E',

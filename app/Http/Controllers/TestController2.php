@@ -1,0 +1,178 @@
+<?php
+namespace App\Http\Controllers;
+
+use App\Models\Ups;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\VEmpleado;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
+use Maatwebsite\Excel\Facades\Excel;
+use setasign\Fpdi\Tcpdf\Fpdi;
+use Intervention\Image\Facades\Image;
+
+class TestController2 extends Controller
+{
+    public function index(Request $request)
+    {
+        
+
+    }
+    
+    public function reducirImagen(Request $request)
+    {
+        $rutaImagenOriginal = 'C:\\Users\\romel\\Desktop\\HRDC PNG.png';
+        $rutaImagenReducida = 'C:\\Users\\romel\\Desktop\\HRDC PNG (reducida).png';
+
+        // Abrir la imagen con Intervention Image
+        $imagen = Image::make($rutaImagenOriginal);
+
+        // Redimensionar la imagen a la mitad de su tamaño original
+        // $imagen->resize($imagen->width() / 2, $imagen->height() / 2);
+
+        // Redimensionar la imagen manteniendo la relación de aspecto
+        $imagen->resize(150, null, function ($constraint) {
+            $constraint->aspectRatio();
+        });
+
+        // Guardar la imagen reducida
+        $imagen->save($rutaImagenReducida, 100, null);
+
+        dd('Imagen reducida guardada como: ' . $rutaImagenReducida);
+
+    }
+
+    public function copiarWindows()
+    {
+        // Configuración de la conexión Samba
+        $smbServer = "//172.16.100.69"; // Cambia esto por la dirección IP o nombre del servidor Samba
+        $smbShare = "shared"; // Cambia esto por el nombre del recurso compartido en el servidor Samba
+        $username = "userarfsis"; // Cambia esto por tu nombre de usuario de Samba
+        $password = "123456"; // Cambia esto por tu contraseña de Samba
+
+        // Ruta del archivo que deseas transferir
+        $localFilePath = "C:/Users/romel/OneDrive/Documentos/DIAGRAMA.pdf"; // Cambia esto por la ruta local del archivo que deseas transferir
+        $remoteFilePath = "{$smbServer}/{$smbShare}/tmp/DIAGRAMA.pdf"; // Cambia esto por la ruta remota donde deseas guardar el archivo en el servidor Samba
+
+        // Montar la ruta remota como una unidad de red
+        exec("net use {$smbServer} {$password} /user:{$username}");
+
+        // Copiar el archivo al recurso compartido
+        if (copy($localFilePath, $remoteFilePath)) {
+            echo "Archivo transferido con éxito.";
+        } else {
+            echo "Error al transferir el archivo.";
+        }
+
+        exec("net use {$smbServer} /delete");
+    }
+
+    public function copiarUbuntu()
+    {
+        // Configuración de la conexión Samba
+        $smbServer = "172.16.100.69"; // Cambia esto por la dirección IP o nombre del servidor Samba
+        $smbShare = "shared"; // Cambia esto por el nombre del recurso compartido en el servidor Samba
+        $username = "userarfsis"; // Cambia esto por tu nombre de usuario de Samba
+        $password = "123456"; // Cambia esto por tu contraseña de Samba
+
+        // Ruta del archivo que deseas transferir
+        $localFilePath = "C:/Users/romel/OneDrive/Documentos/DIAGRAMA.pdf"; // Cambia esto por la ruta local del archivo que deseas transferir
+        $remoteFilePath = "DIAGRAMA.pdf"; // Cambia esto por la ruta remota donde deseas guardar el archivo en el servidor Samba
+
+        // Comando para copiar el archivo a través de Samba
+        $command = "smbclient //$smbServer/$smbShare $password -U $username -c 'put \"$localFilePath\" \"$remoteFilePath\"'";
+
+
+        // Ejecutar el comando y obtener la salida
+        $output = shell_exec($command);
+
+
+        // Verificar si la transferencia fue exitosa
+        if ($output === null) {
+            echo "Archivo transferido con éxito.";
+        } else {
+            echo "Error al transferir el archivo: $output";
+        }
+
+    }
+
+    public function migrarUps()
+    {
+        $path = "C:\\Users\\romel\\Downloads\\UPS - Unidad Productora de Servicios-SETIIPRESS_04_08_2021.xlsx";
+        $data = Excel::toCollection(null, $path)[0]->toArray();
+        unset($data[0]);
+        $data = array_values($data);
+
+
+        foreach ($data as $key => $value) {
+
+            // Limipar texto original
+            $descripcion = trim($value[1]);
+            if (substr($descripcion, -1) == '-') {
+                $descripcion = trim(substr($descripcion, 0, -1));
+            }
+            $descripcion = preg_replace('/\s+/', ' ', $descripcion);
+
+            $descripcionParts = explode('-', $descripcion);
+
+            $codigo = $value[0];
+
+            // dd($descripcionParts);
+
+            $nivel = count($descripcionParts);
+
+            if($nivel == 1){
+                $padre = null;
+                $nombre = trim($descripcionParts[0]);
+            }
+
+            if($nivel == 2){
+                $padre = substr($codigo, 0, 2).'0000';
+                $nombre = trim($descripcionParts[1]);
+            }
+
+            if($nivel == 3){
+                $padre = substr($codigo, 0, 4).'00';
+                $nombre = trim($descripcionParts[2]);
+            }
+
+            if($nivel == 4){
+                $padre = substr($codigo, 0, 5).'0';
+                $nombre = trim($descripcionParts[3]);
+            }
+
+            Ups::updateOrCreate(
+                [ 'Codigo' => $codigo ],
+                [
+                    'Descripcion' => $descripcion,
+                    'Nombre' => $nombre,
+                    'Nivel' => count($descripcionParts),
+                    'Padre' => $padre,
+                ]
+            );
+        }
+    }
+
+
+    public function homologarCondicionPaciente2()
+    {
+        // memory limit 1g
+        ini_set('memory_limit', '-1');
+
+        $atenciones = Atencion::whereNotNull('FechaEgreso')->get();
+
+        foreach ($atenciones as $key => $atencion) {
+            $IdPaciente = $atencion->IdPaciente;
+            $FechaHora = $atencion->FechaIngreso->format('Y-m-d').' '.$atencion->HoraIngreso;
+            $IdAtencion = $atencion->IdAtencion;
+            $IdServicio = $atencion->IdServicioIngreso;
+
+            $condEstab = Paciente::calCondEstab($IdPaciente, $FechaHora, $IdAtencion);
+            $condServ = Paciente::calCondServ($IdPaciente, $FechaHora, $IdAtencion, $IdServicio);
+            $atencion->CondEstab = $condEstab;
+            $atencion->CondServ = $condServ;
+            $atencion->save();
+        }
+        dd('Atenciones homologadas', $data->count());
+    }
+}

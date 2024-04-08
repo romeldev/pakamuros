@@ -46,7 +46,8 @@ class MovSalida extends FarmMovimiento
                 $farmMovDet->Lote             = $saldo->Lote;
                 $farmMovDet->FechaVencimiento = $fechaVenc;
                 $farmMovDet->IdTipoSalidaBienInsumo = $saldo->IdTipoSalidaBienInsumo;
-                $farmMovDet->RegistroSanitario = $detalle['RegistroSanitario'];
+                // $farmMovDet->RegistroSanitario = $detalle['RegistroSanitario'];
+                $farmMovDet->RegistroSanitario = $saldo->RegistroSanitario;
                 $farmMovDet->Item            = $itemNumber;
                 $itemNumber++;
                 if ($saldo->Cantidad >= $detalle['Cantidad']) {
@@ -60,7 +61,8 @@ class MovSalida extends FarmMovimiento
                         $fechaVenc,
                         $detalle['Cantidad'],
                         $detalle['Precio'],
-                        $saldo->IdTipoSalidaBienInsumo
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $saldo->RegistroSanitario
                     );
                     Saldo::actualizaSaldosMensual(
                         'S',
@@ -75,7 +77,7 @@ class MovSalida extends FarmMovimiento
                     );
 
                     $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
-                    $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->Total            = (int)$detalle['Cantidad'] * $detalle['Precio'];
                     $farmMovDet->save();
                     break;
                 } else {
@@ -92,7 +94,8 @@ class MovSalida extends FarmMovimiento
                         $fechaVenc,
                         $cantidadActual,
                         $detalle['Precio'],
-                        $saldo->IdTipoSalidaBienInsumo
+                        $saldo->IdTipoSalidaBienInsumo,
+                        $saldo->RegistroSanitario
                     );
                     Saldo::actualizaSaldosMensual(
                         'S',
@@ -129,7 +132,8 @@ class MovSalida extends FarmMovimiento
                 $fechaVenc,
                 $detalle['Cantidad'],
                 $detalle['Precio'],
-                $detalle['IdTipoSalidaBienInsumo']
+                $detalle['IdTipoSalidaBienInsumo'],
+                $detalle['RegistroSanitario']
             );
             Saldo::actualizaSaldosMensual(
                 'E',
@@ -159,7 +163,8 @@ class MovSalida extends FarmMovimiento
                 $fechaVenc,
                 $detalle->Cantidad,
                 $detalle->Precio,
-                $detalle->IdTipoSalidaBienInsumo
+                $detalle->IdTipoSalidaBienInsumo,
+                $detalle->RegistroSanitario
             );
             Saldo::actualizaSaldosMensual(
                 'E',

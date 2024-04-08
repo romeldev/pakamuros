@@ -256,8 +256,8 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
-            prescriptores: state => state.repo.maestras.medicos || [],
-            // medicos: state => state.repo.maestras.medicos,
+            // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
+            prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
             fuentesFinanciamiento: state => state.repo.maestras.fuentesFinanciamiento || [],
         }),
@@ -317,7 +317,7 @@ export default {
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
             if (this.isCreate) {
-                items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
+                return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
         }

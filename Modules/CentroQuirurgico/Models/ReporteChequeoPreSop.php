@@ -1,0 +1,40 @@
+<?php
+
+namespace Modules\CentroQuirurgico\Models;
+
+use Carbon\Carbon;
+
+class ReporteChequeoPreSop extends Reporte
+{
+    public function saveData($request)
+    {
+        if(!$this->IdReporte){
+            $this->FechaCreacion = now()->format('Y');
+            $this->IdUsuario = auth()->id();
+        }
+
+        $this->IdProgramacion = $request->IdProgramacion;
+        $this->Tipo = 'chequeo-pre-sop';
+        $this->Contenido = [
+            'FechaRegistro' => $request->FechaRegistro,
+            'DiagnosticosPreSop' => $request->DiagnosticosPreSop,
+            'CirugiasPropuestas' => $request->CirugiasPropuestas,
+            'Paciente' => $request->Paciente,
+            'Items' => $request->Items,
+        ];
+        $this->save();
+        // dd('save', $this->toArray());
+        return $this;
+    }
+
+    public function deleteData()
+    {
+        $this->delete();
+        return;
+    }
+
+    public function generatePdf()
+    {
+
+    }
+}

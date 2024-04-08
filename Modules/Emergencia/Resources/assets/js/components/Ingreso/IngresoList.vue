@@ -127,8 +127,8 @@
                     </v-chip>
                 </template>
 
-                <template v-slot:[`item.FechaCreacion`]="{ item }" >
-                    {{ item.FechaCreacion | moment('DD/MM/YYYY H:mm')}}
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro | moment('DD/MM/YYYY H:mm')}}
                 </template>
 
                 <template v-slot:[`item.IdTriaje`]="{ item }" >
@@ -262,7 +262,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdIngreso' },
-                { text: 'Fecha', value: 'FechaCreacion' },
+                { text: 'Fecha', value: 'FechaRegistro' },
                 { text: 'Servicio Triaje', value: 'ServicioTriaje' },
                 { text: 'Servicio Atención', value: 'TriajeServicio' },
                 { text: 'N° Documento', value: 'NroDocumento' },

@@ -207,27 +207,28 @@ class Venta extends ModelSIGH
         // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
 
         $tipoFinanciamiento = TipoFinanciamiento::find($request->IdTipoFinanciamiento);
-        $params = $request->Parametros;
+        $params = $request['Parametros'];
         $param220 = $params->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
-        $detalles = $request->Detalles;
+        $detalles = $request['Detalles'];
 
         /*graba tabla correlativos farmTipoDocumentos*/
-        $request->MovNumero = TipoDocumento::devuelveYActualizaCorrelativo(2);
+        $request['MovNumero'] = TipoDocumento::devuelveYActualizaCorrelativo(2);
+        $request['MovTipo'] = 'S';
 
         /*graba tabla correlativos CajaNroDocumento (Devuelve Ticket=serie+correlativo)*/
         $IdCaja = $params->where('IdParametro', 225)->first()->ValorTexto;
         $IdTipoComprobante = $params->where('IdParametro', 226)->first()->ValorTexto;
         $documentoLocked = Documento::WhereCaja($IdCaja)->WhereTipo($IdTipoComprobante)->lockForUpdate()->first();
         $documentoLocked->incrementarNroDocumento();
-        $request->DocumentoNumero = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
+        $request['DocumentoNumero'] = $documentoLocked->NroSerie . '-' . $documentoLocked->NroDocumentoFmt;
 
         /*graba tabla Movimientos*/
-        $request->MovTipo = 'S';
-        $request->DocumentoIdTipo = $params->where('IdParametro', 227)->first()->ValorTexto;
-        $request->IdTipoConcepto = $tipoFinanciamiento->idTipoConcepto;
-        $request->IdAlmacenOrigen = $request->IdAlmacen;
-        $request->IdAlmacenDestino = 0;
-        $request->Total = collect($detalles)->sum('Total');
+        $request['MovTipo'] = 'S';
+        $request['DocumentoIdTipo'] = $params->where('IdParametro', 227)->first()->ValorTexto;
+        $request['IdTipoConcepto'] = $tipoFinanciamiento->idTipoConcepto;
+        $request['IdAlmacenOrigen'] = $request['IdAlmacen'];
+        $request['IdAlmacenDestino'] = 0;
+        $request['Total'] = collect($detalles)->sum('Total');
         $farmMov = new MovSalida();
         $farmMov->saveData($request);
 
@@ -238,48 +239,48 @@ class Venta extends ModelSIGH
         /**graba tabla farmMovimientosDetalle,farmSaldo,farmSaldoDetalle */
         $farmMov->storeMSDetalles($detalles, $param220);
 
-        $request->GeneraPago = $tipoFinanciamiento->GeneraReciboPago;
-        $request->EsPlanAtencion = false;
+        $request['GeneraPago'] = $tipoFinanciamiento->GeneraReciboPago;
+        $request['EsPlanAtencion'] = false;
         if ($tipoFinanciamiento->esFuenteFinanciamiento) {
-            $request->EsPlanAtencion = true;
+            $request['EsPlanAtencion'] = true;
         } else {
             //Servicio Social genera datos en tablas de FACTURACION
             if ($tipoFinanciamiento->IdTipoFinanciamiento == 9) {
-                $request->EsPlanAtencion = true;
-                $request->GeneraPago = false;
+                $request['EsPlanAtencion'] = true;
+                $request['GeneraPago'] = false;
             }
         }
 
-        if ($request->GeneraPago) {
+        if ($request['GeneraPago']) {
             $ordenBien = new FactOrdenBien();
-            $request->IdEstadoFacturacion  = 1; //registrado
-            $request->IdPreventa = 0;
-            $request->IdPuntoCarga  = 5; //Farmacia
+            $request['IdEstadoFacturacion']  = 1; //registrado
+            $request['IdPreventa'] = 0;
+            $request['IdPuntoCarga']  = 5; //Farmacia
             $ordenBien->saveOrden($request);
         }
 
         /*graba tabla farmMovimientosVentasDetalle, FacturacionBienesFinanciamientos */
         $farmMovVta->storeVentaDetalles($detalles);
 
-        if (!$request->GeneraPago && $request->EsPlanAtencion) {
+        if (!$request['GeneraPago'] && $request['EsPlanAtencion']) {
             $farmMovVta->storeFactBienesFinanciamientos($detalles);
         }
 
         /*graba tabla FacturacionBienesPagos ,solo si idtipofinanciamiento=5 (cred.hospit) */
-        if ($request->GeneraPago && $request->EsPlanAtencion) {
+        if ($request['GeneraPago'] && $request['EsPlanAtencion']) {
             $ordenBien->storeVentaDetalles($detalles);
         }
 
         /** Receta automatica debb-03/04/2012 */
-        if ($request->IdReceta > 0) {
-            $receta = RecetaFarm::find($request->IdReceta);
+        if ($request['IdReceta'] > 0) {
+            $receta = RecetaFarm::find($request['IdReceta']);
             $receta->idEstado = 2; //Atendido
             $receta->save();
             auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
-            $receta->saveDespacho($detalles, $request->DocumentoNumero);
+            $receta->saveDespacho($detalles, $request['DocumentoNumero']);
         }
 
-        if ($request->IdCuenta > 0) {
+        if ($request['IdCuenta'] > 0) {
             /*HGJ-PENDIENTE POR IMPLEMENTAR
             FacturacionCuentasAtencionPtosActualizar
             FuaActualizaDespachosEnFarmacia

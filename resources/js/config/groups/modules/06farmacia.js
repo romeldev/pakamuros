@@ -1,6 +1,6 @@
 export default {
     icon: "img-farmacia",
-    clave: "SG",
+    clave: "FA",
     title: "Farmacia",
     items: [
         {
@@ -9,6 +9,7 @@ export default {
             to: { name: "farmacia.almacen.nota.ingreso" },
             clave: "NI",
         },
+    
         {
             icon: "mdi-auto-upload",
             title: "Nota Salida Almacén",
@@ -20,6 +21,12 @@ export default {
             title: "Ventas",
             to: { name: "farmacia.ventas" },
             clave: "Ventas",
+        },
+        {
+            icon: "img-informe-medico",
+            title: "Intervenciones Sanitarias",
+            to: { name: "farmacia.intervencion_sanitaria" },
+            clave: "IntervencionS",
         },
         {
             icon: "mdi-clipboard-arrow-down-outline",
@@ -35,9 +42,10 @@ export default {
         },
         {
             icon: "mdi-clipboard-arrow-up-outline",
-            title: "Inventarios",
-            to: { name: "inventario.nota.salida" },
-            clave: "NSF",
+            title: "Inventario",
+            to: { name: "farmacia.inventario" },
+            clave: "NI",
         },
+      
     ],
 };

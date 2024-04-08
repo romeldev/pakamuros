@@ -438,6 +438,33 @@ function logoHospital($type = 'value')
     }
 }
 
+function logoRegion($type = 'value')
+{
+    $value = Modules\Common\Models\Parametro::findKey('IMAGEN.REGION');
+
+    if ($type == 'value') {
+        return $value;
+    }
+
+    if (Storage::disk('public')->exists($value) == false) {
+        return null;
+    }
+
+    if ($type == 'path') {
+        return Storage::disk('public')->path($value);
+    }
+
+    if ($type == 'url') {
+        return Storage::disk('public')->url($value);
+    }
+
+    if ($type == 'base64') {
+        $ext = explode('.', $value)[1];
+        $content64 = base64_encode(Storage::disk('public')->get($value));
+        return "data:image/{$ext};base64,{$content64}";
+    }
+}
+
 
 function urlIp($value)
 {
@@ -515,4 +542,11 @@ function truncateText($text, $length = 100)
         return substr($text, 0, $length) . '...';
     }
     return $text;
+}
+
+if (!function_exists('capitalize')) {
+    function capitalize($text)
+    {
+        return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
+    }
 }
