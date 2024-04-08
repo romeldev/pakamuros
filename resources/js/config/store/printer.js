@@ -141,10 +141,12 @@ export default {
         },
 
         sendToPrintOne({ commit, state }, data) {
+            // console.log(state.printers)
+            let printer = state.printers.find(x => x.Nombre == data.PrintName);
             let userAgent = store.getters.GET_USER_ID + '|' + store.getters.GET_USER_FULLNAME
             let body = {
                 url: new URL(data.Url, window.location.origin).href,
-                printer_name: data.PrintName,
+                printer_name: printer.Conexion,
                 print_settings: ['check-printer', 'scale=shrink']
             }
             const options = {
