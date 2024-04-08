@@ -106,10 +106,10 @@ export default {
 
             try {
                 this.loading = true
-                const { data } = await this.form.post('/api/printserver/print')
-                // const resp = await this.sendToPrintOne(this.form.data())
-                // let data = await resp.json()
-                // data.printed = data.success
+                // const { data } = await this.form.post('/api/printserver/print')
+                const resp = await this.sendToPrintOne(this.form.data())
+                let data = await resp.json()
+                data.printed = data.success
                 if (data.printed) {
                     this.$toast('success', 'Ficha impresa!')
                     this.close()

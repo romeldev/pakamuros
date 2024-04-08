@@ -142,7 +142,7 @@ export default {
 
         sendToPrintOne({ commit, state }, data) {
             let printer = state.printers.find(x => x.Nombre == data.PrintName);
-            console.log(state.printers, data.PrintName, printer)
+            // console.log(state.printers, data.PrintName, printer)
             let userAgent = store.getters.GET_USER_ID + '|' + store.getters.GET_USER_FULLNAME
             let body = {
                 url: new URL(data.Url, window.location.origin).href,
