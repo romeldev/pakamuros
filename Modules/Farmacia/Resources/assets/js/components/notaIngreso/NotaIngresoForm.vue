@@ -145,7 +145,7 @@
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
                                             {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-        'mdi-checkbox-blank-outline' }}
+                          'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -423,7 +423,7 @@ export default {
             return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
-            ).map(x => ({ ...x, disabled: [4, 19].includes(x.value) }));
+            ).map(x => ({ ...x, disabled: this.disableDistriInvent ? [4, 19].includes(x.value) : false }));
         },
         concepto() {
             if (!this.form.IdTipoConcepto) return null;
@@ -450,6 +450,9 @@ export default {
         },
         isCentroSalud() {
             return this.meta['config']?.[282] === 'S';
+        },
+        disableDistriInvent(){
+            return this.meta['config']?.['CAN_DISTRI_INVEN'] === '0';
         },
         disableDetails() {
             return this.disable.Detalles || this.readonly;

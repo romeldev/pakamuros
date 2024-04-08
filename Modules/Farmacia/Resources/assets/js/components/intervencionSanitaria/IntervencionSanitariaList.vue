@@ -59,7 +59,11 @@
                         @click="$emit('click:crud', $event, item)" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="ticket(item)">
+                                @click="formato(item)">
+                                <v-icon>mdi-invoice-text-outline </v-icon>
+                            </v-btn>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -95,6 +99,7 @@ export default {
             { text: 'Tipo', value: 'MovTipo' },
             { text: 'Origen', value: 'AlmacenOrigen' },
             { text: 'Destino', value: 'AlmacenDestino' },
+            { text: 'Paciente', value: 'Paciente' },
             { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
             { text: 'N° Documento', value: 'DocumentoNumero' },
             { text: 'Estado', value: 'Estado' },
@@ -137,8 +142,8 @@ export default {
                 this.form.busy = false;
             }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
         },
     },

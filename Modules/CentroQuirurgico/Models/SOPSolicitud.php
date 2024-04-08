@@ -77,6 +77,11 @@ class SOPSolicitud extends Model
     //     return sprintf("%02d:%02d", $hours, $minutes);
     // }
 
+    public function programacion()
+    {
+        return $this->hasOne(Programacion::class, 'IdSolicitudSop', 'id')->withDefault();
+    }
+
     public function getEdadTextAttribute()
     {
         return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;

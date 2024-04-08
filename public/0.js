@@ -2252,11 +2252,11 @@ __webpack_require__.r(__webpack_exports__);
     clave: "NSF"
   }, {
     icon: "mdi-clipboard-arrow-up-outline",
-    title: "Inventarios",
+    title: "Inventario",
     to: {
-      name: "inventario.nota.salida"
+      name: "farmacia.inventario"
     },
-    clave: "NSF"
+    clave: "NI"
   }]
 });
 

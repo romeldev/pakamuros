@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Common\Http\Requests;
+namespace Modules\Farmacia\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -19,32 +19,64 @@ class InventarioRequest extends FormRequest
      *  Reglas de validación que se aplicaran al request
      * @return array
      */
-    public function rules()
-    {
-        $id = ($model = $this->route('inventario'))? $model->idInventario: 'NULL';
+    // public function rules()
+    // {
+    //     $id = ($model = $this->route('inventario'))? $model->idInventario: 'NULL';
 
-        $rules = [
-            'Codigo' => "required|max:6|unique:sigh.Establecimientos,Codigo,$id,IdEstablecimiento", 
-            'Nombre' => "required|unique:sigh.Establecimientos,Nombre,$id,IdEstablecimiento", 
+    //     $rules = [
+    //         'numeroInventario' => "|max:6|unique:sigh.farmInventario,numeroInventario,$id,idInventario", 
+    //        // 'Nombre' => "required|unique:sigh.Establecimientos,Nombre,$id,IdEstablecimiento", 
 
-           'idInventario' => 'nullable|integer',
-           'idAlmacen' => 'nullable|integer',
-           'numeroInventario'=> 'nullable|string',
-            'FechaCierre' => 'nullable|datetime',
+    //       // 'idInventario' => 'nullable|integer',
+    //        'idAlmacen' => 'nullable|integer',
+    //       // 'numeroInventario'=> 'nullable|string',
+    //         'FechaCierre' => 'nullable|datetime',
             
-            'FechaCreacion' => 'nullable|datetime',
-            'FechaModificacion' => 'nullable|datetime',
+    //         'FechaCreacion' => 'nullable|datetime',
+    //         'FechaModificacion' => 'nullable|datetime',
             
-            'idEstadoInventario' => 'nullable|integer',
-            'idUsuario' => 'nullable|integer',
-            'idTipoInventario' => 'nullable|integer',
+    //         'idEstadoInventario' => 'nullable|integer',
+    //         'idUsuario' => 'nullable|integer',
+    //         'idTipoInventario' => 'nullable|integer',
             
-        ];
+    //     ];
 
       
 
-        return $rules;
+    //     return $rules;
        
         
+    // }
+    public function rules()
+    {
+        return [
+            //
+            'idInventario' => 'nullable|integer',
+            'idAlmacen' => 'nullable|integer',
+            'numeroInventario'=> 'nullable|string',
+            'FechaCierre' => 'nullable|datetime',
+            'FechaCreacion' => 'nullable',
+            'FechaModificacion' => 'nullable|datetime',
+            'idEstadoInventario' => 'nullable|integer',
+            'idUsuario' => 'nullable|integer',
+            'idTipoInventario' => 'nullable|integer',
+            //
+            
+           // 'IdAlmacenOrigen' => "required|numeric",
+           // 'IdAlmacenDestino' => "required|numeric",
+            //
+          //  'IdTipoConcepto' => "required|numeric",
+
+            // PRODUCTOS
+             'TipoPrecioNiN' => "nullable",
+             'EsUnaDonacionOestrategico' => "nullable",
+          //  "Detalles" => "required|array|gt:0",
+            // "Detalles.*.IdProducto" => "required|numeric",
+            // "Detalles.*.Cantidad" => "required|numeric|gt:0",
+            // "Detalles.*.Precio" => "required|numeric|gt:0",
+            // 'Detalles.*.Total'  => 'required|numeric|gt:0',
+        ];
     }
+    
+
 }

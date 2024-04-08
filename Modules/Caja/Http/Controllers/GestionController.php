@@ -44,22 +44,25 @@ class GestionController extends Controller
 
     public function getData($request)
     {
-        $periodo = perdiodohelper($request->all())->getPeriod('Y-m-d H:i:s');
-        $date_ini = $periodo->start;
-        $date_end = $periodo->end;
         $ruc = $request->RUC;
-
         $query = CajaComprobantePago::with([
-            'caja', 'turno', 'cajero', 'formaPago',
-            'paciente', 'estadoComprobante', 'tipoOrden', 'farmacia'
+            'caja',
+            'turno',
+            'cajero',
+            'formaPago',
+            'paciente',
+            'estadoComprobante',
+            'tipoOrden',
+            'farmacia'
         ])
-            ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
+            // ->whereRaw("FechaCobranza BETWEEN {ts'$date_ini'} AND {ts'$date_end'}")
             // ->whereDate('FechaCobranza', '>=', $date_ini)
             // ->whereDate('FechaCobranza', '<=', $date_end)
             ->orderBy('IdComprobantePago', 'desc');
 
-
         isset($request->caja_id) && $query->where('idCaja', $request->caja_id);
+        isset($request->fechaInicio) && $query->whereDate('FechaCobranza', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('FechaCobranza', '<=', $request->fechaFin);
         isset($request->serie) && $query->where('NroSerie', $request->serie);
         isset($request->hc) && $query->whereHas('paciente', function ($query) use ($request) {
             $query->where('NroHistoriaClinica', $request->hc);
@@ -68,7 +71,7 @@ class GestionController extends Controller
         isset($request->cajero_id) && $query->where('IdCajero', $request->cajero_id);
         isset($request->turno_id) && $query->where('idTurno', $request->turno_id);
         isset($request->estado_id) && $query->where('IdEstadoComprobante', $request->estado_id);
-        isset($request->razon) && $query->where('RazonSocial','like', '%'.$request->razon.'%');
+        isset($request->razon) && $query->where('RazonSocial', 'like', '%' . $request->razon . '%');
         isset($ruc) && $query->where('RUC', $ruc);
         return $query;
     }

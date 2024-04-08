@@ -5,12 +5,15 @@
                 {{ title }}
             </span>
 
-            <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn>
-            <v-btn class="ml-3" icon small @click="clearCuentaHosp()" v-if="form.Atencion.IdAtencion && !form.SolicitudSop.IdSolicitudSop">
-                <v-icon>mdi-delete-outline</v-icon>
-            </v-btn>
+            <div v-if="form.SolicitudSop.IdSolicitudSop">
+                <v-btn class="ml-3" icon small @click="openBuscarCuentaHosp()" v-if="!form.Atencion.IdAtencion">
+                    <v-icon>mdi-magnify</v-icon>
+                </v-btn>
+                <v-btn class="ml-3" icon small @click="clearCuentaHosp()" v-else>
+                    <v-icon>mdi-delete-outline</v-icon>
+                </v-btn>
+            </div>
+
         </v-card-subtitle>
         <v-card-text>
             <v-row no-gutters>
@@ -34,16 +37,16 @@
                 </v-col>
             </v-row>
         </v-card-text>
-        <BuscarCuentaHosp ref="BuscarCuentaHosp" @select="handleBuscarCuentaHosp" />
+        <BuscarCuenta ref="BuscarCuenta" @select="handleBuscarCuenta" />
     </v-card>
 </template>
 
 <script>
-import BuscarCuentaHosp from './BuscarCuentaHosp.vue'
+import BuscarCuenta from './BuscarCuenta.vue'
 
 export default {
     components: {
-        BuscarCuentaHosp
+        BuscarCuenta
     },
 
     props: {
@@ -60,18 +63,27 @@ export default {
 
     data() {
         return {
-            title: 'CUENTA - HOSPITALIZACIÓN',
+            title: 'CUENTA - PROGRAMACION',
         }
     },
 
     methods: {
         openBuscarCuentaHosp() {
             this.$nextTick(() => {
-                this.$refs.BuscarCuentaHosp.open({Fecha: this.form.FechaProg })
+                this.$refs.BuscarCuenta.open({
+                    Fecha: this.form.FechaProg,
+                    NumeroHistoria: this.form.SolicitudSop.NumeroHistoria,
+                })
             })
         },
 
-        handleBuscarCuentaHosp(data) {
+        handleBuscarCuenta(data) {
+
+            if(data.IdPaciente!==this.form.SolicitudSop.IdPaciente){
+                this.$toast('error', 'La cuenta seleccionada no pertenece al paciente de la solicitud.')
+                return
+            }
+
             this.form.Atencion.IdAtencion = data.IdAtencion
             this.form.Atencion.IdCuenta = data.IdCuenta
             this.form.Atencion.ApellidosNombres = data.ApellidosNombres

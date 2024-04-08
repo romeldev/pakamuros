@@ -1,57 +1,54 @@
 <?php
-namespace Modules\Common\Http\Controllers;
+namespace Modules\Farmacia\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-
-
+use Modules\Farmacia\Models\Almacen;
 
 use Modules\Farmacia\Models\Inventario;
 
-use Modules\Common\Models\Establecimiento;
-
-
+use Modules\Farmacia\Models\MovIngreso;
 
 use Illuminate\Contracts\Support\Renderable;
-
-
-use Modules\Common\Http\Requests\EstaRequest;
 use Modules\Farmacia\Http\Requests\InventarioRequest;
-
-use Modules\Common\Http\Resources\InventarioResource;
-use Modules\Programacion\Http\Resources\TurnoResource;
-use Modules\General\Http\Resources\DiagnosticoResource;
-use Modules\Common\Http\Requests\EstablecimientoRequest;
+use Modules\Farmacia\Http\Resources\InventarioResource;
 
 
 class InventarioController extends Controller
 {
+
+
+    // public function __construct()
+    // {
+    //     //lock saldos on store and destroy
+    //     $this->middleware('farm.request:inventario,api', ['only' => ['store', 'destroy']]);
+    // }
+
+
     // public function index(Request $request)
     // {
-    //     $query = $this->getData();
-    //     $records = $query->paginate($request->itemsPerPage);
-    //     return EstablecimientoResource::collection($records);
-    // }
-    public function index(Request $request)
-    {
-        $data = Inventario::query()
-           
-            ->when($request->numeroInventario, function($q, $value){
-                $q->where("numeroInventario", "like", "%{$value}%");
-            })
-         
-        //    ->where("Estado", $request->Estado)
-
-          
-          //  ->orderBy('Nombre')
-            ->paginate($request->itemsPerPage?? 10);
-
         
-        return InventarioResource::collection($data);
-    }
+    //     $records = $this->getData($request)->paginate($request->per_page ?? 10);
+   
+    //     return InventarioResource::collection($records);
+       
+    // }
+       public function index(Request $request)
+       {
+    //    $data = Inventario::query()
+         $data = Inventario::with(['almacen', 'estadoInventario'])
+    //    $data = Inventario::query()
+    //    ->with(['Almacen'])
+
+        ->paginate($request->itemsPerPage?? 10);
+
+         return InventarioResource::collection($data);
+       
+         }
+
     /**
      * Store a newly created resource in storage.
      * @param Request $request
@@ -61,43 +58,54 @@ class InventarioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-// dd("hola");
+ //dd("hola");
 // die();
-            $nro = DB::table('sigh.dbo.farmInventario');
-         //   $idInventario = ($nro != null ) ? ($nro+1):1; 
-            DB::table('sigh.dbo.farmInventario')->insert([
-                'idInventario'=>$idInventario,
+             //$nro = DB::table('sigh.dbo.farmInventario');
+
+              $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+              $valornum = intval($nro);
+              $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
+              DB::table('sigh.dbo.farmInventario')->insert([
+                //'idInventario'=>$idInventario,
+               // 'IdAlmacenDestino'=>$request->IdAlmacenDestino,
                 'idAlmacen'=>$request->idAlmacen,
-                'numeroInventario'=>$request->numeroInventario,
+                'numeroInventario'=>strval($numeroInventario),
                 'FechaCierre'=>$request->FechaCierre,
                 'FechaCreacion'=>$request->FechaCreacion,
                 'FechaModificacion'=>$request->FechaModificacion,
                 'idEstadoInventario'=>$request->idEstadoInventario,
                 'idUsuario'=>$request->idUsuario,
                 'idTipoInventario'=>$request->idTipoInventario
+                
             ]);
-            // $establecimiento= (new Establecimiento())->saveData($request);
-            //return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
-       
-            // return response()->json([
-            //     'success' => true,
-            //     'status'  => 200,
-            //     'message'=>'Procesado correctamente',       
-            // ],
-            // 200);
-            return new InventarioResource($idInventario);
-        }catch(\Exception $e){
+            return response()->json([
+                'success' => true,
+                'status'  => 200,
+                'message'=>'Procesado correctamente',       
+            ],
+            200);
+            return new InvetarioResource($nro);
+            // return redirect() ->route ('inventario.show',$inventario);
+            // $inventario = (new Inventario())->saveData($request);
+             //return new InventarioResource($idInventario);
+           }catch(\Exception $e){
             DB::connection('sigh')->rollBack();
             
             return response()->json($e->getMessage(),500);
         }
     }
-
-
-    
-  
-
+    // public function store(InventarioRequest $request)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try {
+    //         $inventario = Inventario::store($request);
+    //         DB::connection('sigh')->commit();
+    //     } catch (\Throwable $th) {
+    //         DB::connection('sigh')->rollBack();
+    //         return response()->json(['message' => $th->getMessage()], 500);
+    //     }
+    //     return response()->json('Ok', 200);
+    // }   
 
     /**
      * Show the specified resource.
@@ -109,9 +117,26 @@ class InventarioController extends Controller
     //     return view('common::show');
     // }
      
-    public function show(Establecimiento $establecimiento)
+    public function show(Inventario $inventario)
     {
-        return new EstablecimientoResource($establecimiento);
+        // $ingreso = MovIngreso::where('MovNumero', $ingreso)->first();
+        // $idAlmacen = $ingreso->idAlmacenDestino;
+        // $ingreso->load([
+        //     'notaIngreso.atencion.cuenta',
+        //     'notaIngreso.comprobante',
+        //     'estado',
+        //     'tipoConcepto',
+        //     'tipoDocumento',
+        //     'origen',
+        //     'destino',
+        //     'detalles.bien',
+        //     "detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
+        //         $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+        //     },
+        // ]);
+        // return response()->json(NotaIngresoShowResource::make($ingreso));
+
+        return new InventarioResource($inventario);
     }
 
     /**
@@ -131,54 +156,52 @@ class InventarioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-        $est = Establecimiento::findOrFail($id);
-    
-        $est->Codigo = $request->Codigo;
-        $est->Nombre = $request->Nombre;
-        $est->Dirección = $request->Dirección;
-        $est->Estado = $request->Estado;
-        $est->IdDistrito = $request->IdDistrito;
-        $est->IdTipo = $request->IdTipo;
-        $est->IdTipoSubsector = $request->IdTipoSubsector;
-    
+       // dd("holaaaaa"); 
+        $est = Inventario::findOrFail($id);
+
+        $est->idAlmacen = $request->idAlmacen;
+        $est->numeroInventario = $request->numeroInventario;
+        $est->FechaCierre = $request->FechaCierre;
+        $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
+        $est->FechaModificacion = $request->FechaModificacion;
+        $est->idEstadoInventario = ($request->idEstadoInventario == 'Registrado') ? 1 : $request->idEstadoInventario;
+        $est->idUsuario = $request->idUsuario;
+        $est->idTipoInventario = $request->idTipoInventario;
+       
         $est->save();
         DB::connection('sigh')->commit();
-      
-       
-       // return redirect ('establecimientos');
-       return new EstablecimientoResource($est);
+   
+       return new InventarioResource($est);
     }catch(\Exception $e){
         DB::connection('sigh')->rollBack();
         
         return response()->json($e->getMessage(),500);
     }
     }
+
   
-   
 
 
-     public function destroy(Establecimiento $est, $id)
+
+
+
+    public function destroy(Inventario $est, $id)
      {
          DB::connection('sigh')->beginTransaction();
          try {
              //dd($est);
-           $result = DB::table('sigh.dbo.Establecimientos')->where('IdEstablecimiento', $id);
-             // $result = Establecimiento::where('IdEstablecimiento', $id);
+             $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
              $result->delete();
-            //  return response()->json(['deleted' => $result]);
-            //  $deleted = $est->deleteData();
-            //  return response()->json(['deleted' => $deleted]);
-            //  DB::connection('sigh')->commit();
-            //  return response()->json(['deleted' => $deleted]);
+
          } catch (\Exception $e) {
              DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
          }
      } 
    
-    // private function getData() {
-    //     $query = Establecimiento::query()->where('Estado','1') ;
-    //     return $query;
-    // }
+    private function getData() {
+        $query = Inventario::query();
+        return $query;
+    }
 }
 

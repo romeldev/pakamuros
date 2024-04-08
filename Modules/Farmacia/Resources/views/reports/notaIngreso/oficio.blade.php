@@ -1,58 +1,86 @@
 @extends('farmacia::layouts.oficio.body')
 @php
-    // $atencion = $receta->Atencion;
-    // $paciente = $atencion->Paciente;
-    // $diagnosticos = $receta->Diagnosticos;
-    // $formatCant = function($cant) {
-    //     //formatear a dos digitos, llenar de ceros a la izquierda si es necesario
-    //     return str_pad($cant, 2, '0', STR_PAD_LEFT);
-    // };
-
+    $mov = $ingreso->movimiento;
+    $documentoSc =
+        $mov->DocumentoIdtipo != 22
+            ? $mov->TipoDocumento->Nombre . ' - N°' . $mov->DocumentoNumero
+            : $mov->tipoConcepto->Concepto . ' - N°' . $ingreso->MovNumero;
 @endphp
-@section('documento','NOTA DE INGRESO')
-@section('documentoSc','DEVOLUCIÓN DEL PACIENTE - 20123144554')
-{{-- @section('puntoCarga',strtoupper($receta->PuntoCarga->Descripcion))
-@section('cupo',$receta->idReceta)
-@section('fecha',$receta->FechaReceta ? $receta->FechaReceta->format('d/m/Y'): null)
-@section('hora',$receta->FechaReceta ? $receta->FechaReceta->format('h:i A'): null)
-@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre, MB_CASE_LOWER, "UTF-8")))
-@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
-@section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
-@section('edad', $atencion->EdadText)
-@section('historia',$atencion->Paciente->NumeroHistoria)
-@section('cuenta',$atencion->IdCuenta)
-@section('archivo',$atencion->Paciente->NumeroArchivo)
-@section('financiamiento',$atencion->TipoFinanciamiento->Descripcion)
-@section('bottom')
-    <div>
-        <b>Diagnosticos:</b> <br>
-        <div style="margin-left: 10px;">
-            @foreach ($diagnosticos as $diagnostico)
-                {{ $diagnostico->Codigo.' - '.$diagnostico->Descripcion }} <br>
-            @endforeach
-        </div>
-    </div>
-    <hr class="line">
-    <div>
-        <table class="table table-bordered">
-            <thead>
-                <tr>
-                    <th>CPMS</th>
-                    <th>DESCRIPCIÓN</th>
-                    <th>CANT</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($receta->Detalles as $detalle)
-                    <tr>
-                        <td>{{ $detalle->Item->Codigo }}</td>
-                        <td>{{ $detalle->Item->Nombre }}</td>
-                        <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
-                    </tr>
-                @endforeach
-            </tbody>
-        </table>
-    </div>
-@endsection --}}
-
-@section('mensaje','Conserve su TIKET-CENTRAL')
+@endphp
+@section('documento', 'NOTA DE INGRESO')
+@section('documentoSc', $documentoSc)
+@section('body')
+    <table width="100%">
+        <tr>
+            <td width="70%">
+                <b>ALM.DESTINO: </b>
+                {{ '(' . $mov->destino->codigoSISMED . ') ' . capitalize($mov->destino->descripcion) }}
+            </td>
+            <td width="30%">
+                <b>N°MOV: </b>
+                {{ $ingreso->MovNumero }}
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <b>ALM.ORIGEN: </b>
+                {{ '(' . $mov->origen->codigoSISMED . ') ' . capitalize($mov->origen->descripcion) }}
+            </td>
+            <td>
+                <b>FECHA MOV: </b>
+                {{ $mov->fechaCreacion->format('d/m/Y h:i A') }}
+            </td>
+        </tr>
+        @if ($ingreso->paciente)
+            <tr>
+                <td colspan="2">
+                    <b>PACIENTE:</b>
+                    {{ implode(' ', [$ingreso->paciente->NroHistoriaClinica, capitalize($ingreso->paciente->FullName)]) }}
+                </td>
+            </tr>
+        @endif
+        @if ($ingreso->atencion->exists)
+            <tr>
+                <td colspan="2">
+                    <b>N°CUENTA:</b>
+                    {{ $ingreso->atencion->IdCuentaAtencion . ' - ' . $ingreso->atencion->InfoText }}
+                </td>
+            </tr>
+        @endif
+        @if (trim($ingreso->Observaciones) > 0)
+            <tr>
+                <td colspan="2">
+                    {{ $ingreso->Observaciones }}
+                </td>
+            </tr>
+        @endif
+    </table>
+    <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
+        <tr>
+            <th class="text-left">PRODUCTO</th>
+            <th class="text-center" width="10%">UM</th>
+            <th class="text-center" width="13%">CANT</th>
+            <th class="text-center" width="13%">P.UNIT</th>
+            <th class="text-right" width="13%">TOTAL</th>
+        </tr>
+        @foreach ($mov->detalles as $detalle)
+            <tr>
+                <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
+                <td class="style-detalles align-top text-center">
+                    {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
+                </td>
+                <td class="style-detalles align-top text-center">{{ $detalle->Cantidad }}</td>
+                <td class="style-detalles align-top text-center">{{ formatMoney($detalle->Precio) }}</td>
+                <td class="style-detalles  align-top text-right">{{ formatMoney($detalle->Total) }}</td>
+            </tr>
+        @endforeach
+        <tr>
+            <td class="style-detalles  align-top text-left">
+                TOTAL:
+            </td>
+            <td colspan="4" class="style-detalles  align-top text-right">
+                {{ formatMoney($mov->detalles->sum('Total')) }}
+            </td>
+        </tr>
+    </table>
+@endsection
