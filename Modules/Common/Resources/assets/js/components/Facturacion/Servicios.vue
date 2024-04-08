@@ -73,7 +73,7 @@ export default {
                 { text: 'Puntos de Carga', value:'PuntoCarga.Descripcion'},
                 { text: 'N°Documnento', value:'NroComprobante'},
                 { text: 'Código', value:'Producto.Codigo'},
-                { text: 'Descripción',align: 'center', value:'Producto.Nombre'},
+                { text: 'Descripción',align: 'center', value:'Producto.Nombre', width: '250px'},
                 { text: 'Cantidad', value:'Cantidad'},
                 { text: 'Pr.Unit', value:'Precio'},
                 { text: 'SubTotal', value:'Total'},
@@ -83,11 +83,11 @@ export default {
                 { text: 'Can.SOAT', value:'CantidadSoat' },
                 { text: 'Pr.SOAT', value:'PrecioSoat'},
                 { text: 'Imp.SOAT', value:'ImporteSoat'},
-                { text: 'EsConvenio'},
-                /*{ text: 'CantidadConv'},
-                { text: 'PrecioConv'},
-                { text: 'ImporteConv'},
-                { text: 'Imp.EXO'},*/
+                { text: 'EsConvenio', value:'EsConvenio'},
+                { text: 'CantidadConv', value:'CantidadConv'},
+                { text: 'PrecioConv', value:'PrecioConv'},
+                { text: 'ImporteConv', value:'ImporteConv'},
+                //{ text: 'Imp.EXO'},*/
                 { text: 'Cant.Pagar', value:'CantPag'},
                 { text: 'Tot.Pagar', value:'TotalPag'},
                 //{ text: 'CantidadDevuelta'},
@@ -102,7 +102,7 @@ export default {
                 { text: 'MovTipo'},
                 { text: 'IdTipoConceptoFarmacia'},*/
                 { text: 'IdServicioDeEstancia', value:'Servicio.IdServicio'},
-                { text: 'ServicioDeEstancia', value:'Servicio.Nombre'},
+                { text: 'ServicioDeEstancia', value:'Servicio.Nombre', width: '250px'},
                 /*{ text: 'NroDocumento'},
                 { text: 'ComoSeTrabajaEnEstadoCuenta'},*/
                 { text: 'IdOrdenPago', value:'OrdenPago.idOrdenPago'},
@@ -134,13 +134,23 @@ export default {
         totalSeguro(){
             let total = 0.00;
             this.ordenes.forEach(orden => {
-                //if(orden.Financiamiento.IdTipoFinanciamiento == 2){
-                if(this.cabecera.IdTipoFinanciamiento == 2 || this.cabecera.IdTipoFinanciamiento == 19 ){ // SIS
-                    this.cabecera.IdTipoFinanciamiento == 2 ? total+= parseFloat(orden.Total) : total+= parseFloat(orden.TotalPag);
-                    //total+= parseFloat(orden.Total)
-                    //total+= parseFloat(orden.TotalPag)
+                if(this.cabecera.GeneraPago != 1){
+                    if (this.cabecera.GeneraPago == 2) { // sis
+                        total+= parseFloat(orden.ImporteSis)
+                    }
+                    if(this.cabecera.GeneraPago == 3){ // todo soat
+                        total+= parseFloat(orden.ImporteSoat)
+                    }
+                    if(this.cabecera.GeneraPago == 4){ // convenio
+                        total+= parseFloat(orden.ImporteConv)
+                    }
+                    
                 }
-  
+                /*if(this.cabecera.GeneraPago == 2){ // todo soat
+                    total+= parseFloat(orden.Total)
+                }else {
+                    total+= parseFloat(orden.TotalPag)
+                } */ 
             });
             return total.toFixed(2);
         }

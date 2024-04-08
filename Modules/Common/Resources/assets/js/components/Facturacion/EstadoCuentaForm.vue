@@ -320,10 +320,17 @@ export default {
   },
 
   methods: {
-    async open({ action = "create", item = null}) {
-      this.getMeta();
+    async open({ action = "new", item = null}) {
       this.form.clear();
       this.form.reset();
+      this.getMeta();
+      console.log('action:::'+action);
+      if (action == 'view') {
+        this.formFiltro.cuenta = item.IdCuentaAtencion
+        this.getData()
+      }
+      
+      
       this.dialog = true;
       this.action = action;
     },
@@ -331,22 +338,26 @@ export default {
     close() {
       this.form.clear();
       this.form.reset();
-      this.action = null;
-      this.item = null;
+      this.formFiltro.clear();
+      this.formFiltro.reset();
+      this.cabecera = null;
+      this.data.servicio = [];
+      this.data.farmacia = [];
+      this.data.diagnostico = null
       this.dialog = false;
       
     }, 
     
 
     
-    closeForm(){
+    /*closeForm(){
       this.form.clear()
       this.form.reset()
       this.action = null
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    },  */ 
     async getMeta() {
       try {
         const params = {service: "getMetaEstadoCuenta"};

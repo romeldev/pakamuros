@@ -74,6 +74,7 @@ export default {
                 });
             })
 
+
             const venta = this.farmacia.reduce((result , current)=>{
                 const key = current.MovNumero + '-' + current.MovTipo;
                 if (!result[key]) {
@@ -89,7 +90,16 @@ export default {
 
                     };
                 }
-                result[key].TotalPrecio += parseFloat(current.Total);
+                if (this.cabecera.GeneraPago == 2) { //SIS
+                    result[key].TotalPrecio += parseFloat(current.ImporteSis)
+                }
+                if(this.cabecera.GeneraPago == 3){ // SOAT
+                    result[key].TotalPrecio += parseFloat(current.ImporteSoat)
+                }
+                if (this.cabecera.GeneraPago == 1) { // PARTICULAR
+                    result[key].TotalPrecio += parseFloat(current.Total)
+                }
+                
                 return result;
 
             },{})

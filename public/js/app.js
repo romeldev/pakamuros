@@ -71735,7 +71735,18 @@ __webpack_require__.r(__webpack_exports__);
             Recceta: ''
           };
         }
-        result[key].TotalPrecio += parseFloat(current.Total);
+        if (_this.cabecera.GeneraPago == 2) {
+          //SIS
+          result[key].TotalPrecio += parseFloat(current.ImporteSis);
+        }
+        if (_this.cabecera.GeneraPago == 3) {
+          // SOAT
+          result[key].TotalPrecio += parseFloat(current.ImporteSoat);
+        }
+        if (_this.cabecera.GeneraPago == 1) {
+          // PARTICULAR
+          result[key].TotalPrecio += parseFloat(current.Total);
+        }
         return result;
       }, {});
       var resultado = Object.values(venta);
@@ -71858,13 +71869,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
-              _this.getMeta();
+              _ref$action = _ref.action, action = _ref$action === void 0 ? "new" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
               _this.form.clear();
               _this.form.reset();
+              _this.getMeta();
+              console.log('action:::' + action);
+              if (action == 'view') {
+                _this.formFiltro.cuenta = item.IdCuentaAtencion;
+                _this.getData();
+              }
               _this.dialog = true;
               _this.action = action;
-            case 6:
+            case 8:
             case "end":
               return _context.stop();
           }
@@ -71874,18 +71890,22 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     close: function close() {
       this.form.clear();
       this.form.reset();
-      this.action = null;
-      this.item = null;
+      this.formFiltro.clear();
+      this.formFiltro.reset();
+      this.cabecera = null;
+      this.data.servicio = [];
+      this.data.farmacia = [];
+      this.data.diagnostico = null;
       this.dialog = false;
     },
-    closeForm: function closeForm() {
-      this.form.clear();
-      this.form.reset();
-      this.action = null;
-      this.item = null;
-      this.index = null;
-      this.dialog = false;
-    },
+    /*closeForm(){
+      this.form.clear()
+      this.form.reset()
+      this.action = null
+      this.item = null
+      this.index = null
+      this.dialog = false
+    },  */
     getMeta: function getMeta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -71990,7 +72010,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       title: "Estado de Cuenta",
       loading: false,
       form: new Form({
-        PacienteId: null,
+        pacienteId: null,
         tipoServicio: 'H',
         fechaDesde: Moment().format("YYYY-MM-DD"),
         fechaHasta: Moment().format("YYYY-MM-DD")
@@ -72055,16 +72075,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: "Consulta Externa",
         value: "CE"
-      }, {
-        text: "PreVentas Servicios",
-        value: "PVS"
-      }, {
-        text: "Exoneraciones en Farmacia",
-        value: "EF"
-      }, {
-        text: "Pacientes Externos",
-        value: "PE"
-      }],
+      }
+      /*{ text: "PreVentas Servicios", value: "PVS" },
+      { text: "Exoneraciones en Farmacia", value: "EF" },
+      { text: "Pacientes Externos", value: "PE" },*/],
+
       items: [],
       page: 1,
       pageCount: 0,
@@ -72079,7 +72094,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
   methods: {
     selected: function selected(pacienteId) {
-      this.PacienteId = pacienteId;
+      this.form.pacienteId = pacienteId;
     },
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -72233,9 +72248,10 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         text: 'Imp.SOAT',
         value: 'ImporteSoat'
-      },
-      //{ text: 'EsConvenio'},
-      {
+      }, {
+        text: 'EsConvenio',
+        value: 'EsConvenio'
+      }, {
         text: 'CantidadDevuelta',
         value: 'CantidadDevuelta'
       },
@@ -72279,7 +72295,8 @@ __webpack_require__.r(__webpack_exports__);
         value: 'Servicio.IdServicio'
       }, {
         text: 'ServicioDeEstancia',
-        value: 'Servicio.Nombre'
+        value: 'Servicio.Nombre',
+        width: '250px'
       }, {
         text: 'FechaDespacho',
         value: 'FechaDespacho'
@@ -72297,7 +72314,7 @@ __webpack_require__.r(__webpack_exports__);
       var total = 0.00;
       this.data.forEach(function (farmacia) {
         //if(orden.Financiamiento.IdTipoFinanciamiento == 1 ){
-        if (_this.cabecera.IdTipoFinanciamiento == 1) {
+        if (_this.cabecera.GeneraPago == 1) {
           // particular
           total += parseFloat(farmacia.TotalPag);
         }
@@ -72308,10 +72325,19 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
       var total = 0.00;
       this.data.forEach(function (farmacia) {
-        //if(orden.Financiamiento.IdTipoFinanciamiento == 2){
-        if (_this2.cabecera.IdTipoFinanciamiento == 2 || _this2.cabecera.IdTipoFinanciamiento == 19) {
-          // SIS
-          total += parseFloat(farmacia.Total);
+        if (_this2.cabecera.GeneraPago != 1) {
+          if (_this2.cabecera.GeneraPago == 2) {
+            // sis
+            total += parseFloat(farmacia.ImporteSis);
+          }
+          if (_this2.cabecera.GeneraPago == 3) {
+            // todo soat
+            total += parseFloat(farmacia.ImporteSoat);
+          }
+          if (_this2.cabecera.GeneraPago == 4) {
+            // convenio
+            total += parseFloat(farmacia.ImporteConv);
+          }
         }
       });
       return total.toFixed(2);
@@ -72519,7 +72545,8 @@ __webpack_require__.r(__webpack_exports__);
       }, {
         text: 'Descripción',
         align: 'center',
-        value: 'Producto.Nombre'
+        value: 'Producto.Nombre',
+        width: '250px'
       }, {
         text: 'Cantidad',
         value: 'Cantidad'
@@ -72548,12 +72575,19 @@ __webpack_require__.r(__webpack_exports__);
         text: 'Imp.SOAT',
         value: 'ImporteSoat'
       }, {
-        text: 'EsConvenio'
+        text: 'EsConvenio',
+        value: 'EsConvenio'
+      }, {
+        text: 'CantidadConv',
+        value: 'CantidadConv'
+      }, {
+        text: 'PrecioConv',
+        value: 'PrecioConv'
+      }, {
+        text: 'ImporteConv',
+        value: 'ImporteConv'
       },
-      /*{ text: 'CantidadConv'},
-      { text: 'PrecioConv'},
-      { text: 'ImporteConv'},
-      { text: 'Imp.EXO'},*/
+      //{ text: 'Imp.EXO'},*/
       {
         text: 'Cant.Pagar',
         value: 'CantPag'
@@ -72587,7 +72621,8 @@ __webpack_require__.r(__webpack_exports__);
         value: 'Servicio.IdServicio'
       }, {
         text: 'ServicioDeEstancia',
-        value: 'Servicio.Nombre'
+        value: 'Servicio.Nombre',
+        width: '250px'
       },
       /*{ text: 'NroDocumento'},
       { text: 'ComoSeTrabajaEnEstadoCuenta'},*/
@@ -72625,13 +72660,25 @@ __webpack_require__.r(__webpack_exports__);
       var _this2 = this;
       var total = 0.00;
       this.ordenes.forEach(function (orden) {
-        //if(orden.Financiamiento.IdTipoFinanciamiento == 2){
-        if (_this2.cabecera.IdTipoFinanciamiento == 2 || _this2.cabecera.IdTipoFinanciamiento == 19) {
-          // SIS
-          _this2.cabecera.IdTipoFinanciamiento == 2 ? total += parseFloat(orden.Total) : total += parseFloat(orden.TotalPag);
-          //total+= parseFloat(orden.Total)
-          //total+= parseFloat(orden.TotalPag)
+        if (_this2.cabecera.GeneraPago != 1) {
+          if (_this2.cabecera.GeneraPago == 2) {
+            // sis
+            total += parseFloat(orden.ImporteSis);
+          }
+          if (_this2.cabecera.GeneraPago == 3) {
+            // todo soat
+            total += parseFloat(orden.ImporteSoat);
+          }
+          if (_this2.cabecera.GeneraPago == 4) {
+            // convenio
+            total += parseFloat(orden.ImporteConv);
+          }
         }
+        /*if(this.cabecera.GeneraPago == 2){ // todo soat
+            total+= parseFloat(orden.Total)
+        }else {
+            total+= parseFloat(orden.TotalPag)
+        } */
       });
 
       return total.toFixed(2);
@@ -183229,52 +183276,21 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_c("v-menu", {
+        return [[_c("v-btn", {
           attrs: {
-            "offset-y": ""
+            icon: "",
+            small: ""
           },
-          scopedSlots: _vm._u([{
-            key: "activator",
-            fn: function fn(_ref2) {
-              var on = _ref2.on,
-                attrs = _ref2.attrs;
-              return [_c("v-btn", _vm._g(_vm._b({
-                attrs: {
-                  icon: "",
-                  small: ""
-                }
-              }, "v-btn", attrs, false), on), [_c("v-icon", {
-                attrs: {
-                  small: ""
-                }
-              }, [_vm._v("mdi-cog")])], 1)];
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("view", item);
             }
-          }], null, true)
-        }, [_vm._v(" "), _c("v-list", {
+          }
+        }, [_c("v-icon", {
           attrs: {
-            dense: ""
+            small: ""
           }
-        }, [_c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.clickCrud("show", item);
-            }
-          }
-        }, [_c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.clickCrud("edit", item);
-            }
-          }
-        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1), _vm._v(" "), _c("v-list-item", {
-          on: {
-            click: function click($event) {
-              return _vm.clickCrud("delete", item);
-            }
-          }
-        }, [_c("v-list-item-title", {
-          staticClass: "error--text"
-        }, [_vm._v("Eliminar")])], 1)], 1)], 1)];
+        }, [_vm._v("mdi-cog")])], 1)]];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {

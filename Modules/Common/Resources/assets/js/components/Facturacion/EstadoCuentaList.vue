@@ -70,24 +70,11 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
                 <template v-slot:[`item.actions`]="{ item }">
-                    <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
+                    <template>
+                            <v-btn icon small @click="clickCrud('view', item)">
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
-                        <v-list dense>
-                            <v-list-item @click="clickCrud('show', item)">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)">
-                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
-                            </v-list-item>
-                        </v-list>
-                    </v-menu>
 
                 </template>
 
@@ -114,7 +101,7 @@ export default {
             loading: false,
             form: new Form({
                 
-                PacienteId: null,
+                pacienteId: null,
                 tipoServicio: 'H',
                
                 fechaDesde: Moment().format("YYYY-MM-DD"),
@@ -147,9 +134,9 @@ export default {
             { text: "Hospitalizados", value: "H" },
             { text: "Emergencia", value: "E" },
             { text: "Consulta Externa", value: "CE" },
-            { text: "PreVentas Servicios", value: "PVS" },
+            /*{ text: "PreVentas Servicios", value: "PVS" },
             { text: "Exoneraciones en Farmacia", value: "EF" },
-            { text: "Pacientes Externos", value: "PE" },
+            { text: "Pacientes Externos", value: "PE" },*/
 
             ],
 
@@ -166,7 +153,7 @@ export default {
   },
   methods: {
     selected(pacienteId){
-        this.PacienteId = pacienteId
+        this.form.pacienteId = pacienteId
     },
     clickCrud(action='create', item=null, meta=this.meta) {
         this.$emit('click:crud', {action, item, meta})

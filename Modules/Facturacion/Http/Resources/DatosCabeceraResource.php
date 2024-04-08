@@ -41,6 +41,7 @@ class DatosCabeceraResource extends JsonResource
             'FechaEgreso'               => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d/m/Y').' '.$this->HoraEgreso : '',
             'Domicilio'                 => $this->paciente->DireccionDomicilio,
             'FechaAperturaCuenta'       => $this->cuenta->FechaApertura ? Carbon::parse($this->cuenta->FechaApertura)->format('d/m/Y').' '.$this->cuenta->HoraApertura : '',
+            'GeneraPago'                => $this->tipoFinanciamiento->GeneraPago,
 
         ];
     }

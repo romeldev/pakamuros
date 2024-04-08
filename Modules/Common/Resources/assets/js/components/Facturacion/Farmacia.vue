@@ -82,7 +82,7 @@ export default {
                 { text: 'Can.SOAT', value:'CantidadSoat' },
                 { text: 'Pr.SOAT', value:'PrecioSoat'},
                 { text: 'Imp.SOAT', value:'ImporteSoat'},
-                //{ text: 'EsConvenio'},
+                { text: 'EsConvenio', value:'EsConvenio'},
                 { text: 'CantidadDevuelta', value:'CantidadDevuelta'},
                 /*{ text: 'CantidadConv'},
                 { text: 'PrecioConv'},
@@ -99,7 +99,7 @@ export default {
                 { text: 'MovNumero', value:'MovNumero'},
                 { text: 'MovTipo', value:'MovTipo'},
                 { text: 'IdServicioDeEstancia', value:'Servicio.IdServicio'},
-                { text: 'ServicioDeEstancia', value:'Servicio.Nombre'},
+                { text: 'ServicioDeEstancia', value:'Servicio.Nombre', width: '250px'},
                 { text: 'FechaDespacho', value:'FechaDespacho'},
 
             ],
@@ -116,7 +116,7 @@ export default {
             let total = 0.00;
             this.data.forEach(farmacia => {
                 //if(orden.Financiamiento.IdTipoFinanciamiento == 1 ){
-                if(this.cabecera.IdTipoFinanciamiento == 1 ){ // particular
+                if(this.cabecera.GeneraPago == 1 ){ // particular
                     total+= parseFloat(farmacia.TotalPag)
                 }
                  
@@ -126,9 +126,17 @@ export default {
         totalSeguro(){
             let total = 0.00;
             this.data.forEach(farmacia => {
-                //if(orden.Financiamiento.IdTipoFinanciamiento == 2){
-                if(this.cabecera.IdTipoFinanciamiento == 2 || this.cabecera.IdTipoFinanciamiento == 19){ // SIS
-                    total+= parseFloat(farmacia.Total)
+                if(this.cabecera.GeneraPago != 1){
+                    if (this.cabecera.GeneraPago == 2) { // sis
+                        total+= parseFloat(farmacia.ImporteSis)
+                    }
+                    if(this.cabecera.GeneraPago == 3){ // todo soat
+                        total+= parseFloat(farmacia.ImporteSoat)
+                    }
+                    if(this.cabecera.GeneraPago == 4){ // convenio
+                        total+= parseFloat(farmacia.ImporteConv)
+                    }
+                    
                 }
   
             });
