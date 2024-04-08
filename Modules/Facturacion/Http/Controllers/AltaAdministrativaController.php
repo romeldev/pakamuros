@@ -73,47 +73,47 @@ class AltaAdministrativaController extends Controller
 
         $this->facturacionCuentaPagada($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
 
     public function pendientePagoSeguros($cuenta){
 
         $this->facturacionCuentasAtencionPendientePagoSeguro($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
 
     public function abrirCuenta($cuenta){
 
         $this->facturacionCuentasAtencionAbrir($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
 
     public function cerrarCuenta($cuenta){
 
         $this->facturacionCuentasAtencionCerrar($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
 
     public function anularCuenta($cuenta){
 
         $this->facturacionCuentasAtencionCerrar($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
 
     public function cuentaGarante($cuenta){
 
         $this->facturacionCuentasAtencionAltaConDeudaYGarante($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        $this->util->actualizarPuntosCarga($cuenta);
+       // $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
+        //$this->util->actualizarPuntosCarga($cuenta);
     }
     
 
@@ -127,9 +127,9 @@ class AltaAdministrativaController extends Controller
         $cuenta->IdEstado             = 4;
         $cuenta->HoraCierre           = $hora;
         $cuenta->FechaCierre          = $fechaActual; //
-        $cuenta->IdUsuarioModifica    = auth()->id(); // @IdUsuarioAuditoria,
-        $cuenta->FechaModificacion    = now();//$fechaActual;
-        $cuenta->totalPorPagar        = 0;
+        $cuenta->IdUsuarioModifica    = auth()->id(); //
+        $cuenta->FechaModificacion    = now();//
+        //$cuenta->totalPorPagar        = 0; // desactivado
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $fechaActual;
         $cuenta->atencion->HoraEgresoAdministrativo   = $hora;
@@ -150,7 +150,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->HoraCierre           = $hora;
         $cuenta->FechaCierre          = $fechaActual; 
         $cuenta->IdUsuarioModifica    = auth()->id();
-        $cuenta->FechaModificacion    = now();//$fechaActual;
+        $cuenta->FechaModificacion    = now();
         //$cuenta->totalPorPagar        = 0;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $fechaActual;
@@ -171,8 +171,8 @@ class AltaAdministrativaController extends Controller
         $cuenta->HoraCierre           = null;
         $cuenta->FechaCierre          = null; 
         $cuenta->IdUsuarioModifica    = auth()->id();
-        $cuenta->FechaModificacion    = now();//$fechaActual;
-        $cuenta->totalPorPagar        = 0;
+        $cuenta->FechaModificacion    = now();
+        //$cuenta->totalPorPagar        = 0; // desactivado
 
         $cuenta->atencion->FechaEgresoAdministrativo  = null;
         $cuenta->atencion->HoraEgresoAdministrativo   = null;
@@ -192,7 +192,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->HoraCierre           = $hora;
         $cuenta->FechaCierre          = $fechaActual; 
         $cuenta->IdUsuarioModifica    = auth()->id();
-        $cuenta->FechaModificacion    = now();//$fechaActual;
+        $cuenta->FechaModificacion    = now();
         //$cuenta->totalPorPagar        = 0;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $fechaActual;
@@ -212,8 +212,8 @@ class AltaAdministrativaController extends Controller
         $cuenta->HoraCierre           = $hora;
         $cuenta->FechaCierre          = $fechaActual; 
         $cuenta->IdUsuarioModifica    = auth()->id();
-        $cuenta->FechaModificacion    = now();//$fechaActual;
-        $cuenta->totalPorPagar        = 0;
+        $cuenta->FechaModificacion    = now();
+        //$cuenta->totalPorPagar        = 0; // desactivado
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $fechaActual;
         $cuenta->atencion->HoraEgresoAdministrativo   = $hora;
@@ -244,7 +244,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->HoraCierre           = $hora;
         $cuenta->FechaCierre          = $fechaActual; 
         $cuenta->IdUsuarioModifica    = auth()->id();
-        $cuenta->FechaModificacion    = now();//$fechaActual;
+        $cuenta->FechaModificacion    = now();
         //$cuenta->totalPorPagar        = 0;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $fechaActual;

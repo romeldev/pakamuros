@@ -72517,30 +72517,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _context.prev = 0;
+              if (!confirm("¿Estás seguro registrar cuenta como pagada?")) {
+                _context.next = 16;
+                break;
+              }
+              _context.prev = 1;
               _this2.form.opcion = tipo;
               _this2.form.cuenta = _this2.cuenta;
               params = _objectSpread({}, _this2.form.data()); //const {data} = await this.form.get('/facturacion/estado-cuenta', { params}) 
-              _context.next = 6;
+              _context.next = 7;
               return _this2.form.post('/facturacion/alta-administrativa', {
                 params: params
               });
-            case 6:
+            case 7:
               _yield$_this2$form$po = _context.sent;
               data = _yield$_this2$form$po.data;
               console.log(JSON.stringify(data));
               _this2.$toast("success", 'Registro con  éxito!!');
-              _context.next = 15;
+              _context.next = 16;
               break;
-            case 12:
-              _context.prev = 12;
-              _context.t0 = _context["catch"](0);
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](1);
               _this2.$toast("error", _context.t0.message);
-            case 15:
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 12]]);
+        }, _callee, null, [[1, 13]]);
       }))();
     },
     cambiaFuente: function cambiaFuente() {

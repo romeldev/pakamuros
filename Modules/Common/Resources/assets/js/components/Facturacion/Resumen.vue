@@ -208,7 +208,7 @@ export default {
 
     methods: {
         async accionCuenta(tipo){
-            //if (confirm("¿Estás seguro registrar cuenta como pagada?")) {
+            if (confirm("¿Estás seguro registrar cuenta como pagada?")) {
                 try {
                     this.form.opcion = tipo
                     this.form.cuenta = this.cuenta;
@@ -222,7 +222,7 @@ export default {
                 } catch (error) {
                     this.$toast("error", error.message);
                 }
-            //}
+            }
         },
 
         async cambiaFuente(){
