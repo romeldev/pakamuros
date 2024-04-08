@@ -25,8 +25,8 @@ class DependenciaController extends Controller
         ])
             ->OrderBy('descripcion', 'asc');
 
-        // isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
-        // isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
+        isset($request->descripcion) && $query->whereDate('descripcion', $request->descripcion);
+        isset($request->codigoSISMED) && $query->whereDate('codigoSISMED', $request->codigoSISMED);
         return $query;
     }
 }

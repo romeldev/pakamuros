@@ -4,30 +4,14 @@
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can(permissions, 'A')">
                 <template #body.append>
-                    <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="meta['almacenes']" v-model="form.almacenId"
-                            hide-details dense outlined clearable>
-                        </v-autocomplete>
-                    </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
-                            v-mask="'################'" outlined clearable @keydown.enter="getData()">
+                        <v-text-field label="Nombre" v-model="form.descripcion" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field dense hide-details outlined clearable append-icon="mdi-magnify"
-                            @keydown.enter="getData()" @click:append="$refs.seleccionfarmref.openModal()"
-                            v-model="form.codigo" label="Codigo Insumo">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Codigo SISMED" v-model="form.codigoSISMED" hide-details dense outlined
+                            clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -69,15 +53,8 @@ export default {
         icon: "mdi-home-outline",
         permissions: "DependenciaExt",
         form: new Form({
-            almacenId: null,
-            conceptoId: null,
-            comprobante: null,
-            movNumero: null,
-            documentoNumero: null,
-            codigo: null,
-            empleadosId: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
-            fechaFin: moment().format('YYYY-MM-DD'),
+            descripcion: null,
+            codigoSISMED: null,
         }),
         meta: [],
         headers: [
