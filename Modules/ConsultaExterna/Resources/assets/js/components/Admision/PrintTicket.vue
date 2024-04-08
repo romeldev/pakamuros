@@ -89,7 +89,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 
 export default {
     data() {
@@ -124,6 +124,9 @@ export default {
     },
 
     methods: {
+        ...mapActions({
+            sendToPrintMany: "printer/sendToPrintMany",
+        }),
         changePrinter() {
             localStorage.setItem('cita.IdPrinterTicket', this.form.IdPrinterTicket)
         },
