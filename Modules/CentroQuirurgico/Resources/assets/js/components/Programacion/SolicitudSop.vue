@@ -5,7 +5,7 @@
                 {{ title }}
             </span>
 
-            <div v-if="form.Atencion.IdAtencion && readonly==false">
+            <div v-if="!form.Atencion.IdAtencion">
                 <v-btn class="ml-3" icon small @click="openBuscarSolicitudSop()" v-if="!form.SolicitudSop.IdSolicitudSop">
                     <v-icon>mdi-magnify</v-icon>
                 </v-btn>
@@ -27,6 +27,12 @@
                 </v-col>
                 <v-col cols="12">
                     Servicio Origen: {{ this.form.SolicitudSop.ServicioOrigen }}
+                </v-col>
+                <v-col cols="12" sm="6">
+                    N° Historia: {{ this.form.SolicitudSop.NumeroHistoria }}
+                </v-col>
+                <v-col cols="12" sm="6">
+                    N° Archivo: {{ this.form.SolicitudSop.NumeroArchivo }}
                 </v-col>
             </v-row>
         </v-card-text>
@@ -62,8 +68,9 @@ export default {
 
     methods: {
         openBuscarSolicitudSop(){
+            const fechaSolicitud = this.form.FechaProg? this.$moment(this.form.FechaProg).add(1 , 'days').format('YYYY-MM-DD'): null
             this.$refs.BuscarSolicitudSop.open({
-                Fecha: this.form.FechaProg,
+                Fecha: fechaSolicitud,
                 NumeroHistoria: this.form.Atencion.NumeroHistoria,
             })
         },
@@ -78,6 +85,8 @@ export default {
             this.form.SolicitudSop.IdSolicitudSop = data.IdSolicitudSop
             this.form.SolicitudSop.IdPaciente = data.Paciente.IdPaciente
             this.form.SolicitudSop.Paciente = data.Paciente.ApellidosNombres
+            this.form.SolicitudSop.NumeroHistoria = data.Paciente.NumeroHistoria
+            this.form.SolicitudSop.NumeroArchivo = data.Paciente.NumeroArchivo
             this.form.SolicitudSop.ServicioOrigen = data.ServicioOrigen
             this.form.SolicitudSop.IdCirujano = data.IdCirujano
             this.form.SolicitudSop.Cirujano = data.Cirujano

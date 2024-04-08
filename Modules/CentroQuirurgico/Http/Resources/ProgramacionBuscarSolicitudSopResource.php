@@ -63,6 +63,8 @@ class ProgramacionBuscarSolicitudSopResource extends JsonResource
                 'Sexo' => $this->AtencionMaster->Paciente->Sexo->Descripcion,
                 'FechaNacimiento' => $this->AtencionMaster->Paciente->FechaNacimiento,
             ],
+
+            'IdProgramacion' => $this->Programacion->IdProgramacion,
         ];
     }
 }

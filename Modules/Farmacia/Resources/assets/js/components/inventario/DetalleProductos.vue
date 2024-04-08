@@ -37,7 +37,7 @@
             </v-data-table>
         </v-card-text>
 
-        <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento" :closeAfterSelect="false" />
+        <!-- <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento" :closeAfterSelect="false" /> -->
     </v-card>
 </template>
 
@@ -68,7 +68,7 @@ export default {
                 { text: "Tipo", value: "IdTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
-                { text: "Total", value: "Total", sortable: false, "width": "5rem" },
+                { text: "Total", value: "total", sortable: false, "width": "5rem" },
                 { text: "Registro Sanit.", value: "RegistroSanitario", sortable: false, "width": "7rem" },
                 { text: '', value: 'actions', width: 60, align: 'right' }
             ],

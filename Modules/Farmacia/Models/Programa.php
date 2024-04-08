@@ -49,11 +49,11 @@ class Programa extends ModelSIGH
     }
 
     public function diagnostico(){
-        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'idDiagnostico');
+        return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'idDiagnostico')->withDefault();
     }
 
     public function paciente(){
-        return $this->belongsTo(Paciente::class, 'idPaciente', 'idPaciente');
+        return $this->belongsTo(Paciente::class, 'idPaciente', 'IdPaciente');
     }
 
     public function movimiento(){
