@@ -35,7 +35,7 @@ class IngresoRequest extends FormRequest
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
             'Nombres' => 'required',
-            'FechaCreacion' => 'required|date',
+            'FechaRegistro' => 'required|date',
         ];
 
         if($this->Telefono) {

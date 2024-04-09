@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\CentroPoblado;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\EstadoCivil;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\GradoInstruccion;
@@ -163,6 +164,7 @@ class Paciente extends ModelSIGH {
         $ts = $Fecha->format('Y-m-d H:i').':00';
 
         $atencionesAnio = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
@@ -177,6 +179,7 @@ class Paciente extends ModelSIGH {
         }
 
         $atencionesAnioPasado = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
@@ -211,6 +214,7 @@ class Paciente extends ModelSIGH {
         $ts = $Fecha->format('Y-m-d H:i').':00';
 
         $atencionesAnio = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
@@ -229,6 +233,7 @@ class Paciente extends ModelSIGH {
         }
 
         $atencionesAnioPasado = Atencion::query()
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))

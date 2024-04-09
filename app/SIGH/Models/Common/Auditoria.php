@@ -14,6 +14,7 @@ class Auditoria extends ModelSIGH {
     const AGREGAR = 'A';
     const MODIFICAR = 'M';
     const ELIMINAR = 'E';
+    const TRANSFERENCIA = 'T';
 
     protected $fillable = [
         'IdAuditoria',

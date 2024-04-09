@@ -1,0 +1,57 @@
+<?php
+
+namespace Modules\Farmacia\Http\Requests;
+
+use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Models\MovSalida;
+
+class NotaSalidaRequest extends FormRequest
+{
+    /**
+     * Get the validation rules that apply to the request.
+     *
+     * @return array
+     */
+    public function rules()
+    {
+        return [
+            'MovNumero'                 => 'nullable',
+            'MovTipo'                   => 'nullable',
+            'FechaCreacion'             => 'nullable',
+            'Estado'                    => 'nullable',
+            'IdAlmacenOrigen'           => 'required',
+            'IdAlmacenDestino'          => 'required',
+            'IdTipoConcepto'            => 'required',
+            'DocumentoIdTipo'           => 'required',
+            'Observaciones'             => 'nullable',
+            'DocumentoNumero'           => 'nullable',
+            'IdMotivoAnulacion'         => 'nullable',
+            'TipoPrecioNiNs'            => 'nullable',
+            'DocumentoEsAutomatico'     => 'nullable',
+            'Detalles'                  => 'required|array|min:1',
+            'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
+            'Detalles.*.Precio'         => 'required|numeric|gt:0',
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
+        ];
+    }
+
+    public function withValidator($validator)
+    {
+        $validator->after(function ($validator) {
+        });
+    }
+
+    public function validateNroDocumento($validator)
+    {
+        $nroDocumento = (int)$this->DocumentoNumero;
+        $mov = MovSalida::query()
+            ->whereNroDocumento($nroDocumento)
+            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+            ->where('idTipoConcepto', $this->IdTipoConcepto)
+            ->first();
+        if ($mov) {
+            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        }
+    }
+}

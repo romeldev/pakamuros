@@ -32,7 +32,7 @@ Route::prefix('common')->group(function() {
     // INTERCONSULTAS
     Route::get('/interconsultas/solicitudes', 'InterconsultaController@solicitudes');
     Route::apiResource('/interconsultas', 'InterconsultaController');
-    
+
     Route::get('/interconsultas/{interconsulta}/ticket', 'InterconsultaController@ticket');
     Route::get('/interconsultas/{interconsulta}/report', 'InterconsultaController@report');
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
@@ -42,6 +42,8 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')
         ->parameters(['solicitudes-procedimientos' => 'solicitudProcedimiento']);
+    Route::apiResource('solicitudes-procedimientos-cab', 'SolicitudProcedimientoCabController')
+        ->parameters(['solicitudes-procedimientos-cab' => 'solicitudProcedimientoCab']);
 
     Route::get('solicitudes-procedimientos/{solicitudProcedimiento}/ticket', 'SolicitudProcedimientoController@ticket');
 
@@ -52,6 +54,9 @@ Route::prefix('common')->group(function() {
     Route::post('/search/consultaSis', 'SearchController@consultaSis');
     Route::post('/search/consultaReniec', 'SearchController@consultaReniec');
     Route::post('/search/colegio-medico', 'SearchController@colegioMedico');
+
+    Route::get('/search/diagnosticos', 'SearchController@diagnosticos');
+
 
 
     Route::prefix('seguridad')->group(function() {
@@ -107,6 +112,10 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/reniec','SistemaController@updateReniec');
     Route::put('/sistema/refcon','SistemaController@updateRefcon');
     Route::put('/sistema/pkcenter','SistemaController@updatePkCenter');
+    Route::put('/sistema/arfsis','SistemaController@updateArfsis');
+
+    Route::get('/sistema/check-updates','SistemaController@checkUpdates');
+    Route::post('/sistema/make-updates','SistemaController@makeUpdates');
 
     Route::get('/sistema/parametros','SistemaController@parametros');
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
@@ -114,6 +123,10 @@ Route::prefix('common')->group(function() {
 
     Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
+
+        Route::apiResource('/establecimientos','EstablecimientoController')
+        ->parameters(['establecimientos' => 'establecimientos']);
+
 
     Route::apiResource('/tipos-empleados','TipoEmpleadoController')
         ->parameters(['tipos-empleados' => 'tipoEmpleado']);

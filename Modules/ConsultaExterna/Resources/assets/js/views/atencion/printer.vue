@@ -2,6 +2,7 @@
     <div>
         <Formateria
             :atencion="atencion"
+            :odontoEvaluacion="odontoEvaluacion"
             :interconsultas="interconsultas"
             :recetasFarm="recetasFarm"
             :recetasServ="recetasServ"
@@ -28,6 +29,7 @@ export default {
             recetasServ: (state) => state.externa.atencion.recetasServ,
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
+            odontoEvaluacion: (state) => state.externa.atencion.odontoEvaluacion,
         }),
     }
 }

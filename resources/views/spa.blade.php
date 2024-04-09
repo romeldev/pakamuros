@@ -16,11 +16,11 @@
             ];
         });
     @endphp
-        
+
     <app-component
         :user="{{ json_encode($user) }}"
         :roles="{{ $roles->toJson() }}"
-        
+
         :items="{{json_encode($user->BarItems()->get())}}"
         :groups="{{json_encode($user->BarGroups()->pluck('Clave')->toArray())}}"
         :cargos="{{json_encode($user->cargos->pluck('Cargo')->toArray())}}"

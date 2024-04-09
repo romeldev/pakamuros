@@ -1,5 +1,10 @@
 @php
-    $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+    $usuarioImprime     = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+    $logoHospital       = logoHospital('base64');
+    $datosGenerales     = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+    $getValue = function($codigo) use($datosGenerales) {
+        return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+    };
 @endphp
 <html>
     <link rel="stylesheet" href="css/style_pdf_print.css">
@@ -23,11 +28,14 @@
     <table width="100%">
         <tr>
             <td width="15%" rowspan="3" class="border-bottom">
-                <img src="img/logo/hospi.png" alt=""
-                    style="width: 150px; height: 60px;">
+                @if ($logoHospital)
+                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 80px; height: 60px;">
+                @endif
+                <!--img src="img/logo/hospi.png" alt=""
+                    style="width: 150px; height: 60px;"-->
             </td>
             <td width="70%" class="text-center border-bottom">
-                <strong>HOSPITAL GENERAL DE JAÉN</strong> <br>
+                <strong>{{ $getValue('NOMBRE') }}</strong> <br>
                 <strong>SERVICIO DE INTEROPERABILIDAD CON RENIEC</strong> <br>
                 <strong>CONSULTA EN LÍNEA - PAKAMUROS SOFT</strong> <br>
             </td>

@@ -105,6 +105,7 @@ export default {
                 { text: 'Diagnósticos', path: 'externa.atencion.diagnosticos', icon: 'mdi-loupe' },
                 { text: 'Procedimientos', path: 'externa.atencion.procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { text: 'Ordenes/Solicitudes', path: 'externa.atencion.ordenes', icon: 'mdi-file-sign' },
+                { text: 'Odonto', path: 'externa.atencion.odonto', icon: 'mdi-tooth-outline' },
                 { text: 'Egreso', path: 'externa.atencion.egreso', icon: 'mdi-door-open' },
                 // { text: 'Historial', path: 'externa.atencion.historial', icon: 'mdi-history' },
                 { text: 'Impresión', path: 'externa.atencion.printer', icon: 'mdi-printer' },

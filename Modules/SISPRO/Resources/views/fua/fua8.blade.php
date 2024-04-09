@@ -10,9 +10,17 @@
     
     $ResponsableEspecialidad = $responsable->Especialidad->Descripcion;
 
-    // dd($ResponsableEspecialidad);
-    // TODO: DATO ESTATICO
-    // $ResponsableEspecialidad = '1';
+
+    if($esManual) {
+        // espacio en blanco para html
+        $ResponsableDni = null;
+        $ResponsableNombre = "&nbsp;";
+        $ResponsableColegiatura = null;
+        $ResponsableTipoPersonal = null;
+        $ResponsableEspecialidad = null;
+        $ResponsableRne = null;
+        $ResponsableEgresado = null;
+    }
 @endphp
 
 <table>
@@ -34,7 +42,7 @@
     </tr>
     <tr>
         <td colspan="1" class="bbrl">{{ $ResponsableDni }}</td>
-        <td colspan="5" class="bbr">{{ $ResponsableNombre }}</td>
+        <td colspan="5" class="bbr">{!! $ResponsableNombre !!}</td>
         <td colspan="2" class="bbr">{{ $ResponsableColegiatura }}</td>
     </tr>
     <tr>

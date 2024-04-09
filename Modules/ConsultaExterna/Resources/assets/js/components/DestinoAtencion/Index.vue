@@ -321,7 +321,7 @@ export default {
 
                 if(this.Atencion.IdFuenteFinanciamiento==3) {
                     if(this.Atencion.IdFua==null) {
-                        this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.Atencion.IdAtencion}})
+                        this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.Atencion.IdAtencion]}})
                     }else {
                         this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
                     }

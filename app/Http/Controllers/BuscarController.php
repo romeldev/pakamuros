@@ -10,7 +10,6 @@ use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
-use App\Models\SisFiliacion as ModelsSisFiliacion;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
@@ -29,13 +28,11 @@ use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\PuntoCarga;
 use App\SIGH\Models\Farmacia\Saldo;
 use App\SIGH\Models\Maestra\Distrito;
-use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
-use Modules\Almacen\Models\SIGA\CatalogoBienServicio;
 use sghPuntosCargaBasicos;
 
 
@@ -783,7 +780,7 @@ class BuscarController extends Controller
         //dd($result);
         $data = $result['data'];
         $mpdf = mpdfclass(["margin_top" => 10], false);
-        $img_1 = 'img/logo/hospi.png';
+        //$img_1 = 'img/logo/hospi.png';
         //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
         $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
         return $mpdf->stream();
@@ -793,16 +790,15 @@ class BuscarController extends Controller
 
     public function consultaFiliacionSis(ConsultaFiliacionSisRequest $request)
     {
-        $filiacion = null;
         $success = false;
+        $filiacion = null;
         $message = false;
 
-        $consultaSis = new ConsultaSis2();
-
+        $consultaSis = new ConsultaSis();
 
         if($request->TipoBusqueda=='PorDocumento'){
+            $res = $consultaSis->consulta(1, $request->TipoDocumento, $request->NroDocumento, null, null, null, null);
 
-            $res = $consultaSis->consultaDocumento($request->TipoDocumento, $request->NroDocumento);
             $success = $res['success']?? false;
             $data = $res['data']?? null;
             $message = $res['message']?? null;
@@ -812,28 +808,20 @@ class BuscarController extends Controller
         }else if($request->TipoBusqueda=='PorIdPaciente'){
 
             $paciente = Paciente::find($request->IdPaciente);
-            $res = $consultaSis->consultaDocumento($paciente->IdDocIdentidad, $paciente->NroDocumento);
+            $res = $consultaSis->consulta(1, $paciente->IdDocIdentidad, $paciente->NroDocumento, null, null, null, null);
+
+            $success = $res['success']?? false;
+            $data = $res['data']?? null;
+            $message = $res['message']?? null;
+            if($success) $filiacion = SisFiliacion::registraActualiza($data);
+
+        }else {
+            $res = $consultaSis->consulta(2, null, null, $request->Disa, $request->TipoFormato, $request->NroContrato, $request->Correlativo);
             $success = $res['success']?? false;
             $data = $res['data']?? null;
             $message = $res['message']?? null;
 
             if($success) $filiacion = SisFiliacion::registraActualiza($data);
-
-        }else {
-            $res = $consultaSis->consultaContrato(
-                $request->Disa,
-                $request->TipoFormato,
-                $request->NroContrato,
-                $request->Correlativo
-            );
-
-            $success = $res['success']?? false;
-            $data = $res['data']?? null;
-            $message = $res['message']?? null;
-
-            if($success){
-                $filiacion = SisFiliacion::registraActualiza($data);
-            }
         }
 
         return response()->json([

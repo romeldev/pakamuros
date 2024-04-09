@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
 use Modules\Farmacia\Rules\StockPuedeDispensarRule;
@@ -24,7 +25,7 @@ class VentaStoreRequest extends FormRequest
         $rules = [
             // 'MovNumero'               => 'required',
             'DocumentoNumero'         => 'nullable',
-            'DocumentoIdtipo'         => 'nullable',
+            'DocumentoIdTipo'         => 'nullable',
             'EsPreventa'              => 'nullable',
             'Estado'                  => 'nullable',
             'FechaCreacion'           => 'nullable',
@@ -59,12 +60,11 @@ class VentaStoreRequest extends FormRequest
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1|max:' . $param247,
-            // 'Detalles.*.Cantidad'     => ['gt:0', 'required', 'numeric', new StockPuedeDispensarRule($this->Detalles, $this->IdAlmacen)],
+            'Detalles.*.IdProducto'   => 'required',
         ];
 
         foreach ($this->Detalles as $key => $detalle) {
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
-            $rules["Detalles.{$key}.IdProducto"] = 'required';
             $rules["Detalles.{$key}.Cantidad"] = [
                 'gt:0',
                 'required',
@@ -76,20 +76,27 @@ class VentaStoreRequest extends FormRequest
         return $rules;
     }
 
-    /**
-     * Determine if the user is authorized to make this request.
-     *
-     * @return bool
-     */
-    public function authorize()
+    public function withValidator($validator)
     {
-        return true;
+        $validator->after(function ($validator) {
+            if ($this->FechaHoraPrescribe && $this->IdCuenta) {
+                $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
+                if ($this->FechaHoraPrescribe < $cuenta->FechaIngreso) {
+                    $validator->errors()->add('FechaHoraPrescribe', 'No puede ser menor a la fecha de ingreso de la cuenta');
+                }
+            }
+        });
     }
 
     public function attributes()
     {
         $attr = [
             "IdPaciente" => "paciente",
+            "IdTipoFinanciamiento" => "Tipo Financiamiento",
+            "IdAlmacen" => "Almacen",
+            "IdProducto" => "Producto",
+            "IdCuenta" => "Cuenta",
+            "IdTipoReceta" => "Tipo Receta",
         ];
         foreach ($this->Detalles as $key => $detalle) {
             $attr["Detalles.{$key}.Cantidad"] = "";

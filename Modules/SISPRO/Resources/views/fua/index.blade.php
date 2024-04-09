@@ -6,12 +6,14 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>FUA</title>
 
-    <link href="{{ asset('fua/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/fua.css') }}" rel="stylesheet">
 </head>
 <body>
 
     @php
         // dd($fua->toArray());
+
+        
     @endphp
     <table>
         <tr>
@@ -77,10 +79,43 @@
         </tr>
 
 
-        @if ($fua->IdTipoAtencion === 3)
-            <tr>
+        {{-- @if ($fua->IdTipoAtencion === 3) --}}
+        @if ($esManual)
+            {{-- <tr>
                 <td>
                     <img src="{{url('/img/fua-reverso-emer.jpg')}}" alt="" width="940px" height="1200px">
+                    @include('sispro::fua.footer')
+                </td>
+            </tr> --}}
+
+            <tr>
+                <td>
+                    @include('sispro::fua.fua10_manual')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua11_manual')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua12_manual')
+                </td>
+            </tr>
+
+            <tr>
+                <td>
+                    @include('sispro::fua.fua13')
+                </td>
+            </tr>
+            <tr>
+                <td>
+                    @include('sispro::fua.fua14')
+                </td>
+            </tr>
+            <tr>
+                <td>
                     @include('sispro::fua.footer')
                 </td>
             </tr>

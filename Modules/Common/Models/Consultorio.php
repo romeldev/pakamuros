@@ -69,6 +69,16 @@ class Consultorio  extends ModelSIGH
         'TiempoPromedioAtencion' => 'integer',
     ];
 
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->IdConsultorio,
+                'text'  => $item->Nombre
+            ];
+        });
+    }
+
     public function servicio()
     {
         return $this->belongsTo(ServicioV::class, 'IdServicio', 'IdServicio')->withDefault();

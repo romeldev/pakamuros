@@ -123,7 +123,7 @@ class FarmPreVenta extends ModelSIGH
 
     public function movimientoVenta(): HasOne
     {
-        return $this->hasOne(FarmMovimientoVenta::class, 'idPreVenta', 'idPreventa');
+        return $this->hasOne(Venta::class, 'idPreVenta', 'idPreventa');
     }
 
     public function factOrdenBien(): HasOne
@@ -141,7 +141,7 @@ class FarmPreVenta extends ModelSIGH
     }
 
     public function receta(){
-        return $this->hasOneThrough(RecetaFarm::class, FarmMovimientoVenta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
+        return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
     public static function storePreVenta($request)
@@ -238,6 +238,7 @@ class FarmPreVenta extends ModelSIGH
     {
         $preventa = Self::find($request->IdPreVenta);
         if (!$preventa) throw new \Exception("Preventa no encontrada", 1);
+        if ( $preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
         $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
         $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
         $preventa->idUsuarioModifica = auth()->id();

@@ -5,9 +5,45 @@ export default [
         component: require('@moduleFarm/views/VentasView.vue').default,
     },
     {
+        path: "/spa/farmacia/inventario",
+        name: "farmacia.inventario",
+        component: require('@moduleFarm/views/InventarioView.vue').default,
+    },
+    {
         path: "/spa/farmacia/nota/ingreso",
         name: "farmacia.nota.ingreso",
         component: require('@moduleFarm/views/NotaIngresoView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/nota/salida",
+        name: "farmacia.nota.salida",
+        component: require('@moduleFarm/views/NotaSalidaView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/almacen/nota/ingreso",
+        name: "farmacia.almacen.nota.ingreso",
+        component: require('@moduleFarm/views/NotaIngresoAlmView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/almacen/nota/salida",
+        name: "farmacia.almacen.nota.salida",
+        component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
+    },
+
+    {
+        path: "/spa/farmacia/intervencion-sanitaria",
+        name: "farmacia.intervencion_sanitaria",
+        component: require('@moduleFarm/views/IntervencionSanitaria.vue').default,
+    },
+    {
+        path: "/spa/farmacia/dependencia",
+        name: "farmacia.dependencia",
+        component: require('@moduleFarm/views/DependenciaView.vue').default,
+    },
+    {
+        path: "/spa/farmacia",
+        name: "farmacia",
+        component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
         path: "/spa/farmacia/reporte",
@@ -62,6 +98,16 @@ export default [
                 path: "saldos-detallado",
                 name: "farmacia.reporte.saldos.detallado",
                 component: require('@moduleFarm/components/reports/ReporteSaldoDetallado').default,
+            },
+            {
+                path: "kardex",
+                name: "farmacia.reporte.kardex",
+                component: require('@moduleFarm/views/KardexView').default,
+            },
+            {
+                path: "devoluciones-paciente",
+                name: "farmacia.reporte.devoluciones.paciente",
+                component: require('@moduleFarm/views/DevolucionPacienteView').default,
             },
         ],
     },

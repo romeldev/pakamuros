@@ -9,6 +9,10 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
+
+
+
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -379,6 +383,14 @@
             </v-card-text>
 
             <v-card-actions>
+
+                <v-btn small class="info"
+                    v-if="form.Paciente.IdPaciente"
+                    @click="goHojaFiliacion(form.Paciente.IdPaciente)"
+                >
+                    Hoja de filiación
+                </v-btn>
+
                 <v-chip color="orange"
                     text-color="white"
                     v-if="form.EsCitaAdicional"
@@ -558,10 +570,16 @@ export default {
 
             loadingHistorial: false,
             historial: [],
+
+            itemAux: null, // pra websocket
+            ocupado: null,
         }
     },
 
     mounted() {
+    },
+    created(){
+        //this.websocket();
     },
 
     computed: {
@@ -600,6 +618,22 @@ export default {
     },
 
     methods: {
+        goHojaFiliacion(IdPaciente) {
+            window.open(`/archivoclinico/pacientes/${IdPaciente}/hoja-filiacion`, '_blank')
+        },
+        
+        async lanzarEvento(item,action){
+            try {
+                await axios.post(`${this.apiResource}/evento/message`,{
+                    formData: { ...item, 'action':action }
+                })
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al eliminar cupo')
+            } finally {
+                this.loadingHistorial = false
+            }
+        },
         openBuscarReferencia() {
             const payload = {
                 IdTipoDocumento: this.form.Paciente.IdDocIdentidad,
@@ -627,7 +661,7 @@ export default {
 
         openFuaForm() {
             if(!this.form.IdFua) {
-                this.$refs.FuaForm.open({action: 'create', item: {IdAtencion: this.form.IdAtencion, Manual: true}})
+                this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.form.IdAtencion], Manual: true}})
             }else {
                 // this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.form.IdFua}})
                 // abrir path en otra ventana
@@ -718,6 +752,7 @@ export default {
             this.form.reset()
             this.dialog = true
             this.action = action
+            this.itemAux = item
 
 
             if(action=='create') {
@@ -728,6 +763,7 @@ export default {
 
             if(!this.loadedMeta) await this.getMeta()
             if(action==='create') {
+                
                 const programacion = await this.getProgramacion(item.IdProgramacion)
                 this.form.IdProgramacion = programacion.IdProgramacion
                 this.form.IdTipoServicio = programacion.IdTipoServicio
@@ -756,14 +792,16 @@ export default {
                 this.getHistorial(this.form.Paciente.IdPaciente)
             }
         },
-
-        close() {
+        async close() {
+            //elimino el cupo creado y lanzo websocket
+            if (this.action == 'create' && !this.itemAux.EsCitaAdicional) {    
+                await this.lanzarEvento(this.itemAux,'cerrar')
+            }
             this.form.clear()
             this.form.reset()
             this.dialog = false
             this.historial = []
         },
-
 
         async getHistorial(IdPaciente) {
             try {
@@ -830,6 +868,8 @@ export default {
 
                 if(this.form.Filiacion.CodigoEstab!==this._codigoEstab) {
                     this.form.IdTipoReferenciaOrigen = 1
+
+                    this.form.IdOrigenAtencion = 12 // Referencia
                 }
             }
         },
@@ -876,7 +916,7 @@ export default {
                 if( this.action== 'create'){
                     this.$toast('success', 'Cita registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                    this.$refs.PrintTicket.open(data.data.IdAtencion, 2)
+                    this.$refs.PrintTicket.open(data.data.IdAtencion)
 
                     let formData = data.data
                     formData.FechaIngreso = this.$moment(formData.FechaIngreso).format('YYYY-MM-DD')

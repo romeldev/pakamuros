@@ -1,50 +1,54 @@
 <template>
-    <v-card class="mx-auto mt-5" width="400" flat>
-        <v-card-text class="text-center">
-            <v-btn class="info" @click="$refs.ConsultaReferencia.open()">Consultar Referencia</v-btn>
-        </v-card-text>
+    <div>
+        <ReporteAnestesiologo ref="ReporteAnestesiologo" />
 
-        <ConsultaReferencia ref="ConsultaReferencia" />
+        <v-text-field class="pa-5"
+            outlined
+            v-model="diagnostico"
+            dense
+            hide-details="auto"
+            placeholder="Seleccione diagnostico"
+        
+        >
+            <template v-slot:append-outer>
+                <BuscarDiagnosticoDialog ref="BuscarDiagnosticoDialog" @select="handleBuscarDiagnostico"/>
+            </template>
+        </v-text-field>
 
-        <ConsultaColegioMedico ref="ConsultaColegioMedico" />
-
-        <AdmisionForm ref="AdmisionForm" />
-    </v-card>
+    </div>
 </template>
 
 <script>
-import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
-
+import ReporteAnestesiologo from '@moduleCQX/components/ReporteAnestesiologo/ReporteAnestesiologo.vue'
 export default {
-
     components: {
-        AdmisionForm,
+        ReporteAnestesiologo,
     },
 
+    data() {
+        return {
+            diagnostico: null,
+        }
+    },
 
     mounted() {
         this.$nextTick(() => {
-            // this.$refs.ConsultaReferencia.open()
+            // this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
+            // return 
 
-            this.$refs.ConsultaColegioMedico.open()
+            const item = {
+                IdSolicitudSop: 11470,
+                IdReporteAc: 3,
+            }
 
-            // this.$refs.AdmisionForm.open({
-            //     action: 'create',
-            //     item: {
-            //         IdProgramacion: 39952,
-            //         HoraInicio: '11:00',
-            //         HoraFin: '11:15',
-            //     }
-            // })
-
-            // this.$refs.AdmisionForm.open({
-            //     action: 'show',
-            //     item: {
-            //         IdAtencion: '684410',
-            //     }
-            // })
+            this.$refs.ReporteAnestesiologo.open({ action: 'edit', item })
         })
+    },
 
+    methods: {
+        handleBuscarDiagnostico(data) {
+            console.log(data)
+        }
     }
 }
 </script>

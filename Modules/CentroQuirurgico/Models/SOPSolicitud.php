@@ -10,6 +10,7 @@ use App\Models\Servicio;
 use App\Models\Sis\SeguroSis;
 use App\Models\Diagnostico;
 use App\Models\SisFiliacion;
+use App\SIGH\Models\Common\Atencion as AtencionMaster;
 use App\User;
 use Illuminate\Database\Eloquent\Model;
 
@@ -76,6 +77,11 @@ class SOPSolicitud extends Model
     //     return sprintf("%02d:%02d", $hours, $minutes);
     // }
 
+    public function programacion()
+    {
+        return $this->hasOne(Programacion::class, 'IdSolicitudSop', 'id')->withDefault();
+    }
+
     public function getEdadTextAttribute()
     {
         return $this->edad . ' ' . needle($this->tipo_edad)->Descripcion;
@@ -98,6 +104,11 @@ class SOPSolicitud extends Model
     public function getTiempoOperatorioAttribute($value)
     {
         return (float) $value / 60;
+    }
+
+    public function atencionMaster()
+    {
+        return $this->belongsTo(AtencionMaster::class, 'atencion_id', 'IdAtencion')->withDefault();
     }
 
     public function atencion()

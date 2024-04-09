@@ -9,7 +9,7 @@ use Modules\Laboratorio\Models\v1\Orden;
 
 class Receta extends ModelSIGH {
 
-    protected $table = 'RecetaCabecera';
+    protected $table = 'SIGH.dbo.RecetaCabecera';
 
     protected $primaryKey = 'idReceta';
 

@@ -129,15 +129,11 @@ class ReporteController extends Controller
       return Excel::download(new ProgramacionMedica ($data,$request->fecha_desde,$request->fecha_hasta), 'ProgramacionMedica.xlsx');
    }
    public function programacionMedica(Request $request){
-      //dd($request->all());
       $data =  $this->getProgramacionMedica($request);
       $porPagina = $request->itemsPerPage;
       $totalResultados = count($data);
-      //$totalPaginas = ceil($totalResultados / $porPagina);
       $paginaActual = $request->page;//request()->query('page', 1);
-      // Calcular el índice inicial del resultado
       $indiceInicio = ($paginaActual - 1) * $porPagina;
-      // Obtener los resultados para la página actual
       $resultadosPaginados = array_slice($data, $indiceInicio, $porPagina);
       $paginacion = new \Illuminate\Pagination\LengthAwarePaginator(
          $resultadosPaginados, // Elementos de la página actual

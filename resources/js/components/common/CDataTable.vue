@@ -3,10 +3,14 @@
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
                 @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
-                :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true" :sort-by="sortBy"
+                mobile-breakpoint="0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
+                :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
                 :sort-desc="sortDesc">
                 <template v-for="head in headerComputed" v-slot:[`item.${head.value}`]="{ item, index }">
                     <slot :name="head.value" :item="item" :index="index">{{ item[head.value] }}</slot>
+                </template>
+                <template v-slot:expanded-item="{ headers, item, index }">
+                    <slot name="expandedItem" :item="item" :headers="headers" :index="index">test</slot>
                 </template>
             </v-data-table>
         </v-col>
@@ -39,6 +43,9 @@ export default {
         // saveQuery: { type: Boolean, default: false, },
         // loadQuery: { type: Boolean, default: false, },
         queryActions: { type: Boolean, default: false, },
+        showExpand: { type: Boolean, default: false, },
+        singleExpand: { type: Boolean, default: false, },
+        itemKey: { type: String },
     },
     data: () => ({
         loading: false,

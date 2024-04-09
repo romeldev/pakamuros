@@ -4,7 +4,10 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Farmacia\Saldo;
+use Modules\Farmacia\Models\SaldoDetallado;
+use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -15,6 +18,11 @@ class CatalogoBienInsumo extends ModelSIGH
     const TIPO_MEDICAMENTO = '0';
 
     const TIPO_INSUMO = '1';
+
+    const PRECIO_COMPRA = 1;
+    const PRECIO_DISTRIBUCION = 2;
+    const PRECIO_VENTA_CONTADO = 3;
+    const PRECIO_DONACION = 4;
 
     protected $fillable = [
         'Codigo',
@@ -130,10 +138,23 @@ class CatalogoBienInsumo extends ModelSIGH
     {
         return $this->hasMany(Saldo::class, 'idProducto', 'IdProducto');
     }
+    public function saldosDetallados()
+    {
+        return $this->hasMany(SaldoDetallado::class, 'idProducto', 'IdProducto');
+    }
 
     public function preciosActivos()
     {
         return $this->precios()->where('Activo', true);
+    }
+
+    public function puntoCargaBienInsumo()
+    {
+        return $this->belongsTo(PuntoCargaBienInsumo::class, 'IdSubGrupoFarmacologico', 'IdSubGrupoFarmacologico');
+    }
+
+    public function tipoSalida(){
+        return $this->belongsTo(TipoSalidaBienInsumo::class, 'idTipoSalidaBienInsumo', 'idTipoSalidaBienInsumo')->withDefault();
     }
 
     public function saldosFarm()

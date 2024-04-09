@@ -59,10 +59,11 @@
                         <v-text-field dense outlined
                             label="Copias"
                             v-model="form.Reportes[0].copies"
+                            v-mask="'#'"
                             hide-details="auto"
+                            @change="changeCopies"
                             :error="form.errors.has('Reportes.0.copies')"
                             :error-messages="form.errors.get('Reportes.0.copies')"
-                            disabled
                         ></v-text-field>
                     </v-col>
                 </v-row>
@@ -88,7 +89,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 
 export default {
     data() {
@@ -109,7 +110,7 @@ export default {
                         name: `Ticket de Cita`,
                         url: null,
                         format: 'TICKET',
-                        copies: 1,
+                        copies: 2,
                     }
                 ],
             }),
@@ -123,8 +124,14 @@ export default {
     },
 
     methods: {
+        ...mapActions({
+            sendToPrintMany: "printer/sendToPrintMany",
+        }),
         changePrinter() {
             localStorage.setItem('cita.IdPrinterTicket', this.form.IdPrinterTicket)
+        },
+        changeCopies(value) {
+            localStorage.setItem('cita.CopiesTicket', value)
         },
 
         openCommon(Url, copies = 1) {
@@ -134,20 +141,22 @@ export default {
 
             this.form.Reportes[0].url = `${Url}?session_id=${this.$user().session_id}`
             this.form.Reportes[0].copies = copies
-            if(localStorage.getItem('common.IdPrinterTicket')) {
-                this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))
+            if(localStorage.getItem('cita.IdPrinterTicket')) {
+                this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
             }
         },
 
-        open(IdAtencion, copies = 1) {
+        open(IdAtencion) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
 
             this.form.Reportes[0].url = `${window.location.protocol}//${window.location.host}/externa/atenciones/${IdAtencion}/ticket?user=${this.$user().IdEmpleado}`
-            this.form.Reportes[0].copies = copies
             if(localStorage.getItem('cita.IdPrinterTicket')) {
                 this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
+            }
+            if (localStorage.getItem('cita.CopiesTicket')) {
+                this.form.Reportes[0].copies = parseInt(localStorage.getItem('cita.CopiesTicket'))
             }
         },
 
@@ -201,7 +210,14 @@ export default {
 
                 try {
                     this.printing = true
-                    const {data} = await this.form.post('/soporte/printers/print')
+                    // const {data} = await this.form.post('/soporte/printers/print')
+                    /*INIT DIRECT PRINT*/
+                    const resp = await this.sendToPrintMany(this.form.data())
+                    let temp = await resp.json()
+                    let data = { data: temp }
+                    data.state = temp.some(x => x.success == false) ? false : true
+                    data.message = temp[0].error || { message: 'Error al imprimir' }
+                    /*END DIRECT PRINT*/
 
 
                     if(data.state) {

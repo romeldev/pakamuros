@@ -35,9 +35,11 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Caja\Models\FactOrdenBien;
+use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\Common\Models\SolicitudProcedimientoCab;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
@@ -49,6 +51,7 @@ use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\FuaAtencion;
 use NumberFormatter;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
+use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 
 class Atencion extends ModelSIGH
 {
@@ -203,6 +206,11 @@ class Atencion extends ModelSIGH
             (object)['value' => self::TC_REINGRESANTE, 'text' => 'Reingresante', 'abrev' => 'R'],
             (object)['value' => self::TC_CONTINUADOR, 'text' => 'Continuador', 'abrev' => 'C'],
         ]);
+    }
+
+    public function programacionCqx()
+    {
+        return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function getTieneEgresoAttribute()
@@ -374,6 +382,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(SolicitudProcedimiento::class, 'IdCuenta', 'IdCuentaAtencion');
     }
 
+    // public function solicitudesProcedimientosCab()
+    // {
+    //     return $this->hasMany(SolicitudProcedimientoCab::class, 'IdCuenta', 'IdCuentaAtencion');
+    // }
+
     public function recetas()
     {
         return $this->hasMany(Receta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
@@ -397,6 +410,14 @@ class Atencion extends ModelSIGH
     public function visitasMedicas()
     {
         return $this->hasMany(VisitaMedica::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function odontoEvaluaciones(){
+        return $this->hasMany(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion');
+    }
+
+    public function ultimaOdontoEvaluacion(){
+        return $this->hasOne(OdontoEvaluacion::class, 'cuenta_id', 'IdCuentaAtencion')->latest('id')->withDefault();
     }
 
     public function recetaGrupos()
@@ -754,16 +775,24 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(CondicionMaterna::class, 'idCondicionMaterna', 'IdCondicionMaterna')->withDefault();
     }
 
-    public function ordenesBienes(){
+    public function ordenesBienes()
+    {
         return $this->hasMany(FactOrdenBien::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    public function preventasFarm(){
+    public function preventasFarm()
+    {
         return $this->hasMany(FarmPreVenta::class, 'idCuentaAtencion', 'IdCuentaAtencion');
     }
 
-    public function referencia(){
-        return $this->hasOne(Referencia::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    public function condicionAlEstab()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionALEstab', 'IdTipoCondicionPaciente');
+    }
+
+    public function condicionAlServ()
+    {
+        return $this->belongsTo(CondicionPaciente::class, 'IdTipoCondicionAlServicio', 'IdTipoCondicionPaciente');
     }
 
     public function getTieneAltaAttribute()
@@ -829,7 +858,7 @@ class Atencion extends ModelSIGH
     public function getInfoTextAttribute()
     {
         $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
-        return implode([
+        return implode('',[
             "F.ING:" . $this->FechaHoraIngreso->format('Y-m-d H:i'),
             "(" . $this->tipoFinanciamiento->Descripcion . ")",
             "(" . $this->Cuenta->Estado->Descripcion . ")",
@@ -934,6 +963,31 @@ class Atencion extends ModelSIGH
         // Cerrar Atencion y Cuenta
         // $this->IdEstado = EstadoAtencion::CERRADO;
         // $this->Cuenta->IdEstado = EstadoCuenta::CERRADO;
+
+        // Guardar condicion el paciente
+        $this->saveCondicionPaciente();
+    }
+
+    public function saveCondicionPaciente()
+    {
+        if(!$this->IdTipoCondicionALEstab) {
+            $this->IdTipoCondicionALEstab = Paciente::calCondEstab(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+            );
+        }
+
+        if(!$this->IdTipoCondicionAlServicio) {
+            $this->IdTipoCondicionAlServicio = Paciente::calCondServ(
+                $this->IdPaciente,
+                $this->FechaHoraIngreso,
+                $this->IdAtencion,
+                $this->IdServicioIngreso
+            );
+        }
+
+        $this->save();
     }
 
     public function deleteEgreso()

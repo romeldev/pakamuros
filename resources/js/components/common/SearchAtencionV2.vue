@@ -57,7 +57,7 @@
                         <template #NroDocumento="{ item }">
                             {{ item.Paciente?.NroDocumento }}
                         </template>
-                        
+
                         <template #actions="{ item }">
                             <v-btn @click="selected(item)" x-small icon outlined color="primary"
                                 :disabled="disableSelectFunction ? disableSelectFunction(item) : false">
@@ -119,7 +119,7 @@ export default {
             { text: "", value: "actions", sortable: false, width: "2rem" },
         ],
         searchOpts: [
-            { text: "N°Historia/DOC", value: "doc" },
+            { text: "N°DOC/HC", value: "doc" },
             { text: "N°Archivo", value: "hc" },
             { text: "Cuenta", value: "cuenta" },
             { text: "Apellidos", value: "apellidos" },

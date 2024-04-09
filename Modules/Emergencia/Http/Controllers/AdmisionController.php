@@ -122,7 +122,8 @@ class AdmisionController extends Controller
     public function bill(Atencion $atencion)
     {
         $data['atencion'] = $atencion;
-        $view = view('emergencia::tickets.bill', compact('atencion'));
+        $usuarioImprime = getUserAuth()->ApellidosNombres ?? 'Desconocido';
+        $view = view('emergencia::tickets.bill', compact('atencion','usuarioImprime'));
         // return $view;
 
         $factor = 2.845;

@@ -10,9 +10,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::get('ici_mensual', 'FarmaciaReporteController@reporte_ici_mensual');
         Route::get('saldo_almacen', 'FarmaciaReporteController@reporte_saldo_almacen');
         Route::get('consumo_paciente', 'FarmaciaReporteController@reporte_consumo_paciente_pdf');
-        Route::get('saldo-detallado','FarmaciaReporteController@reporteSaldoDetallado');
-        Route::get('saldo-detallado/excel','FarmaciaReporteController@reporteSaldoDetalladoExcel');
-        Route::get('buscar-producto','FarmaciaReporteController@buscarProducto');
+        Route::get('saldo-detallado', 'FarmaciaReporteController@reporteSaldoDetallado');
+        Route::get('saldo-detallado/excel', 'FarmaciaReporteController@reporteSaldoDetalladoExcel');
+        Route::get('buscar-producto', 'FarmaciaReporteController@buscarProducto');
     });
 
     // Peticiones asociadas a reportes
@@ -48,6 +48,13 @@ Route::group(['prefix' => 'farmacia'], function () {
             Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
+
+        //KARDEX
+        Route::get('kardex', 'KardexController@index');
+        Route::get('kardex/export/{format}', 'KardexController@export');
+        //DEVOLUCION-PACIENTES
+        Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
+        Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA
@@ -58,11 +65,37 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::post('notificacionVencidos', 'MovimientoController@movimientosVencidos');
     });
 
-    Route::apiResource('venta', 'VentaController')->only(['index', 'show','store','destroy']);
-    Route::get('venta/{venta}/ticket','VentaController@ticket');
+    Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
+    Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
-    Route::get('preventa/{preventa}/ticket','PreventaController@ticket');
+    Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
+    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy','update'])->parameters(['inventario' => 'inventario']);
+    Route::get('inventario/{inventario}/index', 'InventarioController@index');
+    //Route::get('inventario/{inventario}/update', 'InventarioController@update');
+
     Route::group(['prefix' => 'nota'], function () {
-        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show'])->parameters(['ingreso' => 'ingreso']);
+        //nota de ingreso
+        Route::apiResource('ingreso', 'NotaIngresoController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('ingreso/{ingreso}/{formato}', 'NotaIngresoController@export');
+        Route::get('test/fix', 'NotaIngresoController@fix');
+        //nota de salida
+        Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/{formato}', 'NotaSalidaController@export');
+
     });
+    Route::group(['prefix' => 'almacen/nota'], function () {
+        //nota de ingreso
+        Route::apiResource('ingreso', 'NotaIngresoAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['ingreso' => 'ingreso']);
+        Route::get('ingreso/{ingreso}/{formato}', 'NotaIngresoAlmController@export');
+        //nota de salida
+        Route::apiResource('salida', 'NotaSalidaAlmController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
+        Route::get('salida/{salida}/{formato}', 'NotaSalidaAlmController@export');
+    });
+    //intervencion-sanitaria
+    Route::apiResource('intervencion-sanitaria', 'IntervencionSanitariaController')
+        ->only(['index', 'show', 'store', 'destroy'])
+        ->parameters(['intervencion-sanitaria' => 'programa']);
+    Route::get('intervencion-sanitaria/{salida}/{formato}', 'IntervencionSanitariaController@export');
+    Route::apiResource('dependencia', 'DependenciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['dependencia' => 'dependencia']);
+    Route::apiResource('almacen', 'FarmaciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['almacens' => 'almacens']);
 });

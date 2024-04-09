@@ -42,6 +42,10 @@ class PacienteRequest extends FormRequest
             'IdTipoNumeracion' => 'required',
             'FechaNacimiento' => 'required|date',
             'Email' => 'nullable|email',
+
+            'FactorRh' => 'nullable|in:-,+',
+            'GrupoSanguineo' => 'nullable|in:A,B,AB,O',
+            'Religion' => 'nullable',
         ];
 
         if($this->IdTipoNumeracion==sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual){
