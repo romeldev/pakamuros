@@ -4,11 +4,11 @@ namespace Modules\Farmacia\Models;
 
 class DependenciaExterna  extends Almacen
 {
-    protected static function booted()
-    {
-        static::addGlobalScope('DependenciaExterna', function ($query) {
-            $query->where('idTipoLocales', 'X')
-                ->where('IdAlmacen', '>', 0);
-        });
-    }
+    // protected static function booted()
+    // {
+    //     static::addGlobalScope('DependenciaExterna', function ($query) {
+    //         $query->where('idTipoLocales', 'X')
+    //             ->where('IdAlmacen', '>', 0);
+    //     });
+    // }
 }

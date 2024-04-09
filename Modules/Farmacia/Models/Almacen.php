@@ -50,6 +50,41 @@ class Almacen  extends ModelSIGH
         return $this->belongsTo(TipoSuministro::class, 'idTipoSuministro', 'idTipoSuministro')->withDefault();
     }
 
+    public static function dias()
+    {
+        return collect([
+            ['value' => '1', 'text' => 'Lunes'],
+            ['value' => '2', 'text' => 'Martes'],
+            ['value' => '3', 'text' => 'Miercoles'],
+            ['value' => '4', 'text' => 'Jueves'],
+            ['value' => '5', 'text' => 'Viernes'],
+            ['value' => '6', 'text' => 'Sabado'],
+            ['value' => '7', 'text' => 'Domingo'],
+        ]);
+    }
+
+    public static function estadosRegeneracion()
+    {
+        return collect([
+            ['value' => 'T', 'text' => 'Terminado'],
+            ['value' => 'P', 'text' => 'Proceso'],
+        ]);
+    }
+
+    public function getDiasAttribute()
+    {
+        $dias = $this->regenerarDias;
+        return collect(self::dias())->filter(function ($item) use ($dias) {
+            return in_array($item['value'], $dias);
+        });
+    }
+
+    public function getEstadoRegeneracionObjAttribute()
+    {
+        $estado = $this->regenerarEstado;
+        return collect(self::estadosRegeneracion())->firstWhere('value', $estado);
+    }
+
     public function getRegenerarEstadoAttribute($value)
     {
         return trim($value);
@@ -57,7 +92,7 @@ class Almacen  extends ModelSIGH
 
     public function getRegenerarDiasAttribute($value)
     {
-        return trim($value);
+        return trim($value) ? str_split( $value,1) : [];
     }
 
     public function saveData($request)

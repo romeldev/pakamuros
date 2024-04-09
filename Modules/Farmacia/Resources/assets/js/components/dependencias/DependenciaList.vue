@@ -2,11 +2,11 @@
     <v-card elevation="0">
         <v-card-subtitle>
             <CDataFilter :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can(permissions, 'A')">
+                clearable @click:create="$emit('click:crud')" :crud="$can(permissions, 'A')">
                 <template #body.append>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Nombre" v-model="form.descripcion" hide-details dense outlined
-                            clearable @keydown.enter="getData()">
+                        <v-text-field label="Nombre" v-model="form.descripcion" hide-details dense outlined clearable
+                            @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -62,10 +62,11 @@ export default {
             { text: 'TipoLocal', value: 'TipoLocal' },
             { text: 'TipoSuministro', value: 'TipoSuministro' },
             { text: 'CodigoSISMED', value: 'CodigoSISMED' },
-            { text: 'Dias Reg.', value: 'RegenerarDias' },
+            { text: 'Dias Reg.', value: 'RegenerarDiasText' },
             { text: 'Hora Reg.', value: 'RegenerarHora' },
+            { text: 'Estado Reg.', value: 'RegenerarEstadoText' },
             { text: 'Estado', value: 'Estado' },
-            { text: '', value: 'actions' },
+            { text: '', value: 'actions', width: '2rem' },
         ],
     }),
     computed: {
@@ -75,7 +76,7 @@ export default {
         },
     },
     created() {
-        this.getResources();
+        // this.getResources();
     },
     methods: {
         ...mapActions({
@@ -93,7 +94,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListKardex');
+                let { data } = await this.fetchCommon('getMetaDependenciaForm');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);

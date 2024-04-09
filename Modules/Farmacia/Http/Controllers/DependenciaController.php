@@ -25,8 +25,9 @@ class DependenciaController extends Controller
         ])
             ->OrderBy('descripcion', 'asc');
 
-        isset($request->descripcion) && $query->whereDate('descripcion', $request->descripcion);
-        isset($request->codigoSISMED) && $query->whereDate('codigoSISMED', $request->codigoSISMED);
+        // dd($request->all());
+        isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
+        isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
         return $query;
     }
 }

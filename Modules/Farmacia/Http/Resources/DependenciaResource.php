@@ -27,8 +27,10 @@ class DependenciaResource extends JsonResource
             'EstadoColor' => $this->idEstado ? 'success' : 'error', // 'success' : 'danger
             'CodigoSISMED' => $this->codigoSISMED,
             'RegenerarDias' => $this->regenerarDias,
+            'RegenerarDiasText' => $this->Dias->implode('text', ', '),
             'RegenerarHora' => $this->regenerarHora,
             'RegenerarEstado' => $this->regenerarEstado,
+            'RegenerarEstadoText' => optional($this->EstadoRegeneracionObj)['text'],
         ];
     }
 }
