@@ -9,12 +9,12 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="12">
-                    <v-text-field label="Nombre" hide-details="auto" dense outlined v-model="form.Descripcion"
+                    <v-text-field label="Nombre" hide-details="auto" dense outlined clearable v-model="form.Descripcion"
                         :readonly="readonly" :loading="form.busy" :error-messages="form.errors.get('Descripcion')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6">
-                    <v-autocomplete label="Tipo local" hide-details="auto" dense outlined readonly
+                    <v-autocomplete label="Tipo local" hide-details="auto" dense outlined readonly disabled
                         v-model="form.IdTipoLocales" :items="meta['tiposLocales']" :loading="form.busy"
                         :error-messages="form.errors.get('IdTipoLocales')">
                     </v-autocomplete>
@@ -26,15 +26,16 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="Codigo SISMED" hide-details="auto" dense outlined v-model="form.CodigoSISMED"
-                        :readonly="readonly" :loading="form.busy" :error-messages="form.errors.get('CodigoSISMED')">
+                    <v-text-field label="Codigo SISMED" hide-details="auto" dense outlined clearable
+                        v-model="form.CodigoSISMED" :readonly="readonly" :loading="form.busy"
+                        :error-messages="form.errors.get('CodigoSISMED')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6">
                     <v-checkbox v-model="form.IdEstado" :label="form.IdEstado ? 'ACTIVO' : 'INACTIVO'" dense
                         :color="form.IdEstado ? 'success' : 'error'" class="custom-checkbox" hide-details></v-checkbox>
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" v-if="false">
                     <v-card outlined>
                         <v-card-subtitle class="py-2">
                             REGENERAR SALDOS AUTOMÁTICAMENTE
@@ -44,7 +45,7 @@
                         <v-card-text>
                             <v-row dense>
                                 <v-col cols="6">
-                                    <v-autocomplete label="DÍAS" hide-details="auto" dense outlined multiple
+                                    <v-autocomplete label="DÍAS" hide-details="auto" dense outlined multiple clearable
                                         v-model="form.RegenerarDias" :items="meta['dias']" :loading="form.busy"
                                         :error-messages="form.errors.get('RegenerarDias')">
                                     </v-autocomplete>
@@ -53,14 +54,14 @@
                                     <v-row dense>
                                         <v-col cols="12">
                                             <v-text-field label="Hora inicio del proceso" hide-details="auto" dense
-                                                outlined type="time" v-model="form.RegenerarHora" :readonly="readonly"
-                                                :loading="form.busy" v-mask="'##:##'"
+                                                outlined clearable type="time" v-model="form.RegenerarHora"
+                                                :readonly="readonly" :loading="form.busy" v-mask="'##:##'"
                                                 :error-messages="form.errors.get('RegenerarHora')">
                                             </v-text-field>
                                         </v-col>
                                         <v-col cols="12">
                                             <v-autocomplete label="Estado actual" hide-details="auto" dense outlined
-                                                readonly v-model="form.RegenerarEstado" :loading="form.busy"
+                                                readonly clearable v-model="form.RegenerarEstado" :loading="form.busy"
                                                 :items="meta['estadosRegeneracion']"
                                                 :error-messages="form.errors.get('RegenerarEstado')">
                                             </v-autocomplete>
@@ -69,6 +70,11 @@
                                 </v-col>
                             </v-row>
                         </v-card-text>
+                        <v-card-actions>
+                            <v-alert type="error" dense>El sistema no permitirá registrar <b>NI, NS, VENTAS,
+                                    INTERVENCIONES SANITARIAS, SALIDA DE DONACIONES</b> hasta que se termine el
+                                proceso <b>REGENERAR SALDOS</b></v-alert>
+                        </v-card-actions>
                     </v-card>
                 </v-col>
             </v-row>
@@ -144,7 +150,10 @@ export default {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
                 } if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.IdAlmacen);
+                    this.$emit("event:success", data);
+                } else {
+                    let { data } = await this.form.put(this.apiUrl + '/' + this.form.IdAlmacen);
                     this.$emit("event:success", data);
                 }
                 this.$toast('success', "Operación realizada con éxito");
