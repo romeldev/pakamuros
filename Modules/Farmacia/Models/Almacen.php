@@ -101,6 +101,7 @@ class Almacen  extends ModelSIGH
 
     public function saveData($request)
     {
+        $action = 'A';
         $this->descripcion = $request->Descripcion;
         $this->idTipoLocales = $request->IdTipoLocales;
         $this->idTipoSuministro = $request->IdTipoSuministro;
@@ -110,11 +111,13 @@ class Almacen  extends ModelSIGH
         $this->regenerarHora = $request->RegenerarHora;
         $this->regenerarEstado = $request->RegenerarEstado;
         if ($this->idAlmacen > 0) {
+            $action = 'M';
             //UPDATE
         } else{
             $this->idAlmacen = $this->max('idAlmacen') + 1;
         }
         $this->save();
+        auditSIGH($this, $action);
         return $this;
     }
 

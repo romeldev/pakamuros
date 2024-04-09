@@ -44,6 +44,7 @@ class DependenciaController extends Controller
     {
         $dependencia->idEstado = 0;
         $dependencia->save();
+        auditSIGH($dependencia, 'E');
         return response()->json('ok');
     }
 
@@ -56,7 +57,6 @@ class DependenciaController extends Controller
         ])
             ->OrderBy('descripcion', 'asc');
 
-        // dd($request->all());
         isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
         isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
         return $query;

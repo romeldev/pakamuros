@@ -44,6 +44,7 @@ class FarmaciaController extends Controller
     {
         $almacen->idEstado = 0;
         $almacen->save();
+        auditSIGH($almacen, 'E');
         return response()->json('ok');
     }
 
