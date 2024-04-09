@@ -25,7 +25,6 @@ class Almacen  extends ModelSIGH
     protected $casts = [
         'idAlmacen' => 'integer',
         'idEstado' => 'boolean',
-        // 'regenerarDias' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)
