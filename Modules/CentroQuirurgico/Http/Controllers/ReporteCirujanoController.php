@@ -118,7 +118,7 @@ class ReporteCirujanoController extends Controller
     public function documento(ReporteCirujano $reporteCirujano)
     {
         $doc = $reporteCirujano->documento;
-        $contentB64 = $doc->Original?? $doc->Firmado;
+        $contentB64 = $doc->Firmado?? $doc->Original;
         $contents = base64_decode($contentB64);
         return response($contents)
             ->header('Content-Type', 'application/pdf')

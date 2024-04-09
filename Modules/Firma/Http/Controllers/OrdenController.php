@@ -23,8 +23,6 @@ class OrdenController extends Controller
 
     public function bajar($id)
     {
-        // $path = 'D:\af0a3e790aec4138ab3304aba0f15796.7z';
-        // return response()->download($path, 'af0a3e790aec4138ab3304aba0f15796.7z')->deleteFileAfterSend(false);
         $orden = Orden::whereUuid($id)->first();
         $paquete = $orden->generarPaquete();
         return response()->download($paquete,  basename($paquete))->deleteFileAfterSend(false);

@@ -116,10 +116,10 @@ class Orden extends ModelDOC {
 
 
             $parametro->stampposxy = true;
-            $parametro->firmax = 115;
-            $parametro->firmay = -105;
+            $parametro->firmax = 30;
+            $parametro->firmay = -40;
             $parametro->firmaw = 140;
-            $parametro->firmah = 34;
+            $parametro->firmah = 30;
 
             // $parametro->numerostamp = $documento->Documentable->Titulo?? 'Ninguno';
             // $parametro->numerostamp = 'RECETA';
