@@ -6,7 +6,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-use Modules\Farmacia\Models\Almacen;
+//use Modules\Farmacia\Models\Almacen;
+use App\Models\Farmacia\FarmAlmacen;
 
 use Modules\Farmacia\Models\Inventario;
 

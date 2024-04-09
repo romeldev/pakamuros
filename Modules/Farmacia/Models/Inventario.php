@@ -8,8 +8,9 @@ use FarmEstadoInventario;
 
 
 use Awobaz\Compoships\Compoships;
-use Modules\Farmacia\Models\Almacen;
-use App\SIGH\Models\Common\FarmAlmacen;
+//use Modules\Farmacia\Models\Almacen;
+//use App\SIGH\Models\Common\FarmAlmacen;
+use App\Models\Farmacia\FarmAlmacen;
 use Modules\Farmacia\Models\TipoInventario;
 use Modules\Farmacia\Models\EstadoInventario;
 use Modules\Farmacia\Models\DetalleInventario;
@@ -51,9 +52,13 @@ class Inventario extends ModelSIGH
     {
         return $this->belongsTo(InventarioCabecera::class, 'idInventario', 'idInventario');
     }
+    // public function almacen()
+    // {
+    //     return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+    // }
     public function almacen()
     {
-        return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+        return $this->belongsTo(FarmAlmacen::class, 'idAlmacen', 'idAlmacen');
     }
 
     public function estadoinventario()

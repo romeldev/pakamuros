@@ -22,7 +22,7 @@ class InventarioResource extends JsonResource
             'idInventario' => $this->idInventario,
             //'IdTipoServicio' => $this->IdTipoServicio,
            // 'idAlmacen' => $this->idAlmacen,
-            'idAlmacen' => $this->almacen->idAlmacen,
+           // 'idAlmacen' => $this->almacen->idAlmacen,
             'nombreAlmacen' => $this->almacen->descripcion,
             'numeroInventario' => $this->numeroInventario,
             'FechaCierre' => $this->FechaCierre,
@@ -34,8 +34,6 @@ class InventarioResource extends JsonResource
             'idTipoInventario' => $this->idTipoInventario,
             //'almacen' => $this->almacen->descricpion,
             
-
-           
         ];
     }
 }

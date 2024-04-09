@@ -10,16 +10,15 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="4">
-                  <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
+                  <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
                        :items="almacenes" :readonly="readonly" :loading="form.busy"
                       :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
-                  </v-autocomplete>
-
-                  
-                  <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined 
-                        v-model="form.idAlmacen" :items="almacenes" item-text="text" item-value="value" :readonly="readonly" 
-                        :loading="form.busy" :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
                   </v-autocomplete> -->
+
+                  <v-autocomplete label="Farmacias" hide-details="auto" dense outlined 
+                        v-model="form.IdTipoConcepto" :items="almacenes" item-text="text" item-value="value" :readonly="readonly" 
+                        :loading="form.busy" :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
+                  </v-autocomplete>
               </v-col>
                 <v-col cols="8">
                     <v-row dense>
@@ -162,12 +161,7 @@
                                 <v-icon>mdi-cursor-pointer</v-icon>
                                </v-btn>
                             </template> -->
-                      
-
-
-                
-                    
-                    
+   
                     </CSlimDataTable>
                 </v-col>
                 <v-col cols="10"  v-if="ocultoetiquetas">
@@ -434,7 +428,6 @@ export default {
             }
         },
 
-       
         async addClose() {
             
             try {
@@ -471,7 +464,6 @@ export default {
                 if(data.idEstadoInventario != "Cerrado"){
                     this.disabledForm = false;
                 }
-
                 //edito
                 this.ocultoetiquetas = false; //ocultame etiquetas;
                 
@@ -499,23 +491,25 @@ export default {
         
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
             //sghVentaEstrategico
-            if (IdTipoSalidaBienInsumo == 3) {
-                let { value } = await Swal.fire({
-                    text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
-                    icon: 'question',
-                    showDenyButton: true,
-                    confirmButtonText: "Si, solo VENTA!",
-                    denyButtonText: "No, solo ESTRATEGICO!",
-                });
-                if (value) return 1;
-                return 2;
-            } else {
-                return IdTipoSalidaBienInsumo;
-            }
+            // if (IdTipoSalidaBienInsumo == 3) {
+            //     let { value } = await Swal.fire({
+            //        // text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
+            //        // icon: 'question',
+            //         //showDenyButton: true,
+            //       //  confirmButtonText: "Si, solo VENTA!",
+            //        // denyButtonText: "No, solo ESTRATEGICO!",
+            //     });
+            //     if (value) return 1;
+            //     return 2;
+            // } else {
+            //     return IdTipoSalidaBienInsumo;
+            // }
         },
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
+           // this.form.IdTipoSalidaBienInsumo = this.IdTipoSalidaBienInsumo;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+           //let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
@@ -803,56 +797,56 @@ export default {
             this.form.DocumentoIdTipo = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
 
-            /**NINGUN DOCUMENTO */
-            let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
-            let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
-            this.disable.DocumentoNumero = docNinguno;
-            this.disable.FechaRecepcion = docNinguno;
-            this.disable.DocumentoOrigenNumero = docONinguno;
-            this.disable.FechaDocOrigen = docONinguno;
+            // /**NINGUN DOCUMENTO */
+            // let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
+            // let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
+            // this.disable.DocumentoNumero = docNinguno;
+            // this.disable.FechaRecepcion = docNinguno;
+            // this.disable.DocumentoOrigenNumero = docONinguno;
+            // this.disable.FechaDocOrigen = docONinguno;
 
-            /**ES COMPRA */
-            let NiEsCompra = this.concepto?.NiEsCompra;
-            if (NiEsCompra) {
-                let notConcept01 = item.ConceptoCodigo != '01';
-                this.disable.IdTipoProceso = notConcept01;
-                this.disable.IdTipoCompra = notConcept01;
-                this.disable.NumeroProceso = notConcept01;
-                this.disable.RUC = false;
-            } else {
-                this.disable.IdTipoProceso = true;
-                this.disable.IdTipoCompra = true;
-                this.disable.NumeroProceso = true;
-                this.disable.RUC = true;
-                this.form.IdTipoCompra = 1;
-                this.form.IdTipoProceso = 1;
-            }
+            // /**ES COMPRA */
+            // let NiEsCompra = this.concepto?.NiEsCompra;
+            // if (NiEsCompra) {
+            //     let notConcept01 = item.ConceptoCodigo != '01';
+            //     this.disable.IdTipoProceso = notConcept01;
+            //     this.disable.IdTipoCompra = notConcept01;
+            //     this.disable.NumeroProceso = notConcept01;
+            //     this.disable.RUC = false;
+            // } else {
+            //     this.disable.IdTipoProceso = true;
+            //     this.disable.IdTipoCompra = true;
+            //     this.disable.NumeroProceso = true;
+            //     this.disable.RUC = true;
+            //     this.form.IdTipoCompra = 1;
+            //     this.form.IdTipoProceso = 1;
+            // }
 
-            /**ES DEVOLUCION PACIENTE*/
-            this.form.Foraneo = false;
-            this.disable.Foraneo = true;
-            let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
-            this.disable.Foraneo = !NiEsDevolucionPaciente;
-            this.disable.HC = !NiEsDevolucionPaciente;
-            this.disable.IdCuenta = !NiEsDevolucionPaciente;
-            if (NiEsDevolucionPaciente) {
-                this.disable.DocumentoOrigenNumero = true;
-                this.disable.FechaDocOrigen = true;
-                this.disable.FechaRecepcion = false;
-            }
+            // /**ES DEVOLUCION PACIENTE*/
+            // this.form.Foraneo = false;
+            // this.disable.Foraneo = true;
+            // let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
+            // this.disable.Foraneo = !NiEsDevolucionPaciente;
+            // this.disable.HC = !NiEsDevolucionPaciente;
+            // this.disable.IdCuenta = !NiEsDevolucionPaciente;
+            // if (NiEsDevolucionPaciente) {
+            //     this.disable.DocumentoOrigenNumero = true;
+            //     this.disable.FechaDocOrigen = true;
+            //     this.disable.FechaRecepcion = false;
+            // }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
             this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
-            if (item.value == 3) {
-                //Donaciones
-                this.form.EsUnaDonacionOestrategico = 4;
-                this.disable.RUC = false;
-            } else if (item.value == 8) {
-                //Estrategicos
-                this.form.EsUnaDonacionOestrategico = 2;
-            } else {
-                this.form.EsUnaDonacionOestrategico = 0;
-            }
+            // if (item.value == 3) {
+            //     //Donaciones
+            //     this.form.EsUnaDonacionOestrategico = 4;
+            //     this.disable.RUC = false;
+            // } else if (item.value == 8) {
+            //     //Estrategicos
+            //     this.form.EsUnaDonacionOestrategico = 2;
+            // } else {
+            //     this.form.EsUnaDonacionOestrategico = 0;
+            // }
         },
 
         async getAlmacenesByConcept() {
