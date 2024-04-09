@@ -59,6 +59,7 @@ class FarmaciaController extends Controller
 
         isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
         isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
+        isset($request->idEstado) && $query->where('idEstado',  $request->idEstado);
         return $query;
     }
 }

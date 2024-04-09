@@ -14,6 +14,10 @@
                             clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <VCheckbox3 v-model="form.idEstado" valueTrue="1" valueFalse="0" label="ESTADO"
+                            @keydown.enter="getData()"></VCheckbox3>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -54,6 +58,7 @@ export default {
         form: new Form({
             descripcion: null,
             codigoSISMED: null,
+            idEstado: null
         }),
         meta: [],
         headers: [
