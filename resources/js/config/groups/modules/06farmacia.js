@@ -52,6 +52,12 @@ export default {
             to: { name: "farmacia.dependencia" },
             clave: "DependenciaExt",
         },
+        {
+            icon: "img-farmacia",
+            title: "Farmacias",
+            to: { name: "farmacia" },
+            clave: "DependenciaExt",
+        },
 
     ],
 };
