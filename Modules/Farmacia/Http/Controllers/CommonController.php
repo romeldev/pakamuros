@@ -548,4 +548,12 @@ class CommonController extends Controller
 
         return response()->json($data);
     }
+
+    public function getListDonaciones()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
 }

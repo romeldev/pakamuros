@@ -98,4 +98,5 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('intervencion-sanitaria/{salida}/{formato}', 'IntervencionSanitariaController@export');
     Route::apiResource('dependencia', 'DependenciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['dependencia' => 'dependencia']);
     Route::apiResource('almacen', 'FarmaciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['almacens' => 'almacens']);
+    Route::apiResource('donacion', 'DonacionController')->only(['index', 'store', 'destroy'])->parameters(['donacion' => 'donacion']);
 });
