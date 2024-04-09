@@ -198,7 +198,7 @@ class CommonController extends Controller
     }
 
 
-    public function getDisponibilidadOrdenSala($request)
+    public function getDisponibilidadSala($request)
     {
         $data = [];
         if($request->Fecha && $request->IdSala){

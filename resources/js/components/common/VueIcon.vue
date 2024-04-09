@@ -6,6 +6,7 @@
 
 <script>
 export default {
+    name: 'VueIcon',
     props: {
         icon: { type: String, required: true },
         color: { type: String, default: null },

@@ -25,7 +25,7 @@ class DevolucionPacienteController extends Controller
         $filtros = $request->all();
         $data = $this->getData($request, true)->get();
         $mpdf = new MPDFClass(["margin_top" => 22, "format" => "A4"]);
-        $mpdf->loadHeaderView('farmacia::reports.headers.devolucion');
+        $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
         $mpdf->loadView('farmacia::reports.devolucion.paciente', compact('data','filtros'));
         return $mpdf->stream('Devoluciones paciente ' . Carbon::now() . '.pdf');
     }

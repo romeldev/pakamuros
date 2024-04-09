@@ -46,7 +46,7 @@ Route::prefix('cqx')->group(function () {
     Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ ReporteAnestesiologoController::class, 'report' ]);
 
 
-    Route::get('/programaciones/buscar/cuentas-hosp', [ ProgramacionController::class, 'buscarCuentasHosp' ]);
+    Route::get('/programaciones/buscar/cuentas', [ ProgramacionController::class, 'buscarCuentas' ]);
     Route::get('/programaciones/buscar/solicitudes-sop', [ ProgramacionController::class, 'buscarSolicitudesSop' ]);
 
 

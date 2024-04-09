@@ -24,6 +24,7 @@ class ProgramacionBuscarSolicitudSopResource extends JsonResource
 
         return [
             'IdSolicitudSop' => $this->id,
+            'FechaEstimadaQx' => $this->fecha_estimada_qx,
             'IdPaciente' => $this->paciente_id,
             'TiempoHoras' => $this->tiempo_operatorio,
             'IdCirujano' => $this->Especialista->IdEmpleado,
@@ -62,6 +63,8 @@ class ProgramacionBuscarSolicitudSopResource extends JsonResource
                 'Sexo' => $this->AtencionMaster->Paciente->Sexo->Descripcion,
                 'FechaNacimiento' => $this->AtencionMaster->Paciente->FechaNacimiento,
             ],
+
+            'IdProgramacion' => $this->Programacion->IdProgramacion,
         ];
     }
 }

@@ -37,6 +37,7 @@ use App\SIGH\Models\SIS\TipoDocumento;
 use App\SIGH\Models\Common\FarmAlmacen;
 use App\SIGH\Models\Maestra\HisColegio;
 use Modules\Common\Models\HisProfesion;
+use Modules\Farmacia\Models\Inventario;
 use App\Http\Resources\PacienteResource;
 use App\Models\Admision\TipoEstadoCivil;
 use App\SIGH\Models\Maestra\RecetaDosis;
@@ -48,8 +49,8 @@ use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use App\SIGH\Models\Maestra\TipoEmpleado;
-use App\SIGH\Models\Maestra\TipoServicio;
 
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Maestra\TipoDestacado;
 use App\SIGH\Models\Common\TipoFinanciador;
@@ -869,19 +870,19 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
-    
-    
+
+
     public function getIdProvincia(Request $request)
     {
 
        $departamentoId = $request->input('departamentoId');
 
        $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
-       
+
        return response()->json($provincias);
 
     }
-    
+
     public function getIdDistrito(Request $request)
     {
 
@@ -889,8 +890,36 @@ class CommonController extends Controller
 
        //select * from Distritos where IdProvincia = 103;
        $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
-       
+
        return response()->json($distritos);
 
     }
+
+    public function getCierreInventario($request)
+    {
+        try {
+            $fecha_cierre = $request->input('fecha_cierre');
+            $id_inventario = $request->input('id_inventario');
+            $estado = 2; //cerrado idEstadoInventario
+
+            $inventario = Inventario::findOrFail($id_inventario);
+            $inventario->idEstadoInventario = $estado;
+            $inventario->FechaCierre = $fecha_cierre;
+            $inventario->save();
+            
+            return response()->json([
+                'success' => true,
+                'status'  => 200,
+                'message'=>'Inventario Cerrado',       
+            ],
+            200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'status'  => 500,
+                'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+
 }

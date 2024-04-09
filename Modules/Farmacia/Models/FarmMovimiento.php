@@ -129,6 +129,10 @@ class FarmMovimiento extends ModelSIGH
         return $this->hasOne(MovDocumentoView::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
+    public function programa(){
+        return $this->belongsTo(Programa::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
+
     public function getAuditTablaAttribute()
     {
         return "FarmMovimiento/$this->MovTipo/$this->MovNumero";

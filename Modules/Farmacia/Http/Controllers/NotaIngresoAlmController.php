@@ -73,7 +73,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
         return response()->json('Ok', 200);
     }
 
-    public function ticket(NotaIngreso $ingreso, $formato = '70')
+    public function export(NotaIngreso $ingreso, $formato = 'ticket')
     {
         $ingreso->load([
             "Movimiento.Detalles",
@@ -81,8 +81,19 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
-        $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        if ($formato === 'ticket') {
+            $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
+            return MPDFClass::makeTicket($html,  70);
+        } else {
+            $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
+            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
+            if ($usuarioImprime) {
+                $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
+            }
+            return $mpdf->stream();
+        }
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
