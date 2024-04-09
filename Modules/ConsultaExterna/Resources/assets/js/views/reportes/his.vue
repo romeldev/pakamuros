@@ -74,6 +74,18 @@
               :error-messages="form.errors.get('FechaFin')"
             ></v-text-field>
           </v-col>
+          <v-col cols="12" md="6" class="py-0">
+            <v-checkbox label="Agrega los Procedimientos"
+            v-model="form.procedimientos"></v-checkbox>
+            <!--label>Agrega los procedimientos</label>
+            <input type="checkbox" v-model="form.procedimientos"-->
+          </v-col>
+          <v-col cols="12" md="6" class="py-0">
+            <v-checkbox label="Agrega las Órdenes Médicas"
+            v-model="form.ordenes"></v-checkbox>
+            <!--label>Agrega ordenes médicas</label>
+            <input type="checkbox" v-model="form.procedimientos"-->
+          </v-col>
         </v-row>
       </v-card-text>
     
@@ -104,6 +116,8 @@ export default {
         IdMedico: null,
         IdServicio: null,
         Turno: null,
+        procedimientos: false,
+        ordenes: false,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
@@ -186,6 +200,8 @@ export default {
       const params = [
         `IdMedico=${this.form.IdMedico}`,
         `IdServicio=${this.form.IdServicio}`,
+        `Ordenes=${this.form.ordenes}`,
+        `Procedimientos=${this.form.procedimientos}`,
         `Turno=${this.form.Turno}`,
         `FechaFin=${this.form.FechaFin}`,
         `FechaInicio=${this.form.FechaInicio}`,

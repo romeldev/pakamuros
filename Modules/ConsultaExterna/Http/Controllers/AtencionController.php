@@ -234,16 +234,17 @@ class AtencionController extends Controller
     }
 
     public function reporteHis(Request $request)
-    {
-        $incluyeCpt = false;
+    {   
+        
+        $incluyeCpt = $request->Procedimientos == 'true' ? True : False;
+        $incuyeOm   = $request->Ordenes == 'true' ? True : False;
+
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
-
-        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
 
         $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
 
@@ -258,14 +259,20 @@ class AtencionController extends Controller
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
                 'AtencionDiagnosticos.SubClasificacionDx',
-                'RecetasDetallesServ.Item',
-            ]);
+            ])
+            ->when($incuyeOm === true, function($q){
+                $q->with('RecetasDetallesServ.Item');
+            })
+            ->when($incluyeCpt === true, function($q){
+                $q->with('Procedimientos');
+            });
 
         $atenciones = $query->get();
 
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt'));
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm'));
 
         if ($request->format == 'html') {
             return $view;

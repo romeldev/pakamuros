@@ -28,12 +28,14 @@
     $_detalles = $_detalles?? collect([]);
 
     $breakPage = $breakPage?? false;
-
+    
+    $_atencion = $_atencion?? '';
+    //dd($atencion);
 @endphp
 
 <tr class="{{ $breakPage? 'break-page': '' }}" >
     <td class="nb">&nbsp;</td>
-    <td colspan="10" class="text-left">NOMBRE Y APELLIDOS: {{ $_ApellidosNombres }}</td>
+    <td colspan="10" class="text-left">NOMBRE Y APELLIDOS: {{ $_ApellidosNombres }} </td>
     {{-- <td>03</td> --}}
     {{-- <td>04</td> --}}
     {{-- <td>05</td> --}}
