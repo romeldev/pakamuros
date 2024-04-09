@@ -9,7 +9,7 @@ export default {
             to: { name: "farmacia.almacen.nota.ingreso" },
             clave: "NI",
         },
-    
+
         {
             icon: "mdi-auto-upload",
             title: "Nota Salida Almacén",
@@ -46,6 +46,12 @@ export default {
             to: { name: "farmacia.inventario" },
             clave: "NI",
         },
-      
+        {
+            icon: "mdi-home-outline",
+            title: "Dependencias Externas",
+            to: { name: "farmacia.dependencia" },
+            clave: "DependenciaExt",
+        },
+
     ],
 };

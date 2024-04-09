@@ -42,9 +42,9 @@
         <span>Paciente:</span>
         {{ implode(' ', [$programa->paciente->NroHistoriaClinica, capitalize($programa->paciente->ApellidosNombres)]) }}
         <br>
-        <span>Diagnostico:</span>
+        {{-- <span>Diagnostico:</span>
         {{ '(' . $programa->Diagnostico->CodigoCIE10 . ') ' . $programa->Diagnostico->Descripcion }}
-        <br>
+        <br> --}}
         @if (trim($salida->Observaciones) > 0)
             {{ $salida->Observaciones }}
             <br>

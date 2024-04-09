@@ -1,17 +1,17 @@
 <template>
     <div>
-        <NotaSalidaList @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
-        <NotaSalidaForm ref="formRef" @event:success="$refs.listRef?.getData(false)" />
+        <List @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
+        <Form ref="formRef" @event:success="$refs.listRef?.getData(false)" />
     </div>
 </template>
 
 <script>
-import NotaSalidaList from "@moduleFarm/components/almacen/notaSalida/NotaSalidaList.vue"
-import NotaSalidaForm from "@moduleFarm/components/almacen/notaSalida/NotaSalidaForm.vue"
+import List from "@moduleFarm/components/notaSalidaAlm/NotaSalidaAlmList.vue"
+import Form from "@moduleFarm/components/notaSalidaAlm/NotaSalidaAlmForm.vue"
 export default {
     components: {
-        NotaSalidaList,
-        NotaSalidaForm
+        List,
+        Form
     },
 }
 </script>

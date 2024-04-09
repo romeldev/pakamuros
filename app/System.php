@@ -17,6 +17,7 @@ class System extends Model
             'AppVersion' => config('app.version'),
             'AppEnv' => config('app.env'),
             'Author' => 'developer',
+            'PrinterServerUrl' => config('printserver.url'),
             'PrinterPulling' => config('printserver.polling'),
             'EmerImprimeFua' => Parametro::findKey('SIS.EMER_IMPRIME_FUA')=='S',
             'IdEstablecimiento' => $estab? $estab->IdEstablecimiento: null,
