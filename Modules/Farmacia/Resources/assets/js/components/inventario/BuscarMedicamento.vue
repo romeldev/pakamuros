@@ -64,6 +64,7 @@ export default {
                 { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
                 { text: 'Descripcion', value: 'Descripcion' },
                 { text: 'TipoSalida', value: 'TipoSalida' },
+                { text: 'Precio', value: 'PrecioUnitario' },
                 { text: 'Precio', value: 'PrecioDistribucion' },
             ],
 
