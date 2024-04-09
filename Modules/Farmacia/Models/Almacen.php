@@ -89,6 +89,11 @@ class Almacen  extends ModelSIGH
         return trim($value);
     }
 
+    public function setRegenerarDiasAttribute(array $value)
+    {
+        $this->attributes['regenerarDias'] = implode('', $value);
+    }
+
     public function getRegenerarDiasAttribute($value)
     {
         return trim($value) ? str_split( $value,1) : [];
@@ -96,7 +101,19 @@ class Almacen  extends ModelSIGH
 
     public function saveData($request)
     {
-        $this->descripcion = $request->descripcion;
+        $this->descripcion = $request->Descripcion;
+        $this->idTipoLocales = $request->IdTipoLocales;
+        $this->idTipoSuministro = $request->IdTipoSuministro;
+        $this->idEstado = $request->IdEstado;
+        $this->codigoSISMED = $request->CodigoSISMED;
+        $this->regenerarDias = $request->RegenerarDias;
+        $this->regenerarHora = $request->RegenerarHora;
+        $this->regenerarEstado = $request->RegenerarEstado;
+        if ($this->idAlmacen > 0) {
+            //UPDATE
+        } else{
+            $this->idAlmacen = $this->max('idAlmacen') + 1;
+        }
         $this->save();
         return $this;
     }

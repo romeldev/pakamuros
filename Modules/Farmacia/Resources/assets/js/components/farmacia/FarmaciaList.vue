@@ -47,9 +47,9 @@
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        apiUrl: "/farmacia",
+        apiUrl: "/farmacia/almacen",
         title: "Farmacias",
-        icon: "mdi-home-outline",
+        icon: "img-farmacia",
         permissions: "DependenciaExt",
         form: new Form({
             descripcion: null,
