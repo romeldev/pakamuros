@@ -29,11 +29,21 @@ export default [
         name: "farmacia.almacen.nota.salida",
         component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
     },
- 
+
     {
         path: "/spa/farmacia/intervencion-sanitaria",
         name: "farmacia.intervencion_sanitaria",
         component: require('@moduleFarm/views/IntervencionSanitaria.vue').default,
+    },
+    {
+        path: "/spa/farmacia/dependencia",
+        name: "farmacia.dependencia",
+        component: require('@moduleFarm/views/DependenciaView.vue').default,
+    },
+    {
+        path: "/spa/farmacia",
+        name: "farmacia",
+        component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
         path: "/spa/farmacia/reporte",

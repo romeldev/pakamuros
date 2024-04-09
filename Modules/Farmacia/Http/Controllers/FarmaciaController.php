@@ -2,78 +2,65 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
+use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Farmacia\Http\Resources\DependenciaResource;
+use Modules\Farmacia\Models\Almacen;
 
 class FarmaciaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function index(Request $request)
     {
-        return view('farmacia::index');
+        $query = $this->getData($request);
+        return DependenciaResource::collection($query->paginate($request->per_page));
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('farmacia::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
     public function store(Request $request)
     {
-        //
+        $request->validate([
+            'Descripcion' => 'required',
+            'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED',
+            'IdEstado' => 'required|boolean',
+        ]);
+        $almacen = new Almacen();
+        $almacen->saveData($request);
+        return DependenciaResource::make($almacen);
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
+    public function update(Request $request,Almacen  $almacen)
     {
-        return view('farmacia::show');
+        $id = $request->IdAlmacen;
+        $request->validate([
+            'Descripcion' => 'required',
+            'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED,' . $id . ',idAlmacen',
+            'IdEstado' => 'required|boolean',
+        ]);
+        $almacen->saveData($request);
+        return DependenciaResource::make($almacen);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
+    public function destroy(Almacen $almacen)
     {
-        return view('farmacia::edit');
+        $almacen->idEstado = 0;
+        $almacen->save();
+        auditSIGH($almacen, 'E');
+        return response()->json('ok');
     }
 
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
+    private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
-        //
-    }
+        ini_set('memory_limit', '-1');
+        $query = Almacen::with([
+            'TipoLocal',
+            'TipoSuministro',
+        ])
+        ->where('idTipoLocales', '!=', 'X')
+            ->OrderBy('descripcion', 'asc');
 
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
+        isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
+        isset($request->idEstado) && $query->where('idEstado',  $request->idEstado);
+        return $query;
     }
 }

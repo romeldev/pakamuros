@@ -6,7 +6,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-use Modules\Farmacia\Models\Almacen;
+//use Modules\Farmacia\Models\Almacen;
+use App\Models\Farmacia\FarmAlmacen;
 
 use Modules\Farmacia\Models\Inventario;
 
@@ -44,7 +45,6 @@ class InventarioController extends Controller
     //    ->with(['Almacen'])
 
         ->paginate($request->itemsPerPage?? 10);
-
          return InventarioResource::collection($data);
        
          }
@@ -84,8 +84,8 @@ class InventarioController extends Controller
                 'message'=>'Procesado correctamente',       
             ],
             200);
-            return new InvetarioResource($nro);
-            // return redirect() ->route ('inventario.show',$inventario);
+           // return new InventarioResource($nro);
+           // return redirect() ->route ('inventario.show');
             // $inventario = (new Inventario())->saveData($request);
              //return new InventarioResource($idInventario);
            }catch(\Exception $e){
@@ -179,25 +179,37 @@ class InventarioController extends Controller
     }
     }
 
-  
+    // public function destroy(Inventario $est, $id)
+    //  {
+    //      DB::connection('sigh')->beginTransaction();
+    //      try {
+    //          //dd($est);
+    //          $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
+    //          $result->delete();
+    //        //4  return response()->json(['deleted' => $result]);
+        
 
+    //      } catch (\Exception $e) {
+    //          DB::connection('sigh')->rollBack();
+             
+    //         return response()->json($e->getMessage(), 500);
+    //      }
+    //  } 
+    public function destroy(Inventario $inventario)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $deleted = $inventario->deleteData();
+            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection('sigh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
 
-
-
-
-    public function destroy(Inventario $est, $id)
-     {
-         DB::connection('sigh')->beginTransaction();
-         try {
-             //dd($est);
-             $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
-             $result->delete();
-
-         } catch (\Exception $e) {
-             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
-         }
-     } 
+        }
+    }
    
     private function getData() {
         $query = Inventario::query();

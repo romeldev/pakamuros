@@ -10,16 +10,15 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="4">
-                  <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
+                  <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
                        :items="almacenes" :readonly="readonly" :loading="form.busy"
                       :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
-                  </v-autocomplete>
-
-                  
-                  <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined 
-                        v-model="form.idAlmacen" :items="almacenes" item-text="text" item-value="value" :readonly="readonly" 
-                        :loading="form.busy" :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
                   </v-autocomplete> -->
+
+                  <v-autocomplete label="Farmacias" hide-details="auto" dense outlined 
+                        v-model="form.IdTipoConcepto" :items="almacenes" item-text="text" item-value="value" :readonly="readonly" 
+                        :loading="form.busy" :error-messages="form.errors.get('idAlmacen')"  @change="changeConcepto()">
+                  </v-autocomplete>
               </v-col>
                 <v-col cols="8">
                     <v-row dense>
@@ -97,7 +96,7 @@
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
                         :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
                 </v-col>
-                <v-col cols="12">
+                <v-col cols="12" v-if="ocultoetiquetas">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
                         :readonly="readonly || disable.DetallesCant" :perPage="-1">
                         <template #Nombre="{ item, index }">
@@ -110,13 +109,6 @@
                               :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                               v-model="item.Nombre">
                           </v-text-field> -->
-                        </template>
-
-                        <template #TipoSalidaBienInsumo="{ item }">
-                            <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
-                                :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
-                                :readonly="disableDetails || readonly">
-                            </v-select>
                         </template>
 
                         <!-- <template #Lote="{ item }">
@@ -152,9 +144,27 @@
                                 <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
+                        <!-- <template #EsPreVenta="{ item }" >
+                            <input type="checkbox" v-model="item.EsPreVenta" :disabled="readonly">
+                        </template> -->
+
+                        <template #EsPreVenta="{ item }" >
+                            <v-btn icon @click="selectItem(item)" x-small :disable="readonly">
+                                <input type="checkbox" :checked="isSelected(item)">
+                                <!-- <v-icon>mdi-cursor-pointer</v-icon> -->
+                            </v-btn>
+                        </template>
+<!--                      
+                            <template v-slot:[`item.select`]="{ item }">
+                               <v-btn icon @click="selectItem(item)" title="Seleccionar"
+                                :loading="loadingCiex.includes(item.CodigoSinPto)">
+                                <v-icon>mdi-cursor-pointer</v-icon>
+                               </v-btn>
+                            </template> -->
+   
                     </CSlimDataTable>
                 </v-col>
-                <v-col cols="10">
+                <v-col cols="10"  v-if="ocultoetiquetas">
                     <v-row dense>
                         <v-col cols="3">
                             <v-text-field label="Reg. Sanitario" hide-details="auto" dense outlined
@@ -191,7 +201,7 @@
                     </v-row>
                 </v-col>
             </v-row>
-            <v-row class="ma-2">
+            <v-row class="ma-2"  v-if="ocultoetiquetas">
                 <v-col cols="12">
                     <DetalleProductos :form="form.DetallesProductos" :detallePr="meta.detallePr" />
                 </v-col>
@@ -213,18 +223,33 @@ import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
 import DetalleProductos from './DetalleProductos.vue'
 export default {
+    
+    props: {
+        closeAfterSelect: {
+            type: Boolean,
+            default: true,
+        },
+        // tipoPrecioNiNs: {
+        //     type: Number,
+        // }
+    },
+    
     components: {
         BuscarMedicamento,
         DetalleProductos,
     },
+
+    
     data: () => ({
         disabledForm: true,
+        ocultoetiquetas: true,
         title: "FORMULARIO INVENTARIO",
         dialog: false,
         saving: false,
         action: "create",
         apiUrl: "/farmacia/inventario",
 
+        selectedItem: null,
         meta: [],
         detalleProductos: [],
         metaLoaded: false,
@@ -276,9 +301,11 @@ export default {
         }),
         respHeaders() {
             let headers = [
+                { text: 'Seleccionar', value: 'EsPreVenta', width: 80, align: 'center' },
+              //  { text: '', value: 'select', width: 40 },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: false },
-                { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
+                { text: "Tipo Salida", value: "TipoSalida", sortable: false, "width": "10rem" },
                 { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -340,6 +367,7 @@ export default {
         this.getResources();
     },
     methods: {
+      
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
@@ -399,6 +427,7 @@ export default {
                 
             }
         },
+
         async addClose() {
             
             try {
@@ -435,9 +464,12 @@ export default {
                 if(data.idEstadoInventario != "Cerrado"){
                     this.disabledForm = false;
                 }
+                //edito
+                this.ocultoetiquetas = false; //ocultame etiquetas;
                 
             }else{
                 this.disabledForm = true;
+                this.ocultoetiquetas = true; //ocultame etiquetas;
 
             }
             if(action!='create', data){
@@ -459,23 +491,25 @@ export default {
         
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
             //sghVentaEstrategico
-            if (IdTipoSalidaBienInsumo == 3) {
-                let { value } = await Swal.fire({
-                    text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
-                    icon: 'question',
-                    showDenyButton: true,
-                    confirmButtonText: "Si, solo VENTA!",
-                    denyButtonText: "No, solo ESTRATEGICO!",
-                });
-                if (value) return 1;
-                return 2;
-            } else {
-                return IdTipoSalidaBienInsumo;
-            }
+            // if (IdTipoSalidaBienInsumo == 3) {
+            //     let { value } = await Swal.fire({
+            //        // text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
+            //        // icon: 'question',
+            //         //showDenyButton: true,
+            //       //  confirmButtonText: "Si, solo VENTA!",
+            //        // denyButtonText: "No, solo ESTRATEGICO!",
+            //     });
+            //     if (value) return 1;
+            //     return 2;
+            // } else {
+            //     return IdTipoSalidaBienInsumo;
+            // }
         },
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
+           // this.form.IdTipoSalidaBienInsumo = this.IdTipoSalidaBienInsumo;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+           //let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
@@ -484,13 +518,54 @@ export default {
                 IdProducto: item.IdProducto,
                 PrecioDistribucion: item.PrecioDistribucion,
                 Cantidad: 0,
+                TipoSalida:item.TipoSalida,
               //  Cantidad: item.Cantidad,
                 Total: 0,
             });
+            // let tt = await this.select(item.PrecioDistribucion);
             console.log('---->',item);
-            this.form.IdTipoSalidaBienInsumo = item.TipoSalida
-            this.form.PrecioDistribucion = item.PrecioDistribucion
+            // this.form.IdTipoSalidaBienInsumo = item.TipoSalida
+            // this.form.PrecioDistribucion = item.PrecioDistribucion
+            
         },
+        selectItem(itemIndex) {
+            if (itemIndex === this.selectedItem) {
+                
+                this.form.IdTipoSalidaBienInsumo = ""
+                this.form.PrecioDistribucion = ""
+
+            }else{
+                this.selectedItem = itemIndex;
+                console.log("Datos del ítem seleccionado:", itemIndex);
+                
+                this.form.IdTipoSalidaBienInsumo = itemIndex.TipoSalida
+                this.form.PrecioDistribucion = itemIndex.PrecioDistribucion
+            }
+        },
+        isSelected(item) {
+            return item === this.selectedItem;
+        },
+        //    async selectItem() {
+           
+        //     try {
+        //     this.form.Detalles.push({
+               
+        //         IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
+           
+        //         PrecioDistribucion: this.form.PrecioDistribucion,
+          
+               
+        //     })
+          
+        // }
+        //     catch (error) {
+        //         this.$toast2('error', error);
+                
+        //     }
+
+        // },
+
+      
         closeForm() {
             this.clearForm();
            // this.reset()
@@ -523,8 +598,6 @@ export default {
                 
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
-             
-            
             }
             catch (error) {
                 this.$toast2('error', error);
@@ -724,56 +797,56 @@ export default {
             this.form.DocumentoIdTipo = item.DocumentoId;
             this.form.DocumentoOrigenId = item.NiDocumentoOrigenId;
 
-            /**NINGUN DOCUMENTO */
-            let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
-            let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
-            this.disable.DocumentoNumero = docNinguno;
-            this.disable.FechaRecepcion = docNinguno;
-            this.disable.DocumentoOrigenNumero = docONinguno;
-            this.disable.FechaDocOrigen = docONinguno;
+            // /**NINGUN DOCUMENTO */
+            // let docNinguno = item.DocumentoId == this.IdTipoDocumentoNINGUNO;
+            // let docONinguno = item.NiDocumentoOrigenId == this.IdTipoDocumentoNINGUNO;
+            // this.disable.DocumentoNumero = docNinguno;
+            // this.disable.FechaRecepcion = docNinguno;
+            // this.disable.DocumentoOrigenNumero = docONinguno;
+            // this.disable.FechaDocOrigen = docONinguno;
 
-            /**ES COMPRA */
-            let NiEsCompra = this.concepto?.NiEsCompra;
-            if (NiEsCompra) {
-                let notConcept01 = item.ConceptoCodigo != '01';
-                this.disable.IdTipoProceso = notConcept01;
-                this.disable.IdTipoCompra = notConcept01;
-                this.disable.NumeroProceso = notConcept01;
-                this.disable.RUC = false;
-            } else {
-                this.disable.IdTipoProceso = true;
-                this.disable.IdTipoCompra = true;
-                this.disable.NumeroProceso = true;
-                this.disable.RUC = true;
-                this.form.IdTipoCompra = 1;
-                this.form.IdTipoProceso = 1;
-            }
+            // /**ES COMPRA */
+            // let NiEsCompra = this.concepto?.NiEsCompra;
+            // if (NiEsCompra) {
+            //     let notConcept01 = item.ConceptoCodigo != '01';
+            //     this.disable.IdTipoProceso = notConcept01;
+            //     this.disable.IdTipoCompra = notConcept01;
+            //     this.disable.NumeroProceso = notConcept01;
+            //     this.disable.RUC = false;
+            // } else {
+            //     this.disable.IdTipoProceso = true;
+            //     this.disable.IdTipoCompra = true;
+            //     this.disable.NumeroProceso = true;
+            //     this.disable.RUC = true;
+            //     this.form.IdTipoCompra = 1;
+            //     this.form.IdTipoProceso = 1;
+            // }
 
-            /**ES DEVOLUCION PACIENTE*/
-            this.form.Foraneo = false;
-            this.disable.Foraneo = true;
-            let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
-            this.disable.Foraneo = !NiEsDevolucionPaciente;
-            this.disable.HC = !NiEsDevolucionPaciente;
-            this.disable.IdCuenta = !NiEsDevolucionPaciente;
-            if (NiEsDevolucionPaciente) {
-                this.disable.DocumentoOrigenNumero = true;
-                this.disable.FechaDocOrigen = true;
-                this.disable.FechaRecepcion = false;
-            }
+            // /**ES DEVOLUCION PACIENTE*/
+            // this.form.Foraneo = false;
+            // this.disable.Foraneo = true;
+            // let NiEsDevolucionPaciente = item.NiEsDevolucionPaciente;
+            // this.disable.Foraneo = !NiEsDevolucionPaciente;
+            // this.disable.HC = !NiEsDevolucionPaciente;
+            // this.disable.IdCuenta = !NiEsDevolucionPaciente;
+            // if (NiEsDevolucionPaciente) {
+            //     this.disable.DocumentoOrigenNumero = true;
+            //     this.disable.FechaDocOrigen = true;
+            //     this.disable.FechaRecepcion = false;
+            // }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
             this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
-            if (item.value == 3) {
-                //Donaciones
-                this.form.EsUnaDonacionOestrategico = 4;
-                this.disable.RUC = false;
-            } else if (item.value == 8) {
-                //Estrategicos
-                this.form.EsUnaDonacionOestrategico = 2;
-            } else {
-                this.form.EsUnaDonacionOestrategico = 0;
-            }
+            // if (item.value == 3) {
+            //     //Donaciones
+            //     this.form.EsUnaDonacionOestrategico = 4;
+            //     this.disable.RUC = false;
+            // } else if (item.value == 8) {
+            //     //Estrategicos
+            //     this.form.EsUnaDonacionOestrategico = 2;
+            // } else {
+            //     this.form.EsUnaDonacionOestrategico = 0;
+            // }
         },
 
         async getAlmacenesByConcept() {

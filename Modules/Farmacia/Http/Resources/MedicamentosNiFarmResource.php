@@ -25,7 +25,10 @@ class MedicamentosNiFarmResource extends JsonResource
             'FormaFarmaceutica' => $this->FormaFarmaceutica,
             'IdTipoSalidaBienInsumo' => $this->idTipoSalidaBienInsumo,
             'TipoSalida' => $this->tipoSalida->tipo,
-           // 'Precio' => $this->precio($TipoPrecioNiNs),
+            //'Precio' => $this->precio($TipoPrecioNiNs),
+           // 'PrecioUnitario' => $this->precios->PrecioUnitario,
+            //'PrecioUnitario' => $this->PrecioUnitario,
+            // 'Precio' => $this->PrecioUnitario,
             'PrecioDistribucion' => $this->PrecioDistribucion,
         ];
     }
@@ -33,7 +36,7 @@ class MedicamentosNiFarmResource extends JsonResource
     private function precio($TipoPrecioNiNs)
     {
         // dd($TipoPrecioNiNs);
-        switch ($TipoPrecioNiNs) {
+      switch ($TipoPrecioNiNs) {
             case CatalogoBienInsumo::PRECIO_COMPRA:
                 return $this->PrecioCompra;
             case CatalogoBienInsumo::PRECIO_DISTRIBUCION:

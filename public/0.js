@@ -2257,6 +2257,20 @@ __webpack_require__.r(__webpack_exports__);
       name: "farmacia.inventario"
     },
     clave: "NI"
+  }, {
+    icon: "mdi-home-outline",
+    title: "Dependencias Externas",
+    to: {
+      name: "farmacia.dependencia"
+    },
+    clave: "DependenciaExt"
+  }, {
+    icon: "img-farmacia",
+    title: "Farmacias",
+    to: {
+      name: "farmacia"
+    },
+    clave: "DependenciaExt"
   }]
 });
 
