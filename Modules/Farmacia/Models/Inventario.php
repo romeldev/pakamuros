@@ -105,5 +105,7 @@ class Inventario extends ModelSIGH
 
         $this->Almacen()->sync($data);
     }
-    
+    public function deleteData(){
+        return $this->delete();
+    } 
 }

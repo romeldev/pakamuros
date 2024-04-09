@@ -51,7 +51,7 @@
                 :filters="form">
 
                 <template #actions="{ item }">
-                    <CDataActionsDial   @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial :hiddeEdit="item.idEstadoInventario === 'Cerrado'" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                     </CDataActionsDial>
                 </template>
@@ -103,6 +103,9 @@ export default {
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
+    mounted() {
+        this.getData()
+    },
     computed: {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
