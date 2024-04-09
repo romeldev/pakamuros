@@ -18,12 +18,12 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="1">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="1">
                         <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -204,7 +204,7 @@ export default {
         }),
         headers: [
             { text: "N°Orden", value: "IdOrdenLaboratorio", width: "4rem" },
-            { text: "N°OrdenMedica", value: "IdReceta", width: "4rem" },
+            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
             { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
             { text: "N°HC", value: "NroDocumento", sortable: false },
