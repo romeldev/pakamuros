@@ -31,6 +31,7 @@ class ProgramacionBuscarCuentasResource extends JsonResource
             'Servicio' => $this->ServicioIngreso->Nombre,
             'IdEmpleadoMedico' => $this->MedicoIngreso->IdEmpleado,
 
+            'IdProgramacion' => $this->ProgramacionCqx->IdProgramacion,
         ];
     }
 }

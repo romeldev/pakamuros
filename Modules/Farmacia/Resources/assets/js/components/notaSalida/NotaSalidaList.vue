@@ -68,7 +68,11 @@
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="ticket(item)">
+                                @click="formato(item)">
+                                <v-icon>mdi-invoice-text-outline </v-icon>
+                            </v-btn>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -154,8 +158,8 @@ export default {
                 this.form.busy = false;
             }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
         },
     },

@@ -4,11 +4,16 @@ namespace Modules\Farmacia\Models;
 
 use Carbon\Carbon;
 use App\Models\ModelSIGH;
-use Awobaz\Compoships\Compoships;
-
-
-use App\SIGH\Models\Common\FarmAlmacen;
 use FarmEstadoInventario;
+
+
+use Awobaz\Compoships\Compoships;
+use Modules\Farmacia\Models\Almacen;
+use App\SIGH\Models\Common\FarmAlmacen;
+use Modules\Farmacia\Models\TipoInventario;
+use Modules\Farmacia\Models\EstadoInventario;
+use Modules\Farmacia\Models\DetalleInventario;
+use Modules\Farmacia\Models\InventarioCabecera;
 
 
 class Inventario extends ModelSIGH
@@ -38,37 +43,69 @@ class Inventario extends ModelSIGH
         'FechaCreacion' => 'datetime',
         'FechaModificacion' => 'datetime',
         'idEstadoInventario' => 'integer',
-        'idUsuario' => 'integer',
+        //'idUsuario' => 'integer',
         'idTipoInventario' => 'integer'
     ];
 
-
+    public function inventarioCabecera()
+    {
+        return $this->belongsTo(InventarioCabecera::class, 'idInventario', 'idInventario');
+    }
     public function almacen()
     {
-        return $this->belongsTo(FarmAlmacen::class, 'idAlmacen', 'idAlmacen');
+        return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
     }
 
     public function estadoinventario()
     {
-        return $this->belongsTo(FarmEstadoInventario::class, 'idEstadoInventario', 'idEstadoInventario');
+        return $this->belongsTo(EstadoInventario::class, 'idEstadoInventario', 'idEstadoInventario');
     }
+
+    public function tipoinventario()
+    {
+        return $this->belongsTo(TipoInventario::class, 'idTipoInventario', 'idTipoInventario');
+    }
+    public function detalleInventario()
+    {
+        return $this->belongsTo(DetalleInventario::class, 'idInventario', 'idInventario');
+    }
+
+
     public function saveData($request)
     {
       
+      //  $this->idAlmacen = $request->idAlmacen?? null;
+
+        
         $this->idAlmacen = $request->idAlmacen?? null;
         $this->numeroInventario = $request->numeroInventario?? null;
         $this->FechaCierre = $request->FechaCierre?? null;
         $this->FechaCreacion = $request->FechaCreacion?? null;
         $this->FechaModificacion = $request->FechaModificacion?? null;
         $this->idEstadoInventario = $request->idEstadoInventario?? null;
-     
-        $this->idUsuario = $request->idUsuario?? null;
+       // $this->idUsuario = $request->idUsuario?? null;
         $this->idTipoInventario = $request->idTipoInventario?? null;
        
 
         $this->save();
+       
         return $this;
     }
+    public function saveAlmacen($data)
+    {
+        $data = collect($data);
 
-    
+        $data = $data->mapWithKeys(function($row){
+            return [
+                $row['idAlmacen'] => [
+                    'descripcion' => $this->descripcion,
+                ]
+            ];
+        })->toArray();
+
+        $this->Almacen()->sync($data);
+    }
+    public function deleteData(){
+        return $this->delete();
+    } 
 }

@@ -66,6 +66,9 @@ class NotaSalida extends MovSalida
 
     public function anular($request)
     {
+        if ($this->idEstadoMovimiento == 0) {
+            throw new \Exception("El movimiento ya se encuentra anulado");
+        }
         $detalles = $request['Detalles'];
         $request['IdEstadoMovimiento'] = 0;
         $request['FechaAnulacion'] = Carbon::now()->format('Y-m-d H:i:s');
@@ -99,7 +102,6 @@ class NotaSalida extends MovSalida
             // ->whereRaw("fechaCreacion = {ts'$date'}")
             ->first();
         if ($mov) {
-            // dd($mov);
             $newData['Parametros'] = $request['Parametros'];
             $newData['IdAlmacenOrigen'] = $mov->idAlmacenOrigen;
             $newData['IdAlmacenDestino'] = $mov->idAlmacenDestino;

@@ -52,7 +52,7 @@ class IngresoController extends Controller
             return $query->where('NroDocumento', $request->NroDocumento);
         })
         ->when($request->Fecha, function($query) use($request){
-            return $query->whereDate('FechaCreacion', $request->Fecha);
+            return $query->whereDate('FechaRegistro', $request->Fecha);
         })
         ->when($request->ApellidosNombres, function($query) use($request){
             $ApellidosNombres = str_replace(" ", "", $request->ApellidosNombres);

@@ -123,7 +123,7 @@ export default {
             headers: [
                 { text: 'Código', value: 'Codigo', width: 80 },
                 { text: 'Nombre', value: 'Nombre' },
-                { text: 'Servicio', value: 'Servicio' },
+               { text: 'Servicio', value: 'Servicio' },
                 { text: 'Estado', value: 'Activo', width: 70, align: 'center' },
                 { text: 'P.Carga', value: 'EsPuntoCarga', width: 70, align: 'center' },
                 { text: '', value: 'actions', width: 80, align: 'center' },
