@@ -24,6 +24,11 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
+                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
@@ -195,9 +200,11 @@ export default {
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             seeMore: false,
+            IdReceta: null,
         }),
         headers: [
             { text: "N°Orden", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°OrdenMedica", value: "IdReceta", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
             { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
             { text: "N°HC", value: "NroDocumento", sortable: false },
