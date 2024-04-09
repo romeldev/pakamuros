@@ -16,6 +16,37 @@ class DependenciaController extends Controller
         return DependenciaResource::collection($query->paginate($request->per_page));
     }
 
+    public function store(Request $request)
+    {
+        $request->validate([
+            'Descripcion' => 'required',
+            'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED',
+            'IdEstado' => 'required|boolean',
+        ]);
+        $dependencia = new DependenciaExterna();
+        $dependencia->saveData($request);
+        return DependenciaResource::make($dependencia);
+    }
+
+    public function update(Request $request,DependenciaExterna  $dependencia)
+    {
+        $id = $request->IdAlmacen;
+        $request->validate([
+            'Descripcion' => 'required',
+            'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED,' . $id . ',idAlmacen',
+            'IdEstado' => 'required|boolean',
+        ]);
+        $dependencia->saveData($request);
+        return DependenciaResource::make($dependencia);
+    }
+
+    public function destroy(DependenciaExterna $dependencia)
+    {
+        $dependencia->idEstado = 0;
+        $dependencia->save();
+        return response()->json('ok');
+    }
+
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
