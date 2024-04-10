@@ -68,7 +68,7 @@ export default {
         value: { type: Boolean, default: null },
     },
     data: () => ({
-        seeMore: false,
+        seeMore: true,
     }),
     computed: {
         seeMoreCmp: {

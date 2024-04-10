@@ -41,6 +41,11 @@ export default [
         component: require('@moduleFarm/views/DependenciaView.vue').default,
     },
     {
+        path: "/spa/farmacia/donacion",
+        name: "farmacia.donacion",
+        component: require('@moduleFarm/views/DonacionView.vue').default,
+    },
+    {
         path: "/spa/farmacia",
         name: "farmacia",
         component: require('@moduleFarm/views/FarmaciaView.vue').default,

@@ -14,16 +14,8 @@ class DependenciaExterna  extends Almacen
 
     public function saveData($request)
     {
-        $this->descripcion = $request->Descripcion;
-        $this->codigoSISMED = $request->CodigoSISMED;
-        $this->idTipoLocales = 'X';
-        $this->idEstado = $request->IdEstado;
-        if ($this->idAlmacen > 0) {
-            //UPDATE
-        } else{
-            $this->idAlmacen = $this->max('idAlmacen') + 1;
-        }
-        $this->save();
+        $request->IdTipoLocales = 'X';
+        parent::saveData($request);
         return $this;
     }
 }
