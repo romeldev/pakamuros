@@ -30,6 +30,7 @@ class AtencionDiagnosticoRequest extends FormRequest
             'IdDiagnostico' => "required|integer|unique:sigh.AtencionesDiagnosticos,IdDiagnostico,$id,IdAtencionDiagnostico,IdAtencion,$this->IdAtencion",
             'IdClasificacionDx' => 'required|integer',
             'IdSubClasificacionDx' => 'required|integer',
+            'labConfHIS'    => 'required'
         ];
 
         return $rules;

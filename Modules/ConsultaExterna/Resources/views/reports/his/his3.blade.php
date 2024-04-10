@@ -22,7 +22,7 @@
         
         $ApellidosNombres = $paciente->ApellidosNombres;
         $NroDocumento = $paciente->NroDocumento;
-        $NroHistoria = $paciente->NroHistoria;
+        $NroHistoria = $paciente->NroDocumento; //$paciente->NroHistoria;
         $FechaNacimiento = $paciente->FechaNacimiento->format('d/m/Y');
 
         $DistritoProcedencia = $paciente->DistritoProcedencia->Nombre

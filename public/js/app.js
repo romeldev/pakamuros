@@ -84194,7 +84194,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         IdDiagnostico: null,
         IdClasificacionDx: null,
         IdSubClasificacionDx: null,
-        LabConfHis: null,
+        labConfHIS: null,
         GrupoHis: 0,
         SubGrupoHis: 0,
         IdOrdenDx: null,
@@ -84203,7 +84203,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }),
       CodigoSis: null,
       action: 'create',
-      loadedDx: false
+      loadedDx: false,
+      meta: {
+        hisLab: []
+      }
     };
   },
   computed: {
@@ -84231,6 +84234,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       });
       return diagnosticos;
     }
+  },
+  mounted: function mounted() {
+    this.getMeta();
   },
   methods: {
     changeDiagnostico: function changeDiagnostico(data) {
@@ -84325,6 +84331,44 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
           }
         }, _callee, null, [[2, 15, 18, 21]]);
       }))();
+    },
+    getMeta: function getMeta() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this4$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this4.loadingMeta = true;
+              params = {
+                service: "getMetaLabList"
+              };
+              _context2.next = 5;
+              return _this4.form.get("/His/common", {
+                params: params
+              });
+            case 5:
+              _yield$_this4$form$ge = _context2.sent;
+              data = _yield$_this4$form$ge.data;
+              _this4.meta = data;
+              //console.log(JSON.stringify(this.meta.hisLab));
+              //this.loadedMeta = true;
+              _context2.next = 13;
+              break;
+            case 10:
+              _context2.prev = 10;
+              _context2.t0 = _context2["catch"](0);
+              _this4.$toast("error", _context2.t0.message);
+            case 13:
+              _context2.prev = 13;
+              return _context2.finish(13);
+            case 15:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 10, 13, 15]]);
+      }))();
     }
   }
 });
@@ -84388,6 +84432,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Descripcion',
         value: 'Diagnostico'
       }, {
+        text: 'Valor Lab',
+        value: 'labConfHIS',
+        width: 120,
+        align: 'center'
+      }, {
         text: 'Tipo',
         value: 'IdSubClasificacionDx',
         width: 120,
@@ -84402,6 +84451,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       updating: []
     };
   },
+  /*created(){
+      console.log('lab::'+JSON.stringify(this.items));
+  },*/
+
   computed: {
     diagnosticosSisDuplicados: function diagnosticosSisDuplicados() {
       // obtener los diagnosticos que se duplique por CodigoSis del listado de items
@@ -84481,6 +84534,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
         item = _ref.item;
+      //console.log('action:'+action);
       if (action == 'edit') {
         var index = this.items.findIndex(function (x) {
           return x.IdAtencionDiagnostico == item.IdAtencionDiagnostico;
@@ -84492,6 +84546,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         });
         this.items.splice(_index, 1);
       } else {
+        console.log('item::' + JSON.stringify(item));
         this.items.push(item);
       }
     },
@@ -196655,6 +196710,75 @@ var render = function render() {
       },
       expression: "form.IdSubClasificacionDx"
     }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 1",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS"),
+      "error-messages": _vm.form.errors.get("labConfHIS"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.labConfHIS,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS", $$v);
+      },
+      expression: "form.labConfHIS"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 2",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS"),
+      "error-messages": _vm.form.errors.get("labConfHIS"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.labConfHIS,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS", $$v);
+      },
+      expression: "form.labConfHIS"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 3",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS"),
+      "error-messages": _vm.form.errors.get("labConfHIS"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.labConfHIS,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS", $$v);
+      },
+      expression: "form.labConfHIS"
+    }
   })], 1), _vm._v(" "), _vm.form.errors.any() ? _c("v-col", {
     attrs: {
       cols: "12"
@@ -198651,7 +198775,33 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "2"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "item-value": "IdDiagnostico",
+      "item-text": function itemText(x) {
+        return "".concat(x.Codigo, " - ").concat(x.Diagnostico);
+      },
+      items: _vm.diagnosticos,
+      label: "Tipo",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdDiagnostico"),
+      "error-messages": _vm.form.errors.get("IdDiagnostico")
+    },
+    model: {
+      value: _vm.form.IdDiagnostico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDiagnostico", $$v);
+      },
+      expression: "form.IdDiagnostico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -198674,7 +198824,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "2"
     }
   }, [_c("v-text-field", {
     attrs: {

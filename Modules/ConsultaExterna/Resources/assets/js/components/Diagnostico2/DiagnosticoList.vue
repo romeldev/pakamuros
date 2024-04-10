@@ -110,6 +110,7 @@ export default {
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Valor Lab', value: 'labConfHIS', width: 120, align: 'center' },
                 { text: 'Tipo', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
@@ -119,6 +120,10 @@ export default {
             updating: [],
         }
     },
+
+    /*created(){
+        console.log('lab::'+JSON.stringify(this.items));
+    },*/
 
     computed: {
         diagnosticosSisDuplicados() {
@@ -164,6 +169,8 @@ export default {
         },
 
         updateItem({action, item}){
+            
+            //console.log('action:'+action);
             if(action=='edit'){
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1, item)
@@ -171,6 +178,7 @@ export default {
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1)
             }else{
+                console.log('item::'+JSON.stringify(item));
                 this.items.push(item)
             }
         },

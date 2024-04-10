@@ -39,6 +39,48 @@
                         ></v-select>
                     </v-col>
 
+                    <!-- campo lab -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 1"
+                            v-model="form.labConfHIS"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS')"
+                            :error-messages="form.errors.get('labConfHIS')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab2 -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 2"
+                            v-model="form.labConfHIS"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS')"
+                            :error-messages="form.errors.get('labConfHIS')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab3 -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 3"
+                            v-model="form.labConfHIS"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS')"
+                            :error-messages="form.errors.get('labConfHIS')"
+                            :readonly="readonly"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
                     <!-- Errores -->
                     <v-col cols="12" v-if="form.errors.any()">
                         <v-alert dense outlined color="error" class="mb-0">
@@ -120,7 +162,7 @@ export default {
                 IdDiagnostico: null,
                 IdClasificacionDx: null,
                 IdSubClasificacionDx: null,
-                LabConfHis: null,
+                labConfHIS: null,
                 GrupoHis: 0,
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
@@ -132,6 +174,10 @@ export default {
             action: 'create',
 
             loadedDx: false,
+
+            meta: {
+                hisLab: []
+            }
         }
     },
 
@@ -160,6 +206,10 @@ export default {
             const diagnosticos = this.items.filter(x => x.IdDiagnostico!=this.form.IdDiagnostico && x.CodigoSis && (x.CodigoSis == this.form.CodigoSis) )
             return diagnosticos;
         }
+    },
+
+    mounted(){
+        this.getMeta();
     },
 
     methods: {
@@ -228,7 +278,22 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/His/common", { params });
+                this.meta = data;
+                //console.log(JSON.stringify(this.meta.hisLab));
+                //this.loadedMeta = true;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                //this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

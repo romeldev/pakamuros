@@ -27,8 +27,16 @@
                             :error-messages="form.errors.get('IdDiagnostico')"></v-select>
                     </v-col>
 
+                    <!-- tipo diagnostico -->
+                    <v-col cols="12" sm="2">
+                        <v-select dense outlined item-value="IdDiagnostico"
+                            :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Tipo"
+                            v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
+                            :error-messages="form.errors.get('IdDiagnostico')"></v-select>
+                    </v-col>
+
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" sm="2">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -36,7 +44,7 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" sm="2">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"

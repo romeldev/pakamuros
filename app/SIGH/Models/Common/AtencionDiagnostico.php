@@ -110,7 +110,7 @@ class AtencionDiagnostico extends ModelSIGH {
         $this->IdClasificacionDx = $request->IdClasificacionDx;
         $this->IdDiagnostico = $request->IdDiagnostico;
         $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
-        $this->LabConfHis = $request->LabConfHis;
+        $this->labConfHIS = $request->labConfHIS;
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;

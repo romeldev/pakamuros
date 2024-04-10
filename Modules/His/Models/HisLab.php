@@ -1,0 +1,34 @@
+<?php
+
+namespace Modules\His\Models;
+
+use App\Models\ModelSIGH;
+
+class HisLab extends ModelSIGH
+{
+    protected $table = 'HisLab';
+    protected $primaryKey   = "Codigo";
+    public $timestamps      = false;
+
+    protected $fillable = [
+        "Codigo",
+        "Valor",
+        "Descripcion",
+        "Estado"
+    ];
+
+    public $casts = [
+        'Codigo' => 'integer'
+    ];
+
+    public function scopeDisplaySelect($builder)
+    {
+        return $builder->get()->transform(function ($item) {
+            return [
+                'value' => $item->Valor,
+                'text'  => $item->Descripcion,
+            ];
+        });
+    } 
+
+}
