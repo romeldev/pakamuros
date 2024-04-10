@@ -36,6 +36,7 @@ class DonacionController extends Controller
             'Origen',
             'Destino',
             "Detalles.Bien",
+            'Donacion.Paciente',
             "Detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
                 $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
             },

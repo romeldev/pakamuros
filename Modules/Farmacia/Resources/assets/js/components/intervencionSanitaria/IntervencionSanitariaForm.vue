@@ -44,7 +44,7 @@
                         </v-col>
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef"
-                                v-model="form.NroHistoriaClinica" :loading="form.busy"
+                                v-model="form.NroHistoriaClinica" :loading="form.busy" :readonly="readonly"
                                 :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
                                 @keydown:enter="searchPaciente()" @change="searchPaciente()"
                                 @handleItem="handlePaciente" @click:clear="clearPaciente()">
@@ -89,14 +89,14 @@
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="Diagnostico" hide-details="auto" dense outlined
-                                v-model="form.Diagnostico" :loading="form.busy"
-                                :error-messages="form.errors.get('IdDiagnostico')" disabled clearable>
+                                v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
+                                :error-messages="form.errors.get('IdDiagnostico')">
                                 <template #append>
                                     <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
-                                        @click="$refs.BuscarDiagnostico.openForm()">
+                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
-                                    <v-btn v-else icon color="error" @click="clearDiagnostico()">
+                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
                                         <v-icon>mdi-close</v-icon>
                                     </v-btn>
                                 </template>
