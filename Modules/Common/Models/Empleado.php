@@ -284,7 +284,7 @@ class Empleado extends ModelSIGH
             $this->Medico->IdEspecialidad = $data['IdEspecialidad']?? null;
             $this->Medico->rne = $data['Rne'];
             // $this->Medico->egresado = $data['Egresado']?? false;
-            $this->Medico->egresado = $data['IdEspecialidad']? ($data['Rne']? false: true): null;
+            $this->Medico->egresado = $this->Medico->IdEspecialidad? ($data['Rne']? false: true): null;
             $this->Medico->save();
 
             $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');
