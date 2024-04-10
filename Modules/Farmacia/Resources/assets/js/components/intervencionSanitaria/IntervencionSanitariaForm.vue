@@ -292,7 +292,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
                 }
