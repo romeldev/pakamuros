@@ -26,7 +26,7 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="5">
-                    <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined :readonly="readonly"
+                    <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined :readonly="readonly && action !== 'delete'"
                         v-model="form.IdMotivoAnulacion" :items="meta['motivosAnulacion'] || []" :loading="form.busy"
                         :error-messages="form.errors.get('IdMotivoAnulacion')">
                     </v-autocomplete>
@@ -213,7 +213,7 @@ export default {
             return this.disabled.Detalles ? 'grey lighten-3' : 'white';
         },
         atencionErrorMessages() {
-            let err1 = this.form.errors.get('IdCuenta');
+            let err1 = this.form.errors.get('IdCuentaAtencion');
             let err2 = this.form.errors.get('FuaCodigoPrestacion');
             return err1 || err2 || null;
         },
@@ -283,7 +283,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
                 }

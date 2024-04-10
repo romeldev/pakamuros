@@ -24,6 +24,9 @@ class DonacionShowResource extends JsonResource
             'Estado'                => $this->Estado->Estado,
             'IdAlmacen'             => $this->idAlmacenOrigen,
             'IdTipoConcepto'        => $this->idTipoConcepto,
+            'DocumentoIdTipo'       => $this->DocumentoIdtipo,
+            'DocumentoNumero'       => $this->DocumentoNumero,
+            'Observaciones'         => $this->Observaciones,
             //donacion
             'IdCuentaAtencion'              => $this->Donacion->idCuentaAtencion,
             'CuentaInfo'                    => $this->Donacion->Cuenta->Atencion->InfoText,
@@ -32,11 +35,9 @@ class DonacionShowResource extends JsonResource
             'IdDiagnostico'                 => $this->Donacion->idDiagnostico,
             'Diagnostico'                   => $this->Donacion->idDiagnostico ? '(' . trim($this->Donacion->Diagnostico->CodigoCIE10) . ') ' . $this->Donacion->Diagnostico->Descripcion : null,
             //
-            'DocumentoIdTipo'       => $this->DocumentoIdtipo,
-            'Observaciones'         => $this->Observaciones,
-            //
-            'DocumentoNumero'       => $this->DocumentoNumero,
-            //
+            'Paciente'              => $this->donacion->paciente->ApellidosNombres,
+            'IdPaciente'            => $this->donacion->paciente->IdPaciente,
+            'NroHistoriaClinica'    => $this->donacion->paciente->NroHistoriaClinica,
             'Detalles'              => DetalleShowResource::collection($detalles),
             'Total'                 => $this->Total,
         ];

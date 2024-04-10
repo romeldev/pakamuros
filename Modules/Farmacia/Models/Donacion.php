@@ -35,7 +35,7 @@ class Donacion extends ModelSIGH
 
     public function movimiento()
     {
-        return $this->belongsTo(FarmMovimiento::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
+        return $this->belongsTo(NotaSalida::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function cuenta()
@@ -59,5 +59,54 @@ class Donacion extends ModelSIGH
 
     public function diagnostico(){
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
+    public static function store($request){
+        $detalles = $request['Detalles'];
+        $total = 0;
+        foreach ($detalles as $detalle) {
+            $total += $detalle['Cantidad'] * $detalle['Precio'];
+        }
+        $parametros = $request['Parametros'];
+        $param220 = $parametros->where('IdParametro', 220)->first()->ValorTexto;
+        /*********  graba tabla correlativos farmTipoDocumentos  ***************/
+        $correlativo = TipoDocumento::devuelveYActualizaCorrelativo(2);
+        $correlativoDonacion = TipoDocumento::devuelveYActualizaCorrelativo(23);
+        $request['MovNumero'] = $correlativo;
+        $request['MovTipo'] = 'S';
+        $request['IdAlmacenOrigen'] = $request['IdAlmacen'];
+        $request['IdAlmacenDestino'] = 0;
+        $request['DocumentoIdTipo'] = 23;
+        $request['DocumentoNumero'] = $correlativoDonacion;
+        $request['Total'] = $total;
+        $movSalida = (new NotaSalida)->saveData($request);
+        $movSalida->storeMSDetalles($detalles, $param220);
+        /*********  graba tabla MovimientosProgramas  ***************/
+        $programa = (new Donacion)->saveData($request);
+        return $movSalida;
+    }
+
+    public function saveData($request)
+    {
+        $this->movNumero = $request['MovNumero'];
+        $this->movTipo = $request['MovTipo'];
+        $this->idCuentaAtencion = $request['IdCuentaAtencion'];
+        $this->idPrescriptorReceta = $request['IdPrescriptorReceta'];
+        $this->idCoordinadorServicioSocial = $request['IdCoordinadorServicioSocial'];
+        $this->idDiagnostico = $request['IdDiagnostico'];
+        $this->save();
+        return $this;
+    }
+
+    public function anular($request)
+    {
+        $request['IdAlmacenOrigen'] = $this->movimiento->idAlmacenOrigen;
+        $request['IdAlmacenDestino'] = $this->movimiento->idAlmacenDestino;
+        $request['IdTipoConcepto'] = $this->movimiento->idTipoConcepto;
+        $request['DocumentoIdTipo'] = $this->movimiento->DocumentoIdtipo;
+        $request['DocumentoNumero'] = $this->movimiento->DocumentoNumero;
+        $request['Observaciones'] = $this->movimiento->Observaciones;
+        $request['Total'] = $this->movimiento->Total;
+        $this->movimiento->anular($request);
     }
 }

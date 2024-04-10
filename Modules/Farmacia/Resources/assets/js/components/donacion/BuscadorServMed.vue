@@ -232,7 +232,7 @@ export default {
                 const url = "/farmacia/common"
                 let service = this.searchBy == 'Paquete'
                     ? 'catalogoPaquetesMedicamentos'
-                    : 'medicamentosIntervSanitaria'
+                    : 'medicamentosDonaciones'
 
                 const params = {
                     ...this.form.data(),
