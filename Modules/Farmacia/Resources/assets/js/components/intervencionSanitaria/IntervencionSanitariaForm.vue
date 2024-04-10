@@ -121,10 +121,8 @@
                                     {{ index + 1 }}
                                 </template>
                                 <template #Nombre="{ item }">
-                                    <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                        :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                        v-model="item.Nombre">
-                                    </v-text-field>
+                                    <span>{{ item.Nombre }}</span>
+                                    <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                                 </template>
                                 <template #FechaVencimiento="{ item }">
                                     <v-text-field dense hide-details="auto" class="rm-inputline"
@@ -154,7 +152,7 @@
 
 <script>
 import BuscadorServMed from "./BuscadorServMed.vue";
-import BuscarDiagnostico from "./BuscarDiagnostico.vue";
+import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import { mapActions, mapState } from "vuex";
 export default {
     components: { BuscadorServMed, BuscarDiagnostico },
@@ -361,7 +359,8 @@ export default {
             this.$emit("removed", rm[0]);
         },
         handleBuscarDiagnostico(item) {
-            console.log(item)
+            this.form.IdDiagnostico = item.IdDiagnostico;
+            this.form.Diagnostico = item.Descripcion;
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;

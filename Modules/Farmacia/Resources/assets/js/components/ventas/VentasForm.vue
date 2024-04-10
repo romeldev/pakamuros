@@ -171,10 +171,8 @@
                                     {{ index + 1 }}
                                 </template>
                                 <template #Nombre="{ item }">
-                                    <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                        :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                        v-model="item.Nombre">
-                                    </v-text-field>
+                                    <span>{{ item.Nombre }}</span>
+                                    <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                                 </template>
                                 <template #FechaVencimiento="{ item }">
                                     <v-text-field dense hide-details="auto" class="rm-inputline"

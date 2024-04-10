@@ -25,6 +25,8 @@ class DonacionShowResource extends JsonResource
             'IdAlmacen'             => $this->idAlmacenOrigen,
             'IdTipoConcepto'        => $this->idTipoConcepto,
             //donacion
+            'IdCuentaAtencion'              => $this->Donacion->idCuentaAtencion,
+            'CuentaInfo'                    => $this->Donacion->Cuenta->Atencion->InfoText,
             'IdPrescriptorReceta'           => $this->Donacion->idPrescriptorReceta,
             'IdCoordinadorServicioSocial'   => $this->Donacion->idCoordinadorServicioSocial,
             'IdDiagnostico'                 => $this->Donacion->idDiagnostico,

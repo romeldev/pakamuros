@@ -251,10 +251,6 @@
                                 </strong> {{ item.Nombre }}
                             </span><br>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
