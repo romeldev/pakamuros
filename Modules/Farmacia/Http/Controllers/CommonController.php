@@ -52,7 +52,9 @@ class CommonController extends Controller
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
         // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
-        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 2);
+        })->DisplaySelect();
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
@@ -156,15 +158,15 @@ class CommonController extends Controller
     }
     public function CRUDInventario($request)
     {
-       // $params = Parametros::GetValues([282]);
-          $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
-       // $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
-     //   $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
-      //  $meta['documentos'] = TipoDocumento::DisplaySelect();
-       // $meta['procesos'] = TipoProceso::DisplaySelect();
-          $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
-          $meta['tipoInventario'] = TipoInventario::DisplaySelect();
-      //  $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        // $params = Parametros::GetValues([282]);
+        // $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+        // $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        //   $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        //  $meta['documentos'] = TipoDocumento::DisplaySelect();
+        // $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+        //  $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
 
         return response()->json($meta);
     }
@@ -407,8 +409,12 @@ class CommonController extends Controller
     public function CRUDRegistroSanitario($request)
     {
         $meta['almacenes'] = Almacen::where('descripcion', "like", "%estra%")->where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
-        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
-        $meta['coordinadores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 3); })->DisplaySelect();
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 2);
+        })->DisplaySelect();
+        $meta['coordinadores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 3);
+        })->DisplaySelect();
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['componentes'] = Componente::DisplaySelect();
@@ -532,27 +538,37 @@ class CommonController extends Controller
 
     public function getMetaSelectForm($request)
     {
-        $data['almacen'] = Almacen::displaySelect();
-        $data['tipoInventario'] = TipoInventario::displaySelect();
-        $data['estadoInventario'] = EstadoInventario::displaySelect();
+        $meta['almacen'] = Almacen::displaySelect();
+        $meta['tipoInventario'] = TipoInventario::displaySelect();
+        $meta['estadoInventario'] = EstadoInventario::displaySelect();
 
-        return response()->json($data);
+        return response()->json($meta);
     }
 
     public function getMetaDependenciaForm($request)
     {
-        $data['tiposLocales'] = \Modules\Farmacia\Models\TipoLocal::displaySelect();
-        $data['tiposSuministros'] = \Modules\Farmacia\Models\TipoSuministro::displaySelect();
-        $data['dias'] = Almacen::dias();
-        $data['estadosRegeneracion'] = Almacen::estadosRegeneracion();
+        $meta['tiposLocales'] = \Modules\Farmacia\Models\TipoLocal::displaySelect();
+        $meta['tiposSuministros'] = \Modules\Farmacia\Models\TipoSuministro::displaySelect();
+        $meta['dias'] = Almacen::dias();
+        $meta['estadosRegeneracion'] = Almacen::estadosRegeneracion();
 
-        return response()->json($data);
+        return response()->json($meta);
     }
 
     public function getListDonaciones()
     {
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDDespachoDonacion()
+    {
+        $meta['almacen'] = Almacen::Where('idTipoSuministro', '02')->displaySelect();
+        $meta['coordinadores'] = User::whereHas('LugaresTrabajoPivot', function ($q) {
+            $q->where('idLaboraSubArea', 9)
+            ->where('idLaboraArea', 4);
         })->DisplaySelect();
         return $meta;
     }

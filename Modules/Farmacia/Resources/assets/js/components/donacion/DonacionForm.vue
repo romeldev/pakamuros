@@ -29,8 +29,9 @@
                         </v-col>
                         <v-col cols="5">
                             <v-autocomplete label="Motivo Anulación" hide-details="auto" dense outlined
-                                v-model="form.IdMotivoAnulacion" :items="meta['motivosAnulacion'] || []"
-                                :loading="form.busy" :error-messages="form.errors.get('IdMotivoAnulacion')">
+                                :readonly="readonly" v-model="form.IdMotivoAnulacion"
+                                :items="meta['motivosAnulacion'] || []" :loading="form.busy"
+                                :error-messages="form.errors.get('IdMotivoAnulacion')">
                             </v-autocomplete>
                         </v-col>
                     </v-row>
@@ -38,13 +39,14 @@
                         <v-col cols="6">
                             <v-autocomplete label="Farmacia" hide-details="auto" dense outlined
                                 :background-color="form.IdAlmacen ? 'blue lighten-5' : 'error lighten-4'"
-                                v-model="form.IdAlmacen" :items="almacenes" :loading="form.busy"
-                                :error-messages="form.errors.get('IdAlmacen')" @change="updateFarmDefault($event)">
+                                v-model="form.IdAlmacen" :items="meta['almacen']" :loading="form.busy"
+                                :readonly="readonly" :error-messages="form.errors.get('IdAlmacen')"
+                                @change="updateFarmDefault($event)">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef"
-                                v-model="form.NroHistoriaClinica" :loading="form.busy"
+                                v-model="form.NroHistoriaClinica" :loading="form.busy" :readonly="readonly"
                                 :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
                                 @keydown:enter="searchPaciente()" @change="searchPaciente()"
                                 @handleItem="handlePaciente" @click:clear="clearPaciente()">
@@ -56,47 +58,29 @@
                                 :error-messages="form.errors.get('IdPaciente')">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4">
-                            <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined
-                                v-model="form.IdPrescriptor" :items="meta['prescriptores']" :loading="form.busy"
-                                :error-messages="form.errors.get('IdPrescriptor')">
+                        <v-col cols="6">
+                            <v-autocomplete label="Coordinador Servicio Social" hide-details="auto" dense outlined
+                                v-model="form.IdCoordinadorServicioSocial" :items="meta['coordinadores']"
+                                :readonly="readonly" :loading="form.busy"
+                                :error-messages="form.errors.get('IdCoordinadorServicioSocial')">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="Fecha Prescripción" type="datetime-local" hide-details="auto" dense
-                                outlined v-model="form.FechaHoraPrescribe" :loading="form.busy"
-                                :error-messages="form.errors.get('FechaHoraPrescribe')">
-                            </v-text-field>
-                        </v-col>
-                        <v-col cols="4">
-                            <v-autocomplete label="Coordinador" hide-details="auto" dense outlined
-                                v-model="form.IdCoordinador" :items="meta['coordinadores']" :loading="form.busy"
-                                :error-messages="form.errors.get('IdCoordinador')">
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="3">
-                            <v-autocomplete label="Componente" hide-details="auto" dense outlined
-                                @change="changeComponente" v-model="form.IdComponente" :items="meta['componentes']"
-                                :loading="form.busy" :error-messages="form.errors.get('IdComponente')">
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col cols="3">
-                            <v-autocomplete label="Sub-Componente" hide-details="auto" dense outlined
-                                :disabled="isNull(form.IdComponente)" v-model="form.IdSubComponente"
-                                :items="_subComponentes" :loading="form.busy"
-                                :error-messages="form.errors.get('IdSubComponente')">
+                        <v-col cols="6">
+                            <v-autocomplete label="Prescriptor" hide-details="auto" dense outlined :readonly="readonly"
+                                item-value="IdEmpleado" v-model="form.IdPrescriptorReceta" :items="prescriptores"
+                                :loading="form.busy" :error-messages="form.errors.get('IdPrescriptorReceta')">
                             </v-autocomplete>
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="Diagnostico" hide-details="auto" dense outlined
-                                v-model="form.Diagnostico" :loading="form.busy"
-                                :error-messages="form.errors.get('IdDiagnostico')" disabled clearable>
+                                v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
+                                :error-messages="form.errors.get('IdDiagnostico')">
                                 <template #append>
                                     <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
-                                        @click="$refs.BuscarDiagnostico.openForm()">
+                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
-                                    <v-btn v-else icon color="error" @click="clearDiagnostico()">
+                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
                                         <v-icon>mdi-close</v-icon>
                                     </v-btn>
                                 </template>
@@ -160,10 +144,10 @@ export default {
     components: { BuscadorServMed, BuscarDiagnostico },
     data: () => ({
         tab: 'tab-1',
-        title: "FORMULARIO INTERVENCIÓN SANITARIA",
+        title: "FORMULARIO DESPACHO DE DONACIONES",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/intervencion-sanitaria",
+        apiUrl: "/farmacia/donacion",
         srv_id: null,
         meta: [],
         form: new Form({
@@ -177,8 +161,8 @@ export default {
             MovTipo: 'S',
             IdTipoConcepto: 16,
             DocumentoIdTipo: 23,
-            IdCoordinador: null,
-            IdPrescriptor: null,
+            IdCoordinadorServicioSocial: null,
+            IdPrescriptorReceta: null,
             IdDiagnostico: null,
             Diagnostico: null,
             NroHistoriaClinica: null,
@@ -196,8 +180,8 @@ export default {
     computed: {
         ...mapState({
             config: state => state.farmacia.maestras.meta.config || [],
-            idFarmIntevSanDefault: state => state.farmacia.maestras.IdFarmIntevSan,
-            almacenesCmp: state => state.farmacia.maestras.meta.almacenes || [],
+            idFarmDonacionDefault: state => state.farmacia.maestras.IdFarmDonacion,
+            prescriptores: state => state.repo.maestras.medicos || [],
         }),
         almacenes() {
             if (this.isNull(this.meta['almacenes'])) return [];
@@ -258,7 +242,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacen = this.idFarmIntevSanDefault;
+            this.form.IdAlmacen = this.idFarmDonacionDefault;
         },
         updateFarmDefault(value) {
             this.clearForm();
@@ -268,7 +252,7 @@ export default {
             this.form.IdAlmacen = value;
         },
         openForm(action = 'create', data) {
-            this.form.IdAlmacen = this.idFarmIntevSanDefault;
+            this.form.IdAlmacen = this.idFarmDonacionDefault;
             this.action = action;
             this.dialog = true;
             if (data) {
@@ -306,7 +290,7 @@ export default {
             }
         },
         async getResources() {
-            let { data } = await this.fetchCommon('CRUDRegistroSanitario');
+            let { data } = await this.fetchCommon('CRUDDespachoDonacion');
             this.meta = data;
         },
         handleBuscar({ item, isPack }) {
