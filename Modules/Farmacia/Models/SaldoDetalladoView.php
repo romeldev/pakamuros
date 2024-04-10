@@ -16,6 +16,7 @@ class SaldoDetalladoView extends ModelSIGH
         "idAlmacen" => "integer",
         "Cantidad" => "float:2",
         "Precio" => "float:2",
+        "LoteTrim" => "string",
         "FechaVencimiento" => "date:Y-m-d",
     ];
 

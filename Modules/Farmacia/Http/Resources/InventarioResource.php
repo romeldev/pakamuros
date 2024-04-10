@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Carbon\Carbon;
 
 
 class InventarioResource extends JsonResource
@@ -15,15 +16,17 @@ class InventarioResource extends JsonResource
      */
     public function toArray($request)
     {
+        $fechaCreacion = Carbon::parse($this->FechaCreacion);
+
         return [
             'idInventario' => $this->idInventario,
             //'IdTipoServicio' => $this->IdTipoServicio,
-           // 'idAlmacen' => $this->idAlmacen,
-            'idAlmacen' => $this->almacen->idAlmacen,
+            'idAlmacen' => $this->idAlmacen,
+           // 'idAlmacen' => $this->almacen->idAlmacen,
             'nombreAlmacen' => $this->almacen->descripcion,
             'numeroInventario' => $this->numeroInventario,
             'FechaCierre' => $this->FechaCierre,
-            'FechaCreacion' => $this->FechaCreacion,
+            'FechaCreacion' => $fechaCreacion->format('Y-m-d H:i:s'),
             'FechaModificacion' => $this->FechaModificacion,
            // 'idEstadoInventario' => $this->idEstadoInventario,
             'idEstadoInventario' => $this->estadoInventario->Estado,
@@ -31,8 +34,6 @@ class InventarioResource extends JsonResource
             'idTipoInventario' => $this->idTipoInventario,
             //'almacen' => $this->almacen->descricpion,
             
-
-           
         ];
     }
 }

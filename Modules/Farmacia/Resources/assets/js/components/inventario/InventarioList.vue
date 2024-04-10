@@ -6,7 +6,7 @@
                 @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
+                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.idAlmacen" hide-details dense
                             outlined clearable></v-autocomplete>
                     </v-col>
                     <v-col md="2">
@@ -51,7 +51,7 @@
                 :filters="form">
 
                 <template #actions="{ item }">
-                    <CDataActionsDial   @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial :hiddeEdit="item.idEstadoInventario === 'Cerrado'" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                     </CDataActionsDial>
                 </template>
@@ -85,7 +85,7 @@ export default {
         permissions: "NI",
         loading: false,
         form: new Form({
-            iddAlmacen: null,
+            idAlmacen: null,
             almacenId: null,
             conceptoId: null,
             comprobante: null,
@@ -103,6 +103,9 @@ export default {
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
+    mounted() {
+        this.getData()
+    },
     computed: {
         ...mapState({
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
@@ -124,7 +127,7 @@ export default {
     },
     created() {
         this.getMaestras();
-       // this.getResources();
+       this.getData();
     },
     methods: {
         ...mapActions({
@@ -141,11 +144,11 @@ export default {
             this.form.reset();
             this.getData();
         },
-        getData(reset = true) {
-            this.$nextTick(() => {
-                this.$refs.dataTable.getRecords(reset)
-            });
-        },
+        // getData(reset = true) {
+        //     this.$nextTick(() => {
+        //         this.$refs.dataTable.getRecords(reset)
+        //     });
+        // },
         // async getResources() {
         //     try {
         //         this.form.busy = true;

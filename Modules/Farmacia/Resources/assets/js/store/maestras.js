@@ -8,6 +8,7 @@ export default {
         IdFarmNSF: null,
         IdFarmNI: null,
         IdFarmIntervSan: null,
+        IdFarmDonacion: null,
     }),
     mutations: {
         SET_MAESTRAS(state, value) {
@@ -27,6 +28,9 @@ export default {
         },
         SET_ID_FARM_INTERV_SAN(state, value) {
             state.IdFarmIntervSan = value;
+        },
+        SET_ID_FARM_DONACION(state, value) {
+            state.IdFarmDonacion = value;
         },
         RESET(state) {
             state.meta = new Object();
