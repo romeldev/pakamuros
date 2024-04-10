@@ -54,20 +54,52 @@ class InventarioController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(InventarioRequest $request)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try{
- //dd("hola");
-// die();
-             //$nro = DB::table('sigh.dbo.farmInventario');
+    // public function store(InventarioRequest $request)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try{
+    //           //dd("hola");
+    //          // die();
+    //          //$nro = DB::table('sigh.dbo.farmInventario');
 
-              $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
-              $valornum = intval($nro);
-              $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
-              DB::table('sigh.dbo.farmInventario')->insert([
-                //'idInventario'=>$idInventario,
-               // 'IdAlmacenDestino'=>$request->IdAlmacenDestino,
+    //           $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+    //           $valornum = intval($nro);
+    //           $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
+    //           DB::table('sigh.dbo.farmInventario')->insert([
+    //             //'idInventario'=>$idInventario,
+    //            // 'IdAlmacenDestino'=>$request->IdAlmacenDestino,
+    //             'idAlmacen'=>$request->idAlmacen,
+    //             'numeroInventario'=>strval($numeroInventario),
+    //             'FechaCierre'=>$request->FechaCierre,
+    //             'FechaCreacion'=>$request->FechaCreacion,
+    //             'FechaModificacion'=>$request->FechaModificacion,
+    //             'idEstadoInventario'=>$request->idEstadoInventario,
+    //             'idUsuario'=>$request->idUsuario,
+    //             'idTipoInventario'=>$request->idTipoInventario
+                
+    //         ]);
+            
+    //         return response()->json([
+    //             'success' => true,
+    //             'status'  => 200,
+    //             'message'=>'Procesado correctamente',       
+    //         ],
+    //         200);
+           
+    //        }catch(\Exception $e){
+    //         DB::connection('sigh')->rollBack();
+            
+    //         return response()->json($e->getMessage(),500);
+    //     }
+    // }
+          public function store(InventarioRequest $request)
+         {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+            $valornum = intval($nro);
+            $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
+            DB::table('sigh.dbo.farmInventario')->insert([
                 'idAlmacen'=>$request->idAlmacen,
                 'numeroInventario'=>strval($numeroInventario),
                 'FechaCierre'=>$request->FechaCierre,
@@ -76,24 +108,43 @@ class InventarioController extends Controller
                 'idEstadoInventario'=>$request->idEstadoInventario,
                 'idUsuario'=>$request->idUsuario,
                 'idTipoInventario'=>$request->idTipoInventario
-                
             ]);
+    
+            // Recuperar el nuevo registro insertado
+            $newRecord = DB::table('sigh.dbo.farmInventario')->where('numeroInventario', $numeroInventario)->first();
+    
+            DB::connection('sigh')->commit();
+            $formattedRecord = new InventarioResource($newRecord);
+
+            //return redirect()->route('inventario.index')->with('success', 'Registro creado exitosamente');
+
+    
+            // Devolver el nuevo registro como parte de la respuesta JSON
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Procesado correctamente',       
-            ],
-            200);
-           // return new InventarioResource($nro);
-           // return redirect() ->route ('inventario.show');
-            // $inventario = (new Inventario())->saveData($request);
-             //return new InventarioResource($idInventario);
-           }catch(\Exception $e){
+                'message' => 'Procesado correctamente',
+                'data'    => $newRecord // Aquí se incluye el nuevo registro en la respuesta
+            ], 200);
+        } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            
-            return response()->json($e->getMessage(),500);
+            return response()->json($e->getMessage(), 500);
         }
     }
+
+
+
+
+
+
+
+
+
+      // return new InventarioResource($nro);
+                // return redirect() ->route ('inventario.show');
+               // $inventario = (new Inventario())->saveData($request);
+              //return new InventarioResource($idInventario);
+
     // public function store(InventarioRequest $request)
     // {
     //     DB::connection('sigh')->beginTransaction();

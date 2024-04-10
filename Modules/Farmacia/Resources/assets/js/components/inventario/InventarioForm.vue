@@ -62,10 +62,17 @@
                                 <!-- Estado -->
                                 <v-col cols="3">
                                     <v-text-field label="Estado" hide-details="auto" dense outlined
-                                        :disabled="true" :readonly="readonly" v-model="form.idEstadoInventario"
+                                        :disabled="true" :readonly="readonly"
                                         :loading="form.busy" :error-messages="form.errors.get('idEstadoInventario')" >
                                     </v-text-field>
                                 </v-col>
+                                <!-- <v-col cols="3">
+                                    <v-text-field label="Estado" hide-details="auto" dense outlined
+                                        :disabled="true" :readonly="readonly" v-model="form.idEstadoInventario"
+                                        :loading="form.busy" :error-messages="form.errors.get('idEstadoInventario')" >
+                                    </v-text-field>
+                                </v-col> -->
+
                                 <!-- Fecha Cierre -->
                                 <v-col cols="6">
                                     <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
@@ -270,7 +277,7 @@ export default {
            // RegistroSanitario: null,
 
            // FechaVencimiento: null,
-          IdTipoSalidaBienInsumo: null,
+            IdTipoSalidaBienInsumo: null,
   
             //PrecioDistribucion: null,
             IdTipoConcepto: null,
@@ -448,6 +455,7 @@ export default {
         async openForm(action = 'create', data) {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.form.idAlmacen = this.idFarmNIFDefault;
+            console.log('->',this.idFarmNIFDefault);
             this.form.idTipoInventario = this.idTipoInventario;
             this.action = action;
             this.dialog = true;
@@ -572,10 +580,25 @@ export default {
             this.dialog = false;
             this.tab = 'tab-1';
         },
+
+    //     async refreshForm() {
+    //     // Realizar una solicitud para obtener los datos actualizados de la API
+    //           axios.get(this.apiUrl)
+    //          .then(response => {
+    //         // Actualizar el estado del formulario con los datos obtenidos
+    //           this.form = response.saving; // Suponiendo que response.data contiene los datos actualizados
+    //           })
+    //         .catch(error => {
+    //           console.error('Error al obtener los datos actualizados:', error);
+    //         // Manejar cualquier error que ocurra al obtener los datos
+    //       });
+    //    },
+        
         async submit() {
            
             try {
-                this.saving = true;
+                this.saving = true
+                this.form.clear()
                // if (!this.validateForm()) return;
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
@@ -598,12 +621,20 @@ export default {
                 
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
+
+                setTimeout(() => {
+                    window.location.reload();
+                }, 1000);
+
+           //    this.refreshForm();
+               
             }
             catch (error) {
                 this.$toast2('error', error);
             }
             finally {
             this.saving = false;
+           
       }
         },
       
@@ -788,6 +819,9 @@ export default {
             this.form.Detalles = [];
         },
         async changeConcepto() {
+
+            this.form.idAlmacen  = this.form.IdTipoConcepto;
+
             this.clearByConcepto();
             //if (!this.form.IdTipoConcepto) return;
             if (!this.form.IdTipoConcepto) return;

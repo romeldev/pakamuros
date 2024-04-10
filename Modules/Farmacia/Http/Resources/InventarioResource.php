@@ -21,7 +21,7 @@ class InventarioResource extends JsonResource
         return [
             'idInventario' => $this->idInventario,
             //'IdTipoServicio' => $this->IdTipoServicio,
-           // 'idAlmacen' => $this->idAlmacen,
+            'idAlmacen' => $this->idAlmacen,
            // 'idAlmacen' => $this->almacen->idAlmacen,
             'nombreAlmacen' => $this->almacen->descripcion,
             'numeroInventario' => $this->numeroInventario,
