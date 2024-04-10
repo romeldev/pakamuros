@@ -157,7 +157,7 @@ class CommonController extends Controller
     public function CRUDInventario($request)
     {
        // $params = Parametros::GetValues([282]);
-          $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+         // $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
        // $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
      //   $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
       //  $meta['documentos'] = TipoDocumento::DisplaySelect();
