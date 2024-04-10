@@ -24,7 +24,7 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="1">
-                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense
+                        <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
