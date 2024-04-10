@@ -54,7 +54,7 @@ export default {
         apiUrl: "/farmacia/almacen",
         title: "Farmacias",
         icon: "img-farmacia",
-        permissions: "DependenciaExt",
+        permissions: "FarmAlmacen",
         form: new Form({
             descripcion: null,
             codigoSISMED: null,
