@@ -33,17 +33,33 @@
                 <v-col cols="8">
                     <v-row dense>
                         <v-col cols="6">
-                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined
+                            <!-- <v-text-field label="Fecha Registro" hide-details="auto" dense outlined
                                 :disabled="disable.FechaCreacion" :readonly="readonly" v-model="form.FechaCreacion"
                                 :loading="form.busy" type="date" :error-messages="form.errors.get('FechaCreacion')">
+                            </v-text-field> -->
+                                <v-text-field label="Fecha Registro" hide-details="auto" dense outlined 
+                                :readonly="readonly" type="date"  v-model="form.FechaCreacion"  :loading="form.busy" 
+                                :error-messages="form.errors.get('FechaCreacion')">
                             </v-text-field>
+
+                   
                         </v-col>
+
+                
                         <v-col cols="4">
                             <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
+                            :readonly="readonly" v-model="form.FechaModificacion"
+                            :loading="form.busy"  type="date" :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm">
+                             </v-text-field>
+                            <!-- <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
                                 :readonly="readonly"
-                                v-model="form.FechaModificacion" :loading="form.busy"  type="date" 
+                                v-model="form.FechaModificacion" :loading="form.busy" 
                                 :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm">
-                            </v-text-field>
+                            </v-text-field> -->
+                            <!-- <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined readonly
+                                    v-model="form.FechaModificacion" :loading="form.busy"
+                                    :error-messages="form.errors.get('FechaModificacion')">
+                               </v-text-field> -->
                         </v-col>
                         <v-col cols="4">
                             <v-autocomplete label="Tipo Inventario" hide-details="auto" dense outlined
@@ -62,7 +78,8 @@
                                 <!-- Estado -->
                                 <v-col cols="3">
                                     <v-text-field label="Estado" hide-details="auto" dense outlined
-                                        :disabled="true" :readonly="readonly"
+                                    v-model="form.estadoI"
+                                        :disabled="true" :readonly="readonly" :items="estadoInventario" 
                                         :loading="form.busy" :error-messages="form.errors.get('idEstadoInventario')" >
                                     </v-text-field>
                                 </v-col>
@@ -79,6 +96,10 @@
                                         :readonly="readonly" v-model="form.FechaCierre"
                                         :loading="form.busy" type="date"  :error-messages="form.errors.get('FechaCierre')" :disabled="disabledForm">
                                     </v-text-field>
+                                    <!-- <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined readonly
+                                       v-model="form.FechaCierre" :loading="form.busy" 
+                                        :error-messages="form.errors.get('FechaCierre')">
+                                    </v-text-field> -->
                                 </v-col>
                                 <!-- <v-col cols="6">
                                     <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
@@ -156,7 +177,7 @@
                         </template> -->
 
                         <template #EsPreVenta="{ item }" >
-                            <v-btn icon @click="selectItem(item)" x-small :disable="readonly">
+                            <v-btn icon @click="selectItem(item)"   x-small :disable="readonly">
                                 <input type="checkbox" :checked="isSelected(item)">
                                 <!-- <v-icon>mdi-cursor-pointer</v-icon> -->
                             </v-btn>
@@ -209,6 +230,7 @@
                 </v-col>
             </v-row>
             <v-row class="ma-2"  v-if="ocultoetiquetas">
+                <center> <b style="position: absolute;margin-top: 25px;margin-left: 27px;z-index: 999999;">{{ form.cabecnom }}</b></center>
                 <v-col cols="12">
                     <DetalleProductos :form="form.DetallesProductos" :detallePr="meta.detallePr" />
                 </v-col>
@@ -264,13 +286,20 @@ export default {
             idInventario: null,
             idUsuario:738,
             numeroInventario:null,
-            FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
+           // FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
+           FechaCreacion: Moment().format('Y-m-d H:i'),
+           // FechaCreacion: Moment().format('d-m-Y'),
+         //   FechaCreacion: null,
             FechaCierre:null,
             FechaModificacion:null,
             idAlmacen:null,
             idEstadoInventario:1,
             idTipoInventario:null,
             idFarmNIFDefault:null,
+            estadoI:null,
+            cabecnom:null,
+            
+            
 
             IdAlmacenDestino: null,
             TipoSalidaBienInsumo: null,
@@ -304,6 +333,8 @@ export default {
             idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             tipoInventario: state => state.farmacia.maestras.meta.tipoInventario || [],
+            estadoInventario: state => state.farmacia.maestras.meta.estadoInventario || [],
+
 
         }),
         respHeaders() {
@@ -397,9 +428,9 @@ export default {
         clearDetalleProductos() {
             this.form.RegistroSanitario = null;
             this.form.FechaVencimiento = null;
-            this.form.IdTipoSalidaBienInsumo = null;
+           // this.form.IdTipoSalidaBienInsumo = null;
             this.form.Cantidad = null;
-            this.form.PrecioDistribucion = null;
+          //  this.form.PrecioDistribucion = null;
     
         },
         clearComprobante() {
@@ -439,8 +470,9 @@ export default {
             
             try {
                 let fecha_cierre = this.form.FechaCierre;
+                let fecha_modificacion = this.form.FechaModificacion;
                 let id_inventario = this.form.idInventario;
-                const params = { service: "getCierreInventario", fecha_cierre, id_inventario };
+                const params = { service: "getCierreInventario", fecha_cierre, fecha_modificacion,id_inventario };
                 const { data } = await this.form.get("/common", { params });
                 console.log(data);
                 this.$toast('success', "Operación realizada con éxito");
@@ -450,6 +482,9 @@ export default {
                 this.$toast2('error', error);
                 
             }
+            setTimeout(() => {
+                    window.location.reload();
+                }, 10);
        
         },
         async openForm(action = 'create', data) {
@@ -457,6 +492,8 @@ export default {
             this.form.idAlmacen = this.idFarmNIFDefault;
             console.log('->',this.idFarmNIFDefault);
             this.form.idTipoInventario = this.idTipoInventario;
+           // this.form.idEstadoInventario = this.idEstadoInventario;
+  
             this.action = action;
             this.dialog = true;
             console.log(data);
@@ -465,10 +502,9 @@ export default {
                 //this.form.fill(itemTemp);
                 //await this.find(data.MovNumero);
                 await this.find(data.idInventario);
-
                 this.form.idAlmacen = data.idAlmacen;
                 this.form.IdTipoConcepto = data.idAlmacen;
-
+                
                 if(data.idEstadoInventario != "Cerrado"){
                     this.disabledForm = false;
                 }
@@ -541,6 +577,7 @@ export default {
                 
                 this.form.IdTipoSalidaBienInsumo = ""
                 this.form.PrecioDistribucion = ""
+                
 
             }else{
                 this.selectedItem = itemIndex;
@@ -548,30 +585,34 @@ export default {
                 
                 this.form.IdTipoSalidaBienInsumo = itemIndex.TipoSalida
                 this.form.PrecioDistribucion = itemIndex.PrecioDistribucion
+                this.form.cabecnom = itemIndex.Nombre
             }
+         //  this.addAll2();
+            
         },
         isSelected(item) {
             return item === this.selectedItem;
         },
-        //    async selectItem() {
-           
-        //     try {
-        //     this.form.Detalles.push({
-               
-        //         IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
-           
-        //         PrecioDistribucion: this.form.PrecioDistribucion,
-          
-               
-        //     })
-          
-        // }
-        //     catch (error) {
-        //         this.$toast2('error', error);
-                
-        //     }
+         async addAll2() {
 
-        // },
+          try {
+               this.form.DetallesProductos.push({
+             
+              // PrecioDistribucion: this.form.PrecioDistribucion,
+               nombreDistribucion: this.form.cabecnom,
+                
+            })
+            
+            
+            this.clearDetalleProductos();
+
+        }
+            catch (error) {
+                this.$toast2('error', error);
+                
+            }
+        },
+
 
       
         closeForm() {
@@ -603,6 +644,8 @@ export default {
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                   if (this.action === 'create') {
+                  //  const params = { service: "getRInventario",  id_inventario };
+                   // let id_inventario = this.form.idInventario;
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);  
                     console.log('holamundo'+data)
@@ -624,7 +667,7 @@ export default {
 
                 setTimeout(() => {
                     window.location.reload();
-                }, 1000);
+                }, 100);
 
            //    this.refreshForm();
                

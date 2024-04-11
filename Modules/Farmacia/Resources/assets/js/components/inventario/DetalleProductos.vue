@@ -1,7 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <b>DETALLE PRODUCTOS</b>
+            <!-- <b>DETALLE PRODUCTOS</b> -->
+             <b style="margin-bottom: 25px;"></b>
+     
             <!-- <v-btn x-small rounded class="primary ml-3" @click="openBuscarMedicamento()">
                 Buscar
             </v-btn> -->
@@ -56,7 +58,7 @@ export default {
     props: {
         form: {
             type: Array,
-            required: true
+            required: true,
         },
 
         detallePr: {
@@ -68,6 +70,7 @@ export default {
     data() {
     
         return {
+            cab:null,
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
@@ -81,6 +84,19 @@ export default {
             ],
         }
     },
+
+watch: {
+    form: {
+        handler(newVal, oldVal) {
+            // Verificar si form tiene elementos y actualizar cab con el primer registro de item.Cantidad
+            if (newVal.length > 0) {
+                this.cab = newVal[newVal.length - 1].nombreDistribucion;
+                // this.cab = newVal[0].nombreDistribucion;
+            }
+        },
+        immediate: true // Para que se ejecute el watcher inmediatamente después de la creación del componente
+    }
+},
 
 
     methods: {

@@ -50,6 +50,7 @@ class CommonController extends Controller
         $meta = [];
         $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+        $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
         // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
         $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
@@ -555,5 +556,31 @@ class CommonController extends Controller
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
         return $meta;
+    }
+    public function getRInventario($request)
+    {
+        try {
+          //  $fecha_cierre = $request->input('fecha_cierre');
+            $id_inventario = $request->input('id_inventario');
+            $estado = 1; //Registrado idEstadoInventario
+
+            $inventario = Inventario::findOrFail($id_inventario);
+            $inventario->idEstadoInventario = $estado;
+         //   $inventario->FechaCierre = $fecha_cierre;
+            $inventario->save();
+            
+            return response()->json([
+                'success' => true,
+                'status'  => 200,
+                'message'=>'Inventario Cerrado',       
+            ],
+            200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'status'  => 500,
+                'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 }

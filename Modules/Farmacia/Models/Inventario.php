@@ -81,11 +81,11 @@ class Inventario extends ModelSIGH
       
       //  $this->idAlmacen = $request->idAlmacen?? null;
 
-        
+      $date = $this->FechaCreacion->format('Y-m-d H:i:s');
         $this->idAlmacen = $request->idAlmacen?? null;
         $this->numeroInventario = $request->numeroInventario?? null;
         $this->FechaCierre = $request->FechaCierre?? null;
-        $this->FechaCreacion = $request->FechaCreacion?? null;
+       // $this->FechaCreacion = $request->FechaCreacion?? null;
         $this->FechaModificacion = $request->FechaModificacion?? null;
         $this->idEstadoInventario = $request->idEstadoInventario?? null;
        // $this->idUsuario = $request->idUsuario?? null;
