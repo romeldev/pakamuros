@@ -61,6 +61,9 @@ class VentaStoreRequest extends FormRequest
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1|max:' . $param247,
             'Detalles.*.IdProducto'   => 'required',
+            // 'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
+            'Detalles.*.Precio'         => 'required|numeric|gt:0',
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
         ];
 
         foreach ($this->Detalles as $key => $detalle) {

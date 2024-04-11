@@ -34,9 +34,10 @@ class DonacionDeleteRequest extends FormRequest
             'Paciente'                      => 'required',
             'Observaciones'                 => 'nullable',
             'Detalles'                  => 'required|array|min:1',
+            'Detalles.*.IdProducto'     =>  'required',
             'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
-            'Detalles.*.Precio'         => 'required|numeric|gt:0',
-            'Detalles.*.Total'          => 'required|numeric|gt:0',
+            'Detalles.*.Precio'         => 'required|numeric',
+            'Detalles.*.Total'          => 'required|numeric',
         ];
 
         return $rules;
