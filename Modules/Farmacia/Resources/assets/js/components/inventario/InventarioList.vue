@@ -5,43 +5,43 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col md="2">
+                    <!-- <v-col md="2">
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.idAlmacen" hide-details dense
                             outlined clearable></v-autocomplete>
-                    </v-col>
-                    <v-col md="2">
+                    </v-col> -->
+                    <!-- <v-col md="2">
                         <v-autocomplete label="Concepto" :items="meta.conceptos" v-model="form.conceptoId" hide-details
                             dense outlined clearable></v-autocomplete>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="N° Comprobante" v-model="form.comprobante" hide-details dense outlined
                             clearable @keydown.enter="getData()" placeholder="B001-000000">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
                             v-mask="'################'" outlined clearable @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
+                    </v-col> -->
+                    <!-- <v-col cols="12" md="2">
                         <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
+                    </v-col> -->
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -51,7 +51,7 @@
                 :filters="form">
 
                 <template #actions="{ item }">
-                    <CDataActionsDial :hiddeEdit="item.idEstadoInventario === 'Cerrado'" @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial :hiddeEdit="item.estadoI === 'Cerrado'" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                     </CDataActionsDial>
                 </template>
@@ -86,12 +86,15 @@ export default {
         loading: false,
         form: new Form({
             idAlmacen: null,
-            almacenId: null,
-            conceptoId: null,
-            comprobante: null,
-            movNumero: null,
-            documentoNumero: null,
-            idCuenta: null,
+            idEstadoInventario:null,
+            FechaModificacion:null,
+            estadoI:null,
+          //  almacenId: null,
+            // conceptoId: null,
+            // comprobante: null,
+            // movNumero: null,
+            // documentoNumero: null,
+            // idCuenta: null,
           
         }),
         meta: [],
@@ -99,7 +102,8 @@ export default {
             { text: 'N° Inventario', value: 'numeroInventario' },
             { text: 'Almacen', value: 'nombreAlmacen'},
             { text: 'F.Creacion', value: 'FechaCreacion' },
-            { text: 'Estado', value: 'idEstadoInventario'},
+            { text: 'Estado', value: 'estadoI'},
+           // { text: 'Estado', value: 'estadoI'},
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),

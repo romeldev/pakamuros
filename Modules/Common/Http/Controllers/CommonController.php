@@ -899,12 +899,40 @@ class CommonController extends Controller
     {
         try {
             $fecha_cierre = $request->input('fecha_cierre');
+            $fecha_modificacion = $request->input('fecha_modificacion');
             $id_inventario = $request->input('id_inventario');
             $estado = 2; //cerrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
             $inventario->FechaCierre = $fecha_cierre;
+            $inventario->FechaModificacion = $fecha_modificacion;
+            $inventario->save();
+            
+            return response()->json([
+                'success' => true,
+                'status'  => 200,
+                'message'=>'Inventario Cerrado',       
+            ],
+            200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'status'  => 500,
+                'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
+            ], 500);
+        }
+    }
+    public function getRegistrarInventario($request)
+    {
+        try {
+          //  $fecha_cierre = $request->input('fecha_cierre');
+            $id_inventario = $request->input('id_inventario');
+            $estado = 1; //Registrado idEstadoInventario
+
+            $inventario = Inventario::findOrFail($id_inventario);
+            $inventario->idEstadoInventario = $estado;
+         //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
             
             return response()->json([

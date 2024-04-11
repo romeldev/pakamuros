@@ -19,29 +19,6 @@ export default {
 
 <style></style>
 
- <!-- <template>
-    <div>
-        <ResourceForm ref="ResourceForm"
-            @submited="$refs.ResourceList.updateItem($event)"
-        />
-        <ResourceList ref="ResourceList"
-            @click:crud="$refs.ResourceForm.open($event)"
-           
-        />
-    </div>
-</template>
 
-<script>
-
-import ResourceForm from  "c:/laragon/www/pakamuros/Modules/Farmacia/Resources/assets/js/components/inventario/InventarioForm.vue"
-import ResourceList from  "c:/laragon/www/pakamuros/Modules/Farmacia/Resources/assets/js/components/inventario/InventarioList.vue"
-
-export default {
-    components: {
-       ResourceForm,
-        ResourceList,
-    },
-}
-</script> -->
 
  
