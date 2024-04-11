@@ -58,11 +58,10 @@ class EstadoCuentaController extends Controller
         return EstadoCuentaResource::collection($data);
     }
 
-    public function  byAtencion(Request $request){
+    public function byAtencion(Request $request){
 
         
         $cabecera  = $this->cabeceraList($request->cuenta);
-        //dd($cabecera);
         $data['cabecera'] = $cabecera;
         $tipoFinanciamiento = $cabecera[0]->IdTipoFinanciamiento;
 
@@ -72,7 +71,6 @@ class EstadoCuentaController extends Controller
                                                     ->where('IdClasificacionDx',$cabecera[0]->IdTipoServicio)
                                                     ->orderBy('IdAtencionDiagnostico')
                                                     ->first();
-            //dd($diagnostico);
             $data['diagnostico'] = $diagnostico;
         } else $data['diagnostico'] = [];
 
