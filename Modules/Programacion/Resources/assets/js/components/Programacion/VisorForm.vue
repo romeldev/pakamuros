@@ -11,30 +11,32 @@
       </v-card-title>
       <v-card-text class="pt-3">
         <v-row>
-          <v-col class="flex" md="3">            
+          <v-col class="flex" md="3">
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="meta.periodoOptions" label="Periodo Programación"
-                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense outlined>
+                  hide-details="auto" v-model="form.IdPeriodoProgramacion" :disabled="habilitaSelectores" dense
+                  outlined @change="cambiaPeriodo()">
                 </v-select>
               </v-col>
             </v-row>
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="meta.departamentoOptions" label="Departamento"
-                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined @change="() => {
-                    form.IdUps = null;
-                    form.IdEspecialidad = null;
-                  }">
+                  hide-details="auto" v-model="form.IdDepartamento" :disabled="habilitaSelectores" dense outlined
+                  @change="() => {
+    form.IdUps = null;
+    form.IdEspecialidad = null;
+  }">
                 </v-select>
               </v-col>
             </v-row>
             <v-row>
               <v-col>
-                <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="Ups" hide-details="auto"
-                  v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
-                    form.IdEspecialidad = null;
-                  }">
+                <v-select :loading="loadingMeta" :items="_upsDepartamentoHospitalOptions" label="Ups"
+                  hide-details="auto" v-model="form.IdUps" :disabled="habilitaSelectores" dense outlined @change="() => {
+    form.IdEspecialidad = null;
+  }">
                 </v-select>
               </v-col>
             </v-row>
@@ -48,7 +50,7 @@
             <v-row>
               <v-col>
                 <v-select :loading="loadingMeta" :items="_medicoOptions" label="Prof. Salud" hide-details="auto"
-                  v-model="form.IdMedico"  dense outlined @change="getData()">
+                  v-model="form.IdMedico" dense outlined clearable :disabled="!habilitaSelectores" @change="getData()">
                 </v-select>
               </v-col>
             </v-row>
@@ -67,15 +69,40 @@
                     </v-btn>
                     <v-btn fab text small color="grey darken-2" @click="next">
                       <v-icon small> mdi-chevron-right </v-icon>
-                    </v-btn>
+                    </v-btn>                    
                     <v-toolbar-title v-if="$refs.calendar">
                       {{ $refs.calendar.title }}
-                    </v-toolbar-title>
-                    <v-spacer></v-spacer>
+                    </v-toolbar-title>                                                           
+                    <v-spacer></v-spacer> 
                   </v-toolbar>
+                  <v-sheet  tile
+                      height="54"
+                      class="d-flex">                      
+                      <v-select v-model="type" :items="types"  dense  outlined hide-details  class="ma-2" label="Vista"></v-select>
+                      <v-select
+                          v-model="mode"
+                          :items="modes"
+                          dense
+                          outlined
+                          hide-details
+                          label="Presentación"
+                          class="ma-2"
+                        ></v-select>
+                        <v-select
+                          v-model="weekday"
+                          :items="weekdays"
+                          dense
+                          outlined
+                          hide-details
+                          label="Distribución de la semana"
+                          class="ma-2"
+                        ></v-select>
+                        <v-spacer></v-spacer>
+                  </v-sheet>
                   <v-calendar class="mi-calendario" ref="calendar" :now="today" v-model="today" :events="events"
-                    :weekdays="weekday" color="primary" type="week" event-overlap-mode="stack" event-overlap-threshold="5"
-                    @click:date="OnClickDate" @click:event="OnEvent" @mousemove:event="OnMoveEvent">
+                    :weekdays="weekday" color="primary" :type="type" :event-overlap-mode="mode" 
+                    event-overlap-threshold="5" @click:date="OnClickDate" @click:event="OnEvent" 
+                    @mousemove:event="OnMoveEvent">
                   </v-calendar>
                 </v-sheet>
               </v-col>
@@ -121,14 +148,12 @@ export default {
         IdMedico: null,
         IdTurno: null,
         IdPeriodoProgramacion: null,
-
-
         IdEspecialidad: null,
         IdUps: null,
         IdDepartamento: null,
         IdTipoServicio: null,
         Citas: [],
-        Color:null,
+        Color: null,
 
       }),
       meta: {
@@ -136,17 +161,36 @@ export default {
         upsDepartamentoHospitalOptions: [],
         departamentoOptions: [],
         periodoOptions: [],
-        medicoOptions:[],
+        medicoOptions: [],
       },
 
       loadingMeta: false,
       loadedMeta: false,
-      habilitaSelectores: false,
+      habilitaSelectores: false,     
       action: null,
+      type: 'month',
+      types:[
+        {text:'Mensual', value:'month'}, 
+        {text:'Semanal', value:'week'}, 
+        {text:'Diaria', value:'day'},            
+      ],
+      mode: 'stack',
+      modes: [
+        {text:'Agrupado', value:'stack'}, 
+        {text:'Columnas', value:'column'}, 
+        
+      ],
+      weekday: [1, 2, 3, 4, 5, 6, 0],
+      weekdays: [        
+        { text: 'Lun - Dom', value: [1, 2, 3, 4, 5, 6, 0] },
+        { text: 'Dom - Sab', value: [0, 1, 2, 3, 4, 5, 6] },
+        { text: 'Lun - Vie', value: [1, 2, 3, 4, 5] },
+        { text: 'Lun, Mie, Vie', value: [1, 3, 5] },
+      ],
+      months: ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre'],      
       items: [],
-      events: [],
-      weekday: [0, 1, 2, 3, 4, 5, 6],
-      today: null,      
+      events: [],      
+      today: null,
       menu: {
         show: false,
         x: null,
@@ -156,10 +200,10 @@ export default {
       color: '#FFFFFF'
     };
   },
-  mounted(){
-   // console.log(this.$moment().format('DD/MM/YYYY'));
+  mounted() {      
+    // console.log(this.$moment().format('DD/MM/YYYY'));
   },
-  computed: {
+  computed: {      
     _upsDepartamentoHospitalOptions() {
       return this.meta.upsDepartamentoHospitalOptions.filter(x => x.IdDepartamentosHospital == this.form.IdDepartamento);
     },
@@ -167,22 +211,25 @@ export default {
       return this.meta.servicioOptions.filter(x => x.IdUps == this.form.IdUps && x.IdDepartamento == this.form.IdDepartamento);
     },
     _medicoOptions() {
-      console.log(this.form.IdEspecialidad);
-      console.log(this.meta.medicoOptions);
-      return this.meta.medicoOptions.filter(x => x.MedicoEspecialidad.IdEspecialidad==this.form.IdEspecialidad);
+      return this.meta.medicoOptions.filter(medico => {
+        return medico.MedicoEspecialidad.some(especialidad => {
+          return especialidad.IdEspecialidad == this.form.IdEspecialidad;
+        });
+      });
     },
   },
 
   methods: {
 
-    handleProgramacionForm({ action, item }) {     
-      if(item!='Consultorio Ocupado'){
-          if(item!='Medico Ocupado'){
-            if (action == 'create') {
-          this.items.push(item);
+    handleProgramacionForm({ action, item }) {
+      if (item != 'Consultorio Ocupado') {
+        if (item != 'Medico Ocupado') {
+          if (action == 'create') {
+
+            this.items.push(item);
           }
           if (action == 'create') {
-              this.getData();
+            this.getData();
           }
 
           if (action == 'edit') {
@@ -195,25 +242,25 @@ export default {
           }
           if (action == 'reprogramar') {
             const index = this.items.findIndex(x => x.IdProgramacion == item.IdProgramacion);
-            this.items.splice(index, 1,item);
-          }
+            this.items.splice(index, 1, item);
+          }          
           this.cargaEventos();
-        }else{
-            this.$store.dispatch("SWAL_MESSAGE", {
-              title: "PROGRAMACIÓN",
-              message: "El medico esta programado en otro consultorio",
-              icon: "warning",
-            });
+        } else {
+          this.$store.dispatch("SWAL_MESSAGE", {
+            title: "PROGRAMACIÓN",
+            message: "El medico esta programado en otro consultorio",
+            icon: "warning",
+          });
         }
-      }else{
+      } else {
         this.$store.dispatch("SWAL_MESSAGE", {
-              title: "PROGRAMACIÓN",
-              message: "El consultorio esta ocupado",
-              icon: "warning",
-            });
+          title: "PROGRAMACIÓN",
+          message: "El consultorio esta ocupado",
+          icon: "warning",
+        });
       }
-      
-    
+
+
     },
 
     async open({ action = "create", item = null }) {
@@ -229,20 +276,25 @@ export default {
         try {
           this.habilitaSelectores = true;
           this.loading = true;
-          const itemTemp = JSON.parse(JSON.stringify(item));          
-          this.form.fill(itemTemp);
+          const itemTemp = JSON.parse(JSON.stringify(item));
+          this.form.fill(itemTemp);          
         } catch (error) {
           this.toast("error", "No se pudo recuperar la informacion de turnos.");
         } finally {
-          this.loading = false;
+          this.loading = false;  
+          if (!this.loadingMeta)
+            {this.cambiaPeriodo();        }
         }
       }
-      this.getData();
+      this.getData();       
     },
-
-    OnEvent(e) {           
-      if (this.action != 'create') {        
-        if (e.event.Citas.length == 0 || this.action == 'show' || this.action=='reprogramar' ) {
+    cambiaPeriodo(){
+      let periodo= this.meta.periodoOptions.filter(x => x.value == this.form.IdPeriodoProgramacion)     
+      this.today=periodo[0].text+'-1';
+    },
+    OnEvent(e) {
+      if (this.action != 'create') {
+        if (e.event.Citas.length == 0 || this.action == 'show' || this.action == 'reprogramar') {
           const eventTmp = JSON.parse(JSON.stringify(e.event));
           this.form.fill(eventTmp);
           if (this.action != 'create') {
@@ -251,8 +303,8 @@ export default {
               item: { ...this.form },
             });
           }
-        }else{
-          
+        } else {
+
           this.$store.dispatch("SWAL_MESSAGE", {
             title: "PROGRAMACIÓN",
             message: "Ya hay citas otorgadas a esta programación",
@@ -262,19 +314,18 @@ export default {
       }
 
     },
-    OnMoveEvent(e){
-      if(e.event.Citas.length>0)
-      {
+    OnMoveEvent(e) {
+      if (e.event.Citas.length > 0) {
         this.$toast("success", "Ya hay citas otorgadas!");
       }
     },
     //Método para registrar nuevas programaciones
     OnClickDate(e) {
-      let fechaActual=this.$moment().format('YYYY-MM-DD');
-      fechaActual=this.$moment(fechaActual,'YYYY-MM-DD');
-      let fechaEvento=this.$moment(e.date, 'YYYY-MM-DD');
-     
-      if(fechaEvento.isSameOrAfter(fechaActual)){
+      let fechaActual = this.$moment().format('YYYY-MM-DD');
+      fechaActual = this.$moment(fechaActual, 'YYYY-MM-DD');
+      let fechaEvento = this.$moment(e.date, 'YYYY-MM-DD');
+      
+      if (fechaEvento.isSameOrAfter(fechaActual)) {
         if (this.form.IdPeriodoProgramacion == null) {
           this.$store.dispatch("SWAL_MESSAGE", {
             title: "PROGRAMACIÓN",
@@ -315,15 +366,15 @@ export default {
             }
           }
         }
-      }else{
+      } else {
         this.$store.dispatch("SWAL_MESSAGE", {
-            title: "PROGRAMACIÓN",
-            message: "Ya no es posible realizar programaciones con la fecha seleccionada",
-            icon: "warning",
-          });
+          title: "PROGRAMACIÓN",
+          message: "Ya no es posible realizar programaciones con la fecha seleccionada",
+          icon: "warning",
+        });
       }
-    
-        
+
+
 
 
     },
@@ -367,33 +418,35 @@ export default {
           params,
         });
         this.meta = data;
-        this.loadedMeta = true;        
+        this.loadedMeta = true;
 
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
-        this.loadingMeta = false;
+        this.loadingMeta = false;  
+        this.cambiaPeriodo();        
       }
 
     },
     async getData() {
       try {
-        this.loading=true;
+        this.loading = true;
         const params = { ...this.form };
         if (this.form.IdPeriodoProgramacion) {
           const { data } = await this.form.get("/programacion/programacionMedica", {
             params,
           });
-          this.items = data.data;         
-          this.cargaEventos();
+          this.items = data.data;
+          this.cargaEventos();          
         }
 
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
-        this.loading=false;
+        this.loading = false;
       }
-    },
+    },    
+
     cargaEventos() {
       this.events = [];
       const data = this.items.filter(x => x.IdPeriodoProgramacion == this.form.IdPeriodoProgramacion && x.IdUps == this.form.IdUps && x.IdEspecialidad == this.form.IdEspecialidad);
@@ -413,7 +466,7 @@ export default {
 
 
           this.events.push({
-            name:  data[i].NombreMedico,
+            name: data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),
             end: fechaFin.format('YYYY-MM-DD HH:mm'),
             color: data[i].Color,
@@ -440,7 +493,7 @@ export default {
         }
       }
     },
-    generarColor() {     
+    generarColor() {
       let nuevoColor = this.obtenerColorAleatorio();
       while (this.coloresGenerados.includes(nuevoColor)) {
         nuevoColor = this.obtenerColorAleatorio();
@@ -448,7 +501,7 @@ export default {
       this.coloresGenerados.push(nuevoColor);
       this.color = nuevoColor;
     },
-    obtenerColorAleatorio() {      
+    obtenerColorAleatorio() {
       const color = '#' + Math.floor(Math.random() * 16777215).toString(16);
       return color;
     },
@@ -456,7 +509,7 @@ export default {
 };
 </script>
 
-<style scoped >
+<style scoped>
 .mi-calendario>>>.v-calendar-daily__day-interval {
   height: 48px !important;
 }
@@ -474,9 +527,9 @@ export default {
 }
 
 .custom-event {
-    border: 1px solid #ccc;
-    padding: 5px;
-    margin: 2px;
-    background-color: #f0f0f0;
-  }
+  border: 1px solid #ccc;
+  padding: 5px;
+  margin: 2px;
+  background-color: #f0f0f0;
+}
 </style>

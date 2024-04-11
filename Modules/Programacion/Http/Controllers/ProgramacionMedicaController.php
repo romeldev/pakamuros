@@ -38,6 +38,11 @@ class ProgramacionMedicaController extends Controller
         if ($request->has('IdEspecialidad')) {
             $query->where('IdEspecialidad', $request->IdEspecialidad);
         }
+
+        if ($request->has('IdMedico')) {
+            $query->where('IdMedico', $request->IdMedico);
+        }
+
         $records = $query->select('ProgramacionMedica.*')->get();   
         return ProgramacionMedicaResource::collection($records);
     }
