@@ -26,6 +26,9 @@ export default {
         interconsultasOld: [],
         interconsultasOldLoaded: false,
 
+        solicitudesProcedimientos: [],
+        solicitudesProcedimientostasLoaded: false,
+
         terapias: [],
         terapiasLoaded: false,
 
@@ -76,6 +79,11 @@ export default {
         SET_INTERCONSULTAS_OLD: (state, value) => {
             state.interconsultasOld = value
             state.interconsultasOldLoaded = true
+        },
+
+        SET_SOLICITUDES_PROCEDIMIENTOS: (state, value) => {
+            state.solicitudesProcedimientos = value
+            state.solicitudesProcedimientosLoaded = true
         },
 
         SET_CONSULTA: (state, value) => {
@@ -162,6 +170,7 @@ export default {
                 commit('SET_RECETAS_SERV', data.RecetasServ)
                 commit('SET_INTERCONSULTAS', data.Interconsultas)
                 commit('SET_INTERCONSULTAS_OLD', data.InterconsultasOld)
+                commit('SET_SOLICITUDES_PROCEDIMIENTOS', data.SolicitudesProcedimientos)
                 commit('SET_FILES', data.Files)
             })
         },

@@ -55,11 +55,11 @@ class InventarioRequest extends FormRequest
             'idAlmacen' => 'nullable|integer',
             'numeroInventario'=> 'nullable|string',
             'FechaCierre' => 'nullable|datetime',
-            'FechaCreacion' => 'nullable',
+            'FechaCreacion' => 'required',
             'FechaModificacion' => 'nullable|datetime',
-            'idEstadoInventario' => 'nullable|integer',
+            'idEstadoInventario' => 'required|integer',
             'idUsuario' => 'nullable|integer',
-            'idTipoInventario' => 'nullable|integer',
+            'idTipoInventario' => 'required|integer',
             //
             
            // 'IdAlmacenOrigen' => "required|numeric",

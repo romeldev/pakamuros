@@ -6,7 +6,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 
-use Modules\Farmacia\Models\Almacen;
+//use Modules\Farmacia\Models\Almacen;
+use App\Models\Farmacia\FarmAlmacen;
 
 use Modules\Farmacia\Models\Inventario;
 
@@ -44,7 +45,6 @@ class InventarioController extends Controller
     //    ->with(['Almacen'])
 
         ->paginate($request->itemsPerPage?? 10);
-
          return InventarioResource::collection($data);
        
          }
@@ -54,46 +54,98 @@ class InventarioController extends Controller
      * @param Request $request
      * @return Renderable
      */
-    public function store(InventarioRequest $request)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try{
- //dd("hola");
-// die();
-             //$nro = DB::table('sigh.dbo.farmInventario');
+    // public function store(InventarioRequest $request)
+    // {
+    //     DB::connection('sigh')->beginTransaction();
+    //     try{
+    //           //dd("hola");
+    //          // die();
+    //          //$nro = DB::table('sigh.dbo.farmInventario');
 
-              $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
-              $valornum = intval($nro);
-              $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
-              DB::table('sigh.dbo.farmInventario')->insert([
-                //'idInventario'=>$idInventario,
-               // 'IdAlmacenDestino'=>$request->IdAlmacenDestino,
+    //           $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+    //           $valornum = intval($nro);
+    //           $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
+    //           DB::table('sigh.dbo.farmInventario')->insert([
+    //             //'idInventario'=>$idInventario,
+    //            // 'IdAlmacenDestino'=>$request->IdAlmacenDestino,
+    //             'idAlmacen'=>$request->idAlmacen,
+    //             'numeroInventario'=>strval($numeroInventario),
+    //             'FechaCierre'=>$request->FechaCierre,
+    //             'FechaCreacion'=>$request->FechaCreacion,
+    //             'FechaModificacion'=>$request->FechaModificacion,
+    //             'idEstadoInventario'=>$request->idEstadoInventario,
+    //             'idUsuario'=>$request->idUsuario,
+    //             'idTipoInventario'=>$request->idTipoInventario
+                
+    //         ]);
+            
+    //         return response()->json([
+    //             'success' => true,
+    //             'status'  => 200,
+    //             'message'=>'Procesado correctamente',       
+    //         ],
+    //         200);
+           
+    //        }catch(\Exception $e){
+    //         DB::connection('sigh')->rollBack();
+            
+    //         return response()->json($e->getMessage(),500);
+    //     }
+    // }
+          public function store(InventarioRequest $request)
+         {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $nro = DB::table('sigh.dbo.farmInventario')->select('numeroInventario')->orderBy('numeroInventario', 'desc')->value('numeroInventario');
+            $valornum = intval($nro);
+            $numeroInventario = ($nro != null ) ? ($valornum+1):1; 
+            DB::table('sigh.dbo.farmInventario')->insert([
                 'idAlmacen'=>$request->idAlmacen,
                 'numeroInventario'=>strval($numeroInventario),
                 'FechaCierre'=>$request->FechaCierre,
                 'FechaCreacion'=>$request->FechaCreacion,
+               // 'FechaCreacion'=>$request->FechaCreacion = Carbon::now()->format('Y-m-d H:i:s'),
                 'FechaModificacion'=>$request->FechaModificacion,
                 'idEstadoInventario'=>$request->idEstadoInventario,
                 'idUsuario'=>$request->idUsuario,
                 'idTipoInventario'=>$request->idTipoInventario
-                
             ]);
+    
+            // Recuperar el nuevo registro insertado
+            $newRecord = DB::table('sigh.dbo.farmInventario')->where('numeroInventario', $numeroInventario)->first();
+    
+            DB::connection('sigh')->commit();
+            $formattedRecord = new InventarioResource($newRecord);
+
+            //return redirect()->route('inventario.index')->with('success', 'Registro creado exitosamente');
+
+    
+            // Devolver el nuevo registro como parte de la respuesta JSON
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Procesado correctamente',       
-            ],
-            200);
-            return new InvetarioResource($nro);
-            // return redirect() ->route ('inventario.show',$inventario);
-            // $inventario = (new Inventario())->saveData($request);
-             //return new InventarioResource($idInventario);
-           }catch(\Exception $e){
+                'message' => 'Procesado correctamente',
+                'data'    => $newRecord // Aquí se incluye el nuevo registro en la respuesta
+            ], 200);
+        } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
-            
-            return response()->json($e->getMessage(),500);
+            return response()->json($e->getMessage(), 500);
         }
     }
+
+
+
+
+
+
+
+
+
+      // return new InventarioResource($nro);
+                // return redirect() ->route ('inventario.show');
+               // $inventario = (new Inventario())->saveData($request);
+              //return new InventarioResource($idInventario);
+
     // public function store(InventarioRequest $request)
     // {
     //     DB::connection('sigh')->beginTransaction();
@@ -162,7 +214,7 @@ class InventarioController extends Controller
         $est->idAlmacen = $request->idAlmacen;
         $est->numeroInventario = $request->numeroInventario;
         $est->FechaCierre = $request->FechaCierre;
-        $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
+       // $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
         $est->FechaModificacion = $request->FechaModificacion;
         $est->idEstadoInventario = ($request->idEstadoInventario == 'Registrado') ? 1 : $request->idEstadoInventario;
         $est->idUsuario = $request->idUsuario;
@@ -179,25 +231,37 @@ class InventarioController extends Controller
     }
     }
 
-  
+    // public function destroy(Inventario $est, $id)
+    //  {
+    //      DB::connection('sigh')->beginTransaction();
+    //      try {
+    //          //dd($est);
+    //          $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
+    //          $result->delete();
+    //        //4  return response()->json(['deleted' => $result]);
+        
 
+    //      } catch (\Exception $e) {
+    //          DB::connection('sigh')->rollBack();
+             
+    //         return response()->json($e->getMessage(), 500);
+    //      }
+    //  } 
+    public function destroy(Inventario $inventario)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $deleted = $inventario->deleteData();
+            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+            // return response()->json([ 'deleted' => $deleted ]);
+            DB::connection('sigh')->commit();
+            return response()->json([ 'deleted' => $deleted ]);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
 
-
-
-
-    public function destroy(Inventario $est, $id)
-     {
-         DB::connection('sigh')->beginTransaction();
-         try {
-             //dd($est);
-             $result = DB::table('sigh.dbo.farmInventario')->where('idInventario', $id);
-             $result->delete();
-
-         } catch (\Exception $e) {
-             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
-         }
-     } 
+        }
+    }
    
     private function getData() {
         $query = Inventario::query();

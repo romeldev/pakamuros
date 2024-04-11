@@ -1,7 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <b>DETALLE PRODUCTOS</b>
+            <!-- <b>DETALLE PRODUCTOS</b> -->
+             <b style="margin-bottom: 25px;"></b>
+     
             <!-- <v-btn x-small rounded class="primary ml-3" @click="openBuscarMedicamento()">
                 Buscar
             </v-btn> -->
@@ -30,10 +32,15 @@
 
               
                 <template v-slot:[`item.actions`]="{ item }">
-                    <v-btn @click="removeItem(item)" icon small>
+                    <v-btn @click="removeDetail(item)" icon small>
                         <v-icon>mdi-delete-empty-outline</v-icon>
                     </v-btn>
                 </template>
+                <!-- <template #actions="{ item }">
+                    <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                        <v-icon color="error">mdi-delete</v-icon>
+                    </v-btn>
+                </template> -->
             </v-data-table>
         </v-card-text>
 
@@ -51,7 +58,7 @@ export default {
     props: {
         form: {
             type: Array,
-            required: true
+            required: true,
         },
 
         detallePr: {
@@ -61,7 +68,9 @@ export default {
     },
 
     data() {
+    
         return {
+            cab:null,
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
@@ -70,43 +79,35 @@ export default {
                 { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
                 { text: "Total", value: "total", sortable: false, "width": "5rem" },
                 { text: "Registro Sanit.", value: "RegistroSanitario", sortable: false, "width": "7rem" },
-                { text: '', value: 'actions', width: 60, align: 'right' }
+              //  { text: "", value: "actions", sortable: false, "width": "24px" }
+               { text: '', value: 'actions', width: 60, align: 'right' }
             ],
         }
     },
 
+watch: {
+    form: {
+        handler(newVal, oldVal) {
+            // Verificar si form tiene elementos y actualizar cab con el primer registro de item.Cantidad
+            if (newVal.length > 0) {
+                this.cab = newVal[newVal.length - 1].nombreDistribucion;
+                // this.cab = newVal[0].nombreDistribucion;
+            }
+        },
+        immediate: true // Para que se ejecute el watcher inmediatamente después de la creación del componente
+    }
+},
+
 
     methods: {
-        // openBuscarMedicamento(){
-        //     this.$refs.BuscarMedicamento.open()
-        // },
-
-        // handleBuscarMedicamento({item}) {
-        //     const itemFound = this.form.Tratamientos.find(x => x.Codigo === item.Codigo)
-
-        //     if(itemFound) {
-        //         this.$toast('warning', `El medicamento <b>${itemFound.Codigo}</b> ya está agregado.`)
-        //         return
-        //     }
-
-        //     this.form.Tratamientos.push({
-        //         Codigo: item.Codigo,
-        //         Descripcion: item.Descripcion,
-        //         Cantidad: null,
-        //         Frecuencia: null,
-        //         Periodo: null,
-        //         IdUnidadTiempo: null,
-        //         CodigoDx: null,
-        //     })
-
-        // },
-
-        removeItem(item) {
-            const index = this.form.Tratamientos.findIndex(x => x.Codigo === item.Codigo)
-            this.form.Tratamientos.splice(index, 1)
+        removeDetail(index) {
+            let rm = this.form.splice(index, 1);
+           
         }
+     
     }
 }
+
 </script>
 
 <style scoped>

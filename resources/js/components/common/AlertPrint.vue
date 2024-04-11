@@ -87,6 +87,7 @@ export default {
     methods: {
         ...mapActions({
             close: 'printserver/close',
+            sendToPrintOne: "printer/sendToPrintOne",
         }),
 
         clear() {
@@ -105,8 +106,10 @@ export default {
 
             try {
                 this.loading = true
-                // http://192.168.81.249:88/api/printserver/print
-                const { data } = await this.form.post('/api/printserver/print')
+                // const { data } = await this.form.post('/api/printserver/print')
+                const resp = await this.sendToPrintOne(this.form.data())
+                let data = await resp.json()
+                data.printed = data.success
                 if (data.printed) {
                     this.$toast('success', 'Ficha impresa!')
                     this.close()
