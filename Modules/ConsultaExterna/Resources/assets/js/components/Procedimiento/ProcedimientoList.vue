@@ -14,14 +14,53 @@
         </v-card-subtitle>
         <v-divider class="ma-0" v-if="items.length"></v-divider>
         <v-card-text class="pa-0" v-if="items.length">
+            <v-data-table dense
+                    :headers="headers"
+                    :items="items"
+                    disable-sort
+                    disable-filtering
+                    disable-pagination
+                    hide-default-footer
+                    :loading="loading"
+                >
+                <template v-slot:[`item.NombreProducto`]="{ item }">
+                    <span>{{ `${item.CodigoProducto} - ${item.NombreProducto}` }}</span>
+                    <b>{{ `(EJE: ${item.CantidadEjecutada===null? '__' :item.CantidadEjecutada}/${item.CantidadSolicitada})` }}</b>
+                    <v-chip x-small outlined color="success">DX: {{ item.CodigoDx }}</v-chip>
+                    <v-chip x-small class="success" oulined>{{ item.SubClasificacionDx }}</v-chip><br>
+                    <span>{{ item.Observacion }}</span>
+                </template>
+                <template v-slot:[`item.actions`]="{ item }">
+                    <v-menu offset-y>
+                        <template v-slot:activator="{ on, attrs }">
+                            <v-btn icon small v-bind="attrs" v-on="on">
+                                <v-icon small>mdi-cog</v-icon>
+                            </v-btn>
+                        </template>
+                        <v-list dense>
+                            <v-list-item @click="clickCrud('show', item)">
+                                <v-list-item-title>Ver</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item)" v-if="!readonly">
+                                <v-list-item-title>Editar</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('delete', item)" v-if="!readonly">
+                                <v-list-item-title class="error--text">Eliminar</v-list-item-title>
+                            </v-list-item>
+                        </v-list>
+                    </v-menu>
 
-            <template v-for="(item, key) in items">
+                </template>
+                
+            </v-data-table>
+
+            <!--template-- v-for="(item, key) in items">
                 <v-card :key="`card-${key}`" tile flat>
 
                     <v-row no-gutters class="pa-2">
                         <v-col cols="12">
                             <!-- Menu -->
-                            <v-menu offset-y tabindex="-1">
+                            <!--v-menu offset-y tabindex="-1">
                                 <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon small
                                         v-bind="attrs"
@@ -62,7 +101,7 @@
                     </v-row>
                 </v-card>
                 <v-divider class="ma-0" :key="`divider-${key}`"></v-divider>
-            </template>
+            </template-->
         </v-card-text>
     </v-card>
 </template>
@@ -85,6 +124,15 @@ export default {
             form: new Form({
 
             }),
+
+            headers: [
+                { text: 'Descripcion', value: 'NombreProducto' },
+                //{ text: 'Tipo', value: 'SubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Lab 1', value: 'labConfHIS', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'labConfHIS2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'labConfHIS3', width: 80, align: 'center' },
+                { text: '', value: 'actions', width: 100, align: 'center' },
+            ],
         }
     },
 

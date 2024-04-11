@@ -13,6 +13,7 @@
         @change="$emit('change', $event)"
         :return-object="returnObject"
         :readonly="readonly"
+        :disabled="disabled"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -47,6 +48,7 @@ export default {
         error: { type: Boolean },
         errorMessages: { type: Array },
         readonly: { type: Boolean },
+        disabled: { type: Boolean },
         IdFuenteFinanciamiento: { type: Number },
     },
 

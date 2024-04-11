@@ -14,9 +14,12 @@
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
-                            :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
-                            ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" />
+                            :error="form.errors.has('IdProducto')" 
+                            :error-messages="form.errors.get('IdProducto')"
+                            ref="SelectProcedimiento" 
+                            :IdTipoFinanciamiento="IdTipoFinanciamiento"
+                            :IdPuntoCarga="IdPuntoCarga" 
+                        />
                     </v-col>
 
                     <!-- IdDiagnostico -->
@@ -24,15 +27,22 @@
                         <v-select dense outlined item-value="IdDiagnostico"
                             :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Diagnóstico"
                             v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"></v-select>
+                            :error-messages="form.errors.get('IdDiagnostico')"
+                            @change="selectDx(diagnosticos, $event)"
+                            >
+                        </v-select>
                     </v-col>
 
                     <!-- tipo diagnostico -->
                     <v-col cols="12" sm="2">
-                        <v-select dense outlined item-value="IdDiagnostico"
-                            :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" :items="diagnosticos" label="Tipo"
-                            v-model="form.IdDiagnostico" hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                            :error-messages="form.errors.get('IdDiagnostico')"></v-select>
+                        <v-select dense outlined 
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                            label="Tipo"
+                            v-model="form.IdSubclasificacionDx"
+                            hide-details="auto" 
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')">
+                        </v-select>
                     </v-col>
 
                     <!-- CantidadSolicitada -->
@@ -49,6 +59,45 @@
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
+                    </v-col>
+
+                    <!-- campo lab 1 -->
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 1"
+                            v-model="form.labConfHIS"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS')"
+                            :error-messages="form.errors.get('labConfHIS')"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab 2 -->
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 2"
+                            v-model="form.labConfHIS2"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS2')"
+                            :error-messages="form.errors.get('labConfHIS2')"
+                        >
+                        </v-autocomplete>
+                    </v-col>
+
+                    <!-- campo lab 3 -->
+                    <v-col cols="12" sm="4">
+                        <v-autocomplete dense outlined clearable
+                            :items="meta.hisLab"
+                            label="Lab 3"
+                            v-model="form.labConfHIS3"
+                            hide-details="auto"
+                            :error="form.errors.has('labConfHIS3')"
+                            :error-messages="form.errors.get('labConfHIS3')"
+                        >
+                        </v-autocomplete>
                     </v-col>
 
                     <!-- Observacion -->
@@ -81,6 +130,8 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdPuntoCarga: { type: Number },
         diagnosticos: { type: Array, default: () => [] },
+        IdClasificacionDx: { type: Number },
+        SubClasificacionesDx: { type: Array, default: () => [] },
     },
 
     components: {
@@ -101,6 +152,10 @@ export default {
                 IdAtencion: null,
                 IdProducto: null,
                 IdDiagnostico: null,
+                IdSubclasificacionDx: null,
+                labConfHIS: null,
+                labConfHIS2: null,
+                labConfHIS3: null,
                 CantidadSolicitada: null,
                 CantidadEjecutada: null,
                 Observacion: null,
@@ -108,7 +163,14 @@ export default {
             }),
 
             action: null,
+            meta: {
+                hisLab: []
+            }
         }
+    },
+
+    created(){
+        this.getMeta()
     },
 
     methods: {
@@ -120,7 +182,6 @@ export default {
 
             if (action != 'create') {
                 this.form.fill(item)
-
 
                 this.$nextTick(() => {
                     this.$refs.SelectProcedimiento.findAndSelect(item.IdProducto)
@@ -138,6 +199,11 @@ export default {
             this.dialog = false
             this.action = null
             // this.$refs.SelectProcedimiento.initFocus()
+        },
+
+        selectDx(diagnosticos, event){
+            const diagnostico = diagnosticos.find( dx => dx.IdDiagnostico==event)
+            this.form.IdSubclasificacionDx = diagnostico.IdSubClasificacionDx;
         },
 
         async onSubmit() {
@@ -165,7 +231,19 @@ export default {
             } finally {
                 this.saving = false
             }
-        }
+        },
+
+        async getMeta() {
+            try {
+                const params = {service: "getMetaLabList"};
+                const { data } = await this.form.get("/externa/common", { params });
+                this.meta = data;
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                //this.loadingMeta = false;
+            }
+        },
     }
 }
 </script>

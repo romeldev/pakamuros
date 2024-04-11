@@ -7,6 +7,7 @@
             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
             :IdPuntoCarga="atencion.IdPuntoCargaSI"
             :items="procedimientos"
+            :IdClasificacionDx="1"
         />
     </div>
 </template>

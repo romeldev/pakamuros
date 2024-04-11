@@ -236,8 +236,8 @@ class AtencionController extends Controller
     public function reporteHis(Request $request)
     {   
         
-        $incluyeCpt = $request->Procedimientos == 'true' ? True : False;
-        $incuyeOm   = $request->Ordenes == 'true' ? True : False;
+        $incluyeCpt = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm   = $request->Ordenes == 'true' ? true : false;
 
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
@@ -263,11 +263,11 @@ class AtencionController extends Controller
                 'AtencionDiagnosticos.Diagnostico',
                 'AtencionDiagnosticos.SubClasificacionDx',
             ])
-            ->when($incuyeOm === true, function($q){
+            ->when($incuyeOm == true, function($q){
                 $q->with('RecetasDetallesServ.Item');
             })
-            ->when($incluyeCpt === true, function($q){
-                $q->with('Procedimientos');
+            ->when($incluyeCpt == true, function($q){
+                $q->with(['Procedimientos','Procedimientos.SubClasificacionDx']);
             });
 
         $atenciones = $query->get();

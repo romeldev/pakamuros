@@ -13,13 +13,13 @@
             </v-card-title>
             <v-card-text class="pt-1">
                 <v-row>
-                    <!-- IdDiagnostico -->
+                    <!-- IdDiagnostico  -->
                     <v-col cols="12">
                         <SelectDx
                             :error="form.errors.has('IdDiagnostico')"
                             :error-messages="form.errors.get('IdDiagnostico')"
                             ref="SelectDx"
-                            :readonly="readonly"
+                            :disabled="action != 'create'"
                             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
                             @change="changeDiagnostico"
                             return-object
@@ -58,10 +58,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
-                            v-model="form.labConfHIS"
+                            v-model="form.labConfHIS2"
                             hide-details="auto"
-                            :error="form.errors.has('labConfHIS')"
-                            :error-messages="form.errors.get('labConfHIS')"
+                            :error="form.errors.has('labConfHIS2')"
+                            :error-messages="form.errors.get('labConfHIS2')"
                             :readonly="readonly"
                         >
                         </v-autocomplete>
@@ -72,10 +72,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
-                            v-model="form.labConfHIS"
+                            v-model="form.labConfHIS3"
                             hide-details="auto"
-                            :error="form.errors.has('labConfHIS')"
-                            :error-messages="form.errors.get('labConfHIS')"
+                            :error="form.errors.has('labConfHIS3')"
+                            :error-messages="form.errors.get('labConfHIS3')"
                             :readonly="readonly"
                         >
                         </v-autocomplete>
@@ -163,6 +163,8 @@ export default {
                 IdClasificacionDx: null,
                 IdSubClasificacionDx: null,
                 labConfHIS: null,
+                labConfHIS2: null,
+                labConfHIS3: null,
                 GrupoHis: 0,
                 SubGrupoHis: 0,
                 IdOrdenDx: null, // siempre null
@@ -183,7 +185,7 @@ export default {
 
     computed: {
         readonly(){
-            return this.action!='create'
+            return this.action =='delete'
         },
 
         formErrors() {
@@ -284,9 +286,9 @@ export default {
             try {
                 this.loadingMeta = true;
                 const params = {service: "getMetaLabList"};
-                const { data } = await this.form.get("/His/common", { params });
+                const { data } = await this.form.get("/externa/common", { params });
                 this.meta = data;
-                //console.log(JSON.stringify(this.meta.hisLab));
+                //console.log('labs::'+JSON.stringify(this.meta));
                 //this.loadedMeta = true;
             } catch (error) {
                 this.$toast("error", error.message);

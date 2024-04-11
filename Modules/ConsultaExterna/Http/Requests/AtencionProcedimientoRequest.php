@@ -29,6 +29,8 @@ class AtencionProcedimientoRequest extends FormRequest
             'IdDiagnostico' => "required|integer",
             'CantidadSolicitada' => "required|integer|gt:0",
             'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
+            'IdSubclasificacionDx' => "required|integer",
+            'labConfHIS' => "required"
         ];
 
         return $rules;

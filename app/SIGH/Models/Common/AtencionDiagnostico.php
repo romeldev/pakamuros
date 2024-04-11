@@ -24,6 +24,8 @@ class AtencionDiagnostico extends ModelSIGH {
         'GrupoHIS',
         'SubGrupoHIS',
         'idordenDx',
+        'labConfHIS2',
+        'labConfHIS3'
     ];
 
     protected $casts = [
@@ -105,12 +107,16 @@ class AtencionDiagnostico extends ModelSIGH {
     }
 
     public function saveData($request)
-    {
+    {   
         $this->IdAtencion = $request->IdAtencion;
         $this->IdClasificacionDx = $request->IdClasificacionDx;
-        $this->IdDiagnostico = $request->IdDiagnostico;
+        if(!$request->IdAtencionDiagnostico){
+            $this->IdDiagnostico = $request->IdDiagnostico;
+        }
         $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
-        $this->labConfHIS = $request->labConfHIS;
+        $this->labConfHIS   = $request->labConfHIS;
+        $this->labConfHIS2  = $request->labConfHIS2;
+        $this->labConfHIS3  = $request->labConfHIS3;
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;

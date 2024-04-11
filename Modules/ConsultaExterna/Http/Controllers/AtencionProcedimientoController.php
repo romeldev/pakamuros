@@ -11,7 +11,7 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 class AtencionProcedimientoController extends Controller
 {
     public function store(AtencionProcedimientoRequest $request)
-    {
+    {   
         DB::beginTransaction();
         try {
             $atencionProcedimiento = (new AtencionProcedimiento())->saveData($request);

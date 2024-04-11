@@ -57,12 +57,12 @@
                         ></v-progress-linear>
                     </template>
                     <template v-slot:[`item.actions`]="{ item }" >
-                        <!-- <v-btn icon small
+                        <v-btn icon small
                             v-if="!readonly"
                             @click="clickCrud('edit', item)"
                         >
                             <v-icon small>mdi-pencil</v-icon>
-                        </v-btn> -->
+                        </v-btn>
                         <v-btn icon small
                             v-if="!readonly"
                             @click="clickCrud('delete', item)"
@@ -110,8 +110,11 @@ export default {
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
-                { text: 'Valor Lab', value: 'labConfHIS', width: 120, align: 'center' },
-                { text: 'Tipo', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+                { text: 'Lab 1', value: 'labConfHIS', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'labConfHIS2', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'labConfHIS3', width: 80, align: 'center' },
+                
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
 
@@ -120,10 +123,6 @@ export default {
             updating: [],
         }
     },
-
-    /*created(){
-        console.log('lab::'+JSON.stringify(this.items));
-    },*/
 
     computed: {
         diagnosticosSisDuplicados() {
@@ -178,7 +177,6 @@ export default {
                 const index = this.items.findIndex(x => x.IdAtencionDiagnostico==item.IdAtencionDiagnostico)
                 this.items.splice(index, 1)
             }else{
-                console.log('item::'+JSON.stringify(item));
                 this.items.push(item)
             }
         },

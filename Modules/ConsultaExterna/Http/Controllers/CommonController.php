@@ -20,6 +20,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\Validator;
 use Modules\ConsultaExterna\Http\Resources\CitaProgramacionMedicaResource;
+use Modules\ConsultaExterna\Models\HisLab;
 use Modules\ConsultaExterna\Models\Odonto\Condicion;
 use Modules\ConsultaExterna\Models\Odonto\EtapaVida;
 use Modules\ConsultaExterna\Models\Odonto\NivelConsAzucar;
@@ -343,5 +344,10 @@ class CommonController extends Controller
     public function getMetaCuposOcupados($request){
         $data['especialidades'] = Especialidad::DisplaySelect();
         return $data;
+    }
+
+    public function getMetaLabList(){
+        $meta['hisLab']       = HisLab::where('Estado','1')->displaySelect();
+        return response()->json($meta);
     }
 }

@@ -13,7 +13,7 @@ use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
 class AtencionDiagnosticoController extends Controller
 {
     public function store(AtencionDiagnosticoRequest $request)
-    {
+    {   
         DB::connection('sigh')->beginTransaction();
         try {
             $atencionDiagnostico = (new AtencionDiagnostico())->saveData($request);

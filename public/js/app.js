@@ -77713,6 +77713,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     readonly: {
       type: Boolean
     },
+    disabled: {
+      type: Boolean
+    },
     IdFuenteFinanciamiento: {
       type: Number
     }
@@ -84602,6 +84605,8 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         IdClasificacionDx: null,
         IdSubClasificacionDx: null,
         labConfHIS: null,
+        labConfHIS2: null,
+        labConfHIS3: null,
         GrupoHis: 0,
         SubGrupoHis: 0,
         IdOrdenDx: null,
@@ -84618,7 +84623,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   computed: {
     readonly: function readonly() {
-      return this.action != 'create';
+      return this.action == 'delete';
     },
     formErrors: function formErrors() {
       if (!this.form.errors.any()) return [];
@@ -84752,14 +84757,14 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
                 service: "getMetaLabList"
               };
               _context2.next = 5;
-              return _this4.form.get("/His/common", {
+              return _this4.form.get("/externa/common", {
                 params: params
               });
             case 5:
               _yield$_this4$form$ge = _context2.sent;
               data = _yield$_this4$form$ge.data;
               _this4.meta = data;
-              //console.log(JSON.stringify(this.meta.hisLab));
+              //console.log('labs::'+JSON.stringify(this.meta));
               //this.loadedMeta = true;
               _context2.next = 13;
               break;
@@ -84839,14 +84844,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: 'Descripcion',
         value: 'Diagnostico'
       }, {
-        text: 'Valor Lab',
-        value: 'labConfHIS',
+        text: 'Tipo Dx',
+        value: 'IdSubClasificacionDx',
         width: 120,
         align: 'center'
       }, {
-        text: 'Tipo',
-        value: 'IdSubClasificacionDx',
-        width: 120,
+        text: 'Lab 1',
+        value: 'labConfHIS',
+        width: 80,
+        align: 'center'
+      }, {
+        text: 'Lab 2',
+        value: 'labConfHIS2',
+        width: 80,
+        align: 'center'
+      }, {
+        text: 'Lab 3',
+        value: 'labConfHIS3',
+        width: 80,
         align: 'center'
       }, {
         text: '',
@@ -84858,10 +84873,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       updating: []
     };
   },
-  /*created(){
-      console.log('lab::'+JSON.stringify(this.items));
-  },*/
-
   computed: {
     diagnosticosSisDuplicados: function diagnosticosSisDuplicados() {
       // obtener los diagnosticos que se duplique por CodigoSis del listado de items
@@ -84953,7 +84964,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         });
         this.items.splice(_index, 1);
       } else {
-        console.log('item::' + JSON.stringify(item));
         this.items.push(item);
       }
     },
@@ -86321,8 +86331,16 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProcedimientoForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue");
-/* harmony import */ var _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProcedimientoList.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProcedimientoForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue");
+/* harmony import */ var _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./ProcedimientoList.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
@@ -86350,12 +86368,20 @@ __webpack_require__.r(__webpack_exports__);
       "default": function _default() {
         return [];
       }
+    },
+    IdClasificacionDx: {
+      type: Number
     }
   },
   components: {
-    ResourceForm: _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ResourceList: _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
-  }
+    ResourceForm: _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    ResourceList: _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    SubClasificacionesDx: function SubClasificacionesDx(state) {
+      return state.repo.maestras.subclasificacionesDx;
+    }
+  }))
 });
 
 /***/ }),
@@ -86388,6 +86414,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    IdClasificacionDx: {
+      type: Number
+    },
+    SubClasificacionesDx: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     }
   },
   components: {
@@ -86406,13 +86441,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdAtencion: null,
         IdProducto: null,
         IdDiagnostico: null,
+        IdSubclasificacionDx: null,
+        labConfHIS: null,
+        labConfHIS2: null,
+        labConfHIS3: null,
         CantidadSolicitada: null,
         CantidadEjecutada: null,
         Observacion: null,
         IdEvolucion: null
       }),
-      action: null
+      action: null,
+      meta: {
+        hisLab: []
+      }
     };
+  },
+  created: function created() {
+    this.getMeta();
   },
   methods: {
     open: function open(_ref) {
@@ -86442,6 +86487,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.dialog = false;
       this.action = null;
       // this.$refs.SelectProcedimiento.initFocus()
+    },
+    selectDx: function selectDx(diagnosticos, event) {
+      var diagnostico = diagnosticos.find(function (dx) {
+        return dx.IdDiagnostico == event;
+      });
+      this.form.IdSubclasificacionDx = diagnostico.IdSubClasificacionDx;
     },
     onSubmit: function onSubmit() {
       var _this2 = this;
@@ -86497,6 +86548,41 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee, null, [[0, 13, 16, 19]]);
       }))();
+    },
+    getMeta: function getMeta() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$_this3$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              params = {
+                service: "getMetaLabList"
+              };
+              _context2.next = 4;
+              return _this3.form.get("/externa/common", {
+                params: params
+              });
+            case 4:
+              _yield$_this3$form$ge = _context2.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.meta = data;
+              _context2.next = 12;
+              break;
+            case 9:
+              _context2.prev = 9;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast("error", _context2.t0.message);
+            case 12:
+              _context2.prev = 12;
+              return _context2.finish(12);
+            case 14:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 9, 12, 14]]);
+      }))();
     }
   }
 });
@@ -86533,7 +86619,33 @@ __webpack_require__.r(__webpack_exports__);
       title: 'PROCEDIMIENTOS',
       loading: false,
       apiResource: '/externa/atencion-procedimientos',
-      form: new Form({})
+      form: new Form({}),
+      headers: [{
+        text: 'Descripcion',
+        value: 'NombreProducto'
+      },
+      //{ text: 'Tipo', value: 'SubClasificacionDx', width: 120, align: 'center' },
+      {
+        text: 'Lab 1',
+        value: 'labConfHIS',
+        width: 80,
+        align: 'center'
+      }, {
+        text: 'Lab 2',
+        value: 'labConfHIS2',
+        width: 80,
+        align: 'center'
+      }, {
+        text: 'Lab 3',
+        value: 'labConfHIS3',
+        width: 80,
+        align: 'center'
+      }, {
+        text: '',
+        value: 'actions',
+        width: 100,
+        align: 'center'
+      }]
     };
   },
   methods: {
@@ -190355,7 +190467,8 @@ var render = function render() {
       error: _vm.error,
       "error-messages": _vm.errorMessages,
       "return-object": _vm.returnObject,
-      readonly: _vm.readonly
+      readonly: _vm.readonly,
+      disabled: _vm.disabled
     },
     on: {
       input: function input($event) {
@@ -198040,7 +198153,7 @@ var render = function render() {
     attrs: {
       error: _vm.form.errors.has("IdDiagnostico"),
       "error-messages": _vm.form.errors.get("IdDiagnostico"),
-      readonly: _vm.readonly,
+      disabled: _vm.action != "create",
       IdFuenteFinanciamiento: _vm.IdFuenteFinanciamiento,
       "return-object": ""
     },
@@ -198106,16 +198219,16 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 2",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS"),
-      "error-messages": _vm.form.errors.get("labConfHIS"),
+      error: _vm.form.errors.has("labConfHIS2"),
+      "error-messages": _vm.form.errors.get("labConfHIS2"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.labConfHIS,
+      value: _vm.form.labConfHIS2,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS", $$v);
+        _vm.$set(_vm.form, "labConfHIS2", $$v);
       },
-      expression: "form.labConfHIS"
+      expression: "form.labConfHIS2"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -198129,16 +198242,16 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 3",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS"),
-      "error-messages": _vm.form.errors.get("labConfHIS"),
+      error: _vm.form.errors.has("labConfHIS3"),
+      "error-messages": _vm.form.errors.get("labConfHIS3"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.labConfHIS,
+      value: _vm.form.labConfHIS3,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS", $$v);
+        _vm.$set(_vm.form, "labConfHIS3", $$v);
       },
-      expression: "form.labConfHIS"
+      expression: "form.labConfHIS3"
     }
   })], 1), _vm._v(" "), _vm.form.errors.any() ? _c("v-col", {
     attrs: {
@@ -198347,6 +198460,20 @@ var render = function render() {
       fn: function fn(_ref4) {
         var item = _ref4.item;
         return [!_vm.readonly ? _c("v-btn", {
+          attrs: {
+            icon: "",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("edit", item);
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            small: ""
+          }
+        }, [_vm._v("mdi-pencil")])], 1) : _vm._e(), _vm._v(" "), !_vm.readonly ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""
@@ -200012,7 +200139,9 @@ var render = function render() {
       readonly: _vm.readonly,
       IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
       IdPuntoCarga: _vm.IdPuntoCarga,
-      diagnosticos: _vm.diagnosticos
+      diagnosticos: _vm.diagnosticos,
+      IdClasificacionDx: _vm.IdClasificacionDx,
+      SubClasificacionesDx: _vm.SubClasificacionesDx
     },
     on: {
       submited: function submited($event) {
@@ -200126,6 +200255,11 @@ var render = function render() {
       error: _vm.form.errors.has("IdDiagnostico"),
       "error-messages": _vm.form.errors.get("IdDiagnostico")
     },
+    on: {
+      change: function change($event) {
+        return _vm.selectDx(_vm.diagnosticos, $event);
+      }
+    },
     model: {
       value: _vm.form.IdDiagnostico,
       callback: function callback($$v) {
@@ -200142,22 +200276,20 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      "item-value": "IdDiagnostico",
-      "item-text": function itemText(x) {
-        return "".concat(x.Codigo, " - ").concat(x.Diagnostico);
-      },
-      items: _vm.diagnosticos,
+      items: _vm.SubClasificacionesDx.filter(function (x) {
+        return x.IdClasificacionDx == _vm.IdClasificacionDx;
+      }),
       label: "Tipo",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdDiagnostico"),
-      "error-messages": _vm.form.errors.get("IdDiagnostico")
+      error: _vm.form.errors.has("IdSubclasificacionDx"),
+      "error-messages": _vm.form.errors.get("IdSubclasificacionDx")
     },
     model: {
-      value: _vm.form.IdDiagnostico,
+      value: _vm.form.IdSubclasificacionDx,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdDiagnostico", $$v);
+        _vm.$set(_vm.form, "IdSubclasificacionDx", $$v);
       },
-      expression: "form.IdDiagnostico"
+      expression: "form.IdSubclasificacionDx"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -200204,6 +200336,75 @@ var render = function render() {
         _vm.$set(_vm.form, "CantidadEjecutada", $$v);
       },
       expression: "form.CantidadEjecutada"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 1",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS"),
+      "error-messages": _vm.form.errors.get("labConfHIS")
+    },
+    model: {
+      value: _vm.form.labConfHIS,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS", $$v);
+      },
+      expression: "form.labConfHIS"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 2",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS2"),
+      "error-messages": _vm.form.errors.get("labConfHIS2")
+    },
+    model: {
+      value: _vm.form.labConfHIS2,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS2", $$v);
+      },
+      expression: "form.labConfHIS2"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "4"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.hisLab,
+      label: "Lab 3",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("labConfHIS3"),
+      "error-messages": _vm.form.errors.get("labConfHIS3")
+    },
+    model: {
+      value: _vm.form.labConfHIS3,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "labConfHIS3", $$v);
+      },
+      expression: "form.labConfHIS3"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -200308,84 +200509,88 @@ var render = function render() {
     staticClass: "ma-0"
   }) : _vm._e(), _vm._v(" "), _vm.items.length ? _c("v-card-text", {
     staticClass: "pa-0"
-  }, [_vm._l(_vm.items, function (item, key) {
-    return [_c("v-card", {
-      key: "card-".concat(key),
-      attrs: {
-        tile: "",
-        flat: ""
+  }, [_c("v-data-table", {
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": "",
+      loading: _vm.loading
+    },
+    scopedSlots: _vm._u([{
+      key: "item.NombreProducto",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_c("span", [_vm._v(_vm._s("".concat(item.CodigoProducto, " - ").concat(item.NombreProducto)))]), _vm._v(" "), _c("b", [_vm._v(_vm._s("(EJE: ".concat(item.CantidadEjecutada === null ? "__" : item.CantidadEjecutada, "/").concat(item.CantidadSolicitada, ")")))]), _vm._v(" "), _c("v-chip", {
+          attrs: {
+            "x-small": "",
+            outlined: "",
+            color: "success"
+          }
+        }, [_vm._v("DX: " + _vm._s(item.CodigoDx))]), _vm._v(" "), _c("v-chip", {
+          staticClass: "success",
+          attrs: {
+            "x-small": "",
+            oulined: ""
+          }
+        }, [_vm._v(_vm._s(item.SubClasificacionDx))]), _c("br"), _vm._v(" "), _c("span", [_vm._v(_vm._s(item.Observacion))])];
       }
-    }, [_c("v-row", {
-      staticClass: "pa-2",
-      attrs: {
-        "no-gutters": ""
-      }
-    }, [_c("v-col", {
-      attrs: {
-        cols: "12"
-      }
-    }, [_c("v-menu", {
-      attrs: {
-        "offset-y": "",
-        tabindex: "-1"
-      },
-      scopedSlots: _vm._u([{
-        key: "activator",
-        fn: function fn(_ref) {
-          var on = _ref.on,
-            attrs = _ref.attrs;
-          return [_c("v-btn", _vm._g(_vm._b({
-            attrs: {
-              icon: "",
-              small: "",
-              tabindex: "-1"
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_c("v-menu", {
+          attrs: {
+            "offset-y": ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  icon: "",
+                  small: ""
+                }
+              }, "v-btn", attrs, false), on), [_c("v-icon", {
+                attrs: {
+                  small: ""
+                }
+              }, [_vm._v("mdi-cog")])], 1)];
             }
-          }, "v-btn", attrs, false), on), [_c("v-icon", {
-            attrs: {
-              small: ""
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", {
+          attrs: {
+            dense: ""
+          }
+        }, [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("show", item);
             }
-          }, [_vm._v("mdi-cog")])], 1)];
-        }
-      }], null, true)
-    }, [_vm._v(" "), _c("v-list", {
-      staticClass: "py-0",
-      attrs: {
-        dense: ""
+          }
+        }, [_c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("edit", item);
+            }
+          }
+        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "error--text"
+        }, [_vm._v("Eliminar")])], 1) : _vm._e()], 1)], 1)];
       }
-    }, [_c("v-list-item", {
-      on: {
-        click: function click($event) {
-          return _vm.clickCrud("show", item);
-        }
-      }
-    }, [_c("v-list-item-title", [_vm._v("\n                                        Ver\n                                    ")])], 1), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
-      on: {
-        click: function click($event) {
-          return _vm.clickCrud("edit", item);
-        }
-      }
-    }, [_c("v-list-item-title", [_vm._v("\n                                        Editar\n                                    ")])], 1) : _vm._e(), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
-      on: {
-        click: function click($event) {
-          return _vm.clickCrud("delete", item);
-        }
-      }
-    }, [_c("v-list-item-title", [_vm._v("\n                                        Eliminar\n                                    ")])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("span", [_vm._v(_vm._s("".concat(item.CodigoProducto, " - ").concat(item.NombreProducto)))]), _vm._v(" "), _c("b", [_vm._v(_vm._s("(EJE: ".concat(item.CantidadEjecutada === null ? "__" : item.CantidadEjecutada, "/").concat(item.CantidadSolicitada, ")")))]), _vm._v(" "), _c("v-chip", {
-      attrs: {
-        "x-small": "",
-        outlined: "",
-        color: "success"
-      }
-    }, [_vm._v("DX: " + _vm._s(item.CodigoDx))])], 1), _vm._v(" "), _c("v-col", {
-      staticClass: "text-caption",
-      attrs: {
-        cols: "12"
-      }
-    }, [_c("span", [_vm._v(_vm._s(item.Observacion))])])], 1)], 1), _vm._v(" "), _c("v-divider", {
-      key: "divider-".concat(key),
-      staticClass: "ma-0"
-    })];
-  })], 2) : _vm._e()], 1);
+    }], null, true)
+  })], 1) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -202617,7 +202822,8 @@ var render = function render() {
       diagnosticos: _vm.diagnosticos,
       IdTipoFinanciamiento: _vm.atencion.IdTipoFinanciamiento,
       IdPuntoCarga: _vm.atencion.IdPuntoCargaSI,
-      items: _vm.procedimientos
+      items: _vm.procedimientos,
+      IdClasificacionDx: 1
     }
   })], 1);
 };

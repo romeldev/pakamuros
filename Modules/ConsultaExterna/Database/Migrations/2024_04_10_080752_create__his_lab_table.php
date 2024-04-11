@@ -15,7 +15,7 @@ class CreateHisLabTable extends Migration
     {
         Schema::connection('sigh')->create('HisLab', function (Blueprint $table) {
             $table->unsignedBigInteger('Codigo')->primary();
-            $table->string('Valor', 10);
+            $table->string('Valor', 10)->unique();
             $table->string('Descripcion', 200);
             $table->string('Estado',1)->default('1');
             //$table->timestamps();

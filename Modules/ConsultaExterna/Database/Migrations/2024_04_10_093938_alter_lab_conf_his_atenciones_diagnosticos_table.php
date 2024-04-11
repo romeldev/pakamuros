@@ -15,6 +15,8 @@ class AlterLabConfHisAtencionesDiagnosticosTable extends Migration
     {
         Schema::connection('sigh')->table('AtencionesDiagnosticos', function (Blueprint $table) {
             $table->string('labConfHIS', 10)->change();
+            $table->string('labConfHIS2', 10)->nullable();
+            $table->string('labConfHIS3', 10)->nullable();
         });
     }
 
@@ -27,6 +29,8 @@ class AlterLabConfHisAtencionesDiagnosticosTable extends Migration
     {
         Schema::connection('sigh')->table('AtencionesDiagnosticos', function (Blueprint $table) {
             $table->string('labConfHIS', 3)->change();
+            $table->dropColumn('labConfHIS2');
+            $table->dropColumn('labConfHIS3');
         });
     }
 }

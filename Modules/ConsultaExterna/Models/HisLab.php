@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\His\Models;
+namespace Modules\ConsultaExterna\Models;
 
 use App\Models\ModelSIGH;
 
@@ -26,7 +26,7 @@ class HisLab extends ModelSIGH
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->Valor,
-                'text'  => $item->Descripcion,
+                'text'  => '['.$item->Valor.'] '.$item->Descripcion,
             ];
         });
     } 

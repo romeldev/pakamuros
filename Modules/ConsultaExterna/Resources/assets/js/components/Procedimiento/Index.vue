@@ -6,6 +6,8 @@
             :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :IdPuntoCarga="IdPuntoCarga"
             :diagnosticos="diagnosticos"
+            :IdClasificacionDx="IdClasificacionDx"
+            :SubClasificacionesDx="SubClasificacionesDx"
             class="pa-3"
         />
         <ResourceList ref="resourceList"
@@ -18,6 +20,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 import ResourceForm from './ProcedimientoForm.vue'
 import ResourceList from './ProcedimientoList.vue'
 
@@ -29,11 +32,18 @@ export default {
         IdPuntoCarga: { type: Number },
         items: { type: Array, default: () => [] },
         diagnosticos: { type: Array, default: () => [] },
+        IdClasificacionDx: { type: Number },
     },
 
     components: {
         ResourceForm,
         ResourceList,
+    },
+
+    computed: {
+        ...mapState({
+            SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
+        }),
     },
 }
 </script>

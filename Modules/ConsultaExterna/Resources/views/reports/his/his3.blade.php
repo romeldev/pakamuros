@@ -64,13 +64,13 @@
             $item = (object) [
                 'Orden' => $counter,
                 'Descripcion' => $dx->Diagnostico->Descripcion,
-                'TipoP' => $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
-                'TipoD' => $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
-                'TipoR' => $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
-                'Lab1' => '',
-                'Lab2' => '',
-                'Lab3' => '',
-                'Codigo' => $dx->Diagnostico->Codigo,
+                'TipoP'     =>  $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
+                'TipoD'     =>  $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
+                'TipoR'     =>  $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
+                'Lab1'      =>  $dx->labConfHIS ?? '',
+                'Lab2'      =>  $dx->labConfHIS2 ?? '',
+                'Lab3'      =>  $dx->labConfHIS3 ?? '',
+                'Codigo'    =>  $dx->Diagnostico->Codigo,
             ];
             $detalles->push($item);
             $counter++;
@@ -103,17 +103,18 @@
 
             foreach ($atencion->Procedimientos as $key => $procedimiento) {
 
-                $diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+                //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+                $subClasificacionDx = $procedimiento->SubClasificacionDx;
 
                 $item = (object) [
                     'Orden' => $counter,
                     'Descripcion'   => $procedimiento->Producto->Nombre,
-                    'TipoP'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='P'? 'X': '') : '',
-                    'TipoD'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='D'? 'X': '') : '',
-                    'TipoR'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='R'? 'X': '') : '',
-                    'Lab1'          => '',
-                    'Lab2'          => '',
-                    'Lab3'          => '',
+                    'TipoP'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
+                    'TipoD'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
+                    'TipoR'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
+                    'Lab1'          => $procedimiento->labConfHIS ?? '',
+                    'Lab2'          => $procedimiento->labConfHIS2 ?? '',
+                    'Lab3'          => $procedimiento->labConfHIS3 ?? '',
                     'Codigo'        => $procedimiento->Producto->Codigo,
                 ];
                 $detalles->push($item);
@@ -121,9 +122,7 @@
             }
         }
 
-
         $descripLimit = 50;
-
 
     @endphp
 

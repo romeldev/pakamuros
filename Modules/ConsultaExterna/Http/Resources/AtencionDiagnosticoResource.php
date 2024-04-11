@@ -14,7 +14,6 @@ class AtencionDiagnosticoResource extends JsonResource
      */
     public function toArray($request)
     {   
-        //dd($this->GrupoHIS);
         return [
             'IdAtencionDiagnostico' => $this->IdAtencionDiagnostico,
             'IdAtencion' => $this->IdAtencion,
@@ -22,6 +21,8 @@ class AtencionDiagnosticoResource extends JsonResource
             'IdDiagnostico' => $this->IdDiagnostico,
             'IdSubClasificacionDx' => (int) $this->IdSubclasificacionDx,
             'labConfHIS' => $this->labConfHIS,
+            'labConfHIS2' => $this->labConfHIS2,
+            'labConfHIS3' => $this->labConfHIS3,
             'GrupoHIS' => $this->GrupoHIS,
             'SubGrupoHIS' => $this->SubGrupoHIS,
             'IdOrdenDx' => $this->idordenDx,
