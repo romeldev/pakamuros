@@ -44,7 +44,7 @@
                         </v-col>
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef"
-                                v-model="form.NroHistoriaClinica" :loading="form.busy"
+                                v-model="form.NroHistoriaClinica" :loading="form.busy" :readonly="readonly"
                                 :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
                                 @keydown:enter="searchPaciente()" @change="searchPaciente()"
                                 @handleItem="handlePaciente" @click:clear="clearPaciente()">
@@ -89,14 +89,14 @@
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="Diagnostico" hide-details="auto" dense outlined
-                                v-model="form.Diagnostico" :loading="form.busy"
-                                :error-messages="form.errors.get('IdDiagnostico')" disabled clearable>
+                                v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
+                                :error-messages="form.errors.get('IdDiagnostico')">
                                 <template #append>
                                     <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
-                                        @click="$refs.BuscarDiagnostico.openForm()">
+                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
-                                    <v-btn v-else icon color="error" @click="clearDiagnostico()">
+                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
                                         <v-icon>mdi-close</v-icon>
                                     </v-btn>
                                 </template>
@@ -121,10 +121,8 @@
                                     {{ index + 1 }}
                                 </template>
                                 <template #Nombre="{ item }">
-                                    <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                        :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                        v-model="item.Nombre">
-                                    </v-text-field>
+                                    <span>{{ item.Nombre }}</span>
+                                    <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                                 </template>
                                 <template #FechaVencimiento="{ item }">
                                     <v-text-field dense hide-details="auto" class="rm-inputline"
@@ -154,7 +152,7 @@
 
 <script>
 import BuscadorServMed from "./BuscadorServMed.vue";
-import BuscarDiagnostico from "./BuscarDiagnostico.vue";
+import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import { mapActions, mapState } from "vuex";
 export default {
     components: { BuscadorServMed, BuscarDiagnostico },
@@ -294,7 +292,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
                 }
@@ -361,7 +359,8 @@ export default {
             this.$emit("removed", rm[0]);
         },
         handleBuscarDiagnostico(item) {
-            console.log(item)
+            this.form.IdDiagnostico = item.IdDiagnostico;
+            this.form.Diagnostico = item.Descripcion;
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;

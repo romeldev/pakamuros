@@ -29,7 +29,7 @@ class Almacen  extends ModelSIGH
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('descripcion')->get()->transform(function ($item) {
             return [
                 'value' => $item->idAlmacen,
                 'text'  => $item->descripcion,
@@ -89,14 +89,14 @@ class Almacen  extends ModelSIGH
         return trim($value);
     }
 
-    public function setRegenerarDiasAttribute(array $value)
+    public function setRegenerarDiasAttribute(?array $value)
     {
-        $this->attributes['regenerarDias'] = implode('', $value);
+        $this->attributes['regenerarDias'] = isset($value) ?  implode('', $value) : null;
     }
 
     public function getRegenerarDiasAttribute($value)
     {
-        return trim($value) ? str_split( $value,1) : [];
+        return trim($value) ? str_split($value, 1) : [];
     }
 
     public function saveData($request)
@@ -113,8 +113,8 @@ class Almacen  extends ModelSIGH
         if ($this->idAlmacen > 0) {
             $action = 'M';
             //UPDATE
-        } else{
-            $this->idAlmacen = $this->max('idAlmacen') + 1;
+        } else {
+            $this->idAlmacen = Almacen::withoutGlobalScopes()->max('idAlmacen') + 1;
         }
         $this->save();
         auditSIGH($this, $action);

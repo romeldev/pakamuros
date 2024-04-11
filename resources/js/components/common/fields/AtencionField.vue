@@ -5,15 +5,15 @@
                 :readonly="readonly" :disabled="disabled || disabledSearchedCmp" :loading="loading"
                 :error-messages="errorMessages" @change="$emit('change')" @keydown.enter="$emit('keydown:enter')">
                 <template v-slot:append>
-                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled" icon small color="primary"
+                    <v-btn v-if="isNull(value)" :disabled="disabled || disabledSearchedCmp  || readonly" icon small @click="openEvent()">
+                        <v-icon>
+                            mdi-account-search-outline
+                        </v-icon>
+                    </v-btn>
+                    <v-btn v-if="clearable && isNotNull(value)" :disabled="disabled || readonly" icon small color="primary"
                         @click="clear()">
                         <v-icon>
                             mdi-close
-                        </v-icon>
-                    </v-btn>
-                    <v-btn :disabled="disabled || disabledSearchedCmp" icon small @click="openEvent()">
-                        <v-icon>
-                            mdi-account-search-outline
                         </v-icon>
                     </v-btn>
                 </template>

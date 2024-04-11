@@ -6,9 +6,11 @@ use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Farmacia\Http\Requests\NotaSalidaRequest;
+use Modules\Farmacia\Http\Requests\DonacionDeleteRequest;
+use Modules\Farmacia\Http\Requests\DonacionRequest;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
+use Modules\Farmacia\Models\Donacion;
 use Modules\Farmacia\Models\NotaSalida;
 
 class DonacionController extends Controller
@@ -16,7 +18,7 @@ class DonacionController extends Controller
     public function __construct()
     {
         //lock saldos on store and destroy
-        $this->middleware('farm.input.request:notaSalida,api', ['only' => ['store', 'destroy']]);
+        $this->middleware('farm.input.request:donacion,api', ['only' => ['store', 'destroy']]);
     }
 
     public function index(Request $request)
@@ -36,6 +38,7 @@ class DonacionController extends Controller
             'Origen',
             'Destino',
             "Detalles.Bien",
+            'Donacion.Paciente',
             "Detalles.SaldosLoteView" => function ($q) use ($idAlmacen) {
                 $q->where('Cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
             },
@@ -43,11 +46,11 @@ class DonacionController extends Controller
         return response()->json(DonacionShowResource::make($salida));
     }
 
-    public function store(NotaSalidaRequest $request)
+    public function store(DonacionRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $salida = NotaSalida::store($request);
+            $salida = Donacion::store($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
@@ -56,13 +59,14 @@ class DonacionController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function destroy($salida, Request $request)
+
+    public function destroy($movnumero, DonacionDeleteRequest $request)
     {
-        $salida = NotaSalida::where('MovNumero', $salida)->first();
         DB::connection('sigh')->beginTransaction();
         try {
-            $salida->load('Detalles');
-            $salida->anular($request);
+            $donacion = Donacion::where('movNumero', $movnumero)->first();
+            $donacion->load('Movimiento.Detalles');
+            $donacion->anular($request);
             DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();

@@ -46,6 +46,8 @@ const dataState = new createPersistedState({
         'farmacia.maestras.IdFarmNIF',
         'farmacia.maestras.IdFarmNSF',
         'farmacia.maestras.IdFarmNI',
+        'farmacia.maestras.IdFarmIntervSan',
+        'farmacia.maestras.IdFarmDonacion',
         'labv1.orden'
     ],
     storage: {

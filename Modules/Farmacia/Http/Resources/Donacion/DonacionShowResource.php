@@ -15,28 +15,29 @@ class DonacionShowResource extends JsonResource
     public function toArray($request)
     {
         $detalles = $this->Detalles->sortBy('Item');
-        // $detalles = $detalles->map(function ($detalle) {
-        //     $detalle->bien->saldos = $detalle->bien->saldos->where('idAlmacen', $this->idAlmacenOrigen)->where('cantidad', '>', 0);
-        //     return $detalle;
-        // });
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
-            'FechaCreacion'         => $this->fechaCreacion->format('d-m-Y H:i'),
+            'FechaCreacion'         => $this->fechaCreacion->format('Y-m-d H:i'),
             'EstadoColor'           => $this->idEstadoMovimiento == 1 ? 'success' : 'danger',
             'EstadoId'              => $this->idEstadoMovimiento,
             'Estado'                => $this->Estado->Estado,
-            'IdAlmacenOrigen'       => $this->idAlmacenOrigen,
-            'AlmacenOrigen'         => $this->Origen->descripcion,
-            'IdAlmacenDestino'      => $this->idAlmacenDestino,
-            'AlmacenDestino'        => $this->Destino->descripcion,
+            'IdAlmacen'             => $this->idAlmacenOrigen,
             'IdTipoConcepto'        => $this->idTipoConcepto,
-            //
             'DocumentoIdTipo'       => $this->DocumentoIdtipo,
-            'Observaciones'         => $this->Observaciones,
-            //
             'DocumentoNumero'       => $this->DocumentoNumero,
+            'Observaciones'         => $this->Observaciones,
+            //donacion
+            'IdCuentaAtencion'              => $this->Donacion->idCuentaAtencion,
+            'CuentaInfo'                    => $this->Donacion->Cuenta->Atencion->InfoText,
+            'IdPrescriptorReceta'           => $this->Donacion->idPrescriptorReceta,
+            'IdCoordinadorServicioSocial'   => $this->Donacion->idCoordinadorServicioSocial,
+            'IdDiagnostico'                 => $this->Donacion->idDiagnostico,
+            'Diagnostico'                   => $this->Donacion->idDiagnostico ? '(' . trim($this->Donacion->Diagnostico->CodigoCIE10) . ') ' . $this->Donacion->Diagnostico->Descripcion : null,
             //
+            'Paciente'              => $this->donacion->paciente->ApellidosNombres,
+            'IdPaciente'            => $this->donacion->paciente->IdPaciente,
+            'NroHistoriaClinica'    => $this->donacion->paciente->NroHistoriaClinica,
             'Detalles'              => DetalleShowResource::collection($detalles),
             'Total'                 => $this->Total,
         ];
