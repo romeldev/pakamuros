@@ -50,24 +50,23 @@ class DatosServiciosResource extends JsonResource
            
             $cantidadSis   = $servicioFinanciado->CantidadFinanciada ?? 0;
             $precioSis     = $servicioFinanciado->PrecioFinanciado ??  number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
-            $importeSis    = $servicioFinanciado->TotalFinanciado ?? 0;
+            $importeSis    = $servicioFinanciado->TotalFinanciado ?? '0.00';
         }
-        if($generaPago == 3){ // todo plan soat
+        if($generaPago == 3){ // SOAT
             $cantidadSoat   = $servicioFinanciado->CantidadFinanciada ?? 0;
             $precioSoat     = $servicioFinanciado->PrecioFinanciado ?? number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
+            $importeSoat    = $servicioFinanciado->TotalFinanciado ?? '0.00'; 
         }
 
-        if($generaPago == 4){ // todo convenios
+        if($generaPago == 4){ // CONVENIO
             $cantidadConv   = $servicioFinanciado->CantidadFinanciada ?? 0;
             $precioConv     =  $servicioFinanciado->PrecioFinanciado ?? number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
-            $importeConv    = $servicioFinanciado->TotalFinanciado ?? 0;
+            $importeConv    = $servicioFinanciado->TotalFinanciado ?? '0.00';
         }
 
-        $cantidadDevolver   = isset($this->servicioDevoluciones->CantidadAdevolver) ? $this->servicioDevoluciones->CantidadAdevolver : null;
-        $cantidad           = $cantidadDevolver ? ($this->Cantidad -$cantidadDevolver) : $this->Cantidad;
-        $total              = $cantidadDevolver ? ($cantidad * $this->Precio ) : $this->Total;
-
-        //dd($this->cantidad);
+        $cantidadDevolver   = $this->servicioDevoluciones->CantidadAdevolver ?? 0;
+        $cantidad           = $this->Cantidad -$cantidadDevolver;
+        $total              = number_format($cantidad * $this->Precio ,2,'.',''); //$cantidadDevolver ? ($cantidad * $this->Precio ) : $this->Total;
 
         return [
             'IdOrden'           => $this->idOrden,
@@ -86,7 +85,7 @@ class DatosServiciosResource extends JsonResource
             'Total'             => $total,
             'Financiamiento'    => $this->ordenServicio->tipoFinanciamiento,
             'PuntoCarga'        => $this->ordenServicio->puntoCarga,
-            //'OrdenServicio'     => $this->ordenServicio,
+            //'OrdenServicio'   => $this->ordenServicio,
             'Producto'          => $this->producto,
             'Estado'            => $this->ordenServicio->estado,
             'Servicio'          => $this->ordenServicio->servicioPaciente,
@@ -96,13 +95,13 @@ class DatosServiciosResource extends JsonResource
 
             'FechaCreacion'     => $this->ordenServicio->FechaCreacion,
             'FechaDespacho'     => $this->ordenServicio->FechaDespacho,
-            'CatalogoPrecio'    => $catalagoServicio ? number_format($catalagoServicio->PrecioUnitario,2,'.','') : '0.00',
+            'CatalogoPrecio'    => number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.',''),
 
             'CantPag'           => $this->Cantidad,
             'TotalPag'          => isset($ordenServicioPago->idOrdenPago) ? ($ordenServicioPago->idComprobantePago ? '0.00' : $this->Total ) : '0.00',
             //'ServicioFinanciamiento' => $this->servicioFinanciamiento->first(),
             'tipofinanciamiento'    => $this->tipoFinanciamiento,
-            'Devoluciones'      => $this->servicioDevoluciones,
+            //'Devoluciones'      => $this->servicioDevoluciones,
             'EsConvenio'    => $esConvenio,
             //'ordenServicio' => $this->ordenServicio,
         ];

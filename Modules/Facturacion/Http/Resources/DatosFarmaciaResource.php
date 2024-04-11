@@ -21,37 +21,34 @@ class DatosFarmaciaResource extends JsonResource
         $importeConv     = 0;
 
         $esConvenio     = 'No';
-        $existe         = false;
-
 
         $catalagoBien       = is_object($this->catalogoBienInsumoHosp) ? $this->catalogoBienInsumoHosp->first() : null;
         $generaPago         = $this->tipoFinanciamiento->GeneraPago;
 
         if($generaPago != 1){
-            $bienFinanciado =  is_object($this->financiado) ? $this->financiado : null;
-            $existe         = isset($bienFinanciado) ? true : false;
+            $bienFinanciado =  $this->financiado;
         }
         if ($generaPago == 2) {
-            $cantidadSis   = $existe ? $bienFinanciado->CantidadFinanciada : 0;
-            $precioSis     = $existe ? $bienFinanciado->PrecioFinanciado : ($catalagoBien ? number_format($catalagoBien->PrecioUnitario,2,'.',''): 0.00 );
-            $importeSis    = $existe ? $bienFinanciado->TotalFinanciado : 0;
+            $cantidadSis   = $bienFinanciado->CantidadFinanciada ?? 0;
+            $precioSis     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
+            $importeSis    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
         if($generaPago == 3){ // todo plan soat
-            $cantidadSoat   = $existe ? $bienFinanciado->CantidadFinanciada : 0;
-            $precioSoat     = $existe ? $bienFinanciado->PrecioFinanciado : ($catalagoBien ? number_format($catalagoBien->PrecioUnitario,2,'.',''): 0.00 );
-            $importeSoat    = $existe ? $bienFinanciado->TotalFinanciado : 0;
+            $cantidadSoat   = $bienFinanciado->CantidadFinanciada ?? 0;
+            $precioSoat     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
+            $importeSoat    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
         if($generaPago == 4){ // convenio
             $esConvenio     = 'Si';
-            $cantidadConv   = $existe ? $bienFinanciado->CantidadFinanciada : 0;
-            $precioConv     = $existe ? $bienFinanciado->PrecioFinanciado : ($catalagoBien ? number_format($catalagoBien->PrecioUnitario,2,'.',''): 0.00 );
-            $importeConv    = $existe ? $bienFinanciado->TotalFinanciado : 0;
+            $cantidadConv   = $bienFinanciado->CantidadFinanciada ?? 0;
+            $precioConv     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
+            $importeConv    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
 
 
-        $cantidadDevolver   = isset($this->devoluciones[0]->CantidadAdevolver) ? $this->devoluciones[0]->CantidadAdevolver : null;
-        $cantidad           = $cantidadDevolver ? ($this->cantidad -$cantidadDevolver) : $this->cantidad;
-        $total              = $cantidadDevolver ? ($cantidad * $this->precio ) : $this->total;
+        $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;//isset($this->devoluciones[0]->CantidadAdevolver) ? $this->devoluciones[0]->CantidadAdevolver : null;
+        $cantidad           = $this->cantidad - $cantidadDevolver;
+        $total              =  number_format($cantidad * $this->precio ,2,'.',''); //$cantidadDevolver ? ($cantidad * $this->precio ) : $this->total;
 
         return [
             'MovNumero'         => $this->MovNumero,
