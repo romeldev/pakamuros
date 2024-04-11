@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Diagnostico;
 use App\SIGH\Models\Common\Paciente;
@@ -45,6 +46,11 @@ class Donacion extends ModelSIGH
 
     public function paciente(){
         return $this->hasOneThrough(Paciente::class, CuentaAtencion::class, 'IdCuentaAtencion', 'IdPaciente', 'idCuentaAtencion', 'IdPaciente');
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
     public function prescriptor()

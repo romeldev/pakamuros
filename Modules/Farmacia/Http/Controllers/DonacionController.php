@@ -88,13 +88,13 @@ class DonacionController extends Controller
             "TipoDocumento",
         ]);
         if ($formato === 'ticket') {
-            $html = view('farmacia::reports.notaSalida.ticket', compact('salida'))->render();
-            return MPDFClass::makeTicket($html,  $formato);
+            $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
+            return MPDFClass::makeTicket($html,  70);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadView('farmacia::reports.notaSalida.oficio', compact('salida'));
+            $mpdf->loadView('farmacia::reports.donacion.oficio', compact('salida'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
             }
