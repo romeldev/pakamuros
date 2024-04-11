@@ -12,8 +12,6 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
-use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
-use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class NotaIngresoStoreRequest extends FormRequest
 {

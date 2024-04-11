@@ -2,9 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
-use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
-use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class IntervSanitariaDeleteRequest extends FormRequest
 {

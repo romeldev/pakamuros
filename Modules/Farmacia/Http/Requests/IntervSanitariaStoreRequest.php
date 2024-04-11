@@ -16,9 +16,9 @@ class IntervSanitariaStoreRequest extends FormRequest
      */
     public function rules()
     {
-        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
-        $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
-        $rules = [
+        // $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTA
+        // $param347 = $this->Parametros->where('IdParametro', 347)->first()->ValorTexto; //VTAS.INTSAN
+        return [
             'DocumentoNumero'           => 'nullable',
             'DocumentoIdTipo'           => 'nullable',
             'FechaCreacion'             => 'nullable',
@@ -42,24 +42,25 @@ class IntervSanitariaStoreRequest extends FormRequest
             'Detalles.*.Precio'         => 'required|numeric',
             'Detalles.*.Total'          => 'required|numeric',
         ];
-
-        foreach ($this->Detalles as $key => $detalle) {
-            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
-            $rules["Detalles.{$key}.Cantidad"] = [
-                'gt:0',
-                'required',
-                'numeric',
-                new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, 2, $param347, $param220, $saldos)
-            ];
-        }
-
-        return $rules;
     }
 
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            $this->validateDetallesCantidad($validator);
         });
+    }
+
+    public function validateDetallesCantidad($validator){
+        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
+        foreach ($this->Detalles as $key => $detalle) {
+            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
+            $rule = new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $saldos, $param220);
+            $rule->passes("Detalles.{$key}.Cantidad", $detalle['Cantidad']);
+            if ($rule->message()) {
+                $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
+            }
+        }
     }
 
     public function attributes()
