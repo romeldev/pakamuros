@@ -36,7 +36,7 @@ class DatosServiciosResource extends JsonResource
         $importeConv     = 0;
 
         $esConvenio     = 'No';
-        $existe         = false;
+        //$existe         = false;
 
         $ordenServicioPago  = $this->ordenServicio->ordenServicioPago;
         $catalagoServicio   = $this->catalogoServicioHosp->first();
@@ -44,29 +44,23 @@ class DatosServiciosResource extends JsonResource
 
         if($generaPago != 1){
             $servicioFinanciado = $this->servicioFinanciamiento->first();
-            $existe             = isset($servicioFinanciado) ? true : false;
         }
 
         if ($generaPago == 2) { // SIS
            
-            $cantidadSis   = $existe ? $servicioFinanciado->CantidadFinanciada : 0;
-            $precioSis     = $existe ? $servicioFinanciado->PrecioFinanciado 
-                                        : ($catalagoServicio ? number_format($catalagoServicio->PrecioUnitario,2,'.',''): 0.00 ); // si no existe en el plan se jala del catalago
-            $importeSis    = $existe ? $servicioFinanciado->TotalFinanciado : 0;
+            $cantidadSis   = $servicioFinanciado->CantidadFinanciada ?? 0;
+            $precioSis     = $servicioFinanciado->PrecioFinanciado ??  number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
+            $importeSis    = $servicioFinanciado->TotalFinanciado ?? 0;
         }
         if($generaPago == 3){ // todo plan soat
-            $cantidadSoat   = $existe ? $servicioFinanciado->CantidadFinanciada : 0;
-            $precioSoat     = $existe ? $servicioFinanciado->PrecioFinanciado 
-                                        : ($catalagoServicio ? number_format($catalagoServicio->PrecioUnitario,2,'.',''): 0.00 ); 
-            $importeSoat    = $existe ? $servicioFinanciado->TotalFinanciado : 0;
+            $cantidadSoat   = $servicioFinanciado->CantidadFinanciada ?? 0;
+            $precioSoat     = $servicioFinanciado->PrecioFinanciado ?? number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
         }
 
         if($generaPago == 4){ // todo convenios
-            $cantidadConv   = $existe ? $servicioFinanciado->CantidadFinanciada : 0;
-            $precioConv     = $existe ? $servicioFinanciado->PrecioFinanciado 
-                                        : ($catalagoServicio ? number_format($catalagoServicio->PrecioUnitario,2,'.',''): 0.00 );
-            $importeConv    = $existe ? $servicioFinanciado->TotalFinanciado : 0;
-            $esConvenio     = 'Si';
+            $cantidadConv   = $servicioFinanciado->CantidadFinanciada ?? 0;
+            $precioConv     =  $servicioFinanciado->PrecioFinanciado ?? number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
+            $importeConv    = $servicioFinanciado->TotalFinanciado ?? 0;
         }
 
         $cantidadDevolver   = isset($this->servicioDevoluciones->CantidadAdevolver) ? $this->servicioDevoluciones->CantidadAdevolver : null;
