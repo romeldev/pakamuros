@@ -19,7 +19,7 @@ class FarmaciaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'Descripcion' => 'required',
+            'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion',
             'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED',
             'IdEstado' => 'required|boolean',
         ]);
@@ -32,7 +32,7 @@ class FarmaciaController extends Controller
     {
         $id = $request->IdAlmacen;
         $request->validate([
-            'Descripcion' => 'required',
+            'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion,' . $id . ',idAlmacen',
             'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED,' . $id . ',idAlmacen',
             'IdEstado' => 'required|boolean',
         ]);

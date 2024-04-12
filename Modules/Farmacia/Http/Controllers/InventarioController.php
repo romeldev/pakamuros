@@ -104,6 +104,7 @@ class InventarioController extends Controller
                 'numeroInventario'=>strval($numeroInventario),
                 'FechaCierre'=>$request->FechaCierre,
                 'FechaCreacion'=>$request->FechaCreacion,
+               // 'FechaCreacion'=>$request->FechaCreacion = Carbon::now()->format('Y-m-d H:i:s'),
                 'FechaModificacion'=>$request->FechaModificacion,
                 'idEstadoInventario'=>$request->idEstadoInventario,
                 'idUsuario'=>$request->idUsuario,
@@ -213,7 +214,7 @@ class InventarioController extends Controller
         $est->idAlmacen = $request->idAlmacen;
         $est->numeroInventario = $request->numeroInventario;
         $est->FechaCierre = $request->FechaCierre;
-        $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
+       // $est->FechaCreacion = date('Y-m-d H:i:s', strtotime($request->FechaCreacion));;
         $est->FechaModificacion = $request->FechaModificacion;
         $est->idEstadoInventario = ($request->idEstadoInventario == 'Registrado') ? 1 : $request->idEstadoInventario;
         $est->idUsuario = $request->idUsuario;

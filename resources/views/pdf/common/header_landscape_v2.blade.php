@@ -1,15 +1,19 @@
 <html>
 
 <body>
+    @php
+        $logoHospital = logoHospital('base64');
+    @endphp
     <header>
-        <table width="100%">
+        <table width="100%">            
             <tr>
+                
                 <td width="15%" rowspan="3" class="border-bottom">
-                    <img src="{{ asset(isset($img_1) ? $img_1 : 'img/logo/escudo.png') }}" alt=""
-                        style="width: 150px; height: 60px;">
+                    <img src="{{ asset(isset($logoHospital) ? $logoHospital : 'img/logo/escudo.png') }}" alt=""
+                        style="width: 125px; height: 60px;">
                 </td>
                 <td width="70%" class="text-center border-bottom">
-                    <strong>GOBIERNO REGIONAL DE CAJAMARCA</strong> <br>
+                    <strong>GOBIERNO REGIONAL DE CAJAMARCA </strong> <br>
                     <strong>DIRECCIÓN REGIONAL DE SALUD</strong> <br>
                     <strong>HOSPITAL GENERAL DE JAÉN</strong> <br>
                     <strong>{{ isset($departamento) ? $departamento : '' }}</strong> <br>
