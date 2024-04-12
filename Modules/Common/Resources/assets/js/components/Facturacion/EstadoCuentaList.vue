@@ -72,7 +72,8 @@
                 <template v-slot:[`item.actions`]="{ item }">
                     <template>
                             <v-btn icon small @click="clickCrud('view', item)">
-                                <v-icon small>mdi-cog</v-icon>
+                                <!--v-icon small>mdi-cog</v-icon-->
+                                <v-icon small>mdi-file-table-box</v-icon>
                             </v-btn>
                         </template>
 
@@ -127,7 +128,7 @@ export default {
                 { text: "Fecha Egreso", value: "FechaEgreso" },
                 { text: "Fecha Nac.", value: "FechaNacimiento" },
                 { text: "Edad Ate.", value: "Edad" },
-                { text: "Operaciones", value: "actions", width: 100, align: "center" },
+                { text: "", value: "actions", width: 100, align: "center" },
             ],
 
             tipoServicio: [

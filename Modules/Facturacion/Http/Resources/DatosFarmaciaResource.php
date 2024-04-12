@@ -28,17 +28,17 @@ class DatosFarmaciaResource extends JsonResource
         if($generaPago != 1){
             $bienFinanciado =  $this->financiado;
         }
-        if ($generaPago == 2) {
+        if ($generaPago == 2) { // SIS
             $cantidadSis   = $bienFinanciado->CantidadFinanciada ?? 0;
             $precioSis     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
             $importeSis    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
-        if($generaPago == 3){ // todo plan soat
+        if($generaPago == 3){ // SOAT
             $cantidadSoat   = $bienFinanciado->CantidadFinanciada ?? 0;
             $precioSoat     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
             $importeSoat    = $bienFinanciado->TotalFinanciado ?? '0.00';
         }
-        if($generaPago == 4){ // convenio
+        if($generaPago == 4){ // CONVENIO
             $esConvenio     = 'Si';
             $cantidadConv   = $bienFinanciado->CantidadFinanciada ?? 0;
             $precioConv     = $bienFinanciado->PrecioFinanciado ?? number_format($catalagoBien->PrecioUnitario ?? 0 ,2,'.','');
@@ -46,7 +46,7 @@ class DatosFarmaciaResource extends JsonResource
         }
 
 
-        $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;//isset($this->devoluciones[0]->CantidadAdevolver) ? $this->devoluciones[0]->CantidadAdevolver : null;
+        $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;
         $cantidad           = $this->cantidad - $cantidadDevolver;
         $total              =  number_format($cantidad * $this->precio ,2,'.',''); //$cantidadDevolver ? ($cantidad * $this->precio ) : $this->total;
 
@@ -56,7 +56,7 @@ class DatosFarmaciaResource extends JsonResource
             'IdProducto'        => $this->idProducto,
             'Cantidad'          => $cantidad,
             'Precio'            => number_format($this->precio,2,'.',''),
-            'PrecioSoat'        => $precioSoat, //$tipoFinanciamiento == 19 ? ($catalagoBien ? number_format($catalagoBien->PrecioUnitario,2,'.','') : '0.00') : '0.00',
+            'PrecioSoat'        => $precioSoat,
             'CantidadSoat'      => $cantidadSoat,
             'ImporteSoat'       => $importeSoat,
             'PrecioSis'         => $precioSis, 

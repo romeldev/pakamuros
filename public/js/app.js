@@ -72789,14 +72789,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.form.clear();
               _this.form.reset();
               _this.getMeta();
-              console.log('action:::' + action);
               if (action == 'view') {
                 _this.formFiltro.cuenta = item.IdCuentaAtencion;
                 _this.getData();
               }
               _this.dialog = true;
               _this.action = action;
-            case 8:
+            case 7:
             case "end":
               return _context.stop();
           }
@@ -72814,14 +72813,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.data.diagnostico = null;
       this.dialog = false;
     },
-    /*closeForm(){
-      this.form.clear()
-      this.form.reset()
-      this.action = null
-      this.item = null
-      this.index = null
-      this.dialog = false
-    },  */
     getMeta: function getMeta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
@@ -72871,27 +72862,31 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 4:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
-              _this3.cabecera = data.cabecera[0];
-              _this3.form.fill(_this3.cabecera);
-              if (_this3.cabecera.IdTipoServicio == 1) {
-                _this3.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004 + ' ' + ((_data$diagnostico = data.diagnostico) === null || _data$diagnostico === void 0 ? void 0 : _data$diagnostico.diagnostico.Descripcion) : '';
+              if (data.cabecera) {
+                _this3.cabecera = data.cabecera[0];
+                _this3.form.fill(_this3.cabecera);
+                if (_this3.cabecera.IdTipoServicio == 1) {
+                  _this3.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004 + ' ' + ((_data$diagnostico = data.diagnostico) === null || _data$diagnostico === void 0 ? void 0 : _data$diagnostico.diagnostico.Descripcion) : '';
+                }
+                _this3.data = data;
+              } else {
+                _this3.$toast("info", 'Sin resultado!!');
               }
-              _this3.data = data;
-              _context3.next = 15;
+              _context3.next = 12;
               break;
-            case 12:
-              _context3.prev = 12;
+            case 9:
+              _context3.prev = 9;
               _context3.t0 = _context3["catch"](0);
               _this3.$toast("error", _context3.t0.message);
-            case 15:
-              _context3.prev = 15;
+            case 12:
+              _context3.prev = 12;
               _this3.loading = false;
-              return _context3.finish(15);
-            case 18:
+              return _context3.finish(12);
+            case 15:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 12, 15, 18]]);
+        }, _callee3, null, [[0, 9, 12, 15]]);
       }))();
     }
   }
@@ -72977,7 +72972,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         text: "Edad Ate.",
         value: "Edad"
       }, {
-        text: "Operaciones",
+        text: "",
         value: "actions",
         width: 100,
         align: "center"
@@ -73333,7 +73328,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         productoPlanId: null,
         cuenta: null,
         opcion: null
-      })
+      }),
+      messageAlert: {
+        '1': "¿Está seguro que la cuenta pase a estado PAGADA?",
+        '2': "¿Está seguro que la cuenta pase a estado PENDIENTE PAGO SEGURO?",
+        '3': "¿Está seguro que desea ABRIR la cuenta?",
+        '4': "¿Está seguro que desea CERRAR la cuenta?",
+        '5': "¿Está seguro que la cuenta pase a estado ANULADA? ",
+        '6': "¿Está seguro que desea CERRAR la cuenta del paciente que tiene un GARANTE Y DEUDA PENDIENTE?"
+      },
+      messageRsp: {
+        '1': "La cuenta pasó a estado PAGADA",
+        '2': "La cuenta se ha CERRADO correctamente",
+        '3': "La cuenta se ABRIÓ correctamente",
+        '4': "La cuenta se ha cerrado correctamente",
+        '5': "La cuenta pasó a estado ANULADA",
+        '6': "La cuenta pasó a estado CUENTA CERRADA, PENDIENTE DE PAGO CON GARANTE"
+      }
     };
   },
   computed: {
@@ -73356,14 +73367,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              if (!confirm("¿Estás seguro registrar cuenta como pagada?")) {
+              if (!confirm(_this2.messageAlert[tipo])) {
                 _context.next = 16;
                 break;
               }
               _context.prev = 1;
               _this2.form.opcion = tipo;
               _this2.form.cuenta = _this2.cuenta;
-              params = _objectSpread({}, _this2.form.data()); //const {data} = await this.form.get('/facturacion/estado-cuenta', { params}) 
+              params = _objectSpread({}, _this2.form.data());
               _context.next = 7;
               return _this2.form.post('/facturacion/alta-administrativa', {
                 params: params
@@ -73371,8 +73382,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 7:
               _yield$_this2$form$po = _context.sent;
               data = _yield$_this2$form$po.data;
-              console.log(JSON.stringify(data));
-              _this2.$toast("success", 'Registro con  éxito!!');
+              //console.log(JSON.stringify(data));
+              _this2.$toast("success", _this2.messageRsp[tipo]);
+              _this2.$emit('closeModal');
               _context.next = 16;
               break;
             case 13:
@@ -185787,7 +185799,7 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_vm._v("Servicios")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia")]), _vm._v(" "), _c("v-tab", [_vm._v("Consolidado")]), _vm._v(" "), _c("v-tab", [_vm._v("Resumen")]), _vm._v(" "), _c("v-tab", [_vm._v("Reembolso")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia-Donaciones")])], 1), _vm._v(" "), _c("v-tabs-items", {
+  }, [_c("v-tab", [_vm._v("Servicios")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia")]), _vm._v(" "), _c("v-tab", [_vm._v("Consolidado")]), _vm._v(" "), _c("v-tab", [_vm._v("Resumen")]), _vm._v(" "), _c("v-tab", [_vm._v("Reembolso")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia-Donaciones")])], 1), _vm._v(" "), _vm.cabecera ? _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -185817,8 +185829,13 @@ var render = function render() {
     attrs: {
       fuenteFinanciamiento: _vm.meta.fuenteFinanciamiento,
       cabecera: _vm.cabecera
+    },
+    on: {
+      closeModal: function closeModal($event) {
+        return _vm.close();
+      }
     }
-  })], 1), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Reembolso\n              ")]), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Farmacia-Donaciones\n              ")])], 1)], 1)], 1)], 1)], 1)], 1);
+  })], 1), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Reembolso\n              ")]), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Farmacia-Donaciones\n              ")])], 1) : _vm._e()], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -186001,7 +186018,7 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-cog")])], 1)]];
+        }, [_vm._v("mdi-file-table-box")])], 1)]];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {

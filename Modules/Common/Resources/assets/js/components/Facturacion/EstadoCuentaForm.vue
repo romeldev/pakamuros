@@ -228,18 +228,24 @@
                 <v-tab>Reembolso</v-tab>
                 <v-tab>Farmacia-Donaciones</v-tab>
             </v-tabs>
-            <v-tabs-items v-model="tab">
+            <v-tabs-items v-model="tab" v-if="cabecera">
                 <v-tab-item class="mb-2">
-                  <Servicios :ordenes="data.servicio" :cabecera="cabecera" />
+                  <Servicios :ordenes="data.servicio" 
+                              :cabecera="cabecera" />
                 </v-tab-item>
                 <v-tab-item>
-                  <Farmacia :data="data.farmacia" :cabecera="cabecera" />
+                  <Farmacia :data="data.farmacia" 
+                            :cabecera="cabecera" />
                 </v-tab-item>
                 <v-tab-item>
-                  <Consolidado :farmacia="data.farmacia" :servicio="data.servicio" :cabecera="cabecera" />
+                  <Consolidado :farmacia="data.farmacia" 
+                                :servicio="data.servicio" 
+                                :cabecera="cabecera" />
                 </v-tab-item>
                 <v-tab-item>
-                  <Resumen :fuenteFinanciamiento="meta.fuenteFinanciamiento" :cabecera="cabecera" />
+                  <Resumen :fuenteFinanciamiento="meta.fuenteFinanciamiento" 
+                            :cabecera="cabecera" 
+                            @closeModal="close()" />
                 </v-tab-item>
                 <v-tab-item>
                   Reembolso
@@ -324,12 +330,11 @@ export default {
       this.form.clear();
       this.form.reset();
       this.getMeta();
-      console.log('action:::'+action);
+      
       if (action == 'view') {
         this.formFiltro.cuenta = item.IdCuentaAtencion
         this.getData()
       }
-      
       
       this.dialog = true;
       this.action = action;
@@ -349,15 +354,6 @@ export default {
     }, 
     
 
-    
-    /*closeForm(){
-      this.form.clear()
-      this.form.reset()
-      this.action = null
-      this.item = null
-      this.index = null
-      this.dialog = false
-    },  */ 
     async getMeta() {
       try {
         const params = {service: "getMetaEstadoCuenta"};
@@ -374,12 +370,17 @@ export default {
      try {
         this.loading = true;
         const { data } = await this.form.get(`/facturacion/estado-cuenta/cuenta?cuenta=${this.formFiltro.cuenta}`);
-        this.cabecera = data.cabecera[0]
-        this.form.fill(this.cabecera)
-        if(this.cabecera.IdTipoServicio == 1){
-          this.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004+' '+data.diagnostico?.diagnostico.Descripcion : ''
+        if(data.cabecera){
+          this.cabecera = data.cabecera[0]
+          this.form.fill(this.cabecera)
+          if(this.cabecera.IdTipoServicio == 1){
+            this.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004+' '+data.diagnostico?.diagnostico.Descripcion : ''
+          }
+          this.data = data
+        }else{
+          this.$toast("info", 'Sin resultado!!');
         }
-        this.data = data
+        
       } catch (error) {
         this.$toast("error", error.message);
       } finally {

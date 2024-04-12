@@ -188,6 +188,24 @@ export default {
                 opcion: null,
             }),
 
+            messageAlert: {
+                '1' : "¿Está seguro que la cuenta pase a estado PAGADA?",
+                '2' : "¿Está seguro que la cuenta pase a estado PENDIENTE PAGO SEGURO?",
+                '3' : "¿Está seguro que desea ABRIR la cuenta?",
+                '4' : "¿Está seguro que desea CERRAR la cuenta?",
+                '5' : "¿Está seguro que la cuenta pase a estado ANULADA? ",
+                '6' : "¿Está seguro que desea CERRAR la cuenta del paciente que tiene un GARANTE Y DEUDA PENDIENTE?"
+            },
+            messageRsp: {
+                '1' : "La cuenta pasó a estado PAGADA",
+                '2' : "La cuenta se ha CERRADO correctamente",
+                '3' : "La cuenta se ABRIÓ correctamente",
+                '4' : "La cuenta se ha cerrado correctamente",
+                '5' : "La cuenta pasó a estado ANULADA",
+                '6' : "La cuenta pasó a estado CUENTA CERRADA, PENDIENTE DE PAGO CON GARANTE"
+            }
+
+
         }
     },
 
@@ -208,17 +226,17 @@ export default {
 
     methods: {
         async accionCuenta(tipo){
-            if (confirm("¿Estás seguro registrar cuenta como pagada?")) {
+            if (confirm(this.messageAlert[tipo])) {
                 try {
                     this.form.opcion = tipo
                     this.form.cuenta = this.cuenta;
                     const params = {
                         ...this.form.data(),
                     };
-                    //const {data} = await this.form.get('/facturacion/estado-cuenta', { params}) 
                     const {data} = await this.form.post('/facturacion/alta-administrativa', { params})
-                    console.log(JSON.stringify(data));
-                    this.$toast("success", 'Registro con  éxito!!');
+                    //console.log(JSON.stringify(data));
+                    this.$toast("success", this.messageRsp[tipo]);
+                    this.$emit('closeModal')
                 } catch (error) {
                     this.$toast("error", error.message);
                 }

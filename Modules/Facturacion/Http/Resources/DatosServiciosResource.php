@@ -3,24 +3,10 @@
 namespace Modules\Facturacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use phpDocumentor\Reflection\Types\This;
 
 class DatosServiciosResource extends JsonResource
 {   
-    /*protected $tipoFinanciamiento;
 
-    public function __construct($resource, $tipoFinanciamiento)
-    {
-        parent::__construct($resource);
-        $this->tipoFinanciamiento = $tipoFinanciamiento;
-    }*/
-
-    /**
-     * Transform the resource into an array.
-     *
-     * @param  \Illuminate\Http\Request  $request
-     * @return array
-     */
     public function toArray($request)
     {   
         $cantidadSoat   = 0;
@@ -36,7 +22,6 @@ class DatosServiciosResource extends JsonResource
         $importeConv     = 0;
 
         $esConvenio     = 'No';
-        //$existe         = false;
 
         $ordenServicioPago  = $this->ordenServicio->ordenServicioPago;
         $catalagoServicio   = $this->catalogoServicioHosp->first();
@@ -46,8 +31,7 @@ class DatosServiciosResource extends JsonResource
             $servicioFinanciado = $this->servicioFinanciamiento->first();
         }
 
-        if ($generaPago == 2) { // SIS
-           
+        if ($generaPago == 2) { // SIS    
             $cantidadSis   = $servicioFinanciado->CantidadFinanciada ?? 0;
             $precioSis     = $servicioFinanciado->PrecioFinanciado ??  number_format($catalagoServicio->PrecioUnitario ?? 0 ,2,'.','');
             $importeSis    = $servicioFinanciado->TotalFinanciado ?? '0.00';

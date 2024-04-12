@@ -59,26 +59,28 @@ class EstadoCuentaController extends Controller
     }
 
     public function byAtencion(Request $request){
-
         
         $cabecera  = $this->cabeceraList($request->cuenta);
-        $data['cabecera'] = $cabecera;
-        $tipoFinanciamiento = $cabecera[0]->IdTipoFinanciamiento;
-
-        if ($cabecera[0]->IdTipoServicio == 1) {  // atencion CE o Consultorio de Emergencia
-            $diagnostico = AtencionDiagnostico::with(['diagnostico:IdDiagnostico,CodigoCIE2004,Descripcion'])
-                                                    ->where('IdAtencion',$cabecera[0]->IdAtencion)
-                                                    ->where('IdClasificacionDx',$cabecera[0]->IdTipoServicio)
-                                                    ->orderBy('IdAtencionDiagnostico')
-                                                    ->first();
-            $data['diagnostico'] = $diagnostico;
-        } else $data['diagnostico'] = [];
-
-        $data['servicio'] = $this->servicioList($request->cuenta, $tipoFinanciamiento);
+        if (isset($cabecera[0])) {
+            $data['cabecera'] = $cabecera;
+            $tipoFinanciamiento = $cabecera[0]->IdTipoFinanciamiento;
+    
+            if ($cabecera[0]->IdTipoServicio == 1) {  // atencion CE o Consultorio de Emergencia
+                $diagnostico = AtencionDiagnostico::with(['diagnostico:IdDiagnostico,CodigoCIE2004,Descripcion'])
+                                                        ->where('IdAtencion',$cabecera[0]->IdAtencion)
+                                                        ->where('IdClasificacionDx',$cabecera[0]->IdTipoServicio)
+                                                        ->orderBy('IdAtencionDiagnostico')
+                                                        ->first();
+                $data['diagnostico'] = $diagnostico;
+            } else $data['diagnostico'] = [];
+    
+            $data['servicio'] = $this->servicioList($request->cuenta, $tipoFinanciamiento);
+            
+            $data['farmacia'] = $this->farmaciaList($request->cuenta, $tipoFinanciamiento);
+    
+            return response()->json($data);
+        }
         
-        $data['farmacia'] = $this->farmaciaList($request->cuenta, $tipoFinanciamiento);
-
-        return response()->json($data);
 
     }
 
@@ -134,13 +136,12 @@ class EstadoCuentaController extends Controller
         $financiamiento = TipoFinanciamiento::find($tipoFinanciamiento);
 
         if($financiamiento->GeneraPao != 1){
-            $bienesFinanciados = FacturacionBienFinanciamiento::with(['venta'])
+            $bienesFinanciados = FacturacionBienFinanciamiento::with(['venta']) // Traigo por separado xq en la misma consulta consume más
                             ->whereHas('venta',function($q) use($cuenta){
                                 $q->where('idCuentaAtencion',$cuenta);
                             })->get();
         }else   $bienesFinanciados = null;
         
-
         $data = FarmMovimientoVentaDetalle::with([
                                         'devoluciones',
                                         'ordenBien.estadoFacturacion',
