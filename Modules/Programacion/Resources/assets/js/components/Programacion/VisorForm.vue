@@ -463,8 +463,7 @@ export default {
             fechaFin.add(1, 'days');
           }
           //this.generarColor();
-
-
+          
           this.events.push({
             name: data[i].NombreMedico,
             start: fechaInicio.format('YYYY-MM-DD HH:mm'),
