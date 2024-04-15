@@ -111,9 +111,9 @@ export default {
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
                 { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
-                { text: 'Lab 1', value: 'labConfHIS', width: 80, align: 'center' },
-                { text: 'Lab 2', value: 'labConfHIS2', width: 80, align: 'center' },
-                { text: 'Lab 3', value: 'labConfHIS3', width: 80, align: 'center' },
+                { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
                 
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],

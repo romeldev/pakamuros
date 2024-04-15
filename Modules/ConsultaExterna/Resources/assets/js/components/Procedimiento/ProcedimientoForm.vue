@@ -66,10 +66,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 1"
-                            v-model="form.labConfHIS"
+                            v-model="form.IdHisLab"
                             hide-details="auto"
-                            :error="form.errors.has('labConfHIS')"
-                            :error-messages="form.errors.get('labConfHIS')"
+                            :error="form.errors.has('IdHisLab')"
+                            :error-messages="form.errors.get('IdHisLab')"
                         >
                         </v-autocomplete>
                     </v-col>
@@ -79,10 +79,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
-                            v-model="form.labConfHIS2"
+                            v-model="form.IdHisLab2"
                             hide-details="auto"
-                            :error="form.errors.has('labConfHIS2')"
-                            :error-messages="form.errors.get('labConfHIS2')"
+                            :error="form.errors.has('IdHisLab2')"
+                            :error-messages="form.errors.get('IdHisLab2')"
                         >
                         </v-autocomplete>
                     </v-col>
@@ -92,10 +92,10 @@
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
-                            v-model="form.labConfHIS3"
+                            v-model="form.IdHisLab3"
                             hide-details="auto"
-                            :error="form.errors.has('labConfHIS3')"
-                            :error-messages="form.errors.get('labConfHIS3')"
+                            :error="form.errors.has('IdHisLab3')"
+                            :error-messages="form.errors.get('IdHisLab3')"
                         >
                         </v-autocomplete>
                     </v-col>
@@ -153,9 +153,9 @@ export default {
                 IdProducto: null,
                 IdDiagnostico: null,
                 IdSubclasificacionDx: null,
-                labConfHIS: null,
-                labConfHIS2: null,
-                labConfHIS3: null,
+                IdHisLab: null,
+                IdHisLab2: null,
+                IdHisLab3: null,
                 CantidadSolicitada: null,
                 CantidadEjecutada: null,
                 Observacion: null,

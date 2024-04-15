@@ -84542,9 +84542,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         IdDiagnostico: null,
         IdClasificacionDx: null,
         IdSubClasificacionDx: null,
-        labConfHIS: null,
-        labConfHIS2: null,
-        labConfHIS3: null,
+        IdHisLab: null,
+        IdHisLab2: null,
+        IdHisLab3: null,
         GrupoHis: 0,
         SubGrupoHis: 0,
         IdOrdenDx: null,
@@ -84788,17 +84788,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         align: 'center'
       }, {
         text: 'Lab 1',
-        value: 'labConfHIS',
+        value: 'HisLab.Valor',
         width: 80,
         align: 'center'
       }, {
         text: 'Lab 2',
-        value: 'labConfHIS2',
+        value: 'HisLab2.Valor',
         width: 80,
         align: 'center'
       }, {
         text: 'Lab 3',
-        value: 'labConfHIS3',
+        value: 'HisLab3.Valor',
         width: 80,
         align: 'center'
       }, {
@@ -86380,9 +86380,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdProducto: null,
         IdDiagnostico: null,
         IdSubclasificacionDx: null,
-        labConfHIS: null,
-        labConfHIS2: null,
-        labConfHIS3: null,
+        IdHisLab: null,
+        IdHisLab2: null,
+        IdHisLab3: null,
         CantidadSolicitada: null,
         CantidadEjecutada: null,
         Observacion: null,
@@ -86565,17 +86565,17 @@ __webpack_require__.r(__webpack_exports__);
       //{ text: 'Tipo', value: 'SubClasificacionDx', width: 120, align: 'center' },
       {
         text: 'Lab 1',
-        value: 'labConfHIS',
+        value: 'HisLab.Valor',
         width: 80,
         align: 'center'
       }, {
         text: 'Lab 2',
-        value: 'labConfHIS2',
+        value: 'HisLab2.Valor',
         width: 80,
         align: 'center'
       }, {
         text: 'Lab 3',
-        value: 'labConfHIS3',
+        value: 'HisLab3.Valor',
         width: 80,
         align: 'center'
       }, {
@@ -89890,6 +89890,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Turno: null,
         procedimientos: false,
         ordenes: false,
+        triaje: true,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59")
       }),
@@ -89961,7 +89962,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     generateReport: function generateReport() {
       if (this.validateForm() == false) return;
-      var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "Ordenes=".concat(this.form.ordenes), "Procedimientos=".concat(this.form.procedimientos), "Turno=".concat(this.form.Turno), "FechaFin=".concat(this.form.FechaFin), "FechaInicio=".concat(this.form.FechaInicio)].join("&");
+      var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "Ordenes=".concat(this.form.ordenes), "Procedimientos=".concat(this.form.procedimientos), "Triaje=".concat(this.form.triaje), "Turno=".concat(this.form.Turno), "FechaFin=".concat(this.form.FechaFin), "FechaInicio=".concat(this.form.FechaInicio)].join("&");
       window.open("/externa/atenciones/reporte/his?".concat(params), "_blank");
     },
     onChangeBuscarPor: function onChangeBuscarPor() {
@@ -198097,16 +198098,16 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 1",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS"),
-      "error-messages": _vm.form.errors.get("labConfHIS"),
+      error: _vm.form.errors.has("IdHisLab"),
+      "error-messages": _vm.form.errors.get("IdHisLab"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.labConfHIS,
+      value: _vm.form.IdHisLab,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS", $$v);
+        _vm.$set(_vm.form, "IdHisLab", $$v);
       },
-      expression: "form.labConfHIS"
+      expression: "form.IdHisLab"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -198120,16 +198121,16 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 2",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS2"),
-      "error-messages": _vm.form.errors.get("labConfHIS2"),
+      error: _vm.form.errors.has("IdHisLab2"),
+      "error-messages": _vm.form.errors.get("IdHisLab2"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.labConfHIS2,
+      value: _vm.form.IdHisLab2,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS2", $$v);
+        _vm.$set(_vm.form, "IdHisLab2", $$v);
       },
-      expression: "form.labConfHIS2"
+      expression: "form.IdHisLab2"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -198143,16 +198144,16 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 3",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS3"),
-      "error-messages": _vm.form.errors.get("labConfHIS3"),
+      error: _vm.form.errors.has("IdHisLab3"),
+      "error-messages": _vm.form.errors.get("IdHisLab3"),
       readonly: _vm.readonly
     },
     model: {
-      value: _vm.form.labConfHIS3,
+      value: _vm.form.IdHisLab3,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS3", $$v);
+        _vm.$set(_vm.form, "IdHisLab3", $$v);
       },
-      expression: "form.labConfHIS3"
+      expression: "form.IdHisLab3"
     }
   })], 1), _vm._v(" "), _vm.form.errors.any() ? _c("v-col", {
     attrs: {
@@ -200251,15 +200252,15 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 1",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS"),
-      "error-messages": _vm.form.errors.get("labConfHIS")
+      error: _vm.form.errors.has("IdHisLab"),
+      "error-messages": _vm.form.errors.get("IdHisLab")
     },
     model: {
-      value: _vm.form.labConfHIS,
+      value: _vm.form.IdHisLab,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS", $$v);
+        _vm.$set(_vm.form, "IdHisLab", $$v);
       },
-      expression: "form.labConfHIS"
+      expression: "form.IdHisLab"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -200274,15 +200275,15 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 2",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS2"),
-      "error-messages": _vm.form.errors.get("labConfHIS2")
+      error: _vm.form.errors.has("IdHisLab2"),
+      "error-messages": _vm.form.errors.get("IdHisLab2")
     },
     model: {
-      value: _vm.form.labConfHIS2,
+      value: _vm.form.IdHisLab2,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS2", $$v);
+        _vm.$set(_vm.form, "IdHisLab2", $$v);
       },
-      expression: "form.labConfHIS2"
+      expression: "form.IdHisLab2"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -200297,15 +200298,15 @@ var render = function render() {
       items: _vm.meta.hisLab,
       label: "Lab 3",
       "hide-details": "auto",
-      error: _vm.form.errors.has("labConfHIS3"),
-      "error-messages": _vm.form.errors.get("labConfHIS3")
+      error: _vm.form.errors.has("IdHisLab3"),
+      "error-messages": _vm.form.errors.get("IdHisLab3")
     },
     model: {
-      value: _vm.form.labConfHIS3,
+      value: _vm.form.IdHisLab3,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "labConfHIS3", $$v);
+        _vm.$set(_vm.form, "IdHisLab3", $$v);
       },
-      expression: "form.labConfHIS3"
+      expression: "form.IdHisLab3"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -200431,13 +200432,13 @@ var render = function render() {
             outlined: "",
             color: "success"
           }
-        }, [_vm._v("DX: " + _vm._s(item.CodigoDx))]), _vm._v(" "), _c("v-chip", {
+        }, [_vm._v("DX: " + _vm._s(item.CodigoDx))]), _vm._v(" "), item.SubClasificacionDx ? _c("v-chip", {
           staticClass: "success",
           attrs: {
             "x-small": "",
             oulined: ""
           }
-        }, [_vm._v(_vm._s(item.SubClasificacionDx))]), _c("br"), _vm._v(" "), _c("span", [_vm._v(_vm._s(item.Observacion))])];
+        }, [_vm._v(_vm._s(item.SubClasificacionDx))]) : _vm._e(), _c("br"), _vm._v(" "), _c("span", [_vm._v(_vm._s(item.Observacion))])];
       }
     }, {
       key: "item.actions",
@@ -203732,7 +203733,8 @@ var render = function render() {
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agrega los Procedimientos"
+      label: "Agrega los Procedimientos",
+      "hide-details": "auto"
     },
     model: {
       value: _vm.form.procedimientos,
@@ -203749,7 +203751,8 @@ var render = function render() {
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agrega las Órdenes Médicas"
+      label: "Agrega las Órdenes Médicas",
+      "hide-details": "auto"
     },
     model: {
       value: _vm.form.ordenes,
@@ -203757,6 +203760,24 @@ var render = function render() {
         _vm.$set(_vm.form, "ordenes", $$v);
       },
       expression: "form.ordenes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-0",
+    attrs: {
+      cols: "12",
+      md: "6"
+    }
+  }, [_c("v-checkbox", {
+    attrs: {
+      label: "Agrega Triaje",
+      "hide-details": "auto"
+    },
+    model: {
+      value: _vm.form.triaje,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "triaje", $$v);
+      },
+      expression: "form.triaje"
     }
   })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
     staticClass: "primary",

@@ -14,9 +14,13 @@ class AlterLabConfHisAtencionesDiagnosticosTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('AtencionesDiagnosticos', function (Blueprint $table) {
-            $table->string('labConfHIS', 10)->change();
-            $table->string('labConfHIS2', 10)->nullable();
-            $table->string('labConfHIS3', 10)->nullable();
+            $table->unsignedBigInteger('IdHisLab')->nullable();
+            $table->unsignedBigInteger('IdHisLab2')->nullable();
+            $table->unsignedBigInteger('IdHisLab3')->nullable();
+
+            $table->foreign('IdHisLab')->references('Codigo')->on('HisLab');
+            $table->foreign('IdHisLab2')->references('Codigo')->on('HisLab');
+            $table->foreign('IdHisLab3')->references('Codigo')->on('HisLab');
         });
     }
 
@@ -28,9 +32,9 @@ class AlterLabConfHisAtencionesDiagnosticosTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('AtencionesDiagnosticos', function (Blueprint $table) {
-            $table->string('labConfHIS', 3)->change();
-            $table->dropColumn('labConfHIS2');
-            $table->dropColumn('labConfHIS3');
+            $table->dropColumn('IdHisLab');
+            $table->dropColumn('IdHisLab2');
+            $table->dropColumn('IdHisLab3');
         });
     }
 }

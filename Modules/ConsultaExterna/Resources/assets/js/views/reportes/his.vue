@@ -76,15 +76,21 @@
           </v-col>
           <v-col cols="12" md="6" class="py-0">
             <v-checkbox label="Agrega los Procedimientos"
-            v-model="form.procedimientos"></v-checkbox>
-            <!--label>Agrega los procedimientos</label>
-            <input type="checkbox" v-model="form.procedimientos"-->
+                      hide-details="auto"
+                      v-model="form.procedimientos">
+            </v-checkbox>
           </v-col>
           <v-col cols="12" md="6" class="py-0">
             <v-checkbox label="Agrega las Órdenes Médicas"
-            v-model="form.ordenes"></v-checkbox>
-            <!--label>Agrega ordenes médicas</label>
-            <input type="checkbox" v-model="form.procedimientos"-->
+                        hide-details="auto"
+                        v-model="form.ordenes">
+            </v-checkbox>
+          </v-col>
+          <v-col cols="12" md="6" class="py-0">
+            <v-checkbox label="Agrega Triaje"
+                    hide-details="auto"
+                    v-model="form.triaje">
+            </v-checkbox>
           </v-col>
         </v-row>
       </v-card-text>
@@ -118,6 +124,7 @@ export default {
         Turno: null,
         procedimientos: false,
         ordenes: false,
+        triaje: true,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),
@@ -202,6 +209,7 @@ export default {
         `IdServicio=${this.form.IdServicio}`,
         `Ordenes=${this.form.ordenes}`,
         `Procedimientos=${this.form.procedimientos}`,
+        `Triaje=${this.form.triaje}`,
         `Turno=${this.form.Turno}`,
         `FechaFin=${this.form.FechaFin}`,
         `FechaInicio=${this.form.FechaInicio}`,

@@ -21,8 +21,15 @@ class AtencionDiagnosticoResource extends JsonResource
             'IdDiagnostico' => $this->IdDiagnostico,
             'IdSubClasificacionDx' => (int) $this->IdSubclasificacionDx,
             'labConfHIS' => $this->labConfHIS,
-            'labConfHIS2' => $this->labConfHIS2,
-            'labConfHIS3' => $this->labConfHIS3,
+
+            'IdHisLab' => $this->IdHisLab,
+            'IdHisLab2' => $this->IdHisLab2,
+            'IdHisLab3' => $this->IdHisLab3,
+
+            'HisLab' => $this->HisLab,
+            'HisLab2' => $this->HisLab2,
+            'HisLab3' => $this->HisLab3,
+            
             'GrupoHIS' => $this->GrupoHIS,
             'SubGrupoHIS' => $this->SubGrupoHIS,
             'IdOrdenDx' => $this->idordenDx,

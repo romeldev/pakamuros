@@ -15,9 +15,9 @@ class AlterAtencionProcedimientoTable extends Migration
     {   
         Schema::table('atenciones_procedimientos', function (Blueprint $table) {
             $table->unsignedBigInteger('IdSubclasificacionDx')->nullable();
-            $table->string('labConfHIS', 10)->nullable();
-            $table->string('labConfHIS2', 10)->nullable();
-            $table->string('labConfHIS3', 10)->nullable();
+            $table->unsignedBigInteger('IdHisLab')->nullable();
+            $table->unsignedBigInteger('IdHisLab2')->nullable();
+            $table->unsignedBigInteger('IdHisLab3')->nullable();
         });
     }
 
@@ -30,9 +30,9 @@ class AlterAtencionProcedimientoTable extends Migration
     {
         Schema::table('atenciones_procedimientos', function (Blueprint $table) {
             $table->dropColumn('IdSubclasificacionDx');
-            $table->dropColumn('labConfHIS');
-            $table->dropColumn('labConfHIS2');
-            $table->dropColumn('labConfHIS3');
+            $table->dropColumn('IdHisLab');
+            $table->dropColumn('IdHisLab2');
+            $table->dropColumn('IdHisLab3');
         });
     }
 }

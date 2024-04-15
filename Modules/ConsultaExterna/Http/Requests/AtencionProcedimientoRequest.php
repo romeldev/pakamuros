@@ -30,7 +30,7 @@ class AtencionProcedimientoRequest extends FormRequest
             'CantidadSolicitada' => "required|integer|gt:0",
             'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
             'IdSubclasificacionDx' => "required|integer",
-            'labConfHIS' => "required"
+            'IdHisLab' => "required"
         ];
 
         return $rules;

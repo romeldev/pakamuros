@@ -25,7 +25,7 @@ class HisLab extends ModelSIGH
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->Valor,
+                'value' => $item->Codigo,
                 'text'  => '['.$item->Valor.'] '.$item->Descripcion,
             ];
         });

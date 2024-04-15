@@ -235,9 +235,10 @@ class AtencionController extends Controller
 
     public function reporteHis(Request $request)
     {   
+        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
+        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
         
-        $incluyeCpt = $request->Procedimientos == 'true' ? true : false;
-        $incuyeOm   = $request->Ordenes == 'true' ? true : false;
 
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
@@ -261,18 +262,25 @@ class AtencionController extends Controller
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
                 'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
             ])
             ->when($incuyeOm == true, function($q){
                 $q->with('RecetasDetallesServ.Item');
             })
             ->when($incluyeCpt == true, function($q){
-                $q->with(['Procedimientos','Procedimientos.SubClasificacionDx']);
+                $q->with(['Procedimientos',
+                            'Procedimientos.HisLab',
+                            'Procedimientos.HisLab2',
+                            'Procedimientos.HisLab3',
+                            ]);
             });
 
         $atenciones = $query->get();
 
-        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm'));
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
 
         if ($request->format == 'html') {
             return $view;

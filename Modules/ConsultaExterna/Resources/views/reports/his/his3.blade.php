@@ -35,14 +35,17 @@
         $TipoEdad = $atencion->TipoEdad->Codigo;
         $TipoSexo = $paciente->Sexo->IdTipoSexo;
 
-        $Triaje = $atencion->AtencionCe;
+        if ($incuyeTriaje) {
+            $Triaje = $atencion->AtencionCe;
+        }
+        
 
 
         $PC = '';
         $Pab = '';
         $P_Pa = '';
-        $Peso = $Triaje->TriajePeso;
-        $Talla = $Triaje->TriajeTalla;
+        $Peso = $Triaje->TriajePeso ?? '';
+        $Talla = $Triaje->TriajeTalla ?? '';
         $Hb = '';
 
 
@@ -67,9 +70,9 @@
                 'TipoP'     =>  $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
                 'TipoD'     =>  $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
                 'TipoR'     =>  $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
-                'Lab1'      =>  $dx->labConfHIS ?? '',
-                'Lab2'      =>  $dx->labConfHIS2 ?? '',
-                'Lab3'      =>  $dx->labConfHIS3 ?? '',
+                'Lab1'      =>  $dx->HisLab->Valor ?? '',
+                'Lab2'      =>  $dx->HisLab2->Valor ?? '',
+                'Lab3'      =>  $dx->HisLab3->Valor ?? '',
                 'Codigo'    =>  $dx->Diagnostico->Codigo,
             ];
             $detalles->push($item);
@@ -112,9 +115,9 @@
                     'TipoP'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
                     'TipoD'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
                     'TipoR'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
-                    'Lab1'          => $procedimiento->labConfHIS ?? '',
-                    'Lab2'          => $procedimiento->labConfHIS2 ?? '',
-                    'Lab3'          => $procedimiento->labConfHIS3 ?? '',
+                    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+                    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+                    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
                     'Codigo'        => $procedimiento->Producto->Codigo,
                 ];
                 $detalles->push($item);

@@ -27,7 +27,7 @@
                     <span>{{ `${item.CodigoProducto} - ${item.NombreProducto}` }}</span>
                     <b>{{ `(EJE: ${item.CantidadEjecutada===null? '__' :item.CantidadEjecutada}/${item.CantidadSolicitada})` }}</b>
                     <v-chip x-small outlined color="success">DX: {{ item.CodigoDx }}</v-chip>
-                    <v-chip x-small class="success" oulined>{{ item.SubClasificacionDx }}</v-chip><br>
+                    <v-chip v-if="item.SubClasificacionDx" x-small class="success" oulined>{{ item.SubClasificacionDx }}</v-chip><br>
                     <span>{{ item.Observacion }}</span>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }">
@@ -128,9 +128,9 @@ export default {
             headers: [
                 { text: 'Descripcion', value: 'NombreProducto' },
                 //{ text: 'Tipo', value: 'SubClasificacionDx', width: 120, align: 'center' },
-                { text: 'Lab 1', value: 'labConfHIS', width: 80, align: 'center' },
-                { text: 'Lab 2', value: 'labConfHIS2', width: 80, align: 'center' },
-                { text: 'Lab 3', value: 'labConfHIS3', width: 80, align: 'center' },
+                { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+                { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+                { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
             ],
         }

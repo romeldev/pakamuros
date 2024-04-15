@@ -8,7 +8,6 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Diagnostico;
 use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\CatalogoServicio;
-use phpDocumentor\Reflection\Types\This;
 
 class AtencionProcedimiento extends ModelBase {
 
@@ -29,9 +28,9 @@ class AtencionProcedimiento extends ModelBase {
         'FechaRegistro',
         'IdEvolucion',
         'IdSubclasificacionDx',
-        'labConfHIS',
-        'labConfHIS2',
-        'labConfHIS3'
+        'IdHisLab',
+        'IdHisLab2',
+        'IdHisLab3'
     ];
 
     protected $casts = [
@@ -72,6 +71,21 @@ class AtencionProcedimiento extends ModelBase {
         return $this->hasOne(SubclasificacionDiagnostico::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 
+    public function hisLab()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab', 'Codigo')->withDefault();
+    }
+
+    public function hisLab2()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab2', 'Codigo')->withDefault();
+    }
+
+    public function hisLab3()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Codigo')->withDefault();
+    }
+
     public function saveData($request)
     {
         if($this->IdAtencionProcedimiento == null){
@@ -87,9 +101,9 @@ class AtencionProcedimiento extends ModelBase {
         $this->Observacion = $request->Observacion;
         $this->IdEvolucion = $request->IdEvolucion;
         $this->IdSubclasificacionDx = $request->IdSubclasificacionDx;
-        $this->labConfHIS   = $request->labConfHIS;
-        $this->labConfHIS2  = $request->labConfHIS2;
-        $this->labConfHIS3  = $request->labConfHIS3;
+        $this->IdHisLab   = $request->IdHisLab;
+        $this->IdHisLab2  = $request->IdHisLab2;
+        $this->IdHisLab3  = $request->IdHisLab3;
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
         return $this;

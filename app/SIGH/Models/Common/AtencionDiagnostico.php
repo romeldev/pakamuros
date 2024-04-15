@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\OrdenDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Modules\ConsultaExterna\Models\HisLab;
 
 class AtencionDiagnostico extends ModelSIGH {
 
@@ -24,8 +25,9 @@ class AtencionDiagnostico extends ModelSIGH {
         'GrupoHIS',
         'SubGrupoHIS',
         'idordenDx',
-        'labConfHIS2',
-        'labConfHIS3'
+        'IdHisLab',
+        'IdHisLab2',
+        'IdHisLab3'
     ];
 
     protected $casts = [
@@ -33,7 +35,12 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
+        
         'idordenDx' => 'integer',
+        'IdHisLab' => 'integer',
+        'IdHisLab2' => 'integer',
+        'IdHisLab3' => 'integer',
+
     ];
 
     protected $attributes = [
@@ -64,6 +71,21 @@ class AtencionDiagnostico extends ModelSIGH {
     public function ordenDx()
     {
         return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
+    }
+
+    public function hisLab()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab', 'Codigo')->withDefault();
+    }
+
+    public function hisLab2()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab2', 'Codigo')->withDefault();
+    }
+
+    public function hisLab3()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Codigo')->withDefault();
     }
 
     public function getTipoIEAttribute()
@@ -115,8 +137,9 @@ class AtencionDiagnostico extends ModelSIGH {
         }
         $this->IdSubClasificacionDx = $request->IdSubClasificacionDx;
         $this->labConfHIS   = $request->labConfHIS;
-        $this->labConfHIS2  = $request->labConfHIS2;
-        $this->labConfHIS3  = $request->labConfHIS3;
+        $this->IdHisLab     = $request->IdHisLab;
+        $this->IdHisLab2    = $request->IdHisLab2;
+        $this->IdHisLab3    = $request->IdHisLab3;
         // $this->GrupoHis = $request->GrupoHis;
         // $this->SubGrupoHis = $request->SubGrupoHis;
         $this->IdOrdenDx = $request->IdOrdenDx;
