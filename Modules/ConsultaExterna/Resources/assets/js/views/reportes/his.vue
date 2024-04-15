@@ -75,19 +75,19 @@
             ></v-text-field>
           </v-col>
           <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agrega los Procedimientos"
+            <v-checkbox label="Agregar Procedimientos"
                       hide-details="auto"
                       v-model="form.procedimientos">
             </v-checkbox>
           </v-col>
           <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agrega las Órdenes Médicas"
+            <v-checkbox label="Agregar Órdenes Médicas"
                         hide-details="auto"
                         v-model="form.ordenes">
             </v-checkbox>
           </v-col>
           <v-col cols="12" md="6" class="py-0">
-            <v-checkbox label="Agrega Triaje"
+            <v-checkbox label="Agregar Triaje"
                     hide-details="auto"
                     v-model="form.triaje">
             </v-checkbox>

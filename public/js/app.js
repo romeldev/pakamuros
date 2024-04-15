@@ -203733,7 +203733,7 @@ var render = function render() {
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agrega los Procedimientos",
+      label: "Agregar Procedimientos",
       "hide-details": "auto"
     },
     model: {
@@ -203751,7 +203751,7 @@ var render = function render() {
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agrega las Órdenes Médicas",
+      label: "Agregar Órdenes Médicas",
       "hide-details": "auto"
     },
     model: {
@@ -203769,7 +203769,7 @@ var render = function render() {
     }
   }, [_c("v-checkbox", {
     attrs: {
-      label: "Agrega Triaje",
+      label: "Agregar Triaje",
       "hide-details": "auto"
     },
     model: {
