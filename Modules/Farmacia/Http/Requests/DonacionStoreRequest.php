@@ -6,8 +6,9 @@ use App\SIGH\Models\Common\Atencion;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\MovSalida;
+use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
-class DonacionRequest extends FormRequest
+class DonacionStoreRequest extends FormRequest
 {
     /**
      * Get the validation rules that apply to the request.
@@ -45,7 +46,20 @@ class DonacionRequest extends FormRequest
     {
         $validator->after(function ($validator) {
             $this->validateCuenta($validator);
+            $this->validateDetallesCantidad($validator);
         });
+    }
+
+    public function validateDetallesCantidad($validator){
+        $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
+        foreach ($this->Detalles as $key => $detalle) {
+            $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
+            $rule = new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $saldos, $param220);
+            $rule->passes("Detalles.{$key}.Cantidad", $detalle['Cantidad']);
+            if ($rule->message()) {
+                $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
+            }
+        }
     }
 
     public function validateCuenta($validator)
