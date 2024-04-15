@@ -7,7 +7,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\DonacionDeleteRequest;
-use Modules\Farmacia\Http\Requests\DonacionRequest;
+use Modules\Farmacia\Http\Requests\DonacionStoreRequest;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
 use Modules\Farmacia\Models\Donacion;
@@ -46,7 +46,7 @@ class DonacionController extends Controller
         return response()->json(DonacionShowResource::make($salida));
     }
 
-    public function store(DonacionRequest $request)
+    public function store(DonacionStoreRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {

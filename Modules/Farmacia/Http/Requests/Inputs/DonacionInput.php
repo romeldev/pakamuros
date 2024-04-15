@@ -26,7 +26,7 @@ class DonacionInput
             }
             $inputs['Detalles'] = $detalles;
         }
-        if ($method === 'DELETE' && $inputs['Despachado']) {
+        if ($method === 'DELETE') {
             foreach ($detalles as &$detalle) {
                 //find saldos
                 $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacen'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
