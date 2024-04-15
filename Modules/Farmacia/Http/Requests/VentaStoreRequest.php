@@ -83,9 +83,9 @@ class VentaStoreRequest extends FormRequest
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
             $rule = new StockPuedeDispensarRule($detalle['IdProducto'], $this->IdAlmacen, $saldos, $param220);
             $rule->passes("Detalles.{$key}.Cantidad", $detalle['Cantidad']);
-            if ($rule->message()) {
-                $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
-            }
+            // if ($rule->message()) {
+            //     $validator->errors()->add("Detalles.{$key}.Cantidad", $rule->message());
+            // }
         }
     }
 
