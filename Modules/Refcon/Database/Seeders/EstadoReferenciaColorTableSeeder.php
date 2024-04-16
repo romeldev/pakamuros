@@ -34,16 +34,16 @@ class EstadoReferenciaColorTableSeeder extends Seeder
     public function data()
     {
         return [
-            [ 'IdEstado' => EstadoReferencia::BAJA, 'Descripcion' => 'BAJA', 'Color' => '#BE3939' ],
-            [ 'IdEstado' => EstadoReferencia::REGISTRADO, 'Descripcion' => 'REGISTRADO', 'Color' => '#000103' ],
-            [ 'IdEstado' => EstadoReferencia::PENDIENTE, 'Descripcion' => 'PENDIENTE', 'Color' => '#960232' ],	
-            [ 'IdEstado' => EstadoReferencia::ACEPTADO, 'Descripcion' => 'ACEPTADO', 'Color' => '#277802' ],	
-            [ 'IdEstado' => EstadoReferencia::RECHAZADO, 'Descripcion' => 'RECHAZADO', 'Color' => '#848180' ],	
-            [ 'IdEstado' => EstadoReferencia::RECIBIDO, 'Descripcion' => 'RECIBIDO', 'Color' => '#0080FF' ],
-            [ 'IdEstado' => EstadoReferencia::CITADO, 'Descripcion' => 'CITADO', 'Color' => '#964499' ],
-            [ 'IdEstado' => EstadoReferencia::CONTRAREFERIDO, 'Descripcion' => 'CONTRAREFERIDO', 'Color' => '#CCAA33' ],
-            [ 'IdEstado' => EstadoReferencia::OBSERVADO, 'Descripcion' => 'OBSERVADO', 'Color' => '#FA8233' ],
-            [ 'IdEstado' => EstadoReferencia::LOCAL, 'Descripcion' => 'LOCAL', 'Color' => null ],
+            [ 'IdEstado' => EstadoReferencia::BAJA, 'Descripcion' => 'BAJA', 'Color' => '#BE3939', 'Ref' => true, 'Con' => false ],
+            [ 'IdEstado' => EstadoReferencia::REGISTRADO, 'Descripcion' => 'REGISTRADO', 'Color' => '#000103', 'Ref' => true, 'Con' => true ],
+            [ 'IdEstado' => EstadoReferencia::PENDIENTE, 'Descripcion' => 'PENDIENTE', 'Color' => '#960232', 'Ref' => true, 'Con' => true ],	
+            [ 'IdEstado' => EstadoReferencia::ACEPTADO, 'Descripcion' => 'ACEPTADO', 'Color' => '#277802', 'Ref' => true, 'Con' => true ],	
+            [ 'IdEstado' => EstadoReferencia::RECHAZADO, 'Descripcion' => 'RECHAZADO', 'Color' => '#848180', 'Ref' => true, 'Con' => false ],	
+            [ 'IdEstado' => EstadoReferencia::RECIBIDO, 'Descripcion' => 'RECIBIDO', 'Color' => '#0080FF', 'Ref' => true, 'Con' => false ],
+            [ 'IdEstado' => EstadoReferencia::CITADO, 'Descripcion' => 'CITADO', 'Color' => '#964499', 'Ref' => true, 'Con' => true ],
+            [ 'IdEstado' => EstadoReferencia::CONTRAREFERIDO, 'Descripcion' => 'CONTRAREFERIDO', 'Color' => '#CCAA33', 'Ref' => true, 'Con' => false ],
+            [ 'IdEstado' => EstadoReferencia::OBSERVADO, 'Descripcion' => 'OBSERVADO', 'Color' => '#FA8233', 'Ref' => true, 'Con' => false ],
+            [ 'IdEstado' => EstadoReferencia::LOCAL, 'Descripcion' => 'LOCAL', 'Color' => null , 'Ref' => true, 'Con' => false],
         ];
     }
 }

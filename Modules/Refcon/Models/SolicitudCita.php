@@ -4,16 +4,16 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class ReferenciaCita extends ModelBase {
+class SolicitudCita extends ModelBase {
 
-    protected $table = 'RefReferenciasCitas';
+    protected $table = 'RefSolicitudesCitas';
 
-    protected $primaryKey = 'IdReferenciaCita';
+    protected $primaryKey = 'IdSolicitudCita';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdReferencia',
+        'IdSolicitud',
         'ResumenAnamnesis',
         'ResumenExamenFisico',
         'Temperatura',
@@ -22,10 +22,21 @@ class ReferenciaCita extends ModelBase {
         'Presion',
         'FrecuenciaCardiaca',
         'FrecuenciaRespiratoria',
+
+        'IdSiaSis',
+        'IdFinanciador',
+        'IdTipoSeguro',
+        'NroSeguro',
+        'FechaVencimiento',
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
+
+        'IdSiaSis' => 'integer',
+        'IdFinanciador' => 'integer',
+        'IdTipoSeguro' => 'integer',
+        'FechaVencimiento' => 'datetime',
     ];
 
     public function getPresionSistolicaAttribute()

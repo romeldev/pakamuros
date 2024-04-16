@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRefReferenciasCitasTable extends Migration
+class CreateRefSolicitudesCitasTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateRefReferenciasCitasTable extends Migration
      */
     public function up()
     {
-        Schema::create('RefReferenciasCitas', function (Blueprint $table) {
-            $table->id('IdReferenciaCita');
-            $table->foreignId('IdReferencia')->constrained('RefReferencias', 'IdReferencia')->onDelete('cascade');
+        Schema::create('RefSolicitudesCitas', function (Blueprint $table) {
+            $table->id('IdSolicitudCita');
+            $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
             $table->text('ResumenAnamnesis');
             $table->text('ResumenExamenFisico');
             $table->string('Temperatura');
@@ -24,6 +24,12 @@ class CreateRefReferenciasCitasTable extends Migration
             $table->string('Presion')->nullable();
             $table->string('FrecuenciaCardiaca');
             $table->string('FrecuenciaRespiratoria');
+
+            $table->foreignId('IdSiaSis')->nullable();
+            $table->foreignId('IdFinanciador')->constrained('RefFinanciadores', 'IdFinanciador');
+            $table->foreignId('IdTipoSeguro')->nullable()->constrained('RefTiposSeguro', 'IdTipoSeguro');
+            $table->string('NroSeguro')->nullable();
+            $table->datetime('FechaVencimiento')->nullable();
         });
     }
 
@@ -34,6 +40,6 @@ class CreateRefReferenciasCitasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RefReferenciasCitas');
+        Schema::dropIfExists('RefSolicitudesCitas');
     }
 }

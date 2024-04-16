@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRefReferenciasTable extends Migration
+class CreateRefSolicitudesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,21 +13,23 @@ class CreateRefReferenciasTable extends Migration
      */
     public function up()
     {
-        Schema::create('RefReferencias', function (Blueprint $table) {
-            $table->id('IdReferencia');
+        Schema::create('RefSolicitudes', function (Blueprint $table) {
+            $table->id('IdSolicitud');
+            $table->string('Tipo'); // R = Referencia, C = Contrareferencia
             $table->string('Numero')->nullable();
             $table->foreignId('IdEstabOrigen');
             $table->foreignId('IdEstabDestino');
             $table->string('IdServicioOrigen');
             $table->string('IdServicioDestino');
             $table->datetime('FechaHora');
-            $table->foreignId('IdEstado')->constrained('RefEstadosReferencia', 'IdEstado');
+            $table->foreignId('IdEstado')->constrained('RefEstadosSolicitud', 'IdEstado');
             $table->foreignId('IdTipoAtencion')->constrained('RefTiposAtencion', 'IdTipoAtencion');
             $table->foreignId('IdTipoEnvio')->constrained('RefTiposEnvio', 'IdTipoEnvio');
             $table->foreignId('IdTipoRegistro')->constrainted('RefTiposRegistro', 'IdTipoRegistro');
             $table->foreignId('IdEspecialidad')->constrained('RefEspecialidades', 'IdEspecialidad');
             $table->foreignId('IdCondicionPaciente')->constrained('RefCondicionesPaciente', 'IdCondicionPaciente');
             $table->foreignId('IdMotivoReferencia')->constrained('RefMotivosReferencia', 'IdMotivoReferencia');
+            $table->text('DetalleMotivo')->nullable();
             $table->text('Notas')->nullable();
             $table->text('DescServicioOrigen')->nullable();
             $table->text('DescServicioDestino')->nullable();
@@ -40,6 +42,7 @@ class CreateRefReferenciasTable extends Migration
             $table->datetime('FechaConsulta')->nullable();
 
             $table->foreignId('IdAtencion')->nullable();
+            $table->string('IdRefcon')->nullable(); // id de referencia y contrareferencia
         });
     }
 
@@ -50,6 +53,6 @@ class CreateRefReferenciasTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RefReferencias');
+        Schema::dropIfExists('RefSolicitudes');
     }
 }

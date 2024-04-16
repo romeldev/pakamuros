@@ -13,7 +13,7 @@ export default {
             icon: "mdi-cloud-arrow-down",
             title: "Contrareferencias",
             to: { name: "refcon.contrareferencias"},
-            clave: "Contrareferencias",
+            clave: "referencias",
         },
     ],
 };

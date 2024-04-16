@@ -6,20 +6,25 @@ use App\Models\ModelBase;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\Establecimiento;
-use App\SIGH\Models\Maestra\TipoReferencia;
+use App\SIGH\Models\Maestra\TipoSolicitud;
 use Modules\SISPRO\Traits\ReferenciaBuilder;
 
-class Referencia extends ModelBase {
+class SolicitudOld extends ModelBase {
 
     use ReferenciaBuilder;
 
-    protected $table = 'RefReferencias';
+    protected $table = 'RefSolicitudes';
 
-    protected $primaryKey = 'IdReferencia';
+    protected $primaryKey = 'IdSolicitud';
 
     public $timestamps = false;
 
+    const TIPO_REFERENCIA = 'R';
+
+    const TIPO_CONTRAREFERENCIA = 'C';
+
     protected $fillable = [
+        'Tipo',
         'Numero',
         'IdEstado',
         'IdEstabOrigen',
@@ -32,12 +37,12 @@ class Referencia extends ModelBase {
         'IdTipoRegistro',
         'IdEspecialidad',
         'IdCondicionPaciente',
-        'IdMotivoReferencia',
+        'IdMotivoSolicitud',
         'Notas',
         'DescServicioOrigen',
         'DescServicioDestino',
         'Estado',
-        'IdReferenciaRefcon',
+        'IdSolicitudRefcon',
         'ResEnvio',
         'ResConsulta',
         'FechaEnvio',
@@ -59,10 +64,10 @@ class Referencia extends ModelBase {
         'IdTipoRegistro' => 'integer',
         'IdEspecialidad' => 'integer',
         'IdCondicionPaciente' => 'integer',
-        'IdMotivoReferencia' => 'integer',
+        'IdMotivoSolicitud' => 'integer',
         'ResEnvio' => 'array',
         'ResConsulta' => 'array',
-        'IdReferenciaRefcon' => 'integer',
+        'IdSolicitudRefcon' => 'integer',
         'FechaEnvio' => 'datetime',
         'FechaConsulta' => 'datetime',
 
@@ -76,85 +81,85 @@ class Referencia extends ModelBase {
 
     public function cita()
     {
-        return $this->hasOne(ReferenciaCita::class, 'IdReferencia', 'IdReferencia')->withDefault();
+        return $this->hasOne(SolicitudCita::class, 'IdSolicitud', 'IdSolicitud')->withDefault();
     }
 
     public function paciente()
     {
-        return $this->hasOne(ReferenciaPaciente::class, 'IdReferencia', 'IdReferencia')->withDefault();
+        return $this->hasOne(SolicitudPaciente::class, 'IdSolicitud', 'IdSolicitud')->withDefault();
     }
 
-    public function ReferenciaDiagnosticos()
+    public function SolicitudDiagnosticos()
     {
-        return $this->hasMany(ReferenciaDiagnostico::class, 'IdReferencia', 'IdReferencia');
+        return $this->hasMany(SolicitudDiagnostico::class, 'IdSolicitud', 'IdSolicitud');
     }
 
     public function referenciaTratamientos()
     {
-        return $this->hasMany(ReferenciaTratamiento::class, 'IdReferencia', 'IdReferencia');
+        return $this->hasMany(SolicitudTratamiento::class, 'IdSolicitud', 'IdSolicitud');
     }
 
     public function referenciaProcedimientos()
     {
-        return $this->hasMany(ReferenciaProcedimiento::class, 'IdReferencia', 'IdReferencia');
+        return $this->hasMany(SolicitudProcedimiento::class, 'IdSolicitud', 'IdSolicitud');
     }
 
     public function diagnosticos()
     {
-        return $this->belongsToMany(CatalogoDiagnostico::class, ReferenciaDiagnostico::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'CodigoSinPto')
+        return $this->belongsToMany(CatalogoDiagnostico::class, SolicitudDiagnostico::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'CodigoSinPto')
             ->withPivot('IdTipoDx', 'NumeroDx')
         ;
     }
 
     public function tratamientos()
     {
-        return $this->belongsToMany(CatalogoMedicamento::class, ReferenciaTratamiento::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'Codigo');
+        return $this->belongsToMany(CatalogoMedicamento::class, SolicitudTratamiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
     }
 
     public function procedimientos()
     {
-        return $this->belongsToMany(CatalogoServicio::class, ReferenciaProcedimiento::class, 'IdReferencia', 'Codigo', 'IdReferencia', 'Codigo');
+        return $this->belongsToMany(CatalogoServicio::class, SolicitudProcedimiento::class, 'IdSolicitud', 'Codigo', 'IdSolicitud', 'Codigo');
     }
 
     public function tiposTransporte()
     {
-        return $this->belongsToMany(TipoTransporte::class, ReferenciaTransporte::class, 'IdReferencia', 'IdTipoTransporte', 'IdReferencia', 'IdTipoTransporte');
+        return $this->belongsToMany(TipoTransporte::class, SolicitudTransporte::class, 'IdSolicitud', 'IdTipoTransporte', 'IdSolicitud', 'IdTipoTransporte');
     }
 
     public function responsables()
     {
-        return $this->hasMany(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia');
+        return $this->hasMany(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud');
     }
 
     public function transportes()
     {
-        return $this->hasMany(ReferenciaTransporte::class, 'IdReferencia', 'IdReferencia');
+        return $this->hasMany(SolicitudTransporte::class, 'IdSolicitud', 'IdSolicitud');
     }
 
-    public function responsableReferencia()
+    public function responsableSolicitud()
     {
-        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
-            ->where('Tipo', ReferenciaResponsable::TIPO_REFERENCIA)
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_REFERENCIA)
             ->withDefault([
-                'Tipo' => ReferenciaResponsable::TIPO_REFERENCIA,
+                'Tipo' => SolicitudResponsable::TIPO_REFERENCIA,
             ]);
     }
 
     public function responsableEstab()
     {
-        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
-            ->where('Tipo', ReferenciaResponsable::TIPO_ESTABL)
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_ESTABL)
             ->withDefault([
-                'Tipo' => ReferenciaResponsable::TIPO_ESTABL,
+                'Tipo' => SolicitudResponsable::TIPO_ESTABL,
             ]);
     }
 
     public function responsableAcompania()
     {
-        return $this->hasOne(ReferenciaResponsable::class, 'IdReferencia', 'IdReferencia')
-            ->where('Tipo', ReferenciaResponsable::TIPO_ACOMPANIA)
+        return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
+            ->where('Tipo', SolicitudResponsable::TIPO_ACOMPANIA)
             ->withDefault([
-                'Tipo' => ReferenciaResponsable::TIPO_ACOMPANIA,
+                'Tipo' => SolicitudResponsable::TIPO_ACOMPANIA,
             ]);
     }
 
@@ -168,9 +173,9 @@ class Referencia extends ModelBase {
         return $this->belongsTo(Establecimiento::class, 'IdEstabOrigen', 'IdEstablecimiento')->withDefault();
     }
 
-    public function estadoReferencia()
+    public function estadoSolicitud()
     {
-        return $this->belongsTo(EstadoReferencia::class, 'IdEstado', 'IdEstado')->withDefault();
+        return $this->belongsTo(EstadoSolicitud::class, 'IdEstado', 'IdEstado')->withDefault();
     }
 
     public function especialidad()
@@ -203,9 +208,9 @@ class Referencia extends ModelBase {
         return $this->belongsTo(TipoTransporte::class, 'IdTipoTransporte', 'IdTipoTransporte')->withDefault();
     }
 
-    public function motivoReferencia()
+    public function motivoSolicitud()
     {
-        return $this->belongsTo(MotivoReferencia::class, 'IdMotivoReferencia', 'IdMotivoReferencia')->withDefault();
+        return $this->belongsTo(MotivoSolicitud::class, 'IdMotivoSolicitud', 'IdMotivoSolicitud')->withDefault();
     }
 
     public function getTramaAttribute()
@@ -232,21 +237,21 @@ class Referencia extends ModelBase {
         ];
 
         $data['responsable_referencia'] = [
-            'apelmatrefiere' => $this->ResponsableReferencia->ApellidoMaterno,
-            'apelpatrefiere' => $this->ResponsableReferencia->ApellidoPaterno,
-            'fechanacrefiere' => $this->ResponsableReferencia->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
-            'idcolegioref' => $this->ResponsableReferencia->IdColegio? $fillZero($this->ResponsableReferencia->IdColegio, 2): '00',
-            'idprofesionref' => $this->ResponsableReferencia->IdProfesion,
-            'idsexorefiere' => $this->ResponsableReferencia->TipoSexo->Codigo,
-            'idtipodocref' => $this->ResponsableReferencia->IdTipoDocumento,
-            'nombperrefiere' => $this->ResponsableReferencia->Nombres,
-            'numdocref' => $this->ResponsableReferencia->NroDocumento,
+            'apelmatrefiere' => $this->ResponsableSolicitud->ApellidoMaterno,
+            'apelpatrefiere' => $this->ResponsableSolicitud->ApellidoPaterno,
+            'fechanacrefiere' => $this->ResponsableSolicitud->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
+            'idcolegioref' => $this->ResponsableSolicitud->IdColegio? $fillZero($this->ResponsableSolicitud->IdColegio, 2): '00',
+            'idprofesionref' => $this->ResponsableSolicitud->IdProfesion,
+            'idsexorefiere' => $this->ResponsableSolicitud->TipoSexo->Codigo,
+            'idtipodocref' => $this->ResponsableSolicitud->IdTipoDocumento,
+            'nombperrefiere' => $this->ResponsableSolicitud->Nombres,
+            'numdocref' => $this->ResponsableSolicitud->NroDocumento,
         ];
 
         $data['persona_establecimiento'] = [
             'apelmata' => $this->ResponsableEstab->ApellidoMaterno,
             'apelpata' => $this->ResponsableEstab->ApellidoPaterno,
-            'fechanac' => $this->ResponsableEstab->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'fechanac' => $this->ResponsableEstab->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
             'idcolegio' => $this->ResponsableEstab->IdColegio? $fillZero($this->ResponsableEstab->IdColegio, 2): '00',
             'idprofesion' => $this->ResponsableEstab->IdProfesion,
             'idsexo' => $this->ResponsableEstab->TipoSexo->Codigo,
@@ -258,7 +263,7 @@ class Referencia extends ModelBase {
         $data['persona_acompana'] = [
             'apelmatacomp' => $this->ResponsableAcompania->ApellidoMaterno,
             'apelpatacomp' => $this->ResponsableAcompania->ApellidoPaterno,
-            'fechanacacomp' => $this->ResponsableAcompania->FechaNacimiento? $this->ResponsableReferencia->FechaNacimiento->format('Ymd'): null,
+            'fechanacacomp' => $this->ResponsableAcompania->FechaNacimiento? $this->ResponsableSolicitud->FechaNacimiento->format('Ymd'): null,
             'idcolegioacomp' => $this->ResponsableAcompania->IdColegio,
             'idprofesionacomp' => $this->ResponsableAcompania->IdProfesion,
             'idsexoacomp' => $this->ResponsableAcompania->TipoSexo->Codigo,
@@ -282,7 +287,7 @@ class Referencia extends ModelBase {
             'fecha_vencimiento_sis' => $this->Paciente->FechaVencimiento,
         ];
 
-        $data['diagnostico'] = $this->ReferenciaDiagnosticos->map(function($detalle){
+        $data['diagnostico'] = $this->SolicitudDiagnosticos->map(function($detalle){
             return [
                 'diagnostico' => $detalle->Codigo,
                 'tipo_diagnostico' => $detalle->TipoDx->Codigo,
@@ -290,7 +295,7 @@ class Referencia extends ModelBase {
             ];
         })->toArray();
 
-        $data['tratamiento'] = $this->ReferenciaTratamientos->map(function($detalle){
+        $data['tratamiento'] = $this->SolicitudTratamientos->map(function($detalle){
             return [
                 'nro_tratamiento' => null,
                 'cantidad' => $detalle->Cantidad,
@@ -302,7 +307,7 @@ class Referencia extends ModelBase {
             ];
         })->toArray();
 
-        $data['cpt'] = (object) $this->ReferenciaProcedimientos->mapWithKeys(function($detalle, $key){
+        $data['cpt'] = (object) $this->SolicitudProcedimientos->mapWithKeys(function($detalle, $key){
             return [
                 'cpt_'.($key+1) => $detalle->Codigo,
             ];
@@ -314,9 +319,9 @@ class Referencia extends ModelBase {
             'codEspecialidad' => $this->Especialidad->Codigo,
             'condicion' => $this->CondicionPaciente->Codigo,
             'desc_Cartera_servicio' => null,
-            'fechaReferencia' => $this->FechaHora? $this->FechaHora->format('Ymd'): null,
+            'fechaSolicitud' => $this->FechaHora? $this->FechaHora->format('Ymd'): null,
             'fgRegistro' => $this->IdTipoRegistro,
-            'horaReferencia' => $this->FechaHora? $this->FechaHora->format('H:m'): null,
+            'horaSolicitud' => $this->FechaHora? $this->FechaHora->format('H:m'): null,
             'idCarteraServicio' => null,
             'idEnvio' => $this->TipoEnvio->Codigo,
             'idTipoAtencion' => $this->TipoAtencion->Codigo,
@@ -327,8 +332,8 @@ class Referencia extends ModelBase {
             'idupsdestino' => $this->IdServicioDestino,
             'notasobs' => $this->Notas,
             'motivo_referencia' => [
-                'idmotivoref' => $this->IdMotivoReferencia,
-                'obsmotivoref' => $this->MotivoReferencia->Descripcion,
+                'idmotivoref' => $this->IdMotivoSolicitud,
+                'obsmotivoref' => $this->MotivoSolicitud->Descripcion,
             ],
         ];
         
@@ -340,15 +345,15 @@ class Referencia extends ModelBase {
     public function enviar()
     {
         $servicioRefcon = new ServicioRefcon();
-        $res = $servicioRefcon->generaReferencia($this->trama);
+        $res = $servicioRefcon->generaSolicitud($this->trama);
 
         if($res['success']){
             $data = $res['data'];
             $this->Numero = $data['nro_referencia'];
-            $this->IdReferenciaRefcon = $data['idReferencia'];
+            $this->IdSolicitudRefcon = $data['idSolicitud'];
             $this->ResEnvio = $res;
             $this->FechaEnvio = now();
-            $this->IdEstado = EstadoReferencia::REGISTRADO;
+            $this->IdEstado = EstadoSolicitud::REGISTRADO;
             $this->save();
         }
 
@@ -357,14 +362,14 @@ class Referencia extends ModelBase {
 
     public function deleteData()
     {
-        $this->deleteAtencionReferencia();
+        $this->deleteAtencionSolicitud();
         $this->delete();
         return true;
     }
 
     public function saveData($request)
     {
-        if(!$this->IdReferencia){
+        if(!$this->IdSolicitud){
             $this->IdEstado = 10;
         }
 
@@ -379,7 +384,7 @@ class Referencia extends ModelBase {
         $this->IdTipoRegistro = $request->IdTipoRegistro;
         $this->IdEspecialidad = $request->IdEspecialidad;
         $this->IdCondicionPaciente = $request->IdCondicionPaciente;
-        $this->IdMotivoReferencia = $request->IdMotivoReferencia;
+        $this->IdMotivoSolicitud = $request->IdMotivoSolicitud;
         $this->DetalleMotivo = $request->DetalleMotivo;
         $this->Notas = $request->Notas;
         $this->DescServicioOrigen = $request->DescServicioOrigen;
@@ -392,32 +397,32 @@ class Referencia extends ModelBase {
         $this->saveDiagnosticos($request->Diagnosticos);
         $this->saveTratamientos($request->Tratamientos);
         $this->saveProcedimientos($request->Procedimientos);
-        $this->saveResponsable($request->ResponsableReferencia, ReferenciaResponsable::TIPO_REFERENCIA);
-        $this->saveResponsable($request->ResponsableEstab, ReferenciaResponsable::TIPO_ESTABL);
-        $this->saveResponsable($request->ResponsableAcompania, ReferenciaResponsable::TIPO_ACOMPANIA);
+        $this->saveResponsable($request->ResponsableSolicitud, SolicitudResponsable::TIPO_REFERENCIA);
+        $this->saveResponsable($request->ResponsableEstab, SolicitudResponsable::TIPO_ESTABL);
+        $this->saveResponsable($request->ResponsableAcompania, SolicitudResponsable::TIPO_ACOMPANIA);
         $this->saveTransportes($request->Transportes);
 
-        $this->saveAtencionReferencia();
+        $this->saveAtencionSolicitud();
 
         return $this;
     }
 
-    public function saveAtencionReferencia()
+    public function saveAtencionSolicitud()
     {
-        $this->Atencion->DatosAdicionales->IdTipoReferenciaDestino = TipoReferencia::MINSA;
+        $this->Atencion->DatosAdicionales->IdTipoSolicitudDestino = TipoSolicitud::MINSA;
         $this->Atencion->DatosAdicionales->IdEstablecimientoDestino = $this->IdEstabDestino;
         $this->Atencion->DatosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-        $this->Atencion->DatosAdicionales->NroReferenciaDestino = $this->Numero;
+        $this->Atencion->DatosAdicionales->NroSolicitudDestino = $this->Numero;
         $this->Atencion->DatosAdicionales->save();
         // dd('AtencionDatosAdicionales', $this->Atencion->DatosAdicionales->toArray());
     }
 
-    public function deleteAtencionReferencia()
+    public function deleteAtencionSolicitud()
     {
-        if($this->Atencion->DatosAdicionales->IdTipoReferenciaDestino == TipoReferencia::MINSA) {
-            $this->Atencion->DatosAdicionales->IdTipoReferenciaDestino = null;
+        if($this->Atencion->DatosAdicionales->IdTipoSolicitudDestino == TipoSolicitud::MINSA) {
+            $this->Atencion->DatosAdicionales->IdTipoSolicitudDestino = null;
             $this->Atencion->DatosAdicionales->IdEstablecimientoDestino = null;
-            $this->Atencion->DatosAdicionales->NroReferenciaDestino = null;
+            $this->Atencion->DatosAdicionales->NroSolicitudDestino = null;
             $this->Atencion->DatosAdicionales->save();
         }
     }
@@ -479,7 +484,7 @@ class Referencia extends ModelBase {
 
     public function saveTratamientos($data)
     {
-        $diagnosticos = $this->ReferenciaDiagnosticos;
+        $diagnosticos = $this->SolicitudDiagnosticos;
 
         $data = collect($data)->mapWithKeys(function ($row, $key) use($diagnosticos) {
             $dx = $diagnosticos->where('Codigo', $row['CodigoDx'])->first();
@@ -515,8 +520,8 @@ class Referencia extends ModelBase {
     public function saveResponsable($data, $tipo)
     {
         if($data['NroDocumento']) {
-            $x = ReferenciaResponsable::updateOrCreate([
-                'IdReferencia' => $this->IdReferencia,
+            $x = SolicitudResponsable::updateOrCreate([
+                'IdSolicitud' => $this->IdSolicitud,
                 'Tipo' => $tipo,
             ], [
                 'Tipo' => $tipo,
@@ -533,8 +538,8 @@ class Referencia extends ModelBase {
             ]);
 
         }else {
-            ReferenciaResponsable::where([
-                'IdReferencia' => $this->IdReferencia,
+            SolicitudResponsable::where([
+                'IdSolicitud' => $this->IdSolicitud,
                 'Tipo' => $tipo,
             ])->delete();
         }

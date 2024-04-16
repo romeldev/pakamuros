@@ -6,7 +6,7 @@ use App\Models\ModelBase;
 
 class EstadoReferencia extends ModelBase {
 
-    protected $table = 'RefEstadosReferencia';
+    protected $table = 'RefEstadosSolicitud';
 
     protected $primaryKey = 'IdEstado';
 
@@ -15,6 +15,13 @@ class EstadoReferencia extends ModelBase {
     protected $fillable = [
         'Descripcion',
         'Color',
+        'Ref',
+        'Con',
+    ];
+
+    protected $casts = [
+        'Ref' => 'boolean',
+        'Con' => 'boolean',
     ];
 
     const BAJA = 0;

@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Modules\Refcon\Database\Seeders\EstadoReferenciaColorTableSeeder;
 
-class UpdateRefEstadosReferenciaTable extends Migration
+class CreateRefEstadosSolicitudTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,6 +14,14 @@ class UpdateRefEstadosReferenciaTable extends Migration
      */
     public function up()
     {
+        Schema::create('RefEstadosSolicitud', function (Blueprint $table) {
+            $table->id('IdEstado');
+            $table->string('Descripcion');
+            $table->string('Color')->nullable();
+            $table->boolean('Ref')->default(true);
+            $table->boolean('Con')->default(true);
+            
+        });
         ( new EstadoReferenciaColorTableSeeder() )->run();
     }
 
@@ -24,6 +32,6 @@ class UpdateRefEstadosReferenciaTable extends Migration
      */
     public function down()
     {
-        
+        Schema::dropIfExists('RefEstadosSolicitud');
     }
 }

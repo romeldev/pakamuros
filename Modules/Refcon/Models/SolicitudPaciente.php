@@ -5,16 +5,16 @@ namespace Modules\Refcon\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\Distrito;
 
-class ReferenciaPaciente extends ModelBase {
+class SolicitudPaciente extends ModelBase {
 
-    protected $table = 'RefReferenciasPacientes';
+    protected $table = 'RefSolicitudesPacientes';
 
-    protected $primaryKey = 'IdReferenciaPaciente';
+    protected $primaryKey = 'IdSolicitudPaciente';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdReferencia',
+        'IdSolicitud',
         'IdPaciente',
         'IdTipoDocumento',
         'NroDocumento',
@@ -28,25 +28,17 @@ class ReferenciaPaciente extends ModelBase {
         'IdDistritoActual',
         'IdDistritoReniec',
         'Celular',
-        'IdSiaSis',
-        'IdFinanciador',
-        'IdTipoSeguro',
-        'NroSeguro',
-        'FechaVencimiento',
+        
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
         'IdPaciente' => 'integer',
         'IdTipoDocumento' => 'integer',
         'IdTipoSexo' => 'integer',
         'FechaNacimiento' => 'datetime',
         'IdDistritoActual' => 'integer',
         'IdDistritoReniec' => 'integer',
-        'IdSiaSis' => 'integer',
-        'IdFinanciador' => 'integer',
-        'IdTipoSeguro' => 'integer',
-        'FechaVencimiento' => 'datetime',
     ];
 
     public function distritoActual()

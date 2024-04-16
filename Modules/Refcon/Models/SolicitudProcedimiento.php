@@ -4,22 +4,22 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class ReferenciaProcedimiento extends ModelBase {
+class SolicitudProcedimiento extends ModelBase {
 
-    protected $table = 'RefReferenciasProcedimientos';
+    protected $table = 'RefSolicitudesProcedimientos';
 
-    protected $primaryKey = 'IdReferenciaProcedimiento';
+    protected $primaryKey = 'IdSolicitudProcedimiento';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdReferencia',
+        'IdSolicitud',
         'Codigo',
         'Grupo',
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
     ];
 
     public function servicio()

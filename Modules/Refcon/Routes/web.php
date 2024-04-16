@@ -26,4 +26,8 @@ Route::prefix('refcon')->group(function() {
     Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
 
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
+
+
+    Route::apiResource('/contrareferencias', 'ContrareferenciaController');
+
 });

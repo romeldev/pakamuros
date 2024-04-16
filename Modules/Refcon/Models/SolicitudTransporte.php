@@ -4,21 +4,21 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class ReferenciaTransporte extends ModelBase {
+class SolicitudTransporte extends ModelBase {
 
-    protected $table = 'RefReferenciasTransportes';
+    protected $table = 'RefSolicitudesTransportes';
 
-    protected $primaryKey = 'IdReferenciaTransporte';
+    protected $primaryKey = 'IdSolicitudTransporte';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdReferencia',
+        'IdSolicitud',
         'IdTipoTransporte',
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
         'IdTipoTransporte' => 'integer',
     ];
 }

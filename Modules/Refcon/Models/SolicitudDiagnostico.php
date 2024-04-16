@@ -4,23 +4,23 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class ReferenciaDiagnostico extends ModelBase {
+class SolicitudDiagnostico extends ModelBase {
 
-    protected $table = 'RefReferenciasDiagnosticos';
+    protected $table = 'RefSolicitudesDiagnosticos';
 
-    protected $primaryKey = 'IdReferenciaDiagnostico';
+    protected $primaryKey = 'IdSolicitudDiagnostico';
 
     public $timestamps = false;
 
     protected $fillable = [
-        'IdReferencia',
+        'IdSolicitud',
         'Codigo',
         'IdTipoDx',
         'NumeroDx',
     ];
 
     protected $casts = [
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
         'IdTipoDx' => 'integer',
         'NumeroDx' => 'integer',
     ];

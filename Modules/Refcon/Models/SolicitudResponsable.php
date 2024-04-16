@@ -4,11 +4,11 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class ReferenciaResponsable extends ModelBase {
+class SolicitudResponsable extends ModelBase {
 
-    protected $table = 'RefReferenciasResponsables';
+    protected $table = 'RefSolicitudesResponsables';
 
-    protected $primaryKey = 'IdReferenciaResponsable';
+    protected $primaryKey = 'IdSolicitudResponsable';
 
     public $timestamps = false;
 
@@ -18,7 +18,7 @@ class ReferenciaResponsable extends ModelBase {
 
     protected $fillable = [
         'Tipo',
-        'IdReferencia',
+        'IdSolicitud',
         'IdEmpleado',
         'IdTipoDocumento',
         'NroDocumento',
@@ -33,7 +33,7 @@ class ReferenciaResponsable extends ModelBase {
 
     protected $casts = [
         'Tipo' => 'integer',
-        'IdReferencia' => 'integer',
+        'IdSolicitud' => 'integer',
         'IdEmpleado' => 'integer',
         'IdTipoDocumento' => 'integer',
         'IdProfesion' => 'integer',

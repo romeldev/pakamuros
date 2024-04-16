@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class CreateRefReferenciasTransportesTable extends Migration
+class CreateRefSolicitudesTransportesTable extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class CreateRefReferenciasTransportesTable extends Migration
      */
     public function up()
     {
-        Schema::create('RefReferenciasTransportes', function (Blueprint $table) {
-            $table->id('IdReferenciaTransporte');
-            $table->foreignId('IdReferencia')->constrained('RefReferencias', 'IdReferencia')->onDelete('cascade');
+        Schema::create('RefSolicitudesTransportes', function (Blueprint $table) {
+            $table->id('IdSolicitudTransporte');
+            $table->foreignId('IdSolicitud')->constrained('RefSolicitudes', 'IdSolicitud')->onDelete('cascade');
             $table->foreignId('IdTipoTransporte')->constrained('RefTiposTransporte', 'IdTipoTransporte');
         });
     }
@@ -27,6 +27,6 @@ class CreateRefReferenciasTransportesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('RefReferenciasTransportes');
+        Schema::dropIfExists('RefSolicitudesTransportes');
     }
 }
