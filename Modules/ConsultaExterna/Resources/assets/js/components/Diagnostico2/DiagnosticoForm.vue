@@ -42,6 +42,7 @@
                     <!-- campo lab -->
                     <v-col cols="12">
                         <v-autocomplete dense outlined clearable
+                            :loading="loadingMeta"
                             :items="meta.hisLab"
                             label="Lab 1"
                             v-model="form.IdHisLab"
@@ -288,12 +289,10 @@ export default {
                 const params = {service: "getMetaLabList"};
                 const { data } = await this.form.get("/externa/common", { params });
                 this.meta = data;
-                //console.log('labs::'+JSON.stringify(this.meta));
-                //this.loadedMeta = true;
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {
-                //this.loadingMeta = false;
+                this.loadingMeta = false;
             }
         },
     }

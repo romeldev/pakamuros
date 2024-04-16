@@ -45,7 +45,6 @@ export default {
         odontoEvaluacion: {},
         odontoEvaluacionLoaded: false,
 
-
         canNavCe: true,
     },
 
@@ -345,5 +344,6 @@ export default {
                 return dispatch('fetchHistorial')
             }
         },
+
     },
 }

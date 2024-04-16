@@ -189,7 +189,7 @@
                                 {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
-                              <td class="text-truncate"> {{ $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
+                              <td class="text-truncate"> {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') : ''}}</td>
                               <td class="text-truncate">{{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
                               <td class="text-truncate">{{ item.servicio.Nombre }}</td>
@@ -417,14 +417,16 @@
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
       async open({ action = "create", item = null}) {
+        console.log('item::'+JSON.stringify(item));
         this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
-        this.items = [];
+        //this.items = [];
         this.form.clear();
         this.form.reset();
         this.dialog = true;
         this.action = action;
         this.tab = 0;
         this.origen = null;
+
         if(!this.loadedMeta) await this.getMeta()
         this.empleadosRecepcion         = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
         this.empleadosTransporte        = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
@@ -647,7 +649,7 @@
           this.meta = data;
           this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
           this.loadedMeta = true;
-          
+          console.log('metaaa::'+JSON.stringify(this.meta));
         } catch (error) {
           this.$toast("error", error.message);
         } finally {

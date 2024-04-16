@@ -61049,8 +61049,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              console.log('item::' + JSON.stringify(item));
               _this.filtroFecha = _this.noGenerico[_this.form.IdMotivo] ? true : false; // para ocultar ciertos formularios
-              _this.items = [];
+              //this.items = [];
               _this.form.clear();
               _this.form.reset();
               _this.dialog = true;
@@ -61358,21 +61359,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this5.meta = data;
               _this5.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
               _this5.loadedMeta = true;
-              _context3.next = 14;
+              console.log('metaaa::' + JSON.stringify(_this5.meta));
+              _context3.next = 15;
               break;
-            case 11:
-              _context3.prev = 11;
+            case 12:
+              _context3.prev = 12;
               _context3.t0 = _context3["catch"](0);
               _this5.$toast("error", _context3.t0.message);
-            case 14:
-              _context3.prev = 14;
+            case 15:
+              _context3.prev = 15;
               _this5.loadingMeta = false;
-              return _context3.finish(14);
-            case 17:
+              return _context3.finish(15);
+            case 18:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 11, 14, 17]]);
+        }, _callee3, null, [[0, 12, 15, 18]]);
       }))();
     },
     getDataCitasAsignadas: function getDataCitasAsignadas() {
@@ -84702,8 +84704,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               _yield$_this4$form$ge = _context2.sent;
               data = _yield$_this4$form$ge.data;
               _this4.meta = data;
-              //console.log('labs::'+JSON.stringify(this.meta));
-              //this.loadedMeta = true;
               _context2.next = 13;
               break;
             case 10:
@@ -84712,12 +84712,13 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               _this4.$toast("error", _context2.t0.message);
             case 13:
               _context2.prev = 13;
+              _this4.loadingMeta = false;
               return _context2.finish(13);
-            case 15:
+            case 16:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 10, 13, 15]]);
+        }, _callee2, null, [[0, 10, 13, 16]]);
       }))();
     }
   }
@@ -168888,7 +168889,7 @@ var render = function render() {
           staticClass: "text-truncate"
         }, [_vm._v("\n                            " + _vm._s(item.pacienteNombre) + "\n                          ")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.forma_pago ? item.forma_pago.Descripcion : ""))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v(" " + _vm._s(_vm.$moment(item.fecha_solicitud, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")))]), _vm._v(" "), _c("td", {
+        }, [_vm._v(" " + _vm._s(item.fecha_solicitud ? _vm.$moment(item.fecha_solicitud, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") : ""))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
         }, [_vm._v(_vm._s(_vm.$moment(item.fecha_cita, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate",
@@ -168910,7 +168911,7 @@ var render = function render() {
           }
         })], 1)])];
       }
-    }], null, false, 3761038464)
+    }], null, false, 857592222)
   }) : _vm._e(), _vm._v(" "), _vm.action != "create" ? _c("v-data-table", {
     staticClass: "mt-4",
     attrs: {
@@ -198095,6 +198096,7 @@ var render = function render() {
       dense: "",
       outlined: "",
       clearable: "",
+      loading: _vm.loadingMeta,
       items: _vm.meta.hisLab,
       label: "Lab 1",
       "hide-details": "auto",
