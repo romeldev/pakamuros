@@ -1,6 +1,7 @@
 <template>
     <table width="100%">
         <tr>
+            <th class="border-bottom">N°</th>
             <th class="border-bottom">HI</th>
             <th class="border-bottom">HF</th>
             <th class="border-bottom">PACIENTE</th>
@@ -11,7 +12,8 @@
             <th class="border-bottom">USUARIO</th>
             <th class="border-bottom text-center" title="Hoja de filiación">FIL</th>
         </tr>
-        <tr v-for="cita in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
+        <tr v-for="(cita, index) in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
+            <td class="border-bottom">{{ index + 1 }}</td>
             <td class="border-bottom">{{ cita.HoraInicio }}</td>
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
@@ -47,6 +49,20 @@ export default {
 }
 </script>
 <style>
+
+th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #d1d1d1;
+}
 
 tr .matched {
     background-color: #90CAF9!important;
