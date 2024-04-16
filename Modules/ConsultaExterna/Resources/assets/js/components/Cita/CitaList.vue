@@ -48,7 +48,7 @@ export default {
 
 }
 </script>
-<style>
+<style scoped>
 
 th {
     background-color: #f2f2f2;
