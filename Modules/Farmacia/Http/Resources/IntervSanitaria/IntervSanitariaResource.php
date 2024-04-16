@@ -14,6 +14,7 @@ class IntervSanitariaResource extends JsonResource
      */
     public function toArray($request)
     {
+        dd($this->MovNumero, $this->MovTipo);
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
