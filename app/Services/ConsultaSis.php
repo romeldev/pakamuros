@@ -114,19 +114,18 @@ class ConsultaSis {
                     </ConsultarAfiliadoFuaE>
                 </soap:Body>
         </soap:Envelope>';
+
+        $headers = [
+            'content-type' => 'text/xml; charset=utf-8',
+            "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+        ];
         
         try {
-            $response = Http::withHeaders([
-                    'content-type' => 'text/xml; charset=utf-8',
-                    "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
-                ])
-                ->withBody($body, 'text/xml; charset=utf-8')
-                ->post($this->url);
-
-            $httpCode = $response->status();
+            $response = $this->fetch($this->url, $body, $headers);
+            $httpCode = $response['status'];
 
             if($httpCode===200){
-                $xml = $response->body();
+                $xml = $response['data'];
                 $xml = str_replace('soap:', '', $xml);
                 $xml = simplexml_load_string($xml);
     
@@ -183,19 +182,17 @@ class ConsultaSis {
             </soap:Body>
         </soap:Envelope>';
 
+        $headers = [
+            'content-type' => 'text/xml; charset=utf-8',
+            "SOAPAction" => "http://sis.gob.pe/GetSession",
+        ];
+
         try {
-            $response = Http::withHeaders([
-                    'content-type' => 'text/xml; charset=utf-8',
-                    "SOAPAction" => "http://sis.gob.pe/GetSession",
-                ])
-                ->withBody($body, 'text/xml; charset=utf-8')
-                ->post($this->url);
-
-
-            $httpCode = $response->status();
+            $response = $this->fetch($this->url, $body, $headers);
+            $httpCode = $response['status'];
 
 			if($httpCode==200){
-				$body = $response->body();
+				$body = $response['data'];
 				$xml = str_replace('soap:', '', $body);
             	$xml = simplexml_load_string($xml);
 
@@ -218,5 +215,33 @@ class ConsultaSis {
         }
 
         return $res;
+    }
+
+    public function fetch($url, $content, $headers)
+    {
+        if(config('app.consulta_sis_with_bridge')==false) {
+            $response = Http::withHeaders($headers)
+            ->withBody($content, 'text/xml; charset=utf-8')
+            ->post($url);
+
+            return [
+                'status' => $response->status(),
+                'data' => $response->body(),
+            ];
+        }else {
+            $response = Http::withHeaders([
+                'User-Agent' => getUserAgent(),
+            ])->post(config('sis.bridge'), [
+                'url' => $url,
+                'method' => 'POST',
+                'body' => $content,
+                'headers' => $headers
+            ]);
+
+            return [
+                'status' => $response->status(),
+                'data' => $response->json(),
+            ];
+        }
     }
 }
