@@ -8,14 +8,15 @@
                         :loading="form.busy"></v-text-field>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense :items="especialidades" label="Servicio" v-model="form.IdEspecialidad"
-                        hide-details="auto" clearable :error="form.errors.has('IdEspecialidad')"
-                        @change="changeEspecialidad()" :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
+                    <v-autocomplete outlined dense :items="especialidades" label="Servicio"
+                        v-model="form.IdEspecialidad" hide-details="auto" clearable
+                        :error="form.errors.has('IdEspecialidad')" @change="changeEspecialidad()"
+                        :error-message="form.errors.get('IdEspecialidad')"></v-autocomplete>
                 </v-col>
                 <v-col cols="12">
-                    <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico" item-text="ApellidosNombres"
-                        label="Medico" v-model="form.IdMedico" hide-details="auto" clearable
-                        :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
+                    <v-autocomplete outlined dense :items="medicosComp" item-value="IdMedico"
+                        item-text="ApellidosNombres" label="Medico" v-model="form.IdMedico" hide-details="auto"
+                        clearable :error="form.errors.has('IdMedico')" :error-message="form.errors.get('IdMedico')"
                         @change="changeMedico()">
                     </v-autocomplete>
                 </v-col>
@@ -27,8 +28,9 @@
                 </v-col>
                 <v-col cols="12">
                     <v-autocomplete outlined dense :items="programacionesFiltradas" item-value="IdProgramacion"
-                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable @change="changeProgramacion()"
-                        :error="form.errors.has('IdProgramacion')" :error-message="form.errors.get('IdProgramacion')">
+                        label="Programaciones" v-model="form.IdProgramacion" hide-details="auto" clearable
+                        @change="changeProgramacion()" :error="form.errors.has('IdProgramacion')"
+                        :error-message="form.errors.get('IdProgramacion')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12">
@@ -51,9 +53,9 @@
                                     <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
                                     <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
                                     <span>Medico: </span>{{ medicos.find(x => x.IdMedico ==
-                                        programacion.IdMedico)?.ApellidosNombres }} <br>
+                        programacion.IdMedico)?.ApellidosNombres }} <br>
                                     <span>Consultorio: </span>{{ servicios.find(x => x.IdServicio ==
-                                        programacion.IdServicio)?.Nombre }}
+                        programacion.IdServicio)?.Nombre }}
                                 </template>
                             </v-col>
                         </v-row>
@@ -62,7 +64,8 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="3">
-            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas" @updateCupo="updateCupo" />
+            <CitaCupos ref="CitaCupos" :programacion="programacion" v-model="citas" @submited="submitedCitas"
+                @updateCupo="updateCupo" />
         </v-col>
         <v-col cols="12" sm="6">
             <CitaCalendario ref="CitaCalendario" :periodo="form.Periodo" :programacion="programacion"
@@ -71,7 +74,9 @@
             <ProgramacionInf v-model="form.IdCuenta" @keydown:enter="getCitaByCuenta()" :loading="form.busy"
                 :citas="programacion?.CitasCount" :disponible="programacion?.CuposFreeCount"
                 :errorMessages="form.errors.get('IdCuenta')" />
-            <CitaList :citas="citas" :Cuenta="form.IdCuenta" />
+            <div class="custom-scroll">
+                <CitaList :citas="citas" :Cuenta="form.IdCuenta" />
+            </div>
         </v-col>
     </v-row>
 </template>
@@ -360,19 +365,19 @@ export default {
             await this.refreshProgramacion()
             this.$refs.CitaCupos.getCitas(this.form.IdProgramacion)
         },
-        async updateCupo(cita,accion) {
+        async updateCupo(cita, accion) {
             if (cita['EsCitaAdicional']) { // si es cita adicional vuelvo a recargar todo
                 await this.submitedCitas()
                 return false
             }
             const indice = this.programaciones.findIndex(prog => prog.IdProgramacion == cita.IdProgramacion)
-            if (indice>=0) {
-                if(accion == 'create'){
-                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) - 1  
-                    this.programaciones[indice].CitasCount      = parseInt(this.programaciones[indice].CitasCount) + 1
-                }else if(accion == 'delete'){
-                    this.programaciones[indice].CuposFreeCount  = parseInt(this.programaciones[indice].CuposFreeCount) + 1
-                    this.programaciones[indice].CitasCount      = parseInt(this.programaciones[indice].CitasCount) - 1
+            if (indice >= 0) {
+                if (accion == 'create') {
+                    this.programaciones[indice].CuposFreeCount = parseInt(this.programaciones[indice].CuposFreeCount) - 1
+                    this.programaciones[indice].CitasCount = parseInt(this.programaciones[indice].CitasCount) + 1
+                } else if (accion == 'delete') {
+                    this.programaciones[indice].CuposFreeCount = parseInt(this.programaciones[indice].CuposFreeCount) + 1
+                    this.programaciones[indice].CitasCount = parseInt(this.programaciones[indice].CitasCount) - 1
                 }
             }
         },
@@ -397,5 +402,10 @@ export default {
     }
 }
 </script>
+<style scoped>
 
-<style></style>
+.custom-scroll {
+    height: calc(50vh - 96px);
+    overflow-y: auto;
+}
+</style>
