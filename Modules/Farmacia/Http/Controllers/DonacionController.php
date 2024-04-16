@@ -106,6 +106,7 @@ class DonacionController extends Controller
     {
         $query = NotaSalida::query()
             ->where('idTipoConcepto', 27)
+            ->whereHas('donacion')
             ->with([
                 'estado',
                 'tipoConcepto',

@@ -14,7 +14,6 @@ class IntervSanitariaResource extends JsonResource
      */
     public function toArray($request)
     {
-        dd($this->MovNumero, $this->MovTipo);
         return [
             'MovNumero'             => $this->MovNumero,
             'MovTipo'               => $this->MovTipo,
@@ -28,7 +27,7 @@ class IntervSanitariaResource extends JsonResource
             'AlmacenOrigen'         => $this->origen->descripcion,
             'AlmacenDestino'        => $this->destino->descripcion,
             'TipoDocAbreviatura'    => $this->tipoDocumento->Abreviatura,
-            'Paciente'              => $this->programa->paciente->ApellidosNombres,
+            'Paciente'              => $this->programa->paciente->ApellidosNombres ?? null,
         ];
     }
 }
