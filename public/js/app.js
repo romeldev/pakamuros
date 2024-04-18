@@ -89738,7 +89738,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         BuscarTexto: null,
         DesdeFecha: this.$moment().startOf("month").format("YYYY-MM-DD"),
         HastaFecha: this.$moment().format("YYYY-MM-DD"),
-        SoloConOrdenes: '1'
+        SoloConOrdenes: '1',
+        OrdenarPor: 'IdCuentaAtencion'
       }),
       headers: [{
         text: "N° Cuenta",
@@ -89793,6 +89794,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: 'ApellidosNombres'
       }],
       items: [],
+      ordenOpt: [{
+        text: 'N° Cuenta',
+        value: 'IdCuentaAtencion'
+      }, {
+        text: 'FechaConsulta',
+        value: 'FechaIngreso'
+      }],
       itemsPerPage: 25,
       pageCount: 0,
       page: 1
@@ -153010,71 +153018,38 @@ function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == 
       }
     },
     disabledMin: function disabledMin() {
-      if (this.editedItem.TieneValorReferencial && this.editedItem.TipoValorReferencial != "menorQue") {
-        return false;
-      } else {
-        this.editedItem.MinimoValorReferencial = null;
-        return true;
-      }
+      if (this.editedItem.TieneValorReferencial && this.editedItem.TipoValorReferencial != "menorQue") return false;
+      this.editedItem.MinimoValorReferencial = null;
+      return true;
     },
     disabledMinDet: function disabledMinDet() {
-      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "menorQue") {
-        return false;
-      } else {
-        this.minValRefDet = null;
-        return true;
-      }
+      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "menorQue") return false;
+      this.minValRefDet = null;
+      return true;
     },
     disabledMax: function disabledMax() {
-      if (this.editedItem.TieneValorReferencial && this.editedItem.TipoValorReferencial != "mayorQue") {
-        return false;
-      } else {
-        this.editedItem.MaximoValorReferencial = null;
-        return true;
-      }
+      if (this.editedItem.TieneValorReferencial && this.editedItem.TipoValorReferencial != "mayorQue") return false;
+      this.editedItem.MaximoValorReferencial = null;
+      return true;
     },
     disabledMaxDet: function disabledMaxDet() {
-      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "mayorQue") {
-        return false;
-      } else {
-        this.maxValRefDet = null;
-        return true;
-      }
+      if (this.editedItem.tiene_val_ref_det && this.tipValRefDet != "mayorQue") return false;
+      this.maxValRefDet = null;
+      return true;
     },
     checkAddRef: function checkAddRef() {
-      if (this.editedItem.tiene_val_ref_det) {
-        if (this.tipRefSelected) {
-          switch (this.tipValRefDet) {
-            case "rango":
-              if (this.minValRefDet < this.maxValRefDet) {
-                return true;
-              } else {
-                return false;
-              }
-              break;
-            case "menorQue":
-              if (this.maxValRefDet > 0) {
-                return true;
-              } else {
-                return false;
-              }
-              break;
-            case "mayorQue":
-              if (this.minValRefDet) {
-                return true;
-              } else {
-                return false;
-              }
-              break;
-            default:
-              return false;
-              break;
-          }
-        } else {
+      if (!this.editedItem.tiene_val_ref_det || !this.tipRefSelected) return false;
+      var min = parseFloat(this.minValRefDet);
+      var max = parseFloat(this.maxValRefDet);
+      switch (this.tipValRefDet) {
+        case "rango":
+          if (min < max) return true;else return false;
+        case "menorQue":
+          if (max > 0) return true;else return false;
+        case "mayorQue":
+          if (min) return true;else return false;
+        default:
           return false;
-        }
-      } else {
-        return false;
       }
     },
     showReferencial: function showReferencial() {
@@ -196815,7 +196790,7 @@ var render = function render() {
         matched: cita.IdCuenta == _vm.Cuenta
       }
     }, [_c("td", {
-      staticClass: "border-bottom"
+      staticClass: "border-bottom border-right"
     }, [_vm._v(_vm._s(index + 1))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.HoraInicio))]), _vm._v(" "), _c("td", {
@@ -196856,7 +196831,7 @@ var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("tr", [_c("th", {
-    staticClass: "border-bottom"
+    staticClass: "border-bottom border-right"
   }, [_vm._v("N°")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
   }, [_vm._v("HI")]), _vm._v(" "), _c("th", {
@@ -203837,6 +203812,34 @@ var render = function render() {
         _vm.$set(_vm.form, "SoloConOrdenes", $$v);
       },
       expression: "form.SoloConOrdenes"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "3"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.ordenOpt,
+      label: "Ordenar por",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("OrdenarPor"),
+      "error-messages": _vm.form.errors.get("OrdenarPor")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.OrdenarPor,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "OrdenarPor", $$v);
+      },
+      expression: "form.OrdenarPor"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -281683,7 +281686,8 @@ var render = function render() {
       width: "40px",
       "error-messages": _vm.errors.MinimoValorReferencial,
       disabled: _vm.disabledMin,
-      label: "Valor minimo"
+      label: "Valor minimo",
+      type: "number"
     },
     model: {
       value: _vm.editedItem.MinimoValorReferencial,
@@ -281699,7 +281703,8 @@ var render = function render() {
       width: "40px",
       "error-messages": _vm.errors.MaximoValorReferencial,
       disabled: _vm.disabledMax,
-      label: "Valor maximo"
+      label: "Valor maximo",
+      type: "number"
     },
     model: {
       value: _vm.editedItem.MaximoValorReferencial,
@@ -281784,7 +281789,8 @@ var render = function render() {
     attrs: {
       width: "40px",
       disabled: _vm.disabledMinDet,
-      label: "Valor minimo"
+      label: "Valor minimo",
+      type: "number"
     },
     model: {
       value: _vm.minValRefDet,
@@ -281802,7 +281808,8 @@ var render = function render() {
     attrs: {
       width: "40px",
       disabled: _vm.disabledMaxDet,
-      label: "Valor maximo"
+      label: "Valor maximo",
+      type: "number"
     },
     model: {
       value: _vm.maxValRefDet,
@@ -281838,15 +281845,15 @@ var render = function render() {
       staticClass: "mr-4",
       attrs: {
         color: "error",
-        fab: "",
-        "x-small": ""
+        icon: "",
+        title: "ELIMINAR"
       },
       on: {
         click: function click($event) {
           return _vm.remRefVal(item.id);
         }
       }
-    }, [_vm._v("-")])], 1), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.formatRef(item)))])]);
+    }, [_c("v-icon", [_vm._v("mdi-delete-outline")])], 1)], 1), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.formatRef(item)))])]);
   }), 0) : _vm._e()])], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "3"

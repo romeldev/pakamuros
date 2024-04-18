@@ -1010,12 +1010,13 @@ var render = function render() {
             attrs: {
               link: ""
             }
-          }, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("v-icon", {
+          }, "v-list-item", attrs, false), on), [_c("v-list-item-title", [_c("VueIcon", {
             attrs: {
               light: "",
-              color: grupo.color
+              color: grupo.color,
+              icon: grupo.icon
             }
-          }, [_vm._v(_vm._s(grupo.icon))]), _vm._v("\n                                    " + _vm._s(grupo.title) + "\n                                ")], 1)], 1)];
+          }), _vm._v("\n                                    " + _vm._s(grupo.title) + "\n                                ")], 1)], 1)];
         }
       }], null, true)
     }, [_vm._v(" "), _c("v-list", {
@@ -1037,7 +1038,12 @@ var render = function render() {
             _vm.showReports = false;
           }
         }
-      }, [_c("v-list-item-action", [_c("v-icon", [_vm._v(_vm._s(item.icon))])], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
+      }, [_c("v-list-item-action", [_c("VueIcon", {
+        attrs: {
+          light: "",
+          icon: item.icon
+        }
+      })], 1), _vm._v(" "), _c("v-list-item-content", [_c("v-list-item-title", [_c("div", {
         staticClass: "text-wrap",
         staticStyle: {
           width: "6rem"
@@ -3300,6 +3306,14 @@ __webpack_require__.r(__webpack_exports__);
     title: "Saldos por almacén",
     to: {
       name: "farmacia.reporte.saldo_almacen"
+    },
+    clave: "id_saldos",
+    color: ""
+  }, {
+    icon: "img-gestion-stock",
+    title: "Gestion de Stocks",
+    to: {
+      name: "farmacia.reporte.gestion_stock"
     },
     clave: "id_saldos",
     color: ""
