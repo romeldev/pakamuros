@@ -117,6 +117,10 @@ class AdmisionRequest extends FormRequest
                 // validar el numero maximo de citas del paciente en el mes segun financiamiento
                 // if( !$this->validarMaxCitasEnMes($validator) ) return;
 
+                // validar que citas del paciente del mismo dia no se crucen
+                if( !$this->validarCitaPacienteDiaHora($validator) ) return;
+
+
                 // validar que el paciente no tenga mas de una cita en el dia para el mismo servicio
                 if( !$this->validarCitaUnicaEnElDia($validator) ) return;
 
@@ -191,6 +195,33 @@ class AdmisionRequest extends FormRequest
                 return false;
             }
         }
+        return true;
+    }
+
+    public function validarCitaPacienteDiaHora($validator)
+    {
+        $fechaIngreso = Carbon::parse($this->FechaIngreso);
+        $citas = Cita::whereDate('Fecha', $fechaIngreso->format('Y-m-d'))
+            ->where('IdPaciente', $this->Paciente['IdPaciente'])
+            ->when($this->admision && $this->admision->Cita->IdCita, function($query, $value) {
+                return $query->where('IdCita', '<>', $value);
+            })
+            ->get();
+
+        $fechaInicio = Carbon::parse($this->FechaIngreso.' '.$this->HoraInicio);
+        $fechaFin = Carbon::parse($this->FechaIngreso.' '.$this->HoraFin);
+
+        $citasCruce = $citas->filter(function($cita) use ($fechaInicio, $fechaFin) {
+            $fechaInicioCita = $cita->FechaInicio;
+            $fechaFinCita = $cita->FechaFin;
+            return $fechaInicio->between($fechaInicioCita, $fechaFinCita->addMinutes(-1)) || $fechaFin->between($fechaInicioCita->addMinutes(1), $fechaFinCita);
+        });
+        if($citasCruce->count()>0) {
+            $message = "Ya tiene cita que se cruza con este horario";
+            $validator->errors()->add('FechaIngreso', $message);
+            return false;
+        }
+            
         return true;
     }
 
