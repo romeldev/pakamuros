@@ -67,7 +67,7 @@ router.beforeEach(async (to, from, next) => {
         let guardRep = reportModulos.find((m) => to.name.likeCondition(m.to.name));
         let guardType = (guardMod) ? 'CAN' : (guardRep) ? 'REPORT' : null;
         let guard = guardMod || guardRep;
-        if (!guard || !PERMISSIONS[guardType](guard.clave, 'C')) {
+        if (!guard || (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C'))) {
             next({ name: 'unauthorized' });
         }
         let event = events.find((e) => to.name.likeCondition(e.condition));
