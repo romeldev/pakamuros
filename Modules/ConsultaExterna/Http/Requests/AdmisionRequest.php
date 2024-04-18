@@ -120,7 +120,10 @@ class AdmisionRequest extends FormRequest
                 // validar que citas del paciente del mismo dia no se crucen
                 if( !$this->validarCitaPacienteDiaHora($validator) ) return;
 
+<<<<<<< HEAD
 
+=======
+>>>>>>> dca100e174e45413ebf6d730ab3daf3380509258
                 // validar que el paciente no tenga mas de una cita en el dia para el mismo servicio
                 if( !$this->validarCitaUnicaEnElDia($validator) ) return;
 

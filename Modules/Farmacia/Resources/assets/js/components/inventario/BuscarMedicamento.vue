@@ -61,11 +61,15 @@ export default {
 
             headers: [
                 { text: '', value: 'select', width: 40 },
-                { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
-                { text: 'Descripcion', value: 'Descripcion' },
-                { text: 'TipoSalida', value: 'TipoSalida' },
+             //   { text: 'Codigo', value: 'Codigo', width: 100, align: 'center' },
+                { text: 'Codigo', value: 'codigo' },
+                { text: 'Nombre', value: 'nombreProducto' },
+                { text: 'Tipo Salida', value: 'tipoSalida' },
+               // { text: 'Cantidad', value: 'Cantidad' },
+               // { text: 'Precio', value: 'Precio' },
+                //{ text: 'Total', value: 'Total' },
               //  { text: 'Precio', value: 'PrecioUnitario' },
-                { text: 'Precio', value: 'PrecioDistribucion' },
+              //  { text: 'Precio', value: 'PrecioDistribucion' },
             ],
 
             filtro: new Form({
@@ -87,6 +91,7 @@ export default {
     methods: {
 
         async selectItem(item) {
+            console.log('item--->',item)
             this.$emit('click:select', { item })
         },
 
@@ -104,6 +109,30 @@ export default {
             this.loadingCiex = []
         },
 
+        // async getData(resetPage = true) {
+        //     if (resetPage) this.page = 1
+        //     try {
+        //         this.loading = true
+        //         this.items = []
+        //         const params = {
+        //             ...this.filtro.data(),
+        //           //  tipoPrecioNiNs: this.tipoPrecioNiNs,
+        //             itemsPerPage: this.itemsPerPage,
+        //             page: this.page,
+        //             service: 'medicamentos'
+        //         }
+        //         const { data } = await axios.get(`/farmacia/common`, { params })
+        //         console.log('data--->',data)
+        //         return;
+        //         this.items = data.data
+        //         this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page;
+
+        //     } catch (error) {
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loading = false
+        //     }
+        // },
         async getData(resetPage = true) {
             if (resetPage) this.page = 1
             try {
@@ -114,7 +143,7 @@ export default {
                     tipoPrecioNiNs: this.tipoPrecioNiNs,
                     itemsPerPage: this.itemsPerPage,
                     page: this.page,
-                    service: 'medicamentosNiFarm'
+                    service: 'medicamentos'
                 }
                 const { data } = await axios.get(`/farmacia/common`, { params })
                 this.items = data.data
