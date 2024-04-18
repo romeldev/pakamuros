@@ -3367,18 +3367,18 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue":
-/*!**************************************************************************************************!*\
-  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue ***!
-  \**************************************************************************************************/
+/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue ***!
+  \*************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true&");
-/* harmony import */ var _HCMovimientoForm2_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HCMovimientoForm2.vue?vue&type=script&lang=js& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&");
+/* harmony import */ var _HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true&");
+/* harmony import */ var _HCMovimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HCMovimientoForm.vue?vue&type=script&lang=js& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&");
 /* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
@@ -3389,66 +3389,66 @@ __webpack_require__.r(__webpack_exports__);
 /* normalize component */
 
 var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _HCMovimientoForm2_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _HCMovimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  "5b9118d4",
+  "7a641f4c",
   null
   
 )
 
 /* hot reload */
 if (false) { var api; }
-component.options.__file = "Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue"
+component.options.__file = "Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue"
 /* harmony default export */ __webpack_exports__["default"] = (component.exports);
 
 /***/ }),
 
-/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************************************************!*\
-  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************************************************/
+/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm2.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
 
 /***/ }),
 
-/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&":
-/*!***********************************************************************************************************************************************************!*\
-  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& ***!
-  \***********************************************************************************************************************************************************/
+/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************!*\
+  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_style_index_0_id_5b9118d4_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_style_index_0_id_7a641f4c_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
 
 
 /***/ }),
 
-/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true&":
-/*!*********************************************************************************************************************************************!*\
-  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true& ***!
-  \*********************************************************************************************************************************************/
+/***/ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true&":
+/*!********************************************************************************************************************************************!*\
+  !*** ./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true& ***!
+  \********************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm2_vue_vue_type_template_id_5b9118d4_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HCMovimientoForm_vue_vue_type_template_id_7a641f4c_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -60995,10 +60995,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
 /*! exports provided: default */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -61805,13 +61805,13 @@ __webpack_require__.r(__webpack_exports__);
 "use strict";
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_hcmovimiento_HCMovimientoList_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../components/hcmovimiento/HCMovimientoList.vue */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoList.vue");
-/* harmony import */ var _components_hcmovimiento_HCMovimientoForm2_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/hcmovimiento/HCMovimientoForm2.vue */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue");
+/* harmony import */ var _components_hcmovimiento_HCMovimientoForm_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../components/hcmovimiento/HCMovimientoForm.vue */ "./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue");
 
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     ResourceList: _components_hcmovimiento_HCMovimientoList_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ResourceForm: _components_hcmovimiento_HCMovimientoForm2_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    ResourceForm: _components_hcmovimiento_HCMovimientoForm_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   }
 });
 
@@ -143019,7 +143019,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: String,
       "default": ''
     },
-    empleadosx: {
+    empleado: {
       type: Array,
       "default": []
     }
@@ -143032,12 +143032,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   mounted: function mounted() {
-    this.empleados = this.empleadosx;
-    this.empleadoId = this.empleadosx.length > 0 ? this.empleadosx[0].value : null;
+    this.empleados = this.empleado;
+    this.empleadoId = this.empleado.length > 0 ? this.empleado[0].value : null;
   },
   computed: {
     empledosUpdate: function empledosUpdate() {
-      return this.empleadosx;
+      return this.empleado;
     }
   },
   watch: {
@@ -168831,10 +168831,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=template&id=5b9118d4&scoped=true& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=template&id=7a641f4c&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -169332,7 +169332,7 @@ var render = function render() {
     attrs: {
       label: "Responsable de Transporte",
       opcional: "T",
-      empleadosx: _vm.empleadosTransporte
+      empleado: _vm.empleadosTransporte
     },
     on: {
       selected: _vm.selected
@@ -169346,7 +169346,7 @@ var render = function render() {
     attrs: {
       label: "Responsable de Recepción",
       opcional: "R",
-      empleadosx: _vm.empleadosRecepcion
+      empleado: _vm.empleadosRecepcion
     },
     on: {
       selected: _vm.selected
@@ -311608,10 +311608,10 @@ exports.push([module.i, "\n.rm-inputline[data-v-54da170c] ::before,[data-v-54da1
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&":
-/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& ***!
-  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -311620,7 +311620,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.row-2[data-v-5b9118d4] {\n  height: 48px;\n}\n.fila-invalida[data-v-5b9118d4] {\n  background-color: #fff5f0 !important;\n}\n.text-info[data-v-5b9118d4] {\n  color: blue;\n}\n[data-v-5b9118d4] .small-label .v-label{\n  font-size: 15px;\n}\n", ""]);
+exports.push([module.i, "\n.row-2[data-v-7a641f4c] {\n  height: 48px;\n}\n.fila-invalida[data-v-7a641f4c] {\n  background-color: #fff5f0 !important;\n}\n.text-info[data-v-7a641f4c] {\n  color: blue;\n}\n[data-v-7a641f4c] .small-label .v-label{\n  font-size: 15px;\n}\n", ""]);
 
 // exports
 
@@ -384982,15 +384982,15 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&":
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm2.vue?vue&type=style&index=0&id=5b9118d4&scoped=true&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/ArchivoClinico/Resources/assets/js/components/hcmovimiento/HCMovimientoForm.vue?vue&type=style&index=0&id=7a641f4c&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 

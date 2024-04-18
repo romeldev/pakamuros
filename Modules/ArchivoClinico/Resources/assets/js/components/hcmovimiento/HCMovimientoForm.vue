@@ -37,7 +37,7 @@
               </div>
               <div>
                 <v-alert class="px-2 py-2 body-2">
-                    <strong>Archivador :</strong> {{ (meta.empleado.Nombres +' '+ meta.empleado.ApellidoPaterno +' '+ meta.empleado.ApellidoMaterno) | capitalize }}
+                    <strong>Archivador :</strong> {{ (meta.empleado[0]?.text) | capitalize }}
                 </v-alert>
               </div>
             </v-col>
@@ -166,16 +166,16 @@
                     <v-tab>Historias</v-tab>
                     <v-tab>Datos Complementarios</v-tab>
                 </v-tabs>
-                <v-tabs-items v-model="tab">
+                <v-tabs-items v-model="tab" v-if="items.length>0">
                     <v-tab-item>
                         <v-data-table dense :headers="headers" :items="items"  density="compact"
-                            v-if="items.length>0 && action=='create'"
+                            v-if="action=='create'"
                         >
                           <template v-slot:item="{ item }">
-                            <tr :class="validarData(item) ? ''  : 'fila-invalida'">
+                            <tr :class="mostrarMensaje(item) == '' ?? 'fila-invalida'">
                               <td>
-                                <input type="checkbox" v-if="validarData(item) ??  'disabled' " v-model="item.isSelected">
-                                <v-tooltip v-if="!validarData(item) " top >
+                                <input type="checkbox" v-if="mostrarMensaje(item) == '' ??  'disabled' " v-model="item.isSelected">
+                                <v-tooltip v-if="mostrarMensaje(item) != '' " top >
                                   <template v-slot:activator="{ on, attrs }">
                                     <v-btn icon v-bind="attrs" v-on="on" style="margin-left:-10px">
                                       <v-icon>mdi-alert </v-icon>
@@ -188,11 +188,19 @@
                               <td class="text-truncate">
                                 {{ item.pacienteNombre }}
                               </td>
-                              <td>{{ item.forma_pago ? item.forma_pago.Descripcion : ''}}</td>
-                              <td class="text-truncate"> {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') : ''}}</td>
-                              <td class="text-truncate">{{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}</td>
-                              <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">{{ item.ultimoMovimiento ? item.ultimoMovimiento.destino.Nombre : 'ARCHIVO CLINICO' }}</td>
-                              <td class="text-truncate">{{ item.servicio.Nombre }}</td>
+                              <td>{{ item.forma_pago?.Descripcion ?? ''}}</td>
+                              <td class="text-truncate"> 
+                                {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
+                              </td>
+                              <td class="text-truncate">
+                                {{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                              </td>
+                              <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
+                                {{ item.ultimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
+                              </td>
+                              <td class="text-truncate">
+                                {{ item.servicio.Nombre }}
+                              </td>
                               <td>
                                 <v-text-field clearable hide-details="auto" dense
                                   v-model="item.observacionItem"
@@ -213,7 +221,7 @@
                                 <td class="text-truncate">
                                   {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
                                 </td>
-                                <td>{{ item.atencion ? item.atencion.forma_pago.Descripcion : '' }}</td>
+                                <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                                 <td class="text-truncate">{{item.fecha_cita}}</td>
                                 <td class="text-truncate"> {{ item.fecha_solicitud }}</td>
                                 <td class="text-truncate">{{ item.origen.Nombre}}</td>
@@ -222,40 +230,31 @@
                             </tr>
                           </template>
                         </v-data-table>
+                        
                     </v-tab-item>
                     <v-tab-item>
                       <v-container class="mt-3">
                         <v-row justify="space-between" >
                           <v-col  cols="12" md="4" >
-                              <v-text-field dense placeholder="Responsable de Salida"
+                              <v-text-field dense outlined placeholder="Responsable de Salida"
                                 v-model="empleadoArchivo"
                                 readonly
                                 label="Responsable de Salida"
                               ></v-text-field>
                           </v-col>
                           <v-col  cols="12" md="4" >
-                              <v-autocomplete dense clearable type="search"
-                                placeholder="Responsable de Transporte"
-                                :items = "empleadosTransporte"
-                                v-model="form.IdEmpleadoTransporte"
-                                label="Responsable de Transporte"
-                                @keyup.enter="handleInput($event,'T')"
-                                :error="empleadoTransportemsg ? empleadoTransportemsg :  form.errors.has('empleadoTransporte')"
-                                :error-messages="empleadoTransportemsg ? empleadoTransportemsg : form.errors.get('empleadoTransporte')"
-                              ></v-autocomplete>
+                            <CBuscadorEmpleado @selected="selected" 
+                                                label="Responsable de Transporte" 
+                                                opcional="T"
+                                                :empleado="empleadosTransporte" />
                           </v-col>
                           <v-col  cols="12" md="4" >
-                              <v-autocomplete dense clearable type="search"
-                                placeholder="Responsable de Recepción"
-                                :items = "empleadosRecepcion"
-                                v-model="form.IdEmpleadoRecepcion"
-                                label="Responsable de Recepción"
-                                @keyup.enter="handleInput($event, 'R')"
-                                :error="empleadoRecepcionmsg ? empleadoRecepcionmsg :  form.errors.has('empleadoRecepcion')"
-                                :error-messages="empleadoRecepcionmsg ? empleadoRecepcionmsg : form.errors.get('empleadoRecepcion')"
-                              ></v-autocomplete>
+                            <CBuscadorEmpleado @selected="selected" 
+                                                label="Responsable de Recepción" 
+                                                opcional="R"
+                                                :empleado="empleadosRecepcion" />
                           </v-col>
-                          <v-col  cols="12" md="6" >
+                          <v-col  cols="12" md="6" class="pt-0">
                               <v-text-field
                                 v-model="form.Observacion"
                                 label="Oservación"
@@ -301,18 +300,19 @@
   </template>
   
   <script>
+  import CBuscadorEmpleado from '../../../../../../../resources/js/components/common/CBuscadorEmpleado.vue';
   import { mapActions } from "vuex";
 
   export default {
     data() {
       return {
-        ApiFilter : { // url de acuerdo al tipo de movimineto
+        ApiFilter : { // url de acuerdo al IdMotivo
           1 : '/archivoclinico/cita-asignada-list',
           2 : '/archivoclinico/cita-asignada-list',
           3 : '/archivoclinico/cita-asignada-list',
           9 : '/archivoclinico/devolucion-hc',
         },
-        noGenerico : { // tipos de motivo , para ocultar ciertos formularios
+        noGenerico : { // IdMotivos
           1 : true,
           2 : true,
           3 : true,
@@ -360,11 +360,10 @@
           IdEmpleadoArchivo: null,
           IdEmpleadoTransporte: null,
           IdEmpleadoRecepcion: null,
-
           IdMotivo: 1,
           hc: null,
           operadorFiltro: '=',
-          servicio_origen: null,
+          //servicio_origen: null,
           servicio_destino: null,
           fecha:  Moment().format("YYYY-MM-DD"),
           fecha_hasta:  Moment().format("YYYY-MM-DD"),
@@ -376,14 +375,7 @@
         meta: {
             motivoMovimiento: [],
             servicios: [],
-            empleado: {
-              EmpleadoId : null,
-              ApellidoPaterno: null,
-              ApellidoMaterno: null,
-              Nombres: null,
-              EmpleadoNombres: null,
-              Usuario: null
-            },
+            empleado: [],
         },
         loadingMeta: false,
         loadedMeta: false,
@@ -403,6 +395,7 @@
         selectedItems: [],
       };
     },
+
     computed: {
       readonly(){
         if (this.action == "create") {
@@ -412,12 +405,19 @@
         }
       },
     },
+
     methods: {
+
       ...mapActions({
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
+
+      selected(empleadoId, opcional){
+        opcional == 'T' ? this.form.IdEmpleadoTransporte = empleadoId : this.form.IdEmpleadoRecepcion = empleadoId;
+      },
+
       async open({ action = "create", item = null}) {
-        console.log('item::'+JSON.stringify(item));
+
         this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
         //this.items = [];
         this.form.clear();
@@ -428,43 +428,28 @@
         this.origen = null;
 
         if(!this.loadedMeta) await this.getMeta()
-        this.empleadosRecepcion         = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
-        this.empleadosTransporte        = [{value: this.meta.empleado.EmpleadoId , text: this.meta.empleado.EmpleadoNombres}];
-        this.empleadoArchivo            = this.meta.empleado.EmpleadoNombres;
-        this.form.IdEmpleadoTransporte  = this.meta.empleado.EmpleadoId;
-        this.form.IdEmpleadoRecepcion   = this.meta.empleado.EmpleadoId;
+        // cargo los datos del usuario por defecto
+        this.empleadosRecepcion         = this.meta.empleado
+        this.empleadosTransporte        = this.meta.empleado
+        this.empleadoArchivo            = this.meta.empleado[0].text
+        this.form.IdEmpleadoRecepcion   = this.meta.empleado[0].value
+        this.form.IdEmpleadoTransporte  = this.meta.empleado[0].value 
 
         if(action!='create'){
-          
+
           this.items = [item];
-          this.empleadosRecepcion       = item.empleadoRecepcion ? [{
-                                            value: item.empleadoRecepcion.IdEmpleado , 
-                                            text: item.empleadoRecepcion.ApellidoPaterno+' '+item.empleadoRecepcion.ApellidoMaterno+' '+item.empleadoRecepcion.Nombres,
-                                            ApellidoPaterno: item.empleadoRecepcion.ApellidoPaterno,
-                                            ApellidoMaterno : item.empleadoRecepcion.ApellidoMaterno,
-                                            Nombres         : item.empleadoRecepcion.Nombres,
-                                          }] : [];
-          this.empleadosTransporte      = item.empleadoTransporte ? [{
-                                            value: item.empleadoTransporte.IdEmpleado , 
-                                            text: item.empleadoTransporte.ApellidoPaterno+' '+item.empleadoTransporte.ApellidoMaterno+' '+item.empleadoTransporte.Nombres,
-                                            ApellidoPaterno : item.empleadoTransporte.ApellidoPaterno,
-                                            ApellidoMaterno : item.empleadoTransporte.ApellidoMaterno,
-                                            Nombres         : item.empleadoTransporte.Nombres,
-                                            }] : [];
-          this.form.IdEmpleadoRecepcion   = item.empleadoRecepcion ? item.empleadoRecepcion.IdEmpleado : null;
-          this.form.IdEmpleadoTransporte  = item.empleadoTransporte ? item.empleadoTransporte.IdEmpleado: null;
-          this.form.Observacion         = item.Observacion;
-          this.form.IdMovimiento        = item.IdMovimiento;
+          this.empleadosRecepcion       = item.empleadoRecepcion
+          this.empleadosTransporte      = item.empleadoTransporte
           this.empleadoArchivo          = item.empleadoArchivoNombres;
 
           try{                    
-              this.loading=true;
-              const itemTemp=  JSON.parse(JSON.stringify(item));
-              this.form.fill(itemTemp);
+            this.loading=true;
+            const itemTemp=  JSON.parse(JSON.stringify(item));
+            this.form.fill(itemTemp);
           }catch(error){
-              this.toast('error', 'No se pudo recuperar la información!!.')
+            this.toast('error', 'No se pudo recuperar la información!!.')
           }finally{
-              this.loading=false
+            this.loading=false
           }
         }
       },
@@ -482,23 +467,9 @@
         this.getMeta();
       }, 
 
-      cargarEmpleado(){
-        const empleadoTransporte  = this.empleadosTransporte.find(x => x.value==this.form.IdEmpleadoTransporte);
-        const empleadoRecepcion   = this.empleadosRecepcion.find(x => x.value==this.form.IdEmpleadoRecepcion);
-        this.form.empleadoTransporte.IdEmpleado       = empleadoTransporte.value;
-        this.form.empleadoTransporte.ApellidoPaterno  = empleadoTransporte.ApellidoPaterno;
-        this.form.empleadoTransporte.ApellidoMaterno  = empleadoTransporte.ApellidoMaterno;
-        this.form.empleadoTransporte.Nombres          = empleadoTransporte.Nombres;
-
-        this.form.empleadoRecepcion.IdEmpleado       = empleadoRecepcion.value;
-        this.form.empleadoRecepcion.ApellidoPaterno  = empleadoRecepcion.ApellidoPaterno;
-        this.form.empleadoRecepcion.ApellidoMaterno  = empleadoRecepcion.ApellidoMaterno;
-        this.form.empleadoRecepcion.Nombres          = empleadoRecepcion.Nombres;
-          
-      },
   
       async onSubmit() {
-        if (this.action != "delete") {
+        if (this.action != "delete") { // verificamos datos complementarios
           if (!this.form.IdEmpleadoTransporte || !this.form.IdEmpleadoRecepcion){
             this.$toast("info", 'Seleccionar Responsables');
             !this.form.IdEmpleadoTransporte ? (this.empleadoTransportemsg = 'Seleccionar responsable') : (this.empleadoTransportemsg = null);
@@ -538,17 +509,14 @@
               });
             }
           } else if (this.action == "edit") {
-            // cargarmos los resp de transporte y recepcion
-            this.cargarEmpleado();
             const {data} = await this.form.submit('PUT', `${this.apiResource}/${this.form.IdMovimiento}`)
-            if (data.message) {
-              this.$toast("success", "Movimiento actualizado!");
-              this.$emit("submited", {
-                action: this.action,
-                item: this.form.data(),
-                index: this.index,
-              });
-            }
+            this.$toast("success", "Movimiento actualizado!");
+            this.$emit("submited", {
+              action: this.action,
+              item: data.data,
+              index: this.index,
+            });
+
           } else if (this.action == "delete") {
             const {data} = await this.form.submit('DELETE', `${this.apiResource}/${this.form.IdMovimiento}`)
             this.$toast("success", "Movimiento eliminado!");
@@ -573,14 +541,17 @@
         this.items = []
         this.clearTransferencia()
       },
+
       selectServicioDestino(){
         this.form.IdMotivo == '7' ? '' : ( this.filtroFecha ? (this.form.hc = null) : '')
       },
+
       handleInputHc(){
         this.form.servicio_destino  = null
-        this.form.servicio_origen   = null
+        //this.form.servicio_origen   = null
         this.origen                 = null
       },
+
       addTransferenciaServicios(){
         let aux = { // creamos el objeto item
           hc : null,
@@ -616,7 +587,7 @@
         aux.pacienteNombre    = this.transferencia.pacienteNombre
         aux.forma_pago        = null
         aux.ultimoMovimiento  = this.transferencia.ultimo_movimiento
-        const elementoEncontrado  = this.meta.servicio.find(item => item.value === this.form.servicio_destino)
+        const elementoEncontrado  = this.meta.servicios.find(item => item.value === this.form.servicio_destino)
         aux.servicio_id           = this.form.servicio_destino
         aux.servicio.Nombre       = elementoEncontrado.text
         aux.isSelected            = true
@@ -628,7 +599,7 @@
         // limpiamos formularios
         this.form.servicio_destino  = null
         this.origen                 = null
-        this.form.servicio_origen   = null
+        //this.form.servicio_origen   = null
         this.form.hc                = null
         this.hcmsg                  = null
         this.servicioDestinomsg     = null
@@ -649,7 +620,6 @@
           this.meta = data;
           this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
           this.loadedMeta = true;
-          console.log('metaaa::'+JSON.stringify(this.meta));
         } catch (error) {
           this.$toast("error", error.message);
         } finally {
@@ -659,28 +629,34 @@
 
       async getDataCitasAsignadas() {
         try {
+
           const params = {
             ...this.form.data(),
           };
-          const esgenerico = this.noGenerico[this.form.IdMotivo] ? false : true
-          if (esgenerico) { // si es generico 
+          const esGenerico = this.noGenerico[this.form.IdMotivo] ? false : true
+
+          if (esGenerico) { // si es generico 
             const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
+            console.log('DATA::'+JSON.stringify(data.data));
             this.items = data.data;
             return false
           }
+
           if (this.form.IdMotivo == '7') { // si es transferencia de servicios
-            this.form.servicio_origen = null
+            //this.form.servicio_origen = null
             this.origen = null
             const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
-            if(data[0]){
-              this.form.servicio_origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.IdServicio : this.IdServicioArchivo // si no hay ultimo movimineto se le asigna archivo
-              this.origen = data[0].ultimo_movimiento ? data[0].ultimo_movimiento.destino.Nombre : 'ARCHIVO CLÍNICO'
-              this.transferencia = data[0];
+
+            if(data){
+              //this.form.servicio_origen = data.ultimo_movimiento?.destino.IdServicio ?? this.IdServicioArchivo // si no hay ultimo movimiento se le asigna archivo
+              this.origen = data.ultimo_movimiento?.destino?.Nombre ?? 'ARCHIVO CLÍNICO'
+              this.transferencia = data;
             }else this.$toast("info", 'Historia clínica no existe!!');
+
             return false
           }
         
-          this.items = [];
+          //this.items = [];
           this.loading = true;
           const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
             params,
@@ -688,6 +664,7 @@
           this.items = data.data;
           if (this.items.length == 0)this.$toast("info", 'Sin resultados');
           this.tab = 0;
+
         } catch (error) {
           if (error.response && error.response.status != 422) {
             this.$toast("error", error.message);
@@ -697,46 +674,20 @@
         }
       },
 
-      async handleInput(event, tipo){ // busqueda de empleados T: transporte R: recepción
-        const { data } = await axios.post("/archivoclinico/empleado-busq", {
-              data : event.target.value
-        });
-        tipo == 'T' ? this.empleadosTransporte = data : this.empleadosRecepcion = data;
-      },
-
-      validarData(item){
-        const key = this.form.IdMotivo;
-        switch (key) {
-          case 1:
-            if (item.facturacionCuentaAtencion && item.forma_pago.GeneraPago==1 ) { // SOLO SE FILTRA PAGO SI ES POR CE
-              if (item.ordenServicio[0].IdEstadoFacturacion == 4)return true;
-              else return false;
-            }else if(item.ultimoMovimiento == null || (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)) {
-              return true;
-            }else{
-              return false;
-            }
-          case 7:
-            return true
-          case 9:
-              if(item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo)   return false;
-              else  return true;
-        
-          default: // 4,5,6,8,10
-            if(item.ultimoMovimiento !=null && item.ultimoMovimiento.IdServicioDestino != this.IdServicioArchivo)   return false;
-            else  return true;
-        }
-      },
       mostrarMensaje(item){
         let message = '';
-        if(this.form.IdMotivo == '9'){
+        // devolucion de archivo
+        if(this.form.IdMotivo == '9'){ 
           item.ultimoMovimiento.IdServicioDestino == this.IdServicioArchivo  ? message = 'La Hc ya está en el Archivo' : ''
           return message;
-        } 
-        if(this.form.IdMotivo == '7') return message;
-        if (item.ultimoMovimiento != null && item.ultimoMovimiento.IdServicioDestino != this.IdServicioArchivo ) {
+        }
+        // transferencia entre servicios no hay filtro
+        if(this.form.IdMotivo == '7') return message; 
+
+        if (item.ultimoMovimiento && item.ultimoMovimiento?.IdServicioDestino != this.IdServicioArchivo ) {
           message = `La HC salió el día ${ Moment(item.ultimoMovimiento.FechaMovimiento).format("DD-MM-YYYY")} al  servicio ${item.ultimoMovimiento.destino.Nombre} `;
         }
+
         if (item.forma_pago) {
           if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
             if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';

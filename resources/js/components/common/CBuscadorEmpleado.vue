@@ -23,7 +23,7 @@ export default {
     props:{
         label: { type: String, default: '' },
         opcional: { type: String, default: '' },
-        empleadosx: { type: Array, default: []}
+        empleado: { type: Array, default: []}
     },
 
     data() {
@@ -35,13 +35,13 @@ export default {
     },
 
     mounted(){
-        this.empleados = this.empleadosx;
-        this.empleadoId = this.empleadosx.length > 0 ? this.empleadosx[0].value : null;
+        this.empleados = this.empleado;
+        this.empleadoId = this.empleado.length > 0 ? this.empleado[0].value : null;
     },
 
     computed:{
         empledosUpdate(){
-            return this.empleadosx
+            return this.empleado
         }
     },
 
