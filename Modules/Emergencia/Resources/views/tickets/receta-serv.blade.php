@@ -46,7 +46,7 @@
                     <tr>
                         <td>{{ $detalle->Item->Codigo }}</td>
                         <td>
-                            {{ $detalle->Item->Nombre }}
+                            {{ $detalle->Item->Nombre }}<br>
                             {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
                         </td>
                         <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
