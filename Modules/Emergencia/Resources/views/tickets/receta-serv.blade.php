@@ -45,7 +45,10 @@
                 @foreach ($receta->Detalles as $detalle)
                     <tr>
                         <td>{{ $detalle->Item->Codigo }}</td>
-                        <td>{{ $detalle->Item->Nombre }}</td>
+                        <td>
+                            {{ $detalle->Item->Nombre }}
+                            {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
+                        </td>
                         <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
                     </tr>
                 @endforeach
