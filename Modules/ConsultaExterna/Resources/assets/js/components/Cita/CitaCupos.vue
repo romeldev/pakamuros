@@ -332,7 +332,12 @@ export default {
                 return true
             } catch (error) {
                 console.error(error)
-                this.$toast('info', 'Cupo Ocupado!!')
+                if (/*error.response &&*/ error.response?.status == 419) {
+                    this.$toast("error", error.message);
+                }else{
+                    this.$toast('info', 'Cupo Ocupado!!')
+                }
+                
                 return false
             }
         },

@@ -144,6 +144,7 @@ Route::group(['prefix' => 'buscar'], function () {
 
 
     Route::get('dx', 'BuscarController@buscarDx');
+    Route::get('empleado', 'BuscarController@buscarEmpleado');
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
