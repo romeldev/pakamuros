@@ -95,7 +95,7 @@ class OrdenesMedicasController extends Controller
                 'DestinoAtencion',
                 'AtencionCe'
             ])
-            ->OrderByDesc('IdAtencion')
+            ->OrderByDesc($request->OrdenarPor ?? 'IdAtencion')
             ->paginate();
 
         // return $data;

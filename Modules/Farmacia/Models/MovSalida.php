@@ -77,7 +77,7 @@ class MovSalida extends FarmMovimiento
                     );
 
                     $farmMovDet->Cantidad         = (int)$detalle['Cantidad'];
-                    $farmMovDet->Total            = $detalle['Total'];
+                    $farmMovDet->Total            = (int)$detalle['Cantidad'] * $detalle['Precio'];
                     $farmMovDet->save();
                     break;
                 } else {

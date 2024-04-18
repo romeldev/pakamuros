@@ -18,10 +18,15 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="2">
+                    <v-col cols="12" md="1">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
+                    </v-col>
+                    <v-col cols="12" md="1">
+                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -195,13 +200,15 @@ export default {
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
             seeMore: false,
+            IdReceta: null,
         }),
         headers: [
-            { text: "N° Orden", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
-            { text: "N° Cuenta", value: "IdCuenta", width: "4rem" },
-            { text: "N° Historia Clínica", value: "NroDocumento", sortable: false },
-            { text: "N° Archivo", value: "NroHistoriaClinica", sortable: false },
+            { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },
+            { text: "N°HC", value: "NroDocumento", sortable: false },
+            { text: "N°Archivo", value: "NroHistoriaClinica", sortable: false },
             { text: "Paciente", value: "ApellidosNombres", sortable: false },
             { text: "Sexo/Edad", value: "Sexo", sortable: false },
             { text: "Servicio", value: "DescripcionServicio", sortable: false },

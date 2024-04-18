@@ -2,32 +2,32 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\Models\Farmacia\FarmAlmacen;
-use App\Models\Farmacia\FarmTipoConcepto;
-use App\Models\Parametros;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Farmacia\Models\TipoDocumento;
-use Modules\Farmacia\Models\TipoReceta;
-use Modules\Farmacia\Models\TipoVenta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
-use App\SIGH\Models\Farmacia\Almacen;
+use Modules\Farmacia\Models\TipoVenta;
+use Modules\Farmacia\Models\TipoReceta;
+use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use App\User;
 use Illuminate\Support\Facades\Validator;
+use Modules\Common\Models\Parametro;
 use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Models\Componente;
+use Modules\Farmacia\Models\EstadoInventario;
 use Modules\Farmacia\Models\SubComponente;
 use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\MotivoAnulacion;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\RelMod;
+use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Models\TipoInventario;
 use Modules\Farmacia\Models\TipoProceso;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 
@@ -48,15 +48,20 @@ class CommonController extends Controller
     public function getMaestras(Request $request)
     {
         $meta = [];
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+        $meta['estadoInventario'] = EstadoInventario::DisplaySelect();
+        // $meta['tipoInventario'] = Inventario::DisplaySelect();
         $meta['financiamientos'] = FuenteFinanciamiento::orderBy('Descripcion')->get();
-        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 2);
+        })->DisplaySelect();
         $meta['tiposRecetas'] = TipoReceta::DisplaySelect();
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
         $meta['config'] = [
-            '302' => Parametros::where('idParametro', 302)->first()->ValorTexto ?? null,
+            '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
 
         return response()->json($meta, 200);
@@ -124,7 +129,7 @@ class CommonController extends Controller
 
     public function almacenesFiltrar($request)
     {
-        $query =  FarmAlmacen::where([['idEstado', 1]])->orderBy('descripcion');
+        $query =  Almacen::where([['idEstado', 1]])->orderBy('descripcion');
         isset($request->filter) && $query->whereRaw($request->filter);
         $records = $query->get()->transform(function ($item) {
             return [
@@ -139,7 +144,6 @@ class CommonController extends Controller
 
     public function CRUDNotaIngreso($request)
     {
-        $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -148,8 +152,23 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            'CAN_DISTRI_INVEN' => Parametro::findKey('FARMACIA.NIF_DISTRI_INVEN'),
         ];
+        return response()->json($meta);
+    }
+    public function CRUDInventario($request)
+    {
+        // $params = Parametros::GetValues([282]);
+        // $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
+        // $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
+        //   $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
+        //  $meta['documentos'] = TipoDocumento::DisplaySelect();
+        // $meta['procesos'] = TipoProceso::DisplaySelect();
+        $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
+        $meta['tipoInventario'] = TipoInventario::DisplaySelect();
+        //  $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+
         return response()->json($meta);
     }
 
@@ -288,7 +307,6 @@ class CommonController extends Controller
 
     public function CRUDNotaSalida($request)
     {
-        $params = Parametros::GetValues([282, 102]);
         $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
@@ -297,26 +315,26 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
 
     public function getListAlmacenNotaIngreso()
     {
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'E');
         })->DisplaySelect();
         return $meta;
     }
 
+
     public function CRUDAlmacenNotaIngreso($request)
     {
-        $params = Parametros::GetValues([282]);
         $conceptos = RelMod::where('TipoMov', 'E')->with('concepto')->get();
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
         $meta['documentos'] = TipoDocumento::DisplaySelect();
@@ -324,7 +342,7 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
         ];
         return response()->json($meta);
     }
@@ -341,7 +359,7 @@ class CommonController extends Controller
 
     public function getListAlmacenNotaSalida()
     {
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -350,9 +368,8 @@ class CommonController extends Controller
 
     public function CRUDAlmacenNotaSalida($request)
     {
-        $params = Parametros::GetValues([282, 102]);
         $conceptos = RelMod::where('TipoMov', 'S')->with('concepto')->get();
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $meta['conceptos'] = collect(RelModConceptoResource::collection($conceptos)->resolve())->sortBy('text')->values()->all();
         $meta['tiposCompra'] = FarmTipoCompra::DisplaySelect();
         $meta['documentos'] = TipoDocumento::DisplaySelect();
@@ -360,15 +377,15 @@ class CommonController extends Controller
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
 
     public function getListKardex()
     {
-        $meta['almacenes'] = FarmAlmacen::where('idEstado', 1)->DisplaySelect();
+        $meta['almacenes'] = Almacen::where('idEstado', 1)->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -377,7 +394,7 @@ class CommonController extends Controller
 
     public function getListDevolucionesPaciente()
     {
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'A']])->DisplaySelect();
         $empleadosIds = MovIngreso::select('idUsuario')->distinct()->get()->pluck('idUsuario');
         $meta['empleados'] = User::whereIn('IdEmpleado', $empleadosIds)->DisplaySelect();
         return $meta;
@@ -386,23 +403,26 @@ class CommonController extends Controller
 
     public function getListIntervencionSanitaria()
     {
-        $meta['almacenes'] = FarmAlmacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['almacenes'] = Almacen::where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
         return $meta;
     }
 
     public function CRUDRegistroSanitario($request)
     {
-        $params = Parametros::GetValues([282, 102]);
-        $meta['almacenes'] = FarmAlmacen::where('descripcion', "like", "%estra%")->where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
-        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 2); })->DisplaySelect();
-        $meta['coordinadores'] = User::whereHas('Cargos', function ($q) { $q->where('idTipoCargo', 3); })->DisplaySelect();
+        $meta['almacenes'] = Almacen::where('descripcion', "like", "%estra%")->where([['idEstado', 1], ['idTipoLocales', 'F']])->DisplaySelect();
+        $meta['prescriptores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 2);
+        })->DisplaySelect();
+        $meta['coordinadores'] = User::whereHas('Cargos', function ($q) {
+            $q->where('idTipoCargo', 3);
+        })->DisplaySelect();
         $meta['tiposSalida'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
         $meta['componentes'] = Componente::DisplaySelect();
         $meta['subComponentes'] = SubComponente::DisplaySelect();
         $meta['config'] = [
-            '282' => $params->where('IdParametro', 282)->first()->ValorTexto ?? null,
-            '102' => $params->where('IdParametro', 102)->first()->ValorTexto ?? null,
+            '282' => Parametro::findKey('FARMACIA.ES_CS'),
+            '102' => Parametro::findKey('INDICADOR.MAX_ITEM_RECIBO'),
         ];
         return response()->json($meta);
     }
@@ -423,10 +443,11 @@ class CommonController extends Controller
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
                 return $q->whereHas('Saldos', function ($query) use ($IdFarmacia, $SaldoComparador) {
                     return $query->where('cantidad', $SaldoComparador, 0)
+                        ->where('IdTipoSalidaBienInsumo', 2)
                         ->whereHas('almacen', function ($query) use ($IdFarmacia) {
                             return $query->where(['idTipoLocales' => 'F'])->where('idAlmacen', $IdFarmacia);
                         });
-                })->where('IdTipoSalidaBienInsumo', 2);
+                });
             })
             ->with(['Saldos' => function ($query) use ($IdFarmacia, $SaldoComparador) {
                 return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacia) {
@@ -446,6 +467,7 @@ class CommonController extends Controller
 
         return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
     }
+
     public function catalogoPaquetesMedicamentos(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -515,5 +537,111 @@ class CommonController extends Controller
 
 
         return response()->json($data);
+    }
+
+    public function getMetaSelectForm($request)
+    {
+        $meta['almacen'] = Almacen::displaySelect();
+        $meta['tipoInventario'] = TipoInventario::displaySelect();
+        $meta['estadoInventario'] = EstadoInventario::displaySelect();
+
+        return response()->json($meta);
+    }
+
+    public function getMetaDependenciaForm($request)
+    {
+        $meta['tiposLocales'] = \Modules\Farmacia\Models\TipoLocal::displaySelect();
+        $meta['tiposSuministros'] = \Modules\Farmacia\Models\TipoSuministro::displaySelect();
+        $meta['dias'] = Almacen::dias();
+        $meta['estadosRegeneracion'] = Almacen::estadosRegeneracion();
+
+        return response()->json($meta);
+    }
+
+    public function getListDonaciones()
+    {
+        $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
+            $q->where('TipoMov', 'S');
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function CRUDDespachoDonacion()
+    {
+        $meta['motivosAnulacion'] = MotivoAnulacion::DisplaySelect();
+        $meta['almacen'] = Almacen::where('idTipoLocales', 'F')->where('idTipoSuministro', '02')->displaySelect();
+        $meta['coordinadores'] = User::whereHas('LugaresTrabajoPivot', function ($q) {
+            $q->where('idLaboraSubArea', 9)
+                ->where('idLaboraArea', 4);
+        })->DisplaySelect();
+        return $meta;
+    }
+
+    public function medicamentosDonaciones(Request $request)
+    {
+        $IdFarmacia = $request->IdFarmacia;
+        $buscarSinStock = param('RECETA.SIN_STOCK') === '1';
+        $SaldoComparador = $request->hideStockZero === 'true' ? '>' : '>=';
+        $data = CatalogoBienInsumo::query()
+            ->when($request->search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "%{$search}%");
+                }
+            })
+            ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
+                return $q->whereHas('Saldos', function ($query) use ($IdFarmacia, $SaldoComparador) {
+                    return $query->where('cantidad', $SaldoComparador, 0)
+                        ->where('idTipoSalidaBienInsumo', 4)
+                        ->whereHas('almacen', function ($query) use ($IdFarmacia) {
+                            return $query->where(['idTipoLocales' => 'F'])->where('idAlmacen', $IdFarmacia);
+                        });
+                });
+            })
+            ->with(['Saldos' => function ($query) use ($IdFarmacia, $SaldoComparador) {
+                return $query->where('cantidad', $SaldoComparador, 0)->whereHas('almacen', function ($query) use ($IdFarmacia) {
+                    return $query->where(['idTipoLocales' => 'F'])->where('idAlmacen', $IdFarmacia);
+                });
+            }])
+            ->whereHas('Precios', function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return \App\Http\Resources\Buscar\CatalogoMedicamentoResource::collection($data);
+    }
+
+    public function getRInventario($request)
+    {
+        try {
+          //  $fecha_cierre = $request->input('fecha_cierre');
+            $id_inventario = $request->input('id_inventario');
+            $estado = 1; //Registrado idEstadoInventario
+
+            $inventario = Inventario::findOrFail($id_inventario);
+            $inventario->idEstadoInventario = $estado;
+         //   $inventario->FechaCierre = $fecha_cierre;
+            $inventario->save();
+            
+            return response()->json([
+                'success' => true,
+                'status'  => 200,
+                'message'=>'Inventario Cerrado',       
+            ],
+            200);
+        } catch (\Exception $e) {
+            return response()->json([
+                'success' => false,
+                'status'  => 500,
+                'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
+            ], 500);
+        }
     }
 }

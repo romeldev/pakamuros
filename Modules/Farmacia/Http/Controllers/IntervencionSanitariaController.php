@@ -8,8 +8,8 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\IntervSanitariaDeleteRequest;
 use Modules\Farmacia\Http\Requests\IntervSanitariaStoreRequest;
+use Modules\Farmacia\Http\Resources\IntervSanitaria\IntervSanitariaResource;
 use Modules\Farmacia\Http\Resources\IntervSanitaria\IntervSanitariaShowResource;
-use Modules\Farmacia\Http\Resources\NotaSalida\NotaSalidaResource;
 use Modules\Farmacia\Models\NotaSalida;
 use Modules\Farmacia\Models\Programa;
 
@@ -24,7 +24,7 @@ class IntervencionSanitariaController extends Controller
     public function index(Request $request)
     {
         $records = $this->getData($request)->paginate($request->per_page ?? 10);
-        return NotaSalidaResource::collection($records);
+        return IntervSanitariaResource::collection($records);
     }
 
     public function show(Programa $programa)
@@ -69,7 +69,7 @@ class IntervencionSanitariaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket($salida, $formato = '70')
+    public function export($salida, $formato = '70')
     {
         $salida = NotaSalida::where('MovNumero', $salida)->first();
         $salida->load([
@@ -81,9 +81,19 @@ class IntervencionSanitariaController extends Controller
             "Empleado",
             "TipoDocumento",
         ]);
-        // dd($salida->toArray());
-        $html = view('farmacia::reports.notaSalida.ticket', compact('salida'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        if ($formato === 'ticket') {
+            $html = view('farmacia::reports.IntervSanitaria.ticket', compact('salida'))->render();
+            return MPDFClass::makeTicket($html,  70);
+        } else {
+            $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
+            $mpdf = new MPDFClass(['margin_top' => 22]);
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadView('farmacia::reports.IntervSanitaria.oficio', compact('salida'));
+            if ($usuarioImprime) {
+                $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
+            }
+            return $mpdf->stream();
+        }
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
@@ -93,12 +103,14 @@ class IntervencionSanitariaController extends Controller
                 $q->where('idTipoLocales', 'F');
             })
             ->where('idTipoConcepto', 16)
+            ->whereHas('programa')
             ->with([
                 'estado',
                 'tipoConcepto',
                 'tipoDocumento',
                 'origen',
                 'destino',
+                'programa.paciente',
             ])
             ->orderBy('FechaCreacion', 'desc');
 

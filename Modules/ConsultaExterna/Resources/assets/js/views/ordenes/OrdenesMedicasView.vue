@@ -90,6 +90,17 @@
                     ></v-checkbox>
                 </v-col>
                 <v-col cols="12" sm="3">
+                    <v-autocomplete dense outlined clearable
+                        :items="ordenOpt"
+                        label="Ordenar por"
+                        v-model="form.OrdenarPor"
+                        hide-details="auto"
+                        :error="form.errors.has('OrdenarPor')"
+                        :error-messages="form.errors.get('OrdenarPor')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+                <v-col cols="12" sm="3">
                     <v-btn @click="getData()" :loading="loading" class="info">
                         <v-icon left>mdi-magnify</v-icon>
                         Buscar
@@ -166,6 +177,7 @@ export default {
                 DesdeFecha: this.$moment().startOf("month").format("YYYY-MM-DD"),
                 HastaFecha: this.$moment().format("YYYY-MM-DD"),
                 SoloConOrdenes: '1',
+                OrdenarPor: 'IdCuentaAtencion',
             }),
 
             headers: [
@@ -191,6 +203,10 @@ export default {
             ],
 
             items: [],
+            ordenOpt: [
+                { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
+                { text: 'FechaConsulta', value: 'FechaIngreso' },
+            ],
             itemsPerPage: 25,
             pageCount: 0,
             page: 1,

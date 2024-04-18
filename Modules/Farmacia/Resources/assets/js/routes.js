@@ -5,6 +5,11 @@ export default [
         component: require('@moduleFarm/views/VentasView.vue').default,
     },
     {
+        path: "/spa/farmacia/inventario",
+        name: "farmacia.inventario",
+        component: require('@moduleFarm/views/InventarioView.vue').default,
+    },
+    {
         path: "/spa/farmacia/nota/ingreso",
         name: "farmacia.nota.ingreso",
         component: require('@moduleFarm/views/NotaIngresoView.vue').default,
@@ -24,10 +29,26 @@ export default [
         name: "farmacia.almacen.nota.salida",
         component: require('@moduleFarm/views/NotaSalidaAlmView.vue').default,
     },
+
     {
         path: "/spa/farmacia/intervencion-sanitaria",
         name: "farmacia.intervencion_sanitaria",
         component: require('@moduleFarm/views/IntervencionSanitaria.vue').default,
+    },
+    {
+        path: "/spa/farmacia/dependencia",
+        name: "farmacia.dependencia",
+        component: require('@moduleFarm/views/DependenciaView.vue').default,
+    },
+    {
+        path: "/spa/farmacia/donacion",
+        name: "farmacia.donacion",
+        component: require('@moduleFarm/views/DonacionView.vue').default,
+    },
+    {
+        path: "/spa/farmacia",
+        name: "farmacia",
+        component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
         path: "/spa/farmacia/reporte",

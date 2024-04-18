@@ -4,9 +4,11 @@ namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 use App\Models\Parametros;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Models\DetalleInventario;
+use Modules\Farmacia\Models\RegistroSanitarioView;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 
 class SaldoDetallado extends ModelSIGH
 {
@@ -150,4 +152,10 @@ class SaldoDetallado extends ModelSIGH
     {
         return $this->belongsTo(Saldo::class, ['idProducto', 'idAlmacen', 'IdTipoSalidaBienInsumo'], ['idProducto', 'idAlmacen', 'IdTipoSalidaBienInsumo']);
     }
+
+    public function inventarioDetalle()
+    {
+        return $this->belongsTo(DetalleInventario::class, "FechaVencimiento", "FechaVencimiento");
+    }
+    
 }

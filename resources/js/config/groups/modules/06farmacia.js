@@ -9,6 +9,7 @@ export default {
             to: { name: "farmacia.almacen.nota.ingreso" },
             clave: "NI",
         },
+
         {
             icon: "mdi-auto-upload",
             title: "Nota Salida Almacén",
@@ -41,9 +42,28 @@ export default {
         },
         {
             icon: "mdi-clipboard-arrow-up-outline",
-            title: "Inventarios",
-            to: { name: "inventario.nota.salida" },
-            clave: "NSF",
+            title: "Inventario",
+            to: { name: "farmacia.inventario" },
+            clave: "NI",
         },
+        {
+            icon: "mdi-home-outline",
+            title: "Dependencias Externas",
+            to: { name: "farmacia.dependencia" },
+            clave: "DependenciaExt",
+        },
+        {
+            icon: "img-corazon",
+            title: "Despacho Donanciones",
+            to: { name: "farmacia.donacion" },
+            clave: "DespachoDonaciones",
+        },
+        {
+            icon: "img-farmacia",
+            title: "Farmacias",
+            to: { name: "farmacia" },
+            clave: "FarmAlmacen",
+        },
+
     ],
 };

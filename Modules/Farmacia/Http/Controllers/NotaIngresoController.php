@@ -101,15 +101,20 @@ class NotaIngresoController extends Controller
             "Movimiento.Detalles",
             "Movimiento.Origen",
             "Movimiento.Destino",
+            "Movimiento.TipoDocumento",
             "Atencion.Cuenta",
         ]);
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
             return MPDFClass::makeTicket($html,  70);
-        }else{
+        } else {
+            $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
             $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
+            if ($usuarioImprime) {
+                $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
+            }
             return $mpdf->stream();
         }
     }

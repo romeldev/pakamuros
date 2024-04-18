@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
+            <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
@@ -27,6 +27,10 @@
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -64,11 +68,15 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial hiddeEdit :hiddeDelete="hiddeDelete(item)" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="ticket(item)">
+                                @click="formato(item)">
+                                <v-icon>mdi-invoice-text-outline </v-icon>
+                            </v-btn>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -85,16 +93,17 @@ import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
     data: () => ({
-        apiUrl: "/farmacia/almacen/nota/salida",
-        title: "ALMACEN-NOTA-SALIDA",
-        icon: "mdi-auto-upload",
-        permissions: "NSF",
+        apiUrl: "/farmacia/almacen/nota/ingreso",
+        title: "NOTA-INGRESO-ALMACEN",
+        icon: "mdi-auto-download",
+        permissions: "NIF",
         form: new Form({
             almacenId: null,
             conceptoId: null,
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
+            idCuenta: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -106,9 +115,11 @@ export default {
             { text: 'Destino', value: 'AlmacenDestino' },
             { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
             { text: 'N° Documento', value: 'DocumentoNumero' },
+            // { text: 'Comprobante', value: 'Comprobante' },
             { text: 'Estado', value: 'Estado' },
             { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'Total', value: 'Total' },
+            { text: 'N° Cuenta', value: 'Cuenta' },
             { text: 'Fecha', value: 'FechaCreacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
@@ -123,12 +134,10 @@ export default {
         },
     },
     created() {
-        this.getMaestras();
         this.getResources();
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         clearForm() {
@@ -143,7 +152,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListAlmacenNotaSalida');
+                let { data } = await this.fetchCommon('getListAlmacenNotaIngreso');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);
@@ -151,9 +160,12 @@ export default {
                 this.form.busy = false;
             }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
+        },
+        hiddeDelete(item){
+            return item.EstadoId == 0 || ([4, 19].includes(item.IdTipoConcepto));
         },
     },
 };

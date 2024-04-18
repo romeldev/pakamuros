@@ -29,18 +29,6 @@
                         ></v-text-field>
                     </v-col>
 
-                    <!-- IdAtencion -->
-                    <v-col cols="12" md="6">
-                        <CuentaHosp
-                            :form="form"
-                            :readonly="readonly"
-                        />
-                        <div class="red--text text-caption ml-3"
-                            v-if="form.errors.has('Atencion.IdAtencion')"
-                            v-html="form.errors.get('Atencion.IdAtencion')"
-                        ></div>
-                    </v-col>
-
                     <!-- SolicitudSop -->
                     <v-col cols="12" sm="6">
                         <SolicitudSop
@@ -50,6 +38,18 @@
                         <div class="red--text text-caption ml-3"
                             v-if="form.errors.has('SolicitudSop.IdSolicitudSop')"
                             v-html="form.errors.get('SolicitudSop.IdSolicitudSop')"
+                        ></div>
+                    </v-col>
+
+                    <!-- IdAtencion -->
+                    <v-col cols="12" md="6">
+                        <Cuenta
+                            :form="form"
+                            :readonly="readonly"
+                        />
+                        <div class="red--text text-caption ml-3"
+                            v-if="form.errors.has('Atencion.IdAtencion')"
+                            v-html="form.errors.get('Atencion.IdAtencion')"
                         ></div>
                     </v-col>
 
@@ -65,7 +65,6 @@
                             v-html="form.errors.get('Diagnosticos')"
                         ></div>
                     </v-col>
-
                     <!-- Procedimientos -->
                     <v-col cols="12">
                         <Procedimientos
@@ -78,7 +77,6 @@
                             v-html="form.errors.get('Procedimientos')"
                         ></div>
                     </v-col>
-
                     <!-- Cirujanos -->
                     <v-col cols="12" md="6">
                         <Cirujanos
@@ -91,7 +89,6 @@
                             v-html="form.errors.get('Cirujanos')"
                         ></div>
                     </v-col>
-
                     <!-- Anestesiologos -->
                     <v-col cols="12" md="6">
                         <Anestesiologos
@@ -104,7 +101,6 @@
                             v-html="form.errors.get('Anestesiologos')"
                         ></div>
                     </v-col>
-
                     <!-- IdEspecialidad -->
                     <v-col cols="12" sm="6">
                         <v-autocomplete dense outlined
@@ -139,6 +135,10 @@
                             :error="form.errors.has('IdSala')"
                             :error-messages="form.errors.get('IdSala')"
                             :readonly="readonly"
+                            @change="() => {
+                                this.form.Orden = null
+                                this.getDisponibilidadSala()
+                            }"
                         ></v-select>
                     </v-col>
                     <!-- Orden -->
@@ -213,7 +213,7 @@
 </template>
 
 <script>
-import CuentaHosp from './CuentaHosp.vue'
+import Cuenta from './Cuenta.vue'
 import Diagnosticos from './Diagnosticos.vue'
 import Procedimientos from './Procedimientos.vue'
 import Cirujanos from './Cirujanos.vue'
@@ -222,7 +222,7 @@ import SolicitudSop from './SolicitudSop.vue'
 
 export default {
     components: {
-        CuentaHosp,
+        Cuenta,
         Diagnosticos,
         Procedimientos,
         Cirujanos,
@@ -258,7 +258,7 @@ export default {
                 Observaciones: null,
 
 
-                // CuentaHosp de hospitalizacion
+                // Cuenta de hospitalizacion
                 Atencion: {
                     IdAtencion: null,
                     IdCuenta: null,
@@ -276,6 +276,8 @@ export default {
                     ServicioOrigen: null,
                     IdCirujano: null,
                     Cirujano: null,
+                    NumeroHistoria: null,
+                    NumeroArchivo: null,
                 }
             }),
 
@@ -304,6 +306,8 @@ export default {
 
 
             ordenOptions: [],
+
+            loadingDisponibilidadSala: false,
         }
     },
 
@@ -314,6 +318,8 @@ export default {
     },
 
     methods: {
+
+
         disableOption(item) {
             return item.Disponible==false
         },
@@ -331,13 +337,13 @@ export default {
                 if(programacion) {
                     programacion.FechaProg = this.$moment(programacion.FechaProg).format('YYYY-MM-DD')
                     this.form.fill(programacion)
+                    this.getDisponibilidadSala()
                 }
             }else {
                 // this.form.FechaProg = this.$moment('2024-03-01').format('YYYY-MM-DD')
                 this.form.FechaProg = this.$moment().format('YYYY-MM-DD')
             }
 
-            this.getOrdenOptions()
         },
 
         close() {
@@ -369,8 +375,6 @@ export default {
                 const {data} = await this.form.get('/cqx/common', {params})
                 this.meta = data.data
                 this.loadedMeta = true
-
-                console.log(this.meta)
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los meta datos')
@@ -406,11 +410,11 @@ export default {
             }
         },
 
-        async getOrdenOptions() {
+        async getDisponibilidadSala() {
             try {
                 this.loadingOrdenOptions = true
                 const params = {
-                    service: 'getDisponibilidadOrdenSala',
+                    service: 'getDisponibilidadSala',
                     Fecha: this.form.FechaProg,
                     IdSala: this.form.IdSala,
                     IdProgramacion: this.form.IdProgramacion,
