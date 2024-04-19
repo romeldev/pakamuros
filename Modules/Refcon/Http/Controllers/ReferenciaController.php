@@ -26,9 +26,7 @@ class ReferenciaController extends Controller
                 'EstabOrigen',
                 'EstabDestino',
                 'Especialidad',
-                'Paciente',
-                'EstadoReferencia',
-                'Paciente',
+                'Estado',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
                 $query->where('Numero', $request->BuscarTexto);
@@ -166,23 +164,19 @@ class ReferenciaController extends Controller
 
     public function enviar(Referencia $referencia)
     {
-        $servicioRefcon = new ServicioRefcon();
-
-        $res = $servicioRefcon->generaReferencia($referencia->trama);
-
-        if($res['success']){
-            $data = $res['data'];
-            $referencia->Numero = $data['nro_referencia'];
-            $referencia->IdReferenciaRefcon = $data['idReferencia'];
-            $referencia->ResEnvio = $res;
-            $referencia->FechaEnvio = now();
-            $referencia->IdEstado = EstadoReferencia::REGISTRADO;
-            $referencia->save();
+        DB::beginTransaction();
+        try {
+            $data = $referencia->enviar();
+            if($data['success']) {
+                $data['solicitud'] = new ReferenciaResource($referencia);
+            }   
+            // return response()->json(['data' => $data]);
+            DB::commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
         }
-
-        $res['referencia'] = new ReferenciaResource($referencia);
-
-        return response()->json($res);
     }
 
     public function estadoReferencia(Referencia $referencia)

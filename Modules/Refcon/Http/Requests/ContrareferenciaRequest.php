@@ -79,8 +79,8 @@ class ContrareferenciaRequest extends FormRequest
             'NotasObs' => 'nullable|string|max:1500',
             'Recomendaciones' => 'nullable|string|max:500',
 
-            'IdReferenciaOrigen' => 'required|integer',
-            'NroReferenciaOrigen' => 'required',
+            'IdReferencia' => 'required|integer',
+            'NroReferencia' => 'required',
         ];
 
         // Tratamientos
@@ -88,7 +88,7 @@ class ContrareferenciaRequest extends FormRequest
         {
             $rules['Tratamientos'] = 'array';
             $rules['Tratamientos.*.Codigo'] = 'required|string|min:4|max:5';
-            $rules['Tratamientos.*.Cantidad'] = 'required|integer|lt:10';
+            $rules['Tratamientos.*.Cantidad'] = 'required|integer|lt:100';
             $rules['Tratamientos.*.Frecuencia'] = 'required|string|max:20';
             $rules['Tratamientos.*.Periodo'] = 'nullable|integer|lt:10';
             $rules['Tratamientos.*.UnidadTiempo'] = 'nullable|integer|exists:RefUnidadesTiempo,IdUnidadTiempo';

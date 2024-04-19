@@ -20,15 +20,14 @@ class ContrareferenciaResource extends JsonResource
             'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
             'EstabDestino' => $this->EstabDestino->Nombre,
             'ServicioDestino' => $this->DescServicioDestino,
-
             'Paciente' => $this->SolicitudPaciente->ApellidosNombres,
-            'Edad' => $this->SolicitudResponsable->Edad,
+            'Edad' => $this->EdadDetail,
             'Responsable' => $this->SolicitudResponsable->ApellidosNombres,
             'IdSolicitud' => $this->IdSolicitud,
             'Condicion' => $this->CondicionPacienteCon->Descripcion,
             'Calificacion' => $this->CalificacionReferencia->Descripcion,
-
             'Estado' => $this->Estado,
+            'NroContrareferencia' => $this->NroContrareferencia,
         ];
     }
 }

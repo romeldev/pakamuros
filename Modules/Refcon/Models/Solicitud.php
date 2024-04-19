@@ -24,7 +24,10 @@ class Solicitud extends ModelBase {
 
     protected $fillable = [
         'Tipo',
-        'Numero',
+        'IdReferencia',
+        'NroReferencia',
+        'IdContrareferencia',
+        'NroContrareferencia',
         'IdEstado',
         'IdEstabOrigen',
         'IdEstabDestino',
@@ -53,9 +56,6 @@ class Solicitud extends ModelBase {
         'IdCalificacionReferencia',
         'CalificacionReferenciaComentario',
 
-        'IdReferenciaOrigen',
-        'NroReferenciaOrigen',
-
         'FechaCreacion',
         'FechaEnvio',
         'FechaAceptacion',
@@ -64,6 +64,8 @@ class Solicitud extends ModelBase {
     ];
 
     protected $casts = [
+        'IdReferencia' => 'integer',
+        'IdContrareferencia' => 'integer',
         'IdEstado' => 'integer',
         'IdEstabOrigen' => 'integer',
         'IdEstabDestino' => 'integer',
@@ -78,14 +80,11 @@ class Solicitud extends ModelBase {
         'ResEnvio' => 'array',
         'ResConsulta' => 'array',
         
-        
         'IdAtencion' => 'integer',
         'IdRefcon' => 'integer',
 
         'IdMotivoReferencia' => 'integer',
         'IdCalificacionReferencia' => 'integer',
-
-        'IdReferenciaOrigen' => 'integer',
 
         'FechaCreacion' => 'datetime',
         'FechaEnvio' => 'datetime',
@@ -93,6 +92,17 @@ class Solicitud extends ModelBase {
         'FechaConsulta' => 'datetime',
         'FechaRegistro' => 'datetime',
     ];
+
+
+    // public function referencia()
+    // {
+    //     return $this->belongsTo(Referencia::class, 'IdReferencia', 'IdReferencia')->withDefault();
+    // }
+
+    // public function contrareferencia()
+    // {
+    //     return $this->belongsTo(Referencia::class, 'IdContrareferencia', 'IdContrareferencia')->withDefault();
+    // }
 
     public function estado()
     {
@@ -241,6 +251,24 @@ class Solicitud extends ModelBase {
     public function motivoSolicitud()
     {
         return $this->belongsTo(MotivoSolicitud::class, 'IdMotivoReferencia', 'IdMotivoReferencia')->withDefault();
+    }
+
+    public function getEdadDetailAttribute()
+    {
+        $fechaNac = $this->SolicitudPaciente->FechaNacimiento;
+        $fechaSol = $this->FechaRegistro;
+        $diff = $fechaNac->diff($fechaSol);
+        $edadText = '';
+        if ($diff->y > 0) {
+            $edadText .= $diff->y . ' Año(s) ';
+        }
+        if ($diff->m > 0) {
+            $edadText .= $diff->m . ' Mes(es) ';
+        }
+        if ($diff->d > 0) {
+            $edadText .= $diff->d . ' día(s) ';
+        }
+        return trim($edadText);
     }
 
     public function saveTransportes($data)

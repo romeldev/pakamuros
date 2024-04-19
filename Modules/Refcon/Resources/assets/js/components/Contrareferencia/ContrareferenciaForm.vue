@@ -113,13 +113,6 @@
                 >
                     Guardar
                 </v-btn>
-                <v-btn color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit(true)"
-                    :loading="saving"
-                >
-                    Guardar y Enviar
-                </v-btn>
                 <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
@@ -473,12 +466,10 @@ export default {
             }
         },
 
-        async onSubmit(enviar=false) {
+        async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
-
-                this.form.Enviar = enviar
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReferencia}`

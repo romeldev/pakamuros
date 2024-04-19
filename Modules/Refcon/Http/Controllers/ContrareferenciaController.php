@@ -45,7 +45,7 @@ class ContrareferenciaController extends Controller
             ->when(trim($request->IdEstado)!=='', function($query) use ($request){
                 $query->where('IdEstado', $request->IdEstado);
             })
-            ->orderBy('FechaHora', 'desc')
+            ->orderBy('FechaRegistro', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
         return ContrareferenciaResource::collection($data);
@@ -56,13 +56,6 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $contrareferencia = (new Contrareferencia())->saveData($request);
-            // if($request->Enviar) {
-            //     $res = $contrareferencia->enviar();
-            //     if($res['success']==false) {
-            //         DB::rollBack();
-            //         return response()->json($res, 5001);
-            //     }
-            // }
             // return new ContrareferenciaShowResource($contrareferencia);
             DB::commit();
             return new ContrareferenciaShowResource($contrareferencia);
@@ -110,6 +103,10 @@ class ContrareferenciaController extends Controller
         }
     }
 
+    public function hoja(Request $request, Contrareferencia $contrareferencia)
+    {
+        return $contrareferencia->generaReporte();
+    }
 
     public function enviar(Request $request, Contrareferencia $contrareferencia)
     {

@@ -17,6 +17,13 @@ class Contrareferencia extends Solicitud {
         'Tipo' => Solicitud::TIPO_CONTRAREFERENCIA
     ];
 
+    protected static function booted()
+    {
+        static::addGlobalScope('Contrareferencia', function ($query) {
+            $query->where('Tipo', Solicitud::TIPO_CONTRAREFERENCIA);
+        });
+    }
+
     public function solicitudResponsable()
     {
         return $this->hasOne(SolicitudResponsable::class, 'IdSolicitud', 'IdSolicitud')
@@ -59,8 +66,8 @@ class Contrareferencia extends Solicitud {
         // $this->MotivoReferenciaObs = $request->MotivoReferenciaObs;
         $this->IdCalificacionReferencia = $request->IdCalificacionReferencia;
         $this->CalificacionReferenciaComentario = $request->CalificacionReferenciaComentario;
-        $this->IdReferenciaOrigen = $request->IdReferenciaOrigen;
-        $this->NroReferenciaOrigen = $request->NroReferenciaOrigen;
+        $this->IdReferencia = $request->IdReferencia;
+        $this->NroReferencia = $request->NroReferencia;
 
         $this->save();
         $this->saveTransportes($request->Transportes);
@@ -120,7 +127,7 @@ class Contrareferencia extends Solicitud {
             'idTipoTransporte' => $idTipoTransporte,
             'idestabDestino' => fill($this->EstabDestino->Codigo, '0', 6),
             'idestabOrigen' => fill($this->EstabOrigen->Codigo, '0', 6),
-            'idreferencia' => $this->IdReferenciaOrigen,
+            'idreferencia' => $this->IdReferencia,
             'idupsOrigen' => $this->IdServicioOrigen,
             'idupsdestino' => $this->IdServicioDestino,
             'recomendacion' => $this->Recomendaciones,
@@ -192,7 +199,7 @@ class Contrareferencia extends Solicitud {
 
         if($res['success']){
             $data = $res['data'];
-            $this->Numero = $data['nro_contrareferencia'];
+            $this->NroContrareferencia = $data['nro_contrareferencia'];
             $this->ResEnvio = $res;
             $this->FechaEnvio = now();
             $this->IdEstado = EstadoSolicitud::PENDIENTE;
@@ -201,7 +208,7 @@ class Contrareferencia extends Solicitud {
         return $res;
     }
 
-    public function generaReporte()
+    public function generaReporte($format='inline')
     {
         $path = "C:\\Users\\romel\\Desktop\\DisenoReportes\\HojaContrareferencia.html";
 
@@ -210,7 +217,6 @@ class Contrareferencia extends Solicitud {
         $cita = $solicitud->SolicitudCita;
         $responsable = $solicitud->SolicitudResponsable;
         $condicion = $solicitud->CondicionPacienteCon->Codigo;
-
 
         
         $tratamiento = $solicitud->SolicitudTratamientos->count()
@@ -228,8 +234,9 @@ class Contrareferencia extends Solicitud {
 
         $values = [
             'logo' => '<img src="'.url('img/logo-minsa.png').'" alt="" height="60">',
+            'nroContrareferencia' => $solicitud->NroContrareferencia,
             'genHora' => $solicitud->FechaEnvio? $solicitud->FechaEnvio->format('H:i:s') : null,
-            'genNroHojaReferencia' => $solicitud->Numero,
+            'genNroReferencia' => $solicitud->NroReferencia,
             'genDia' => $solicitud->FechaEnvio? $solicitud->FechaEnvio->format('d') : null,
             'genMes' => $solicitud->FechaEnvio? $solicitud->FechaEnvio->format('m') : null,
             'genAnio' => $solicitud->FechaEnvio? $solicitud->FechaEnvio->format('Y') : null,
@@ -288,7 +295,7 @@ class Contrareferencia extends Solicitud {
             'margin-bottom' => '0mm',
         ]);
 
-        return $reporter->generate('Hoja de Contrareferencia');
+        return $reporter->generate('Hoja de Contrareferencia', $format);
     }
 
     public function htmlDiagnosticos($items) {
@@ -408,11 +415,6 @@ class Contrareferencia extends Solicitud {
             }
         }
 
-        $nroReferenciaFormat = self::formatNroReferencia(
-            $atencion->DatosAdicionales->NroReferenciaOrigen,
-            $atencion->DatosAdicionales->EstablecimientoOrigen->Codigo
-        );
-
         $codigoUps = $atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA? '220000'
             : ($atencion->IdTipoServicio==TipoServicio::EMERGENCIA? '230000'
             : ($atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION? '240000': null));
@@ -440,9 +442,8 @@ class Contrareferencia extends Solicitud {
             'DescServicioDestino' => null,
             'Recomendaciones' => null,
             'NotasObs' => null,
-            'IdReferenciaOrigen' => null,
-            'NroReferenciaOrigen' => null,
-            'NroReferenciaFormat' => null,
+            'IdReferencia' => null,
+            'NroReferencia' => null,
         ]);
 
         $contrareferencia->setRelation('SolicitudCita', $cita);

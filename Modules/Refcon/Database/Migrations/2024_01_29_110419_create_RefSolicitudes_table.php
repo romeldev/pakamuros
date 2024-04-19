@@ -16,6 +16,12 @@ class CreateRefSolicitudesTable extends Migration
         Schema::create('RefSolicitudes', function (Blueprint $table) {
             $table->id('IdSolicitud');
             $table->string('Tipo'); // R = Referencia, C = Contrareferencia
+
+            $table->foreignId('IdReferencia')->nullable();
+            $table->string('NroReferencia')->nullable();
+            $table->foreignId('IdContrareferencia')->nullable();
+            $table->string('NroContrareferencia')->nullable();
+
             $table->string('Numero')->nullable();
             $table->foreignId('IdEstabOrigen');
             $table->foreignId('IdEstabDestino');
@@ -47,9 +53,6 @@ class CreateRefSolicitudesTable extends Migration
 
             $table->foreignId('IdCalificacionReferencia')->nullable()->constrained('RefCalificacionesReferencia', 'IdCalificacionReferencia');
             $table->text('CalificacionReferenciaComentario')->nullable();
-
-            $table->foreignId('IdReferenciaOrigen')->nullable();
-            $table->string('NroReferenciaOrigen')->nullable();
 
 
             $table->datetime('FechaCreacion')->nullable();

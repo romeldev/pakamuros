@@ -2033,19 +2033,19 @@ __webpack_require__.r(__webpack_exports__);
   clave: "RC",
   title: "Refcon",
   items: [{
-    icon: "mdi-cloud-arrow-up",
+    icon: "mdi-cloud-arrow-left",
     title: "Referencias",
     to: {
       name: "refcon.referencias"
     },
     clave: "Referencias"
   }, {
-    icon: "mdi-cloud-arrow-down",
+    icon: "mdi-cloud-arrow-right",
     title: "Contrareferencias",
     to: {
       name: "refcon.contrareferencias"
     },
-    clave: "referencias"
+    clave: "Contrareferencias"
   }]
 });
 

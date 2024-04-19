@@ -86,21 +86,20 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
-                    
-                    <v-btn @click="estadoReferencia(item.IdReferencia)" color="info" dark icon small
-                        :loading="querying.includes(item.IdReferencia)"
-                        v-if="item.IdReferenciaRefcon"
-                        title="Consulta estado"
-                    >
-                        <v-icon small>mdi-reload</v-icon>
-                    </v-btn>
-
                     <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
                         :loading="sending.includes(item.IdSolicitud)"
-                        v-if="!item.IdReferenciaRefcon"
+                        v-if="!item.Estado.IdEstado==1"
                         title="Enviar"
                     >
                         <v-icon small>mdi-send</v-icon>
+                    </v-btn>
+
+                    <v-btn @click="showHoja(item.IdSolicitud)" color="#B51308" dark icon small
+                        :loading="sending.includes(item.IdSolicitud)"
+                        v-if="item.NroContrareferencia"
+                        title="Hoja de contrareferencia"
+                    >
+                        <v-icon>mdi-file-pdf-box</v-icon>
                     </v-btn>
 
                     <v-menu offset-y>
@@ -120,7 +119,7 @@
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Referencias', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Referencias', 'Eliminar') && !item.IdReferenciaRefcon">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Referencias', 'Eliminar') && item.Estado.IdEstado==1">
                                 <v-list-item-title>Eliminar</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="verReporte(item)" v-if="$canItem('Referencias', 'Consultar')">
@@ -162,6 +161,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdSolicitud' },
+                { text: 'N°', value: 'NroContrareferencia' },
                 { text: 'Registro', value: 'Registro' },
                 { text: 'Enviado', value: 'Enviado' },
                 { text: 'Estab. Destino', value: 'EstabDestino' },
@@ -211,8 +211,8 @@ export default {
     },
 
     methods: {
-        verReporte(item) {
-            window.open(`/refcon/referencias/${item.IdReferencia}/reporte`, '_blank')
+        showHoja(IdSolicitud) {
+            window.open(`/refcon/contrareferencias/${IdSolicitud}/hoja`, '_blank')
         },
 
         clickCrud(action='create', item=null){

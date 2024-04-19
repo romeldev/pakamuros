@@ -129002,23 +129002,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     onSubmit: function onSubmit() {
-      var _arguments = arguments,
-        _this6 = this;
+      var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var enviar, method, url, _yield$_this6$form$su, data;
+        var method, url, _yield$_this6$form$su, data;
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              enviar = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : false;
-              _context5.prev = 1;
+              _context5.prev = 0;
               _this6.saving = true;
               _this6.form.clear();
-              _this6.form.Enviar = enviar;
               method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdReferencia);
-              _context5.next = 9;
+              _context5.next = 7;
               return _this6.form.submit(method, url);
-            case 9:
+            case 7:
               _yield$_this6$form$su = _context5.sent;
               data = _yield$_this6$form$su.data;
               // return
@@ -129042,21 +129039,21 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               }
               _this6.close();
-              _context5.next = 18;
+              _context5.next = 16;
               break;
-            case 15:
-              _context5.prev = 15;
-              _context5.t0 = _context5["catch"](1);
+            case 13:
+              _context5.prev = 13;
+              _context5.t0 = _context5["catch"](0);
               _this6.$toast('error', _context5.t0.message);
-            case 18:
-              _context5.prev = 18;
+            case 16:
+              _context5.prev = 16;
               _this6.saving = false;
-              return _context5.finish(18);
-            case 21:
+              return _context5.finish(16);
+            case 19:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[1, 15, 18, 21]]);
+        }, _callee5, null, [[0, 13, 16, 19]]);
       }))();
     }
   }
@@ -129092,6 +129089,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       headers: [{
         text: 'ID',
         value: 'IdSolicitud'
+      }, {
+        text: 'N°',
+        value: 'NroContrareferencia'
       }, {
         text: 'Registro',
         value: 'Registro'
@@ -129164,8 +129164,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     this.getData();
   },
   methods: {
-    verReporte: function verReporte(item) {
-      window.open("/refcon/referencias/".concat(item.IdReferencia, "/reporte"), '_blank');
+    showHoja: function showHoja(IdSolicitud) {
+      window.open("/refcon/contrareferencias/".concat(IdSolicitud, "/hoja"), '_blank');
     },
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -252758,17 +252758,7 @@ var render = function render() {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n                Guardar\n            ")]) : _vm._e(), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
-    attrs: {
-      color: "primary",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSubmit(true);
-      }
-    }
-  }, [_vm._v("\n                Guardar y Enviar\n            ")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+  }, [_vm._v("\n                Guardar\n            ")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
     attrs: {
       color: "success",
       loading: _vm.saving
@@ -252987,25 +252977,7 @@ var render = function render() {
       fn: function fn(_ref4) {
         var item = _ref4.item,
           index = _ref4.index;
-        return [item.IdReferenciaRefcon ? _c("v-btn", {
-          attrs: {
-            color: "info",
-            dark: "",
-            icon: "",
-            small: "",
-            loading: _vm.querying.includes(item.IdReferencia),
-            title: "Consulta estado"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.estadoReferencia(item.IdReferencia);
-            }
-          }
-        }, [_c("v-icon", {
-          attrs: {
-            small: ""
-          }
-        }, [_vm._v("mdi-reload")])], 1) : _vm._e(), _vm._v(" "), !item.IdReferenciaRefcon ? _c("v-btn", {
+        return [!item.Estado.IdEstado == 1 ? _c("v-btn", {
           attrs: {
             color: "orange",
             dark: "",
@@ -253023,7 +252995,21 @@ var render = function render() {
           attrs: {
             small: ""
           }
-        }, [_vm._v("mdi-send")])], 1) : _vm._e(), _vm._v(" "), _c("v-menu", {
+        }, [_vm._v("mdi-send")])], 1) : _vm._e(), _vm._v(" "), item.NroContrareferencia ? _c("v-btn", {
+          attrs: {
+            color: "#B51308",
+            dark: "",
+            icon: "",
+            small: "",
+            loading: _vm.sending.includes(item.IdSolicitud),
+            title: "Hoja de contrareferencia"
+          },
+          on: {
+            click: function click($event) {
+              return _vm.showHoja(item.IdSolicitud);
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-file-pdf-box")])], 1) : _vm._e(), _vm._v(" "), _c("v-menu", {
           attrs: {
             "offset-y": ""
           },
@@ -253061,7 +253047,7 @@ var render = function render() {
               return _vm.clickCrud("edit", item, index);
             }
           }
-        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Referencias", "Eliminar") && !item.IdReferenciaRefcon ? _c("v-list-item", {
+        }, [_c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), _vm.$canItem("Referencias", "Eliminar") && item.Estado.IdEstado == 1 ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item, index);

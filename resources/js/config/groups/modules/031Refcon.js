@@ -4,16 +4,16 @@ export default {
     title: "Refcon",
     items: [
         {
-            icon: "mdi-cloud-arrow-up",
+            icon: "mdi-cloud-arrow-left",
             title: "Referencias",
             to: { name: "refcon.referencias" },
             clave: "Referencias",
         },
         {
-            icon: "mdi-cloud-arrow-down",
+            icon: "mdi-cloud-arrow-right",
             title: "Contrareferencias",
-            to: { name: "refcon.contrareferencias"},
-            clave: "referencias",
+            to: { name: "refcon.contrareferencias" },
+            clave: "Contrareferencias",
         },
     ],
 };

@@ -36,8 +36,8 @@ class ContrareferenciaShowResource extends JsonResource
             'DescServicioDestino' => $this->DescServicioDestino,
             'Recomendaciones' => $this->Recomendaciones,
             'NotasObs' => $this->NotasObs,
-            'IdReferenciaOrigen' => $this->IdReferenciaOrigen,
-            'NroReferenciaOrigen' => $this->NroReferenciaOrigen,
+            'IdReferencia' => $this->IdReferencia,
+            'NroReferencia' => $this->NroReferencia,
 
             "Cita" => new SolicitudCitaResource($this->SolicitudCita),
 
