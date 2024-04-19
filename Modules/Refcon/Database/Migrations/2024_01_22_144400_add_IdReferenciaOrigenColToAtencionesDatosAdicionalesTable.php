@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class UpdateAtencionesDatosAdicionalesTable extends Migration
+class AddIdReferenciaOrigenColToAtencionesDatosAdicionalesTable extends Migration
 {
     /**
      * Run the migrations.
