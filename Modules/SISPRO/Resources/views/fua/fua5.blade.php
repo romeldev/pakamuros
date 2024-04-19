@@ -27,6 +27,7 @@
     $tamizajeSaludMental = $resultadoActividad('407');
 
     $consejeriaNutricional = $resultadoActividad('307');
+    $pab=$resultadoActividad('015');
 
     $imc = null;
     if( $peso && $talla){
@@ -77,7 +78,7 @@
         <td colspan="2" class="bbr bold dark">CRED N°</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">PAB (cm)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{$pab}}</td>
         <td colspan="1" class="bbr bold dark">EVALUACION INTEGRAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
