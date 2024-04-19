@@ -2,8 +2,6 @@
 
 namespace Modules\Laboratorio\Models\v1;
 
-namespace Modules\Laboratorio\Models;
-
 use App\Models\ModelBase;
 
 class ExamenPlantilla extends ModelBase
