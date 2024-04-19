@@ -29,7 +29,7 @@ class EgresoResource extends JsonResource
 
             'Observaciones' => $this->AtencionCe->CitaObservaciones,
 
-            'IdReferencia' => $this->Referencia->IdReferencia,
+            // 'IdReferencia' => $this->Referencia->IdReferencia, //no existe en prod
         ];
     }
 }
