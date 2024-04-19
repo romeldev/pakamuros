@@ -1,6 +1,6 @@
 export default [
     {
-        to: { name: "emer.atencion.filiacion" },
+        to: { name: "emer.atencion.%" },
         guard: "CAN",
         clave: "AtencionesE",
     }
