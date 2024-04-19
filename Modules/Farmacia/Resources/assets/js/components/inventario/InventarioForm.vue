@@ -266,19 +266,17 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                            <!-- <v-text-field label="F. Vencimiento" hide-details="auto" dense outlined
-                                :disabled="disable.FechaVencimiento" :readonly="readonly" v-model="form.FechaVencimiento"
-                                :loading="form.busy" type="date" :error-messages="form.errors.get('FechaVencimiento')">
-                            </v-text-field> -->
+                         
                             <v-text-field label="Fecha Vencimiento" hide-details="auto" dense outlined
                                 :readonly="readonly" type="date" v-model="form.FechaVencimiento" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaVencimiento')">
                             </v-text-field>
+                          
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Tipo Salida" hide-details="auto" dense outlined
                                 v-model="form.idTipoSalidaBienInsumo" :disabled="disable.idTipoSalidaBienInsumo"
-                                :error-messages="form.errors.get('idTipoSalidaBienInsumo')">
+                                :error-messages="form.errors.get('idTipoSalidaBienInsumo')" disabled>
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
@@ -288,7 +286,7 @@
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Precio Venta" hide-details="auto" dense outlined v-model="form.Precio"
-                                :disabled="disable.Precio" :error-messages="form.errors.get('Precio')">
+                                :disabled="disable.Precio" :error-messages="form.errors.get('Precio')" disabled>
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
@@ -363,17 +361,21 @@ export default {
            // Cantidad: 2,
            Cantidad:null,
            idProducto:null,
-           
+           Nombre: null,
             idUsuario:738,
             numeroInventario:null,
            // FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
-           FechaCreacion: Moment().format('Y-m-d H:i'),
+            FechaCreacion: Moment().format('Y-m-d H:i'),
            // FechaCreacion: Moment().format('d-m-Y'),
          //   FechaCreacion: null,
            // FechaCierre: Moment().format('Y-m-d H:i'),
                 // FechaCierre: Moment().format('Y-m-d H:i'),
                 // FechaModificacion: Moment().format('Y-m-d H:i'),
            // FechaVencimiento: Moment().format('Y-m-d H:i'),
+
+          
+     
+      
             idAlmacen:null,
             idEstadoInventario:1,
             idTipoInventario:null,
@@ -400,7 +402,9 @@ export default {
             Total: 0,
             DetallesProductos: []
         }),
+
         detallePr: [],
+        readonly: false,
         disable: new Form({
            // IdAlmacenDestino: false,
             idAlmacen: false,
@@ -409,6 +413,7 @@ export default {
             DetallesCant: false,
             DetallesHeaderAdd: false,
         })
+
     }),
     computed: {
         ...mapState({
@@ -418,6 +423,7 @@ export default {
             estadoInventario: state => state.farmacia.maestras.meta.estadoInventario || [],
 
         }),
+           
         respHeaders() {
             let headers = [
                 { text: 'Seleccionar', value: 'EsPreVenta', sortable: false, "width": "5rem"  },
@@ -541,7 +547,9 @@ export default {
                 Cantidad: this.form.Cantidad,
                 Precio: this.form.Precio,
                 Lote: this.form.Lote,
+                nombreProducto: this.form.Nombre,
                 total: this.form.Cantidad * this.form.Precio,
+                
                
             })
             let almaceno = this.form.DetallesProductos;
@@ -644,7 +652,6 @@ export default {
                 //edito
                // this.ocultoetiquetas = false; //ocultame etiquetas;
 
-
                //inventario
                let cabecera = data.inventarioCabeceras;
                cabecera.forEach(cab => {
@@ -656,32 +663,39 @@ export default {
                      //  nombre: cab.catalogo_bien_insumo.Nombre,
                       //  codigo: cab.codigo,
                        // nombreCatalogo: data.nombreCatalogo,
-                        Cantida: cab.Cantidad,
+                       // Cantida: cab.Cantidad,
                         Precio: cab.Precio,
                         idProducto: cab.idProducto,
                         Cantidad: cab.Cantidad,
                         tipoSalida: cab.tipoSalida,
+                        idCabecera:cab.idCabecera,
                         Total: 0,
                     });
                 
                });
 
-               let cabeceradetalle = data.inventarioCabeceraDetalle;
-               cabeceradetalle.forEach(det => {
-                this.form.DetallesProductos.push({
+                        let cabeceradetalle = data.inventarioCabeceraDetalle;
+                        cabeceradetalle.forEach(det => {
+                         console.log('det--->',det);
+                
+                        this.form.DetallesProductos.push({
+                    
+                        
                         RegistroSanitario: det.RegistroSanitario,
                         idProducto: det.idProducto,
-                        FechaVencimiento: det.FechaVencimiento,
-                        idTipoSalidaBienInsumo: det.idTipoSalidaBienInsumo, 
+                        FechaVencimiento:  det.FechaVencimiento.split(' ')[0],
+                        idTipoSalidaBienInsumo: det.IdTipoSalidaBienInsumo, 
                         Cantidad: det.Cantidad,
                         Precio: det.Precio,
                         Lote: det.Lote,
                         total: det.Cantidad * det.Precio,
+                        idCabeceraDetalle: det.idCabeceraDetalle,
+                         Nombre: det.Nombre,
+                       
+                   
                     })
                });
-
-
-                
+               this.$emit('habilita', false);
             }else{
                 this.disabledForm = true;
                 this.ocultoetiquetas = true; //ocultame etiquetas;
@@ -751,25 +765,30 @@ export default {
         },
         selectItem(itemIndex) {
             if (itemIndex === this.selectedItem) {
-                
-                // this.form.IdTipoSalidaBienInsumo = ""
-                // this.form.PrecioDistribucion = ""
-                this.form.idTipoSalidaBienInsumo = ""
-                this.form.Precio = ""
-               // this.form.idProducto =""
-            }else{
+                // Deseleccionar el ítem
+                this.selectedItem = null;
+                this.form.idTipoSalidaBienInsumo = "";
+                this.form.Precio = "";
+                this.form.Nombre = "";
+                this.form.cabecnom = "";
+                this.form.idProductoSeleccionado = null;
+                this.form.idProducto = null;
+            } else {
+                // Seleccionar el ítem
                 this.selectedItem = itemIndex;
                 console.log("Datos del ítem seleccionado:", itemIndex);
-                
-               // this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida
-               this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida
-                this.form.Precio = itemIndex.Precio
-                this.form.cabecnom = itemIndex.Nombre
-                this.form.idProductoSeleccionado = itemIndex.IdProducto
-                this.form.idProducto = itemIndex.idProducto
+
+                this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida;
+                this.form.Precio = itemIndex.Precio;
+               // this.form.cabecnom = '';
+                this.form.cabecnom = itemIndex.Nombre; // noombre
+                this.form.idProductoSeleccionado = itemIndex.IdProducto;
+                this.form.idProducto = itemIndex.idProducto;
+                this.form.Nombre = itemIndex.Nombre;
+               // this.form.DetallesProductos = [];
             }
-         //  this.addAll2(); 
-        },
+            },
+
         isSelected(item) {
             return item === this.selectedItem;
         },
@@ -1042,7 +1061,6 @@ export default {
             this.form.Detalles = [];
         },
         async changeConcepto() {
-
             this.form.idAlmacen  = this.form.IdTipoConcepto;
 
             this.clearByConcepto();
