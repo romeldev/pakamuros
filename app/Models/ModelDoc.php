@@ -3,7 +3,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class ModelDOC extends Model {
+class ModelDoc extends Model {
 
     public $timestamps = false;
 
