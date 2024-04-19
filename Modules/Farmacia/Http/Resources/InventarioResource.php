@@ -41,6 +41,7 @@ class InventarioResource extends JsonResource
            }
            $inventarioCabecerasArray[] = [
             'idInventario' => $this->idInventario,
+            'idCabecera'=> $this->idCabecera,
             'idProducto' => $this->idProducto,
          //   'codigo'=>$this->catalogoBienInsumo->Codigo,
         //    'nombreProducto'=>$this->catalogoBienInsumo->Nombre,
@@ -58,35 +59,38 @@ class InventarioResource extends JsonResource
            // 'nombreProducto' => $this->catalogoBienInsumo->Nombre,
            ];
        }
-    //    $inventarioCabeceraDetalleArray = [];
-    //    foreach ($inventarioCabeceraDetalle as $inventarioCabecerasDetalle) {
-    //        $tipo = null;
-    //        $tipoSalida = $inventarioCabecerasDetalle->tipoSalida;
-    //        if ($tipoSalida) {
-    //            $tipo = $tipoSalida->tipo;
-    //        }
-       
-    //        $inventarioCabeceraDetalleArray[] = [
-    //            'idInventario' => $this->idInventario,
-    //            'idProducto' => $this->idProducto,
-    //            'Lote' => $this->Lote,
-    //            // 'FechaVencimiento' => $inventarioCabecerasDetalle->FechaVencimiento->format('d-m-Y H:i'),
-    //            'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
-    //            'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,
-    //            'ts' => $this->tipoSalida->tipo,
-    //            //'ts'=>  $this->tipo,
-    //            'Cantidad' => $this->Cantidad,
-    //            'Precio' => $this->Precio,
-    //            'RegistroSanitario' => $this->RegistroSanitario,
-    //            'CantidadSaldo' => $this->CantidadSaldo,
-    //            'CantidadFaltante' => $this->CantidadFaltante,
-    //            'CantidadSobrante' => $this->CantidadSobrante,
-    //            'EsHistoricoSaldo' => $this->EsHistoricoSaldo,
-    //        ];
-    //    }
-
 
        $inventarioCabeceraDetalle = InventarioCabeceraDetalle::where('idInventario', $this->idInventario)->get();
+       $inventarioCabeceraDetalleArray = [];
+       foreach ($inventarioCabeceraDetalle as $inventarioDetalle) {
+           $tipo = null;
+           $catalogoBienInsumo = $inventarioDetalle->catalogoBienInsumo;
+           if ($catalogoBienInsumo) {
+            $nombre = $catalogoBienInsumo->Nombre;
+          
+           }
+       
+           $inventarioCabeceraDetalleArray[] = [
+               'idInventario' => $this->idInventario,
+               'idProducto' => $this->idProducto,
+               'Lote' => $this->Lote,
+               // 'FechaVencimiento' => $inventarioCabecerasDetalle->FechaVencimiento->format('d-m-Y H:i'),
+               'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
+               'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,
+             //  'ts' => $this->tipoSalida->tipo,
+               //'ts'=>  $this->tipo,
+               'Cantidad' => $this->Cantidad,
+               'Precio' => $this->Precio,
+               'RegistroSanitario' => $this->RegistroSanitario,
+               'CantidadSaldo' => $this->CantidadSaldo,
+               'CantidadFaltante' => $this->CantidadFaltante,
+               'CantidadSobrante' => $this->CantidadSobrante,
+               'EsHistoricoSaldo' => $this->EsHistoricoSaldo,
+           ];
+       }
+
+
+     
 
     //    $catalogoBienInsumo = $this->InventarioCabecera->catalogoBienInsumo;
     //    if ($catalogoBienInsumo) {

@@ -14,23 +14,26 @@
                 <!-- <template v-slot:[`item.Lote`]="{ item, index }">
                     <textarea rows="1" v-model="item.Lote"/>
                 </template> -->
+                <template v-slot:[`item.Nombre`]="{ item, index }">
+                    <input type="text" v-model="item.nombreProducto" :disabled="habilita" />
+                </template>
                 <template v-slot:[`item.FechaVencimiento`]="{ item, index }">
-                    <textarea rows="1" v-model="item.FechaVencimiento"/>
+                    <input type="date" v-model="item.FechaVencimiento" :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.idTipoSalidaBienInsumo`]="{ item, index }">
-                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo"/>
+                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo" />
                 </template>
                 <template v-slot:[`item.Cantidad`]="{ item, index }">
-                    <textarea rows="1" v-model="item.Cantidad"/>
+                    <input type="number" v-model="item.Cantidad" />
                 </template>
                 <template v-slot:[`item.PrecioDistribucion`]="{ item, index }">
-                    <textarea rows="1" v-model="item.Precio"/>
+                    <input type="number" v-model="item.Precio" :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.RegistroSanitario`]="{ item, index }">
                     <textarea rows="1" v-model="item.RegistroSanitario"/>
                 </template>
                 <template v-slot:[`item.Lote`]="{ item, index }">
-                    <textarea rows="1" v-model="item.Lote"/>
+                    <textarea rows="1" v-model="item.Lote" />
                 </template>
 
               
@@ -74,8 +77,10 @@ export default {
     
         return {
             cab:null,
+            habilita: true, //disabled
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
+                { text: "Nombre P.", value: "Nombre", sortable: false, "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "Tipo", value: "idTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
@@ -106,7 +111,19 @@ watch: {
     methods: {
         removeDetail(index) {
             let rm = this.form.splice(index, 1);
-           
+           //metodo para eliminar
+           //validar => id
+           if(index.idCabeceraDetalle == undefined){
+            //registrando
+           }else{
+            //edit
+            let id = index.idCabeceraDetalle;
+            //metodo para eliminar;
+
+           }
+           //back if(id != 'nodeleted'){ eliminar }
+           console.log('index--->',index.idCabeceraDetalle
+)
         },
         
         async getData(resetPage = true) {
