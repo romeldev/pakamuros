@@ -3,6 +3,7 @@
 return [
 
     'fetch_bridge' => env('FETCH_BRIDGE', 'http://192.168.32.123:8000/api/fetch'),
+    'consulta_sis_with_bridge' => env('CONSULTA_SIS_WITH_BRIDGE', false),
 
 
     /*

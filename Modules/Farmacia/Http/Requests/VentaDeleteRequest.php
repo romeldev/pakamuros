@@ -55,6 +55,9 @@ class VentaDeleteRequest extends FormRequest
             #P,D,N
             'IdAlmacen'               => 'required',
             'Detalles'                => 'required|array|min:1',
+            'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
+            'Detalles.*.Precio'         => 'required|numeric|gt:0',
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
         ];
 
         return $rules;

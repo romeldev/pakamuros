@@ -1,7 +1,9 @@
 <template>
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
-            <b>DETALLE PRODUCTOS</b>
+            <!-- <b>DETALLE PRODUCTOS</b> -->
+             <b style="margin-bottom: 25px;"></b>
+     
             <!-- <v-btn x-small rounded class="primary ml-3" @click="openBuscarMedicamento()">
                 Buscar
             </v-btn> -->
@@ -15,17 +17,20 @@
                 <template v-slot:[`item.FechaVencimiento`]="{ item, index }">
                     <textarea rows="1" v-model="item.FechaVencimiento"/>
                 </template>
-                <template v-slot:[`item.IdTipoSalidaBienInsumo`]="{ item, index }">
-                    <textarea rows="1" v-model="item.IdTipoSalidaBienInsumo"/>
+                <template v-slot:[`item.idTipoSalidaBienInsumo`]="{ item, index }">
+                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo"/>
                 </template>
                 <template v-slot:[`item.Cantidad`]="{ item, index }">
                     <textarea rows="1" v-model="item.Cantidad"/>
                 </template>
                 <template v-slot:[`item.PrecioDistribucion`]="{ item, index }">
-                    <textarea rows="1" v-model="item.PrecioDistribucion"/>
+                    <textarea rows="1" v-model="item.Precio"/>
                 </template>
                 <template v-slot:[`item.RegistroSanitario`]="{ item, index }">
                     <textarea rows="1" v-model="item.RegistroSanitario"/>
+                </template>
+                <template v-slot:[`item.Lote`]="{ item, index }">
+                    <textarea rows="1" v-model="item.Lote"/>
                 </template>
 
               
@@ -56,7 +61,7 @@ export default {
     props: {
         form: {
             type: Array,
-            required: true
+            required: true,
         },
 
         detallePr: {
@@ -68,26 +73,63 @@ export default {
     data() {
     
         return {
+            cab:null,
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
-                { text: "Tipo", value: "IdTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
+                { text: "Tipo", value: "idTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio", value: "PrecioDistribucion", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "total", sortable: false, "width": "5rem" },
                 { text: "Registro Sanit.", value: "RegistroSanitario", sortable: false, "width": "7rem" },
+                { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
               //  { text: "", value: "actions", sortable: false, "width": "24px" }
                { text: '', value: 'actions', width: 60, align: 'right' }
             ],
         }
     },
 
+watch: {
+    form: {
+        handler(newVal, oldVal) {
+            // Verificar si form tiene elementos y actualizar cab con el primer registro de item.Cantidad
+            if (newVal.length > 0) {
+                this.cab = newVal[newVal.length - 1].nombreDistribucion;
+                // this.cab = newVal[0].nombreDistribucion;
+            }
+        },
+        immediate: true // Para que se ejecute el watcher inmediatamente después de la creación del componente
+    }
+},
+
 
     methods: {
         removeDetail(index) {
             let rm = this.form.splice(index, 1);
            
-        }
+        },
+        
+        async getData(resetPage = true) {
+            if (resetPage) this.page = 1
+            try {
+                this.loading = true
+                this.items = []
+                const params = {
+                    ...this.filtro.data(),
+                    tipoPrecioNiNs: this.tipoPrecioNiNs,
+                    itemsPerPage: this.itemsPerPage,
+                    page: this.page,
+                    service: 'medicamentos'
+                }
+                const { data } = await axios.get(`/farmacia/common`, { params })
+                this.items = data.data
+                this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
      
     }
 }

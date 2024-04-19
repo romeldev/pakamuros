@@ -12,8 +12,6 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
-use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
-use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class NotaIngresoStoreRequest extends FormRequest
 {
@@ -25,46 +23,46 @@ class NotaIngresoStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'MovNumero' => "nullable",
-            'MovTipo' => "nullable",
-            'FechaCreacion' => "nullable",
-            'Estado' => "nullable",
-            'IdAlmacenOrigen' => "required|numeric",
-            'IdAlmacenDestino' => "required|numeric",
+            'MovNumero'                 => "nullable",
+            'MovTipo'                   => "nullable",
+            'FechaCreacion'             => "nullable",
+            'Estado'                    => "nullable",
+            'IdAlmacenOrigen'           => "required|numeric",
+            'IdAlmacenDestino'          => "required|numeric",
             //
-            'IdTipoConcepto' => "required|numeric",
-            'DocumentoIdTipo' => "required|numeric",
-            'DocumentoOrigenId' => "required|numeric",
-            'IdTipoCompra' => "nullable|numeric",
-            'Observaciones' => "nullable",
+            'IdTipoConcepto'            => "required|numeric",
+            'DocumentoIdTipo'           => "required|numeric",
+            'DocumentoOrigenId'         => "required|numeric",
+            'IdTipoCompra'              => "nullable|numeric",
+            'Observaciones'             => "nullable",
             //
-            'DocumentoNumero' => "nullable",
-            'DocumentoOrigenNumero' => "nullable",
-            'IdTipoProceso' => "nullable|numeric",
-            'FechaRecepcion' => "required|date",
-            'FechaDocOrigen' => "nullable",
-            'NumeroProceso' => "nullable",
+            'DocumentoNumero'           => "nullable",
+            'DocumentoOrigenNumero'     => "nullable",
+            'IdTipoProceso'             => "nullable|numeric",
+            'FechaRecepcion'            => "required|date",
+            'FechaDocOrigen'            => "nullable",
+            'NumeroProceso'             => "nullable",
             //RUC
-            'IdProveedor' => "nullable|numeric",
-            'RUC' => "nullable",
-            'Proveedor' => "nullable",
-            'Foraneo' => "nullable",
-            'IdComprobantePago' => "nullable",
-            'Serie' => "nullable",
-            'Correlativo' => "nullable",
-            'RazonSocial' => "nullable",
-            'IdCuenta' => "nullable",
-            'CuentaInfo' => "nullable",
-            'HC' => "nullable",
-            'Paciente' => "nullable",
-            'Detalles' => "nullable",
+            'IdProveedor'               => "nullable|numeric",
+            'RUC'                       => "nullable",
+            'Proveedor'                 => "nullable",
+            'Foraneo'                   => "nullable",
+            'IdComprobantePago'         => "nullable",
+            'Serie'                     => "nullable",
+            'Correlativo'               => "nullable",
+            'RazonSocial'               => "nullable",
+            'IdCuenta'                  => "nullable",
+            'CuentaInfo'                => "nullable",
+            'HC'                        => "nullable",
+            'Paciente'                  => "nullable",
+            'Detalles'                  => "nullable",
             // PRODUCTOS
-            'TipoPrecioNiN' => "nullable",
+            'TipoPrecioNiN'             => "nullable",
             'EsUnaDonacionOestrategico' => "nullable",
-            // "Detalles" => "required|array|gt:0",
-            "Detalles.*.IdProducto" => "required|numeric",
-            "Detalles.*.Cantidad" => "required|numeric|gt:0",
-            "Detalles.*.Precio" => "required|numeric|gt:0",
+            'Detalles'                  => 'required|array|min:1',
+            "Detalles.*.IdProducto"     => "required|numeric",
+            "Detalles.*.Cantidad"       => "required|numeric|gt:0",
+            "Detalles.*.Precio"         => "required|numeric|gt:0",
             'Detalles.*.Total'          => 'required|numeric|gt:0',
         ];
     }

@@ -292,10 +292,10 @@ class Empleado extends ModelSIGH implements JWTSubject
             $this->Medico->Colegiatura = $data['Colegiatura'];
             $this->Medico->LoteHIS = $data['LoteHis'];
             $this->Medico->idColegioHIS = $data['IdColegioHis'];
-            $this->Medico->IdEspecialidad = $data['IdEspecialidad'];
+            $this->Medico->IdEspecialidad = $data['IdEspecialidad']?? null;
             $this->Medico->rne = $data['Rne'];
             // $this->Medico->egresado = $data['Egresado']?? false;
-            $this->Medico->egresado = $data['IdEspecialidad']? ($data['Rne']? false: true): null;
+            $this->Medico->egresado = $this->Medico->IdEspecialidad? ($data['Rne']? false: true): null;
             $this->Medico->save();
 
             $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');

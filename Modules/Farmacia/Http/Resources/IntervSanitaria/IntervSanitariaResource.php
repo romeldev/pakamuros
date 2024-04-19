@@ -27,7 +27,7 @@ class IntervSanitariaResource extends JsonResource
             'AlmacenOrigen'         => $this->origen->descripcion,
             'AlmacenDestino'        => $this->destino->descripcion,
             'TipoDocAbreviatura'    => $this->tipoDocumento->Abreviatura,
-            'Paciente'              => $this->programa->paciente->ApellidosNombres,
+            'Paciente'              => $this->programa->paciente->ApellidosNombres ?? null,
         ];
     }
 }

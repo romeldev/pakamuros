@@ -18,6 +18,7 @@ class OrdenListResources extends JsonResource
         return [
             'IdOrdenLaboratorio'    => $this->IdOrdenLaboratorio,
             'IdCuenta'              => $this->id_atencion,
+            'IdReceta'              => $this->IdReceta,
             'ApellidosNombres'      => $this->ApellidosNombres,
             'NroDocumento'          => $this->NroDocumento,
             'NroHistoriaClinica'    => $this->NroHistoriaClinica,

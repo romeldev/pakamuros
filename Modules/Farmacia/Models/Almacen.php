@@ -29,7 +29,7 @@ class Almacen  extends ModelSIGH
 
     public function scopeDisplaySelect($builder)
     {
-        return $builder->get()->transform(function ($item) {
+        return $builder->orderBy('descripcion')->get()->transform(function ($item) {
             return [
                 'value' => $item->idAlmacen,
                 'text'  => $item->descripcion,
@@ -89,15 +89,35 @@ class Almacen  extends ModelSIGH
         return trim($value);
     }
 
+    public function setRegenerarDiasAttribute(?array $value)
+    {
+        $this->attributes['regenerarDias'] = isset($value) ?  implode('', $value) : null;
+    }
+
     public function getRegenerarDiasAttribute($value)
     {
-        return trim($value) ? str_split( $value,1) : [];
+        return trim($value) ? str_split($value, 1) : [];
     }
 
     public function saveData($request)
     {
-        $this->descripcion = $request->descripcion;
+        $action = 'A';
+        $this->descripcion = $request->Descripcion;
+        $this->idTipoLocales = $request->IdTipoLocales;
+        $this->idTipoSuministro = $request->IdTipoSuministro;
+        $this->idEstado = $request->IdEstado;
+        $this->codigoSISMED = $request->CodigoSISMED;
+        $this->regenerarDias = $request->RegenerarDias;
+        $this->regenerarHora = $request->RegenerarHora;
+        $this->regenerarEstado = $request->RegenerarEstado;
+        if ($this->idAlmacen > 0) {
+            $action = 'M';
+            //UPDATE
+        } else {
+            $this->idAlmacen = Almacen::withoutGlobalScopes()->max('idAlmacen') + 1;
+        }
         $this->save();
+        auditSIGH($this, $action);
         return $this;
     }
 

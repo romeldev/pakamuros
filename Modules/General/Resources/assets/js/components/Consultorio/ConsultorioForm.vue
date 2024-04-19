@@ -299,8 +299,7 @@
                                                     v-model="form.GeneraFuaEnCita"
                                                     hide-details="auto"
                                                     :error="form.errors.has('GeneraFuaEnCita')"
-                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"
-                                                    :disabled="!this.form.UsaFua"
+                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>

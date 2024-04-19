@@ -52,29 +52,29 @@ class InventarioRequest extends FormRequest
         return [
             //
             'idInventario' => 'nullable|integer',
-            'idAlmacen' => 'required|integer',
+            'idAlmacen' => 'nullable|integer',
             'numeroInventario'=> 'nullable|string',
-            'FechaCierre' => 'nullable|datetime',
-            'FechaCreacion' => 'required',
-            'FechaModificacion' => 'nullable|datetime',
+         //  'FechaCierre' => 'nullable|datetime',
+          'FechaCierre' => 'nullable|date_format:Y-m-d',
+            //'FechaCreacion' => 'nullable|datetime',
+            'FechaCreacion' => 'nullable|date_format:Y-m-d',
+            //'FechaModificacion' => 'nullable|datetime',
+           'FechaModificacion' => 'nullable|date_format:Y-m-d',
             'idEstadoInventario' => 'required|integer',
             'idUsuario' => 'nullable|integer',
             'idTipoInventario' => 'required|integer',
             //
-            
-           // 'IdAlmacenOrigen' => "required|numeric",
-           // 'IdAlmacenDestino' => "required|numeric",
-            //
-          //  'IdTipoConcepto' => "required|numeric",
+           // 'idInventario' => 'nullable|integer',
+           // 'idProducto' => 'nullable|integer',
+        //     "Detalles.*.Cantidad" => 'nullable|integer',
+        //    // 'Cantidad'=> 'nullable|integer',
+        //     'Precio' => 'nullable|numeric',
+        //     'Total' => 'nullable|numeric',
+        //     'CantidadSaldo' => 'nullable|integer',
+        //     'CantidadFaltante' => 'nullable|integer',
+        //     'CantidadSobrante' => 'nullable|integer',
+      
 
-            // PRODUCTOS
-             'TipoPrecioNiN' => "nullable",
-             'EsUnaDonacionOestrategico' => "nullable",
-          //  "Detalles" => "required|array|gt:0",
-            // "Detalles.*.IdProducto" => "required|numeric",
-            // "Detalles.*.Cantidad" => "required|numeric|gt:0",
-            // "Detalles.*.Precio" => "required|numeric|gt:0",
-            // 'Detalles.*.Total'  => 'required|numeric|gt:0',
         ];
     }
     

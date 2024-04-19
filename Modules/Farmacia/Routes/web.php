@@ -69,7 +69,7 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
-    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy','update'])->parameters(['inventario' => 'inventario']);
+    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy', 'update'])->parameters(['inventario' => 'inventario']);
     Route::get('inventario/{inventario}/index', 'InventarioController@index');
     //Route::get('inventario/{inventario}/update', 'InventarioController@update');
 
@@ -81,7 +81,6 @@ Route::group(['prefix' => 'farmacia'], function () {
         //nota de salida
         Route::apiResource('salida', 'NotaSalidaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['salida' => 'salida']);
         Route::get('salida/{salida}/{formato}', 'NotaSalidaController@export');
-
     });
     Route::group(['prefix' => 'almacen/nota'], function () {
         //nota de ingreso
@@ -97,5 +96,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         ->parameters(['intervencion-sanitaria' => 'programa']);
     Route::get('intervencion-sanitaria/{salida}/{formato}', 'IntervencionSanitariaController@export');
     Route::apiResource('dependencia', 'DependenciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['dependencia' => 'dependencia']);
-    Route::apiResource('/', 'FarmaciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['farmacia' => 'farmacia']);
+    Route::apiResource('almacen', 'FarmaciaController')->only(['index', 'update', 'store', 'destroy'])->parameters(['almacens' => 'almacens']);
+    //donacion
+    Route::apiResource('donacion', 'DonacionController')->only(['index', 'store', 'show', 'destroy'])->parameters(['donacion' => 'donacion']);
+    Route::get('donacion/{salida}/{formato}', 'DonacionController@export');
 });

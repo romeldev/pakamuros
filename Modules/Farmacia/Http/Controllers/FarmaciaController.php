@@ -19,31 +19,32 @@ class FarmaciaController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'Descripcion' => 'required',
+            'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion',
             'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED',
             'IdEstado' => 'required|boolean',
         ]);
-        $dependencia = new Almacen();
-        // $dependencia->saveData($request);
-        return DependenciaResource::make($dependencia);
+        $almacen = new Almacen();
+        $almacen->saveData($request);
+        return DependenciaResource::make($almacen);
     }
 
-    public function update(Request $request,Almacen  $dependencia)
+    public function update(Request $request,Almacen  $almacen)
     {
         $id = $request->IdAlmacen;
         $request->validate([
-            'Descripcion' => 'required',
+            'Descripcion' => 'required|max:50|unique:sigh.dbo.farmAlmacen,descripcion,' . $id . ',idAlmacen',
             'CodigoSISMED' => 'nullable|unique:sigh.dbo.farmAlmacen,codigoSISMED,' . $id . ',idAlmacen',
             'IdEstado' => 'required|boolean',
         ]);
-        // $dependencia->saveData($request);
-        return DependenciaResource::make($dependencia);
+        $almacen->saveData($request);
+        return DependenciaResource::make($almacen);
     }
 
-    public function destroy(Almacen $dependencia)
+    public function destroy(Almacen $almacen)
     {
-        $dependencia->idEstado = 0;
-        $dependencia->save();
+        $almacen->idEstado = 0;
+        $almacen->save();
+        auditSIGH($almacen, 'E');
         return response()->json('ok');
     }
 
@@ -57,9 +58,9 @@ class FarmaciaController extends Controller
         ->where('idTipoLocales', '!=', 'X')
             ->OrderBy('descripcion', 'asc');
 
-        // dd($request->all());
         isset($request->descripcion) && $query->where('descripcion', 'like', '%' . $request->descripcion . '%');
         isset($request->codigoSISMED) && $query->where('codigoSISMED', 'like', '%' . $request->codigoSISMED . '%');
+        isset($request->idEstado) && $query->where('idEstado',  $request->idEstado);
         return $query;
     }
 }

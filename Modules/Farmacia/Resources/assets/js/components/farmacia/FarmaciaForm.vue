@@ -10,23 +10,24 @@
             <v-row dense>
                 <v-col cols="12">
                     <v-text-field label="Nombre" hide-details="auto" dense outlined clearable v-model="form.Descripcion"
-                        :readonly="readonly" :loading="form.busy" :error-messages="form.errors.get('Descripcion')">
+                        maxlength="50" :readonly="readonly" :loading="form.busy"
+                        :error-messages="form.errors.get('Descripcion')">
                     </v-text-field>
                 </v-col>
                 <v-col cols="6">
-                    <v-autocomplete label="Tipo local" hide-details="auto" dense outlined readonly disabled
+                    <v-autocomplete label="Tipo local" hide-details="auto" dense outlined :readonly="readonly"
                         v-model="form.IdTipoLocales" :items="meta['tiposLocales']" :loading="form.busy"
                         :error-messages="form.errors.get('IdTipoLocales')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6">
-                    <v-autocomplete label="Tipo suministro" hide-details="auto" dense outlined disabled
+                    <v-autocomplete label="Tipo suministro" hide-details="auto" dense outlined :readonly="readonly"
                         v-model="form.IdTipoSuministro" :items="meta['tiposSuministros']" :loading="form.busy"
                         :error-messages="form.errors.get('IdTipoSuministro')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="Codigo SISMED" hide-details="auto" dense outlined clearable
+                    <v-text-field label="Codigo SISMED" hide-details="auto" dense outlined clearable maxlength="11"
                         v-model="form.CodigoSISMED" :readonly="readonly" :loading="form.busy"
                         :error-messages="form.errors.get('CodigoSISMED')">
                     </v-text-field>
@@ -90,13 +91,13 @@ export default {
         title: "FORMULARIO DEPENDENCIA EXTERNA",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia",
+        apiUrl: "/farmacia/almacen",
         srv_id: null,
         meta: [],
         form: new Form({
             IdAlmacen: null,
             Descripcion: null,
-            IdTipoLocales: 'X',
+            IdTipoLocales: null,
             IdTipoSuministro: null,
             IdEstado: true,
             CodigoSISMED: null,
@@ -149,7 +150,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.IdAlmacen);
                     this.$emit("event:success", data);
                 } else {

@@ -53,10 +53,16 @@ export default {
             clave: "DependenciaExt",
         },
         {
+            icon: "img-corazon",
+            title: "Despacho Donanciones",
+            to: { name: "farmacia.donacion" },
+            clave: "DespachoDonaciones",
+        },
+        {
             icon: "img-farmacia",
             title: "Farmacias",
             to: { name: "farmacia" },
-            clave: "DependenciaExt",
+            clave: "FarmAlmacen",
         },
 
     ],
