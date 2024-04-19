@@ -25,6 +25,8 @@ class System extends Model
             'AtencionCeFechaExacta' => Parametro::findKey('CE_ATENCION.FECHA_EXACTA'),
 
             'ArfsisActivo' => param('ARFSIS.ACTIVO')=='1',
+
+            'AppFirma' => param('FIRMA.APP_URL'),
         ];
     }
 }

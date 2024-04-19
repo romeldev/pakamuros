@@ -3,11 +3,11 @@
 namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
-use Modules\CentroQuirurgico\Traits\Reportable;
+use Modules\Firma\Traits\Documentable;
 
 class ReporteCirujano extends ModelBase
 {
-    use Reportable;
+    use Documentable;
 
     protected $table = 'cqx_reportes_cirujano';
 
@@ -77,6 +77,7 @@ class ReporteCirujano extends ModelBase
     {
         return $this->belongsToMany(TipoDrenaje::class, ReporteCirujanoDrenaje::class, 'IdReporteCirujano', 'IdTipoDrenaje', 'IdReporteCirujano', 'IdTipoDrenaje');
     }
+
 
     public function saveData($request)
     {
