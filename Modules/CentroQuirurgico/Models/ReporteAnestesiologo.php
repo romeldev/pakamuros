@@ -3,11 +3,11 @@ namespace Modules\CentroQuirurgico\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Servicio;
-use Modules\CentroQuirurgico\Traits\Reportable;
+use Modules\Firma\Traits\Documentable;
 
 class ReporteAnestesiologo extends ModelBase
 {
-    use Reportable;
+    use Documentable;
     
     protected $table = 'cqx_reportes_anestesiologo';
 

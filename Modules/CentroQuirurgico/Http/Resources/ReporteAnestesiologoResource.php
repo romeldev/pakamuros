@@ -35,6 +35,9 @@ class ReporteAnestesiologoResource extends JsonResource
             'OtroDestinoPaciente' => $this->OtroDestinoPaciente,
             'Grafica' => $this->Grafica,
             'Balance' => $this->Balance,
+
+            'IdDocumento' => $this->Documento->IdDocumento,
+            'TieneFirmas' => $this->Documento->TieneFirmas,
         ];
     }
 }
