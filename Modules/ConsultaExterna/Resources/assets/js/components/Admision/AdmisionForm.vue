@@ -892,6 +892,7 @@ export default {
         },
 
         async onSubmit() {
+            
             // verificar citas mayores a la fecha de hoy
             const citasPosteriores = this.historial.filter(item => {
                 // const now = this.$moment('2023-12-12T16:30:00.000000Z')

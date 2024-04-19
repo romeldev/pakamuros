@@ -101,7 +101,11 @@ export default {
 
     methods: {
         clickCrud(action = 'select', item = null) {
-            this.$emit('click:crud', { action, item })
+            console.log('selecionado');
+            this.$emit('click:crud', { 
+                action, 
+                item 
+            })
         },
 
         async open({ action = "create", item = null }) {
