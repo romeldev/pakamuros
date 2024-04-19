@@ -81166,7 +81166,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     onSubmit: function onSubmit() {
       var _this13 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
-        var citasPosteriores, message, method, url, _yield$_this13$form$s, data, formData;
+        var citasPosteriores, message;
         return _regeneratorRuntime().wrap(function _callee9$(_context9) {
           while (1) switch (_context9.prev = _context9.next) {
             case 0:
@@ -81177,76 +81177,93 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 var fecha = _this13.$moment(item.Fecha);
                 return fecha.isAfter(now, 'day');
               });
-              if (!(citasPosteriores.length > 0)) {
-                _context9.next = 5;
-                break;
-              }
-              message = "Existen ".concat(citasPosteriores.length, " CITAS mayores a HOY (color rojo). \xBFDesea continuar?");
-              if (confirm(message)) {
-                _context9.next = 5;
-                break;
-              }
-              return _context9.abrupt("return");
-            case 5:
-              _context9.prev = 5;
-              _this13.saving = true;
-              _this13.form.clear();
-              method = _this13.action == 'edit' ? 'PUT' : _this13.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this13.apiResource) : "".concat(_this13.apiResource, "/").concat(_this13.form.IdAtencion);
-              _context9.next = 12;
-              return _this13.form.submit(method, url);
-            case 12:
-              _yield$_this13$form$s = _context9.sent;
-              data = _yield$_this13$form$s.data;
-              // return
-              if (_this13.action == 'create') {
-                _this13.$toast('success', 'Cita registrada!');
-                _this13.$emit('submited', {
-                  action: _this13.action,
-                  item: data.data,
-                  index: _this13.itemIndex
+              if (citasPosteriores.length > 0) {
+                //if(!confirm(message)) return
+                message = "Existen ".concat(citasPosteriores.length, " CITAS mayores a HOY (color rojo). \xBFDesea continuar?");
+                _this13.$store.dispatch("SHOW_CONFIRM", {
+                  title: "",
+                  message: message,
+                  icon: "question",
+                  callback: function callback() {
+                    _this13.submit();
+                  }
                 });
-                _this13.$refs.PrintTicket.open(data.data.IdAtencion);
-                formData = data.data;
-                formData.FechaIngreso = _this13.$moment(formData.FechaIngreso).format('YYYY-MM-DD');
-                formData.FechaReferencia = formData.FechaReferencia ? _this13.$moment(formData.FechaReferencia).format('YYYY-MM-DD') : null;
-                _this13.form.fill(data.data);
-                _this13.action = 'show';
-                if (!_this13._generarFuaEnCita) {
-                  _this13.close();
-                }
-              } else if (_this13.action == 'edit') {
-                _this13.$toast('success', 'Cita actualizada!');
-                _this13.$emit('submited', {
-                  action: _this13.action,
-                  item: data.data,
-                  index: _this13.itemIndex
-                });
-                _this13.close();
-              } else if (_this13.action == 'delete') {
-                _this13.$toast('info', 'Cita eliminada!');
-                _this13.$emit('submited', {
-                  action: _this13.action,
-                  item: _this13.form.data(),
-                  index: _this13.itemIndex
-                });
-                _this13.close();
+              } else {
+                _this13.submit();
               }
-              _context9.next = 20;
-              break;
-            case 17:
-              _context9.prev = 17;
-              _context9.t0 = _context9["catch"](5);
-              _this13.$toast('error', _context9.t0.message);
-            case 20:
-              _context9.prev = 20;
-              _this13.saving = false;
-              return _context9.finish(20);
-            case 23:
+            case 2:
             case "end":
               return _context9.stop();
           }
-        }, _callee9, null, [[5, 17, 20, 23]]);
+        }, _callee9);
+      }))();
+    },
+    submit: function submit() {
+      var _this14 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
+        var method, url, _yield$_this14$form$s, data, formData;
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) switch (_context10.prev = _context10.next) {
+            case 0:
+              _context10.prev = 0;
+              _this14.saving = true;
+              _this14.form.clear();
+              method = _this14.action == 'edit' ? 'PUT' : _this14.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this14.apiResource) : "".concat(_this14.apiResource, "/").concat(_this14.form.IdAtencion);
+              _context10.next = 7;
+              return _this14.form.submit(method, url);
+            case 7:
+              _yield$_this14$form$s = _context10.sent;
+              data = _yield$_this14$form$s.data;
+              // return
+              if (_this14.action == 'create') {
+                _this14.$toast('success', 'Cita registrada!');
+                _this14.$emit('submited', {
+                  action: _this14.action,
+                  item: data.data,
+                  index: _this14.itemIndex
+                });
+                _this14.$refs.PrintTicket.open(data.data.IdAtencion);
+                formData = data.data;
+                formData.FechaIngreso = _this14.$moment(formData.FechaIngreso).format('YYYY-MM-DD');
+                formData.FechaReferencia = formData.FechaReferencia ? _this14.$moment(formData.FechaReferencia).format('YYYY-MM-DD') : null;
+                _this14.form.fill(data.data);
+                _this14.action = 'show';
+                if (!_this14._generarFuaEnCita) {
+                  _this14.close();
+                }
+              } else if (_this14.action == 'edit') {
+                _this14.$toast('success', 'Cita actualizada!');
+                _this14.$emit('submited', {
+                  action: _this14.action,
+                  item: data.data,
+                  index: _this14.itemIndex
+                });
+                _this14.close();
+              } else if (_this14.action == 'delete') {
+                _this14.$toast('info', 'Cita eliminada!');
+                _this14.$emit('submited', {
+                  action: _this14.action,
+                  item: _this14.form.data(),
+                  index: _this14.itemIndex
+                });
+                _this14.close();
+              }
+              _context10.next = 15;
+              break;
+            case 12:
+              _context10.prev = 12;
+              _context10.t0 = _context10["catch"](0);
+              _this14.$toast('error', _context10.t0.message);
+            case 15:
+              _context10.prev = 15;
+              _this14.saving = false;
+              return _context10.finish(15);
+            case 18:
+            case "end":
+              return _context10.stop();
+          }
+        }, _callee10, null, [[0, 12, 15, 18]]);
       }))();
     }
   }
