@@ -39,6 +39,11 @@ export default {
             state.reporteAnestesiologo = value
         },
 
+        SET_DOC_REPORTE_CIRUJANO: (state, value) => {
+            state.reporteCirujano.IdDocumento = value.IdDocumento 
+            state.reporteCirujano.TieneFirmas = value.TieneFirmas
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = null

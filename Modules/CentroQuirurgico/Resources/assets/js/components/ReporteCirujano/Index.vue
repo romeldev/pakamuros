@@ -118,16 +118,35 @@
         </v-card-text>
         <v-divider class="my-0"></v-divider>
         <v-card-actions>
+            <Firma ref="Firma" />
+
             <v-spacer></v-spacer>
             <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn> -->
-            <v-btn color="info" @click="goReport()"
-                v-if="form.IdReporteCirujano"
-            >Documento</v-btn>
+            <v-btn color="warning" @click="signDoc()"
+                v-if="form.IdDocumento"
+                :loading="generating"
+            >
+                Firmar
+            </v-btn>
+
+            <v-btn color="info" @click="generateDoc()"
+                v-if="!form.IdDocumento"
+                :loading="generating"
+            >
+                Generar
+            </v-btn>
+            <v-btn color="info" @click="showDoc()"
+                v-if="form.IdDocumento"
+                :loading="generating"
+            >
+                Documento
+            </v-btn>
+
             <v-btn
                 color="success"
                 @click="onUpdate()"
                 :loading="saving"
-                v-if="form.IdReporteCirujano"
+                v-if="form.IdReporteCirujano && !form.IdDocumento"
             >Actualizar</v-btn>
 
             <v-btn
@@ -170,7 +189,13 @@ export default {
                 Diagnosticos: [],
                 Procedimientos: [],
                 Drenajes: [],
+
+
+                IdDocumento: null,
+                TieneFirmas: false,
             }),
+
+            generating: false,
         }
     },
 
@@ -186,6 +211,8 @@ export default {
 
     watch: {
         'reporteCirujano': {
+            deep: true,
+            immediate: true,
             handler(value) {
                 if(value?.IdReporteCirujano) {
                     this.form.fill(value)
@@ -194,13 +221,30 @@ export default {
                     this.form.IdProgramacion = this.programacion.IdProgramacion
                 }
             },
-            immediate: true
         }
     },
 
     methods: {
-        goReport() {
-            const url = `${this.apiResource}/${this.form.IdReporteCirujano}/report`
+        signDoc() {
+            this.$refs.Firma.open(this.form.IdDocumento)
+        },
+
+        async generateDoc(){
+            try {
+                this.generating = true
+                const {data} = await this.form.get(`${this.apiResource}/${this.form.IdReporteCirujano}/generate`)
+                this.$toast('success', 'Documento generado correctamente');
+                this.$store.commit('cqx/atencion/SET_DOC_REPORTE_CIRUJANO', data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al generar documento');
+            } finally {
+                this.generating = false
+            }
+        },
+
+        showDoc() {
+            const url = `${this.apiResource}/${this.form.IdReporteCirujano}/documento`
             window.open(url, '_blank')
         },
 

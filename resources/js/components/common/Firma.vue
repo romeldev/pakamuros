@@ -34,6 +34,7 @@
 </template>
 
 <script>
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -44,10 +45,6 @@ export default {
 
             url: null,
 
-            // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrc/FirmaGRC.application',
-            appFirma: 'https://sar.regioncajamarca.gob.pe/FirmaGRCdesarrollo/FirmaGRC.application',
-            // appFirma: 'https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application?data=https://sar.regioncajamarca.gob.pe/firmagrcdesarrollo/FirmaGRC.application',
-
             message: null,
 
             firma: {
@@ -55,20 +52,23 @@ export default {
                 message: null,
                 image: null,
             },
-
-            IdOrden: '4d326143-f3e4-4caa-8533-30ab84a2b74a',
+            loadingOrden: false,
+            loadingConfig: false,
         }
     },
 
     mounted() {
-        console.log('usuario', this.userId)
-        this.open()
+        // this.open()
     },
 
     computed: {
         userId() {
             return this.$user().IdEmpleado
         },
+
+        ...mapState({
+            appFirma: state => state.system.config.AppFirma,
+        }),
 
 
         firmaImage() {
@@ -89,9 +89,58 @@ export default {
     },
 
     methods: {
-        open() {
+
+        async open(IdDocumento) {
             this.dialog = true
-            this.getData()
+
+            this.firma.status = 'signing'
+            this.firma.message = 'Firmando su documento...'
+
+            const orden = await this.generarOrden({
+                'IdDocumentos': [IdDocumento],
+                'IdUsuario': this.$user().IdEmpleado,
+            })
+
+            if(orden) {
+                const config = await this.getConfig(orden.Uuid)
+                if(config) {
+                    const url = `${this.appFirma}?data=${config.data}`
+                    this.url = url
+                    this.startSocket()
+                }else {
+                    this.firma.status = 'error'
+                    this.firma.message = 'Ocurrió un error al obtener la configuracion para firmar'
+                }
+            }else {
+                this.firma.status = 'error'
+                this.firma.message = 'Ocurrió un error al generar la orden de firma'
+            }
+        },
+
+        async generarOrden(config=[]) {
+            try {
+                this.loadingOrden = true
+                const {data} = await axios.post(`/api/firma/ordenes`, config)
+                return data
+            } catch (error) {
+                console.error(error.message)
+                return null
+            } finally {
+                this.loadingOrden = false;
+            }
+        },
+
+        async getConfig(id) {
+            try {
+                this.loadingConfig = true
+                const {data} = await axios.get(`/api/firma/ordenes/${id}/config`)
+                return data;
+            } catch (error) {
+                console.error(error.message)
+                return null;
+            } finally {
+                this.loadingConfig = false;
+            }
         },
 
         close() {
@@ -120,24 +169,7 @@ export default {
         },
 
 
-        async getData() {
-            this.firma.status = 'signing'
-            this.firma.message = 'Firmando su documento...'
-            try {
-                this.loading = true
-                const {data} = await axios.get(`/api/firma/ordenes/${this.IdOrden}`)
-                const url = `${this.appFirma}?data=${data.dataB64}`
-                this.url = url
-                this.startSocket()
-            } catch (error) {
-                // console.error(error.message)
-                // this.$toast('error', 'Ocurrio un error al obtener los datos para firmar')
-                this.firma.status = 'error'
-                this.firma.message = 'Ocurrio un error al obtener los datos para firmar'
-            } finally {
-                this.loading = false;
-            }
-        },
+        
     }
 }
 </script>

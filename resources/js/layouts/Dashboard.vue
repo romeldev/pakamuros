@@ -179,7 +179,7 @@ export default {
             miniVariant: false,
             right: true,
             rightDrawer: false,
-            title: "JOEL TORRES FARRO",
+            title: "PAKAMUROS SOFT",
             idUser: null,
             ReportGroups: [],
         };
@@ -196,7 +196,7 @@ export default {
         this.title = this.title.toUpperCase();
         this.VueEnv = this.$store.getters.GET_ENV_VUE;
         this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
-        this.ReportGroups = reportOptions;
+    this.ReportGroups = reportOptions;
 
         this.$store.commit('SET_ZOOM', this.zoom);
 

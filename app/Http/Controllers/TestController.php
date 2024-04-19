@@ -11,6 +11,6 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd( config('app.consulta_sis_with_bridge') );
+        dd('test....');
     }
 }
