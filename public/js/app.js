@@ -67143,7 +67143,8 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         align: 'center'
       }],
       form: new Form({
-        Fecha: this.$moment().format('YYYY-MM-DD'),
+        FechaInicio: this.$moment().format('YYYY-MM-DD'),
+        FechaFin: this.$moment().format('YYYY-MM-DD'),
         BuscarPor: 'NroCuenta',
         BuscarTexto: null,
         IdSala: null
@@ -67164,7 +67165,8 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }, {
         text: 'Apellidos',
         value: 'ApellidosNombres'
-      }]
+      }],
+      loadingReporte: false
     };
   },
   mounted: function mounted() {
@@ -67280,6 +67282,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       } else {
         this.getData();
       }
+    },
+    generarReporte: function generarReporte() {
+      var params = ["FechaInicio=".concat(this.form.FechaInicio), "FechaFin=".concat(this.form.FechaFin), "IdSala=".concat(this.form.IdSala), "BuscarPor=".concat(this.form.BuscarPor), "BuscarTexto=".concat(this.form.BuscarTexto)];
+      var url = "".concat(this.apiResource, "/generar/reporte?").concat(params.join('&'));
+      window.open(url, '_blank');
     }
   }
 });
@@ -176917,7 +176924,23 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n            Nueva\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+  }, [_vm._v("mdi-plus")]), _vm._v("\n            Nueva\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "#107D42",
+      dark: "",
+      small: "",
+      loading: _vm.loadingReporte
+    },
+    on: {
+      click: function click($event) {
+        return _vm.generarReporte();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n            Reporte\n        ")], 1)], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
@@ -176935,10 +176958,10 @@ var render = function render() {
       outlined: "",
       clearable: "",
       type: "date",
-      label: "Fecha",
+      label: "Desde",
       "hide-details": "auto",
-      error: _vm.form.errors.has("Fecha"),
-      "error-message": _vm.form.errors.get("Fecha")
+      error: _vm.form.errors.has("FechaInicio"),
+      "error-message": _vm.form.errors.get("FechaInicio")
     },
     on: {
       keyup: function keyup($event) {
@@ -176947,11 +176970,41 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.form.Fecha,
+      value: _vm.form.FechaInicio,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "Fecha", $$v);
+        _vm.$set(_vm.form, "FechaInicio", $$v);
       },
-      expression: "form.Fecha"
+      expression: "form.FechaInicio"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      type: "date",
+      label: "Hasta",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("FechaFin"),
+      "error-message": _vm.form.errors.get("FechaFin")
+    },
+    on: {
+      keyup: function keyup($event) {
+        if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.FechaFin,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaFin", $$v);
+      },
+      expression: "form.FechaFin"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
