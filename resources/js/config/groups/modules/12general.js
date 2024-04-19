@@ -111,5 +111,11 @@ export default {
             to: { name: "general.transacciones" },
             clave:"Sistema",
         },
+        {
+            icon: "mdi-alpha-x-box",
+            title: "Cupos Ocupados",
+            to: { name: "externa.cupos.ocupados" },
+            clave: "Especialidades",
+        },
     ],
 };
