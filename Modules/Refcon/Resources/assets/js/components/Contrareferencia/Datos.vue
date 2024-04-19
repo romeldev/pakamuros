@@ -21,15 +21,15 @@
                                 disabled
                             ></v-select>
                         </v-col>
-                        <!-- FechaHora -->
+                        <!-- FechaRegistro -->
                         <v-col cols="12">
                             <v-text-field dense outlined
                                 type="datetime-local"
-                                label="Fecha y hora"
-                                v-model="form.FechaHora"
+                                label="Fecha Registro"
+                                v-model="form.FechaRegistro"
                                 hide-details="auto"
-                                :error="form.errors.has('FechaHora')"
-                                :error-messages="form.errors.get('FechaHora')"
+                                :error="form.errors.has('FechaRegistro')"
+                                :error-messages="form.errors.get('FechaRegistro')"
                             ></v-text-field>
                         </v-col>
                         <!-- IdServicioOrigen -->
@@ -85,20 +85,20 @@
                             ></v-autocomplete>
                         </v-col>
            
-                        <!-- IdCondicionPaciente -->
+                        <!-- IdCondicionPacienteCon -->
                         <v-col cols="12">
                             <v-select dense outlined
-                                :items="meta.condicionesPaciente"
+                                :items="meta.condicionesPacienteCon"
                                 label="Condición del Paciente"
-                                v-model="form.IdCondicionPaciente"
+                                v-model="form.IdCondicionPacienteCon"
                                 hide-details="auto"
-                                :error="form.errors.has('IdCondicionPaciente')"
-                                :error-messages="form.errors.get('IdCondicionPaciente')"
+                                :error="form.errors.has('IdCondicionPacienteCon')"
+                                :error-messages="form.errors.get('IdCondicionPacienteCon')"
                             ></v-select>
                         </v-col>
                         <!-- Transportes -->
                         <v-col cols="12">
-                            <v-select dense outlined
+                            <v-select dense outlined multiple
                                 :items="meta.tiposTransporte"
                                 label="Tipo de Transporte"
                                 v-model="form.Transportes"
@@ -113,13 +113,53 @@
                 <!-- Responsables -->
                 <v-col cols="12" sm="6">
                     <v-row>
-                        <!-- ResponsableContrareferencia -->
+                        <!-- IdReferencia -->
+                        <v-col cols="12">
+                            <v-text-field dense outlined
+                                :items="meta.calificacionesReferencia"
+                                :label="`N° de referencia  ${form.IdReferencia? '(ID: '+form.IdReferencia+')': ''}`"
+                                v-model="form.NroReferencia"
+                                hide-details="auto"
+                                :error="form.errors.has('NroReferencia')"
+                                :error-messages="form.errors.get('NroReferencia')"
+                                readonly
+                                :loading="searchingReferencia"
+                            >
+                                <template #append>
+                                    <v-icon v-if="!form.IdReferencia" @click="openBuscarReferencia()">mdi-magnify</v-icon>
+                                    <v-icon v-else @click="removeReferencia()">mdi-close</v-icon>
+                                </template>
+                            </v-text-field>
+                        </v-col>
+                        <!-- IdCalificacionReferencia -->
+                        <v-col cols="12">
+                            <v-select dense outlined clearable
+                                :items="meta.calificacionesReferencia"
+                                label="Calificación de la Referencia"
+                                v-model="form.IdCalificacionReferencia"
+                                hide-details="auto"
+                                :error="form.errors.has('IdCalificacionReferencia')"
+                                :error-messages="form.errors.get('IdCalificacionReferencia')"
+                            ></v-select>
+                        </v-col>
+                        <!-- CalificacionReferenciaComentario -->
+                        <v-col cols="12">
+                            <v-textarea dense outlined rows="1"
+                                :items="meta.CalificacionReferenciaComentario"
+                                label="Comentario de la calificación"
+                                v-model="form.CalificacionReferenciaComentario"
+                                hide-details="auto"
+                                :error="form.errors.has('CalificacionReferenciaComentario')"
+                                :error-messages="form.errors.get('CalificacionReferenciaComentario')"
+                            ></v-textarea>
+                        </v-col>
+                        <!-- Responsable -->
                         <v-col cols="12">
                             <Responsable
                                 :form="form"
                                 :meta="meta"
-                                formKey="ResponsableContrareferencia"
-                                title="RESPONSABLE DE LA CONTRAREFERENCIA"
+                                formKey="Responsable"
+                                title="RESPONSABLE"
                             />
                         </v-col>
                     </v-row>
@@ -128,6 +168,8 @@
         </v-card-text>
         <BuscarServicios ref="BuscarServicios" @click:select="handleBuscarServicios" />
         <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstab" />
+
+        <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
     </v-card>
 </template>
 
@@ -143,6 +185,7 @@ export default {
     props: {
         meta: { type: Object },
         form: { type: Object },
+        searchingReferencia: { type: Boolean },
     },
 
     data() {
@@ -170,6 +213,27 @@ export default {
     },
 
     methods: {
+        removeReferencia(){
+            this.form.IdReferencia = null
+            this.form.NroReferencia = null
+        },
+
+        openBuscarReferencia() {
+            const payload = {
+                IdTipoDocumento: this.form.Paciente.IdTipoDocumento,
+                NumeroDocumento: this.form.Paciente.NroDocumento,
+                blockNumeroDocumento: false,
+            }
+            this.$refs.ConsultaReferencia.open(payload)
+        },
+
+        handleConsultaReferencia(data)
+        {
+            // console.log('handleConsultaReferencia', data)
+            this.form.IdReferencia = data.IdReferencia
+            this.form.NroReferencia = data.NumeroReferencia
+        },
+
         changeMotivo() {
             const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
 

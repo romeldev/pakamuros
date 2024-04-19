@@ -16,6 +16,8 @@ class SolicitudResponsable extends ModelBase {
     CONST TIPO_ESTABL = 2;
     CONST TIPO_ACOMPANIA = 3;
 
+    CONST TIPO_CONTRAREFERENCIA = 4;
+
     protected $fillable = [
         'Tipo',
         'IdSolicitud',
@@ -64,6 +66,16 @@ class SolicitudResponsable extends ModelBase {
             $this->ApellidoMaterno,
             $this->Nombres,
         ]));
+    }
+
+
+    public function getEdadAttribute()
+    {
+        $fechaNacimiento = $this->FechaNacimiento;
+        $fechaActual = now();
+        $diff = $fechaActual->diff($fechaNacimiento);
+        $value = "Edad: " . $diff->y . " años, " . $diff->m . " meses y " . $diff->d . " días";
+        return $value;
     }
 }
 

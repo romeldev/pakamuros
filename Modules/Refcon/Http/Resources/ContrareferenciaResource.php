@@ -16,37 +16,19 @@ class ContrareferenciaResource extends JsonResource
     {
         return [
             'IdSolicitud' => $this->IdSolicitud,
-            'Numero' => $this->Numero,
-            'IdEstado' => $this->IdEstado,
-            'IdEstabOrigen' => $this->IdEstabOrigen,
-            'IdEstabDestino' => $this->IdEstabDestino,
-            'IdServicioOrigen' => $this->IdServicioOrigen,
-            'IdServicioDestino' => $this->IdServicioDestino,
-            'FechaHora' => $this->FechaHora->format('d/m/Y H:i'),
-            'IdTipoAtencion' => $this->IdTipoAtencion,
-            'IdTipoEnvio' => $this->IdTipoEnvio,
-            'IdTipoRegistro' => $this->IdTipoRegistro,
-            'IdEspecialidad' => $this->IdEspecialidad,
-            'IdCondicionPaciente' => $this->IdCondicionPaciente,
-            'IdMotivoReferencia' => $this->IdMotivoReferencia,
-            'Notas' => $this->Notas,
-            'DescServicioOrigen' => $this->DescServicioOrigen,
-            'DescServicioDestino' => $this->DescServicioDestino,
+            'Registro' => $this->FechaRegistro->format('d/m/Y H:i'),
+            'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
+            'EstabDestino' => $this->EstabDestino->Nombre,
+            'ServicioDestino' => $this->DescServicioDestino,
 
-            'EstabOrigen' => $this->EstabOrigen->Codigo.' - '.$this->EstabOrigen->Nombre,
-            'EstabDestino' => $this->EstabDestino->Codigo.' - '.$this->EstabDestino->Nombre,
-            'Especialidad' => $this->Especialidad->Descripcion,
+            'Paciente' => $this->SolicitudPaciente->ApellidosNombres,
+            'Edad' => $this->SolicitudResponsable->Edad,
+            'Responsable' => $this->SolicitudResponsable->ApellidosNombres,
+            'IdSolicitud' => $this->IdSolicitud,
+            'Condicion' => $this->CondicionPacienteCon->Descripcion,
+            'Calificacion' => $this->CalificacionReferencia->Descripcion,
 
-            'Paciente' => $this->Paciente->ApellidosNombres,
-            'NroHistoria' => $this->Paciente->NroHistoria,
-            'IdEstado' => $this->IdEstado,
-            'Estado' => $this->EstadoReferencia,
-            'ResEnvio' => $this->ResEnvio,
-            'ResConsulta' => $this->ResConsulta,
-            'IdReferenciaRefcon' => $this->IdReferenciaRefcon,
-
-            'IdAtencion' => $this->Atencion->IdAtencion,
-            'IdCuenta' => $this->Atencion->IdCuenta,
+            'Estado' => $this->Estado,
         ];
     }
 }

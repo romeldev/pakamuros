@@ -128583,6 +128583,9 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _NotasObs_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! ./NotasObs.vue */ "./Modules/Refcon/Resources/assets/js/components/ContraReferencia/NotasObs.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_6__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _Recomendaciones_vue__WEBPACK_IMPORTED_MODULE_7__ = __webpack_require__(/*! ./Recomendaciones.vue */ "./Modules/Refcon/Resources/assets/js/components/ContraReferencia/Recomendaciones.vue");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_8__ = __webpack_require__(/*! vue */ "./node_modules/vue/dist/vue.common.js");
+/* harmony import */ var vue__WEBPACK_IMPORTED_MODULE_8___default = /*#__PURE__*/__webpack_require__.n(vue__WEBPACK_IMPORTED_MODULE_8__);
+/* harmony import */ var _views_contrareferencias_vue__WEBPACK_IMPORTED_MODULE_9__ = __webpack_require__(/*! ../../views/contrareferencias.vue */ "./Modules/Refcon/Resources/assets/js/views/contrareferencias.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -128592,6 +128595,8 @@ function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t =
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
 
 
 
@@ -128621,12 +128626,51 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       IdCuenta: null,
       formSearch: new Form({
-        // NumeroCuenta: '661853',
-        NumeroCuenta: '651166'
+        NumeroCuenta: '696570'
       }),
       form: new Form({
+        // propios
+        IdSolicitud: null,
         IdAtencion: null,
         IdCuenta: null,
+        // IdCarteraServicio: null,
+        // DescCarteraServicio: null,
+        IdTipoRegistro: 4,
+        // SIHCE  Externos
+        IdTipoAtencion: 2,
+        //1 = C, 2 = R
+        IdTipoEnvio: 2,
+        // 1 = C, 2 = R
+        FechaRegistro: null,
+        IdEstabOrigen: null,
+        IdEstabDestino: null,
+        IdServicioOrigen: null,
+        IdServicioDestino: null,
+        IdEspecialidad: null,
+        IdCondicionPacienteCon: null,
+        IdCalificacionReferencia: null,
+        CalificacionReferenciaComentario: null,
+        DescEstabOrigen: null,
+        DescEstabDestino: null,
+        DescServicioOrigen: null,
+        DescServicioDestino: null,
+        Recomendaciones: null,
+        NotasObs: null,
+        IdReferencia: null,
+        NroReferencia: null,
+        Responsable: {
+          IdTipoDocumento: 1,
+          NroDocumento: null,
+          ApellidoPaterno: null,
+          ApellidoMaterno: null,
+          Nombres: null,
+          IdProfesion: null,
+          IdColegio: null,
+          DescColegio: null,
+          IdSexo: null,
+          FechaNacimiento: null,
+          IdEmpleado: null
+        },
         Paciente: {
           IdPaciente: null,
           IdTipoDocumento: 1,
@@ -128645,64 +128689,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           DescDistritoReniec: null
         },
         Cita: {
-          ResumenAnamnesis: null,
-          ResumenExamenFisico: null,
-          Temperatura: null,
-          Peso: null,
-          Talla: null,
-          Presion: null,
-          FrecuenciaCardiaca: null,
-          FrecuenciaRespiratoria: null,
           IdSiaSis: null,
           IdFinanciador: null,
           //id_financiador
           IdTipoSeguro: null,
           NroSeguro: null,
           //num_afil
-          FechaVencimiento: null //fecha_vencimiento_sis
+          FechaVenceSeguro: null //fecha_vencimiento_sis
         },
 
+        Transportes: [],
         Diagnosticos: [],
         Tratamientos: [],
-        Recomendaciones: null,
-        NotasObs: null,
-        IdCarteraServicio: null,
-        DescCarteraServicio: null,
-        // propios
-        IdReferencia: null,
-        IdTipoRegistro: 4,
-        // SIHCE  Externos
-        IdTipoAtencion: 1,
-        //R
-        IdTipoEnvio: 1,
-        //R
-        FechaHora: null,
-        IdEstabOrigen: null,
-        IdEstabDestino: null,
-        IdServicioOrigen: null,
-        IdServicioDestino: null,
-        IdEspecialidad: null,
-        IdMotivoReferencia: null,
-        DetalleMotivo: null,
-        IdCondicionPaciente: null,
-        Transportes: [],
-        DescEstabOrigen: null,
-        DescEstabDestino: null,
-        DescServicioOrigen: null,
-        DescServicioDestino: null,
-        ResponsableContrareferencia: {
-          IdTipoDocumento: 1,
-          NroDocumento: null,
-          ApellidoPaterno: null,
-          ApellidoMaterno: null,
-          Nombres: null,
-          IdProfesion: null,
-          IdColegio: null,
-          DescColegio: null,
-          IdSexo: null,
-          FechaNacimiento: null,
-          IdEmpleado: null
-        },
         Estado: null
       }),
       action: null,
@@ -128710,14 +128708,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         tiposDocumento: [],
         especialidades: [],
         motivosReferencia: [],
-        condicionesPaciente: [],
+        condicionesPacienteRef: [],
+        condicionesPacienteCon: [],
         tiposTransporte: [],
         profesiones: [],
         tiposSexo: [],
         aseguradoras: [],
         tiposSeguro: [],
         unidadesTiempo: [],
-        colegios: []
+        colegios: [],
+        calificacionesReferencia: []
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -128739,13 +128739,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Notas/Observaciones',
         value: 'notas-obs'
       }],
-      searching: null
+      searching: null,
+      searchingReferencia: null
     };
   },
   mounted: function mounted() {
-    this.open({
-      action: 'create'
-    });
+    // this.open({action: 'create'})
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_6__["mapState"])({
     CodigoEstablecimiento: function CodigoEstablecimiento(state) {
@@ -128769,31 +128768,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         });
         return hasAnyError;
       }
-      if (tab == 'anamnesis') {
-        var _errors = this.form.errors;
-        var _props = Object.keys(this.form.Cita).map(function (prop) {
-          return "Cita.".concat(prop);
-        });
-        _props.push('Cita');
-        var _hasAnyError = _props.some(function (prop) {
-          return _errors.has(prop);
-        });
-        return _hasAnyError;
-      }
       if (tab == 'diagnostico') {
-        var _errors2 = this.form.errors.all();
-        var hasAnyErrorDiagnosticos = Object.keys(_errors2).some(function (prop) {
+        var _errors = this.form.errors.all();
+        var hasAnyErrorDiagnosticos = Object.keys(_errors).some(function (prop) {
           return prop.startsWith('Diagnosticos');
         });
-        var hasAnyErrorTratamientos = Object.keys(_errors2).some(function (prop) {
+        var hasAnyErrorTratamientos = Object.keys(_errors).some(function (prop) {
           return prop.startsWith('Tratamientos');
         });
         return hasAnyErrorDiagnosticos || hasAnyErrorTratamientos;
       }
-      if (tab == 'notas') {
+      if (tab == 'recomendaciones') {
+        var _errors2 = this.form.errors.all();
+        var _hasAnyError = Object.keys(_errors2).some(function (prop) {
+          return prop.startsWith('Recomendaciones');
+        });
+        return _hasAnyError;
+      }
+      if (tab == 'notas-obs') {
         var _errors3 = this.form.errors.all();
         var _hasAnyError2 = Object.keys(_errors3).some(function (prop) {
-          return prop.startsWith('Notas');
+          return prop.startsWith('NotasObs');
         });
         return _hasAnyError2;
       }
@@ -128805,7 +128800,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         var hasAnyErrorRE = Object.keys(_errors4).some(function (prop) {
           return prop.startsWith('ResponsableEstab');
         });
-        var otherFields = ['IdEstabOrigen', 'IdEstabDestino', 'IdServicioOrigen', 'IdServicioDestino', 'IdEspecialidad', 'IdMotivoReferencia', 'IdCondicionPaciente', 'Transportes'];
+        var otherFields = ['IdEstabOrigen', 'IdEstabDestino', 'IdServicioOrigen', 'IdServicioDestino', 'IdEspecialidad', 'IdMotivoReferencia', 'IdCondicionPacienteCon', 'Transportes'];
         var hasAnyErrorOthers = otherFields.some(function (field) {
           return _this.form.errors.has(field);
         });
@@ -128826,77 +128821,137 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     buscarCuenta: function buscarCuenta() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$_this2$formSea, data;
+        var _yield$_this2$formSea, data, item;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
               _this2.searching = true;
               _context.next = 4;
-              return _this2.formSearch.get("/refcon/referencias/buscar/cuenta?NumeroCuenta=".concat(_this2.formSearch.NumeroCuenta));
+              return _this2.formSearch.get("/refcon/contrareferencias/buscar/cuenta?NroCuenta=".concat(_this2.formSearch.NumeroCuenta));
             case 4:
               _yield$_this2$formSea = _context.sent;
               data = _yield$_this2$formSea.data;
-              _this2.form.fill(data.data);
-              _context.next = 13;
+              item = data.data;
+              item.FechaRegistro = item.FechaRegistro ? _this2.$moment(item.FechaRegistro).format('YYYY-MM-DD\THH:mm') : null;
+              _this2.form.fill(item);
+              _this2.buscarReferencia(item.IdCuenta);
+              _context.next = 16;
               break;
-            case 9:
-              _context.prev = 9;
+            case 12:
+              _context.prev = 12;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrió un error al buscar la cuenta.');
-            case 13:
-              _context.prev = 13;
-              _this2.searching = false;
-              return _context.finish(13);
             case 16:
+              _context.prev = 16;
+              _this2.searching = false;
+              return _context.finish(16);
+            case 19:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 9, 13, 16]]);
+        }, _callee, null, [[0, 12, 16, 19]]);
       }))();
     },
-    open: function open(_ref) {
+    buscarReferencia: function buscarReferencia(NroCuenta) {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var action, _ref$item, item, _yield$axios$get, data;
+        var _yield$_this3$formSea, data, referencias, referencia, estado;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
-              _this3.dialog = true;
-              _this3.action = action;
-              _this3.tab = 'datos';
-              if (_this3.loadedMeta) {
-                _context2.next = 7;
-                break;
-              }
-              _context2.next = 7;
-              return _this3.getMeta();
-            case 7:
-              if (!(action === 'create')) {
+              _context2.prev = 0;
+              _this3.searchingReferencia = true;
+              _context2.next = 4;
+              return _this3.formSearch.get("/refcon/contrareferencias/buscar/referencia?NroCuenta=".concat(NroCuenta));
+            case 4:
+              _yield$_this3$formSea = _context2.sent;
+              data = _yield$_this3$formSea.data;
+              referencias = data.data;
+              if (!(referencias.length == 0)) {
                 _context2.next = 12;
                 break;
               }
-              _this3.form.IdEstabOrigen = _this3.IdEstablecimiento;
-              _this3.form.FechaHora = _this3.$moment().format('YYYY-MM-DD HH:mm');
-              _context2.next = 20;
-              break;
+              _this3.$toast('error', 'No se encontró registros de referencias.');
+              return _context2.abrupt("return");
             case 12:
-              _this3.loading = true;
-              _context2.next = 15;
-              return axios.get("".concat(_this3.apiResource, "/").concat(item.IdReferencia));
+              if (referencias.length == 1) {
+                referencia = referencias[0];
+                estado = referencia.estado;
+                if (estado == 'PACIENTE RECIBIDO') {
+                  _this3.form.IdReferencia = referencia.idReferencia;
+                  _this3.form.NroReferencia = referencia.numeroReferencia;
+                  _this3.form.IdEstabDestino = referencia.codigoEstablecimientoOrigen;
+                  _this3.form.DescEstabDestino = referencia.descEstablecimientoOrigen;
+                  _this3.form.IdServicioDestino = referencia.upsOrigen;
+                  _this3.form.DescServicioDestino = referencia.descUpsOrigen;
+                } else {
+                  _this3.$toast('warning', "El estado <b>".concat(estado, "</b> no permite contrareferir"));
+                }
+              } else {
+                _this3.$toast('warning', 'Se encontró más de una referencia.');
+              }
+            case 13:
+              _context2.next = 19;
+              break;
             case 15:
-              _yield$axios$get = _context2.sent;
-              data = _yield$axios$get.data;
-              _this3.loading = false;
-              _this3.form.fill(data.data);
-              _this3.formSearch.NumeroCuenta = _this3.form.IdCuenta;
-            case 20:
+              _context2.prev = 15;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this3.$toast('error', 'Ocurrió un error al buscar la referencia.');
+            case 19:
+              _context2.prev = 19;
+              _this3.searchingReferencia = false;
+              return _context2.finish(19);
+            case 22:
             case "end":
               return _context2.stop();
           }
-        }, _callee2);
+        }, _callee2, null, [[0, 15, 19, 22]]);
+      }))();
+    },
+    open: function open(_ref) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var action, _ref$item, item, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              _this4.dialog = true;
+              _this4.action = action;
+              _this4.tab = 'datos';
+              if (_this4.loadedMeta) {
+                _context3.next = 7;
+                break;
+              }
+              _context3.next = 7;
+              return _this4.getMeta();
+            case 7:
+              if (!(action === 'create')) {
+                _context3.next = 12;
+                break;
+              }
+              _this4.form.IdEstabOrigen = _this4.IdEstablecimiento;
+              _this4.form.FechaRegistro = _this4.$moment().format('YYYY-MM-DD HH:mm');
+              _context3.next = 20;
+              break;
+            case 12:
+              _this4.loading = true;
+              _context3.next = 15;
+              return axios.get("".concat(_this4.apiResource, "/").concat(item.IdSolicitud));
+            case 15:
+              _yield$axios$get = _context3.sent;
+              data = _yield$axios$get.data;
+              _this4.loading = false;
+              _this4.form.fill(data.data);
+              _this4.formSearch.NumeroCuenta = _this4.form.IdCuenta;
+            case 20:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
       }))();
     },
     close: function close() {
@@ -128908,100 +128963,100 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
     },
     getMeta: function getMeta() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var params, _yield$_this4$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var params, _yield$_this5$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context3.prev = 0;
-              _this4.loadingMeta = true;
+              _context4.prev = 0;
+              _this5.loadingMeta = true;
               params = {
                 service: 'getMetaReferenciaForm'
               };
-              _context3.next = 5;
-              return _this4.form.get('/refcon/common', {
+              _context4.next = 5;
+              return _this5.form.get('/refcon/common', {
                 params: params
               });
             case 5:
-              _yield$_this4$form$ge = _context3.sent;
-              data = _yield$_this4$form$ge.data;
-              _this4.meta = data.data;
-              _this4.loadedMeta = true;
-              _context3.next = 15;
+              _yield$_this5$form$ge = _context4.sent;
+              data = _yield$_this5$form$ge.data;
+              _this5.meta = data.data;
+              _this5.loadedMeta = true;
+              _context4.next = 15;
               break;
             case 11:
-              _context3.prev = 11;
-              _context3.t0 = _context3["catch"](0);
-              console.error(_context3.t0.message);
-              _this4.$toast('error', 'Error al obtener los meta datos');
+              _context4.prev = 11;
+              _context4.t0 = _context4["catch"](0);
+              console.error(_context4.t0.message);
+              _this5.$toast('error', 'Error al obtener los meta datos');
             case 15:
-              _context3.prev = 15;
-              _this4.loadingMeta = false;
-              return _context3.finish(15);
+              _context4.prev = 15;
+              _this5.loadingMeta = false;
+              return _context4.finish(15);
             case 18:
             case "end":
-              return _context3.stop();
+              return _context4.stop();
           }
-        }, _callee3, null, [[0, 11, 15, 18]]);
+        }, _callee4, null, [[0, 11, 15, 18]]);
       }))();
     },
     onSubmit: function onSubmit() {
       var _arguments = arguments,
-        _this5 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var enviar, method, url, _yield$_this5$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
+        _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var enviar, method, url, _yield$_this6$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
             case 0:
               enviar = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : false;
-              _context4.prev = 1;
-              _this5.saving = true;
-              _this5.form.clear();
-              _this5.form.Enviar = enviar;
-              method = _this5.action == 'edit' ? 'PUT' : _this5.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this5.apiResource) : "".concat(_this5.apiResource, "/").concat(_this5.form.IdReferencia);
-              _context4.next = 9;
-              return _this5.form.submit(method, url);
+              _context5.prev = 1;
+              _this6.saving = true;
+              _this6.form.clear();
+              _this6.form.Enviar = enviar;
+              method = _this6.action == 'edit' ? 'PUT' : _this6.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this6.apiResource) : "".concat(_this6.apiResource, "/").concat(_this6.form.IdReferencia);
+              _context5.next = 9;
+              return _this6.form.submit(method, url);
             case 9:
-              _yield$_this5$form$su = _context4.sent;
-              data = _yield$_this5$form$su.data;
+              _yield$_this6$form$su = _context5.sent;
+              data = _yield$_this6$form$su.data;
               // return
-              if (_this5.action == 'create') {
-                _this5.$toast('success', 'Referencia registrada!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
+              if (_this6.action == 'create') {
+                _this6.$toast('success', 'Referencia registrada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
                   item: data.data
                 });
-              } else if (_this5.action == 'edit') {
-                _this5.$toast('success', 'Referencia actualizada!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
+              } else if (_this6.action == 'edit') {
+                _this6.$toast('success', 'Referencia actualizada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
                   item: data.data
                 });
-              } else if (_this5.action == 'delete') {
-                _this5.$toast('info', 'Referencia eliminada!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
-                  item: _this5.form.data()
+              } else if (_this6.action == 'delete') {
+                _this6.$toast('info', 'Referencia eliminada!');
+                _this6.$emit('submited', {
+                  action: _this6.action,
+                  item: _this6.form.data()
                 });
               }
-              _this5.close();
-              _context4.next = 18;
+              _this6.close();
+              _context5.next = 18;
               break;
             case 15:
-              _context4.prev = 15;
-              _context4.t0 = _context4["catch"](1);
-              _this5.$toast('error', _context4.t0.message);
+              _context5.prev = 15;
+              _context5.t0 = _context5["catch"](1);
+              _this6.$toast('error', _context5.t0.message);
             case 18:
-              _context4.prev = 18;
-              _this5.saving = false;
-              return _context4.finish(18);
+              _context5.prev = 18;
+              _this6.saving = false;
+              return _context5.finish(18);
             case 21:
             case "end":
-              return _context4.stop();
+              return _context5.stop();
           }
-        }, _callee4, null, [[1, 15, 18, 21]]);
+        }, _callee5, null, [[1, 15, 18, 21]]);
       }))();
     }
   }
@@ -129036,39 +129091,37 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loading: false,
       headers: [{
         text: 'ID',
-        value: 'IdReferencia'
+        value: 'IdSolicitud'
       }, {
-        text: 'N° Cuenta',
-        value: 'IdCuenta'
+        text: 'Registro',
+        value: 'Registro'
       }, {
-        text: 'Fecha',
-        value: 'FechaHora'
+        text: 'Enviado',
+        value: 'Enviado'
       }, {
-        text: 'N° Historia Clínica',
-        value: 'NroHistoria'
+        text: 'Estab. Destino',
+        value: 'EstabDestino'
+      }, {
+        text: 'Servicio Destino',
+        value: 'ServicioDestino'
       }, {
         text: 'Paciente',
         value: 'Paciente'
       }, {
-        text: 'E.Origen',
-        value: 'EstabOrigen'
+        text: 'Edad',
+        value: 'Edad'
       }, {
-        text: 'E.Destino',
-        value: 'EstabDestino'
+        text: 'Responsable',
+        value: 'Responsable'
       }, {
-        text: 'Servicio',
-        value: 'DescServicioDestino'
+        text: 'Condición',
+        value: 'Condicion'
       }, {
-        text: 'Especialidad',
-        value: 'Especialidad'
+        text: 'Calificación',
+        value: 'Calificacion'
       }, {
         text: 'Estado',
-        value: 'Estado',
-        width: 100,
-        align: 'center'
-      }, {
-        text: 'Numero',
-        value: 'Numero'
+        value: 'Estado'
       }, {
         text: '',
         value: 'actions',
@@ -129171,145 +129224,103 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.unshift(item);
       } else if (action == 'delete') {
         var foundIndex = this.items.findIndex(function (x) {
-          return x.IdReferencia == item.IdReferencia;
+          return x.IdSolicitud == item.IdSolicitud;
         });
         this.items.splice(foundIndex, 1);
       } else if (action == 'edit') {
         var _foundIndex = this.items.findIndex(function (x) {
-          return x.IdReferencia == item.IdReferencia;
+          return x.IdSolicitud == item.IdSolicitud;
         });
         this.items.splice(_foundIndex, 1, item);
       }
     },
-    enviar: function enviar(IdReferencia) {
+    enviar: function enviar(IdSolicitud) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _yield$axios$post, data, index;
+        var _yield$axios$put, data, envio, index;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this2.sending.push(IdReferencia);
+              _this2.sending.push(IdSolicitud);
               _context2.next = 4;
-              return axios.post("".concat(_this2.apiResource, "/").concat(IdReferencia, "/enviar"));
+              return axios.put("".concat(_this2.apiResource, "/").concat(IdSolicitud, "/enviar"));
             case 4:
-              _yield$axios$post = _context2.sent;
-              data = _yield$axios$post.data;
-              if (data.success) {
-                _this2.$toast('success', data.message);
+              _yield$axios$put = _context2.sent;
+              data = _yield$axios$put.data;
+              envio = data.data;
+              if (envio.success) {
+                _this2.$toast('success', envio.message);
                 index = _this2.items.findIndex(function (x) {
-                  return x.IdReferencia == data.referencia.IdReferencia;
+                  return x.IdSolicitud == envio.solicitud.IdSolicitud;
                 });
-                _this2.items.splice(index, 1, data.referencia);
+                _this2.items.splice(index, 1, envio.solicitud);
               } else {
-                _this2.$toast('error', data.message);
+                _this2.$toast('error', envio.message);
               }
-              _context2.next = 13;
+              _context2.next = 14;
               break;
-            case 9:
-              _context2.prev = 9;
+            case 10:
+              _context2.prev = 10;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
-              _this2.$toast('error', 'Ocurrió un error al enviar la referencia');
-            case 13:
-              _context2.prev = 13;
+              _this2.$toast('error', 'Ocurrió un error al enviar la contrareferencia');
+            case 14:
+              _context2.prev = 14;
               _this2.sending = _this2.sending.filter(function (x) {
-                return x != IdReferencia;
+                return x != IdSolicitud;
               });
-              return _context2.finish(13);
-            case 16:
+              return _context2.finish(14);
+            case 17:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 9, 13, 16]]);
+        }, _callee2, null, [[0, 10, 14, 17]]);
       }))();
     },
-    estadoReferencia: function estadoReferencia(IdReferencia) {
+    getMeta: function getMeta() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _yield$axios$post2, data, index;
+        var params, _yield$_this3$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              _this3.querying.push(IdReferencia);
-              _context3.next = 4;
-              return axios.post("".concat(_this3.apiResource, "/").concat(IdReferencia, "/estado-referencia"));
-            case 4:
-              _yield$axios$post2 = _context3.sent;
-              data = _yield$axios$post2.data;
-              if (data.success) {
-                _this3.$toast('success', data.message);
-                index = _this3.items.findIndex(function (x) {
-                  return x.IdReferencia == data.referencia.IdReferencia;
-                });
-                _this3.items.splice(index, 1, data.referencia);
-              } else {
-                _this3.$toast('error', data.message);
-              }
-              _context3.next = 13;
-              break;
-            case 9:
-              _context3.prev = 9;
-              _context3.t0 = _context3["catch"](0);
-              console.error(_context3.t0.message);
-              _this3.$toast('error', 'Ocurrió un error al consultar el estado de la referencia');
-            case 13:
-              _context3.prev = 13;
-              _this3.querying = _this3.querying.filter(function (x) {
-                return x != IdReferencia;
-              });
-              return _context3.finish(13);
-            case 16:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, null, [[0, 9, 13, 16]]);
-      }))();
-    },
-    getMeta: function getMeta() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this4$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              _context4.prev = 0;
-              _this4.loadingMeta = true;
+              _this3.loadingMeta = true;
               params = {
-                service: 'getMetaReferenciaList'
+                service: 'getMetaContrareferenciaList'
               };
-              _context4.next = 5;
-              return _this4.form.get('/refcon/common', {
+              _context3.next = 5;
+              return _this3.form.get('/refcon/common', {
                 params: params
               });
             case 5:
-              _yield$_this4$form$ge = _context4.sent;
-              data = _yield$_this4$form$ge.data;
-              _this4.meta = data.data;
-              _this4.loadedMeta = true;
+              _yield$_this3$form$ge = _context3.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.meta = data.data;
+              _this3.loadedMeta = true;
 
               //agregar un estado al inicio
-              _this4.meta.estados.unshift({
+              _this3.meta.estados.unshift({
                 IdEstado: null,
                 Descripcion: 'TODOS'
               });
-              _context4.next = 16;
+              _context3.next = 16;
               break;
             case 12:
-              _context4.prev = 12;
-              _context4.t0 = _context4["catch"](0);
-              console.error(_context4.t0.message);
-              _this4.$toast('error', 'Error al obtener los meta datos');
+              _context3.prev = 12;
+              _context3.t0 = _context3["catch"](0);
+              console.error(_context3.t0.message);
+              _this3.$toast('error', 'Error al obtener los meta datos');
             case 16:
-              _context4.prev = 16;
-              _this4.loadingMeta = false;
-              return _context4.finish(16);
+              _context3.prev = 16;
+              _this3.loadingMeta = false;
+              return _context3.finish(16);
             case 19:
             case "end":
-              return _context4.stop();
+              return _context3.stop();
           }
-        }, _callee4, null, [[0, 12, 16, 19]]);
+        }, _callee3, null, [[0, 12, 16, 19]]);
       }))();
     }
   }
@@ -129341,6 +129352,9 @@ __webpack_require__.r(__webpack_exports__);
     },
     form: {
       type: Object
+    },
+    searchingReferencia: {
+      type: Boolean
     }
   },
   data: function data() {
@@ -129365,6 +129379,23 @@ __webpack_require__.r(__webpack_exports__);
     }
   },
   methods: {
+    removeReferencia: function removeReferencia() {
+      this.form.IdReferencia = null;
+      this.form.NroReferencia = null;
+    },
+    openBuscarReferencia: function openBuscarReferencia() {
+      var payload = {
+        IdTipoDocumento: this.form.Paciente.IdTipoDocumento,
+        NumeroDocumento: this.form.Paciente.NroDocumento,
+        blockNumeroDocumento: false
+      };
+      this.$refs.ConsultaReferencia.open(payload);
+    },
+    handleConsultaReferencia: function handleConsultaReferencia(data) {
+      // console.log('handleConsultaReferencia', data)
+      this.form.IdReferencia = data.IdReferencia;
+      this.form.NroReferencia = data.NumeroReferencia;
+    },
     changeMotivo: function changeMotivo() {
       var _this = this;
       var motivo = this.meta.motivosReferencia.find(function (x) {
@@ -129632,7 +129663,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 _this2.form.Cita.IdFinanciador = null;
                 _this2.form.Cita.IdTipoSeguro = null;
                 _this2.form.Cita.NroSeguro = null;
-                _this2.form.Cita.FechaVencimiento = null;
+                _this2.form.Cita.FechaVenceSeguro = null;
                 _this2.consultarFiliacion(_this2.form.Paciente.IdPaciente);
               }
               _context.next = 31;
@@ -129682,7 +129713,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.form.Cita.IdFinanciador = 2;
         this.form.Cita.IdTipoSeguro = parseInt(filiacion.IdTipoSeguro);
         this.form.Cita.NroSeguro = filiacion.NroAfiliacion;
-        this.form.Cita.FechaVencimiento = filiacion.Fbaja;
+        this.form.Cita.FechaVenceSeguro = filiacion.Fbaja;
       }
     },
     handleConsultaSis: function handleConsultaSis(_ref2) {
@@ -252663,7 +252694,8 @@ var render = function render() {
     staticClass: "ma-5",
     attrs: {
       meta: _vm.meta,
-      form: _vm.form
+      form: _vm.form,
+      searchingReferencia: _vm.searchingReferencia
     }
   })], 1), _vm._v(" "), _c("v-tab-item", {
     attrs: {
@@ -252979,12 +253011,12 @@ var render = function render() {
             dark: "",
             icon: "",
             small: "",
-            loading: _vm.sending.includes(item.IdReferencia),
+            loading: _vm.sending.includes(item.IdSolicitud),
             title: "Enviar"
           },
           on: {
             click: function click($event) {
-              return _vm.enviar(item.IdReferencia);
+              return _vm.enviar(item.IdSolicitud);
             }
           }
         }, [_c("v-icon", {
@@ -253152,17 +253184,17 @@ var render = function render() {
       dense: "",
       outlined: "",
       type: "datetime-local",
-      label: "Fecha y hora",
+      label: "Fecha Registro",
       "hide-details": "auto",
-      error: _vm.form.errors.has("FechaHora"),
-      "error-messages": _vm.form.errors.get("FechaHora")
+      error: _vm.form.errors.has("FechaRegistro"),
+      "error-messages": _vm.form.errors.get("FechaRegistro")
     },
     model: {
-      value: _vm.form.FechaHora,
+      value: _vm.form.FechaRegistro,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaHora", $$v);
+        _vm.$set(_vm.form, "FechaRegistro", $$v);
       },
-      expression: "form.FechaHora"
+      expression: "form.FechaRegistro"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -253274,18 +253306,18 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      items: _vm.meta.condicionesPaciente,
+      items: _vm.meta.condicionesPacienteCon,
       label: "Condición del Paciente",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdCondicionPaciente"),
-      "error-messages": _vm.form.errors.get("IdCondicionPaciente")
+      error: _vm.form.errors.has("IdCondicionPacienteCon"),
+      "error-messages": _vm.form.errors.get("IdCondicionPacienteCon")
     },
     model: {
-      value: _vm.form.IdCondicionPaciente,
+      value: _vm.form.IdCondicionPacienteCon,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCondicionPaciente", $$v);
+        _vm.$set(_vm.form, "IdCondicionPacienteCon", $$v);
       },
-      expression: "form.IdCondicionPaciente"
+      expression: "form.IdCondicionPacienteCon"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -253295,6 +253327,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      multiple: "",
       items: _vm.meta.tiposTransporte,
       label: "Tipo de Transporte",
       "hide-details": "auto",
@@ -253317,12 +253350,98 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.meta.calificacionesReferencia,
+      label: "N\xB0 de referencia  ".concat(_vm.form.IdReferencia ? "(ID: " + _vm.form.IdReferencia + ")" : ""),
+      "hide-details": "auto",
+      error: _vm.form.errors.has("NroReferencia"),
+      "error-messages": _vm.form.errors.get("NroReferencia"),
+      readonly: "",
+      loading: _vm.searchingReferencia
+    },
+    scopedSlots: _vm._u([{
+      key: "append",
+      fn: function fn() {
+        return [!_vm.form.IdReferencia ? _c("v-icon", {
+          on: {
+            click: function click($event) {
+              return _vm.openBuscarReferencia();
+            }
+          }
+        }, [_vm._v("mdi-magnify")]) : _c("v-icon", {
+          on: {
+            click: function click($event) {
+              return _vm.removeReferencia();
+            }
+          }
+        }, [_vm._v("mdi-close")])];
+      },
+      proxy: true
+    }]),
+    model: {
+      value: _vm.form.NroReferencia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "NroReferencia", $$v);
+      },
+      expression: "form.NroReferencia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      clearable: "",
+      items: _vm.meta.calificacionesReferencia,
+      label: "Calificación de la Referencia",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdCalificacionReferencia"),
+      "error-messages": _vm.form.errors.get("IdCalificacionReferencia")
+    },
+    model: {
+      value: _vm.form.IdCalificacionReferencia,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdCalificacionReferencia", $$v);
+      },
+      expression: "form.IdCalificacionReferencia"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "1",
+      items: _vm.meta.CalificacionReferenciaComentario,
+      label: "Comentario de la calificación",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("CalificacionReferenciaComentario"),
+      "error-messages": _vm.form.errors.get("CalificacionReferenciaComentario")
+    },
+    model: {
+      value: _vm.form.CalificacionReferenciaComentario,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "CalificacionReferenciaComentario", $$v);
+      },
+      expression: "form.CalificacionReferenciaComentario"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
   }, [_c("Responsable", {
     attrs: {
       form: _vm.form,
       meta: _vm.meta,
-      formKey: "ResponsableContrareferencia",
-      title: "RESPONSABLE DE LA CONTRAREFERENCIA"
+      formKey: "Responsable",
+      title: "RESPONSABLE"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("BuscarServicios", {
     ref: "BuscarServicios",
@@ -253333,6 +253452,14 @@ var render = function render() {
     ref: "BuscarEstablecimiento",
     on: {
       "click:select": _vm.handleBuscarEstab
+    }
+  }), _vm._v(" "), _c("ConsultaReferencia", {
+    ref: "ConsultaReferencia",
+    attrs: {
+      "can-select": ""
+    },
+    on: {
+      "click:select": _vm.handleConsultaReferencia
     }
   })], 1);
 };

@@ -23,6 +23,8 @@ class Financiador extends ModelBase {
         'IdFinanciador' => 'integer',
     ];
 
+    const SIS = 2;
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

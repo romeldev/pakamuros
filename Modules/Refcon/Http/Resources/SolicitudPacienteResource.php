@@ -4,7 +4,7 @@ namespace Modules\Refcon\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class ReferenciaPacienteResource extends JsonResource
+class SolicitudPacienteResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -14,6 +14,7 @@ class ReferenciaPacienteResource extends JsonResource
      */
     public function toArray($request)
     {
+
         return [
             'IdPaciente' => $this->IdPaciente,
             'IdTipoDocumento' => $this->IdTipoDocumento,
@@ -28,11 +29,12 @@ class ReferenciaPacienteResource extends JsonResource
             'IdDistritoActual' => $this->IdDistritoActual,
             'IdDistritoReniec' => $this->IdDistritoReniec,
             'Celular' => $this->Celular,
-            'IdSiaSis' => $this->IdSiaSis,
-            'IdFinanciador' => $this->IdFinanciador,
-            'IdTipoSeguro' => $this->IdTipoSeguro,
-            'NroSeguro' => $this->NroSeguro,
-            'FechaVencimiento' => $this->FechaVencimiento? $this->FechaVencimiento->format('Y-m-d') : null,
+
+            // 'IdSiaSis' => $this->IdSiaSis,
+            // 'IdFinanciador' => $this->IdFinanciador,
+            // 'IdTipoSeguro' => $this->IdTipoSeguro,
+            // 'NroSeguro' => $this->NroSeguro,
+            // 'FechaVenceSeguro' => $this->FechaVenceSeguro? $this->FechaVenceSeguro->format('Y-m-d') : null,
 
             'DescDistritoActual' => $this->DistritoActual->Descripcion,
             'DescDistritoReniec' => $this->DistritoReniec->Descripcion,

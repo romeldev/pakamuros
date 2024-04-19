@@ -95,8 +95,8 @@
                         <v-icon small>mdi-reload</v-icon>
                     </v-btn>
 
-                    <v-btn @click="enviar(item.IdReferencia)" color="orange" dark icon small
-                        :loading="sending.includes(item.IdReferencia)"
+                    <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
+                        :loading="sending.includes(item.IdSolicitud)"
                         v-if="!item.IdReferenciaRefcon"
                         title="Enviar"
                     >
@@ -161,17 +161,17 @@ export default {
             loading: false,
 
             headers: [
-                { text: 'ID', value: 'IdReferencia' },
-                { text: 'N° Cuenta', value: 'IdCuenta' },
-                { text: 'Fecha', value: 'FechaHora' },
-                { text: 'N° Historia Clínica', value: 'NroHistoria' },
+                { text: 'ID', value: 'IdSolicitud' },
+                { text: 'Registro', value: 'Registro' },
+                { text: 'Enviado', value: 'Enviado' },
+                { text: 'Estab. Destino', value: 'EstabDestino' },
+                { text: 'Servicio Destino', value: 'ServicioDestino' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'E.Origen', value: 'EstabOrigen' },
-                { text: 'E.Destino', value: 'EstabDestino' },
-                { text: 'Servicio', value: 'DescServicioDestino' },
-                { text: 'Especialidad', value: 'Especialidad' },
-                { text: 'Estado', value: 'Estado', width: 100, align: 'center'  },
-                { text: 'Numero', value: 'Numero' },
+                { text: 'Edad', value: 'Edad' },
+                { text: 'Responsable', value: 'Responsable' },
+                { text: 'Condición', value: 'Condicion' },
+                { text: 'Calificación', value: 'Calificacion' },
+                { text: 'Estado', value: 'Estado' },
                 { text: '', value: 'actions', width: 160, align: 'right' },
             ],
 
@@ -242,51 +242,31 @@ export default {
             if(action=='create'){
                 this.items.unshift(item)
             } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdReferencia == item.IdReferencia)
+                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1)
             } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdReferencia == item.IdReferencia)
+                const foundIndex = this.items.findIndex(x => x.IdSolicitud == item.IdSolicitud)
                 this.items.splice(foundIndex, 1, item)
             }
         },
 
-        async enviar(IdReferencia) {
+        async enviar(IdSolicitud) {
             try {
-                this.sending.push(IdReferencia)
-
-                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/enviar`)
-
-                if(data.success) {
-                    this.$toast('success', data.message)
-                    const index = this.items.findIndex(x => x.IdReferencia == data.referencia.IdReferencia)
-                    this.items.splice(index, 1, data.referencia)
+                this.sending.push(IdSolicitud)
+                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
+                const envio = data.data
+                if(envio.success) {
+                    this.$toast('success', envio.message)
+                    const index = this.items.findIndex(x => x.IdSolicitud == envio.solicitud.IdSolicitud)
+                    this.items.splice(index, 1, envio.solicitud)
                 }else {
-                    this.$toast('error', data.message)
+                    this.$toast('error', envio.message)
                 }
             } catch (error) {
                 console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al enviar la referencia')
+                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
             } finally {
-                this.sending = this.sending.filter(x => x != IdReferencia)
-            }
-        },
-
-        async estadoReferencia(IdReferencia) {
-            try {
-                this.querying.push(IdReferencia)
-                const {data} = await axios.post(`${this.apiResource}/${IdReferencia}/estado-referencia`)
-                if(data.success) {
-                    this.$toast('success', data.message)
-                    const index = this.items.findIndex(x => x.IdReferencia == data.referencia.IdReferencia)
-                    this.items.splice(index, 1, data.referencia)
-                }else {
-                    this.$toast('error', data.message)
-                }
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al consultar el estado de la referencia')
-            } finally {
-                this.querying = this.querying.filter(x => x != IdReferencia)
+                this.sending = this.sending.filter(x => x != IdSolicitud)
             }
         },
 
@@ -294,7 +274,7 @@ export default {
             try {
                 this.loadingMeta = true
                 const params = {
-                    service: 'getMetaReferenciaList',
+                    service: 'getMetaContrareferenciaList',
                 }
                 const {data} = await this.form.get('/refcon/common', {params})
                 this.meta = data.data

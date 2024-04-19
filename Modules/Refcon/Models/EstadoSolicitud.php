@@ -4,7 +4,7 @@ namespace Modules\Refcon\Models;
 
 use App\Models\ModelBase;
 
-class EstadoReferencia extends ModelBase {
+class EstadoSolicitud extends ModelBase {
 
     protected $table = 'RefEstadosSolicitud';
 

@@ -4,7 +4,6 @@ namespace Modules\Refcon\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Modules\Refcon\Models\CondicionPaciente;
 use Modules\Refcon\Models\Especialidad;
 use Modules\Refcon\Models\MotivoReferencia;
 use Modules\Refcon\Models\Profesion;
@@ -12,9 +11,12 @@ use Modules\Refcon\Models\TipoDocumento;
 use Modules\Refcon\Models\TipoTransporte;
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Maestra\Establecimiento;
-use Modules\Refcon\Models\Aseguradora;
+use Modules\Refcon\Models\CalificacionReferencia;
 use Modules\Refcon\Models\Colegio;
+use Modules\Refcon\Models\CondicionPacienteCon;
+use Modules\Refcon\Models\CondicionPacienteRef;
 use Modules\Refcon\Models\EstadoReferencia;
+use Modules\Refcon\Models\EstadoSolicitud;
 use Modules\Refcon\Models\Financiador;
 use Modules\Refcon\Models\TipoDx;
 use Modules\Refcon\Models\TipoRegistro;
@@ -56,7 +58,13 @@ class CommonController extends Controller
 
     public function getMetaReferenciaList()
     {
-        $data['estados'] = EstadoReferencia::get();
+        $data['estados'] = EstadoSolicitud::get();
+        return response()->json(['data' => $data]);
+    }
+
+    public function getMetaContrareferenciaList()
+    {
+        $data['estados'] = EstadoSolicitud::where('con', true)->get();
         return response()->json(['data' => $data]);
     }
 
@@ -67,7 +75,9 @@ class CommonController extends Controller
         $data['tiposDocumento'] = TipoDocumento::displaySelect();
         $data['especialidades'] = Especialidad::displaySelect();
         $data['motivosReferencia'] = MotivoReferencia::displaySelect();
-        $data['condicionesPaciente'] = CondicionPaciente::displaySelect();
+        $data['calificacionesReferencia'] = CalificacionReferencia::displaySelect();
+        $data['condicionesPacienteRef'] = CondicionPacienteRef::displaySelect();
+        $data['condicionesPacienteCon'] = CondicionPacienteCon::displaySelect();
         $data['tiposTransporte'] = TipoTransporte::displaySelect();
         $data['profesiones'] = Profesion::with('Colegio')->get()->map(function($item){
             return [

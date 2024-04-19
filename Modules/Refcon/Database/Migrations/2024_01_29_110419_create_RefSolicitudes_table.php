@@ -21,28 +21,42 @@ class CreateRefSolicitudesTable extends Migration
             $table->foreignId('IdEstabDestino');
             $table->string('IdServicioOrigen');
             $table->string('IdServicioDestino');
-            $table->datetime('FechaHora');
             $table->foreignId('IdEstado')->constrained('RefEstadosSolicitud', 'IdEstado');
             $table->foreignId('IdTipoAtencion')->constrained('RefTiposAtencion', 'IdTipoAtencion');
             $table->foreignId('IdTipoEnvio')->constrained('RefTiposEnvio', 'IdTipoEnvio');
             $table->foreignId('IdTipoRegistro')->constrainted('RefTiposRegistro', 'IdTipoRegistro');
             $table->foreignId('IdEspecialidad')->constrained('RefEspecialidades', 'IdEspecialidad');
-            $table->foreignId('IdCondicionPaciente')->constrained('RefCondicionesPaciente', 'IdCondicionPaciente');
-            $table->foreignId('IdMotivoReferencia')->constrained('RefMotivosReferencia', 'IdMotivoReferencia');
-            $table->text('DetalleMotivo')->nullable();
-            $table->text('Notas')->nullable();
+
+            $table->foreignId('IdCondicionPacienteRef')->nullable()->constrained('RefCondicionesPacienteRef', 'IdCondicionPacienteRef');
+            $table->foreignId('IdCondicionPacienteCon')->nullable()->constrained('RefCondicionesPacienteCon', 'IdCondicionPacienteCon');
+            
+            $table->text('NotasObs')->nullable();
             $table->text('DescServicioOrigen')->nullable();
             $table->text('DescServicioDestino')->nullable();
+            $table->text('Recomendaciones')->nullable();
 
-            $table->string('Estado')->nullable();
+            $table->string('EstadoDescripcion')->nullable();
             $table->json('ResEnvio')->nullable();
             $table->json('ResConsulta')->nullable();
 
-            $table->datetime('FechaEnvio')->nullable();
-            $table->datetime('FechaConsulta')->nullable();
-
             $table->foreignId('IdAtencion')->nullable();
             $table->string('IdRefcon')->nullable(); // id de referencia y contrareferencia
+
+            $table->foreignId('IdMotivoReferencia')->nullable()->constrained('RefMotivosReferencia', 'IdMotivoReferencia');
+            $table->text('MotivoReferenciaObs')->nullable();
+
+            $table->foreignId('IdCalificacionReferencia')->nullable()->constrained('RefCalificacionesReferencia', 'IdCalificacionReferencia');
+            $table->text('CalificacionReferenciaComentario')->nullable();
+
+            $table->foreignId('IdReferenciaOrigen')->nullable();
+            $table->string('NroReferenciaOrigen')->nullable();
+
+
+            $table->datetime('FechaCreacion')->nullable();
+            $table->datetime('FechaEnvio')->nullable();
+            $table->datetime('FechaAceptacion')->nullable();
+            $table->datetime('FechaConsulta')->nullable();
+            $table->datetime('FechaRegistro')->nullable(); //systema
         });
     }
 

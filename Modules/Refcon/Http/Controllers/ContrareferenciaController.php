@@ -2,13 +2,18 @@
 
 namespace Modules\Refcon\Http\Controllers;
 
+use App\Services\ServicioRefcon;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Establecimiento;
+use Modules\Refcon\Http\Requests\ContrareferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ContrareferenciaRequest;
 use Modules\Refcon\Http\Resources\ContrareferenciaResource;
 use Modules\Refcon\Http\Resources\ContrareferenciaShowResource;
 use Modules\Refcon\Models\Contrareferencia;
+use Modules\Refcon\Models\SolicitudPaciente;
 
 class ContrareferenciaController extends Controller
 {
@@ -17,12 +22,12 @@ class ContrareferenciaController extends Controller
         $data = Contrareferencia::query()
             ->with([
                 'Atencion.Cuenta',
-                'EstabOrigen',
                 'EstabDestino',
-                'Especialidad',
-                'Paciente',
-                'EstadoContrareferencia',
-                'Paciente',
+                'SolicitudPaciente',
+                'SolicitudResponsable',
+                'CondicionPacienteCon',
+                'CalificacionReferencia',
+                'Estado',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
                 $query->where('Numero', $request->BuscarTexto);
@@ -40,7 +45,7 @@ class ContrareferenciaController extends Controller
             ->when(trim($request->IdEstado)!=='', function($query) use ($request){
                 $query->where('IdEstado', $request->IdEstado);
             })
-            ->orderBy('IdContrareferencia', 'desc')
+            ->orderBy('FechaHora', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
         return ContrareferenciaResource::collection($data);
@@ -51,18 +56,16 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $contrareferencia = (new Contrareferencia())->saveData($request);
-
-            if($request->Enviar) {
-                $res = $contrareferencia->enviar();
-                if($res['success']==false) {
-                    DB::rollBack();
-                    return response()->json($res, 5001);
-                }
-            }
-
-            // return new ContrareferenciaResource($contrareferencia);
+            // if($request->Enviar) {
+            //     $res = $contrareferencia->enviar();
+            //     if($res['success']==false) {
+            //         DB::rollBack();
+            //         return response()->json($res, 5001);
+            //     }
+            // }
+            // return new ContrareferenciaShowResource($contrareferencia);
             DB::commit();
-            return new ContrareferenciaResource($contrareferencia);
+            return new ContrareferenciaShowResource($contrareferencia);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -74,9 +77,9 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $contrareferencia->saveData($request);
-            // return new ContrareferenciaResource($contrareferencia);
+            // return new ContrareferenciaShowResource($contrareferencia);
             DB::commit();
-            return new ContrareferenciaResource($contrareferencia);
+            return new ContrareferenciaShowResource($contrareferencia);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -105,5 +108,61 @@ class ContrareferenciaController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function enviar(Request $request, Contrareferencia $contrareferencia)
+    {
+        DB::beginTransaction();
+        try {
+            $data = $contrareferencia->enviar();
+            if($data['success']) {
+                $data['solicitud'] = new ContrareferenciaResource($contrareferencia);
+            }   
+            // return response()->json(['data' => $data]);
+            DB::commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function buscarCuenta(ContrareferenciaBuscarCuentaRequest $request)
+    {
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
+
+        $contrareferencia = Contrareferencia::generateData($atencion->IdAtencion);
+
+        return new ContrareferenciaShowResource($contrareferencia);
+    }
+
+    public function buscarReferencia(ContrareferenciaBuscarCuentaRequest $request)
+    {
+        $atencion = Atencion::where('IdCuentaAtencion', $request->NroCuenta)->first();
+
+        $CodigoEstab = param('DATOS_GENERALES.CODIGO');
+        $NroDocumento = $atencion->Paciente->NroDocumento;
+        $IdTipoDocumento = $atencion->Paciente->DocIdentidad->CodigoRefcon;
+
+        $dataRef = (new ServicioRefcon())->consultaReferenciaPaciente($CodigoEstab, $IdTipoDocumento, $NroDocumento);
+        $items = $dataRef['data']?? [];
+
+        $items = collect($items)->map(function($item){
+            $estabOrigen = Establecimiento::where('Codigo', fill($item['codigoEstablecimientoOrigen'], '0', 5))->first();
+            $codigoReferenciaFormat = Contrareferencia::formatNroReferencia($item['numeroReferencia']);
+            $item['codigoReferenciaFormat'] = $codigoReferenciaFormat;
+            $item['descEstablecimientoOrigen'] = $estabOrigen? $estabOrigen->Nombre: '';
+            return $item;
+        });
+
+        $nroReferenciaFormat = Contrareferencia::formatNroReferencia(
+            $atencion->DatosAdicionales->NroReferenciaOrigen,
+            $atencion->DatosAdicionales->EstablecimientoOrigen->Codigo
+        );
+
+        $data = $items->where('codigoReferenciaFormat', $nroReferenciaFormat);
+
+        return response()->json(['data' => $data]);
     }
 }

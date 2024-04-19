@@ -30,26 +30,37 @@ class Solicitud extends ModelBase {
         'IdEstabDestino',
         'IdServicioOrigen',
         'IdServicioDestino',
-        'FechaHora',
         'IdTipoAtencion',
         'IdTipoEnvio',
         'IdTipoRegistro',
         'IdEspecialidad',
-        'IdCondicionPaciente',
-        'IdMotivoSolicitud',
-        'DetalleMotivo',
-        'Notas',
+        'IdCondicionPacienteRef',
+        'IdCondicionPacienteCon',
+        'NotasObs',
+        'Recomendaciones',
         'DescServicioOrigen',
         'DescServicioDestino',
-        'Estado',
         'IdSolicitudRefcon',
         'ResEnvio',
         'ResConsulta',
-        'FechaEnvio',
-        'FechaConsulta',
 
         'IdAtencion',
         'IdRefcon',
+
+        'IdMotivoReferencia',
+        'MotivoReferenciaObs',
+
+        'IdCalificacionReferencia',
+        'CalificacionReferenciaComentario',
+
+        'IdReferenciaOrigen',
+        'NroReferenciaOrigen',
+
+        'FechaCreacion',
+        'FechaEnvio',
+        'FechaAceptacion',
+        'FechaConsulta',
+        'FechaRegistro',
     ];
 
     protected $casts = [
@@ -58,33 +69,52 @@ class Solicitud extends ModelBase {
         'IdEstabDestino' => 'integer',
         // 'IdServicioOrigen' => 'integer',
         // 'IdServicioDestino' => 'integer',
-        'FechaHora' => 'datetime',
         'IdTipoAtencion' => 'integer',
         'IdTipoEnvio' => 'integer',
         'IdTipoRegistro' => 'integer',
         'IdEspecialidad' => 'integer',
-        'IdCondicionPaciente' => 'integer',
-        'IdMotivoSolicitud' => 'integer',
+        'IdCondicionPacienteRef' => 'integer',
+        'IdCondicionPacienteCon' => 'integer',
         'ResEnvio' => 'array',
         'ResConsulta' => 'array',
-        'FechaEnvio' => 'datetime',
-        'FechaConsulta' => 'datetime',
+        
         
         'IdAtencion' => 'integer',
         'IdRefcon' => 'integer',
+
+        'IdMotivoReferencia' => 'integer',
+        'IdCalificacionReferencia' => 'integer',
+
+        'IdReferenciaOrigen' => 'integer',
+
+        'FechaCreacion' => 'datetime',
+        'FechaEnvio' => 'datetime',
+        'FechaAceptacion' => 'datetime',
+        'FechaConsulta' => 'datetime',
+        'FechaRegistro' => 'datetime',
     ];
+
+    public function estado()
+    {
+        return $this->belongsTo(EstadoSolicitud::class, 'IdEstado', 'IdEstado')->withDefault();
+    }
 
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function cita()
+    public function calificacionReferencia()
+    {
+        return $this->hasOne(CalificacionReferencia::class, 'IdCalificacionReferencia', 'IdCalificacionReferencia')->withDefault();
+    }
+
+    public function solicitudCita()
     {
         return $this->hasOne(SolicitudCita::class, 'IdSolicitud', 'IdSolicitud')->withDefault();
     }
 
-    public function paciente()
+    public function solicitudPaciente()
     {
         return $this->hasOne(SolicitudPaciente::class, 'IdSolicitud', 'IdSolicitud')->withDefault();
     }
@@ -183,9 +213,14 @@ class Solicitud extends ModelBase {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad')->withDefault();
     }
 
-    public function condicionPaciente()
+    public function condicionPacienteRef()
     {
-        return $this->belongsTo(CondicionPaciente::class, 'IdCondicionPaciente', 'IdCondicionPaciente')->withDefault();
+        return $this->belongsTo(CondicionPacienteRef::class, 'IdCondicionPacienteRef', 'IdCondicionPacienteRef')->withDefault();
+    }
+
+    public function condicionPacienteCon()
+    {
+        return $this->belongsTo(CondicionPacienteCon::class, 'IdCondicionPacienteCon', 'IdCondicionPacienteCon')->withDefault();
     }
 
     public function tipoRegistro()
@@ -205,7 +240,86 @@ class Solicitud extends ModelBase {
 
     public function motivoSolicitud()
     {
-        return $this->belongsTo(MotivoSolicitud::class, 'IdMotivoSolicitud', 'IdMotivoSolicitud')->withDefault();
+        return $this->belongsTo(MotivoSolicitud::class, 'IdMotivoReferencia', 'IdMotivoReferencia')->withDefault();
+    }
+
+    public function saveTransportes($data)
+    {
+        $data = is_array($data) ? $data : [$data];
+        $this->Transportes()->sync($data);
+    }
+
+    public function saveCita($data)
+    {
+        $this->SolicitudCita->IdSiaSis = $data['IdSiaSis'];
+        $this->SolicitudCita->IdFinanciador = $data['IdFinanciador'];
+        $this->SolicitudCita->IdTipoSeguro = $data['IdTipoSeguro'];
+        $this->SolicitudCita->NroSeguro = $data['NroSeguro'];
+        $this->SolicitudCita->FechaVenceSeguro = $data['FechaVenceSeguro'];
+
+        if($this->Tipo=='R'){
+            $this->SolicitudCita->ResumenAnamnesis = $data['ResumenAnamnesis']?? null;
+            $this->SolicitudCita->ResumenExamenFisico = $data['ResumenExamenFisico']?? null;
+            $this->SolicitudCita->Temperatura = $data['Temperatura']?? null;
+            $this->SolicitudCita->Peso = $data['Peso']?? null;
+            $this->SolicitudCita->Talla = $data['Talla']?? null;
+            $this->SolicitudCita->Presion = $data['Presion']?? null;
+            $this->SolicitudCita->FrecuenciaCardiaca = $data['FrecuenciaCardiaca']?? null;
+            $this->SolicitudCita->FrecuenciaRespiratoria = $data['FrecuenciaRespiratoria']?? null;
+        }
+
+        $this->SolicitudCita->save();
+    }
+
+    public function savePaciente($data)
+    {
+        $this->SolicitudPaciente->IdPaciente = $data['IdPaciente'];
+        $this->SolicitudPaciente->IdTipoDocumento = $data['IdTipoDocumento'];
+        $this->SolicitudPaciente->NroDocumento = $data['NroDocumento'];
+        $this->SolicitudPaciente->NroHistoria = $data['NroHistoria'];
+        $this->SolicitudPaciente->ApellidoMaterno = $data['ApellidoMaterno'];
+        $this->SolicitudPaciente->ApellidoPaterno = $data['ApellidoPaterno'];
+        $this->SolicitudPaciente->Nombres = $data['Nombres'];
+        $this->SolicitudPaciente->IdTipoSexo = $data['IdTipoSexo'];
+        $this->SolicitudPaciente->FechaNacimiento = $data['FechaNacimiento'];
+        $this->SolicitudPaciente->Direccion = $data['Direccion'];
+        $this->SolicitudPaciente->IdDistritoActual = $data['IdDistritoActual'];
+        $this->SolicitudPaciente->IdDistritoReniec = $data['IdDistritoReniec'];
+        $this->SolicitudPaciente->Celular = $data['Celular'];
+        $this->SolicitudPaciente->save();
+    }
+
+    public function saveDiagnosticos($data)
+    {
+        $data = collect($data)->mapWithKeys(function ($row, $key) {
+            return [
+                $row['Codigo'] => [
+                    'IdTipoDx' => $row['IdTipoDx'],
+                    'NumeroDx' => $key+1,
+                ]
+            ];
+        })->toArray();
+        $this->Diagnosticos()->sync($data);
+    }
+
+    public function saveTratamientos($data)
+    {
+        $diagnosticos = $this->SolicitudDiagnosticos;
+        $data = collect($data)->mapWithKeys(function ($row, $key) use($diagnosticos) {
+            $dx = $diagnosticos->where('Codigo', $row['CodigoDx'])->first();
+            return [
+                $row['Codigo'] => [
+                    'Numero' => $key+1,
+                    'Cantidad' => $row['Cantidad'],
+                    'Frecuencia' => $row['Frecuencia'],
+                    'Periodo' => $row['Periodo'],
+                    'IdUnidadTiempo' => $row['IdUnidadTiempo'],
+                    'CodigoDx' => $dx->Codigo,
+                    'NumeroDx' => $dx->NumeroDx,
+                ]
+            ];
+        })->toArray();
+        $this->Tratamientos()->sync($data);
     }
 }
 

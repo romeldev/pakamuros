@@ -28,7 +28,6 @@ class SolicitudPaciente extends ModelBase {
         'IdDistritoActual',
         'IdDistritoReniec',
         'Celular',
-        
     ];
 
     protected $casts = [
@@ -36,7 +35,7 @@ class SolicitudPaciente extends ModelBase {
         'IdPaciente' => 'integer',
         'IdTipoDocumento' => 'integer',
         'IdTipoSexo' => 'integer',
-        'FechaNacimiento' => 'datetime',
+        'FechaNacimiento' => 'date',
         'IdDistritoActual' => 'integer',
         'IdDistritoReniec' => 'integer',
     ];
@@ -56,9 +55,21 @@ class SolicitudPaciente extends ModelBase {
         return $this->belongsTo(TipoSexo::class, 'IdTipoSexo', 'IdTipoSexo')->withDefault();
     }
 
-    public function financiador()
+    public function tipoDocumento()
     {
-        return $this->belongsTo(Financiador::class, 'IdFinanciador', 'IdFinanciador')->withDefault();
+        return $this->belongsTo(TipoDocumento::class, 'IdTipoDocumento', 'IdTipoDocumento')->withDefault();
+    }
+
+
+    public function getDistritoReniecDescripcionAttribute()
+    {
+        $value = $this->DistritoReniec->Nombre.'/'.$this->DistritoReniec->Provincia->Nombre.'/'.$this->DistritoReniec->Provincia->Departamento->Nombre;
+        return strtoupper($value);
+    }
+    public function getDistritoActualDescripcionAttribute()
+    {
+        $value = $this->DistritoActual->Nombre.'/'.$this->DistritoActual->Provincia->Nombre.'/'.$this->DistritoActual->Provincia->Departamento->Nombre;
+        return strtoupper($value);
     }
 
     public function getApellidosNombresAttribute()

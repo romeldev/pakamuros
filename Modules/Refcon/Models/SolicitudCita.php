@@ -27,7 +27,7 @@ class SolicitudCita extends ModelBase {
         'IdFinanciador',
         'IdTipoSeguro',
         'NroSeguro',
-        'FechaVencimiento',
+        'FechaVenceSeguro',
     ];
 
     protected $casts = [
@@ -36,7 +36,7 @@ class SolicitudCita extends ModelBase {
         'IdSiaSis' => 'integer',
         'IdFinanciador' => 'integer',
         'IdTipoSeguro' => 'integer',
-        'FechaVencimiento' => 'datetime',
+        'FechaVenceSeguro' => 'datetime',
     ];
 
     public function getPresionSistolicaAttribute()
@@ -49,6 +49,16 @@ class SolicitudCita extends ModelBase {
     {
         $parts = explode('/', $this->Presion);
         return $parts[1] ?? null;
+    }
+
+    public function financiador()
+    {
+        return $this->belongsTo(Financiador::class, 'IdFinanciador', 'IdFinanciador')->withDefault();
+    }
+
+    public function tipoSeguro()
+    {
+        return $this->belongsTo(TipoSeguro::class, 'IdTipoSeguro', 'IdTipoSeguro')->withDefault();
     }
 }
 

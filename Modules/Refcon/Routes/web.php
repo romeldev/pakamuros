@@ -29,5 +29,8 @@ Route::prefix('refcon')->group(function() {
 
 
     Route::apiResource('/contrareferencias', 'ContrareferenciaController');
+    Route::put('/contrareferencias/{contrareferencia}/enviar', 'ContrareferenciaController@enviar');
+    Route::get('/contrareferencias/buscar/cuenta', 'ContrareferenciaController@buscarCuenta');
+    Route::get('/contrareferencias/buscar/referencia', 'ContrareferenciaController@buscarReferencia');
 
 });

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Refcon\Database\Seeders\EstadoReferenciaColorTableSeeder;
+use Modules\Refcon\Database\Seeders\EstadoSolicitudTableSeeder;
 
 class CreateRefEstadosSolicitudTable extends Migration
 {
@@ -22,7 +22,7 @@ class CreateRefEstadosSolicitudTable extends Migration
             $table->boolean('Con')->default(true);
             
         });
-        ( new EstadoReferenciaColorTableSeeder() )->run();
+        ( new EstadoSolicitudTableSeeder() )->run();
     }
 
     /**

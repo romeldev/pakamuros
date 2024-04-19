@@ -142,7 +142,7 @@
                         :error-messages="form.errors.get('Cita.NroSeguro')"
                     ></v-text-field>
                 </v-col>
-                <!-- Paciente.FechaNacimiento -->
+                <!-- Cita.FechaVenceSeguro -->
                 <v-col cols="12" sm="6">
                     <v-text-field dense outlined
                         type="date"
@@ -290,7 +290,7 @@ export default {
                     this.form.Cita.IdFinanciador = null
                     this.form.Cita.IdTipoSeguro = null
                     this.form.Cita.NroSeguro = null
-                    this.form.Cita.FechaVencimiento = null
+                    this.form.Cita.FechaVenceSeguro = null
 
                     this.consultarFiliacion(this.form.Paciente.IdPaciente)
                 }
@@ -317,7 +317,7 @@ export default {
                 this.form.Cita.IdFinanciador = 2
                 this.form.Cita.IdTipoSeguro = parseInt(filiacion.IdTipoSeguro)
                 this.form.Cita.NroSeguro = filiacion.NroAfiliacion
-                this.form.Cita.FechaVencimiento = filiacion.Fbaja
+                this.form.Cita.FechaVenceSeguro = filiacion.Fbaja
             }
         },
 
