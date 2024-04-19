@@ -1,0 +1,28 @@
+body {
+    font-family: Arial, sans-serif;
+    /* padding: 0;
+    margin: 0; */
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+th, td {
+    padding: 5px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.text-italic {
+    font-style: italic;
+}
+
+.text-center {
+    text-align: center;
+}
