@@ -18,6 +18,7 @@ class InventarioCabeceraResource extends JsonResource
       //  $TipoPrecioNiNs = $request->tipoPrecioNiNs;
         return [
             'idInventario' => $this->idInventario,
+            'idCabecera' => $this->idCabecera,
             'idProducto' => $this->idProducto,
             'codigo'=>$this->catalogoBienInsumo->Codigo,
             'nombreProducto'=>$this->catalogoBienInsumo->Nombre,
