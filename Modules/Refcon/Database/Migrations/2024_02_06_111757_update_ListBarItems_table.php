@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Authorization\RolItem;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
@@ -35,6 +36,18 @@ class UpdateListBarItemsTable extends Migration
      */
     public function down()
     {
+        // validar si esta enlazado a roles
+        $listBarItem = ListBarItem::where([
+            'IdListGrupo' => 2009,
+            'Clave' => 'Referencias',
+        ])->first();
+
+        if($listBarItem) {
+            $rolItem = RolItem::where([
+                'IdListItem' => $listBarItem->IdListItem,
+            ])->delete();
+        }
+
         ListBarItem::where([
             'IdListGrupo' => 2009,
             'Clave' => 'Referencias',

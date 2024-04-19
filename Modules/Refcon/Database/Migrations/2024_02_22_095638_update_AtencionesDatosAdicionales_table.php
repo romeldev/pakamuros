@@ -27,8 +27,8 @@ class UpdateAtencionesDatosAdicionalesTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('AtencionesDatosAdicionales', function (Blueprint $table) {
-            $table->dropColumn('IdReferenciaOrigen')->nullable();
-        });
+        // Schema::connection('sigh')->table('AtencionesDatosAdicionales', function (Blueprint $table) {
+        //     $table->dropColumn('IdReferenciaOrigen')->nullable();
+        // });
     }
 }
