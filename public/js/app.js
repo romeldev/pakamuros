@@ -67096,6 +67096,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         text: 'Sala',
         value: 'Sala'
       }, {
+        text: 'Tipo',
+        value: 'TipoCirugia'
+      }, {
         text: 'Orden',
         value: 'Orden'
       }, {
@@ -106000,9 +106003,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       cab: null,
+      habilita: true,
+      //disabled
       headers: [
       // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
       {
+        text: "Nombre P.",
+        value: "Nombre",
+        sortable: false,
+        "width": "5rem"
+      }, {
         text: "Fecha Venc.",
         value: "FechaVencimiento",
         sortable: false,
@@ -106064,6 +106074,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   methods: {
     removeDetail: function removeDetail(index) {
       var rm = this.form.splice(index, 1);
+      //metodo para eliminar
+      //validar => id
+      if (index.idCabeceraDetalle == undefined) {
+        //registrando
+      } else {
+        //edit
+        var id = index.idCabeceraDetalle;
+        //metodo para eliminar;
+      }
+      //back if(id != 'nodeleted'){ eliminar }
+      console.log('index--->', index.idCabeceraDetalle);
     },
     getData: function getData() {
       var _arguments = arguments,
@@ -106176,6 +106197,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         // Cantidad: 2,
         Cantidad: null,
         idProducto: null,
+        Nombre: null,
         idUsuario: 738,
         numeroInventario: null,
         // FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
@@ -106186,6 +106208,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         // FechaCierre: Moment().format('Y-m-d H:i'),
         // FechaModificacion: Moment().format('Y-m-d H:i'),
         // FechaVencimiento: Moment().format('Y-m-d H:i'),
+
         idAlmacen: null,
         idEstadoInventario: 1,
         idTipoInventario: null,
@@ -106209,6 +106232,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         DetallesProductos: []
       }),
       detallePr: [],
+      readonly: false,
       disable: new Form({
         // IdAlmacenDestino: false,
         idAlmacen: false,
@@ -106395,6 +106419,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   Cantidad: _this3.form.Cantidad,
                   Precio: _this3.form.Precio,
                   Lote: _this3.form.Lote,
+                  nombreProducto: _this3.form.Nombre,
                   total: _this3.form.Cantidad * _this3.form.Precio
                 });
                 almaceno = _this3.form.DetallesProductos;
@@ -106530,7 +106555,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.dialog = true;
               console.log('-----data------->', data);
               if (!data) {
-                _context4.next = 21;
+                _context4.next = 22;
                 break;
               }
               _this6.form.fillMatch(data);
@@ -106559,33 +106584,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   //  nombre: cab.catalogo_bien_insumo.Nombre,
                   //  codigo: cab.codigo,
                   // nombreCatalogo: data.nombreCatalogo,
-                  Cantida: cab.Cantidad,
+                  // Cantida: cab.Cantidad,
                   Precio: cab.Precio,
                   idProducto: cab.idProducto,
                   Cantidad: cab.Cantidad,
                   tipoSalida: cab.tipoSalida,
+                  idCabecera: cab.idCabecera,
                   Total: 0
                 });
               });
               cabeceradetalle = data.inventarioCabeceraDetalle;
               cabeceradetalle.forEach(function (det) {
+                console.log('det--->', det);
                 _this6.form.DetallesProductos.push({
                   RegistroSanitario: det.RegistroSanitario,
                   idProducto: det.idProducto,
-                  FechaVencimiento: det.FechaVencimiento,
-                  idTipoSalidaBienInsumo: det.idTipoSalidaBienInsumo,
+                  FechaVencimiento: det.FechaVencimiento.split(' ')[0],
+                  idTipoSalidaBienInsumo: det.IdTipoSalidaBienInsumo,
                   Cantidad: det.Cantidad,
                   Precio: det.Precio,
                   Lote: det.Lote,
-                  total: det.Cantidad * det.Precio
+                  total: det.Cantidad * det.Precio,
+                  idCabeceraDetalle: det.idCabeceraDetalle,
+                  Nombre: det.Nombre
                 });
               });
-              _context4.next = 23;
+              _this6.$emit('habilita', false);
+              _context4.next = 24;
               break;
-            case 21:
+            case 22:
               _this6.disabledForm = true;
               _this6.ocultoetiquetas = true; //ocultame etiquetas;
-            case 23:
+            case 24:
               if (action != 'create', data) {
                 try {
                   // this.loading=true;
@@ -106600,7 +106630,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this6.loading = false;
                 }
               }
-            case 24:
+            case 25:
             case "end":
               return _context4.stop();
           }
@@ -106678,23 +106708,27 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     selectItem: function selectItem(itemIndex) {
       if (itemIndex === this.selectedItem) {
-        // this.form.IdTipoSalidaBienInsumo = ""
-        // this.form.PrecioDistribucion = ""
+        // Deseleccionar el ítem
+        this.selectedItem = null;
         this.form.idTipoSalidaBienInsumo = "";
         this.form.Precio = "";
-        // this.form.idProducto =""
+        this.form.Nombre = "";
+        this.form.cabecnom = "";
+        this.form.idProductoSeleccionado = null;
+        this.form.idProducto = null;
       } else {
+        // Seleccionar el ítem
         this.selectedItem = itemIndex;
         console.log("Datos del ítem seleccionado:", itemIndex);
-
-        // this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida
         this.form.idTipoSalidaBienInsumo = itemIndex.tipoSalida;
         this.form.Precio = itemIndex.Precio;
-        this.form.cabecnom = itemIndex.Nombre;
+        // this.form.cabecnom = '';
+        this.form.cabecnom = itemIndex.Nombre; // noombre
         this.form.idProductoSeleccionado = itemIndex.IdProducto;
         this.form.idProducto = itemIndex.idProducto;
+        this.form.Nombre = itemIndex.Nombre;
+        // this.form.DetallesProductos = [];
       }
-      //  this.addAll2(); 
     },
     isSelected: function isSelected(item) {
       return item === this.selectedItem;
@@ -223428,11 +223462,38 @@ var render = function render() {
       "hide-default-footer": ""
     },
     scopedSlots: _vm._u([{
-      key: "item.FechaVencimiento",
+      key: "item.Nombre",
       fn: function fn(_ref) {
         var item = _ref.item,
           index = _ref.index;
-        return [_c("textarea", {
+        return [_c("input", {
+          directives: [{
+            name: "model",
+            rawName: "v-model",
+            value: item.nombreProducto,
+            expression: "item.nombreProducto"
+          }],
+          attrs: {
+            type: "text",
+            disabled: _vm.habilita
+          },
+          domProps: {
+            value: item.nombreProducto
+          },
+          on: {
+            input: function input($event) {
+              if ($event.target.composing) return;
+              _vm.$set(item, "nombreProducto", $event.target.value);
+            }
+          }
+        })];
+      }
+    }, {
+      key: "item.FechaVencimiento",
+      fn: function fn(_ref2) {
+        var item = _ref2.item,
+          index = _ref2.index;
+        return [_c("input", {
           directives: [{
             name: "model",
             rawName: "v-model",
@@ -223440,7 +223501,8 @@ var render = function render() {
             expression: "item.FechaVencimiento"
           }],
           attrs: {
-            rows: "1"
+            type: "date",
+            disabled: _vm.habilita
           },
           domProps: {
             value: item.FechaVencimiento
@@ -223455,9 +223517,9 @@ var render = function render() {
       }
     }, {
       key: "item.idTipoSalidaBienInsumo",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
+      fn: function fn(_ref3) {
+        var item = _ref3.item,
+          index = _ref3.index;
         return [_c("textarea", {
           directives: [{
             name: "model",
@@ -223481,10 +223543,10 @@ var render = function render() {
       }
     }, {
       key: "item.Cantidad",
-      fn: function fn(_ref3) {
-        var item = _ref3.item,
-          index = _ref3.index;
-        return [_c("textarea", {
+      fn: function fn(_ref4) {
+        var item = _ref4.item,
+          index = _ref4.index;
+        return [_c("input", {
           directives: [{
             name: "model",
             rawName: "v-model",
@@ -223492,7 +223554,7 @@ var render = function render() {
             expression: "item.Cantidad"
           }],
           attrs: {
-            rows: "1"
+            type: "number"
           },
           domProps: {
             value: item.Cantidad
@@ -223507,10 +223569,10 @@ var render = function render() {
       }
     }, {
       key: "item.PrecioDistribucion",
-      fn: function fn(_ref4) {
-        var item = _ref4.item,
-          index = _ref4.index;
-        return [_c("textarea", {
+      fn: function fn(_ref5) {
+        var item = _ref5.item,
+          index = _ref5.index;
+        return [_c("input", {
           directives: [{
             name: "model",
             rawName: "v-model",
@@ -223518,7 +223580,8 @@ var render = function render() {
             expression: "item.Precio"
           }],
           attrs: {
-            rows: "1"
+            type: "number",
+            disabled: _vm.habilita
           },
           domProps: {
             value: item.Precio
@@ -223533,9 +223596,9 @@ var render = function render() {
       }
     }, {
       key: "item.RegistroSanitario",
-      fn: function fn(_ref5) {
-        var item = _ref5.item,
-          index = _ref5.index;
+      fn: function fn(_ref6) {
+        var item = _ref6.item,
+          index = _ref6.index;
         return [_c("textarea", {
           directives: [{
             name: "model",
@@ -223559,9 +223622,9 @@ var render = function render() {
       }
     }, {
       key: "item.Lote",
-      fn: function fn(_ref6) {
-        var item = _ref6.item,
-          index = _ref6.index;
+      fn: function fn(_ref7) {
+        var item = _ref7.item,
+          index = _ref7.index;
         return [_c("textarea", {
           directives: [{
             name: "model",
@@ -223585,8 +223648,8 @@ var render = function render() {
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref7) {
-        var item = _ref7.item;
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("v-btn", {
           attrs: {
             icon: "",
@@ -223619,6 +223682,10 @@ render._withStripped = true;
 __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
@@ -224060,14 +224127,14 @@ var render = function render() {
             cols: "3"
           }
         }, [_c("v-text-field", {
-          attrs: {
+          attrs: _defineProperty({
             label: "Tipo Salida",
             "hide-details": "auto",
             dense: "",
             outlined: "",
             disabled: _vm.disable.idTipoSalidaBienInsumo,
             "error-messages": _vm.form.errors.get("idTipoSalidaBienInsumo")
-          },
+          }, "disabled", ""),
           model: {
             value: _vm.form.idTipoSalidaBienInsumo,
             callback: function callback($$v) {
@@ -224100,14 +224167,14 @@ var render = function render() {
             cols: "3"
           }
         }, [_c("v-text-field", {
-          attrs: {
+          attrs: _defineProperty({
             label: "Precio Venta",
             "hide-details": "auto",
             dense: "",
             outlined: "",
             disabled: _vm.disable.Precio,
             "error-messages": _vm.form.errors.get("Precio")
-          },
+          }, "disabled", ""),
           model: {
             value: _vm.form.Precio,
             callback: function callback($$v) {

@@ -228,55 +228,129 @@ class InventarioController extends Controller
 //     }
 // }
 
-public function update(Request $request, $id): Inventario
-{
-    // Encuentra el registro existente en la tabla 'farmInventario'
-    $inventario = Inventario::findOrFail($id);
+// public function update(Request $request, $id): Inventario
+// {
+//     // Encuentra el registro existente en la tabla 'farmInventario'
+//     $inventario = Inventario::findOrFail($id);
 
-    // Actualiza los atributos del modelo 'farmInventario' con los datos proporcionados en la solicitud
-    $inventario->idAlmacen = $request->idAlmacen?? $inventario->idAlmacen;
-    $inventario->FechaModificacion = Carbon::now()->format('Y-m-d');
-    $inventario->FechaCierre = $request->FechaCierre?? $inventario->FechaCierre;
-    $inventario->idEstadoInventario = $request->idEstadoInventario?? $inventario->idEstadoInventario;
-    $inventario->idUsuario = $request->idUsuario?? $inventario->idUsuario;
-    $inventario->idTipoInventario = $request->idTipoInventario?? $inventario->idTipoInventario;
+//     // Actualiza los atributos del modelo 'farmInventario' con los datos proporcionados en la solicitud
+//     $inventario->idAlmacen = $request->idAlmacen?? $inventario->idAlmacen;
+//     $inventario->FechaModificacion = Carbon::now()->format('Y-m-d');
+//     $inventario->FechaCierre = $request->FechaCierre?? $inventario->FechaCierre;
+//     $inventario->idEstadoInventario = $request->idEstadoInventario?? $inventario->idEstadoInventario;
+//     $inventario->idUsuario = $request->idUsuario?? $inventario->idUsuario;
+//     $inventario->idTipoInventario = $request->idTipoInventario?? $inventario->idTipoInventario;
 
-    // Guarda los cambios en la tabla 'farmInventario'
-    $inventario->save();
+//     // Guarda los cambios en la tabla 'farmInventario'
+//     $inventario->save();
 
-    // Encuentra el registro correspondiente en la tabla 'farmInventarioCabecera'
-    $inventarioCabecera = InventarioCabecera::findOrFail($inventario->idInventario);
-    $inventarioCabecera->idProducto = $inventarioCabecera->idProducto;
-    $inventarioCabecera->Cantidad = $inventarioCabecera->Cantidad;
-    $inventarioCabecera->Precio = $inventarioCabecera->Precio;
-    $inventarioCabecera->Total = $inventarioCabecera->Total;
-    $inventarioCabecera->CantidadSaldo = $inventarioCabecera->CantidadSaldo;
-    $inventarioCabecera->CantidadFaltante = $inventarioCabecera->CantidadFaltante;
-    $inventarioCabecera->CantidadSobrante = $inventarioCabecera->CantidadSobrante;
+//     // Encuentra el registro correspondiente en la tabla 'farmInventarioCabecera'
+//     $inventarioCabecera = InventarioCabecera::findOrFail($inventario->idInventario);
+//     $inventarioCabecera->idProducto = $inventarioCabecera->idProducto;
+//     $inventarioCabecera->Cantidad = $inventarioCabecera->Cantidad;
+//     $inventarioCabecera->Precio = $inventarioCabecera->Precio;
+//     $inventarioCabecera->Total = $inventarioCabecera->Total;
+//     $inventarioCabecera->CantidadSaldo = $inventarioCabecera->CantidadSaldo;
+//     $inventarioCabecera->CantidadFaltante = $inventarioCabecera->CantidadFaltante;
+//     $inventarioCabecera->CantidadSobrante = $inventarioCabecera->CantidadSobrante;
 
    
-    $inventarioCabecera->save();
+//     $inventarioCabecera->save();
 
  
-    $inventarioCabeceraDetalle = InventarioCabeceraDetalle::findOrFail($inventario->idInventario);
-    $inventarioCabeceraDetalle->idProducto = $inventarioCabeceraDetalle->idProducto;
-    $inventarioCabeceraDetalle->Lote = $inventarioCabeceraDetalle->Lote;
-    $inventarioCabeceraDetalle->FechaVencimiento = $inventarioCabeceraDetalle->FechaVencimiento;
-    $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo = $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo;
-    $inventarioCabeceraDetalle->Cantidad = $inventarioCabeceraDetalle->Cantidad;
-    $inventarioCabeceraDetalle->Precio = $inventarioCabeceraDetalle->Precio;
-    $inventarioCabeceraDetalle->RegistroSanitario = $inventarioCabeceraDetalle->RegistroSanitario;
-    $inventarioCabeceraDetalle->CantidadSaldo = $inventarioCabeceraDetalle->CantidadSaldo;
-    $inventarioCabeceraDetalle->CantidadFaltante = $inventarioCabeceraDetalle->CantidadFaltante;
-    $inventarioCabeceraDetalle->CantidadSobrante = $inventarioCabeceraDetalle->CantidadSobrante;
-    $inventarioCabeceraDetalle->EsHistoricoSaldo = $inventarioCabeceraDetalle->EsHistoricoSaldo;
+//     $inventarioCabeceraDetalle = InventarioCabeceraDetalle::findOrFail($inventario->idInventario);
+//     $inventarioCabeceraDetalle->idProducto = $inventarioCabeceraDetalle->idProducto;
+//     $inventarioCabeceraDetalle->Lote = $inventarioCabeceraDetalle->Lote;
+//     $inventarioCabeceraDetalle->FechaVencimiento = $inventarioCabeceraDetalle->FechaVencimiento;
+//     $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo = $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo;
+//     $inventarioCabeceraDetalle->Cantidad = $inventarioCabeceraDetalle->Cantidad;
+//     $inventarioCabeceraDetalle->Precio = $inventarioCabeceraDetalle->Precio;
+//     $inventarioCabeceraDetalle->RegistroSanitario = $inventarioCabeceraDetalle->RegistroSanitario;
+//     $inventarioCabeceraDetalle->CantidadSaldo = $inventarioCabeceraDetalle->CantidadSaldo;
+//     $inventarioCabeceraDetalle->CantidadFaltante = $inventarioCabeceraDetalle->CantidadFaltante;
+//     $inventarioCabeceraDetalle->CantidadSobrante = $inventarioCabeceraDetalle->CantidadSobrante;
+//     $inventarioCabeceraDetalle->EsHistoricoSaldo = $inventarioCabeceraDetalle->EsHistoricoSaldo;
 
 
    
-    $inventarioCabeceraDetalle->save();
+//     $inventarioCabeceraDetalle->save();
 
-    return $inventario;
-}
+//     return $inventario;
+// }
+
+        public function update(Request $request, $id): Inventario
+        {
+            DB::beginTransaction(); // Inicia una transacción en la base de datos
+            try {
+                // Encuentra el registro existente en la tabla 'farmInventario'
+                $inventario = Inventario::findOrFail($id);
+
+                // Actualiza los atributos del modelo 'farmInventario' con los datos proporcionados en la solicitud
+                $inventario->idAlmacen = $request->idAlmacen ?? $inventario->idAlmacen;
+              //  $inventario->FechaModificacion = Carbon::now()->format('Y-m-d');
+                $inventario->FechaModificacion = $request->FechaModificacion ?? $inventario->FechaModificacion;
+                $inventario->FechaCierre = $request->FechaCierre ?? $inventario->FechaCierre;
+                $inventario->idEstadoInventario = $request->idEstadoInventario ?? $inventario->idEstadoInventario;
+                $inventario->idUsuario = $request->idUsuario ?? $inventario->idUsuario;
+                $inventario->idTipoInventario = $request->idTipoInventario ?? $inventario->idTipoInventario;
+
+                // Guarda los cambios en la tabla 'farmInventario'
+                $inventario->save();
+
+                // Encuentra el registro correspondiente en la tabla 'farmInventarioCabecera'
+                $cabecera = $request->Detalles;
+
+                foreach ($cabecera as $cab) {
+                    InventarioCabecera::where('idCabecera', $cab['idCabecera'])->update([
+                        'idProducto' => $cab['idProducto'],
+                        'Cantidad' => $cab['Cantidad'],
+                        'Precio' => $cab['Precio'],
+                        'Total' => $cab['Total'],
+                      //  'IdTipoSalidaBienInsumo' => $cab['IdTipoSalidaBienInsumo'],
+                        'Precio' => $cab['Precio'],
+                     //   'RegistroSanitario' => $cab['RegistroSanitario'],
+                    ]);
+                }
+
+                
+                // Encuentra el registro correspondiente en la tabla 'farmInventarioCabeceraDetalle'
+                $cabeceraDetalles = $request->DetallesProductos;
+
+                foreach ($cabeceraDetalles as $det) {
+                    InventarioCabeceraDetalle::where('idCabeceraDetalle', $det['idCabeceraDetalle'])->update([
+                        'FechaVencimiento' => $det['FechaVencimiento'],
+                        'Cantidad' => $det['Cantidad'],
+                        'idProducto' => $det['idProducto'],
+                        'Lote' => $det['Lote'],
+                        'IdTipoSalidaBienInsumo' => $det['idTipoSalidaBienInsumo'],
+                        'Precio' => $det['Precio'],
+                        'RegistroSanitario' => $det['RegistroSanitario'],
+                    ]);
+                    // // Obtener el modelo del registro a editar
+                    // $inventarioCabeceraDetalle = InventarioCabeceraDetalle::where('idCabeceraDetalle', $det['idCabeceraDetalle'])->get();
+                
+                    // // Actualizar los atributos del modelo
+                    // $inventarioCabeceraDetalle->idProducto = $det['idProducto'];
+                    // $inventarioCabeceraDetalle->Lote = $det['Lote'];
+                    // $inventarioCabeceraDetalle->FechaVencimiento = $det['FechaVencimiento'];
+                    // $inventarioCabeceraDetalle->IdTipoSalidaBienInsumo = $det['idTipoSalidaBienInsumo'];
+                    // $inventarioCabeceraDetalle->Cantidad = $det['Cantidad'];
+                    // $inventarioCabeceraDetalle->Precio = $det['Precio'];
+                    // $inventarioCabeceraDetalle->RegistroSanitario = $det['RegistroSanitario'];
+                    // // Continuar con otras actualizaciones según sea necesario
+                
+                    // // Guardar el modelo actualizado
+                    // $inventarioCabeceraDetalle->save();
+                }
+
+                DB::commit(); // Confirma los cambios en la base de datos
+                return $inventario; // Devuelve el objeto 'Inventario' actualizado
+            } catch (\Exception $e) {
+                DB::rollBack(); // Revierte cualquier cambio en la base de datos si ocurre una excepción
+                // Puedes manejar la excepción aquí, por ejemplo, registrándola o devolviendo un mensaje de error
+                throw new \Exception("Error al actualizar el inventario: " . $e->getMessage());
+            }
+        }
 
     // public function destroy(Inventario $est, $id)
     //  {
@@ -294,25 +368,97 @@ public function update(Request $request, $id): Inventario
     //         return response()->json($e->getMessage(), 500);
     //      }
     //  } 
-    public function destroy(Inventario $inventario)
-    {
-        DB::connection('sigh')->beginTransaction();
-        try {
-            $deleted = $inventario->deleteData();
-            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
-            // return response()->json([ 'deleted' => $deleted ]);
-            DB::connection('sigh')->commit();
-            return response()->json([ 'deleted' => $deleted ]);
-        } catch (\Exception $e) {
-            DB::connection('sigh')->rollBack();
+            public function destroyInventarioCabecera(InventarioCabecera $inventarioC)
+            {
+                DB::connection('sigh')->beginTransaction();
+                try {
+                    $deleted = $inventarioC->deleteData();
+                    //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+                    // return response()->json([ 'deleted' => $deleted ]);
+                    DB::connection('sigh')->commit();
+                    return response()->json([ 'deleted' => $deleted ]);
+                } catch (\Exception $e) {
+                    DB::connection('sigh')->rollBack();
 
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+                    return response()->json($e->getMessage(), 500);
+                }
+            }
+            public function destroyInventarioCabeceraDetalle(InventarioCabeceraDetalle $idCabecera)
+            {
+                DB::connection('sigh')->beginTransaction();
+                try {
+                    $deleted = $inventarioCD->deleteData();
+                    //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
+                    // return response()->json([ 'deleted' => $deleted ]);
+                    DB::connection('sigh')->commit();
+                    return response()->json([ 'deleted' => $deleted ]);
+                } catch (\Exception $e) {
+                    DB::connection('sigh')->rollBack();
+
+                    return response()->json($e->getMessage(), 500);
+                }
+
+
+                /*
+                InventarioCabecera::where('idCabecera', $id)->delete();
+                */
+                
+            }
    
-    private function getData() {
-        $query = Inventario::query();
-        return $query;
-    }
-}
+    // private function getData() {
+    //     $query = Inventario::query();
+    //     return $query;
+    // }
+
+            // public function destroy(Inventario $inventario)
+            // {
+            // DB::beginTransaction();
+            // try {
+            //     // Elimina el registro de Inventario
+           
+
+            //     // Elimina los registros de InventarioCabecera asociados al inventario
+            //     $inventario->InventarioCabecera()->delete();
+
+            //     // Recorre todos los InventarioCabecera relacionados con el inventario y elimina los InventarioCabeceraDetalle asociados
+            //     $inventario->InventarioCabecera->each(function ($inventarioCabecera) {
+            //         $inventarioCabecera->InventarioCabeceraDetalle()->delete();
+            //     });
+            //     $inventario->delete();
+
+            //     DB::commit();
+            //     return response()->json([ 'message' => 'Los registros han sido eliminados correctamente.' ]);
+            // } catch (\Exception $e) {
+            //     DB::rollBack();
+            //     return response()->json($e->getMessage(), 500);
+            // }
+            // }
+            // public function destroy(Inventario $inventario)
+            // {
+            //     DB::beginTransaction();
+            //     try {
+            //         // Elimina los registros de InventarioCabeceraDetalle asociados al inventario
+            //         $inventarioCabeceraDetalle = $inventario->InventarioCabeceraDetalle;
+            //         if ($inventarioCabeceraDetalle !== null) {
+            //             $inventarioCabeceraDetalle->delete();
+            //         }
+            
+            //         // Elimina los registros de InventarioCabecera asociados al inventario
+            //         $inventarioCabecera = $inventario->InventarioCabecera;
+            //         if ($inventarioCabecera !== null) {
+            //             $inventarioCabecera->delete();
+            //         }
+            
+            //         // Elimina el registro de Inventario
+            //         $inventario->delete();
+            
+            //         DB::commit();
+            //         return response()->json([ 'message' => 'Los registros han sido eliminados correctamente.' ]);
+            //     } catch (\Exception $e) {
+            //         DB::rollBack();
+            //         return response()->json($e->getMessage(), 500);
+            //     }
+            // }
+         
+        }
 
