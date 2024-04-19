@@ -14,6 +14,7 @@ class UpdateParametrosTable extends Migration
      */
     public function up()
     {
+        dd('validar parametro si ya existe');
         Parametro::create([
             'IdParametro' => Parametro::orderBy('IdParametro', 'desc')->first()->IdParametro + 1,
             'Tipo' => 'ADMISION',
