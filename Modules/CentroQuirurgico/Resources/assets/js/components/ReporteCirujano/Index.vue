@@ -5,129 +5,225 @@
         </v-card-title>
         <v-divider class="my-0"></v-divider>
         <v-card-text>
-            {{  programacion }}
             <v-row>
-                <v-col cols="12" sm="6">
-                    <!-- Diagnosticos -->
-                    <v-col cols="12">
-                        <Diagnosticos
-                            :form="form"
-                            formKey="Diagnosticos"
-                        />
-                        <div class="red--text text-caption ml-3"
-                            v-if="form.errors.has('Diagnosticos')"
-                            v-html="form.errors.get('Diagnosticos')"
-                        ></div>
-                    </v-col>
-                    <!-- Procedimientos -->
-                    <v-col cols="12">
-                        <Procedimientos
-                            :form="form"
-                            formKey="Procedimientos"
-                        />
-                        <div class="red--text text-caption ml-3"
-                            v-if="form.errors.has('Procedimientos')"
-                            v-html="form.errors.get('Procedimientos')"
-                        ></div>
-                    </v-col>
+                <v-col cols="12" md="6">
+                    <v-row>
+                        <!-- Diagnosticos -->
+                        <v-col cols="12">
+                            <Diagnosticos
+                                :form="form"
+                                formKey="Diagnosticos"
+                            />
+                            <div class="red--text text-caption ml-3"
+                                v-if="form.errors.has('Diagnosticos')"
+                                v-html="form.errors.get('Diagnosticos')"
+                            ></div>
+                        </v-col>
+                        <!-- Procedimientos -->
+                        <v-col cols="12">
+                            <Procedimientos
+                                :form="form"
+                                formKey="Procedimientos"
+                            />
+                            <div class="red--text text-caption ml-3"
+                                v-if="form.errors.has('Procedimientos')"
+                                v-html="form.errors.get('Procedimientos')"
+                            ></div>
+                        </v-col>
+                        <!-- Drenajes -->
+                        <v-col cols="12">
+                            <Drenajes
+                                :form="form"
+                                formKey="Drenajes"
+                                :tiposDrenaje="tiposDrenaje"
+                            />
+                            <div class="red--text text-caption ml-3"
+                                v-if="form.errors.has('Drenajes')"
+                                v-html="form.errors.get('Drenajes')"
+                            ></div>
+                        </v-col>
+                    </v-row>
                 </v-col>
-                <v-col cols="12" sm="6">
-                    <!-- HallazgosQuirurgico -->
-                    <v-col cols="12">
-                        <v-textarea dense outlined rows="3"
-                            label="Hallazgos quirúrgico"
-                            v-model="form.HallazgosQuirurgico"
-                            hide-details="auto"
-                            :error="form.errors.has('HallazgosQuirurgico')"
-                            :error-messages="form.errors.get('HallazgosQuirurgico')"
-                        ></v-textarea>
-                    </v-col>
-                    <!-- ProcedimientoQx -->
-                    <v-col cols="12">
-                        <v-textarea dense outlined rows="3"
-                            label="Procedimiento quirúrgico"
-                            v-model="form.ProcedimientoQx"
-                            hide-details="auto"
-                            :error="form.errors.has('ProcedimientoQx')"
-                            :error-messages="form.errors.get('ProcedimientoQx')"
-                        ></v-textarea>
-                    </v-col>
-                    <!-- TieneMuestraQx -->
-                    <v-col cols="12">
-                        <v-switch dense
-                            class="v-custom-switch"
-                            label="Tiene muestra quirúrgica"
-                            v-model="form.TieneMuestraQx"
-                            hide-details="auto"
-                            :error="form.errors.has('TieneMuestraQx')"
-                            :error-messages="form.errors.get('TieneMuestraQx')"
-                        ></v-switch>
-                    </v-col>
-                    <!-- Observaciones -->
-                    <v-col cols="12">
-                        <v-textarea dense outlined rows="3"
-                            label="Observaciones"
-                            v-model="form.ProcedimientoQx"
-                            hide-details="auto"
-                            :error="form.errors.has('Observaciones')"
-                            :error-messages="form.errors.get('Observaciones')"
-                        ></v-textarea>
-                    </v-col>
+                <v-col cols="12" md="6">
+                    <v-row>
+                        <!-- HallazgosQuirurgicos -->
+                        <v-col cols="12">
+                            <v-textarea dense outlined rows="3"
+                                label="Hallazgos quirúrgico"
+                                v-model="form.HallazgosQuirurgicos"
+                                hide-details="auto"
+                                :error="form.errors.has('HallazgosQuirurgicos')"
+                                :error-messages="form.errors.get('HallazgosQuirurgicos')"
+                            ></v-textarea>
+                        </v-col>
+                        <!-- ProcedimientoQuirurgico -->
+                        <v-col cols="12">
+                            <v-textarea dense outlined rows="3"
+                                label="Procedimiento quirúrgico"
+                                v-model="form.ProcedimientoQuirurgico"
+                                hide-details="auto"
+                                :error="form.errors.has('ProcedimientoQuirurgico')"
+                                :error-messages="form.errors.get('ProcedimientoQuirurgico')"
+                            ></v-textarea>
+                        </v-col>
+                        <!-- IdTipoRecuentoGasa -->
+                        <v-col cols="12">
+                            <v-select dense outlined
+                                :items="tiposRecuentoGasas"
+                                label="Recuento de gasas"
+                                v-model="form.IdTipoRecuentoGasa"
+                                hide-details="auto"
+                                :error="form.errors.has('IdTipoRecuentoGasa')"
+                                :error-messages="form.errors.get('IdTipoRecuentoGasa')"
+                                @change="() => {
+                                    form.RecuentoGasasObservacion = null
+                                }"
+                            ></v-select>
+                        </v-col>
+                        <!-- RecuentoGasasObservacion -->
+                        <v-col cols="12" v-if="form.IdTipoRecuentoGasa==2">
+                            <v-textarea dense outlined
+                                rows="1"
+                                label="Observación de recuento de gasas"
+                                v-model="form.RecuentoGasasObservacion"
+                                hide-details="auto"
+                                :error="form.errors.has('RecuentoGasasObservacion')"
+                                :error-messages="form.errors.get('RecuentoGasasObservacion')"
+                            ></v-textarea>
+                        </v-col>
+                        <!-- TieneMuestraQuirurgica -->
+                        <v-col cols="12">
+                            <v-switch dense
+                                class="v-custom-switch"
+                                label="Tiene muestra quirúrgica"
+                                v-model="form.TieneMuestraQuirurgica"
+                                hide-details="auto"
+                                :error="form.errors.has('TieneMuestraQuirurgica')"
+                                :error-messages="form.errors.get('TieneMuestraQuirurgica')"
+                            ></v-switch>
+                        </v-col>
+                        <!-- Observaciones -->
+                        <v-col cols="12">
+                            <v-textarea dense outlined rows="3"
+                                label="Observaciones"
+                                v-model="form.Observaciones"
+                                hide-details="auto"
+                                :error="form.errors.has('Observaciones')"
+                                :error-messages="form.errors.get('Observaciones')"
+                            ></v-textarea>
+                        </v-col>
+                    </v-row>
                 </v-col>
             </v-row>
         </v-card-text>
         <v-divider class="my-0"></v-divider>
         <v-card-actions>
             <v-spacer></v-spacer>
-            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn>
-            <v-btn color="info" @click="submitForm">Documento</v-btn> -->
-            <v-btn color="cqx" @click="onSubmit()" :loading="saving">Guardar</v-btn>
+            <!-- <v-btn color="warning" @click="submitForm">Firmar</v-btn> -->
+            <v-btn color="info" @click="goReport()"
+                v-if="form.IdReporteCirujano"
+            >Documento</v-btn>
+            <v-btn
+                color="success"
+                @click="onUpdate()"
+                :loading="saving"
+                v-if="form.IdReporteCirujano"
+            >Actualizar</v-btn>
+
+            <v-btn
+                color="cqx"
+                @click="onSave()"
+                :loading="saving"
+                v-if="!form.IdReporteCirujano"
+            >Guardar</v-btn>
         </v-card-actions>
     </v-card>
 </template>
 
 <script>
-import Diagnosticos from './Diagnosticos.vue'
-import Procedimientos from './Procedimientos.vue'
+import Diagnosticos from '../ReporteCirujano/Diagnosticos.vue'
+import Procedimientos from '../ReporteCirujano/Procedimientos.vue'
+import Drenajes from '../ReporteCirujano/Drenajes.vue'
 import { mapState } from 'vuex'
 export default {
     components: {
         Diagnosticos,
         Procedimientos,
+        Drenajes,
     },
+
     data() {
         return {
             title: 'Reporte Cirujano',
-            apiResource: '/api/centro-quirurgico/reporte-cirujano',
+            apiResource: '/cqx/reporte-cirujano',
             saving: false,
 
             form: new Form({
                 IdReporteCirujano: null,
                 IdProgramacion: null,
-                HallazgosQuirurgico: null,
-                ProcedimientoQx: null,
-                TieneMuestraQx: false,
+                HallazgosQuirurgicos: null,
+                ProcedimientoQuirurgico: null,
+                IdTipoRecuentoGasa: null,
+                RecuentoGasasObservacion: null,
+                TieneMuestraQuirurgica: false,
                 Observaciones: null,
                 Diagnosticos: [],
                 Procedimientos: [],
+                Drenajes: [],
             }),
         }
     },
 
     computed: {
         ...mapState({
-            programacion: state => state.cqx.atencion.data.Programacion,
+            programacion: state => state.cqx.atencion.programacion,
+            reporteCirujano: state => state.cqx.atencion.reporteCirujano,
+
+            tiposRecuentoGasas: state => state.cqx.meta.tiposRecuentoGasas,
+            tiposDrenaje: state => state.cqx.meta.tiposDrenaje,
         })
     },
 
+    watch: {
+        'reporteCirujano': {
+            handler(value) {
+                if(value?.IdReporteCirujano) {
+                    this.form.fill(value)
+                } else {
+                    this.form.reset()
+                    this.form.IdProgramacion = this.programacion.IdProgramacion
+                }
+            },
+            immediate: true
+        }
+    },
+
     methods: {
-        async onSubmit() {
+        goReport() {
+            const url = `${this.apiResource}/${this.form.IdReporteCirujano}/report`
+            window.open(url, '_blank')
+        },
+
+        async onSave() {
             this.form.IdProgramacion = this.programacion.IdProgramacion
             try {
                 this.saving = true
-                const { data } = await this.form.post('/api/cqx/reporte-cirujano')
-                console.log('reporte', data)
-                this.$emit('submit')
+                const {data} = await this.form.post(`${this.apiResource}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
+                this.$toast('success', 'Reporte Cirujano guardado correctamente');
+            } catch (error) {
+                console.error(error)
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async onUpdate() {
+            try {
+                this.saving = true
+                const {data} = await this.form.put(`${this.apiResource}/${this.form.IdReporteCirujano}`)
+                this.$store.commit('cqx/atencion/SET_REPORTE_CIRUJANO', data.data)
+                this.$toast('success', 'Reporte Cirujano actualizado correctamente');
             } catch (error) {
                 console.error(error)
             } finally {

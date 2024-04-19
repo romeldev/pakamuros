@@ -46,12 +46,7 @@ export default {
             required: true
         },
 
-        dxKey: {
-            type: String,
-            required: true
-        },
-
-        cirugiasKey: {
+        formKey: {
             type: String,
             required: true
         },
@@ -75,11 +70,11 @@ export default {
 
     computed: {
         items() {
-            return this.form[this.dxKey]
+            return this.form[this.formKey]
         },
 
-        cirugias() {
-            return this.form[this.cirugiasKey]
+        procedimientos() {
+            return this.form.Procedimientos
         }
     },
 
@@ -105,11 +100,10 @@ export default {
 
         removeItem(item) {
             // valida que el diagnostico no se este usando en las cirugias
-            const foundCirugias = this.cirugias.filter(i => i.IdDiagnostico === item.IdDiagnostico)
-
-            if(foundCirugias.length) {
-                const codigos = foundCirugias.map(x => x.Codigo).join(', ')
-                this.$toast('warning', `El diagnóstico ${item.Codigo} no puede ser eliminado porque está siendo usado en las cirugías (${codigos})`)
+            const foundProcedimientos = this.procedimientos.filter(i => i.IdDiagnostico === item.IdDiagnostico)
+            if(foundProcedimientos.length) {
+                const codigos = foundProcedimientos.map(x => x.Codigo).join(', ')
+                this.$toast('warning', `El diagnóstico ${item.Codigo} no puede ser eliminado porque está siendo usado el los procedimientos (${codigos})`)
                 return
             }
 

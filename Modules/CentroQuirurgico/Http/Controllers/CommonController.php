@@ -41,6 +41,15 @@ class CommonController extends Controller
         }
     }
 
+    public function getMetaProgramacionDashboard($request)
+    {
+        $data['tiposAnestesia'] = TipoAnestesia::displaySelect();
+        $data['destinosPaciente'] = DestinoPaciente::displaySelect();
+        $data['tiposRecuentoGasas'] = TipoRecuentoGasa::displaySelect();
+        $data['tiposDrenaje'] = TipoDrenaje::displaySelect();
+        return response()->json(['data' => $data]);
+    }
+
     private function getMetaCRUDComplicacion()
     {
         $meta['tipos_complicacion'] = TipoComplicacion::DisplaySelect();
