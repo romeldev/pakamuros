@@ -51,6 +51,9 @@ class ReporteCirujanoResource extends JsonResource
                     'Observacion' => $item->Observacion,
                 ];
             }),
+
+            'IdDocumento' => $this->Documento->IdDocumento,
+            'TieneFirmas' => $this->Documento->TieneFirmas,
         ];
     }
 }

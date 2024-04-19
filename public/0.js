@@ -325,7 +325,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       miniVariant: false,
       right: true,
       rightDrawer: false,
-      title: "JOEL TORRES FARRO",
+      title: "PAKAMUROS SOFT",
       idUser: null,
       ReportGroups: []
     };
