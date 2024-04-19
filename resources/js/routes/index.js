@@ -5,6 +5,7 @@ import { unauthorizedRoute } from './unauthorized';
 import { noFound } from './noFound';
 require('@/plugins/js-prototype');
 import events from '@/routes/events/index';
+import { guardPermissions} from './guards';
 
 Vue.use(VueRouter);
 
@@ -52,24 +53,12 @@ if (!process.env.MIX_DEV_WITHOUT_CSRF) {
     });
 }
 
-import { reportOptions } from '@/config/reports';
-let reportModulos = reportOptions.map((r) => r.items).flat();
-import { groupsLeft } from '@/config/groups';
-let subModulos = groupsLeft.map((g) => g.items).flat();
-import providers from '@/providers';
-let { PERMISSIONS } = providers();
+router.beforeEach(guardPermissions);
 
 router.beforeEach(async (to, from, next) => {
-    if (to.name == null || to.name == 'home.logs' || to.name == 'homeNoFound' || to.name == 'noFound' || to.name == 'unauthorized') {
+    if (to.name == null) {
         next();
     } else {
-        // let guardMod = subModulos.find((m) => to.name.likeCondition(m.to.name));
-        // let guardRep = reportModulos.find((m) => to.name.likeCondition(m.to.name));
-        // let guardType = (guardMod) ? 'CAN' : (guardRep) ? 'REPORT' : null;
-        // let guard = guardMod || guardRep;
-        // if (!guard || (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C'))) {
-        //     next({ name: 'unauthorized' });
-        // }
         let event = events.find((e) => to.name.likeCondition(e.condition));
         let events_filter = events.filter((e) => !to.name.likeCondition(e.condition));
         if (event) {
