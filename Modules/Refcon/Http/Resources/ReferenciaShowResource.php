@@ -29,6 +29,7 @@ class ReferenciaShowResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'IdCondicionPaciente' => $this->IdCondicionPaciente,
             'IdMotivoReferencia' => $this->IdMotivoReferencia,
+            'DetalleMotivo' => $this->DetalleMotivo,
             'Notas' => $this->Notas,
             'DescServicioOrigen' => $this->DescServicioOrigen,
             'DescServicioDestino' => $this->DescServicioDestino,
@@ -43,7 +44,7 @@ class ReferenciaShowResource extends JsonResource
                 return [
                     'Codigo' => $item->Codigo,
                     'IdTipoDx' => $item->IdTipoDx,
-                    'Descripcion' => $item->Dignostico->Descripcion,
+                    'Descripcion' => $item->Diagnostico->Descripcion,
                 ];
             }),
 
@@ -73,6 +74,8 @@ class ReferenciaShowResource extends JsonResource
             'ResponsableReferencia' => new ResponsableReferenciaResource($this->ResponsableReferencia),
             'ResponsableEstab' => new ResponsableReferenciaResource($this->ResponsableEstab),
             'ResponsableAcompania' => new ResponsableReferenciaResource($this->ResponsableAcompania),
+
+            'Estado' => $this->EstadoReferencia,
         ];
     }
 }

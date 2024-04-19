@@ -93,7 +93,19 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdMotivoReferencia')"
                                 :error-messages="form.errors.get('IdMotivoReferencia')"
+                                @change="changeMotivo"
                             ></v-autocomplete>
+                        </v-col>
+                        <!-- DetalleMotivo -->
+                        <v-col cols="12">
+                            <v-textarea dense outlined rows="2"
+                                :items="meta.motivosReferencia"
+                                label="Detalle del motivo"
+                                v-model="form.DetalleMotivo"
+                                hide-details="auto"
+                                :error="form.errors.has('DetalleMotivo')"
+                                :error-messages="form.errors.get('DetalleMotivo')"
+                            ></v-textarea>
                         </v-col>
                         <!-- IdCondicionPaciente -->
                         <v-col cols="12">
@@ -198,6 +210,13 @@ export default {
     },
 
     methods: {
+        changeMotivo() {
+            const motivo = this.meta.motivosReferencia.find(x => x.value === this.form.IdMotivoReferencia)
+
+            if(motivo) {
+                this.form.DetalleMotivo = motivo.text
+            }
+        },
 
         openBuscarEstab(context){
             this.contextBuscarEstab = context

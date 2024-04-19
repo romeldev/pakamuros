@@ -144,6 +144,7 @@ class FuaRequest extends FormRequest
             $rules['CpMonto'] = ['required', 'regex:/^\d{1,8}(\.\d{1,4})?$/'];
         }
 
+
         if( in_array($this->IdDestinoAsegurado, [3,4,5,6]) ){
             $rules['DestinoRefRenaes'] = 'required';
             // $rules['DestinoRefNumero'] = 'nullable|digits_between:0,20';

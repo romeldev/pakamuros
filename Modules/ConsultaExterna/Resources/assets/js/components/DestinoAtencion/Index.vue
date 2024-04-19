@@ -42,7 +42,8 @@
                     ></v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select dense outlined clearable
+                    <v-select dense outlined
+                        :clearable="!form.IdReferencia"
                         :items="tiposReferencia"
                         label="Tipo de referencia"
                         v-model="form.IdTipoReferencia"
@@ -65,7 +66,7 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                <v-col cols="12" sm="6">
+                <v-col cols="12">
                     <select-establecimiento dense outlined
                         ref="SelectEstablecimiento"
                         :label="`Estab. Referencia ${form.IdEstablecimiento || ''}`"
@@ -91,6 +92,47 @@
             </v-row>
         </v-card-text>
         <v-card-actions>
+
+            <!-- Genera Referencia -->
+            <div v-if="form.TieneEgreso && esSis && enableReferencia">
+                <v-btn small color="#339DBF" dark
+                    @click="openReferenciaForm()"
+                    v-if="!form.IdReferencia"
+                    title="Generar Referencia"
+                >
+                    <v-icon left>mdi-auto-fix</v-icon>
+                    1. Referencia
+                </v-btn>
+                <v-btn small color="#339DBF" dark
+                    @click="openReferenciaForm('show', {IdReferencia: form.IdReferencia})"
+                    v-else
+                    title="Ver Referencia"
+                >
+                    <v-icon left>mdi-eye</v-icon>
+                    1. Referencia
+                </v-btn>
+            </div>
+
+            <!-- Genera Fua -->
+            <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
+                <v-btn small color="#005B8C" dark
+                    @click="openFuaForm({action: 'create', item: {IdAtencion: Atencion.IdAtencion} })"
+                    v-if="!Atencion.IdFua"
+                    title="Generar FUA"
+                >
+                    <v-icon left>mdi-auto-fix</v-icon>
+                    2. FUA
+                </v-btn>
+                <v-btn small color="#005B8C" dark
+                    @click="openFuaForm({action: 'edit', item: {IdFua: Atencion.IdFua} })"
+                    v-else
+                    title="Ver FUA"
+                >
+                    <v-icon left>mdi-eye</v-icon>
+                    2. FUA
+                </v-btn>
+            </div>
+
             <v-spacer></v-spacer>
             <v-btn text small
                 @click="onDelete()"
@@ -117,7 +159,10 @@
             class="text-caption red--text ml-3 font-weight-bold"
         >{{  form.errors.get('Diagnosticos')  }}</span>
 
-        <FuaForm ref="FuaForm"  @submited="handleSubmitedFua" />
+        <FuaForm ref="FuaForm"  @submited="handleFuaForm" />
+
+
+        <ReferenciaForm ref="ReferenciaForm" @submited="handleReferenciaForm" />
     </v-card>
 </template>
 
@@ -127,10 +172,14 @@ import SelectEstablecimiento from '@moduleCommon/components/Select/SelectEstable
 
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 
+// ReferenciaForm
+import ReferenciaForm from '@moduleRefcon/components/Referencia/ReferenciaForm'
+
 export default {
     components: {
         SelectEstablecimiento,
         FuaForm,
+        ReferenciaForm,
     },
 
     props: {
@@ -156,6 +205,8 @@ export default {
                 NroReferencia: null,
                 Observaciones: null,
                 ProximaCita: null,
+
+                IdReferencia: null,
             }),
 
             tiposReferencia: [
@@ -172,8 +223,6 @@ export default {
             immediate: true,
             deep: true,
             handler(value) {
-
-                console.log('watch egreso', value)
                 if(value){
                     const data = JSON.parse(JSON.stringify(value))
                     if(data.FechaHoraEgreso){
@@ -214,10 +263,43 @@ export default {
         enableReferencia() {
             const destino = this.destinosAtencionPorTipoServicio.find(x => x.IdDestinoAtencion == this.form.IdDestinoAtencion) || {}
             return destino.Codigo == 'R' || destino.Codigo == 'C'
+        },
+
+        esSis() {
+            return this.Atencion.IdFuenteFinanciamiento == 3
         }
     },
 
     methods: {
+        openReferenciaForm(action='create', item=null) {
+            this.$refs.ReferenciaForm.open({action, item})
+
+            if(action==='create'){
+                this.$refs.ReferenciaForm.formSearch.NumeroCuenta = this.Atencion.IdCuenta
+                this.$refs.ReferenciaForm.buscarCuenta()
+            }
+        },
+
+        handleReferenciaForm({action, item}) {
+            // console.log('handleReferenciaForm', data)
+            if(action==='create') {
+                this.form.IdReferencia = item.IdReferencia
+                this.form.IdTipoReferencia = 1 // minsa
+                this.form.IdEstablecimiento = item.IdEstabDestino
+                this.form.NroReferencia = item.Numero
+
+                this.$refs.SelectEstablecimiento.findAndSelect(this.form.IdEstablecimiento, this.form.IdTipoReferencia)
+            }
+        },
+
+        openFuaForm({action, item}) {
+            this.$refs.FuaForm.open({action, item})
+        },
+
+        handleFuaForm({action, item}) {
+            this.$store.commit('externa/atencion/SET_ID_FUA', item.IdFua)
+        },
+
         changeTipoReferencia() {
             this.form.IdEstablecimiento = null
             this.form.NroReferencia = null
@@ -229,11 +311,6 @@ export default {
                 this.form.IdEstablecimiento = null
                 this.form.NroReferencia = null
             }
-        },
-
-        handleSubmitedFua({action, item}) {
-            // console.log('handleSubmitedFua', item)
-            this.$store.commit('externa/atencion/SET_ID_FUA', item.IdFua)
         },
 
         async onSave() {
