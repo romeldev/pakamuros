@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,e,t){"use strict";t.r(e);var u={},l=t("KHd+"),s=Object(l.a)(u,(function(){return(0,this._self._c)("div",[this._v("\n    example.vue\n")])}),[],!1,null,null,null);e.default=s.exports}}]);
+>>>>>>> d2f7afc72a3d10b4ab57a8c99b9da388150bfeb0

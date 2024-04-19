@@ -23,6 +23,7 @@
     "Facturacion": true,
     "General": true,
     "SISPRO": true,
+    "Firma": true,
     "Refcon": true,
     "Programacion": true,
     "Odonto": true,

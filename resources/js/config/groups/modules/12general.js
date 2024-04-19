@@ -112,7 +112,7 @@ export default {
             clave:"Sistema",
         },
         {
-            icon: "mdi-alpha-x-box",
+            icon: "mdi-folder-lock",
             title: "Cupos Ocupados",
             to: { name: "externa.cupos.ocupados" },
             clave: "Especialidades",
