@@ -5,6 +5,10 @@
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
+            <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.atencion.IdCuentaAtencion"
+                @handleItem="handleAtencion" :readonly="readonly" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
+                :loading="form.busy" @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
+            </AtencionField>
         </template>
 
         <template v-slot:body>
@@ -32,7 +36,7 @@ export default {
         metaLoaded: false,
         form: new Form({
             atencion: new Object(),
-            diagnosticos: new Object(),
+            diagnosticos: new Array(),
             IdSexo: null,
             EdadAnos: null,
             IdGradoInstruccion: null,
@@ -124,6 +128,16 @@ export default {
             catch (error) {
                 this.$toast2('error', error);
             }
+        },
+
+        async searchCuenta() {
+            if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
+            this.clearCuenta();
+            await this.$refs.atencionFieldRef.search()
+        },
+        clearCuenta() {
+            this.form.atencion = new Object();
+            this.form.diagnosticos = new Array();
         },
     },
 }

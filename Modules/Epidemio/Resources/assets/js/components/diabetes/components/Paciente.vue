@@ -1,12 +1,6 @@
 <template>
 
     <v-card outlined>
-        <v-card-subtitle class="py-2">
-            DATOS DEL PACIENTE
-            <v-btn icon @click="search()"></v-btn>
-            <v-spacer></v-spacer>
-        </v-card-subtitle>
-        <hr class="my-0">
         <v-card-text>
             <v-simple-table dense>
                 <template v-slot:default>
@@ -23,7 +17,7 @@
                             <td>
                                 {{ atencion.IdCuenta }}
                                 <v-chip class="ml-3" x-small dark :color="atencion.EstadoCuentaColor">{{
-                                    atencion.EstadoCuenta }}</v-chip>
+                atencion.EstadoCuenta }}</v-chip>
                             </td>
                         </tr>
 
@@ -63,17 +57,6 @@
                             </td>
                         </tr>
 
-                        <tr>
-                            <th>Cond.Estab</th>
-                            <td>{{ condiciones.find(x => x.value ==
-                                    atencion.IdTipoCondicionAlEstab)?.text }}</td>
-                        </tr>
-                        <tr>
-                            <th>Cond.Servicio</th>
-                            <td>{{ condiciones.find(x => x.value ==
-                                    atencion.IdTipoCondicionAlServicio)?.text }}</td>
-                        </tr>
-
                     </tbody>
                 </template>
             </v-simple-table>
@@ -92,14 +75,15 @@ export default {
             type: Array,
             required: true,
         },
-        condiciones: {
-            type: Array,
-            required: true,
-        },
     },
     data: () => ({
         title: 'I.- DATOS DEL PACIENTE',
     }),
+    methods: {
+        async search() {
+
+        },
+    },
 }
 </script>
 
