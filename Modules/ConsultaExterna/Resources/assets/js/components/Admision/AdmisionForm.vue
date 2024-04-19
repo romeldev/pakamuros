@@ -891,8 +891,7 @@ export default {
             }
         },
 
-        async onSubmit() {
-            
+        async onSubmit(){
             // verificar citas mayores a la fecha de hoy
             const citasPosteriores = this.historial.filter(item => {
                 // const now = this.$moment('2023-12-12T16:30:00.000000Z')
@@ -901,10 +900,24 @@ export default {
                 return fecha.isAfter(now, 'day')
             })
 
-            if(citasPosteriores.length > 0) {
+            if(citasPosteriores.length > 0) { 
+                //if(!confirm(message)) return
                 const message = `Existen ${citasPosteriores.length} CITAS mayores a HOY (color rojo). ¿Desea continuar?`
-                if(!confirm(message)) return
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.submit();
+                    },
+                });
+            }else{
+                await this.submit();
             }
+
+            
+        },
+
+        async submit() {
 
             try {
                 this.saving = true
