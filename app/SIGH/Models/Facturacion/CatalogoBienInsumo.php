@@ -7,6 +7,7 @@ use App\SIGH\Models\Farmacia\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Facturacion\Models\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\PuntoCargaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 
 class CatalogoBienInsumo extends ModelSIGH

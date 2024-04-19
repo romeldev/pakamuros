@@ -2,43 +2,24 @@
 
 namespace App\Models\Authorization;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class Rol extends Model
+class Rol extends ModelSIGH
 {
-    /**
-     * Indica si el modelo tiene marcas de tiempo.
-     *
-     * @var bool
-     */
-
-    public $timestamps = false;
-
-    /**
-     * Tabla asociada con el modelo.
-     *
-     * @var string
-     */
-
     protected $table = 'Roles';
-
-    /**
-     * PrimaryKey asociada con la tabla.
-     *
-     * @var string
-     */
-
     protected $primaryKey = 'IdRol';
-
-    /**
-     * Nombre de conexion del modelo.
-     *
-     * @var string
-     */
-    protected $connection = 'sqlsrv_sigh';
 
     public function items()
     {
-        return $this->belongsToMany(ListItem::class, 'RolesItems', 'IdRol', 'IdListItem');
+        return $this->belongsToMany(ListItem::class, 'RolesItems', 'IdRol', 'IdListItem')
+            ->withPivot(['Agregar', 'Modificar', 'Eliminar', 'Consultar']);
+    }
+
+    public function permisos(){
+        return $this->belongsToMany(Permiso::class, 'RolesPermisos', 'IdRol', 'IdPermiso');
+    }
+
+    public function reportes(){
+        return $this->belongsToMany(Reporte::class, 'RolesReportes', 'IdRol', 'IdReporte');
     }
 }

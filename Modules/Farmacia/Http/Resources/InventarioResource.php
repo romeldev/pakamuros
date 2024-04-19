@@ -2,8 +2,12 @@
 
 namespace Modules\Farmacia\Http\Resources;
 
-use Illuminate\Http\Resources\Json\JsonResource;
 use Carbon\Carbon;
+use Modules\Farmacia\Models\InventarioCabecera;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Farmacia\Models\InventarioCabeceraDetalle;
+use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
+use Modules\Farmacia\Http\Resources\InventarioCabeceraDetalleResource;
 
 
 class InventarioResource extends JsonResource
@@ -19,8 +23,80 @@ class InventarioResource extends JsonResource
        $fechaCreacion = Carbon::parse($this->FechaCreacion);
        $fechaModidicacion = Carbon::parse($this->FechaModificacion);
        $fechaCierre = Carbon::parse($this->FechaCierre);
+       $fechaVencimiento = Carbon::parse($this->FechaVencimiento);
+  
+  
+       //Datos de InventarioCabecera
+
+       $inventarioCabeceras = InventarioCabecera::where('idInventario', $this->idInventario)->get();
+
+       $inventarioCabecerasArray = [];
+       foreach ($inventarioCabeceras as $inventarioCabecera) {
+           $codigo = null;
+           $nombre = null;
+           $catalogoBienInsumo = $inventarioCabecera->catalogoBienInsumo;
+           if ($catalogoBienInsumo) {
+               $nombre = $catalogoBienInsumo->Nombre;
+               $codigo = $catalogoBienInsumo->Codigo;
+           }
+           $inventarioCabecerasArray[] = [
+            'idInventario' => $this->idInventario,
+            'idProducto' => $this->idProducto,
+         //   'codigo'=>$this->catalogoBienInsumo->Codigo,
+        //    'nombreProducto'=>$this->catalogoBienInsumo->Nombre,
+            'Cantidad' => $this->Cantidad,
+         //   'nombreProducto' => $this->catalogoBienInsumo->Nombre,
+            
+           // 'codigo' => $this->catalogoBienInsumo->Codigo,
+         //   'tipoSalida' => $this->catalogoBienInsumo->idTipoSalidaBienInsumo,
+         
+            'Precio' => $this->Precio,
+            'Total' => $this->Total,
+            'CantidadSaldo' => $this->CantidadSaldo,
+            'CantidadFaltante' => $this->CantidadFaltante,
+            'CantidadSobrante' => $this->CantidadSobrante,
+           // 'nombreProducto' => $this->catalogoBienInsumo->Nombre,
+           ];
+       }
+    //    $inventarioCabeceraDetalleArray = [];
+    //    foreach ($inventarioCabeceraDetalle as $inventarioCabecerasDetalle) {
+    //        $tipo = null;
+    //        $tipoSalida = $inventarioCabecerasDetalle->tipoSalida;
+    //        if ($tipoSalida) {
+    //            $tipo = $tipoSalida->tipo;
+    //        }
+       
+    //        $inventarioCabeceraDetalleArray[] = [
+    //            'idInventario' => $this->idInventario,
+    //            'idProducto' => $this->idProducto,
+    //            'Lote' => $this->Lote,
+    //            // 'FechaVencimiento' => $inventarioCabecerasDetalle->FechaVencimiento->format('d-m-Y H:i'),
+    //            'FechaVencimiento' => $fechaVencimiento->format('Y-m-d'),
+    //            'IdTipoSalidaBienInsumo' =>  $this->IdTipoSalidaBienInsumo,
+    //            'ts' => $this->tipoSalida->tipo,
+    //            //'ts'=>  $this->tipo,
+    //            'Cantidad' => $this->Cantidad,
+    //            'Precio' => $this->Precio,
+    //            'RegistroSanitario' => $this->RegistroSanitario,
+    //            'CantidadSaldo' => $this->CantidadSaldo,
+    //            'CantidadFaltante' => $this->CantidadFaltante,
+    //            'CantidadSobrante' => $this->CantidadSobrante,
+    //            'EsHistoricoSaldo' => $this->EsHistoricoSaldo,
+    //        ];
+    //    }
 
 
+       $inventarioCabeceraDetalle = InventarioCabeceraDetalle::where('idInventario', $this->idInventario)->get();
+
+    //    $catalogoBienInsumo = $this->InventarioCabecera->catalogoBienInsumo;
+    //    if ($catalogoBienInsumo) {
+    //     $nombre = $catalogoBienInsumo->Nombre;
+    //     $codigo = $catalogoBienInsumo->Codigo;
+    // } else {
+    //     // Manejar el caso en el que no hay relación o no se encuentra un objeto relacionado
+    //     $nombre = null;
+    //     $codigo = null;
+    // }
         return [
             'idInventario' => $this->idInventario,
             //'IdTipoServicio' => $this->IdTipoServicio,
@@ -38,8 +114,13 @@ class InventarioResource extends JsonResource
           //  'idEstadoInventario' => $this->idEstadoInventario,
             'idUsuario' => $this->idUsuario,
             'idTipoInventario' => $this->idTipoInventario,
-            //'almacen' => $this->almacen->descricpion,
-            
+            'inventarioCabeceras' => $inventarioCabeceras,
+            'inventarioCabeceraDetalle' => $inventarioCabeceraDetalle,
+            // 'nombreCatalogo' => $nombre,
+            // 'codigoCatalogo' => $codigo,
+   
         ];
     }
+
+
 }

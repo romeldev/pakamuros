@@ -17,6 +17,10 @@ class NotaIngresoController extends Controller
     public function __construct()
     {
         //lock saldos on store and destroy
+        // $this->middleware('pk.permissions:can,NI,Agregar', ['only' => ['store']]);
+        // $this->middleware('pk.permissions:can,NI,Modificar', ['only' => ['update']]);
+        // $this->middleware('pk.permissions:can,NI,Eliminar', ['only' => ['delete']]);
+        // $this->middleware('pk.permissions:can,NI,Consultar', ['only' => ['index']]);
         $this->middleware('farm.input.request:notaIngreso,api', ['only' => ['store', 'destroy']]);
     }
 
