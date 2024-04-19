@@ -209,7 +209,11 @@ export default {
                     this.$toast('info', data.message)
                     
                 }else {
+<<<<<<< HEAD
                     this.estadoModal = true
+=======
+                    this.estadoModal = true // para que al momento del close() no llame a await this.lanzarEvento(this.item,'cerrar')
+>>>>>>> 6e546933ce43eb6126f3a033a54bd58b42058678
                     this.close()
                 }
                 
