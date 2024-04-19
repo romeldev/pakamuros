@@ -194,6 +194,7 @@ export default {
                 { text: 'Fecha', value: 'FechaProg' },
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Sala', value: 'Sala' },
+                { text: 'Tipo', value: 'TipoCirugia' },
                 { text: 'Orden', value: 'Orden' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
