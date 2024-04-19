@@ -247,7 +247,7 @@ class ProgramacionController extends Controller
         }
 
 
-        return (new ExportExcel($view) )->download('PROGRAMACION CENTRO QUIRURGICO.xlsx');
+        return (new ExportExcel($view) )->download('PROG CENTRO QUIRÚRGICO.xlsx');
 
     }
 }
