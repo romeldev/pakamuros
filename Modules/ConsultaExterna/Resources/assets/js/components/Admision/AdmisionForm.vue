@@ -906,31 +906,18 @@ export default {
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
                     message: message,
-<<<<<<< HEAD
-                    icon: "question",
-=======
->>>>>>> d2f7afc72a3d10b4ab57a8c99b9da388150bfeb0
                     callback: () => {
                         this.submit();
                     },
                 });
             }else{
-<<<<<<< HEAD
-                this.submit();
-=======
                 await this.submit();
->>>>>>> d2f7afc72a3d10b4ab57a8c99b9da388150bfeb0
             }
 
             
         },
 
         async submit() {
-<<<<<<< HEAD
-            
-=======
-
->>>>>>> d2f7afc72a3d10b4ab57a8c99b9da388150bfeb0
             try {
                 this.saving = true
                 this.form.clear()
