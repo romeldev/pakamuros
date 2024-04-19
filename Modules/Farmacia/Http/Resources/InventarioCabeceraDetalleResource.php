@@ -20,6 +20,7 @@ class InventarioCabeceraDetalleResource extends JsonResource
         $TipoPrecioNiNs = $request->tipoPrecioNiNs;
         return [
             'idInventario' => $this->idInventario,
+            'idCabeceraDetalle'=> $this->idCabeceraDetalle,
             'idProducto' => $this->idProducto,
             'Lote' => $this->Lote,
            // 'FechaVencimiento' => $this->FechaVencimiento->format('d-m-Y H:i'),

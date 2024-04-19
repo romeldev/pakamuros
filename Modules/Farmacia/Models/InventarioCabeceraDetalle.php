@@ -5,6 +5,8 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Database\Eloquent\Model;
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -15,6 +17,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
     protected $primaryKey = 'idInventario';
     
     protected $fillable = [
+        'idCabeceraDetalle',
         'idInventario',
         'idProducto',
         'Lote',
@@ -32,6 +35,7 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         
     ];
     protected $casts = [
+        'idCabeceraDetalle' =>'integer',
         'idProducto' => 'integer',
         'Lote' => 'string',
         'IdTipoSalidaBienInsumo' => 'integer',
@@ -46,7 +50,10 @@ class InventarioCabeceraDetalle  extends ModelSIGH
         return $this->belongsTo(TipoSalidaBienInsumo::class, 'idTipoSalidaBienInsumo', 'IdTipoSalidaBienInsumo')->withDefault();
     }
 
- 
+    public function catalogoBienInsumo()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
+    }
 
     // public function scopeDisplaySelect($builder)
     // {
@@ -86,8 +93,9 @@ class InventarioCabeceraDetalle  extends ModelSIGH
 
     public function saveData($detallesProductos, $ultimoId)
     {
+        
 
-        foreach ($detallesProductos as $detalleProducto) {
+            foreach ($detallesProductos as $detalleProducto) {
             $nuevoDetalle = new InventarioCabeceraDetalle();
 
             $nuevoDetalle->idInventario = $ultimoId ?? null;
@@ -109,6 +117,25 @@ class InventarioCabeceraDetalle  extends ModelSIGH
 
         return $this;
 
+    }
+    public static function boot()
+    {
+        parent::boot();
+
+        // Antes de guardar, aplicar validación
+        static::saving(function ($detalle) {
+            $rules = [
+                'FechaVencimiento' => 'required|date|after_or_equal:today',
+                // Agrega aquí más reglas de validación si es necesario
+            ];
+
+            $validator = Validator::make($detalle->attributesToArray(), $rules);
+
+            if ($validator->fails()) {
+                // Si la validación falla, lanza una excepción
+                throw new \Exception($validator->errors()->first());
+            }
+        });
     }
 
 

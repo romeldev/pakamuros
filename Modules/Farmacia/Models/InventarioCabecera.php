@@ -18,6 +18,7 @@ class InventarioCabecera  extends ModelSIGH
     protected $primaryKey = 'idInventario';
     
     protected $fillable = [
+        'idCabecera',
         'idInventario',
         'idProducto',
         'Cantidad',
@@ -33,6 +34,8 @@ class InventarioCabecera  extends ModelSIGH
     ];
     protected $casts = [
      //   'idTipoInventario' => 'integer',
+         
+     'idCabecera' => 'integer',
         'idProducto' => 'integer',
         'Cantidad' => 'integer',
         'Precio' => 'float',
