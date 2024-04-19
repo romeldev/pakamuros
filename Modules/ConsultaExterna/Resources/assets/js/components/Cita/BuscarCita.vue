@@ -205,11 +205,12 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                if (data.data) {
+                if (data.message != '') {
+                    this.$toast('info', data.message)
+                    
+                }else {
                     this.estadoModal = true
                     this.close()
-                }else {
-                    this.$toast('info', 'Cita no cumple con requisitos de Reprogramación')
                 }
                 
             } catch (error) {

@@ -55,7 +55,7 @@
                     </template>
                     <v-list dense class="py-0" v-if="!loadingItems">
                         <v-list-item @click="clickCrud('create', item)"
-                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined">
+                            v-if="item.IdCita == null && $can('AdmisionCE', 'A') && item.Ocupado == undefined ">
                             <v-list-item-title>
                                 Nuevo
                             </v-list-item-title>
@@ -326,18 +326,19 @@ export default {
         },
         async lanzarEvento(item,action){
             try {
-                await axios.post(`/externa/admisiones/evento/message`,{
+                const data = await axios.post(`/externa/admisiones/evento/message`,{
                     formData: { ...item, 'action':action }
                 })
-                return true
-            } catch (error) {
-                console.error(error)
-                if (/*error.response &&*/ error.response?.status == 419) {
-                    this.$toast("error", error.message);
+                if(data.data.message){
+                    return true
                 }else{
                     this.$toast('info', 'Cupo Ocupado!!')
+                    return false
                 }
                 
+            } catch (error) {
+                console.error(error)
+                this.$toast("error", error.message);              
                 return false
             }
         },
