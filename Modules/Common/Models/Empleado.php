@@ -10,8 +10,9 @@ use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Maestro\Models\TipoSexo;
+use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Empleado extends ModelSIGH
+class Empleado extends ModelSIGH implements JWTSubject
 {
     protected $table = 'Empleados';
 
@@ -85,6 +86,16 @@ class Empleado extends ModelSIGH
 
         'IdTipoSexo' => 'integer',
     ];
+
+    public function getJWTIdentifier()
+    {
+        return $this->getKey();
+    }
+
+    public function getJWTCustomClaims()
+    {
+        return [];
+    }
 
     public function scopeDisplaySelect($builder)
     {
@@ -281,10 +292,10 @@ class Empleado extends ModelSIGH
             $this->Medico->Colegiatura = $data['Colegiatura'];
             $this->Medico->LoteHIS = $data['LoteHis'];
             $this->Medico->idColegioHIS = $data['IdColegioHis'];
-            $this->Medico->IdEspecialidad = $data['IdEspecialidad'];
+            $this->Medico->IdEspecialidad = $data['IdEspecialidad']?? null;
             $this->Medico->rne = $data['Rne'];
             // $this->Medico->egresado = $data['Egresado']?? false;
-            $this->Medico->egresado = $data['IdEspecialidad']? ($data['Rne']? false: true): null;
+            $this->Medico->egresado = $this->Medico->IdEspecialidad? ($data['Rne']? false: true): null;
             $this->Medico->save();
 
             $dataEspecialidades = collect($data['Especialidades'])->pluck('IdEspecialidad');

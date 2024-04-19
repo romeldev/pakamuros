@@ -31,6 +31,7 @@ class ProgramacionResource extends JsonResource
             'Anestesiologos' => $this->Anestesiologos->pluck('ApellidosNombres')->implode(', '),
             'Observaciones' => $this->Observaciones,
             'TiempoHoras' => $this->TiempoText,
+            'TipoCirugia' => $this->SolicitudSop->TipoCirugia,
 
             'Diagnosticos' => $this->ProgramacionDiagnosticos->map(function($item) {
                 return [

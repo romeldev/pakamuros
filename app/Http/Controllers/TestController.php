@@ -11,13 +11,6 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $solicitud = Contrareferencia::first();
-        // return $solicitud->generaReporte();
-
-
-        $atencion = Atencion::find(696570);
-
-        dd($atencion->ServicioIngreso);
-
+        dd( config('app.consulta_sis_with_bridge') );
     }
 }

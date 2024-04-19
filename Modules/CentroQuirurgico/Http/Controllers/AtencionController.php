@@ -17,6 +17,17 @@ class AtencionController extends Controller
             ->has('ProgramacionCqx')
             ->findOrFail($id);
 
+
+        $atencion->load([
+            'ProgramacionCqx.ProgramacionDiagnosticos.Diagnostico',
+            'ProgramacionCqx.ProgramacionProcedimientos.Procedimiento',
+            'ProgramacionCqx.ProgramacionProfesionales.Profesional',
+
+            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDiagnosticos.Diagnostico',
+            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoProcedimientos.Procedimiento',
+            'ProgramacionCqx.ReporteCirujano.ReporteCirujanoDrenajes.Drenaje',
+        ]);
+
         return new AtencionShowResource($atencion);
     }
 }

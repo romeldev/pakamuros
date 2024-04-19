@@ -27,6 +27,7 @@ class Evaluacion extends ModelBase
         "extraer",
         "cpod_ceod",
         "observaciones",
+        "IdUsuarioRegistra"
     ];
 
     protected $casts = [
@@ -125,6 +126,9 @@ class Evaluacion extends ModelBase
         $this->indice_pc = $data['IndicePC'];
         $this->iho_s = $data['ihoS'];
         $this->observaciones = $data['Observaciones'];
+        if ($action == 'A') {
+            $this->IdUsuarioRegistra = auth()->id();
+        }
         $this->save();
         //SAVE INDICE HIGIENE ORAL
         // IndHigOralSimp::storeOrUpdate($data['IndiceHigieneOralSimple'], $this->id);

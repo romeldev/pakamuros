@@ -17,7 +17,7 @@ class IntervSanitariaInput
             $allSaldos = SaldoDetallado::whereProductoIn($prodIds)->whereAlmacen($inputs['IdAlmacen'])
                 ->whereHasSaldo()
                 ->whereHasSaldoCab()
-                ->where("IdTipoSalidaBienInsumo", 2)
+                ->where("IdTipoSalidaBienInsumo", $idTipoSalida)
                 ->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos

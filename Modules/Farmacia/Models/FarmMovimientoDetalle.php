@@ -86,7 +86,7 @@ class FarmMovimientoDetalle extends ModelSIGH
 
     public function saldosLoteView()
     {
-        return $this->hasMany(SaldoDetallado::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
+        return $this->hasMany(SaldoDetalladoView::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'LoteTrim'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
     }
 
     public function getLoteAttribute($value)

@@ -7,23 +7,10 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\ReporteAnestesiologoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoResource;
-use Modules\CentroQuirurgico\Http\Resources\ReporteAnestesiologoShowResource;
 use Modules\CentroQuirurgico\Models\ReporteAnestesiologo;
 
 class ReporteAnestesiologoController extends Controller
 {
-    public function index(Request $request)
-    {
-        $data = ReporteAnestesiologo::query()
-            ->when($request->Descripcion, function ($query, $value) {
-                return $query->where('Descripcion', 'like', "%$value%");
-            })
-            ->orderBy('Descripcion')
-            ->paginate($request->itemsPerPage?? 10);
-
-        return ReporteAnestesiologoResource::collection($data);
-    }
-
     public function store(ReporteAnestesiologoRequest $request)
     {
         DB::beginTransaction();
@@ -52,11 +39,6 @@ class ReporteAnestesiologoController extends Controller
         }
     }
 
-    public function show(ReporteAnestesiologo $reporteAnestesiologo)
-    {
-        return new ReporteAnestesiologoResource($reporteAnestesiologo);
-    }
-
     public function destroy(ReporteAnestesiologo $reporteAnestesiologo)
     {
         DB::beginTransaction();
@@ -71,38 +53,16 @@ class ReporteAnestesiologoController extends Controller
         }
     }
 
-
     public function report(Request $request, ReporteAnestesiologo $reporteAnestesiologo)
     {
-        $reporte = $reporteAnestesiologo;
+        $config = [
+            'output' => request()->format?? 'inline',
+            'title' => 'ReporteAnestesiologo-'. time(),
+            'options' => [
+                'margin-top' => '30mm',
+            ]
+        ];
 
-        $view = view('centroquirurgico::reports.reporte-anestesiologo', compact('reporte'))->render();
-
-        if($request->format=='html') return $view;
-
-
-        $pdf = \App::make('snappy.pdf.wrapper');
-        // $pdf->setOption('margin-top', '5mm');
-        $pdf->setOption('margin-left', '5mm');
-        $pdf->setOption('margin-right', '5mm');
-        $pdf->setOption('margin-bottom', '0');
-        $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('header-html', view('common::reports.partials.header')->render());
-        $pdf->loadHTML($view);
-
-        return $pdf->inline("Reporte Anestesiologo {$reporte->IdReporteAc}.pdf");
-
-        // $pdf = \App::make('snappy.pdf.wrapper');
-        // $pdf->setOption('margin-top', '30mm');
-        // $pdf->setOption('header-html', view('common::reports.partials.header')->render());
-        // return $pdf->inline();
-    }
-
-
-    public function calcReport(Request $request)
-    {
-        $reporteAnestesiologo = (new ReporteAnestesiologo())->calcReport($request->IdProgramacion);
-
-        return new ReporteAnestesiologoShowResource($reporteAnestesiologo);
+        return $reporteAnestesiologo->generate($config);
     }
 }

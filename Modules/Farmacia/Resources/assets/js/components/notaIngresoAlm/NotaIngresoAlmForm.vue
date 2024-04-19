@@ -251,10 +251,6 @@
                                 </strong> {{ item.Nombre }}
                             </span><br>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -551,7 +547,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
                 }
