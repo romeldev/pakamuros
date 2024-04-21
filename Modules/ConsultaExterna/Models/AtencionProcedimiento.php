@@ -44,6 +44,9 @@ class AtencionProcedimiento extends ModelBase {
         'IdResponsable' => 'integer',
         'FechaRegistro' => 'datetime',
         'IdEvolucion' => 'integer',
+        'IdHisLab' => 'integer',
+        'IdHisLab2' => 'integer',
+        'IdHisLab3' => 'integer',
     ];
 
     public function atencion()
