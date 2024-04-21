@@ -1,12 +1,12 @@
 <template>
-    <Referencias ref="Referencias" />
+    <Contrareferencias ref="Contrareferencias"/>
 </template>
 
 <script>
-import Referencias from '../components/Referencia/Index.vue';
+import Contrareferencias from '../components/ContraReferencia/Index.vue';
 export default {
     components: {
-        Referencias
+        Contrareferencias
     },
 }
 </script>

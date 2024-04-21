@@ -27,6 +27,7 @@ class BuscarResponsableResource extends JsonResource
             'IdProfesion' => $this->Medico->Especialidad->IdEspecialidadRefcon,
             'IdColegio' => $this->Medico->Colegio->IdColegio,
             'DescColegio' => $this->Medico->Colegio->Descripcion,
+            'Profesion' => $this->Medico->Especialidad,
         ];
     }
 }

@@ -24,6 +24,16 @@ class Ups extends ModelSIGH
                 'text'  => $item->Denominacion
             ];
         });
-    }    
+    }
+
+    public function getCodigoAttribute()
+    {
+        return $this->CodigoSuSalud;
+    }
+
+    public function getDescripcionAttribute()
+    {
+        return $this->Denominacion;
+    }
  
 }

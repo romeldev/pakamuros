@@ -101,7 +101,8 @@ export default {
         },
 
         printHistoria(IdAtencion) {
-            window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
+            // window.open(`/externa/atenciones/${IdAtencion}/hoja-atencion`, '_blank')
+            window.open(`/externa/reportes/${IdAtencion}/formato`, '_blank')
         },
     }
 }

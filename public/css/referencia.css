@@ -1,0 +1,82 @@
+.text-bold {
+    font-weight: bold;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.title {
+    display: inline-block;
+    font-size: 22px;
+    font-weight: bold;
+    border: 2px solid black;
+    padding: 5px;
+    font-weight: bold;
+}
+
+body {
+    font-family: Arial;
+    /* font-size: 14px !important; */
+    font-size: 10px !important;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse; /* Colapsar bordes para evitar espacios entre celdas */
+}
+
+.table th, .table td {
+    border: 1px solid black;
+    /* padding: 8px; */
+    padding: 4px;
+    text-align: left;
+}
+
+td.nb {
+    border: initial !important;
+    padding: initial !important;
+    text-align: initial !important;
+}
+
+.table-no-border th, .table-no-border td {
+    border: initial;
+    padding: initial;
+    text-align: initial;
+}
+
+.bg-grey {
+    background: #CCCCCC;
+}
+
+.bg-yellow {
+    background: #FAFCE2;
+}
+
+.text-examenes {
+    background: #BBDEFB !important;
+    height: 140px;
+}
+
+.text-tratamiento {
+    background: #BBDEFB !important;
+    height: 100px;
+}
+
+.text-anamnesis {
+    background: #BBDEFB !important;
+    height: 100px;
+}
+
+.text-examen-fisico {
+    background: #BBDEFB !important;
+    height: 100px;
+}
+
+
+.text-coordinacion {
+    color: #727272;
+    font-size: 8px;
+    /* espacio entre lineas */
+    line-height: 2;
+}
