@@ -17,10 +17,13 @@
                     <FiliacionIngreso :atencion="form.atencion" :diagnosticos="form.atencion.Diagnosticos || []" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <FiliacionPaciente :paciente="form.atencion.Paciente || {}" />
+                    <FiliacionPaciente :data="form.atencion.Paciente || {}" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <Captacion :capacitacion="form.Captacion" />
+                    <Captacion :data="form.Captacion" />
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <Laboratorio :data="form.Laboratorio" />
                 </v-col>
             </v-row>
         </template>
@@ -31,11 +34,13 @@
 import FiliacionIngreso from "@moduleEpi/components/diabetes/components/FiliacionIngreso.vue";
 import FiliacionPaciente from "@moduleEpi/components/diabetes/components/FiliacionPaciente.vue";
 import Captacion from "@moduleEpi/components/diabetes/components/Captacion.vue";
+import Laboratorio from "@moduleEpi/components/diabetes/components/Laboratorio.vue";
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
         Captacion,
+        Laboratorio,
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -66,6 +71,20 @@ export default {
                 PerimetroCintura: null,
                 PASistolica: null,
                 PADiastolica: null,
+            },
+            Laboratorio: {
+              Glicemia: null,
+              GlicemiaPostPrandial: null,
+              TTG: null,
+              HemoGlicolisada: null,
+              Microalbuminuria: null,
+              Proteinuria: null,
+              ColesterolLDL: null,
+              ColesterolHDL: null,
+              ColesterolTotal: null,
+              Trigliceridos: null,
+              CreatininaSerica: null,
+              IdEstatus: null,
             }
 
         }),
@@ -135,7 +154,7 @@ export default {
         },
         async submit() {
             try {
-                if (!this.validateForm()) return;
+                // if (!this.validateForm()) return;
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                 if (this.action === 'create') {

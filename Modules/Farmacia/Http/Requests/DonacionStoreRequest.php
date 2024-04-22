@@ -50,7 +50,8 @@ class DonacionStoreRequest extends FormRequest
         });
     }
 
-    public function validateDetallesCantidad($validator){
+    public function validateDetallesCantidad($validator)
+    {
         $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
         foreach ($this->Detalles as $key => $detalle) {
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
@@ -76,12 +77,13 @@ class DonacionStoreRequest extends FormRequest
         $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuentaAtencion)->first();
         if (!$cuenta) {
             $validator->errors()->add('IdCuentaAtencion', 'La Cuenta no existe');
-        }
-        if ($cuenta->InfoText != $this->CuentaInfo) {
-            $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
-        }
-        if ($cuenta->IdPaciente != $this->IdPaciente) {
-            $validator->errors()->add('IdPaciente', 'El paciente no coincide con la cuenta');
+        } else {
+            if ($cuenta->InfoText != $this->CuentaInfo) {
+                $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
+            }
+            if ($cuenta->IdPaciente != $this->IdPaciente) {
+                $validator->errors()->add('IdPaciente', 'El paciente no coincide con la cuenta');
+            }
         }
     }
 }

@@ -197,9 +197,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $cuenta = Atencion::where('IdCuentaAtencion', $this->IdCuenta)->first();
         if (!$cuenta) {
             $validator->errors()->add('IdCuenta', 'La Cuenta no existe');
-        }
-        // dd($cuenta->InfoText, $this->CuentaInfo);
-        if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
+        } else if ($cuenta->InfoText != $this->CuentaInfo && !$this->Foraneo) {
             $validator->errors()->add('CuentaInfo', 'N° Cuenta alterado despues de seleccionar la cuenta');
         }
     }
