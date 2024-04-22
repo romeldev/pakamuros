@@ -5,25 +5,76 @@
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
-            <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.atencion.IdCuentaAtencion"
+            <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
                 @handleItem="handleAtencion" :readonly="readonly" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
                 :loading="form.busy" @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
             </AtencionField>
         </template>
 
         <template v-slot:body>
+            <!-- <v-tabs centered v-model="tab">
+                <v-tab href="#tab-1">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    I.-INFORMACIÓN DEL PACIENTE
+                </v-tab>
+                <v-tab href="#tab-2">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    II.-DATOS DE CAPTACIÓN
+                </v-tab>
+                <v-tab href="#tab-3">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    III.-DATOS DE LABORATORIO
+                </v-tab>
+                <v-tab href="#tab-4">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    IV.-COMORBILIDADES
+                </v-tab>
+                <v-tab href="#tab-5">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    V.-COMPLICACIONES
+                </v-tab>
+                <v-tab href="#tab-6">
+                    <v-icon>mdi-checkbox-blank-outline</v-icon>
+                    VI.-TRATAMIENTO
+                </v-tab>
+            </v-tabs> -->
+            <!-- <v-tabs-items v-model="tab">
+                <v-tab-item value="tab-1">
+                    <v-row dense>
+                        <v-col cols="12">
+                            <FiliacionIngreso :atencion="form.atencion"
+                                :diagnosticos="form.atencion.Diagnosticos || []" />
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                            <FiliacionPaciente :data="form.atencion.Paciente || {}" />
+                        </v-col>
+                        <v-col cols="12" sm="6">
+                            <Captacion :data="form.Captacion" />
+                        </v-col>
+                    </v-row>
+                </v-tab-item>
+                <v-tab-item value="tab-2">
+                    <Captacion :data="form.Captacion" />
+                </v-tab-item>
+                <v-tab-item value="tab-3">
+                    <Laboratorio :data="form.Laboratorio" />
+                </v-tab-item>
+                <v-tab-item value="tab-4">
+                    <Comorbilidad :data="form.Comorbilidad" />
+                </v-tab-item>
+            </v-tabs-items> -->
             <v-row dense>
                 <v-col cols="12">
-                    <FiliacionIngreso :atencion="form.atencion" :diagnosticos="form.atencion.Diagnosticos || []" />
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <FiliacionPaciente :data="form.atencion.Paciente || {}" />
+                    <FiliacionPaciente :data="form.Paciente" />
                 </v-col>
                 <v-col cols="12" sm="6">
                     <Captacion :data="form.Captacion" />
                 </v-col>
                 <v-col cols="12" sm="6">
                     <Laboratorio :data="form.Laboratorio" />
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <Comorbilidad :data="form.Comorbilidad" />
                 </v-col>
             </v-row>
         </template>
@@ -35,12 +86,14 @@ import FiliacionIngreso from "@moduleEpi/components/diabetes/components/Filiacio
 import FiliacionPaciente from "@moduleEpi/components/diabetes/components/FiliacionPaciente.vue";
 import Captacion from "@moduleEpi/components/diabetes/components/Captacion.vue";
 import Laboratorio from "@moduleEpi/components/diabetes/components/Laboratorio.vue";
+import Comorbilidad from "@moduleEpi/components/diabetes/components/Comorbilidad.vue";
 export default {
     components: {
         FiliacionIngreso,
         FiliacionPaciente,
         Captacion,
         Laboratorio,
+        Comorbilidad,
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -49,15 +102,30 @@ export default {
         apiUrl: "/farmacia/nota/salida",
         meta: [],
         metaLoaded: false,
+        tab: 'tab-1',
         form: new Form({
-            atencion: new Object(),
-            IdSexo: null,
-            EdadAnos: null,
-            IdGradoInstruccion: null,
-            IdTipoDocumento: null,
-            NroDocumento: null,
-            UbigeoRes: null,
-            Direccion: null,
+            IdCuentaAtencion: null,
+            Paciente: {
+                EESS: null,
+                NroHistoria: null,
+                NroFicha: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                Nombres: null,
+                IdSexo: null,
+                FechaNacimiento: null,
+                Edad: null,
+                IdGradoInstruccion: null,
+                IdTipoDocumento: null,
+                NroDocumento: null,
+                UbigeoRes: null,
+                Direccion: null,
+                Telefono: null,
+                Celular: null,
+                Asegurado: null,
+                IdTipoSeguro: null,
+                OtroSeguro: null,
+            },
             Captacion: {
                 FechaCap: null,
                 IdTipoCaso: null,
@@ -73,20 +141,23 @@ export default {
                 PADiastolica: null,
             },
             Laboratorio: {
-              Glicemia: null,
-              GlicemiaPostPrandial: null,
-              TTG: null,
-              HemoGlicolisada: null,
-              Microalbuminuria: null,
-              Proteinuria: null,
-              ColesterolLDL: null,
-              ColesterolHDL: null,
-              ColesterolTotal: null,
-              Trigliceridos: null,
-              CreatininaSerica: null,
-              IdEstatus: null,
+                Glicemia: null,
+                GlicemiaPostPrandial: null,
+                TTG: null,
+                HemoGlicolisada: null,
+                Microalbuminuria: null,
+                Proteinuria: null,
+                ColesterolLDL: null,
+                ColesterolHDL: null,
+                ColesterolTotal: null,
+                Trigliceridos: null,
+                CreatininaSerica: null,
+                IdEstatus: null,
+            },
+            Comorbilidad: {
+                IdComorbilidades: [],
+                OtraComorbilidad: null,
             }
-
         }),
     }),
     computed: {
@@ -173,7 +244,7 @@ export default {
         },
 
         async searchCuenta() {
-            if (this.isNull(this.form.atencion.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
+            if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
             this.clearCuenta();
             await this.$refs.atencionFieldRef.search()
         },
@@ -182,8 +253,8 @@ export default {
             this.form.diagnosticos = new Array();
         },
         handleAtencion(data) {
-            this.form.atencion = data;
             console.log('atencion', data)
+            this.form.Paciente = data.Paciente;
         },
     },
 }
