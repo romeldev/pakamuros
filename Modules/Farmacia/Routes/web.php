@@ -69,8 +69,10 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show'])->parameters(['preventa' => 'preventa']);
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
-    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy', 'update'])->parameters(['inventario' => 'inventario']);
+    Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy', 'destroyC', 'update'])->parameters(['inventario' => 'inventario']);
     Route::get('inventario/{inventario}/index', 'InventarioController@index');
+    Route::get('detalle_del/{id}', 'InventarioController@detalle_del');
+   // Route::delete('farmacia/inventario/{id}', 'InventarioController@destroyC');
     //Route::get('inventario/{inventario}/update', 'InventarioController@update');
 
     Route::group(['prefix' => 'nota'], function () {

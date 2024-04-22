@@ -17,6 +17,10 @@ class TipoEnvio extends ModelBase {
         'Descripcion',
     ];
 
+    CONST REFERENCIA = 1;
+    
+    CONST CONTRAREFERENCIA = 2;
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

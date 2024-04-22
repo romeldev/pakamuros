@@ -1,10 +1,11 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use GuzzleHttp\Client;
-use GuzzleHttp\Promise;
+use Modules\Refcon\Models\Contrareferencia;
+use Modules\Refcon\Services\Reporter;
 
 class TestController extends Controller
 {

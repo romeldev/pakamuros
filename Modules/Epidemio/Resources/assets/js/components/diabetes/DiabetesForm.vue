@@ -14,10 +14,13 @@
         <template v-slot:body>
             <v-row dense>
                 <v-col cols="12">
-                    <FiliacionIngreso :atencion="form.atencion" :diagnosticos="form.atencion.Diagnosticos || []"/>
+                    <FiliacionIngreso :atencion="form.atencion" :diagnosticos="form.atencion.Diagnosticos || []" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <FiliacionPaciente :paciente="form.atencion.Paciente || {}"/>
+                    <FiliacionPaciente :paciente="form.atencion.Paciente || {}" />
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <Captacion :capacitacion="form.Captacion" />
                 </v-col>
             </v-row>
         </template>
@@ -27,10 +30,12 @@
 <script>
 import FiliacionIngreso from "@moduleEpi/components/diabetes/components/FiliacionIngreso.vue";
 import FiliacionPaciente from "@moduleEpi/components/diabetes/components/FiliacionPaciente.vue";
+import Captacion from "@moduleEpi/components/diabetes/components/Captacion.vue";
 export default {
     components: {
         FiliacionIngreso,
-        FiliacionPaciente
+        FiliacionPaciente,
+        Captacion,
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -48,6 +53,20 @@ export default {
             NroDocumento: null,
             UbigeoRes: null,
             Direccion: null,
+            Captacion: {
+                FechaCap: null,
+                IdTipoCaso: null,
+                TiempoEnfAnios: null,
+                TiempoEnfMeses: null,
+                IdTipoDiabetes: null,
+                OtroTipoDiabetes: null,
+                Peso: null,
+                Talla: null,
+                IMC: null,
+                PerimetroCintura: null,
+                PASistolica: null,
+                PADiastolica: null,
+            }
 
         }),
     }),

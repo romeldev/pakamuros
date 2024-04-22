@@ -56,8 +56,6 @@
 </template>
 
 <script>
-import { readonly } from 'vue';
-
 export default {
     props: {
         paciente: {
