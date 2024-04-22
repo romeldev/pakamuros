@@ -898,6 +898,10 @@ export default {
         },
         removeService(item, index) {
             this.form.detalles.splice(index, 1);
+            //remove errors
+            this.form.errors.clear(`detalles.${index}.Total`);
+            this.form.errors.clear(`detalles.${index}.Codigo`);
+            this.form.errors.clear(`detalles.${index}.PrecioUnitario`);
         },
         changeCantidad(item) {
             //let index = this.form.detalles.indexOf(item);
