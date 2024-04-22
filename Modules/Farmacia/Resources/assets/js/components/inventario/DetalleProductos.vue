@@ -14,7 +14,7 @@
                 <!-- <template v-slot:[`item.Lote`]="{ item, index }">
                     <textarea rows="1" v-model="item.Lote"/>
                 </template> -->
-                <template v-slot:[`item.Nombre`]="{ item, index }">
+                <template v-slot:[`item.nombreProducto`]="{ item, index }">
                     <input type="text" v-model="item.nombreProducto" :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.FechaVencimiento`]="{ item, index }">
@@ -70,7 +70,16 @@ export default {
         detallePr: {
             type: Array,
             default: () => []
-        }
+        },
+        
+        form_detalle: {
+            type: Array,
+            required: true,
+        },
+     
+        handleChange: Function
+
+        
     },
 
     data() {
@@ -80,7 +89,7 @@ export default {
             habilita: true, //disabled
             headers: [
                // { text: "Lote.", value: "Lote", sortable: false, "width": "5rem" },
-                { text: "Nombre P.", value: "Nombre", sortable: false, "width": "5rem" },
+                { text: "Nombre P.", value: "nombreProducto", sortable: false, "width": "5rem" },
                 { text: "Fecha Venc.", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "Tipo", value: "idTipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Cantidad", value: "Cantidad", sortable: false, "width": "5rem" },
@@ -94,36 +103,71 @@ export default {
         }
     },
 
-watch: {
-    form: {
-        handler(newVal, oldVal) {
-            // Verificar si form tiene elementos y actualizar cab con el primer registro de item.Cantidad
-            if (newVal.length > 0) {
-                this.cab = newVal[newVal.length - 1].nombreDistribucion;
-                // this.cab = newVal[0].nombreDistribucion;
+        watch: {
+            form: {
+                handler(newVal, oldVal) {
+                    // Verificar si form tiene elementos y actualizar cab con el primer registro de item.Cantidad
+                    if (newVal.length > 0) {
+                        this.cab = newVal[newVal.length - 1].nombreDistribucion;
+                        // this.cab = newVal[0].nombreDistribucion;
+                    }
+                },
+                immediate: true // Para que se ejecute el watcher inmediatamente después de la creación del componente
             }
         },
-        immediate: true // Para que se ejecute el watcher inmediatamente después de la creación del componente
-    }
-},
-
 
     methods: {
-        removeDetail(index) {
-            let rm = this.form.splice(index, 1);
-           //metodo para eliminar
-           //validar => id
-           if(index.idCabeceraDetalle == undefined){
-            //registrando
-           }else{
-            //edit
-            let id = index.idCabeceraDetalle;
-            //metodo para eliminar;
+    //     removeDetail(index) {
+    //         let rm = this.form.splice(index, 1);
+    //        //metodo para eliminar
+    //        //validar => id
+    //        if(index.idCabeceraDetalle == undefined){
+    //         //registrando
+    //        }else{
+    //         //edit
+    //         let id = index.idCabeceraDetalle;
+    //         //metodo para eliminar;
 
-           }
-           //back if(id != 'nodeleted'){ eliminar }
-           console.log('index--->',index.idCabeceraDetalle
-)
+    //        }
+    //        //back if(id != 'nodeleted'){ eliminar }
+    //        console.log('index--->',index.idCabeceraDetalle
+           
+    //    )
+                //     },
+            removeDetail(index) {
+            // Suponiendo que 'idCabeceraDetalle' es el identificador del detalle que quieres eliminar
+            let idCabeceraDetalle = index.idCabeceraDetalle;
+            let idprod = index.idProducto
+            let cantidad = index.Cantidad
+            let cabecera = this.form_detalle;
+            
+            cabecera.forEach(cab => {
+                if(cab.idProducto == idprod){
+                    cab.Cantidad = cab.Cantidad - cantidad;
+                }
+            });
+            this.handleChange([])
+
+            // Realizar la solicitud para eliminar el detalle al backend
+            if (idCabeceraDetalle !== undefined) {
+                axios.delete(`/farmacia/inventario/${idCabeceraDetalle}`)
+                    .then(response => {
+                        // Manejar la respuesta del servidor, si es necesario
+                        console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
+
+                        // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
+                        this.form.splice(index, 1);
+
+                        
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al eliminar detalle:', error);
+                    });
+            } else {
+                // Si no hay un id definido, simplemente elimina el detalle localmente en el formulario
+                this.form.splice(index, 1);
+            }
         },
         
         async getData(resetPage = true) {
