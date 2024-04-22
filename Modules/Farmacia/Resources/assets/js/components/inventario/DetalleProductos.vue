@@ -150,14 +150,14 @@ export default {
 
             // Realizar la solicitud para eliminar el detalle al backend
             if (idCabeceraDetalle !== undefined) {
-                axios.delete(`/farmacia/inventario/${idCabeceraDetalle}`)
+                // axios.delete(`/farmacia/inventario/${idCabeceraDetalle}`)
+                axios.get(`/farmacia/destroyD/${idCabeceraDetalle}`)
                     .then(response => {
                         // Manejar la respuesta del servidor, si es necesario
                         console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
 
                         // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
                         this.form.splice(index, 1);
-
                         
                     })
                     .catch(error => {
@@ -170,30 +170,30 @@ export default {
             }
         },
         
-        async getData(resetPage = true) {
-            if (resetPage) this.page = 1
-            try {
-                this.loading = true
-                this.items = []
-                const params = {
-                    ...this.filtro.data(),
-                    tipoPrecioNiNs: this.tipoPrecioNiNs,
-                    itemsPerPage: this.itemsPerPage,
-                    page: this.page,
-                    service: 'medicamentos'
-                }
-                const { data } = await axios.get(`/farmacia/common`, { params })
-                this.items = data.data
-                this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
+                async getData(resetPage = true) {
+                    if (resetPage) this.page = 1
+                    try {
+                        this.loading = true
+                        this.items = []
+                        const params = {
+                            ...this.filtro.data(),
+                            tipoPrecioNiNs: this.tipoPrecioNiNs,
+                            itemsPerPage: this.itemsPerPage,
+                            page: this.page,
+                            service: 'medicamentos'
+                        }
+                        const { data } = await axios.get(`/farmacia/common`, { params })
+                        this.items = data.data
+                        this.pageCount = data.data.length == 0 ? 0 : data.meta.last_page
+                    } catch (error) {
+                        this.$toast('error', error.message)
+                    } finally {
+                        this.loading = false
+                    }
+                },
+            
             }
-        },
-     
-    }
-}
+        }
 
 </script>
 
