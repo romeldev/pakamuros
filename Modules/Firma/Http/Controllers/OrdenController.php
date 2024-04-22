@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Modules\Firma\Events\FirmaErrorEvent;
 use Modules\Firma\Events\FirmaSuccessEvent;
 use Modules\Firma\Models\Documento;
+use Ramsey\Uuid\Uuid;
 
 class OrdenController extends Controller
 {
@@ -22,17 +23,14 @@ class OrdenController extends Controller
 
     public function bajar($id)
     {
-        // $path = 'D:\af0a3e790aec4138ab3304aba0f15796.7z';
-        // return response()->download($path, 'af0a3e790aec4138ab3304aba0f15796.7z')->deleteFileAfterSend(false);
-
-        $orden = Orden::findByUuid($id);
-        $folder7z = $orden->generate7z();
-        return response()->download($folder7z,  basename($folder7z))->deleteFileAfterSend(false);
+        $orden = Orden::whereUuid($id)->first();
+        $paquete = $orden->generarPaquete();
+        return response()->download($paquete,  basename($paquete))->deleteFileAfterSend(false);
     }
 
     public function subir(Request $request, $id)
     {
-        $orden = Orden::findByUuid($id);
+        $orden = Orden::whereUuid($id)->first();
 
         $documentos = Documento::whereIn('IdDocumento', $orden->Info['IdDocumentos'])->get();
 
@@ -77,12 +75,9 @@ class OrdenController extends Controller
                 $documento = $documentos->where('IdDocumento', $IdDocumento)->first();
 
                 if($documento) {
-                    // try {
-                        $documento->update(['FechaActualizacion' => now()]);
-                        $documento->saveBinary('Firmado', file_get_contents($path));
-                    // } catch (\Exception $e) {
-                    //     dd('Exception doc '.$documento->IdDocumento, $e->getMessage());
-                    // }
+                    $documento->FechaActualizacion = now();
+                    $documento->Firmado = base64_encode(file_get_contents($path));
+                    $documento->save();
                 }
 
             }
@@ -97,7 +92,7 @@ class OrdenController extends Controller
 
     public function error(Request $request, $id)
     {
-        $orden = Orden::findByUuid($id);
+        $orden = Orden::whereUuid($id)->first();
 
         $response = [
             'headers' => $request->header(),
@@ -114,20 +109,18 @@ class OrdenController extends Controller
     }
 
     // para un zip
-    public function urlData($id)
+    public function config($id)
     {
-        $orden = Orden::findByUuid($id);
-
-        $data = $orden->config();
-
-        $dataDemo = $this->demoOrdenConfig($orden->Uuid);
-
-        $data64 = base64_encode(json_encode($data, JSON_UNESCAPED_SLASHES));
+        // verificar si is es un uuid
+        if (!Uuid::isValid($id)) {
+            $orden = Orden::find($id);
+        }else {
+            $orden = Orden::whereUuid($id)->first();
+        }
 
         return response()->json([
-            'dataDemo' => $dataDemo,
-            'data' => $data,
-            'dataB64' => $data64,
+            'data' => $orden->config(),
+            'dataJson' => $orden->config(false),
         ]);
     }
 

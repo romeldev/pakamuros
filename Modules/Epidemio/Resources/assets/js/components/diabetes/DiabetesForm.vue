@@ -13,8 +13,11 @@
 
         <template v-slot:body>
             <v-row dense>
-                <v-col cols="6">
-                    <Paciente :atencion="form.atencion" :diagnosticos="form.diagnosticos" />
+                <v-col cols="12">
+                    <FiliacionIngreso :atencion="form.atencion" :diagnosticos="form.atencion.Diagnosticos || []"/>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <FiliacionPaciente :paciente="form.atencion.Paciente || {}"/>
                 </v-col>
             </v-row>
         </template>
@@ -22,10 +25,12 @@
 </template>
 
 <script>
-import Paciente from "@moduleEpi/components/diabetes/components/Paciente.vue";
+import FiliacionIngreso from "@moduleEpi/components/diabetes/components/FiliacionIngreso.vue";
+import FiliacionPaciente from "@moduleEpi/components/diabetes/components/FiliacionPaciente.vue";
 export default {
     components: {
-        Paciente,
+        FiliacionIngreso,
+        FiliacionPaciente
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -36,7 +41,6 @@ export default {
         metaLoaded: false,
         form: new Form({
             atencion: new Object(),
-            diagnosticos: new Array(),
             IdSexo: null,
             EdadAnos: null,
             IdGradoInstruccion: null,
@@ -131,13 +135,17 @@ export default {
         },
 
         async searchCuenta() {
-            if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
+            if (this.isNull(this.form.atencion.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
             this.clearCuenta();
             await this.$refs.atencionFieldRef.search()
         },
         clearCuenta() {
             this.form.atencion = new Object();
             this.form.diagnosticos = new Array();
+        },
+        handleAtencion(data) {
+            this.form.atencion = data;
+            console.log('atencion', data)
         },
     },
 }

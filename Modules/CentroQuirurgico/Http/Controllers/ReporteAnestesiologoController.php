@@ -63,6 +63,6 @@ class ReporteAnestesiologoController extends Controller
             ]
         ];
 
-        return $reporteAnestesiologo->generate($config);
+        return $reporteAnestesiologo->makeDocumento($config);
     }
 }

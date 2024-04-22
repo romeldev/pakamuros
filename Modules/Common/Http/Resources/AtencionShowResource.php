@@ -17,6 +17,7 @@ use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
 use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
 use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
+use App\SIGH\Models\Common\Paciente;
 
 class AtencionShowResource extends JsonResource
 {
@@ -134,6 +135,10 @@ class AtencionShowResource extends JsonResource
             'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
+
+
+            'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),
 
             //ESTANCIA ACTUAL
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),

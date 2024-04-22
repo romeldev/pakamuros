@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\DB;
 use Modules\CentroQuirurgico\Http\Requests\ReporteCirujanoRequest;
 use Modules\CentroQuirurgico\Http\Resources\ReporteCirujanoResource;
 use Modules\CentroQuirurgico\Models\ReporteCirujano;
+use Modules\Firma\Models\Documento;
 
 class ReporteCirujanoController extends Controller
 {
@@ -93,6 +94,34 @@ class ReporteCirujanoController extends Controller
             ]
         ];
 
-        return $reporteCirujano->generate($config);
+        return $reporteCirujano->makeDocumento($config);
+    }
+
+    public function generate(ReporteCirujano $reporteCirujano)
+    {
+        DB::connection('doc')->beginTransaction();
+        try {
+            $doc = $reporteCirujano->saveDocumento(['Titulo' => 'Reporte Cirujano']);
+            $data = [
+                'IdDocumento' => $doc->IdDocumento,
+                'TieneFirmas' => $doc->TieneFirmas,
+            ];
+            // return response()->json(['data' => $data]);
+            DB::connection('doc')->commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::connection('doc')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function documento(ReporteCirujano $reporteCirujano)
+    {
+        $doc = $reporteCirujano->documento;
+        $contentB64 = $doc->Firmado?? $doc->Original;
+        $contents = base64_decode($contentB64);
+        return response($contents)
+            ->header('Content-Type', 'application/pdf')
+            ->header('Content-Disposition', 'inline; filename="reporte-cirujano.pdf"');
     }
 }
