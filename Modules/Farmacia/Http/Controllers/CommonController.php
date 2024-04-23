@@ -2,34 +2,37 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Farmacia\Models\Venta;
+use Modules\Farmacia\Models\RelMod;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
-use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
+use Modules\Common\Models\Parametro;
+use Modules\Farmacia\Models\Almacen;
 use Modules\Farmacia\Models\TipoVenta;
+use Modules\Farmacia\Models\Componente;
+use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\TipoReceta;
+use Modules\Farmacia\Models\TipoProceso;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\RecetaEstado;
-use App\User;
 use Illuminate\Support\Facades\Validator;
-use Modules\Common\Models\Parametro;
-use Modules\Farmacia\Http\Resources\AtencionShowResource;
-use Modules\Farmacia\Http\Resources\RelModConceptoResource;
-use Modules\Farmacia\Models\Almacen;
-use Modules\Farmacia\Models\Componente;
-use Modules\Farmacia\Models\EstadoInventario;
 use Modules\Farmacia\Models\SubComponente;
-use Modules\Farmacia\Models\Venta;
-use Modules\Farmacia\Models\FarmTipoCompra;
-use Modules\Farmacia\Models\MotivoAnulacion;
-use Modules\Farmacia\Models\MovIngreso;
-use Modules\Farmacia\Models\RelMod;
 use Modules\Farmacia\Models\TipoDocumento;
+use Modules\Farmacia\Models\FarmTipoCompra;
 use Modules\Farmacia\Models\TipoInventario;
-use Modules\Farmacia\Models\TipoProceso;
+use Modules\Farmacia\Models\MotivoAnulacion;
+use Modules\Farmacia\Models\EstadoInventario;
+use Modules\Farmacia\Models\InventarioCabecera;
+use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoPaqueteFarm;
+use Modules\Farmacia\Http\Resources\AtencionShowResource;
+use Modules\Farmacia\Http\Resources\MedicamentosResource;
+use Modules\Farmacia\Http\Resources\RelModConceptoResource;
+use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 
 class CommonController extends Controller
 {
@@ -269,6 +272,14 @@ class CommonController extends Controller
             ->paginate($request->itemsPerPage ?? 10);
 
         return \Modules\Farmacia\Http\Resources\MedicamentosNiFarmResource::collection($data);
+    }
+    public function medicamentos(Request $request)
+    {
+        $data = InventarioCabecera::query()
+        ->with(['catalogoBienInsumo'])
+        ->with(['inventarioCabeceraDetalle'])
+        ->paginate($request->itemsPerPage ?? 10);
+        return InventarioCabeceraResource::collection($data);
     }
 
     public function medicamentosNsFarm(Request $request)

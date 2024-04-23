@@ -22,7 +22,7 @@ class TipoDx extends ModelBase {
         return $builder->get()->transform(function ($item) {
             return [
                 'value' => $item->IdTipoDx,
-                'text'  => $item->Codigo.' - '.$item->Descripcion
+                'text'  => $item->Descripcion
             ];
         });
     }

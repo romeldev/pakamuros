@@ -103,6 +103,7 @@ class IntervencionSanitariaController extends Controller
                 $q->where('idTipoLocales', 'F');
             })
             ->where('idTipoConcepto', 16)
+            ->whereHas('programa')
             ->with([
                 'estado',
                 'tipoConcepto',

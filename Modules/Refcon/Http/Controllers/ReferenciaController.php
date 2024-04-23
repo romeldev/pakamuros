@@ -26,9 +26,7 @@ class ReferenciaController extends Controller
                 'EstabOrigen',
                 'EstabDestino',
                 'Especialidad',
-                'Paciente',
-                'EstadoReferencia',
-                'Paciente',
+                'Estado',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
                 $query->where('Numero', $request->BuscarTexto);
@@ -43,6 +41,9 @@ class ReferenciaController extends Controller
                     $query->where('NroHistoria', $request->BuscarTexto);
                 });
             })
+            ->when(trim($request->IdEstado)!=='', function($query) use ($request){
+                $query->where('IdEstado', $request->IdEstado);
+            })
             ->orderBy('IdReferencia', 'desc')
             ->paginate($request->itemsPerPage?? 10);
 
@@ -54,6 +55,15 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $referencia = (new Referencia())->saveData($request);
+
+            if($request->Enviar) {
+                $res = $referencia->enviar();
+                if($res['success']==false) {
+                    DB::rollBack();
+                    return response()->json($res, 5001);
+                }
+            }
+
             // return new ReferenciaResource($referencia);
             DB::commit();
             return new ReferenciaResource($referencia);
@@ -92,7 +102,7 @@ class ReferenciaController extends Controller
         DB::beginTransaction();
         try {
             $deleted = $referencia->deleteData($request);
-            return response()->json(['deleted' => $deleted]);
+            // return response()->json(['deleted' => $deleted]);
             DB::commit();
             return response()->json(['deleted' => $deleted]);
         } catch (\Exception $e) {
@@ -101,12 +111,30 @@ class ReferenciaController extends Controller
         }
     }
 
+    public function reporte($id)
+    {
+        $referencia = Referencia::find($id);
+
+        $codigoRenaes = param('DATOS_GENERALES.COD RENAES');
+
+        $view = view('refcon::reports.referencia', compact('referencia', 'codigoRenaes'))->render();
+
+        if(request()->format=='html'){
+            return $view;
+        }
+
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '5mm');
+        $pdf->setOption('margin-left', '5mm');
+        $pdf->setOption('margin-right', '5mm');
+        $pdf->setOption('margin-bottom', '0');
+        $pdf->loadHTML($view);
+        return $pdf->inline("REFERENCIA.pdf");
+    }
 
     public function solicitud(Request $request, Atencion $atencion)
     {
-
-        // dd($atencion->DestinoAtencion->Descripcion);
-
         $codigoRenaes = param('DATOS_GENERALES.COD RENAES');
         $establecimientoOrigen = Establecimiento::firstWhere('Codigo', $codigoRenaes);
 
@@ -134,29 +162,21 @@ class ReferenciaController extends Controller
         return $pdf->inline("REFERENCIA.pdf");
     }
 
-
     public function enviar(Referencia $referencia)
     {
-        $servicioRefcon = new ServicioRefcon();
-        // dd($referencia->trama);
-
-        $res = $servicioRefcon->generaReferencia($referencia->trama);
-
-
-        if($res['success']){
-            $data = $res['data'];
-            $referencia->Numero = $data['nro_referencia'];
-            $referencia->IdReferenciaRefcon = $data['idReferencia'];
-            $referencia->ResEnvio = $res;
-            $referencia->FechaEnvio = now();
-            $referencia->save();
-            // dd($res['data'], $data['nro_referencia'], $referencia->toArray());
-
+        DB::beginTransaction();
+        try {
+            $data = $referencia->enviar();
+            if($data['success']) {
+                $data['solicitud'] = new ReferenciaResource($referencia);
+            }   
+            // return response()->json(['data' => $data]);
+            DB::commit();
+            return response()->json(['data' => $data]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
         }
-
-        $res['referencia'] = new ReferenciaResource($referencia);
-
-        return response()->json($res);
     }
 
     public function estadoReferencia(Referencia $referencia)
@@ -167,6 +187,10 @@ class ReferenciaController extends Controller
 
         if($res['success']){
             $data = $res['data'];
+
+            $descEstado = explode(' ', $data['estado']);
+            $descEstado = count($descEstado)>1? $descEstado[1]: $descEstado[0];
+
             $estadoReferencia = EstadoReferencia::where('Descripcion', $data['estado'])->first();
             $referencia->IdEstado = $estadoReferencia? $estadoReferencia->IdEstado: null;
             $referencia->ResConsulta = $res;
@@ -189,7 +213,6 @@ class ReferenciaController extends Controller
 
     public function consultaReferencia(Request $request)
     {
-
         $servicioRefcon = new ServicioRefcon();
 
         if($request->TipoConsulta==='consultaReferenciaPaciente') {

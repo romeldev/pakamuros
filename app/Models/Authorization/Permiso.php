@@ -2,14 +2,12 @@
 
 namespace App\Models\Authorization;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class Permiso extends Model
+class Permiso extends ModelSIGH
 {
-    public $timestamps = false;
     protected $table = 'Permisos';
     protected $primaryKey = 'IdPermiso';
-    protected $connection = 'sqlsrv_sigh';
 
     protected $fillable = [
         'IdPermiso',

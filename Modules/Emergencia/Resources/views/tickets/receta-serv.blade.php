@@ -8,6 +8,10 @@
         return str_pad($cant, 2, '0', STR_PAD_LEFT);
     };
 
+ 
+                   
+               
+
 @endphp
 @section('documento','SOLICITUD MÉDICA')
 @section('puntoCarga',strtoupper($receta->PuntoCarga->Descripcion))
@@ -42,6 +46,7 @@
                     <th>DX</th>
                 </tr>
             </thead>
+<<<<<<< HEAD
             <tbody style="font-size: 15px">
                 @foreach ($receta->Detalles as $detalle)
                     <tr>
@@ -51,6 +56,20 @@
                         <td class="text-right">{{$diagnostico->Codigo}}</td>
                     </tr>
                 @endforeach
+=======
+            <tbody>
+                @foreach ($receta->Detalles as $detalle)                                       
+                    <tr>                   
+                        <td style="font-size: 14px">{{ $detalle->Item->Codigo }}</td>
+                        <td style="font-size: 14px">                            
+                            {{ (strlen($detalle->Item->Nombre)>100)? substr($detalle->Item->Nombre,0,100).'...' : $detalle->Item->Nombre }}<br>
+                            {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
+                        </td>
+                        <td style="font-size: 14px" class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>                       
+                        <td style="font-size: 14px">{{$detalle->Diagnostico->Codigo}}</td>
+                    </tr>            
+                    @endforeach
+>>>>>>> 166601c04e836796aed317076fc8fb0173014678
             </tbody>
         </table>
     </div>

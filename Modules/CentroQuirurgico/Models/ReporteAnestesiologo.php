@@ -1,54 +1,95 @@
 <?php
-
 namespace Modules\CentroQuirurgico\Models;
 
-class ReporteAnestesiologo extends ReporteAc
+use App\Models\ModelBase;
+use App\SIGH\Models\Common\Servicio;
+use Modules\Firma\Traits\Documentable;
+
+class ReporteAnestesiologo extends ModelBase
 {
-    protected $attributes = [
-        'TipoReporte' => self::TIPO_ANESTESIOLOGO,
+    use Documentable;
+    
+    protected $table = 'cqx_reportes_anestesiologo';
+
+    public $primaryKey = 'IdReporteAnestesiologo';
+    
+    public $timestamps = false;
+
+    public $reportView = 'centroquirurgico::reports.reporte-anestesiologo';
+
+    protected $fillable = [
+        'IdProgramacion',
+        'InicioAnestesia',
+        'FinAnestesia',
+        'InicioCirugia',
+        'FinCirugia',
+        'UltimoAnestEnSala',
+        'IdUltimoAnestesiologo',
+        'IdTipoAnestesiaAplicada',
+        'OtraAnestesiaAplicada',
+        'Induccion',
+        'Mantenimiento',
+        'RecuperacionPostAnestesica',
+        'CondicionAbandonarSop',
+        'Indicaciones',
+        'IdDestinoPaciente',
+        'IdServicioDestino',
+        'OtroDestinoPaciente',
+        'Grafica',
+        'Balance',
     ];
+
+    protected $casts = [
+        'IdProgramacion' => 'integer',
+        'InicioAnestesia' => 'datetime',
+        'FinAnestesia' => 'datetime',
+        'InicioCirugia' => 'datetime',
+        'FinCirugia' => 'datetime',
+        'UltimoAnestEnSala' => 'boolean',
+        'IdUltimoAnestesiologo' => 'integer',
+        'IdTipoAnestesiaAplicada' => 'integer',
+        'IdDestinoPaciente' => 'integer',
+        'IdServicioDestino' => 'integer',
+    ];
+
+    public function programacion()
+    {
+        return $this->belongsTo(Programacion::class, 'IdProgramacion', 'IdProgramacion');
+    }
+
+    public function destinoPaciente()
+    {
+        return $this->belongsTo(DestinoPaciente::class, 'IdDestinoPaciente', 'IdDestinoPaciente')->withDefault();
+    }
+
+    public function servicioDestino()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioDestino', 'IdServicio')->withDefault();
+    }
 
     public function saveData($request)
     {
-        $this->IdSolicitudSop = $request->IdSolicitudSop;
-
-        $this->FechaInicioAnestesia = $request->FechaInicioAnestesia;
-        $this->FechaFinAnestesia = $request->FechaFinAnestesia;
-        $this->FechaInicioCirugia = $request->FechaInicioCirugia;
-        $this->FechaFinCirugia = $request->FechaFinCirugia;
-
+        $this->IdProgramacion = $request->IdProgramacion;
+        $this->InicioAnestesia = $request->InicioAnestesia;
+        $this->FinAnestesia = $request->FinAnestesia;
+        $this->InicioCirugia = $request->InicioCirugia;
+        $this->FinCirugia = $request->FinCirugia;
         $this->UltimoAnestEnSala = $request->UltimoAnestEnSala;
         $this->IdUltimoAnestesiologo = $request->IdUltimoAnestesiologo;
         $this->IdTipoAnestesiaAplicada = $request->IdTipoAnestesiaAplicada;
         $this->OtraAnestesiaAplicada = $request->OtraAnestesiaAplicada;
-        $this->Grafica = $request->Grafica;
-        $this->Balance = $request->Balance;
-        $this->IdTipoRecuentoGasa = $request->IdTipoRecuentoGasa;
-        $this->RecuentoGasasObservacion = $this->IdTipoRecuentoGasa==2 ? $request->RecuentoGasasObservacion : null;
         $this->Induccion = $request->Induccion;
         $this->Mantenimiento = $request->Mantenimiento;
         $this->RecuperacionPostAnestesica = $request->RecuperacionPostAnestesica;
         $this->CondicionAbandonarSop = $request->CondicionAbandonarSop;
         $this->Indicaciones = $request->Indicaciones;
         $this->IdDestinoPaciente = $request->IdDestinoPaciente;
-        $this->IdServicioDestino = $this->IdDestinoPaciente == 4 ? $request->IdServicioDestino : null;
-        $this->OtroDestinoPaciente = $this->IdDestinoPaciente == 5 ? $request->OtroDestinoPaciente : null;
-
+        $this->IdServicioDestino = $request->IdServicioDestino;
+        $this->OtroDestinoPaciente = $request->OtroDestinoPaciente;
+        $this->Grafica = $request->Grafica;
+        $this->Balance = $request->Balance;
         $this->save();
-
-
-        $this->saveDiagnosticos('post-sop', $request->DiagnosticosPostSop);
-        $this->saveCirugias('realizada', $request->CirugiasRealizadas);
-        $this->saveDrenajes('anest', $request->Drenajes);
-
-        // $this->load([
-        //     'ReporteAcDiagnosticos.Diagnostico',
-        //     'ReporteAcCirugias.Cirugia',
-        //     'ReporteAcDrenajes.Drenaje',
-        // ]);
-
         // dd('reporteAnestesiologo', $this->toArray());
-
         return $this;
     }
 

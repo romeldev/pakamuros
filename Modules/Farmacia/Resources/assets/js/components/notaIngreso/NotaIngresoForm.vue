@@ -145,7 +145,7 @@
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
                                             {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
-                          'mdi-checkbox-blank-outline' }}
+        'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -248,7 +248,8 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <ErrorsMsg
+                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
                             <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                 :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                 v-model="item.Nombre">
@@ -451,7 +452,7 @@ export default {
         isCentroSalud() {
             return this.meta['config']?.[282] === 'S';
         },
-        disableDistriInvent(){
+        disableDistriInvent() {
             return this.meta['config']?.['CAN_DISTRI_INVEN'] === '0';
         },
         disableDetails() {

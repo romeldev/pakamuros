@@ -201,6 +201,14 @@ export default {
     },
 
     methods: {
+
+        handleProductoForm({ action, item }){
+            console.log('llego');
+            if (action == 'select') {
+                  console.log('seleciona producto');
+                }
+        },
+
         async open({ action = "create", item = null }) {
             this.form.clear();
             this.form.reset();

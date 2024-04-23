@@ -5,6 +5,7 @@ import { unauthorizedRoute } from './unauthorized';
 import { noFound } from './noFound';
 require('@/plugins/js-prototype');
 import events from '@/routes/events/index';
+import { guardPermissions} from './guards';
 
 Vue.use(VueRouter);
 
@@ -51,6 +52,8 @@ if (!process.env.MIX_DEV_WITHOUT_CSRF) {
         }
     });
 }
+
+router.beforeEach(guardPermissions);
 
 router.beforeEach(async (to, from, next) => {
     if (to.name == null) {

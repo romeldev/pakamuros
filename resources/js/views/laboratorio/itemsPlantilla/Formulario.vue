@@ -29,13 +29,15 @@
                                         label="Medida"></v-text-field>
                                 </v-col>
                                 <v-col cols="6" sm="3" md="3" class="py-0">
-                                    <v-text-field width="40px" :error-messages="errors.Orden" type="number" min="1" max="50"
-                                        v-model="editedItem.Orden" label="Prioridad">
+                                    <v-text-field width="40px" :error-messages="errors.Orden" type="number" min="1"
+                                        max="50" v-model="editedItem.Orden" label="Prioridad">
                                     </v-text-field>
                                 </v-col>
                                 <v-col cols="12">
-                                    <v-text-field width="40px" :error-messages="errors.ClaveInterfazado" min="1" max="50"
-                                        v-model="editedItem.ClaveInterfazado" label="Clave Interfazado(Identificador compuesto de los parametros que hacen unico una prueba NOMBRE-MEDIDA en el equipo de laboratorio)" outlined>
+                                    <v-text-field width="40px" :error-messages="errors.ClaveInterfazado" min="1"
+                                        max="50" v-model="editedItem.ClaveInterfazado"
+                                        label="Clave Interfazado(Identificador compuesto de los parametros que hacen unico una prueba NOMBRE-MEDIDA en el equipo de laboratorio)"
+                                        outlined>
                                     </v-text-field>
                                 </v-col>
                             </v-row>
@@ -62,19 +64,19 @@
                                         <v-col cols="4" sm="3" md="3" class="pb-0 mb-0">
                                             <v-select :error-messages="errors.TipoValorReferencial"
                                                 v-model="editedItem.TipoValorReferencial"
-                                                :disabled="!editedItem.TieneValorReferencial" :items="tiposValorReferencial"
-                                                item-text="value" item-value="id"
+                                                :disabled="!editedItem.TieneValorReferencial"
+                                                :items="tiposValorReferencial" item-text="value" item-value="id"
                                                 label="Tipo de valor referencial"></v-select>
                                         </v-col>
                                         <v-col cols="3" class="pb-0 mb-0">
                                             <v-text-field width="40px" :error-messages="errors.MinimoValorReferencial"
                                                 :disabled="disabledMin" v-model="editedItem.MinimoValorReferencial"
-                                                label="Valor minimo"></v-text-field>
+                                                label="Valor minimo" type="number"></v-text-field>
                                         </v-col>
                                         <v-col class="pb-0 mb-0">
                                             <v-text-field width="40px" :error-messages="errors.MaximoValorReferencial"
                                                 :disabled="disabledMax" v-model="editedItem.MaximoValorReferencial"
-                                                label="Valor maximo"></v-text-field>
+                                                label="Valor maximo" type="number"></v-text-field>
                                         </v-col>
                                     </v-row>
                                 </v-col>
@@ -82,7 +84,8 @@
                                     <v-row align="center" class="py-0 my-0">
                                         <v-col cols="3" class="py-0 my-0">
                                             <v-checkbox v-model="editedItem.tiene_val_ref_det"
-                                                label="Valor referencial detallado" class="shrink mr-2 mt-0"></v-checkbox>
+                                                label="Valor referencial detallado"
+                                                class="shrink mr-2 mt-0"></v-checkbox>
                                         </v-col>
                                         <v-col cols="2" class="py-0 my-0">
                                             <v-select v-model="tipRefSelected" :disabled="!editedItem.tiene_val_ref_det"
@@ -96,11 +99,11 @@
                                         </v-col>
                                         <v-col cols="2" class="py-0 my-0">
                                             <v-text-field width="40px" :disabled="disabledMinDet" v-model="minValRefDet"
-                                                label="Valor minimo"></v-text-field>
+                                                label="Valor minimo" type="number"></v-text-field>
                                         </v-col>
                                         <v-col cols="2" class="py-0 my-0">
                                             <v-text-field width="40px" :disabled="disabledMaxDet" v-model="maxValRefDet"
-                                                label="Valor maximo"></v-text-field>
+                                                label="Valor maximo" type="number"></v-text-field>
                                         </v-col>
                                         <v-col cols="1" class="py-0 my-0">
                                             <v-btn color="success" fab x-small @click="addRefVal"
@@ -112,8 +115,10 @@
                                     <table v-if="editedItem.val_ref_det">
                                         <tr v-for="(item, i) in editedItem.val_ref_det" :key="i">
                                             <td>
-                                                <v-btn color="error" class="mr-4" fab x-small
-                                                    @click="remRefVal(item.id)">-</v-btn>
+                                                <v-btn color="error" class="mr-4" icon @click="remRefVal(item.id)"
+                                                    title="ELIMINAR">
+                                                    <v-icon>mdi-delete-outline</v-icon>
+                                                </v-btn>
                                             </td>
                                             <td>{{ formatRef(item) }}</td>
                                         </tr>
@@ -225,83 +230,49 @@ export default {
             },
         },
         disabledMin() {
-            if (
-                this.editedItem.TieneValorReferencial &&
+            if (this.editedItem.TieneValorReferencial &&
                 this.editedItem.TipoValorReferencial != "menorQue"
-            ) {
-                return false;
-            } else {
-                this.editedItem.MinimoValorReferencial = null;
-                return true;
-            }
+            ) return false;
+            this.editedItem.MinimoValorReferencial = null;
+            return true;
         },
         disabledMinDet() {
             if (
                 this.editedItem.tiene_val_ref_det &&
                 this.tipValRefDet != "menorQue"
-            ) {
-                return false;
-            } else {
-                this.minValRefDet = null;
-                return true;
-            }
+            ) return false;
+            this.minValRefDet = null;
+            return true;
         },
         disabledMax() {
-            if (
-                this.editedItem.TieneValorReferencial &&
+            if (this.editedItem.TieneValorReferencial &&
                 this.editedItem.TipoValorReferencial != "mayorQue"
-            ) {
-                return false;
-            } else {
-                this.editedItem.MaximoValorReferencial = null;
-                return true;
-            }
+            ) return false;
+            this.editedItem.MaximoValorReferencial = null;
+            return true;
         },
         disabledMaxDet() {
-            if (
-                this.editedItem.tiene_val_ref_det &&
-                this.tipValRefDet != "mayorQue"
-            ) {
-                return false;
-            } else {
-                this.maxValRefDet = null;
-                return true;
-            }
+            if (this.editedItem.tiene_val_ref_det &&
+                this.tipValRefDet != "mayorQue") return false;
+            this.maxValRefDet = null;
+            return true;
         },
         checkAddRef() {
-            if (this.editedItem.tiene_val_ref_det) {
-                if (this.tipRefSelected) {
-                    switch (this.tipValRefDet) {
-                        case "rango":
-                            if (this.minValRefDet < this.maxValRefDet) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                            break;
-                        case "menorQue":
-                            if (this.maxValRefDet > 0) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                            break;
-                        case "mayorQue":
-                            if (this.minValRefDet) {
-                                return true;
-                            } else {
-                                return false;
-                            }
-                            break;
-                        default:
-                            return false;
-                            break;
-                    }
-                } else {
+            if (!this.editedItem.tiene_val_ref_det || !this.tipRefSelected) return false;
+            const min = parseFloat(this.minValRefDet);
+            const max = parseFloat(this.maxValRefDet);
+            switch (this.tipValRefDet) {
+                case "rango":
+                    if (min < max) return true;
+                    else return false;
+                case "menorQue":
+                    if (max > 0) return true
+                    else return false;
+                case "mayorQue":
+                    if (min) return true;
+                    else return false;
+                default:
                     return false;
-                }
-            } else {
-                return false;
             }
         },
         showReferencial() {

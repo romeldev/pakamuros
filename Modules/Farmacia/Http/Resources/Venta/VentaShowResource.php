@@ -50,6 +50,8 @@ class VentaShowResource extends JsonResource
             'FarmaciaOrigen'        => $this->Movimiento->Origen->descripcion,
             'Detalles'              => VentaDetalleResource::collection($this->MovDetalles),
             'EsPreventa'            => false,
+            'IdDiagnostico'         => $this->idDiagnostico,
+            'Diagnostico'           => optional($this->Diagnostico)->Descripcion,
         ];
     }
 

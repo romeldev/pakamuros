@@ -77,6 +77,21 @@ class SOPSolicitud extends Model
     //     return sprintf("%02d:%02d", $hours, $minutes);
     // }
 
+    public function getTipoCirugiaAttribute()
+    {
+        if($this->es_emergencia===true){
+            return 'EMER';
+        }
+
+        if($this->es_emergencia===false){
+            return 'ELECT';
+        }
+
+        if($this->es_emergencia===null){
+            return 'DIAP';
+        }
+    }
+
     public function programacion()
     {
         return $this->hasOne(Programacion::class, 'IdSolicitudSop', 'id')->withDefault();

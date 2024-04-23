@@ -1,33 +1,15 @@
 <template>
-  <v-app>
-    <v-content>
-      <v-container fill-height fluid>
-        <v-row align="center" justify="center">
-          <v-col cols="12">
-            <v-card class="elevation-12">
-              <v-row>
-                <v-col cols="12">
-                  <v-card-text class="mt-10">
-                    <h1 class="text-center display-2 orange--text text--accent-4">
-                      <strong>Error 401 ...</strong>
-                    </h1>
-                    <v-img src="/img/401_2.svg" aspect-ratio="2" contain></v-img>
-                    <h3 class="text-center orange--text mb-10">Acceso no autorizado!!!</h3>
-                    <a class="text-center orange--text mb-10" href="/">Menú principal</a>
-                  </v-card-text>
-                </v-col>
-              </v-row>
-            </v-card>
-          </v-col>
-        </v-row>
-      </v-container>
-    </v-content>
-  </v-app>
+    <v-card elevation="0">
+        <v-card-text>
+            <v-img src="/img/401_2.svg" contain class="custom-img"></v-img>
+            <h3 class="text-center orange--text">Acceso no autorizado!!!</h3>
+            <a class="text-center orange--text" href="/">Menú principal</a>
+        </v-card-text>
+    </v-card>
 </template>
-<script>
-export default {
-  created() {
-    //this.$vuetify.theme.dark = this.$store.getters.darkStile;
-  },
-};
-</script>
+<style scoped>
+.custom-img {
+    height: calc(100vh - 170px);
+    margin: 0 auto;
+}
+</style>
