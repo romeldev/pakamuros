@@ -1,6 +1,6 @@
 <template>
-    <CDataForm dialogWidth="110rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
-        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit" fullscreen>
+    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
         <template #title.prepend>
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
@@ -12,18 +12,18 @@
         </template>
 
         <template v-slot:body>
-            <!-- <v-tabs centered v-model="tab">
+            <v-tabs centered v-model="tab">
                 <v-tab href="#tab-1">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    I.-INFORMACIÓN DEL PACIENTE
+                    I.-PACIENTE
                 </v-tab>
                 <v-tab href="#tab-2">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    II.-DATOS DE CAPTACIÓN
+                    II.-CAPTACIÓN
                 </v-tab>
                 <v-tab href="#tab-3">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    III.-DATOS DE LABORATORIO
+                    III.-LABORATORIO
                 </v-tab>
                 <v-tab href="#tab-4">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
@@ -37,21 +37,10 @@
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     VI.-TRATAMIENTO
                 </v-tab>
-            </v-tabs> -->
-            <!-- <v-tabs-items v-model="tab">
+            </v-tabs>
+            <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-1">
-                    <v-row dense>
-                        <v-col cols="12">
-                            <FiliacionIngreso :atencion="form.atencion"
-                                :diagnosticos="form.atencion.Diagnosticos || []" />
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <FiliacionPaciente :data="form.atencion.Paciente || {}" />
-                        </v-col>
-                        <v-col cols="12" sm="6">
-                            <Captacion :data="form.Captacion" />
-                        </v-col>
-                    </v-row>
+                    <FiliacionPaciente :data="form.Paciente" />
                 </v-tab-item>
                 <v-tab-item value="tab-2">
                     <Captacion :data="form.Captacion" />
@@ -62,8 +51,8 @@
                 <v-tab-item value="tab-4">
                     <Comorbilidad :data="form.Comorbilidad" />
                 </v-tab-item>
-            </v-tabs-items> -->
-            <v-row dense>
+            </v-tabs-items>
+            <!-- <v-row dense>
                 <v-col cols="12">
                     <FiliacionPaciente :data="form.Paciente" />
                 </v-col>
@@ -76,7 +65,7 @@
                 <v-col cols="12" sm="6">
                     <Comorbilidad :data="form.Comorbilidad" />
                 </v-col>
-            </v-row>
+            </v-row> -->
         </template>
     </CDataForm>
 </template>
@@ -139,6 +128,8 @@ export default {
                 PerimetroCintura: null,
                 PASistolica: null,
                 PADiastolica: null,
+                NroConsultas: null,
+                NroHospi: null,
             },
             Laboratorio: {
                 Glicemia: null,
@@ -155,8 +146,31 @@ export default {
                 IdEstatus: null,
             },
             Comorbilidad: {
-                IdComorbilidades: [],
+                HipertensionArt: null,
+                Obesidad: null,
+                Displidemia: null,
+                Anemia: null,
+                HigadoGraso: null,
+                EnfTiroidea: null,
                 OtraComorbilidad: null,
+                Tuberculosis: null,
+                Tabaquismo: null,
+                Cancer: null,
+                OtroCancer: null,
+                Otros: false,
+                OtraComorbilidad: null,
+            },
+            Complicacion:{
+                Evaluado: false,
+                NoProliferativa: null,
+                Proliferativa: null,
+                SinAmputacion: null,
+                ConAmputacion: null,
+                EnfIsquemica: null,
+                EnfCerebroVascular: null,
+                EnfArterial: null,
+                Hipoglicemia: null,
+                Nefropatia: null,
             }
         }),
     }),

@@ -8,7 +8,7 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="12">
-                    <v-select label="Comorbilidades" hide-details="auto" v-model="data.IdComorbilidades"
+                    <v-select label="Comorbilidades" hide-details="auto" v-model="data.IdComorbilidades" multiple
                         :error-messages="errors.get('IdComorbilidades')" readonly dense outlined />
                 </v-col>
                 <v-col cols="12">

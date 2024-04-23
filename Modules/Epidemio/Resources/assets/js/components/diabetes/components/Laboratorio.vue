@@ -66,6 +66,10 @@
                         </v-col>
                     </v-row>
                 </v-col>
+                <v-col cols="12">
+                    <v-text-field label="Estado del caso al momento de la consulta" hide-details="auto" v-model="data.IdEstatus"
+                        :error-messages="errors.get('IdEstatus')" readonly dense outlined />
+                </v-col>
             </v-row>
 
         </v-card-text>

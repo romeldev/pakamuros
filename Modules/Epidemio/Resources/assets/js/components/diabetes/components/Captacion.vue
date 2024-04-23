@@ -43,21 +43,31 @@
                     <v-text-field label="Perímetro de cintura(cm.)" hide-details="auto" v-model="data.PerimetroCintura"
                         :error-messages="errors.get('PerimetroCintura')" :readonly="readonly" dense outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="4">
                     <v-text-field label="PA sistólica" hide-details="auto" v-model="data.PASistolica"
                         :error-messages="errors.get('PASistolica')" :readonly="readonly" dense outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="4">
                     <v-text-field label="PA diastólica" hide-details="auto" v-model="data.PADiastolica"
                         :error-messages="errors.get('PADiastolica')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
+                    <v-text-field label="N°Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
+                        v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" :readonly="readonly"
+                        dense outlined />
+                </v-col>
+                <v-col cols="6">
+                    <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
+                        v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" :readonly="readonly"
+                        dense outlined />
+                </v-col>
+                <v-col cols="4">
                     <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
                         label="Tiene seguro?" dense :color="data.TieneSeguro ? 'success' : 'error'"
                         class="custom-checkbox" hide-details>
                     </v-checkbox>
                 </v-col>
-                <v-col cols="6" v-if="data.TieneSeguro">
+                <v-col cols="4" v-if="data.TieneSeguro">
                     <v-text-field label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
                         :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined>
                     </v-text-field>
