@@ -49,4 +49,10 @@ export default [
         component: require('./views/establecimientos.vue').default,
         props: { clave: "Establecimientos" },
     },
+    {
+        path: "/spa/common/departamentos",
+        name: "common.departamentos",
+        component: require('./views/departamentos.vue').default,
+        props: { clave: "Departamentos" },
+    },
 ];
