@@ -46,17 +46,6 @@
                     <th>DX</th>
                 </tr>
             </thead>
-<<<<<<< HEAD
-            <tbody style="font-size: 15px">
-                @foreach ($receta->Detalles as $detalle)
-                    <tr>
-                        <td class="text-center">{{ $detalle->Item->Codigo }}</td>
-                        <td class="text-center">{{ $detalle->Item->Nombre }}</td>
-                        <td class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>
-                        <td class="text-right">{{$diagnostico->Codigo}}</td>
-                    </tr>
-                @endforeach
-=======
             <tbody>
                 @foreach ($receta->Detalles as $detalle)                                       
                     <tr>                   
@@ -69,7 +58,6 @@
                         <td style="font-size: 14px">{{$detalle->Diagnostico->Codigo}}</td>
                     </tr>            
                     @endforeach
->>>>>>> 166601c04e836796aed317076fc8fb0173014678
             </tbody>
         </table>
     </div>

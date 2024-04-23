@@ -168,7 +168,7 @@ export default {
       loadedMeta: false,
       habilitaSelectores: false,     
       action: null,
-      type: 'month',
+      type: 'week',
       types:[
         {text:'Mensual', value:'month'}, 
         {text:'Semanal', value:'week'}, 

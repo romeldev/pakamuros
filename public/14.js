@@ -9,7 +9,28 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({});
+/* harmony import */ var _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCE/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    AdmisionForm: _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  data: function data() {
+    return {};
+  },
+  methods: {},
+  mounted: function mounted() {
+    var _this = this;
+    this.$nextTick(function () {
+      _this.$refs.AdmisionForm.open({
+        action: 'edit',
+        item: {
+          IdAtencion: '631557'
+        }
+      });
+    });
+  }
+});
 
 /***/ }),
 
@@ -27,13 +48,17 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _vm._m(0);
+  return _c("div", [_c("v-btn", {
+    on: {
+      click: function click($event) {
+        return _vm.$refs.Firma.open();
+      }
+    }
+  }, [_vm._v("FIRMAR")]), _vm._v(" "), _c("Firma", {
+    ref: "Firma"
+  })], 1);
 };
-var staticRenderFns = [function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("div", [_c("h1", [_vm._v("Destinos de atención")])]);
-}];
+var staticRenderFns = [];
 render._withStripped = true;
 
 
