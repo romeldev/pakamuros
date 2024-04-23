@@ -92,6 +92,7 @@ class NotaIngresoStoreRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            $this->validateDocumentoNumero($validator);
             $this->validateWithConcept($validator);
         });
     }
@@ -211,16 +212,16 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateNroDocumento($validator)
     {
-        $nroDocumento = (int)$this->DocumentoNumero;
-        $mov = MovIngreso::query()
-            // ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
-            // ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
-            ->whereNroDocumento($nroDocumento)
-            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-            ->where('idTipoConcepto', $this->IdTipoConcepto)
-            ->first();
-        if ($mov) {
-            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        $nroDocumento = $this->DocumentoNumero;
+        if (trim($nroDocumento) != '') {
+            $mov = MovIngreso::query()
+                ->whereNroDocumento($nroDocumento)
+                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+                ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->first();
+            if ($mov) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+            }
         }
     }
 
