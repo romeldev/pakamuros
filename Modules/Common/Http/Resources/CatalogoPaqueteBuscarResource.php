@@ -68,7 +68,7 @@ class CatalogoPaqueteBuscarResource extends JsonResource
         if($this->IdPuntoCarga == PuntoCarga::FARMACIA) {
             return $this->DetallesBienesInsumos;
         }else {
-            return $this->detallesServicios;
+            return $this->DetallesServicios;
         }
     }
 }
