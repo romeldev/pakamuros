@@ -57,6 +57,7 @@ class CatalogoController extends Controller
             ->paginate($request->itemsPerPage?? 10);
 
             return CatalogoPaqueteBuscarResource::collection($data);
+            
         }else {
 
             $data = CatalogoPaquete::where('IdPuntoCarga', $request->IdPuntoCarga)
