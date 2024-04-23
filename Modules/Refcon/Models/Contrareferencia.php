@@ -7,9 +7,13 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\ConsultaExterna\Establecimiento;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Modules\Common\Models\Ups;
+use Modules\Firma\Models\Documento;
+use Modules\Firma\Traits\Documentable;
 use Modules\Refcon\Services\Reporter;
 
 class Contrareferencia extends Solicitud {
+
+    use Documentable;
 
     public $timestamps = false;
 
@@ -31,6 +35,12 @@ class Contrareferencia extends Solicitud {
             ->withDefault([
                 'Tipo' => SolicitudResponsable::TIPO_CONTRAREFERENCIA,
             ]);
+    }
+
+    public function deleteData()
+    {
+        $this->Documento()->delete();
+        $this->delete();
     }
 
     public function saveData($request)
@@ -101,7 +111,6 @@ class Contrareferencia extends Solicitud {
         $this->solicitudResponsable->save();
         // dd('responsable', $this->solicitudResponsable->toArray());
     }
-
 
     public function buildTrama()
     {
@@ -204,11 +213,16 @@ class Contrareferencia extends Solicitud {
             $this->FechaEnvio = now();
             $this->IdEstado = EstadoSolicitud::PENDIENTE;
             $this->save();
+
+            $this->saveDocumento(
+                $this->makeDocumento('b64'),
+                ['title' => 'CREF-'.$this->NroContrareferencia]
+            );
         }
         return $res;
     }
 
-    public function generaReporte($format='inline')
+    public function makeDocumento($format='inline')
     {
         $path = "C:\\Users\\romel\\Desktop\\DisenoReportes\\HojaContrareferencia.html";
 

@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Establecimiento;
+use Modules\Firma\Models\Documento;
 use Modules\Refcon\Http\Requests\ContrareferenciaBuscarCuentaRequest;
 use Modules\Refcon\Http\Requests\ContrareferenciaRequest;
 use Modules\Refcon\Http\Resources\ContrareferenciaResource;
@@ -28,6 +29,7 @@ class ContrareferenciaController extends Controller
                 'CondicionPacienteCon',
                 'CalificacionReferencia',
                 'Estado',
+                'Documento',
             ])
             ->when($request->BuscarPor=='Numero' && $request->BuscarTexto, function($query) use ($request){
                 $query->where('Numero', $request->BuscarTexto);
@@ -56,9 +58,9 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $contrareferencia = (new Contrareferencia())->saveData($request);
-            // return new ContrareferenciaShowResource($contrareferencia);
+            // return new ContrareferenciaResource($contrareferencia);
             DB::commit();
-            return new ContrareferenciaShowResource($contrareferencia);
+            return new ContrareferenciaResource($contrareferencia);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -70,9 +72,9 @@ class ContrareferenciaController extends Controller
         DB::beginTransaction();
         try {
             $contrareferencia->saveData($request);
-            // return new ContrareferenciaShowResource($contrareferencia);
+            // return new ContrareferenciaResource($contrareferencia);
             DB::commit();
-            return new ContrareferenciaShowResource($contrareferencia);
+            return new ContrareferenciaResource($contrareferencia);
         } catch (\Exception $e) {
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
@@ -105,7 +107,11 @@ class ContrareferenciaController extends Controller
 
     public function hoja(Request $request, Contrareferencia $contrareferencia)
     {
-        return $contrareferencia->generaReporte();
+        $doc = $contrareferencia->saveDocumento(
+            $contrareferencia->makeDocumento('b64'),
+            ['title' => 'CONTRAREF-'.$contrareferencia->NroContrareferencia]
+        );
+        return $doc->content('inline');
     }
 
     public function enviar(Request $request, Contrareferencia $contrareferencia)
@@ -114,7 +120,7 @@ class ContrareferenciaController extends Controller
         try {
             $data = $contrareferencia->enviar();
             if($data['success']) {
-                $data['solicitud'] = new ContrareferenciaResource($contrareferencia);
+                $data['solicitud'] = new ContrareferenciaShowResource($contrareferencia);
             }   
             // return response()->json(['data' => $data]);
             DB::commit();

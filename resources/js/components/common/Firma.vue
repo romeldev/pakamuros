@@ -90,14 +90,53 @@ export default {
 
     methods: {
 
-        async open(IdDocumento) {
+        async open(docs) {
+            this.dialog = true
+
+            this.firma.status = 'signing'
+            this.firma.message = 'Firmando su documento...'
+
+
+            // Generar orden de firma
+            const ordenResponse = await axios.post(`/api/firma/orden`, {
+                "user_id": this.$user().IdEmpleado,
+                "docs": [ "19" ],
+                "config": {
+                    firmamasiva: false,
+                    // "modo": "VBA"
+                    // modo: "FT",
+
+                    // stampposxy: true,
+                    // firmax: 200,
+                    // firmay: 400,
+                    // firmaw: 140,
+                    // firmah: 34,
+
+                    // 'modo': 'FAAauto',
+                    // 'stampposxy': true,
+                    // 'firmax': 200,
+                    // 'firmay': -300,
+                    // 'firmaw': 140,
+                    // 'firmah': 34,
+                }
+            })
+
+            
+            const orden = ordenResponse.data
+            
+            this.url = `${this.appFirma}?data=${orden.data}`
+
+            console.log('orden', orden);
+        },
+
+        async openOld(docs) {
             this.dialog = true
 
             this.firma.status = 'signing'
             this.firma.message = 'Firmando su documento...'
 
             const orden = await this.generarOrden({
-                'IdDocumentos': [IdDocumento],
+                'IdDocumentos':  Array.isArray(docs)? docs: [docs],
                 'IdUsuario': this.$user().IdEmpleado,
             })
 

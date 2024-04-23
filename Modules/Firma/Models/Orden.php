@@ -73,7 +73,16 @@ class Orden extends ModelDOC {
 
     public function generarPaquete()
     {
-        $documentos = Documento::whereIn('IdDocumento', $this->Info['IdDocumentos'])->get();
+        // $documentos = Documento::whereIn('IdDocumento', $this->Info['IdDocumentos'])->get();
+
+        $documentos = collect($this->Info['IdDocumentos'])->map(function($IdDocumento) {
+            if(is_numeric($IdDocumento)) {
+                return Documento::find($IdDocumento);
+            }else {
+                return Documento::findByUuid($IdDocumento);
+            }
+        });
+
 
         $estab = Establecimiento::firstWhere('Codigo', param('DATOS_GENERALES.CODIGO'));
 
@@ -114,11 +123,10 @@ class Orden extends ModelDOC {
             $parametro->numerostamp = $titulo;
             $parametro->novalidarfirmante = true;
 
-
             $parametro->stampposxy = true;
-            $parametro->firmax = 30;
-            $parametro->firmay = -40;
-            $parametro->firmaw = 140;
+            $parametro->firmax = -180;
+            $parametro->firmay = -100;
+            $parametro->firmaw = 50;
             $parametro->firmah = 30;
 
             // $parametro->numerostamp = $documento->Documentable->Titulo?? 'Ninguno';

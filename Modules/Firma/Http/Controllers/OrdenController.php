@@ -9,6 +9,7 @@ use Modules\Firma\Models\Orden;
 use Illuminate\Http\Request;
 use Modules\Firma\Events\FirmaErrorEvent;
 use Modules\Firma\Events\FirmaSuccessEvent;
+use Modules\Firma\Models\Config;
 use Modules\Firma\Models\Documento;
 use Ramsey\Uuid\Uuid;
 
@@ -16,6 +17,23 @@ class OrdenController extends Controller
 {
     public function store(OrdenRequest $request)
     {
+
+        $customConfig = [
+            'rutalogos' => 'http://romel.com',
+            'logos' => [
+                'firma' => "/facebook/firma.png",
+                'sello_cargo' => "/facebook/sello_cargo.png",
+            ],
+        ];
+
+        $config = Config::masivo('123', $customConfig);
+
+        dd($config);
+    }
+
+    public function storeOld(OrdenRequest $request)
+    {
+
         $orden = Orden::generar($request->IdUsuario, $request->IdDocumentos);
 
         return response()->json($orden);
