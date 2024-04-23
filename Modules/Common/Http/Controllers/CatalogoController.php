@@ -58,6 +58,7 @@ class CatalogoController extends Controller
 
             return CatalogoPaqueteBuscarResource::collection($data);
         }else {
+
             $data = CatalogoPaquete::where('IdPuntoCarga', $request->IdPuntoCarga)
             ->when($request->search, function($query) use($request) {
                 return $query->where('Codigo', $request->search)
@@ -77,7 +78,6 @@ class CatalogoController extends Controller
 
             })
             ->with(['DetallesServicios' => function($query) use($request){
-
                 $query->whereHas('Puntos', function($query) use($request) {
                     return $query->where('idPuntoCarga', $request->IdPuntoCarga);
                 });
@@ -87,9 +87,20 @@ class CatalogoController extends Controller
                         ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
                 });
 
+                $query->with(['Puntos' => function($query) use($request) {
+                    return $query->where('idPuntoCarga', $request->IdPuntoCarga);
+                }]);
+
+                $query->with(['Precios' => function($query) use($request) {
+                    return $query->where('Activo', true)
+                        ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+                }]);
             }])
+           
             ->orderBy('Descripcion')
-            ->paginate($request->itemsPerPage?? 10);
+            ->paginate($request->itemsPerPage?? 10)
+            // ->limit(6)->get()
+            ;
 
             return CatalogoPaqueteBuscarResource::collection($data);
         }
