@@ -3,6 +3,8 @@ namespace Modules\Common\Models;
  
 use App\Models\ModelSIGH;
 
+
+
 class DepartamentoHospital extends ModelSIGH
 {
     protected $table = 'DepartamentosHospital';
@@ -22,4 +24,6 @@ class DepartamentoHospital extends ModelSIGH
             ];
         });
     }
+
+   
 }

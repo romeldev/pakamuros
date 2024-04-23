@@ -5,6 +5,7 @@ namespace Modules\Common\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\TipoServicio;
 
+
 /*El servio es un alias vinculado a la tabla especialidades */
 class Servicio  extends ModelSIGH
 {
@@ -61,7 +62,8 @@ class Servicio  extends ModelSIGH
     public function Ups(){
         return $this->belongsTo(Ups::class,'IdUps')->withDefault()->withDefault();;
     }
-
+    
+    
     public function saveData($request){                  
              
         $this->Nombre=$request->Nombre;
