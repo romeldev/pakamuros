@@ -51,6 +51,12 @@
                 <v-tab-item value="tab-4">
                     <Comorbilidad :data="form.Comorbilidad" />
                 </v-tab-item>
+                <v-tab-item value="tab-5">
+                    <Complicacion :data="form.Complicacion" />
+                </v-tab-item>
+                <v-tab-item value="tab-6">
+                    <Tratamiento :data="form.Tratamiento" />
+                </v-tab-item>
             </v-tabs-items>
             <!-- <v-row dense>
                 <v-col cols="12">
@@ -71,11 +77,13 @@
 </template>
 
 <script>
-import FiliacionIngreso from "@moduleEpi/components/diabetes/components/FiliacionIngreso.vue";
-import FiliacionPaciente from "@moduleEpi/components/diabetes/components/FiliacionPaciente.vue";
-import Captacion from "@moduleEpi/components/diabetes/components/Captacion.vue";
-import Laboratorio from "@moduleEpi/components/diabetes/components/Laboratorio.vue";
-import Comorbilidad from "@moduleEpi/components/diabetes/components/Comorbilidad.vue";
+import FiliacionIngreso from "./components/FiliacionIngreso.vue";
+import FiliacionPaciente from "./components/FiliacionPaciente.vue";
+import Captacion from "./components/Captacion.vue";
+import Laboratorio from "./components/Laboratorio.vue";
+import Comorbilidad from "./components/Comorbilidad.vue";
+import Complicacion from "./components/Complicacion.vue";
+import Tratamiento from "./components/Tratamiento.vue";
 export default {
     components: {
         FiliacionIngreso,
@@ -83,6 +91,8 @@ export default {
         Captacion,
         Laboratorio,
         Comorbilidad,
+        Complicacion,
+        Tratamiento
     },
     data: () => ({
         title: "FORMULARIO DIABETES",
@@ -102,6 +112,7 @@ export default {
                 ApellidoMaterno: null,
                 Nombres: null,
                 IdSexo: null,
+                IdPais: null,
                 FechaNacimiento: null,
                 Edad: null,
                 IdGradoInstruccion: null,
@@ -146,31 +157,56 @@ export default {
                 IdEstatus: null,
             },
             Comorbilidad: {
-                HipertensionArt: null,
-                Obesidad: null,
-                Displidemia: null,
-                Anemia: null,
-                HigadoGraso: null,
-                EnfTiroidea: null,
-                OtraComorbilidad: null,
-                Tuberculosis: null,
-                Tabaquismo: null,
-                Cancer: null,
+                HipertensionArt: 0,
+                Obesidad: 0,
+                Displidemia: 0,
+                Anemia: 0,
+                HigadoGraso: 0,
+                EnfTiroidea: 0,
+                Tuberculosis: 0,
+                Tabaquismo: 0,
+                Cancer: 0,
                 OtroCancer: null,
-                Otros: false,
+                Otros: 0,
                 OtraComorbilidad: null,
             },
             Complicacion:{
                 Evaluado: false,
+                Neuropatia: null,
                 NoProliferativa: null,
                 Proliferativa: null,
                 SinAmputacion: null,
                 ConAmputacion: null,
+                Hipoglicemia: null,
+                Nefropatia: null,
                 EnfIsquemica: null,
                 EnfCerebroVascular: null,
                 EnfArterial: null,
-                Hipoglicemia: null,
-                Nefropatia: null,
+            },
+            Tratamiento: {
+                TratamientoNoMed: false,
+                Metformina: null,
+                Sulfolinurea: null,
+                InhibidoresDPP4: null,
+                InsulinaHuman: null,
+                InsulinaAnalogas: null,
+                Glitazonas: null,
+                Glifozinas: null,
+                Agonistas: null,
+                Lyspro: null,
+                Glusilina: null,
+                Aspart: null,
+                Deglude: null,
+                Glargina100: null,
+                Glargina300: null,
+                OtroTratamiento: null,
+                TiempAnios: null,
+                TiempoMeses: null,
+                Educacion: false,
+                IdCumplimiento: null,
+                Medico: null,
+                cmp: null,
+
             }
         }),
     }),

@@ -7,16 +7,59 @@
         </v-card-subtitle>
         <v-card-text>
             <v-row dense>
-                <v-col cols="12">
-                    <v-select label="Comorbilidades" hide-details="auto" v-model="data.IdComorbilidades" multiple
-                        :error-messages="errors.get('IdComorbilidades')" readonly dense outlined />
+                <v-col cols="12" sm="6">
+                    <v-row dense>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Hipertensión Arterial" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.HipertensionArt" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Obesidad" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.Obesidad" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Displidemia" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.Displidemia" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Anemia" hide-details="auto" class="custom-checkbox" :false-value="0"
+                                :true-value="1" v-model="data.Anemia" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Higado Graso" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.HigadoGraso" />
+                        </v-col>
+                    </v-row>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-row dense>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Enf. Tiroidea" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.EnfTiroidea" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Tuberculosis" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.Tuberculosis" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Fuma Actualmente" hide-details="auto" class="custom-checkbox"
+                                :false-value="0" :true-value="1" v-model="data.Tabaquismo" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-checkbox dense label="Cáncer" hide-details="auto" class="custom-checkbox" :false-value="0"
+                                :true-value="1" v-model="data.Cancer" />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-text-field label="Tipo Cáncer" hide-details="auto" v-model="data.OtroCancer"
+                                :error-messages="errors.get('OtroCancer')" dense outlined />
+                        </v-col>
+                    </v-row>
                 </v-col>
                 <v-col cols="12">
-                    <v-text-field label="Glicemia post prandial" hide-details="auto" v-model="data.GlicemiaPostPrandial"
-                        :error-messages="errors.get('GlicemiaPostPrandial')" readonly dense outlined />
+                    <v-text-field label="Otra" hide-details="auto" v-model="data.OtraComorbilidad"
+                        :error-messages="errors.get('OtraComorbilidad')" dense outlined />
                 </v-col>
             </v-row>
-
         </v-card-text>
     </v-card>
 </template>
