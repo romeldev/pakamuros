@@ -50,7 +50,9 @@ class CommonController extends Controller
         $data['servicioOptions'] = Servicio::displaySelect();
         $data['upsDepartamentoHospitalOptions'] = UpsDepartamentoHospital::displaySelect();
         $data['departamentoOptions'] = DepartamentoHospital::displaySelect();
-        $data['periodoOptions'] = PeriodoProgramacion::displaySelect();        
+        $data['periodoOptions'] = PeriodoProgramacion::displaySelect();     
+        $data['medicoOptions'] = Medico::displaySelect();     
+
         return response()->json($data);
     }
     

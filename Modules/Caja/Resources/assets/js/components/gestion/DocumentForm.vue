@@ -1,5 +1,6 @@
 <template>
-    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown" :max-width="width">
+    <v-dialog v-model="showModal" :persistent="persistent" :fullscreen="$vuetify.breakpoint.smAndDown"
+        :max-width="width">
         <v-card>
             <v-card-title class="text-h5">
                 SERVICIOS
@@ -15,7 +16,8 @@
                     </AtencionField>
                 </div>
                 <div v-show="true" class="ml-2">
-                    <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion" show-open-btn />
+                    <ConsultaFiliacionSis ref="ConsultaFiliacion" @click:accept="handleConsultaFiliacion"
+                        show-open-btn />
                 </div>
                 <v-spacer></v-spacer>
                 <v-btn elevation="0" x-small fab absolute right @click="close" color="error" title="Cerrar"
@@ -28,8 +30,9 @@
                     <v-col cols="12" md="6">
                         <v-row>
                             <v-col cols="12" sm="8">
-                                <v-select v-model="params.tipoOpeId" :items="meta['tipos_operacion']" label="Tipo Operación"
-                                    dense hide-details :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
+                                <v-select v-model="params.tipoOpeId" :items="meta['tipos_operacion']"
+                                    label="Tipo Operación" dense hide-details
+                                    :append-outer-icon="params.tipoOpeId == 2 ? 'mdi-magnify' : null"
                                     @click:append-outer="searchOrdenesPend" @change="changeTipoOpe()"></v-select>
                             </v-col>
                             <v-col cols="12" sm="4">
@@ -41,12 +44,14 @@
                         <v-row>
                             <v-col cols="12" md="4">
                                 <v-text-field v-model="params.orden" :disabled="disables.orden"
-                                    @keypress.enter="searchOrdenByIdOrdenPago" label="N°Orden (Cita, Admisión, Farmacia)"
-                                    dense hide-details clearable></v-text-field>
+                                    @keypress.enter="searchOrdenByIdOrdenPago"
+                                    label="N°Orden (Cita, Admisión, Farmacia)" dense hide-details
+                                    clearable></v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroSerie"
-                                    :disabled="disables.serie" label="N°Serie" dense hide-details clearable></v-text-field>
+                                    :disabled="disables.serie" label="N°Serie" dense hide-details
+                                    clearable></v-text-field>
                             </v-col>
                             <v-col cols="12" md="4" v-show="false">
                                 <v-text-field @keyup.enter="searchService" v-model="form.NroComprobante"
@@ -86,8 +91,8 @@
                                     background-color="blue lighten-5" :loading="loadingPerson">
                                     <template #label>
                                         <span>Apellidos y Nombres</span>
-                                        <v-btn class="font-weight-bold font-custom control-label" color="error" small text
-                                            tabindex="-1" readonly>
+                                        <v-btn class="font-weight-bold font-custom control-label" color="error" small
+                                            text tabindex="-1" readonly>
                                             <strong>(PACIENTE)</strong>
                                         </v-btn>
                                     </template>
@@ -114,7 +119,7 @@
                                             @click="receptorEsPaciente = !receptorEsPaciente">
                                             <v-icon>
                                                 {{ receptorEsPaciente ? 'mdi-checkbox-marked-outline' :
-                                                    'mdi-checkbox-blank-outline' }}
+        'mdi-checkbox-blank-outline' }}
                                             </v-icon>
                                             <strong> PACIENTE REALIZA PAGO
                                             </strong>
@@ -122,8 +127,9 @@
                                     </legend><v-row>
 
                                         <v-col cols="2" md="3">
-                                            <v-select v-model="form.fact_doc_id_receptor" :items="meta['tipos_documento']"
-                                                label="Documento" dense hide-details="auto"
+                                            <v-select v-model="form.fact_doc_id_receptor"
+                                                :items="meta['tipos_documento']" label="Documento" dense
+                                                hide-details="auto"
                                                 :error-messages="form.errors.get('fact_doc_id_receptor')"></v-select>
                                         </v-col>
                                         <v-col cols="4" md="3">
@@ -132,7 +138,8 @@
                                                 hide-details="auto" :loading="loadingPerson" :type="docReglas.type"
                                                 :rules="docReglas.rules" clearable
                                                 @keydown.enter="searchPerson($event, false)"
-                                                background-color="blue lighten-5" @click:clear="clearEmisor"></v-text-field>
+                                                background-color="blue lighten-5"
+                                                @click:clear="clearEmisor"></v-text-field>
                                         </v-col>
                                         <v-col cols="6">
                                             <v-text-field v-model="form.razon_social_receptor"
@@ -177,33 +184,37 @@
                                     ref="servicioRef" label="Servicios" hide-details="auto" dense></v-autocomplete>
                             </v-col>
                             <v-col cols="2">
-                                <v-text-field append-outer-icon="mdi-plus-circle-outline" @click:append-outer="addService"
-                                    @keydown.enter="addService" :disabled="disables.items" v-model="cantidadDefault"
-                                    hide-details="auto" type="number" dense label="Cant."></v-text-field>
+                                <v-text-field append-outer-icon="mdi-plus-circle-outline"
+                                    @click:append-outer="addService" @keydown.enter="addService"
+                                    :disabled="disables.items" v-model="cantidadDefault" hide-details="auto"
+                                    type="number" dense label="Cant."></v-text-field>
                             </v-col>
                             <v-col cols="12">
                                 <CSlimDataTable :items="form.detalles" :respHeaders="detallesHeader" :perPage="10">
+                                    <template #Nombre="{ item, index }">
+                                        <span>{{ item.Nombre }}</span>
+                                        <ErrorsMsg
+                                            :errors="form.errors.get('detalles.' + index + '.Total') || form.errors.get('detalles.' + index + '.Codigo') || form.errors.get('detalles.' + index + '.PrecioUnitario')" />
+                                    </template>
                                     <template slot="Cantidad" slot-scope="{ item }">
                                         <v-text-field @keyup="changeCantidad(item)" @keydown.tab="newService()"
-                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto" dense>
-                                        </v-text-field>
-                                    </template>
-                                    <template slot="Total" slot-scope="{ item, index }">
-                                        <v-text-field class="rm-inputline" readonly v-model="item.Total" hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.Total')" dense>
-                                        </v-text-field>
-                                    </template>
-                                    <template slot="Codigo" slot-scope="{ item, index }">
-                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo"
-                                            hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.Codigo')" dense>
-                                        </v-text-field>
-                                    </template>
-                                    <template slot="PrecioUnitario" slot-scope="{ item, index }">
-                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario"
-                                            hide-details="auto"
-                                            :error-messages="form.errors.get('detalles.' + index + '.PrecioUnitario')"
+                                            :readonly="disables.items" v-model="item.Cantidad" hide-details="auto"
                                             dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="Total" slot-scope="{ item }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Total"
+                                            hide-details="auto" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="Codigo" slot-scope="{ item }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.Codigo"
+                                            hide-details="auto" dense>
+                                        </v-text-field>
+                                    </template>
+                                    <template slot="PrecioUnitario" slot-scope="{ item }">
+                                        <v-text-field class="rm-inputline" readonly v-model="item.PrecioUnitario"
+                                            hide-details="auto" dense>
                                         </v-text-field>
                                     </template>
                                     <template slot="actions" slot-scope="{ item }">
@@ -220,7 +231,8 @@
                     <v-col cols="4" md="3">
                         <v-autocomplete class="rm-inputline" :items="serv_social"
                             :error-messages="form.errors.get('IdUsuarioExonera')" v-model="form.IdUsuarioExonera"
-                            label="Serv.Social" min="0" :disabled="disables.ServSocial" hide-details="auto" dense clearable>
+                            label="Serv.Social" min="0" :disabled="disables.ServSocial" hide-details="auto" dense
+                            clearable>
                         </v-autocomplete>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -886,6 +898,10 @@ export default {
         },
         removeService(item, index) {
             this.form.detalles.splice(index, 1);
+            //remove errors
+            this.form.errors.clear(`detalles.${index}.Total`);
+            this.form.errors.clear(`detalles.${index}.Codigo`);
+            this.form.errors.clear(`detalles.${index}.PrecioUnitario`);
         },
         changeCantidad(item) {
             //let index = this.form.detalles.indexOf(item);

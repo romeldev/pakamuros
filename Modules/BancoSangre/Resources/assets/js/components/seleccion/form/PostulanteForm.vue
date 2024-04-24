@@ -43,7 +43,7 @@
                         </v-col>
                         <v-col cols="6" md="3">
                             <v-text-field dense outlined :loading="form.busy" v-model="form.FechaNacimiento" type="date"
-                                label="Fecha Nacimiento" clearable hide-details="auto"
+                                label="Fecha Nacimiento" clearable hide-details="auto" @change="calcEdadAnios()"
                                 :error-messages="form.errors.get('FechaNacimiento')">
                             </v-text-field>
                         </v-col>
@@ -426,6 +426,11 @@ export default {
             // window.open(routeData.href, '_blank');
             let url = "/bancosangre/donacion/seleccion/print/"+id;
             this.$refs.pdfDialog.openForm(url);
+        },
+        calcEdadAnios(){
+            if (!this.form.FechaNacimiento) return;
+            let edad = this.$moment().diff(this.form.FechaNacimiento, 'years');
+            this.form.Edad = edad;
         }
     }
 }
