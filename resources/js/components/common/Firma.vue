@@ -90,96 +90,38 @@ export default {
 
     methods: {
 
-        async open(docs) {
+        async open(config) {
             this.dialog = true
 
             this.firma.status = 'signing'
             this.firma.message = 'Firmando su documento...'
 
 
-            // Generar orden de firma
-            const ordenResponse = await axios.post(`/api/firma/orden`, {
-                "user_id": this.$user().IdEmpleado,
-                "docs": [ "19" ],
-                "config": {
-                    firmamasiva: false,
-                    // "modo": "VBA"
-                    // modo: "FT",
+            // Generar orden de firma simple
+            const ordenResponse = await axios.post(`/api/firma/orden`, config)
 
-                    // stampposxy: true,
-                    // firmax: 200,
-                    // firmay: 400,
-                    // firmaw: 140,
-                    // firmah: 34,
+            // Generar orden de firma multiple
+            // const ordenResponse = await axios.post(`/api/firma/orden`, {
+            //     "user_id": this.$user().IdEmpleado,
+            //     "docs": [ "1", "19" ],
+            //     "config": {
+            //         modo: "FTauto",
+            //         firmamasiva: true,
+            //         stampposxy: true,
+            //         firmax: 200,
+            //         firmay: 400,
+            //         firmaw: 140,
+            //         firmah: 34,
+            //     }
+            // })
 
-                    // 'modo': 'FAAauto',
-                    // 'stampposxy': true,
-                    // 'firmax': 200,
-                    // 'firmay': -300,
-                    // 'firmaw': 140,
-                    // 'firmah': 34,
-                }
-            })
-
-            
             const orden = ordenResponse.data
             
             this.url = `${this.appFirma}?data=${orden.data}`
 
+            this.startSocket()
+
             console.log('orden', orden);
-        },
-
-        async openOld(docs) {
-            this.dialog = true
-
-            this.firma.status = 'signing'
-            this.firma.message = 'Firmando su documento...'
-
-            const orden = await this.generarOrden({
-                'IdDocumentos':  Array.isArray(docs)? docs: [docs],
-                'IdUsuario': this.$user().IdEmpleado,
-            })
-
-            if(orden) {
-                const config = await this.getConfig(orden.Uuid)
-                if(config) {
-                    const url = `${this.appFirma}?data=${config.data}`
-                    this.url = url
-                    this.startSocket()
-                }else {
-                    this.firma.status = 'error'
-                    this.firma.message = 'Ocurrió un error al obtener la configuracion para firmar'
-                }
-            }else {
-                this.firma.status = 'error'
-                this.firma.message = 'Ocurrió un error al generar la orden de firma'
-            }
-        },
-
-        async generarOrden(config=[]) {
-            try {
-                this.loadingOrden = true
-                const {data} = await axios.post(`/api/firma/ordenes`, config)
-                return data
-            } catch (error) {
-                console.error(error.message)
-                return null
-            } finally {
-                this.loadingOrden = false;
-            }
-        },
-
-        async getConfig(id) {
-            try {
-                this.loadingConfig = true
-                const {data} = await axios.get(`/api/firma/ordenes/${id}/config`)
-                return data;
-            } catch (error) {
-                console.error(error.message)
-                return null;
-            } finally {
-                this.loadingConfig = false;
-            }
         },
 
         close() {
@@ -191,14 +133,16 @@ export default {
         startSocket() {
             Echo.private(`private-channel.${this.userId}`)
             .listen('.firma-error', (e) => {
-                // console.log('firma error', e)
+                // console.error('firma error', e)
                 this.firma.status = 'error'
                 this.firma.message = 'Documento no firmado'
+                this.$emit('error', e)
             })
             .listen('.firma-success', (e) => {
-                // console.log('firma success', e)
+                // console.warn('firma success', e)
                 this.firma.status = 'success'
                 this.firma.message = 'Documento firmado'
+                this.$emit('success', e)
             });
         },
 

@@ -102,7 +102,7 @@
             <v-card-actions>
                 <v-btn class="warning"
                     v-if="form.IdDocumento && form.TieneFirmas==false && action=='edit'"
-                    @click="signDoc(form.IdDocumento)"
+                    @click="openFirma(form.IdDocumento)"
                 >
                     <v-icon left>mdi-pencil</v-icon>
                     Firmar
@@ -149,7 +149,7 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
-        <Firma ref="Firma" />
+        <Firma ref="Firma" @success="handleSuccessFirma" />
 
     </v-dialog>
 </template>
@@ -164,7 +164,6 @@ import NotasObs from './NotasObs.vue'
 
 import { mapState } from 'vuex'
 import Recomendaciones from './Recomendaciones.vue'
-import { ref } from 'vue'
 export default {
     components: {
         Paciente,
@@ -189,7 +188,8 @@ export default {
             IdCuenta: null,
 
             formSearch: new Form({
-                NumeroCuenta: '696570',
+                // NumeroCuenta: '696570',
+                NumeroCuenta: null,
             }),
 
             form: new Form({
@@ -272,6 +272,7 @@ export default {
                 Estado: null,
                 Enviado: null,
                 IdDocumento: null,
+                UuidDocumento: null,
                 TieneFirmas: false,
             }),
 
@@ -325,8 +326,25 @@ export default {
 
     methods: {
 
-        signDoc(IdDocumento) {
-            this.$refs.Firma.open(IdDocumento)
+        handleSuccessFirma(e) {
+            this.form.TieneFirmas = true
+        },
+
+        openFirma() {
+            const config = {
+                "user_id": this.$user().IdEmpleado,
+                "docs": [ this.form.IdDocumento ],
+                "config": {
+                    firmamasiva: false,
+                    'modo': 'FAAauto',
+                    'stampposxy': true,
+                    'firmax': -140,
+                    'firmay': -115,
+                    'firmaw': 140,
+                    'firmah': 34,
+                }
+            }
+            this.$refs.Firma.open(config)
         },
 
 
@@ -419,14 +437,19 @@ export default {
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/cuenta?NroCuenta=${this.formSearch.NumeroCuenta}`)
                 this.fillForm(data.data)
                 this.buscarReferencia(this.form.IdCuenta)
-                
                 // let item = data.data
                 // item.FechaRegistro = item.FechaRegistro? this.$moment(item.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
                 // this.form.fill(item)
                 // this.buscarReferencia(item.IdCuenta)
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                if(error.response?.status === 422) {
+                    const errors = error.response.data.errors.NroCuenta
+                    const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                    this.$toast('error', `<ul>${lis}</ul>`)
+                }else {
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                }
             } finally {
                 this.searching = false
             }

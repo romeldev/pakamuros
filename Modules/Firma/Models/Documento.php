@@ -47,21 +47,24 @@ class Documento extends ModelDOC {
     }
 
     // Tipo: inline, download, 
-    public function content($tipo)
+    public function content($tipo=null)
     {
         $title = 'documento-'.$this->IdDocumento.'.pdf';
 
+        $file = $this->Firmado?? $this->Original;
+
+        $contents = base64_decode($file);
+
         if($tipo==='inline') {
-            $contents =  base64_decode($this->Original);
             return response($contents)->header('Content-Type', 'application/pdf')
                 ->header('Content-Disposition', 'inline; filename="'.$title.'"')
             ;
-        }
-
-        if($tipo==='download') {
+        }else if($tipo==='download') {
             return response()->streamDownload(function() {
-                echo $this->Original;
+                echo $contents;
             }, $title);
+        }else {
+            return $contents;
         }
     }
     

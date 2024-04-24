@@ -17,6 +17,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 
+
+if (!function_exists('path')) {
+    function path(...$params)
+    {
+        return implode(DIRECTORY_SEPARATOR, $params);
+    }
+}
+
 function failedJob($job, $exception)
 {
     $data = [

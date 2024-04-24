@@ -10,7 +10,13 @@ class DocController extends Controller
 {
     public function report($id)
     {
-        $doc = Documento::findByUuid($id);
-        return $doc->content('inline');
+        // id es interger
+        if( is_numeric($id) ){
+            $doc = Documento::find($id);
+            return $doc->content('inline');
+        }else {
+            $doc = Documento::findByUuid($id);
+            return $doc->content('inline');
+        }
     }
 }

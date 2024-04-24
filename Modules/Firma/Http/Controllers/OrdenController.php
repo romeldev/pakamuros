@@ -17,7 +17,6 @@ class OrdenController extends Controller
 {
     public function store(OrdenRequest $request)
     {
-
         $customConfig = [
             'rutalogos' => 'http://romel.com',
             'logos' => [
@@ -97,7 +96,6 @@ class OrdenController extends Controller
                     $documento->Firmado = base64_encode(file_get_contents($path));
                     $documento->save();
                 }
-
             }
         }
 

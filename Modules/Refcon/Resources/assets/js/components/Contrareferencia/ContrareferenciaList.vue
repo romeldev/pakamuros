@@ -87,10 +87,6 @@
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
 
-                    <v-btn icon small color="warning" @click="onSignature(item.IdDocumento)">
-                        <v-icon small>mdi-draw</v-icon>
-                    </v-btn>
-
                     <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
                         :loading="sending.includes(item.IdSolicitud)"
                         v-if="item.Estado.IdEstado==1"
@@ -213,20 +209,6 @@ export default {
     },
 
     methods: {
-        async onSignature(IdDocumento) {
-            // generar orden para firmar
-            const params = {
-                docs: [IdDocumento],
-            }
-            const data = await axios.post('/api/firma/order-to-sign', params)
-
-
-            console.log(data);
-
-        },
-
-
-
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },

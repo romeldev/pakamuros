@@ -84,14 +84,14 @@ class ServicioRefcon
 
 		$url = $this->urlIntegra.'/'.$slug;
 
-		$url = 'https://dservicios.minsa.gob.pe/mcs-sihce-refcon/'.$slug;
+		// $url = 'https://dservicios.minsa.gob.pe/mcs-sihce-refcon/'.$slug;
 
 		try {
 			$res = $this->http('post', $url, $data);
 
 			if($res->status()==200){
-				$response = $this->fakeContrareferenciaResponse($data);
-				// $response = $res->json();
+				// $response = $this->fakeContrareferenciaResponse($data);
+				$response = $res->json();
 
 				$codigo = $response['respuesta']['codRespuesta'];
 				$message = $response['respuesta']['mensajeRespuesta'];
