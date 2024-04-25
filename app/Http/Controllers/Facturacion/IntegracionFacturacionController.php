@@ -590,7 +590,9 @@ class IntegracionFacturacionController extends Controller
         if ($empleado) {
             $key = $empleado->key_fact;
         }
-        $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+        // $key = $key ?? $configuracion["key_autorization"] ?? 'W6HC6ZMAolYDBCl8ZleEulJvTS2hicRV1xToBV0qRVYCmKBgzp';
+        $key = "1M7bbu5vjXJJtoX82v7TKMX11JtOL0HhiJKDDlxUMDS4RFOixh";
+        dd($key, $jsonToSend, $route);
 
         // *****************************************************************
         // *****************************************************************
