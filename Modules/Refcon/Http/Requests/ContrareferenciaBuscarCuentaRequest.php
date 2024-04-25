@@ -54,9 +54,9 @@ class ContrareferenciaBuscarCuentaRequest extends FormRequest
                 }
 
                 // Validar que la cuenta no tenga una contrareferencia
-                if($this->atencion->Contrareferencia->IdSolicitud) {
-                    $validator->errors()->add('NroCuenta', 'La referencia de la atención ya fue contrareferida.');
-                }
+                // if($this->atencion->Contrareferencia->IdSolicitud) {
+                //     $validator->errors()->add('NroCuenta', 'La referencia de la atención ya fue contrareferida.');
+                // }
             });
         }
     }

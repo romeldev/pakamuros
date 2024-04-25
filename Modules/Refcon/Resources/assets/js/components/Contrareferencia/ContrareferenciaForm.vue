@@ -461,6 +461,8 @@ export default {
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/referencia?NroCuenta=${NroCuenta}`)
                 const referencias = data.data
 
+                console.log('referencias', referencias)
+
                 if(referencias.length==0) {
                     this.$toast('error', 'No se encontró registros de referencias.')
                     return;

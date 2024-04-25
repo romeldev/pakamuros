@@ -1,7 +1,13 @@
 <?php
 
 namespace App\Services;
+
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Maestra\Establecimiento;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Http;
+use Modules\Refcon\Models\ConsultaRefcon;
+use Modules\Refcon\Models\EstadoSolicitud;
 
 class ServicioRefcon
 {
@@ -86,6 +92,8 @@ class ServicioRefcon
 
 		// $url = 'https://dservicios.minsa.gob.pe/mcs-sihce-refcon/'.$slug;
 
+		dd('no enviar');
+
 		try {
 			$res = $this->http('post', $url, $data);
 
@@ -136,14 +144,20 @@ class ServicioRefcon
 			$res = $this->http('post', $url, $data);
 
 			if($res->status()==200){
+
+
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
 				$message = $this->getError('consultaReferencia', $codigo);
+
+				$data = $data['referencia'];
+				$data = $this->collectionConsultas($data);
+
 				return [
 					'success' => $codigo==='0000',
 					'code' => $codigo,
 					'message' => $message,
-					'data' => $data['referencia'],
+					'data' => $data,
 				];
 			}else{
 				return [
@@ -160,6 +174,25 @@ class ServicioRefcon
 				'message' => 'Exception '.$e->getMessage()
 			];
 		}
+	}
+
+	public function collectionConsultas($data)
+	{
+		$consultas = new Collection();
+		foreach ($data as $item) {
+			$consulta = ConsultaRefcon::fillFromApi($item);
+			$consultas->push($consulta);
+		}
+
+		// $consultas->load([
+		// 	'Estado',
+		// 	'UpsOrigen',
+		// 	'UpsDestino',
+		// 	'EstabOrigen',
+		// 	'Especialidad',
+		// ]);
+
+		return $consultas;
 	}
 
 	public function consultaReferencia($CodEstabDestino, $IdTipoDocumento, $NroDocumento)

@@ -167,6 +167,8 @@ class ContrareferenciaController extends Controller
 
         $data = $items->where('codigoReferenciaFormat', $nroReferenciaFormat);
 
+        $data = $data->values()->toArray();
+
         return response()->json(['data' => $data]);
     }
 }

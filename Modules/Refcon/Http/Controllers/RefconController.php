@@ -17,6 +17,8 @@ use Modules\Refcon\Http\Resources\BuscarProcedimientoResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Models\Empleado;
 use Modules\Refcon\Http\Resources\BuscarResponsableResource;
+use Modules\Refcon\Http\Resources\ConsultaReferenciaOldResource;
+use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 
 class RefconController extends Controller
 {
@@ -116,5 +118,46 @@ class RefconController extends Controller
             ->paginate($request->itemsPerPage?? 10);
 
         return BuscarProcedimientoResource::collection($data);
+    }
+
+
+    public function consultaReferencia(Request $request)
+    {
+        $servicioRefcon = new ServicioRefcon();
+
+
+        
+        if($request->TipoConsulta==='consultaReferenciaPaciente') {
+
+            $res = $servicioRefcon->consultaReferenciaPaciente(
+                $request->CodigoEstab,
+                $request->IdTipoDocumento,
+                $request->NumeroDocumento,
+            );
+
+            if($res['success']){
+                $items = $res['data']->sortByDesc('FechaEnvio');
+                $res['data'] = ConsultaReferenciaOldResource::collection($items);
+            }
+            return response()->json($res);
+        }
+
+        if($request->TipoConsulta==='consultaReferencia') {
+
+            dd('aki');
+
+            $res = $servicioRefcon->consultaReferencia(
+                $request->CodigoEstab,
+                $request->IdTipoDocumento,
+                $request->NumeroDocumento,
+            );
+
+            if($res['success']){
+                $res['data'] = [$res['data']];
+                $data = collect($res['data'])->sortBy('fechaEnvio')->values();
+                $res['data'] = ConsultaReferenciaResource::collection($data);
+            }
+            return response()->json($res);
+        }
     }
 }
