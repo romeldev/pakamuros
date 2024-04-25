@@ -4,7 +4,7 @@ namespace Modules\Firma\Models;
 
 use App\Models\ModelDoc;
 
-class Documento extends ModelDoc {
+class Documento extends D {
 
     protected $table = 'Documentos';
 
