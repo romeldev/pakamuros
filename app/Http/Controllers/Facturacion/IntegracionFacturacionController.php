@@ -604,6 +604,7 @@ class IntegracionFacturacionController extends Controller
         $keyAutorization = $key;
 
         curl_setopt_array($curl, array(
+            CURLOPT_SSL_VERIFYPEER => false,
             CURLOPT_URL => $endpoint,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
