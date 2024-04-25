@@ -121,6 +121,18 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+        'sisjaen' => [
+            'driver' => 'sqlsrv',
+            'url' => env('DATABASE_URL'),
+            'host' => env('DB_HOST_SISJAEN', 'localhost'),
+            'port' => env('DB_PORT_SISJAEN', '1433'),
+            'database' => env('DB_DATABASE_SISJAEN', 'forge'),
+            'username' => env('DB_USERNAME_SISJAEN', 'forge'),
+            'password' => env('DB_PASSWORD_SISJAEN', ''),
+            'charset' => 'utf8',
+            'prefix' => '',
+            'prefix_indexes' => true,
+        ],
 
         'sispro' => [
             'driver' => 'sqlsrv',
@@ -209,6 +221,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
+        
+      
 
         'sis_rrhh' => [
             'driver' => 'sqlsrv',

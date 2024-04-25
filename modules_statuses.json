@@ -22,6 +22,7 @@
     "ArchivoClinico": true,
     "Facturacion": true,
     "General": true,
+    "Acogida": true,
     "SISPRO": true,
     "Refcon": true,
     "Programacion": true,

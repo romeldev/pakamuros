@@ -121,27 +121,27 @@ export default {
     };
   },
 
-  methods: {
-    async open({ action = "create", item = null }) {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = true;
-      this.action = action;
-      
-      
-       if(!this.loadedMeta) this.getMeta()
-            if(action!='create'){
-                try{                    
-                    this.loading=true;
-                    const itemTemp=  JSON.parse(JSON.stringify(item));
-                    this.form.fill(itemTemp);                   
-                }catch(error){
-                    this.toast('error', 'No se pudo recuperar la informacion de turnos.')
-                }finally{
-                    this.loading=false
+      methods: {
+        async open({ action = "create", item = null }) {
+            this.form.clear();
+            this.form.reset();
+            this.dialog = true;
+            this.action = action;
+          
+        
+          if(!this.loadedMeta) this.getMeta()
+              if(action!='create'){
+                  try{                    
+                      this.loading=true;
+                      const itemTemp=  JSON.parse(JSON.stringify(item));
+                      this.form.fill(itemTemp);                   
+                  }catch(error){
+                      this.toast('error', 'No se pudo recuperar la informacion de turnos.')
+                  }finally{
+                      this.loading=false
                 }
             }
-    },
+        },
 
     close() {
       this.form.clear();
@@ -212,23 +212,23 @@ export default {
             this.dialog = false         
           
         },   
-    async getMeta() {
-      try {
-        this.loadingMeta = true;
-        const params = {service: "getMetaUpsForm"};
-        const { data } = await this.form.get("/common", { params });
-        console.log('datos',data);
-        this.meta = data;
-        this.loadedMeta = true;
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loadingMeta = false;
-      }
-    },
+        async getMeta() {
+          try {
+            this.loadingMeta = true;
+            const params = {service: "getMetaUpsForm"};
+            const { data } = await this.form.get("/common", { params });
+            console.log('datos',data);
+            this.meta = data;
+            this.loadedMeta = true;
+          } catch (error) {
+            this.$toast("error", error.message);
+          } finally {
+            this.loadingMeta = false;
+          }
+        },
 
-  },
-};
+      },
+    };
 </script>
 
 <style>

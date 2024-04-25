@@ -124,7 +124,7 @@ class TriajeController extends Controller
         return response()->json( [
             'atencion' => $atencion? new TriajeAtencionResource($atencion): null,
             'paciente' => $paciente? new TriajePacienteResource($paciente): null,
-            'triaje' => $triaje,
+            // 'triaje' => $triaje,
         ]);
     }
 

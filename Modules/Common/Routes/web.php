@@ -49,6 +49,7 @@ Route::prefix('common')->group(function() {
 
 
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
+    Route::get('/select/consentimintos', 'SelectController@consentimintos');
     Route::get('/select/departamentos', 'SelectController@departamentos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
     Route::get('/search/{func}', 'SearchController@index');
@@ -106,6 +107,7 @@ Route::prefix('common')->group(function() {
 
     Route::get('/sistema','SistemaController@show');
     Route::put('/sistema/general','SistemaController@updateGeneral');
+    Route::put('/sistema/acogida','SistemaController@updateAcogida');
     Route::put('/sistema/logos','SistemaController@updateLogos');
     Route::put('/sistema/consulta-sis','SistemaController@updateConsultaSis');
     Route::put('/sistema/facturacion','SistemaController@updateFacturacion');
@@ -127,6 +129,9 @@ Route::prefix('common')->group(function() {
 
         Route::apiResource('/establecimientos','EstablecimientoController')
         ->parameters(['establecimientos' => 'establecimientos']);
+
+        Route::apiResource('/consentimientos','ConsentimientoController')
+        ->parameters(['consentimientos' => 'consentimientos']);
 
         Route::apiResource('/departamentos','DepartamentoHospitalController')
         ->parameters(['departamentos' => 'departamentos']);

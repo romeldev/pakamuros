@@ -50,6 +50,12 @@ export default [
         props: { clave: "Establecimientos" },
     },
     {
+        path: "/spa/common/consentimientos",
+        name: "common.consentimientos",
+        component: require('./views/consentimientos.vue').default,
+        props: { clave: "Consentimientos" },
+    },
+    {
         path: "/spa/common/departamentos",
         name: "common.departamentos",
         component: require('./views/departamentos.vue').default,

@@ -630,6 +630,7 @@ export default {
                 }, 10);
        
         },
+        
         async openForm(action = 'create', data) {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.form.idAlmacen = this.idFarmNIFDefault;

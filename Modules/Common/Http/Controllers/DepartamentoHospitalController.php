@@ -112,7 +112,6 @@ class DepartamentoHospitalController extends Controller
      * @param int $id
      * @return Renderable
      */
-   
 
     /**
      * Remove the specified resource from storage.
@@ -130,7 +129,6 @@ class DepartamentoHospitalController extends Controller
                 $est->save();
                 DB::connection('sigh')->commit();
             
-            
             // return redirect ('establecimientos');
             return new DepartamentoHospitalResource($est);
             }catch(\Exception $e){
@@ -138,9 +136,8 @@ class DepartamentoHospitalController extends Controller
                 
                 return response()->json($e->getMessage(),500);
             }
-        }
-  
-   
+          }
+
         public function destroy(DepartamentoHospital $est, $id)
         {
             DB::connection('sigh')->beginTransaction();
