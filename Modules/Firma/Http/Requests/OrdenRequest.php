@@ -24,7 +24,7 @@ class OrdenRequest extends FormRequest
         $rules = [
             'IdUsuario' => 'required',
             'IdDocumentos' => 'required|array|min:1',
-            'IdDocumentos.*' => 'required|integer',
+            'IdDocumentos.*' => 'required',
         ];
 
         return $rules;

@@ -720,6 +720,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       // window.open(routeData.href, '_blank');
       var url = "/bancosangre/donacion/seleccion/print/" + id;
       this.$refs.pdfDialog.openForm(url);
+    },
+    calcEdadAnios: function calcEdadAnios() {
+      if (!this.form.FechaNacimiento) return;
+      var edad = this.$moment().diff(this.form.FechaNacimiento, 'years');
+      this.form.Edad = edad;
     }
   })
 });
@@ -1106,6 +1111,11 @@ var render = function render() {
       clearable: "",
       "hide-details": "auto",
       "error-messages": _vm.form.errors.get("FechaNacimiento")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.calcEdadAnios();
+      }
     },
     model: {
       value: _vm.form.FechaNacimiento,

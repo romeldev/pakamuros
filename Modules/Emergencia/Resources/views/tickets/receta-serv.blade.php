@@ -47,11 +47,18 @@
                 </tr>
             </thead>
             <tbody>
-                @foreach ($receta->Detalles as $detalle)                                       
+                @foreach ($receta->Detalles as $detalle) 
+                    @php
+                        $descrip = $detalle->Item->Nombre;
+                        if(strlen($descrip)>100){
+                            // $descrip = substr($descrip, 0, 100).'...';
+                            $descrip = mb_substr($descrip, 0, 100, 'UTF-8');
+                        }
+                    @endphp                                      
                     <tr>                   
                         <td style="font-size: 14px">{{ $detalle->Item->Codigo }}</td>
                         <td style="font-size: 14px">                            
-                            {{ (strlen($detalle->Item->Nombre)>100)? substr($detalle->Item->Nombre,0,100).'...' : $detalle->Item->Nombre }}<br>
+                            {{ $descrip }}<br>
                             {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
                         </td>
                         <td style="font-size: 14px" class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>                       

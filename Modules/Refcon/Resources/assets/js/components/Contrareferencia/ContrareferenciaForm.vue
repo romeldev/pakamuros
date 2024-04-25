@@ -29,13 +29,8 @@
                             </v-text-field>
                         </div>
 
-                        
-                        <v-btn small icon class="ml-3" v-if="form.IdReferencia" @click="goReport()">
-                            <v-icon color="error">mdi-file-pdf-box</v-icon>
-                        </v-btn>
-
-                        <v-chip small label :color="form.Estado?.Color || ''" dark class="ml-3" v-if="form.IdReferencia">
-                            {{ form.Estado?.Descripcion }}
+                        <v-chip v-if="form.IdSolicitud && form.Estado" class="ml-3" :color="form.Estado.Color" dark>
+                            {{ form.Estado.Descripcion }}
                         </v-chip>
 
                         <v-spacer></v-spacer>
@@ -105,7 +100,31 @@
             </v-card-text>
 
             <v-card-actions>
+                <v-btn class="warning"
+                    v-if="form.IdDocumento && form.TieneFirmas==false && action=='edit'"
+                    @click="openFirma(form.IdDocumento)"
+                >
+                    <v-icon left>mdi-pencil</v-icon>
+                    Firmar
+                </v-btn>
+
+                <v-btn class="info" v-if="form.IdDocumento" @click="$showDoc(form.IdDocumento)">
+                    <v-icon left>mdi-file-document-outline</v-icon>
+                    Documento
+                </v-btn>
+
+
                 <v-spacer />
+
+                <v-btn class="orange" dark
+                    v-if="this.form.IdSolicitud && !form.Enviado && action=='edit'"
+                    @click="enviar(form.IdSolicitud)"
+                    :loading="sending"
+                >
+                    <v-icon left>mdi-send</v-icon>
+                    Enviar
+                </v-btn>
+
                 <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
@@ -114,14 +133,15 @@
                     Guardar
                 </v-btn>
                 <v-btn color="success"
-                    v-if="action=='edit'"
+                    v-if="action=='edit' && this.form.IdSolicitud"
                     @click="onSubmit()"
                     :loading="saving"
+                    :disabled="(saving || sending) || !!form.Enviado"
                 >
                     Modificar
                 </v-btn>
                 <v-btn color="error"
-                    v-if="action=='delete'"
+                    v-if="action=='delete' && this.form.IdSolicitud"
                     @click="onSubmit()"
                     :loading="saving"
                 >
@@ -129,6 +149,8 @@
                 </v-btn>
             </v-card-actions>
         </v-card>
+        <Firma ref="Firma" @success="handleSuccessFirma" />
+
     </v-dialog>
 </template>
 
@@ -142,8 +164,6 @@ import NotasObs from './NotasObs.vue'
 
 import { mapState } from 'vuex'
 import Recomendaciones from './Recomendaciones.vue'
-import { ref } from 'vue'
-import contrareferenciasVue from '../../views/contrareferencias.vue'
 export default {
     components: {
         Paciente,
@@ -168,7 +188,8 @@ export default {
             IdCuenta: null,
 
             formSearch: new Form({
-                NumeroCuenta: '696570',
+                // NumeroCuenta: '696570',
+                NumeroCuenta: null,
             }),
 
             form: new Form({
@@ -249,6 +270,10 @@ export default {
                 Tratamientos: [],
             
                 Estado: null,
+                Enviado: null,
+                IdDocumento: null,
+                UuidDocumento: null,
+                TieneFirmas: false,
             }),
 
             action: null,
@@ -283,6 +308,8 @@ export default {
             searching: null,
 
             searchingReferencia: null,
+
+            sending: false,
         }
     },
 
@@ -298,6 +325,48 @@ export default {
     },
 
     methods: {
+
+        handleSuccessFirma(e) {
+            this.form.TieneFirmas = true
+        },
+
+        openFirma() {
+            const config = {
+                "user_id": this.$user().IdEmpleado,
+                "docs": [ this.form.IdDocumento ],
+                "config": {
+                    firmamasiva: false,
+                    'modo': 'FAAauto',
+                    'stampposxy': true,
+                    'firmax': -140,
+                    'firmay': -115,
+                    'firmaw': 140,
+                    'firmah': 34,
+                }
+            }
+            this.$refs.Firma.open(config)
+        },
+
+
+        async enviar(IdSolicitud) {
+            try {
+                this.sending = true
+                const {data} = await axios.put(`${this.apiResource}/${IdSolicitud}/enviar`)
+                const envio = data.data
+                if(envio.success) {
+                    this.$toast('success', 'Contrareferencia enviada!')
+                    this.fillForm(envio.solicitud)
+                }else {
+                    this.$toast('error', envio.message)
+                }
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al enviar la contrareferencia')
+            } finally {
+                this.sending = false
+            }
+        },
+
 
         hasErrors(tab) {
             
@@ -354,12 +423,6 @@ export default {
             }
         },
 
-        goReport() {
-            const url = `/refcon/referencias/${this.form.IdReferencia}/reporte`
-            window.open(url, '_blank')
-        },
-
-
         resetForm() {
             this.form.clear()
             this.form.reset()
@@ -372,13 +435,21 @@ export default {
             try {
                 this.searching = true
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/cuenta?NroCuenta=${this.formSearch.NumeroCuenta}`)
-                let item = data.data
-                item.FechaRegistro = item.FechaRegistro? this.$moment(item.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
-                this.form.fill(item)
-                this.buscarReferencia(item.IdCuenta)
+                this.fillForm(data.data)
+                this.buscarReferencia(this.form.IdCuenta)
+                // let item = data.data
+                // item.FechaRegistro = item.FechaRegistro? this.$moment(item.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
+                // this.form.fill(item)
+                // this.buscarReferencia(item.IdCuenta)
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                if(error.response?.status === 422) {
+                    const errors = error.response.data.errors.NroCuenta
+                    const lis = errors.reduce((acc, item) => acc + `<li>${item}</li>`, '')
+                    this.$toast('error', `<ul>${lis}</ul>`)
+                }else {
+                    console.error(error.message)
+                    this.$toast('error', 'Ocurrió un error al buscar la cuenta.')
+                }
             } finally {
                 this.searching = false
             }
@@ -389,6 +460,8 @@ export default {
                 this.searchingReferencia = true
                 const {data} = await this.formSearch.get(`/refcon/contrareferencias/buscar/referencia?NroCuenta=${NroCuenta}`)
                 const referencias = data.data
+
+                console.log('referencias', referencias)
 
                 if(referencias.length==0) {
                     this.$toast('error', 'No se encontró registros de referencias.')
@@ -435,9 +508,15 @@ export default {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${item.IdSolicitud}`)
                 this.loading = false
-                this.form.fill(data.data)
-                this.formSearch.NumeroCuenta = this.form.IdCuenta
+                this.fillForm(data.data)
             }
+        },
+
+        fillForm(data) {
+            const itemTmp = data
+            itemTmp.FechaRegistro = itemTmp.FechaRegistro? this.$moment(itemTmp.FechaRegistro).format('YYYY-MM-DD\THH:mm'): null
+            this.form.fill(itemTmp)
+            this.formSearch.NumeroCuenta = this.form.IdCuenta
         },
 
         close() {
@@ -472,7 +551,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReferencia}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSolicitud}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

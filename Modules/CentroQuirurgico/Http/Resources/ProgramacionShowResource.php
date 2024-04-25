@@ -85,8 +85,8 @@ class ProgramacionShowResource extends JsonResource
 
             // 'ReporteChequeoPreSop' => $this->ReporteChequeoPreSop,
 
-            'ReporteCirujano' => new ReporteCirujanoResource($this->ReporteCirujano),
-            'ReporteAnestesiologo' => new ReporteAnestesiologoResource($this->ReporteAnestesiologo),
+            // 'ReporteCirujano' => new ReporteCirujanoResource($this->ReporteCirujano),
+            // 'ReporteAnestesiologo' => new ReporteAnestesiologoResource($this->ReporteAnestesiologo),
         ];
     }
 }

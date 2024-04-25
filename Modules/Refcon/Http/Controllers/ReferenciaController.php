@@ -245,6 +245,5 @@ class ReferenciaController extends Controller
             }
             return response()->json($res);
         }
-
     }
 }
