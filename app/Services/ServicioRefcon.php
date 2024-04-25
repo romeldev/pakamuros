@@ -1,7 +1,13 @@
 <?php
 
 namespace App\Services;
+
+use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Maestra\Establecimiento;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Http;
+use Modules\Refcon\Models\ConsultaRefcon;
+use Modules\Refcon\Models\EstadoSolicitud;
 
 class ServicioRefcon
 {
@@ -78,6 +84,50 @@ class ServicioRefcon
 		}
 	}
 
+	public function generarContrareferencia($data)
+	{
+		$slug = 'refcon/integracion/v1.0/contrareferencia/saveContrareferencia';
+
+		$url = $this->urlIntegra.'/'.$slug;
+
+		// $url = 'https://dservicios.minsa.gob.pe/mcs-sihce-refcon/'.$slug;
+
+		dd('no enviar');
+
+		try {
+			$res = $this->http('post', $url, $data);
+
+			if($res->status()==200){
+				// $response = $this->fakeContrareferenciaResponse($data);
+				$response = $res->json();
+
+				$codigo = $response['respuesta']['codRespuesta'];
+				$message = $response['respuesta']['mensajeRespuesta'];
+				unset($response['respuesta']);
+				return [
+					'success' => $codigo==='0000',
+					'code' => $codigo,
+					'message' => $message,
+					'data' => $response,
+				];
+			}else{
+
+				return [
+					'success' => false,
+					'code' => $res->status(),
+					'message' => 'Error HTTP - '.$res->status().': \n'.$res->body(),
+				];
+			}
+
+		} catch (\Exception $e) {
+			return [
+				'success' => false,
+				'code' => $e->getCode(),
+				'message' => 'Exception: '.$e->getMessage()
+			];
+		}
+	}
+
 	public function consultaReferenciaPaciente($CodEstabDestino, $IdTipoDocumento, $NroDocumento)
 	{
 		$slug = 'refcon/integracion/v1.0/referencia/consultaReferenciaPaciente';
@@ -94,14 +144,20 @@ class ServicioRefcon
 			$res = $this->http('post', $url, $data);
 
 			if($res->status()==200){
+
+
 				$data = $res->json();
 				$codigo = $data['codRespuesta'];
 				$message = $this->getError('consultaReferencia', $codigo);
+
+				$data = $data['referencia'];
+				$data = $this->collectionConsultas($data);
+
 				return [
 					'success' => $codigo==='0000',
 					'code' => $codigo,
 					'message' => $message,
-					'data' => $data['referencia'],
+					'data' => $data,
 				];
 			}else{
 				return [
@@ -118,6 +174,25 @@ class ServicioRefcon
 				'message' => 'Exception '.$e->getMessage()
 			];
 		}
+	}
+
+	public function collectionConsultas($data)
+	{
+		$consultas = new Collection();
+		foreach ($data as $item) {
+			$consulta = ConsultaRefcon::fillFromApi($item);
+			$consultas->push($consulta);
+		}
+
+		// $consultas->load([
+		// 	'Estado',
+		// 	'UpsOrigen',
+		// 	'UpsDestino',
+		// 	'EstabOrigen',
+		// 	'Especialidad',
+		// ]);
+
+		return $consultas;
 	}
 
 	public function consultaReferencia($CodEstabDestino, $IdTipoDocumento, $NroDocumento)
@@ -400,5 +475,25 @@ class ServicioRefcon
 			['Codigo' => '0202', 'Descripcion' =>	"Error en los datos ingresados." ],
 			['Codigo' => '9000', 'Descripcion' =>	"Error al procesar información." ],
 		];
+	}
+
+
+	public function fakeContrareferenciaResponse($data)
+	{
+		$CodigoEstabOrigen = $data['datosContrareferencia']['idestabOrigen'];
+		$IdReferencia = $data['datosContrareferencia']['idreferencia'];
+
+		$Correlativo = str_pad(rand(1, 1000), 5, '0', STR_PAD_LEFT);
+
+		$response = [
+			'respuesta' => [
+				'codRespuesta' => '0000',
+				'mensajeRespuesta' => 'Registro satisfactorio'
+			],
+			'idReferencia' => $IdReferencia,
+			'nro_contrareferencia' => $CodigoEstabOrigen.'-'.$Correlativo
+		];
+
+		return $response;
 	}
 }

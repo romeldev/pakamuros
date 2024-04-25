@@ -113,7 +113,8 @@
                 </template>
 
                 <template slot="FechaCobranza" slot-scope="{ item }">
-                    {{ $moment(item.FechaCobranza, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                    <!-- {{ $moment(item.FechaCobranza, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }} -->
+                    {{  item.FechaEmision? $moment(item.FechaEmision).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
 
                 <template slot="estadoComprobante_text" slot-scope="{ item }">

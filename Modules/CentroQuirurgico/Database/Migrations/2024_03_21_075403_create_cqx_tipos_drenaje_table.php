@@ -39,7 +39,7 @@ class CreateCqxTiposDrenajeTable extends Migration
     public function data()
     {
         return [
-            [ 'IdTipoDrenaje' => 1, 'Descripcion' => 'Tabular' ],
+            [ 'IdTipoDrenaje' => 1, 'Descripcion' => 'Tubular' ],
             [ 'IdTipoDrenaje' => 2, 'Descripcion' => 'Laminar' ],
             [ 'IdTipoDrenaje' => 3, 'Descripcion' => 'Mixto' ],
             [ 'IdTipoDrenaje' => 4, 'Descripcion' => 'Otros' ],

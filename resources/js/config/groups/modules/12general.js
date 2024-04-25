@@ -117,5 +117,11 @@ export default {
             to: { name: "general.transacciones" },
             clave:"Sistema",
         },
+        {
+            icon: "mdi-folder-lock",
+            title: "Cupos Ocupados",
+            to: { name: "externa.cupos.ocupados" },
+            clave: "Especialidades",
+        },
     ],
 };

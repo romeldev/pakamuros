@@ -2,19 +2,18 @@
 
 namespace Modules\Farmacia\Models;
 
-use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Farmacia\FarmTipoConcepto;
-use App\Models\ModelSIGH;
 use App\Traits\HasCompositePrimaryKey;
-use App\User;
+use App\Models\Farmacia\FarmAlmacen;
 use Illuminate\Support\Facades\DB;
 use Awobaz\Compoships\Compoships;
+use App\Models\ModelSIGH;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\Farmacia\Models\EstadoMovimiento;
 use Modules\Farmacia\Models\TipoDocumento;
+use App\User;
 
 class FarmMovimiento extends ModelSIGH
 {

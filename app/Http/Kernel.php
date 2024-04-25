@@ -69,5 +69,6 @@ class Kernel extends HttpKernel
         'watch.logs' => WatchLogs::class,
         'farm.input.request' => \Modules\Farmacia\Http\Middleware\InputRequest::class,
         'pk.permissions' => \App\Http\Middleware\PkPermissions::class,
+        'auth.firma' => \Modules\Firma\Http\Middleware\AuthFirma::class,
     ];
 }

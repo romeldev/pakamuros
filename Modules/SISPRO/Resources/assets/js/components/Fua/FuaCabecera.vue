@@ -420,11 +420,10 @@
                                     form.DestinoRefRenaes = null;
                                 }"
                                 :disabled="![3,4,5,6].includes(form.IdDestinoAsegurado)"
-                            >
-                                <template #append v-if="[3,4,5,6].includes(form.IdDestinoAsegurado)">
-                                    <BuscadorIPRESS @click:row="handleBuscadorIPRESSDestino"/>
-                                </template>
-                            </v-text-field>
+
+                                append-icon="mdi-magnify"
+                                @click:append="openBuscarEstablecimiento()"
+                            ></v-text-field>
                         </v-col>
                         <v-col cols="12" md="2" sm="3">
                             <v-text-field dense outlined
@@ -464,6 +463,7 @@
             <FuaResponsable :form="form" :meta="meta" />
         </v-col>
 
+        <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstablecimiento"/>
     </v-row>
 </template>
 
@@ -478,12 +478,11 @@ export default {
     },
 
     components: {
-        FuaResponsable
+        FuaResponsable,
     },
 
     data() {
         return {
-
         }
     },
 
@@ -511,6 +510,17 @@ export default {
     },
 
     methods: {
+        openBuscarEstablecimiento() {
+            this.$refs.BuscarEstablecimiento.openForm()
+        },
+
+        handleBuscarEstablecimiento({item}){
+            // console.log('handleBuscarEstablecimiento', data)
+            this.form.DestinoRefRenaes = item.Codigo
+            this.form.DestinoRef = `${item.Codigo} - ${item.Nombre}`
+        },
+
+
         handleBuscadorIPRESS(data){
             // console.log('handleBuscadorIPRESS', data)
             this.form.OrigenRefRenaes = data.Codigo

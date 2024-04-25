@@ -48,6 +48,7 @@ Route::prefix('cqx')->group(function () {
 
     Route::get('/programaciones/buscar/cuentas', [ ProgramacionController::class, 'buscarCuentas' ]);
     Route::get('/programaciones/buscar/solicitudes-sop', [ ProgramacionController::class, 'buscarSolicitudesSop' ]);
+    Route::get('/programaciones/generar/reporte', [ ProgramacionController::class, 'generarReporte' ]);
 
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
@@ -55,9 +56,19 @@ Route::prefix('cqx')->group(function () {
     ]);
 
 
-    Route::apiResource('reporte-crirujano', 'ReporteCirujanoController')->parameters([
+    Route::apiResource('reporte-cirujano', 'ReporteCirujanoController')->parameters([
         'reporte-crirujano' => 'reporteCirujano'
     ]);
+
+    Route::post('reporte-cirujano', 'ReporteCirujanoController@store');
+    Route::put('reporte-cirujano/{reporteCirujano}', 'ReporteCirujanoController@update');
+    Route::get('reporte-cirujano/{reporteCirujano}/report', 'ReporteCirujanoController@report');
+    Route::get('reporte-cirujano/{reporteCirujano}/generate', 'ReporteCirujanoController@generate');
+    Route::get('reporte-cirujano/{reporteCirujano}/documento', 'ReporteCirujanoController@documento');
+
+    Route::post('reporte-anestesiologo', 'ReporteAnestesiologoController@store');
+    Route::put('reporte-anestesiologo/{reporteAnestesiologo}', 'ReporteAnestesiologoController@update');
+    Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
 
 
     Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);

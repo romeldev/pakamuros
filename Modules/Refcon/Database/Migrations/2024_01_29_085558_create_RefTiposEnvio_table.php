@@ -18,6 +18,8 @@ class CreateRefTiposEnvioTable extends Migration
             $table->string('Codigo');
             $table->string('Descripcion');
         });
+
+        $this->seed();
     }
 
     /**
@@ -28,5 +30,28 @@ class CreateRefTiposEnvioTable extends Migration
     public function down()
     {
         Schema::dropIfExists('RefTiposEnvio');
+    }
+
+    public function seed()
+    {
+        DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio ON');
+        DB::table('RefTiposEnvio')->insert($this->data());
+        DB::unprepared('SET IDENTITY_INSERT RefTiposEnvio OFF');
+    }
+
+    public function data()
+    {
+        return [
+            [
+                "IdTipoEnvio" => 1,
+                "Codigo" => "R",
+                "Descripcion" => "REFERENCIA"
+            ],
+            [
+                "IdTipoEnvio" => 2,
+                "Codigo" => "C",
+                "Descripcion" => "CONTRAREFERENCIA"
+            ],
+        ];
     }
 }

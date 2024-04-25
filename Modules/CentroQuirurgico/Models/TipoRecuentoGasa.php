@@ -11,6 +11,10 @@ class TipoRecuentoGasa extends ModelBase
     public $primaryKey = 'IdTipoRecuentoGasa';
     
     public $timestamps = false;
+
+    const COMPLETO = 1;
+
+    const INCOMPLETO = 2;
     
     protected $fillable = [
         'Descripcion',
