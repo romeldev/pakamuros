@@ -13,19 +13,23 @@ class CreateCuposTempTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->create('CuposTemp', function (Blueprint $table) {
-            $table->id('Id');
-            $table->unsignedBigInteger('IdProgramacion');
-            $table->date('Fecha');
-            $table->string('HoraInicio', 5);
-            $table->string('HoraFin', 5);
-            $table->unsignedBigInteger('IdEmpleado');
-            $table->string('NombreEmpleado', 100);
-            $table->string('Ocupado', 1)->default('1');
-            $table->date('FechaRegistro')->nullable();
-            $table->string('HoraRegistro', 5)->nullable();
-            $table->unique(['IdProgramacion', 'Fecha', 'HoraInicio', 'HoraFin']);
-        });
+        if (!Schema::connection('sigh')->hasTable('CuposTemp')) {
+
+            Schema::connection('sigh')->create('CuposTemp', function (Blueprint $table) {
+                $table->id('Id');
+                $table->unsignedBigInteger('IdProgramacion');
+                $table->date('Fecha');
+                $table->string('HoraInicio', 5);
+                $table->string('HoraFin', 5);
+                $table->unsignedBigInteger('IdEmpleado');
+                $table->string('NombreEmpleado', 100);
+                $table->string('Ocupado', 1)->default('1');
+                $table->date('FechaRegistro')->nullable();
+                $table->string('HoraRegistro', 5)->nullable();
+                $table->unique(['IdProgramacion', 'Fecha', 'HoraInicio', 'HoraFin']);
+            });
+        }
+
     }
 
     /**

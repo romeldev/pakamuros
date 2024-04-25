@@ -88,14 +88,14 @@
                                 </span>
                             </v-card-subtitle>
                             <v-card-text>
-                                <div>Estab. Origen: {{ `${referencia.DescEstabOrigen} (${referencia.CodigoEstabOrigen})` }}</div>
-                                <div>Servicio Origen: {{ `${referencia.DescUpsOrigen} (${referencia.UpsOrigen})` }}</div>
-                                <div>Servicio Destino: {{ `${referencia.DescUpsDestino} (${referencia.UpsDestino})` }}</div>
-                                <div v-if="referencia.CodigoEspecialidad">
-                                    Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}
+                                <div>Estab. Origen: {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
+                                <div>Servicio Origen: {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
+                                <div>Servicio Destino: {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
+                                <div v-if="referencia.Especialidad">
+                                    Especialidad: {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
                                 </div>
                                 <div class="d-flex">
-                                    Documento: {{ `${referencia.IdTipoDocumento} - ${referencia.NumeroDocumento}` }}
+                                    Documento: {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
                                     <v-spacer></v-spacer>
 
                                     <v-btn x-small class="success" @click="onSelect(referencia)" v-if="canSelect"
@@ -134,7 +134,7 @@ export default {
         return {
             icon: 'mdi-magnify',
             title: 'CONSULTA REFERENCIA',
-            apiResource: '/refcon/referencias/consulta/referencia',
+            apiResource: '/refcon/consulta-referencia',
             apiCommon: '/refcon/common?service=getMetaConsultaReferenciaForm',
             loading: false,
             dialog: false,

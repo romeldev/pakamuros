@@ -13,5 +13,6 @@
 
 Route::prefix('firma')->group(function() {
 
+    Route::get('/docs/{id}', 'DocController@report');
     
 });

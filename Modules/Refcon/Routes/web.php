@@ -3,6 +3,8 @@
 Route::prefix('refcon')->group(function() {
     
     Route::get('common', 'CommonController@index');
+
+    Route::get('/consulta-referencia', 'RefconController@consultaReferencia');
     
     Route::post('buscar-paciente', 'RefconController@buscarPaciente');
     Route::get('buscar-responsable', 'RefconController@buscarResponsable');
@@ -23,7 +25,8 @@ Route::prefix('refcon')->group(function() {
     Route::get('/referencias/{referencia}/trama', 'ReferenciaController@trama');
     Route::get('/referencias/{referencia}/reporte', 'ReferenciaController@reporte');
 
-    Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
+    // Route::get('/referencias/consulta/referencia', 'ReferenciaController@consultaReferencia');
+
 
     Route::get('/solicitud/{atencion}', 'ReferenciaController@solicitud');
 

@@ -20,10 +20,9 @@ class CreateDocumentosTable extends Migration
             $table->text('Original')->nullable();
             $table->text('Firmado')->nullable();
             $table->string('DocumentableId')->nullable();
-            $table->string('DocumentableType')->nullable();
+            $table->text('DocumentableType')->nullable();
             $table->json('Config')->nullable();
-            // $table->binary('Original')->nullable();
-            // $table->binary('Firmado')->nullable();
+            $table->string('Uuid')->nullable();
         });
     }
 

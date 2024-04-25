@@ -5,7 +5,7 @@
             <b class="mt-1">{{ title }}</b>
             <v-btn small icon color="primary" class="ml-3"
                 @click="clickCrud()"
-                v-if="$canItem('Referencias', 'Agregar')"
+                v-if="$canItem('Contrareferencias', 'Agregar')"
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
@@ -86,17 +86,17 @@
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }" >
+
                     <v-btn @click="enviar(item.IdSolicitud)" color="orange" dark icon small
                         :loading="sending.includes(item.IdSolicitud)"
-                        v-if="!item.Estado.IdEstado==1"
+                        v-if="item.Estado.IdEstado==1"
                         title="Enviar"
                     >
                         <v-icon small>mdi-send</v-icon>
                     </v-btn>
 
-                    <v-btn @click="showHoja(item.IdSolicitud)" color="#B51308" dark icon small
-                        :loading="sending.includes(item.IdSolicitud)"
-                        v-if="item.NroContrareferencia"
+                    <v-btn @click="$showDoc(item.IdDocumento)" color="#B51308" dark icon small
+                        v-if="item.IdDocumento"
                         title="Hoja de contrareferencia"
                     >
                         <v-icon>mdi-file-pdf-box</v-icon>
@@ -107,23 +107,21 @@
                             <v-btn icon small
                                 v-bind="attrs"
                                 v-on="on"
-                                v-if="$canItem('Referencias', 'Consultar') || $canItem('Referencias', 'Modificar') || $canItem('Referencias', 'Eliminar')"
+                                v-if="$canItem('Contrareferencias', 'Consultar') || $canItem('Contrareferencias', 'Modificar') || $canItem('Contrareferencias', 'Eliminar')"
                             >
                                 <v-icon small>mdi-cog</v-icon>
                             </v-btn>
                         </template>
                         <v-list class="py-0" dense>
-                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Referencias', 'Consultar')">
+                            <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('Contrareferencias', 'Consultar')">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Referencias', 'Modificar')">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('Contrareferencias', 'Modificar')">
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Referencias', 'Eliminar') && item.Estado.IdEstado==1">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar') && item.Estado.IdEstado==1">
+                            <!-- <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('Contrareferencias', 'Eliminar')"> -->
                                 <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="verReporte(item)" v-if="$canItem('Referencias', 'Consultar')">
-                                <v-list-item-title>Reporte</v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -211,10 +209,6 @@ export default {
     },
 
     methods: {
-        showHoja(IdSolicitud) {
-            window.open(`/refcon/contrareferencias/${IdSolicitud}/hoja`, '_blank')
-        },
-
         clickCrud(action='create', item=null){
             this.$emit('click:crud',{action, item})
         },
