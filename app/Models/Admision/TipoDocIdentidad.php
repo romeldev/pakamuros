@@ -2,14 +2,28 @@
 
 namespace App\Models\Admision;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class TipoDocIdentidad extends Model
+class TipoDocIdentidad extends ModelSIGH
 {
-    public $timestamps = false;
     protected $table = 'TiposDocIdentidad';
     protected $primaryKey = 'IdDocIdentidad';
-    protected $connection = 'sqlsrv_sigh';
+
+    protected $fillable = [
+        'Descripcion',
+        'CodigoSUNASA',
+        'CodigoHIS',
+        'CodigoSIS',
+        'CodigoRefcon',
+        'CodigoEpidemio',
+    ];
+
+    protected $casts = [
+        'IdDocIdentidad' => 'integer',
+        'CodigoSIS' => 'integer',
+        'CodigoRefcon' => 'integer',
+        'CodigoEpidemio' => 'integer',
+    ];
 
     public function scopeDisplaySelect($builder)
     {

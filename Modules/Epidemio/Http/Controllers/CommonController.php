@@ -2,7 +2,6 @@
 
 namespace Modules\Farmacia\Http\Controllers;
 
-use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 
@@ -19,4 +18,6 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
 }

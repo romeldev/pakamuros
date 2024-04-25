@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Emergencia\Http\Resources;
+namespace Modules\Epidemio\Http\Resources\Diabetes;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
