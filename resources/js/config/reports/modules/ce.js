@@ -29,5 +29,12 @@ export default {
             clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Configurar His",
+            to: { name: "externa.reportes.hisConfig"},
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
     ],
 };

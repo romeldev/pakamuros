@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Models;
 
+use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
@@ -263,14 +264,19 @@ class Admision extends Atencion
         ];
 
         if($esPacienteNuevo) {
-            $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
-            $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
-            $productos[] = [
-                'IdProducto' => $IdProductoFolder,
-                'Precio' => $PrecioFolder,
-                'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-                'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            ];
+            //$historia = HistoriaClinica::where('IdPaciente',$this->IdPaciente)->first();
+            //if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago 
+
+                $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
+                $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+                $productos[] = [
+                    'IdProducto' => $IdProductoFolder,
+                    'Precio' => $PrecioFolder,
+                    'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                    'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                ];
+            //}
+            
         }
 
         $ordenServicio = $this->OrdenServicioAdmisionCe;

@@ -15,7 +15,8 @@ class CreateHisLabTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->create('HisLab', function (Blueprint $table) {
-            $table->unsignedBigInteger('Codigo')->primary();
+            $table->bigIncrements('Id');
+            $table->unsignedBigInteger('Codigo');
             $table->string('Valor', 10);
             $table->string('Descripcion', 200);
             $table->string('Estado',1)->default('1');
@@ -383,14 +384,14 @@ class CreateHisLabTable extends Migration
             ['Codigo' =>367, 'Valor' => 'S10', 'Descripcion' => '10mo Frasco Sulfato Ferroso', 'Estado' => '1'],
             ['Codigo' =>368, 'Valor' => 'S11', 'Descripcion' => '11vo Frasco Sulfato Ferroso', 'Estado' => '1'],
             ['Codigo' =>369, 'Valor' => 'S12', 'Descripcion' => '12vo Frasco Sulfato Ferroso', 'Estado' => '1'],
-            ['Codigo' =>370, 'Valor' => 'DE1', 'Descripcion' => '1° Dosis Doble Especial Extramural', 'Estado' => '1'],
-            ['Codigo' =>371, 'Valor' => 'DE2', 'Descripcion' => '2° Dosis Doble Especial Extramural', 'Estado' => '1'],
-            ['Codigo' =>372, 'Valor' => 'DE3', 'Descripcion' => '3° Dosis Doble Especial Extramural', 'Estado' => '1'],
-            ['Codigo' =>373, 'Valor' => 'DE4', 'Descripcion' => '4° Dosis Doble Especial Extramural', 'Estado' => '1'],
-            ['Codigo' =>374, 'Valor' => 'E1', 'Descripcion' => '1° Dosis Doble Especial Intramural', 'Estado' => '1'],
-            ['Codigo' =>375, 'Valor' => 'E2', 'Descripcion' => '2° Dosis Doble Especial Intramural', 'Estado' => '1'],
-            ['Codigo' =>376, 'Valor' => 'E3', 'Descripcion' => '3° Dosis Doble Especial Intramural', 'Estado' => '1'],
-            ['Codigo' =>377, 'Valor' => 'E4', 'Descripcion' => '4° Dosis Doble Especial Intramural', 'Estado' => '1'],
+            ['Codigo' =>370, 'Valor' => 'DE1', 'Descripcion' => '1Â° Dosis Doble Especial Extramural', 'Estado' => '1'],
+            ['Codigo' =>371, 'Valor' => 'DE2', 'Descripcion' => '2Â° Dosis Doble Especial Extramural', 'Estado' => '1'],
+            ['Codigo' =>372, 'Valor' => 'DE3', 'Descripcion' => '3Â° Dosis Doble Especial Extramural', 'Estado' => '1'],
+            ['Codigo' =>373, 'Valor' => 'DE4', 'Descripcion' => '4Â° Dosis Doble Especial Extramural', 'Estado' => '1'],
+            ['Codigo' =>374, 'Valor' => 'E1', 'Descripcion' => '1Â° Dosis Doble Especial Intramural', 'Estado' => '1'],
+            ['Codigo' =>375, 'Valor' => 'E2', 'Descripcion' => '2Â° Dosis Doble Especial Intramural', 'Estado' => '1'],
+            ['Codigo' =>376, 'Valor' => 'E3', 'Descripcion' => '3Â° Dosis Doble Especial Intramural', 'Estado' => '1'],
+            ['Codigo' =>377, 'Valor' => 'E4', 'Descripcion' => '4Â° Dosis Doble Especial Intramural', 'Estado' => '1'],
             ['Codigo' =>378, 'Valor' => 'PES', 'Descripcion' => 'Personal de Seguridad', 'Estado' => '1'],
             ['Codigo' =>379, 'Valor' => 'PEL', 'Descripcion' => 'Trabajador ó Personal de Limpieza', 'Estado' => '1'],
             ['Codigo' =>380, 'Valor' => 'MME', 'Descripcion' => 'Miembros de las Mesas Electorales', 'Estado' => '1'],
@@ -467,6 +468,12 @@ class CreateHisLabTable extends Migration
             ['Codigo' =>451, 'Valor' => 'G106', 'Descripcion' => 'Hemoglobinopatías', 'Estado' => '1'],
             ['Codigo' =>452, 'Valor' => 'G107', 'Descripcion' => 'infección o síndrome neoplasia', 'Estado' => '1'],
             ['Codigo' =>453, 'Valor' => 'G108', 'Descripcion' => 'Pacientes Transplante de Órganos Sólidos (TOS)', 'Estado' => '1'],
+            ['Codigo' =>999999, 'Valor' => '1', 'Descripcion' => 'Dosis General', 'Estado' => '1'],
+            ['Codigo' =>999999, 'Valor' => '2', 'Descripcion' => 'Dosis General', 'Estado' => '1'],
+            ['Codigo' =>999999, 'Valor' => '3', 'Descripcion' => 'Dosis General', 'Estado' => '1'],
+            ['Codigo' =>999999, 'Valor' => '4', 'Descripcion' => 'Dosis General', 'Estado' => '1'],
+            ['Codigo' =>999999, 'Valor' => '5', 'Descripcion' => 'Dosis General', 'Estado' => '1'],
+
 
         ]);
     }

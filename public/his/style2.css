@@ -1,0 +1,85 @@
+
+
+body {
+    /* background-color: white;
+    color: black; */
+    font-size: 8pt;
+    font-family: "Verdana"  ;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /* border: 1px black solid; */
+}
+
+td {
+    padding: 1px;
+    text-align: center;
+}
+
+table, td, th {
+    border: 1px solid;
+}
+
+/* table, td.no-border {
+    border: none !important;
+} */
+
+table, td.nb {
+    border: none !important;
+}
+
+table, td.no-padding {
+    padding: 0px !important;
+}
+
+td.text-left {
+    text-align: left !important;
+}
+
+td.text-right {
+    text-align: right !important;
+}
+
+
+.dx-descrip {
+    display: inline-block !important;
+    max-height: 1em !important;
+    overflow: hidden !important;
+}
+
+.vertical-text {
+    writing-mode: vertical-lr; /* Cambiar a vertical-rl si necesitas la orientación en sentido contrario */
+    text-orientation: mixed;
+    white-space: nowrap; /* Esto evita que el texto se divida en múltiples líneas */
+}
+
+.dark {
+    background-color: #DDDDDD;
+}
+
+.bold {
+    font-weight: bold !important;
+}
+
+.input-cell {
+    width: 99% !important;
+    outline: 0 !important;
+    font-size: 10px;
+    border: none;
+    height: 14px;
+}
+
+.input-cell-center {
+    text-align-last:center !important;
+}
+
+.input-cell:focus {
+    border: solid;
+    border-width: 1px !important;
+    border-color: #2B81D6 !important
+}
+.size-icon {
+    font-size: 14px;
+}

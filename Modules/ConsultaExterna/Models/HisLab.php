@@ -7,7 +7,7 @@ use App\Models\ModelSIGH;
 class HisLab extends ModelSIGH
 {
     protected $table = 'HisLab';
-    protected $primaryKey   = "Codigo";
+    protected $primaryKey   = "Id";
     public $timestamps      = false;
 
     protected $fillable = [
@@ -18,14 +18,15 @@ class HisLab extends ModelSIGH
     ];
 
     public $casts = [
-        'Codigo' => 'integer'
+        'Codigo' => 'integer',
+        'Id' => 'integer'
     ];
 
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {
             return [
-                'value' => $item->Codigo,
+                'value' => $item->Id,
                 'text'  => '['.$item->Valor.'] '.$item->Descripcion,
             ];
         });

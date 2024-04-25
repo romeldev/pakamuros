@@ -30,6 +30,11 @@ export default [
         name: "externa.reportes.his",
         component: require('@moduleCE/views/reportes/his.vue').default,
     },
+    { // armar his
+        path: "/spa/externa/reportes/his-config",
+        name: "externa.reportes.hisConfig",
+        component: require('@moduleCE/views/reportes/hisConfig.vue').default,
+    },
     {
         path: "/spa/externa/atenciones",
         name: "externa.atenciones",

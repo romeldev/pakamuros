@@ -73,7 +73,7 @@
                 'Lab1'      =>  $dx->HisLab->Valor ?? '',
                 'Lab2'      =>  $dx->HisLab2->Valor ?? '',
                 'Lab3'      =>  $dx->HisLab3->Valor ?? '',
-                'Codigo'    =>  $dx->Diagnostico->Codigo,
+                'Codigo'    =>  $dx->Diagnostico->codigoCIEsinPto ,//$dx->Diagnostico->Codigo,
             ];
             $detalles->push($item);
             $counter++;

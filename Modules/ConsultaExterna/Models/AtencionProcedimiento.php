@@ -76,17 +76,17 @@ class AtencionProcedimiento extends ModelBase {
 
     public function hisLab()
     {
-        return $this->belongsTo(HisLab::class, 'IdHisLab', 'Codigo')->withDefault();
+        return $this->belongsTo(HisLab::class, 'IdHisLab', 'Id')->withDefault();
     }
 
     public function hisLab2()
     {
-        return $this->belongsTo(HisLab::class, 'IdHisLab2', 'Codigo')->withDefault();
+        return $this->belongsTo(HisLab::class, 'IdHisLab2', 'Id')->withDefault();
     }
 
     public function hisLab3()
     {
-        return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Codigo')->withDefault();
+        return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
     }
 
     public function saveData($request)
