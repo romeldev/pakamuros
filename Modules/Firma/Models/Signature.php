@@ -4,7 +4,6 @@ namespace Modules\Firma\Models;
 use App\Core\Pktool;
 use App\SIGH\Models\Common\Empleado;
 use Modules\Common\Models\Establecimiento;
-use PhpOffice\PhpSpreadsheet\Calculation\MathTrig\Sign;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Symfony\Component\Filesystem\Filesystem;
 

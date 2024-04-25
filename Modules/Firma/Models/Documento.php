@@ -2,10 +2,9 @@
 
 namespace Modules\Firma\Models;
 
-use App\Models\ModelDOC;
-use Illuminate\Support\Facades\Crypt;
+use App\Models\ModelDoc;
 
-class Documento extends ModelDOC {
+class Documento extends ModelDoc {
 
     protected $table = 'Documentos';
 

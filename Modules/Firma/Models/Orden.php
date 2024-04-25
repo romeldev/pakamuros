@@ -3,15 +3,14 @@
 namespace Modules\Firma\Models;
 
 use App\Core\Pktool;
-use App\Models\ModelBase;
-use App\Models\ModelDOC;
+use App\Models\ModelDoc;
 use App\SIGH\Models\Maestra\Establecimiento;
 use Modules\Common\Models\Empleado;
 use Modules\Firma\Services\GRC\Parametro;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Filesystem\Filesystem;
 
-class Orden extends ModelDOC {
+class Orden extends ModelDoc {
 
     protected $table = 'OrdenesFirma';
 
