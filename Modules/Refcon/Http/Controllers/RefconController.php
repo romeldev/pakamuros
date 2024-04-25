@@ -17,7 +17,6 @@ use Modules\Refcon\Http\Resources\BuscarProcedimientoResource;
 use Illuminate\Support\Facades\Validator;
 use Modules\Common\Models\Empleado;
 use Modules\Refcon\Http\Resources\BuscarResponsableResource;
-use Modules\Refcon\Http\Resources\ConsultaReferenciaOldResource;
 use Modules\Refcon\Http\Resources\ConsultaReferenciaResource;
 
 class RefconController extends Controller
@@ -136,8 +135,18 @@ class RefconController extends Controller
             );
 
             if($res['success']){
-                $items = $res['data']->sortByDesc('FechaEnvio');
-                $res['data'] = ConsultaReferenciaOldResource::collection($items);
+                $consultas = $res['data']->sortByDesc('FechaEnvio');
+
+
+                $consultas->load([
+                	'Estado',
+                	'UpsOrigen',
+                	'UpsDestino',
+                	'EstabOrigen',
+                	'Especialidad',
+                ]);
+
+                $res['data'] = ConsultaReferenciaResource::collection($consultas);
             }
             return response()->json($res);
         }

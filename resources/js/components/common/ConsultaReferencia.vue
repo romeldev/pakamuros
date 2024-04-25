@@ -91,8 +91,8 @@
                                 <div>Estab. Origen: {{ `${referencia.EstabOrigen.Nombre} (${referencia.EstabOrigen.Codigo})` }}</div>
                                 <div>Servicio Origen: {{ `${referencia.UpsOrigen.Descripcion} (${referencia.UpsOrigen.Codigo})` }}</div>
                                 <div>Servicio Destino: {{ `${referencia.UpsDestino.Descripcion} (${referencia.UpsDestino.Codigo})` }}</div>
-                                <div v-if="referencia.CodigoEspecialidad">
-                                    Especialidad: {{ `${referencia.DescEspecialidad} (${referencia.CodigoEspecialidad})` }}
+                                <div v-if="referencia.Especialidad">
+                                    Especialidad: {{ `${referencia.Especialidad.Descripcion} (${referencia.Especialidad.Codigo})` }}
                                 </div>
                                 <div class="d-flex">
                                     Documento: {{ `${referencia.TipoDocumento.Descripcion} - ${referencia.NumeroDocumento}` }}
