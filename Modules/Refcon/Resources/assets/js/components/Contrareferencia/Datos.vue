@@ -48,6 +48,7 @@
 
                         <!-- IdEstabDestino -->
                         <v-col cols="12">
+                            ID: {{ form.IdEstabDestino }}
                             <v-text-field dense outlined
                                 label="Establecimiento destino"
                                 v-model="form.DescEstabDestino"

@@ -6,6 +6,7 @@ use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
@@ -91,6 +92,7 @@ class NotaIngresoStoreRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            $this->validateDocumentoNumero($validator);
             $this->validateWithConcept($validator);
         });
     }
@@ -162,6 +164,10 @@ class NotaIngresoStoreRequest extends FormRequest
                 }
                 $this->validateComprobantePago($validator);
             } else {
+                $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+                if (count($docs) > 1) {
+                    $validator->errors()->add('Detalles', 'Las devoluciones se realizan un comprobante a la vez');
+                }
                 $this->validateCuenta($validator);
             }
             if (!isset($this->FechaRecepcion)) {
@@ -206,16 +212,16 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function validateNroDocumento($validator)
     {
-        $nroDocumento = (int)$this->DocumentoNumero;
-        $mov = MovIngreso::query()
-            // ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
-            // ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
-            ->whereNroDocumento($nroDocumento)
-            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-            ->where('idTipoConcepto', $this->IdTipoConcepto)
-            ->first();
-        if ($mov) {
-            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        $nroDocumento = $this->DocumentoNumero;
+        if (trim($nroDocumento) != '') {
+            $mov = MovIngreso::query()
+                ->whereNroDocumento($nroDocumento)
+                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+                ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->first();
+            if ($mov) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+            }
         }
     }
 

@@ -1,7 +1,13 @@
+import { template } from "lodash"
 import Vue from "vue"
 
 const mixin = {
+
     methods: {
+
+        $showDoc(id) {
+            window.open(`/firma/docs/${id}`, '_blank')
+        },
 
 
         $hasRol(value) {

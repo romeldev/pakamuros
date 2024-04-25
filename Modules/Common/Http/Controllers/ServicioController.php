@@ -33,7 +33,7 @@ class ServicioController extends Controller
         $query
             ->orderBy('IdDepartamento')
             ->orderBy('Nombre');
-
+                    
         $records = $query->paginate($request->itemsPerPage);      
         return ServicioResource::collection($records);
     }

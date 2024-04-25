@@ -63,6 +63,10 @@ class ComprobanteDocResource extends JsonResource
             'nro_doc_receptor'      => $haveDataAdic ? $datoAdicional->nro_doc_receptor : $this->NumDocRaw,
             'razon_social_receptor' => $haveDataAdic ? $datoAdicional->razon_social_receptor : $this->RazonSocial,
             //'Total' => sunatMoney($this->Total),
+
+
+            'FechaEmision'         => $this->FechaCobranza,
+
         ];
         return parent::toArray($request);
     }

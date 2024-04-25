@@ -119,7 +119,7 @@ export default {
       isReadonly: false,
       isReprog: false,
       isMultiple: true,
-      action: null,
+      action: null,      
       apiTurnos: "/programacion/turnos",
       apiServicios: "/programacion/servicios",
       apiMedicos: "/programacion/medico",

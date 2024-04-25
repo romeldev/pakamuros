@@ -30,6 +30,7 @@ class MovimientoController extends Controller
     }
     public function donwload(Request $request, $type)
     {
+        ini_set('max_execution_time', 0);
         $resources = [];
         $resources['records'] = MovResource::collection($this->getRecords($request->all())->get())->toArray($request);
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'FARMOVIMIENTO', 'GEN_EXCEL_MOV_FARM', '');

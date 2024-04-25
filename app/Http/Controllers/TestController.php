@@ -1,16 +1,21 @@
 <?php
 namespace App\Http\Controllers;
 
-use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Refcon\Models\Contrareferencia;
-use Modules\Refcon\Services\Reporter;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ReadImport;
+use Modules\Common\Models\Establecimiento;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('test....');
+        $establecimientos = Establecimiento::all();
+
+        $data = Excel::toCollection(new ReadImport(), base_path('database/seeds/data/MAESTRO_EESS_TMP.xlsx'))[0];
+
+        dd($data);
+        
     }
 }

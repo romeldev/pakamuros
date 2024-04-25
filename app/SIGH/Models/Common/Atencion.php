@@ -52,6 +52,7 @@ use Modules\SISPRO\Models\FuaAtencion;
 use NumberFormatter;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
+use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 
 class Atencion extends ModelSIGH
 {
@@ -235,6 +236,11 @@ class Atencion extends ModelSIGH
         return $query->firstWhere('IdCuentaAtencion', $IdCuenta);
     }
 
+    public static function findByCuenta ($value)
+    {
+        return self::where('IdCuentaAtencion', $value)->first();
+    }
+
     public function getIdTipoFinanciamientoAttribute()
     {
         return $this->IdFormaPago;
@@ -286,6 +292,13 @@ class Atencion extends ModelSIGH
     // {
     //     return $this->hasOne(Fua::class, 'IdAtencion', 'IdAtencion')->withDefault();
     // }
+
+    public function contrareferencia()
+    {
+        return $this->hasOne(SolicitudRefcon::class, 'IdAtencion', 'IdAtencion')
+            ->where('tipo', SolicitudRefcon::TIPO_CONTRAREFERENCIA)
+            ->withDefault();
+    }
 
     public function fua()
     {

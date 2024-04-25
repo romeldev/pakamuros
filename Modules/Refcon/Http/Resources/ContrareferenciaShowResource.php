@@ -27,7 +27,7 @@ class ContrareferenciaShowResource extends JsonResource
             'IdServicioOrigen' => $this->IdServicioOrigen,
             'IdServicioDestino' => $this->IdServicioDestino,
             'IdEspecialidad' => $this->IdEspecialidad,
-            'IdCondicionPaciente' => $this->IdCondicionPaciente,
+            'IdCondicionPacienteCon' => $this->IdCondicionPacienteCon,
             'IdCalificacionReferencia' => $this->IdCalificacionReferencia,
             'CalificacionReferenciaComentario' => $this->CalificacionReferenciaComentario,
             'DescEstabOrigen' => $this->EstabOrigen->Nombre,
@@ -51,18 +51,11 @@ class ContrareferenciaShowResource extends JsonResource
 
             "Transportes" => $this->SolicitudTransportes->pluck('IdTipoTransporte'),
 
-            // "Cita": {
-            //     "IdSiaSis": "14112759",
-            //     "IdFinanciador": 2,
-            //     "IdTipoSeguro": 1,
-            //     "NroSeguro": "2-27824993",
-            //     "FechaVenceSeguro": null,
-            //     "FechaVencimiento": null
-            // },
-
- 
-            // "Estado": null,
-            // "Enviar": false
+            'Enviado' => $this->FechaEnvio? $this->FechaEnvio->format('d/m/Y H:i'): null,
+            'Estado' => $this->Estado,
+            'UuidDocumento' => $this->Documento->Uuid,
+            'IdDocumento' => $this->Documento->IdDocumento,
+            'TieneFirmas' => $this->Documento->TieneFirmas,
         ];
     }
 }
