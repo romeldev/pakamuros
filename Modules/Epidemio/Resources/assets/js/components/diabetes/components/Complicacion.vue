@@ -10,7 +10,7 @@
             <v-row dense>
                 <v-col cols="12">
                     <v-checkbox dense label="El caso fue evaluado?" hide-details="auto" class="custom-checkbox"
-                        :false-value="0" :true-value="1" v-model="data.Evaluado" />
+                        :false-value="2" :true-value="1" v-model="data.Evaluado" />
                     <hr class="my-2">
                 </v-col>
                 <v-col cols="12" sm="6">

@@ -95,7 +95,7 @@
                 </v-col>
                 <v-col cols="12">
                     <v-checkbox dense label="Recibión educación en diabetes" hide-details="auto" class="custom-checkbox"
-                        :false-value="0" :true-value="1" v-model="data.Educacion" />
+                        :false-value="2" :true-value="1" v-model="data.Educacion" />
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdCumplimiento"

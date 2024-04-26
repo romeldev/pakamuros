@@ -73,15 +73,15 @@
                         <v-col cols="4">
                             <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
                                 label="Tiene seguro?" dense :color="data.TieneSeguro ? 'success' : 'error'"
-                                class="custom-checkbox" hide-details>
+                                class="custom-checkbox" hide-details  :false-value="2" :true-value="1" >
                             </v-checkbox>
                         </v-col>
-                        <v-col cols="4" v-if="data.TieneSeguro">
+                        <v-col cols="4" v-if="data.TieneSeguro == 1">
                             <v-text-field label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
                                 :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined>
                             </v-text-field>
                         </v-col>
-                        <v-col cols="4" v-if="data.TieneSeguro">
+                        <v-col cols="4" v-if="data.TieneSeguro == 1">
                             <v-text-field label="Otro seguro" hide-details="auto" v-model="data.OtroSeguro"
                                 :error-messages="errors.get('OtroSeguro')" :readonly="readonly" dense outlined>
                             </v-text-field>
