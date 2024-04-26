@@ -109,13 +109,13 @@ class CommonController extends Controller
             ->map(function ($especialidad) {
                 $productos = [];
 
-                if ($especialidad->EspecialidadCe->IdProductoConsulta) {
+                if (optional($especialidad->EspecialidadCe)->IdProductoConsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoConsulta->IdProducto,
                         'text' => $especialidad->EspecialidadCe->ProductoConsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoConsulta->Nombre,
                     ];
                 }
-                if ($especialidad->EspecialidadCe->IdProductoInterconsulta) {
+                if (optional($especialidad->EspecialidadCe)->IdProductoInterconsulta) {
                     $productos[] = [
                         'value' => $especialidad->EspecialidadCe->ProductoInterconsulta->IdProducto,
                         'text' => $especialidad->EspecialidadCe->ProductoInterconsulta->Codigo . ' - ' . $especialidad->EspecialidadCe->ProductoInterconsulta->Nombre,
