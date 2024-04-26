@@ -1,8 +1,9 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('OrdenesPatologia', 'A')" @click:create="$emit('click:crud')">
+            <CDataFilter v-model="form.seeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can('OrdenesPatologia', 'A')"
+                @click:create="$emit('click:crud')">
                 <template #body.append>
                     <v-col cols="12" md="1">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
@@ -24,8 +25,8 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="1">
-                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -34,8 +35,8 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Fecha Final" type="date" v-model="form.fechaFin" hide-details dense
+                            outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -46,7 +47,7 @@
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
                 <template slot="ApellidosNombres" slot-scope="{ item }">
-                    {{ item.ApellidosNombres | capitalize}}
+                    {{ item.ApellidosNombres | capitalize }}
                 </template>
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD-MM-YYYY HH:mm") }}
@@ -141,7 +142,7 @@
                                     Editar exámenes</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="eliminar(item)" color="red" v-if="verificarPermiso(item) && puedeEliminar
-                                ">
+                ">
                                 <v-list-item-title class="red--text">
                                     <v-icon color="red" left>mdi-trash-can-outline</v-icon>
                                     Eliminar</v-list-item-title>
@@ -373,7 +374,16 @@ export default {
             });
         },
         echoAction({ action, orden, message }) {
+            if (!this.matchFilter(orden)) return;
             let foundIndex = null;
+            let customToast = Toastr;
+            customToast.options = {
+                closeButton: true,
+                timeOut: 8000,
+                preventDuplicates: false,
+                preventOpenDuplicates: false,
+                positionClass: "toast-top-right",
+            };
             if (this.form.IdArea != null) {
                 foundIndex = orden.Areas.findIndex(
                     (x) => x.IdAreaLaboratorio == this.form.IdArea
@@ -385,21 +395,21 @@ export default {
             message = message.toUpperCase();
             switch (action) {
                 case "Registrar":
-                    Toastr.info(message);
+                    customToast.info(message);
                     this.$refs.dataTable?.records.unshift(orden);
                     this.$refs.dataTable?.records.splice(-1, 1);
                     break;
                 case "Resultado":
-                    Toastr.warning(message);
+                    customToast.warning(message);
                     this.ordenUpdate(orden);
                     break;
                 case "ActualizoImpresion":
-                    Toastr.warning(message);
+                    customToast.warning(message);
                     this.ordenUpdate(orden);
                     break;
                 case "Completo":
                     this.ordenUpdate(orden);
-                    Toastr.success(message);
+                    customToast.success(message);
                     break;
                 case "EditarExamenes":
                     Swal.fire({
@@ -422,10 +432,9 @@ export default {
                             });
                         }
                     });
-                    //Toastr.error(message);
                     break;
                 case "Eliminar":
-                    Toastr.error(message);
+                    customToast.error(message);
                     foundIndex = this.$refs.dataTable?.records.findIndex(
                         (x) => x.IdOrdenLaboratorio === orden.IdOrdenLaboratorio
                     );
@@ -455,6 +464,26 @@ export default {
                 this.$refs.dataTable?.replaceRecords(_items);
             }
         },
+        matchFilter(item) {
+            let filter = this.form.data();
+            let match = true;
+            if (!this.isNull(filter.hc, true)) {
+                match = match && item.NroHistoriaClinica == filter.hc;
+            }
+            if (!this.isNull(filter.ApellidosNombres, true)) {
+                match = match && item.ApellidosNombres == filter.ApellidosNombres;
+            }
+            if (!this.isNull(filter.IdArea, true)) {
+                match = match && item.Areas.some(x => x.IdAreaLaboratorio == filter.IdArea);
+            }
+            if (!this.isNull(filter.Estado, true)) {
+                match = match && item.Estado == filter.Estado;
+            }
+            if (!this.isNull(filter.IdReceta, true)) {
+                match = match && item.IdReceta == filter.IdReceta;
+            }
+            return match;
+        }
     },
 };
 </script>
