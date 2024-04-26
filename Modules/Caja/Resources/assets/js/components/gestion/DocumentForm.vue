@@ -185,7 +185,9 @@
                                     <template #item="{ item }">
                                         <v-list-item-content>
                                             <v-list-item-title>
-                                                {{ `[S/.${item.PrecioUnitario}] - ${item.text}` }}
+                                                <div class="text-wrap"  style="width: 40rem;">
+                                                    {{ `[S/.${item.PrecioUnitario}] - ${item.text}` }}
+                                                </div>
                                             </v-list-item-title>
                                         </v-list-item-content>
                                     </template>
