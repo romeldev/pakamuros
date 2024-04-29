@@ -1,9 +1,9 @@
 <?php
 
-use App\Models\Admision\TipoDocIdentidad;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\Epidemio\Database\Seeders\TipoDocumentoTableSeeder;
 
 class AddCodigoEpidemioToTiposDocIdentidadTable extends Migration
 {
@@ -17,13 +17,9 @@ class AddCodigoEpidemioToTiposDocIdentidadTable extends Migration
         Schema::connection('sigh')->table('TiposDocIdentidad', function (Blueprint $table) {
             $table->string('CodigoEpidemio', 1)->default(3);
         });
-        $docs = TipoDocIdentidad::get();
-        $dni = $docs->where('IdDocIdentidad', 1)->first();
-        $dni->CodigoEpidemio = 1;
-        $dni->save();
-        $ce = $docs->where('IdDocIdentidad', 2)->first();
-        $ce->CodigoEpidemio = 2;
-        $ce->save();
+        //call seeder
+        $seeder = new TipoDocumentoTableSeeder();
+        $seeder->run();
     }
 
     /**
