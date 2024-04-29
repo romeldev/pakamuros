@@ -420,6 +420,7 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // Obtener API KEY DE CAJERO
         // *****************************************************************
         // *****************************************************************
+        $configuracion = app('config')->get('facturacion');
 
         $empleado = Empleado::find($idCajero);
         $key = null;
@@ -432,13 +433,13 @@ class IntegracionFacturacionFarmaciaController extends Controller
         // *****************************************************************
 
         $curl = curl_init();
-        $configuracion = app('config')->get('facturacion');
         $endpoint = $configuracion["endpoint"];
         $endpoint = $endpoint . $route;
         // $keyAutorization    = $configuracion["key_autorization"];
         $keyAutorization = $key;
 
         curl_setopt_array($curl, array(
+            CURLOPT_SSL_VERIFYPEER => false,
             CURLOPT_URL => $endpoint,
             CURLOPT_RETURNTRANSFER => true,
             CURLOPT_ENCODING => '',
