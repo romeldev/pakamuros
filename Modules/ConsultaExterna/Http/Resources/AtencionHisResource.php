@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionHisResource extends JsonResource
@@ -19,14 +20,19 @@ class AtencionHisResource extends JsonResource
         foreach ($this->AtencionDiagnosticos as $key => $dx) {
             $item = (object) [
                 'Orden' => $counter,
-                'Descripcion' => $dx->Diagnostico->Descripcion,
+                'Descripcion' =>    $dx->Diagnostico->Descripcion,
                 'TipoP'     =>  $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
                 'TipoD'     =>  $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
                 'TipoR'     =>  $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
                 'Lab1'      =>  $dx->HisLab->Valor ?? '',
                 'Lab2'      =>  $dx->HisLab2->Valor ?? '',
                 'Lab3'      =>  $dx->HisLab3->Valor ?? '',
+                'IdLab1'    =>  $dx->IdHisLab,
+                'IdLab2'    =>  $dx->IdHisLab2,
+                'IdLab3'    =>  $dx->IdHisLab3,
                 'Codigo'    =>  trim($dx->Diagnostico->codigoCIEsinPto) ,//$dx->Diagnostico->Codigo,
+                'TipoAct'   =>  'DX',
+                'IdSubClasificacionDX'  => $dx->IdSubclasificacionDx
             ];
             $detalles->push($item);
             $counter++;
@@ -34,19 +40,22 @@ class AtencionHisResource extends JsonResource
 
         foreach ($this->Procedimientos as $key => $procedimiento) {
 
-            //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
             $subClasificacionDx = $procedimiento->SubClasificacionDx;
 
             $item = (object) [
                 'Orden' => $counter,
-                'Descripcion'   => $procedimiento->Producto->Nombre,
-                'TipoP'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
-                'TipoD'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
-                'TipoR'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
-                'Lab1'          => $procedimiento->HisLab->Valor ?? '',
-                'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
-                'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
-                'Codigo'        => trim($procedimiento->Producto->Codigo),
+                'Descripcion'   =>  $procedimiento->Producto->Nombre,
+                'TipoP'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
+                'TipoD'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
+                'TipoR'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
+                'Lab1'          =>  $procedimiento->HisLab->Valor ?? '',
+                'Lab2'          =>  $procedimiento->HisLab2->Valor ?? '',
+                'Lab3'          =>  $procedimiento->HisLab3->Valor ?? '',
+                'IdLab1'        =>  $procedimiento->IdHisLab,
+                'IdLab2'        =>  $procedimiento->IdHisLab2,
+                'IdLab3'        =>  $procedimiento->IdHisLab3,
+                'Codigo'        =>  trim($procedimiento->Producto->Codigo),
+                'TipoAct'       =>  'PRO'
             ];
             $detalles->push($item);
             $counter++;
@@ -55,15 +64,24 @@ class AtencionHisResource extends JsonResource
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
+            'Edad' => $this->Edad,
+            'HoraIngreso' => $this->HoraIngreso,
+            'FechaIngreso' => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
+            'IdServicioIngreso' => $this->IdServicioIngreso,
+            'IdMedicoIngreso' => $this->IdMedicoIngreso,
+            'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,
+            'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
+            'IdTipoServicio' => $this->IdTipoServicio,
             'Paciente' => $this->Paciente,
-            'FechaIngreso' => $this->FechaIngreso,
-            'Financiamiento' => $this->IdFormaPago,
+            //'FechaIngreso' => $this->FechaIngreso,
+            'IdFinanciamiento' => $this->IdFormaPago,
             'Etnia' => $this->paciente->Etnia->IdEtniaSis,
             'DistritoProcedencia' => $this->paciente->DistritoProcedencia->Nombre
                                     .' ('.$this->paciente->DistritoProcedencia->Provincia->Nombre.')'
                                     .' ('.$this->paciente->DistritoProcedencia->Provincia->Departamento->Nombre.')',
             'CentroPoblado' => '',
             'Edad' => $this->Edad,
+            'IdEdad'  => $this->IdTipoEdad,
             'TipoEdad' => $this->TipoEdad->Codigo,
             'TipoSexo' => $this->Paciente->Sexo->IdTipoSexo,
             'CondicionS' => $this->IdTipoCondicionAlServicio,

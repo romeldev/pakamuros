@@ -115,7 +115,7 @@
                     <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
-                    <td rowspan="2" class="text-center" style="width: 80px;"></td>
+                    <td rowspan="2" class="text-center" style="width: 50px;"></td>
                 </tr>
                 <tr>
                   <td class="text-center" style="width: 20px;">P</td>
@@ -130,7 +130,13 @@
               <tbody>
                 <tr>
                     <td class="text-left">NOMBRE Y APELLIDOS: {{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</td>
-                    <td colspan="8" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }}</td>
+                    <td colspan="8" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
+                      <v-btn small icon @click="addRegistro(item.IdAtencion, det)">
+                        <v-icon small>
+                          mdi-card-plus
+                        </v-icon>
+                      </v-btn>
+                    </td>
                 </tr>
                 <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
                   <td class="text-left" style="width: 1000px;">
@@ -139,8 +145,8 @@
                             'input-cell': true,
                         }"
                         :value="det.Descripcion"
+                        @input="onFieldChange($event,item.IdAtencion, det)"
                     >
-
                   </td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
@@ -150,17 +156,12 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
                   <td style="width: 80px;">
-                      <v-btn small icon @click="handleAccion('SUBIR', indexDet, item.IdAtencion, det)">
+                      <v-btn small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-chevron-up-circle
                         </v-icon>
                       </v-btn>
-                      <v-btn small icon @click="handleAccion('BAJAR', indexDet, item.IdAtencion, det)">
-                        <v-icon small>
-                          mdi mdi-chevron-down-circle
-                        </v-icon>
-                      </v-btn>
-                      <v-btn small icon @click="handleAccion('ELIMINAR', indexDet, item.IdAtencion, det)">
+                      <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-delete
                         </v-icon>
@@ -173,6 +174,10 @@
                 <br>
               </tbody> 
             </table>
+            <v-btn v-if="items.length>0" color="primary" small rounded @click="registrar()">
+              <!--v-icon left>mdi-magnify</v-icon-->
+                Registrar
+            </v-btn>
           </v-col>
         </v-row>
       </v-card-text>
@@ -233,31 +238,67 @@ export default {
 
   methods: {
 
-    handleAccion(accion, indexDet, idAtencion, detalle){
-      /*console.log('accion::'+accion)
-      console.log('indexDet::'+indexDet)
-      console.log('idAtencion::'+idAtencion)
-      console.log('detalle::'+detalle)*/
+    addRegistro(idAtencion, detalle){
+      console.log('dddd');
+
+    },
+
+    onFieldChange(event,idAtencion, detalle){
+      clearTimeout(this.timeoutId);
+      this.timeoutId = setTimeout(() => {
+        this.updateDescripcion(event.target.value, idAtencion, detalle)
+      }, 500); 
+    },
+
+    updateDescripcion(newDescripcion,idAtencion, detalle){
+
       const orden = detalle.Orden
+      const atencion = this.items.find(item => item.IdAtencion === idAtencion);
+      if (!atencion) return;
+      const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
+      if(index !== -1){
+        atencion.Detalles[index].Descripcion = newDescripcion
+      }
+
+    },
+
+    handleAccion(accion, idAtencion, detalle){
+
+      const orden = detalle.Orden
+
       if (accion == 'ELIMINAR') {
         const index = this.items.findIndex(item => item.IdAtencion == idAtencion)
-        console.log('index::'+index)
         if (index !== -1) {
           const detalles = this.items[index].Detalles
           const indexDetalle = detalles.findIndex(detalle => detalle.Orden == orden)
-          if (indexDetalle !== -1) {
-              detalles.splice(indexDetalle, 1);
-          }
+          if (indexDetalle !== -1)detalles.splice(indexDetalle, 1)
         }
       }
 
       if (accion == 'SUBIR') {
-        
+        const atencion = this.items.find(item => item.IdAtencion === idAtencion);
+        if (!atencion) return;
+        const index = atencion.Detalles.findIndex(detalle => detalle.Orden === orden);
+        if (index <= 0) return; // Si el detalle está en la primera posición o no se encuentra, salir
+        [atencion.Detalles[index].Orden, atencion.Detalles[index - 1].Orden] = [atencion.Detalles[index - 1].Orden, atencion.Detalles[index].Orden];
+        [atencion.Detalles[index], atencion.Detalles[index - 1]] = [atencion.Detalles[index - 1], atencion.Detalles[index]];
+        this.$forceUpdate();
       }
 
-      if (accion == 'BAJAR') {
-        
+    },
+
+    async registrar(){
+      try{this.items
+        const payload  = {
+         'data': this.items
+        };
+        const { data } = await this.form.post("/his/registrar",payload);
+      }catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
       }
+
     },
 
     autoSelectMedico() {

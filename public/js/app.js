@@ -91443,29 +91443,94 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     this.autoSelectTurno();
   },
   methods: {
-    handleAccion: function handleAccion(accion, indexDet, idAtencion, detalle) {
-      /*console.log('accion::'+accion)
-      console.log('indexDet::'+indexDet)
-      console.log('idAtencion::'+idAtencion)
-      console.log('detalle::'+detalle)*/
+    addRegistro: function addRegistro(idAtencion, detalle) {
+      console.log('dddd');
+    },
+    onFieldChange: function onFieldChange(event, idAtencion, detalle) {
+      var _this = this;
+      clearTimeout(this.timeoutId);
+      this.timeoutId = setTimeout(function () {
+        _this.updateDescripcion(event.target.value, idAtencion, detalle);
+      }, 500);
+    },
+    updateDescripcion: function updateDescripcion(newDescripcion, idAtencion, detalle) {
+      var orden = detalle.Orden;
+      var atencion = this.items.find(function (item) {
+        return item.IdAtencion === idAtencion;
+      });
+      if (!atencion) return;
+      var index = atencion.Detalles.findIndex(function (detalle) {
+        return detalle.Orden === orden;
+      });
+      if (index !== -1) {
+        atencion.Detalles[index].Descripcion = newDescripcion;
+      }
+    },
+    handleAccion: function handleAccion(accion, idAtencion, detalle) {
       var orden = detalle.Orden;
       if (accion == 'ELIMINAR') {
         var index = this.items.findIndex(function (item) {
           return item.IdAtencion == idAtencion;
         });
-        console.log('index::' + index);
         if (index !== -1) {
           var detalles = this.items[index].Detalles;
           var indexDetalle = detalles.findIndex(function (detalle) {
             return detalle.Orden == orden;
           });
-          if (indexDetalle !== -1) {
-            detalles.splice(indexDetalle, 1);
-          }
+          if (indexDetalle !== -1) detalles.splice(indexDetalle, 1);
         }
       }
-      if (accion == 'SUBIR') {}
-      if (accion == 'BAJAR') {}
+      if (accion == 'SUBIR') {
+        var atencion = this.items.find(function (item) {
+          return item.IdAtencion === idAtencion;
+        });
+        if (!atencion) return;
+        var _index = atencion.Detalles.findIndex(function (detalle) {
+          return detalle.Orden === orden;
+        });
+        if (_index <= 0) return; // Si el detalle está en la primera posición o no se encuentra, salir
+        var _ref = [atencion.Detalles[_index - 1].Orden, atencion.Detalles[_index].Orden];
+        atencion.Detalles[_index].Orden = _ref[0];
+        atencion.Detalles[_index - 1].Orden = _ref[1];
+        var _ref2 = [atencion.Detalles[_index - 1], atencion.Detalles[_index]];
+        atencion.Detalles[_index] = _ref2[0];
+        atencion.Detalles[_index - 1] = _ref2[1];
+        this.$forceUpdate();
+      }
+    },
+    registrar: function registrar() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var payload, _yield$_this2$form$po, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this2.items;
+              payload = {
+                'data': _this2.items
+              };
+              _context.next = 5;
+              return _this2.form.post("/his/registrar", payload);
+            case 5:
+              _yield$_this2$form$po = _context.sent;
+              data = _yield$_this2$form$po.data;
+              _context.next = 12;
+              break;
+            case 9:
+              _context.prev = 9;
+              _context.t0 = _context["catch"](0);
+              _this2.$toast("error", _context.t0.message);
+            case 12:
+              _context.prev = 12;
+              _this2.loadingMeta = false;
+              return _context.finish(12);
+            case 15:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 9, 12, 15]]);
+      }))();
     },
     autoSelectMedico: function autoSelectMedico() {
       var _this$$user$medico;
@@ -91533,76 +91598,76 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     getMeta: function getMeta() {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$_this$form$get, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this.loadingMeta = true;
-              params = {
-                service: "getMetaReporteHis"
-              };
-              _context.next = 5;
-              return _this.form.get("/externa/common", {
-                params: params
-              });
-            case 5:
-              _yield$_this$form$get = _context.sent;
-              data = _yield$_this$form$get.data;
-              _this.meta = data;
-              _this.loadedMeta = true;
-              _context.next = 14;
-              break;
-            case 11:
-              _context.prev = 11;
-              _context.t0 = _context["catch"](0);
-              _this.$toast("error", _context.t0.message);
-            case 14:
-              _context.prev = 14;
-              _this.loadingMeta = false;
-              return _context.finish(14);
-            case 17:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    getData: function getData() {
-      var _this2 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var params, _yield$_this2$form$ge, data;
+        var params, _yield$_this3$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              params = _objectSpread({}, _this2.form.data());
-              _context2.next = 4;
-              return _this2.form.get("/externa/atenciones/reporte/his-config", {
+              _this3.loadingMeta = true;
+              params = {
+                service: "getMetaReporteHis"
+              };
+              _context2.next = 5;
+              return _this3.form.get("/externa/common", {
                 params: params
               });
-            case 4:
-              _yield$_this2$form$ge = _context2.sent;
-              data = _yield$_this2$form$ge.data;
-              _this2.items = data.data;
-              console.log(JSON.stringify(data));
-              _context2.next = 13;
+            case 5:
+              _yield$_this3$form$ge = _context2.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.meta = data;
+              _this3.loadedMeta = true;
+              _context2.next = 14;
               break;
-            case 10:
-              _context2.prev = 10;
+            case 11:
+              _context2.prev = 11;
               _context2.t0 = _context2["catch"](0);
-              _this2.$toast("error", _context2.t0.message);
-            case 13:
-              _context2.prev = 13;
-              _this2.loadingMeta = false;
-              return _context2.finish(13);
-            case 16:
+              _this3.$toast("error", _context2.t0.message);
+            case 14:
+              _context2.prev = 14;
+              _this3.loadingMeta = false;
+              return _context2.finish(14);
+            case 17:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 10, 13, 16]]);
+        }, _callee2, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    getData: function getData() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var params, _yield$_this4$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.prev = 0;
+              params = _objectSpread({}, _this4.form.data());
+              _context3.next = 4;
+              return _this4.form.get("/externa/atenciones/reporte/his-config", {
+                params: params
+              });
+            case 4:
+              _yield$_this4$form$ge = _context3.sent;
+              data = _yield$_this4$form$ge.data;
+              _this4.items = data.data;
+              console.log(JSON.stringify(data));
+              _context3.next = 13;
+              break;
+            case 10:
+              _context3.prev = 10;
+              _context3.t0 = _context3["catch"](0);
+              _this4.$toast("error", _context3.t0.message);
+            case 13:
+              _context3.prev = 13;
+              _this4.loadingMeta = false;
+              return _context3.finish(13);
+            case 16:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[0, 10, 13, 16]]);
       }))();
     }
   }
@@ -208762,7 +208827,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, _vm._l(_vm.items, function (item, index) {
+  }, [_vm._l(_vm.items, function (item, index) {
     return _c("table", {
       key: index,
       staticStyle: {
@@ -208806,7 +208871,7 @@ var render = function render() {
     }, [_vm._v("CODIGO CIE/CPT")]), _vm._v(" "), _c("td", {
       staticClass: "text-center",
       staticStyle: {
-        width: "80px"
+        width: "50px"
       },
       attrs: {
         rowspan: "2"
@@ -208848,7 +208913,21 @@ var render = function render() {
       attrs: {
         colspan: "8"
       }
-    }, [_vm._v("(*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format("DD/MM/YYYY")))])]), _vm._v(" "), _vm._l(item.Detalles, function (det, indexDet) {
+    }, [_vm._v("(*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format("DD/MM/YYYY")) + " \n                  "), _c("v-btn", {
+      attrs: {
+        small: "",
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.addRegistro(item.IdAtencion, _vm.det);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("\n                      mdi-card-plus\n                    ")])], 1)], 1)]), _vm._v(" "), _vm._l(item.Detalles, function (det, indexDet) {
       return _c("tr", {
         key: indexDet,
         staticClass: "hover-row"
@@ -208863,6 +208942,11 @@ var render = function render() {
         },
         domProps: {
           value: det.Descripcion
+        },
+        on: {
+          input: function input($event) {
+            return _vm.onFieldChange($event, item.IdAtencion, det);
+          }
         }
       })]), _vm._v(" "), _c("td", {
         staticClass: "text-center",
@@ -208910,7 +208994,7 @@ var render = function render() {
         },
         on: {
           click: function click($event) {
-            return _vm.handleAccion("SUBIR", indexDet, item.IdAtencion, det);
+            return _vm.handleAccion("SUBIR", item.IdAtencion, det);
           }
         }
       }, [_c("v-icon", {
@@ -208924,21 +209008,7 @@ var render = function render() {
         },
         on: {
           click: function click($event) {
-            return _vm.handleAccion("BAJAR", indexDet, item.IdAtencion, det);
-          }
-        }
-      }, [_c("v-icon", {
-        attrs: {
-          small: ""
-        }
-      }, [_vm._v("\n                      mdi mdi-chevron-down-circle\n                    ")])], 1), _vm._v(" "), _c("v-btn", {
-        attrs: {
-          small: "",
-          icon: ""
-        },
-        on: {
-          click: function click($event) {
-            return _vm.handleAccion("ELIMINAR", indexDet, item.IdAtencion, det);
+            return _vm.handleAccion("ELIMINAR", item.IdAtencion, det);
           }
         }
       }, [_c("v-icon", {
@@ -208952,7 +209022,18 @@ var render = function render() {
         colspan: "9"
       }
     })]), _vm._v(" "), _c("br")], 2)]);
-  }), 0)], 1)], 1)], 1);
+  }), _vm._v(" "), _vm.items.length > 0 ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      small: "",
+      rounded: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.registrar();
+      }
+    }
+  }, [_vm._v("\n            Registrar\n        ")]) : _vm._e()], 2)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
