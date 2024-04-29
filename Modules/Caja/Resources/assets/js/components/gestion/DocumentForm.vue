@@ -181,7 +181,17 @@
                         <v-row>
                             <v-col cols="10">
                                 <v-autocomplete v-model="servicioSelected" :disabled="disables.items" :items="servicios"
-                                    ref="servicioRef" label="Servicios" hide-details="auto" dense></v-autocomplete>
+                                    ref="servicioRef" label="Servicios" hide-details="auto" dense>
+                                    <template #item="{ item }">
+                                        <v-list-item-content>
+                                            <v-list-item-title>
+                                                <div class="text-wrap"  style="width: 40rem;">
+                                                    {{ `[S/.${item.PrecioUnitario}] - ${item.text}` }}
+                                                </div>
+                                            </v-list-item-title>
+                                        </v-list-item-content>
+                                    </template>
+                                </v-autocomplete>
                             </v-col>
                             <v-col cols="2">
                                 <v-text-field append-outer-icon="mdi-plus-circle-outline"
@@ -440,7 +450,8 @@ export default {
             return filtered.map((x) => {
                 return {
                     value: x.IdProducto,
-                    text: x.Codigo + "-" + x.Nombre,
+                    PrecioUnitario: x.PrecioUnitario,
+                    text: `(${x.Codigo}) ${x.Nombre}`,
                 };
             });
         },

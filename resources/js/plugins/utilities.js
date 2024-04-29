@@ -1,7 +1,7 @@
 export default {
     install(Vue, options) {
-        Vue.prototype.isNull = function (value) {
-            return value === null || value === undefined;
+        Vue.prototype.isNull = function (value, strict = false) {
+            return value === null || value === undefined || (strict ? value === '' : false);
         }
         Vue.prototype.isNotNull = function (value) {
             return value !== null && value !== undefined;
