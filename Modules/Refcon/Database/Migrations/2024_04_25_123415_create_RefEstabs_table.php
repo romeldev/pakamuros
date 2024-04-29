@@ -51,7 +51,10 @@ class CreateRefEstabsTable extends Migration
 
     public function seed()
     {
-        $data = Excel::toCollection(new ReadImport(), base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'))[0];
+        $path = realpath(base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'));
+
+        $data = Excel::toCollection(new ReadImport(), $path)[0];
+        // $data = Excel::toCollection(new ReadImport(), base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'))[0];
 
         $data = collect($data)->map(function($row) {
             $codigo_unico= $row['codigo_unico']? strval($row['codigo_unico']): null;
