@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
+use Modules\Epidemio\Database\Seeders\PaisDatabaseSeeder;
 
 class AddCodigoEpidemioToPaisesTable extends Migration
 {
@@ -16,6 +17,9 @@ class AddCodigoEpidemioToPaisesTable extends Migration
         Schema::connection('sigh')->table('Paises', function (Blueprint $table) {
             $table->string('CodigoEpidemio', 3)->nullable();
         });
+        //call seeder
+        $seeder = new PaisDatabaseSeeder();
+        $seeder->run();
     }
 
     /**

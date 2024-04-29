@@ -3,6 +3,7 @@
 namespace Modules\Epidemio\Database\Seeders;
 
 use App\Imports\ReadImport;
+use App\SIGH\Models\Maestra\Pais;
 use Illuminate\Database\Seeder;
 use Illuminate\Database\Eloquent\Model;
 use Maatwebsite\Excel\Facades\Excel;
@@ -28,5 +29,12 @@ class PaisDatabaseSeeder extends Seeder
                 'Descripcion' => $item['Descripcion'],
             ];
         })->values()->toArray();
+
+        foreach ($items as $item) {
+            $pais = Pais::where('Nombre', $item['Descripcion'])->first();
+            if (!$pais) continue;
+            $pais->CodigoEpidemio = $item['Codigo'];
+            $pais->save();
+        }
     }
 }
