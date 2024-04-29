@@ -53,6 +53,8 @@ class CreateRefEstabsTable extends Migration
     {
         $path = realpath(base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'));
 
+        dd($path);
+
         $data = Excel::toCollection(new ReadImport(), $path)[0];
         // $data = Excel::toCollection(new ReadImport(), base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'))[0];
 
