@@ -51,7 +51,10 @@ class CreateRefEstabsTable extends Migration
 
     public function seed()
     {
-        $path = realpath(base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'));
+
+
+        $path = realpath(__DIR__ . '/../Seeder/data/MAESTRO_EESS.xlsx');
+        // $path = realpath(base_path('Modules\Refcon\Database\Seeders\data\MAESTRO_EESS.xlsx'));
 
         dd($path);
 
