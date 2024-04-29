@@ -42,10 +42,12 @@
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
-                        <v-card outlined>
-                            <v-card-subtitle class="d-flex py-2">
-                                <b>CITA</b>
-                            </v-card-subtitle>
+                        <row>
+                            <v-col cols="12">
+                                <v-card outlined>
+                                <v-card-subtitle class="d-flex py-2">
+                                    <b>CITA</b>
+                                </v-card-subtitle>
                             <v-divider class="my-0"></v-divider>
                             <v-card-text>
                                 <v-row>
@@ -179,7 +181,11 @@
                                 </v-row>
                             </v-card-text>
                         </v-card>
+                            </v-col>
+                        </row>
+                        
                     </v-col>
+                    
                     <!-- FINANCIAMIENTO y REFERENCIA -->
                     <v-col cols="12" sm="6">
                         <v-row>
@@ -367,6 +373,7 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
+                            
                         </v-row>
                     </v-col>
 
@@ -547,6 +554,10 @@ export default {
                 IdProductoCita: null,
                 IdCita: null,
                 EsCitaAdicional: false,
+
+                IdCuentaVinculada:false,
+                IdOrdenPagoVinculada:false
+
             }),
 
             action: null,
