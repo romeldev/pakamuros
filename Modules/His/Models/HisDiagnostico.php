@@ -3,6 +3,7 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\Diagnostico;
 
 class HisDiagnostico extends ModelSIGH
 {
@@ -27,6 +28,13 @@ class HisDiagnostico extends ModelSIGH
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
     ];
+
+
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'Codigo', 'codigoCIEsinPto')->withDefault();
+    }
+
 
 
 }

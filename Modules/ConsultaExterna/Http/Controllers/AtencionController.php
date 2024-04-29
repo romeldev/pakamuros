@@ -293,57 +293,6 @@ class AtencionController extends Controller
         return $view;
     }
 
-    public function hisConfig(Request $request)
-    {   
-        //dd($request->IdServicio);
-        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
-        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
-        $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
-        
-
-        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
-        $IdServicio = $request->IdServicio;
-        $IdMedico = $request->IdMedico; // Empleado: 1963
-
-        $fechaInicio = Carbon::create($request->FechaInicio);
-        $fechaFin = Carbon::create($request->FechaFin);
-
-        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
-
-        $servicio = Servicio::find($IdServicio);
-
-        $medico = Medico::find($IdMedico);
-
-        $query = Atencion::where('IdServicioIngreso', $IdServicio)
-            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-            ->whereNotNull('FechaEgreso')
-            ->where('IdMedicoIngreso', $IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
-            ->with([
-                'Paciente.DistritoProcedencia.Provincia.Departamento',
-                'Paciente.Etnia',
-                'AtencionDiagnosticos.Diagnostico',
-                'AtencionDiagnosticos.HisLab',
-                'AtencionDiagnosticos.HisLab2',
-                'AtencionDiagnosticos.HisLab3',
-                'AtencionDiagnosticos.SubClasificacionDx',
-            ])
-            ->when($incuyeOm == true, function($q){
-                $q->with('RecetasDetallesServ.Item');
-            })
-            ->when($incluyeCpt == true, function($q){
-                $q->with(['Procedimientos',
-                            'Procedimientos.HisLab',
-                            'Procedimientos.HisLab2',
-                            'Procedimientos.HisLab3',
-                            ]);
-            });
-
-        $atenciones = $query->get();
-
-
-        return AtencionHisResource::collection($atenciones);
-    }
 
 
     public function ticket(Request $request, Atencion $atencion)

@@ -11,7 +11,11 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('his')->group(function() {
     Route::get('/', 'HisController@index');
     Route::post('registrar', 'HisController@registrar');
+    Route::get('config', 'HisController@hisConfig');
+    Route::get('reporte/pdf', 'HisController@reporteHis');
 });

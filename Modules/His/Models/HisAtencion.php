@@ -3,6 +3,8 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Maestra\Etnia;
+use App\SIGH\Models\Maestra\Distrito;
 
 class HisAtencion extends ModelSIGH
 {
@@ -14,6 +16,9 @@ class HisAtencion extends ModelSIGH
         "IdAtencion",
         "IdServicio",
         "IdMedico",
+        "IdPaciente",
+        "FechaIngreso",
+        "HoraIngreso",
         "IdTipoServicio",
         "ApellidoPaterno",
         "ApellidoMaterno",
@@ -37,7 +42,7 @@ class HisAtencion extends ModelSIGH
         "Hb",
         "IdTipoCondicionAlServicio",
         "IdTipoCondicionALEstab",
-        "FechaAtencion",
+        
         
         "IdUsuarioCrea",
         "IdUsuarioModifica",
@@ -62,21 +67,31 @@ class HisAtencion extends ModelSIGH
         'IdSexo'            => 'integer',
         'IdTipoCondicionAlServicio' => 'integer',
         'IdTipoCondicionALEstab'    => 'integer',
-        'FechaAtencion'     => 'datetime',
+        'FechaIngreso'     => 'date',
         'IdUsuarioModifica' => 'integer',
         'FechaCrea'         => 'datetime',
         'FechaModifica'     => 'datetime',
     ];
 
 
-    public function hisDiagnosticos()
+    public function diagnosticos()
     {
         return $this->hasMany(HisDiagnostico::class, 'IdHis', 'Id');
     }
 
-    public function hisProcedimientos()
+    public function procedimientos()
     {
         return $this->hasMany(HisProcedimiento::class, 'IdHis', 'Id');
+    }
+
+    public function etnia()
+    {
+        return $this->belongsTo(Etnia::class, 'IdEtnia', 'codetni')->withDefault();
+    }
+
+    public function distritoProcedencia()
+    {
+        return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia', 'IdDistrito')->withDefault();
     }
 
 
@@ -85,7 +100,7 @@ class HisAtencion extends ModelSIGH
         if(HisAtencion::where('IdAtencion',$request['IdAtencion'])->first()) return;
 
         $this->IdAtencion       = $request['IdAtencion'];
-        //$this->IdPaciente       = $request['IdPaciente'];
+        $this->IdPaciente       = $request['IdPaciente'];
         $this->IdServicio       = $request['IdServicioIngreso'];
         $this->IdMedico         = $request['IdMedicoIngreso'];
         $this->IdTipoServicio   = $request['IdTipoServicio'];
@@ -109,9 +124,10 @@ class HisAtencion extends ModelSIGH
         $this->Peso             = $request['Peso'] ?? null;
         $this->Talla            = $request['Talla'] ?? null;
         $this->Hb               = $request['Hb'] ?? null;
-        $this->IdTipoCondicionAlServicio = $request['IdTipoCondicionAlServicio'];
+        $this->IdTipoCondicionAlServicio= $request['IdTipoCondicionAlServicio'];
         $this->IdTipoCondicionALEstab   = $request['IdTipoCondicionALEstab'];
-        $this->FechaAtencion    = $request['FechaIngreso'];
+        $this->FechaIngreso     = $request['FechaIngreso'];
+        $this->HoraIngreso      = $request['HoraIngreso'];
         
 
         $this->IdUsuarioCrea    = auth()->id();

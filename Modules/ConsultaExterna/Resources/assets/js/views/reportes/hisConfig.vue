@@ -404,7 +404,7 @@ export default {
         const params = {
           ...this.form.data()
         };
-        const { data } = await this.form.get("/externa/atenciones/reporte/his-config",{ params });
+        const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
         console.log(JSON.stringify(data));
       }catch (error) {

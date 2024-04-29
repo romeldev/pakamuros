@@ -1,8 +1,7 @@
 <?php
 
-namespace Modules\ConsultaExterna\Http\Resources;
+namespace Modules\His\Http\Resources;
 
-use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionHisResource extends JsonResource
@@ -66,7 +65,7 @@ class AtencionHisResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'Edad' => $this->Edad,
             'HoraIngreso' => $this->HoraIngreso,
-            'FechaIngreso' => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
+            'FechaIngreso' => $this->FechaIngreso,
             'IdServicioIngreso' => $this->IdServicioIngreso,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio,

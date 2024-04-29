@@ -36,5 +36,14 @@ export default {
             clave: "ID_ImprimeFormatoHIS",
             color: "",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Imprime Formato HIS 2",
+            to: {
+                name: "externa.reportes.his2",
+            },
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
     ],
 };

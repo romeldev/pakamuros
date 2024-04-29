@@ -2,11 +2,18 @@
 
 namespace Modules\His\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\His\Http\Resources\AtencionHisResource;
 use Modules\His\Models\HisAtencion;
+use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Common\Medico;
 
 class HisController extends Controller
 {
@@ -81,7 +88,7 @@ class HisController extends Controller
 
     public function registrar(Request $request){
         $data = $request->all();
-        dd($data);
+        //dd($data);
         DB::connection('sigh')->beginTransaction();
         try{
             foreach ($data as $data) {
@@ -99,5 +106,103 @@ class HisController extends Controller
 
     public function reportePdf(){
 
+    }
+
+    public function hisConfig(Request $request)
+    {   
+        //dd($request->IdServicio);
+        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
+        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
+        $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
+        
+
+        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
+        $IdServicio = $request->IdServicio;
+        $IdMedico = $request->IdMedico; // Empleado: 1963
+
+        $fechaInicio = Carbon::create($request->FechaInicio);
+        $fechaFin = Carbon::create($request->FechaFin);
+
+        //$params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+
+        //$servicio = Servicio::find($IdServicio);
+
+        //$medico = Medico::find($IdMedico);
+
+        $query = Atencion::where('IdServicioIngreso', $IdServicio)
+            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->whereNotNull('FechaEgreso')
+            ->where('IdMedicoIngreso', $IdMedico)
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
+                'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
+                'AtencionDiagnosticos.SubClasificacionDx',
+            ])
+            ->when($incuyeOm == true, function($q){
+                $q->with('RecetasDetallesServ.Item');
+            })
+            ->when($incluyeCpt == true, function($q){
+                $q->with(['Procedimientos',
+                            'Procedimientos.HisLab',
+                            'Procedimientos.HisLab2',
+                            'Procedimientos.HisLab3',
+                            ]);
+            });
+
+        $atenciones = $query->get();
+
+
+        return AtencionHisResource::collection($atenciones);
+    }
+
+    public function reporteHis(Request $request)
+    {   
+        //dd("xxxx");
+        $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
+        
+
+        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
+        $IdServicio = $request->IdServicio;
+        $IdMedico = $request->IdMedico; // Empleado: 1963
+
+        $fechaInicio = Carbon::create($request->FechaInicio);
+        $fechaFin = Carbon::create($request->FechaFin);
+
+        $params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+
+        $servicio = Servicio::find($IdServicio);
+
+        $medico = Medico::find($IdMedico);
+
+        $query = HisAtencion::where('IdServicio', $IdServicio)
+            ->where('IdMedico', $IdMedico)
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+            ->with([
+                'DistritoProcedencia.Provincia.Departamento',
+                'Etnia',
+                'Diagnosticos',
+                'Procedimientos',
+                'Diagnosticos.HisLab',
+                'Diagnosticos.HisLab2',
+                'Diagnosticos.HisLab3',
+                'Procedimientos.HisLab',
+                'Procedimientos.HisLab2',
+                'Procedimientos.HisLab3'
+            ]);
+
+        $his = $query->get();
+        //$view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
+        $view = view('consultaexterna::reports.his.index', compact('his', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin','incuyeTriaje'));
+        /*  
+
+        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        $pdf->loadHTML($view);
+        return $pdf->stream("HIS.pdf");*/
+        return $view;
     }
 }

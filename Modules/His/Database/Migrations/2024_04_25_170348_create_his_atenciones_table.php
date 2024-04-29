@@ -18,7 +18,10 @@ class CreateHisAtencionesTable extends Migration
             $table->unsignedBigInteger('IdAtencion')->unique();
             $table->unsignedBigInteger('IdServicio');
             $table->unsignedBigInteger('IdMedico');
+            $table->unsignedBigInteger('IdPaciente');
             $table->unsignedBigInteger('IdTipoServicio');
+            $table->date('FechaIngreso');
+            $table->string('HoraIngreso',5);
             $table->string('ApellidoPaterno',40);
             $table->string('ApellidoMaterno',40);
             $table->string('PrimerNombre',40);
@@ -44,7 +47,7 @@ class CreateHisAtencionesTable extends Migration
             $table->unsignedBigInteger('IdTipoCondicionAlServicio')->nullable();//
             $table->unsignedBigInteger('IdTipoCondicionALEstab')->nullable();//
 
-            $table->dateTime('FechaAtencion');
+            
             $table->dateTime('FechaCrea');
             $table->dateTime('FechaModifica')->nullable();
             $table->unsignedBigInteger('IdUsuarioCrea');

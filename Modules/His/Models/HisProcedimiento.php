@@ -3,6 +3,8 @@
 namespace Modules\His\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Modules\ConsultaExterna\Models\HisLab;
 
 class HisProcedimiento extends ModelSIGH
 {
@@ -27,6 +29,27 @@ class HisProcedimiento extends ModelSIGH
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
     ];
+
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'Codigo', 'Codigo')->withDefault();
+    }
+
+    public function hisLab()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab', 'Id')->withDefault();
+    }
+
+    public function hisLab2()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab2', 'Id')->withDefault();
+    }
+
+    public function hisLab3()
+    {
+        return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
+    }
 
 
 }
