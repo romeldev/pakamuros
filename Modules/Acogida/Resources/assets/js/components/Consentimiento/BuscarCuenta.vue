@@ -65,7 +65,7 @@ export default {
                 const params = {
                     ...this.form.data()
                 }
-                const {data} = await this.form.get(`/ce/triajes/buscar/atencion-cuenta`, {params})
+                const {data} = await this.form.get(`/common/consentimientos/buscar/atencion-cuenta`, {params})
                 this.emitResults(data)
             } catch (error) {
                 if( error.response.status == 404){
@@ -82,7 +82,7 @@ export default {
             this.$refs.BuscarPaciente.close()
             try {
                 this.loadingAtencionPaciente = true
-                const {data} = await this.form.get(`/ce/triajes/buscar/atencion-paciente/${item.IdPaciente}`)
+                const {data} = await this.form.get(`/common/consentimientos/buscar/atencion-paciente/${item.IdPaciente}`)
                 this.form.IdCuenta = data.atencion.IdCuenta
                 this.emitResults(data)
             } catch (error) {

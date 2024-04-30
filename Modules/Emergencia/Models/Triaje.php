@@ -3,12 +3,13 @@
 namespace Modules\Emergencia\Models;
 
 use App\Models\ModelBase;
-use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Servicio;
-use App\SIGH\Models\Emergencia\CausaExternaMorbilidad;
 use App\SIGH\Models\Maestra\Gravedad;
+use Modules\Emergencia\Models\Ingreso;
+use App\SIGH\Models\Emergencia\CausaExternaMorbilidad;
 
 class Triaje extends ModelBase {
 

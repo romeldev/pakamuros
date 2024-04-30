@@ -124,23 +124,27 @@ Route::prefix('common')->group(function() {
     Route::put('/sistema/parametros/{parametro}','SistemaController@updateParametro');
 
 
-    Route::apiResource('/consultorios','ConsultorioController')
+         Route::apiResource('/consultorios','ConsultorioController')
         ->parameters(['consultorios' => 'consultorio']);
 
         Route::apiResource('/establecimientos','EstablecimientoController')
         ->parameters(['establecimientos' => 'establecimientos']);
 
-        Route::apiResource('/consentimientos','ConsentimientoController')
-        ->parameters(['consentimientos' => 'consentimientos']);
+        // Route::apiResource('/consentimientos','ConsentimientoController')
+        // ->parameters(['consentimientos' => 'consentimientos']);
+        Route::apiResource('consentimientos', 'ConsentimientoController');
+        Route::get('consentimientos/buscar/atencion-cuenta', 'ConsentimientoController@buscarAtencionCuenta');
+        Route::get('consentimientos/buscar/atencion-paciente', 'ConsentimientoController@buscarAtencionPaciente');
+        Route::get('consentimientos/buscar/atencion-paciente/{paciente}', 'ConsentimientoController@buscarAtencionPaciente');
 
         Route::apiResource('/departamentos','DepartamentoHospitalController')
         ->parameters(['departamentos' => 'departamentos']);
 
 
-    Route::apiResource('/tipos-empleados','TipoEmpleadoController')
+        Route::apiResource('/tipos-empleados','TipoEmpleadoController')
         ->parameters(['tipos-empleados' => 'tipoEmpleado']);
 
-    Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
+        Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
         ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
 
 });

@@ -15,18 +15,17 @@ class CreateSmConsentimientosTable extends Migration
     {
         Schema::connection('sisjaen')->create('sm_Consentimientos', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('observaciones');
-            $table->integer('estado');
-            $table->string('img_huellaPaciente');
-            $table->string('img_huellaEmpleado');
-            $table->string('img_huellaTestigo');
-            $table->date('fecha_registro');
-            $table->integer('paciente_id');
-            $table->integer('empleado_id');
-            $table->unsignedBigInteger('testigo_id'); // Columna para la clave foránea
+            $table->string('observaciones')->nullable();
+            $table->integer('estado')->nullable();
+            $table->string('img_huellaPaciente')->nullable();
+            $table->string('img_huellaEmpleado')->nullable();
+            $table->string('img_huellaTestigo')->nullable();
+            $table->date('fecha_registro')->nullable();
+            $table->integer('paciente_id')->nullable();
+            $table->integer('empleado_id')->nullable();
+            $table->unsignedBigInteger('testigo_id')->nullable(); // Columna para la clave foránea
             $table->foreign('testigo_id')->references('id')->on('sm_Testigos'); // Definición de la clave foránea
-
-
+    
             $table->timestamps();
         });
     }
@@ -41,3 +40,4 @@ class CreateSmConsentimientosTable extends Migration
         Schema::dropIfExists('sm_Consentimientos');
     }
 }
+

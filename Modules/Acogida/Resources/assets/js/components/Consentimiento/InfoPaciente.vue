@@ -6,7 +6,7 @@
         </v-card-subtitle>
         <v-card-text>
             {{ paciente.ApellidosNombres || 'Nombre:' }} <br>
-            {{ paciente.NroHistoria || 'H.C:' }} <br>
+          H.C:  {{ paciente.NroHistoria || '' }} <br>
             <!-- Edad: {{ atencion.EdadText }} <br>
             Sexo: {{ paciente.Sexo }} <br> -->
             <!-- Nª H.C: {{ paciente.NroHistoriaClinica }} <br>  -->
@@ -32,6 +32,7 @@ export default {
 
     computed: {
         icon() {
+            console.log('info44440--->',this.paciente)
             if(this.paciente.IdTipoSexo==1){
                 return 'mdi-face-man'
             } else if(this.paciente.IdTipoSexo==2){

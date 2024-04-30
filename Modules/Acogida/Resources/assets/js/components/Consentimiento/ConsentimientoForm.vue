@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="800" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
+    <v-dialog v-model="dialog" width="600" scrollable persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -20,145 +20,141 @@
                 />
 
                 <v-row>
-                    <v-col cols="12">
-                        <InfoAtencion :action="action" :paciente="paciente" :atencion="atencion" @click:clear="clearForm()" />
+                        <v-col cols="12" sm="5">
+                            <InfoPaciente :paciente="paciente" :atencion="atencion" />
+                            <v-divider></v-divider>
+                            <!-- <v-card>
+                                <v-card-title class="py-2">
+                                    <span class="title">¿Desea agregar huellas?</span>
+                                </v-card-title>
+                                <v-card-actions>
+                                    <v-btn color="primary" @click="mostrarHuellas(true)">Sí</v-btn>
+                                    <v-btn color="error" @click="mostrarHuellas(false)">No</v-btn>
+                                </v-card-actions>
+                            </v-card>
+                            <v-divider></v-divider>  -->
+                            <!-- <v-card v-if="mostrarHuellasCard" class="p-3">
+                                <div style="display: flex; flex-direction: column; align-items: flex-start;">
+                                    <div class="d-flex align-items-center  mb-3" style="width: 100%;">
+                                        <label class="mr-2">Huella Paciente</label>
+                                        <v-btn color="green" dark class="ml-auto">Subir</v-btn>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-3" style="width: 100%;">
+                                        <label class="mr-2">Huella Testigo</label>
+                                        <v-btn color="green" dark class="ml-auto">Subir</v-btn>
+                                    </div>
+                                    <div class="d-flex align-items-center " style="width: 100%;">
+                                        <label class="mr-2">Huella Empleado</label>
+                                        <v-btn color="green" dark class="ml-auto">Subir</v-btn>
+                                    </div>
+                                </div>
+                            </v-card> -->
+                            <v-text-field dense outlined
+                                type="tel"
+                                :label="`observaciones`"
+                                v-model="form.observaciones"
+                                hide-details="auto"
+                                :error="form.errors.has('observaciones')"
+                                :error-messages="form.errors.get('observaciones')"
+                            ></v-text-field>
+                            <br>
+                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
+                             type="date" v-model="form.fecha_registro" :loading="form.busy"
+                            :error-messages="form.errors.get('fecha_registro')">
+                            </v-text-field>
+                        </v-col>  
 
-                        <span class="text-caption red--text pl-3"
-                            v-if="form.errors.has('IdOrdenPago')"
-                            v-html="form.errors.get('IdOrdenPago')"
-                        ></span>
-                    </v-col>
-
-                    <v-col cols="12" sm="5">
-                        <InfoPaciente :paciente="paciente" :atencion="atencion" />
-
-                        <InfoFiliacion class="mt-3"
-                            ref="InfoFiliacion"
-                            v-if="esAtencionSis"
-                            :loading="loadingFiliacion"   
-                        />
-
-                        <span class="text-caption red--text pl-3"
-                            v-if="form.errors.has('Filiacion.FechaCaducidad')"
-                            v-html="form.errors.get('Filiacion.FechaCaducidad')"
-                        ></span>
-                    </v-col>
-
-                    <v-col cols="12" sm="7">
-                        <v-row>
-                            <!-- Presion -->
-                            <v-col cols="6" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`"
-                                    v-model="form.Presion"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Presion')"
-                                    :error-messages="form.errors.get('Presion')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- Temperatura -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`Temp ${rangeStr(vnTemp)}`"
-                                    v-model="form.Temperatura"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Temperatura')"
-                                    :error-messages="form.errors.get('Temperatura')"
-                                    suffix="°C"
-                                ></v-text-field>
-                            </v-col>
-
-                            <!-- Pulso -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`Pulso ${rangeStr(vnPulso)}`"
-                                    v-model="form.Pulso"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Pulso')"
-                                    :error-messages="form.errors.get('Pulso')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- FrecRespiratoria -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`F.R ${rangeStr(vnFR)}`"
-                                    v-model="form.FrecRespiratoria"
-                                    hide-details="auto"
-                                    :error="form.errors.has('FrecRespiratoria')"
-                                    :error-messages="form.errors.get('FrecRespiratoria')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- FrecCardiaca -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`F.C ${rangeStr(vnFC)}`"
-                                    v-model="form.FrecCardiaca"
-                                    hide-details="auto"
-                                    :error="form.errors.has('FrecCardiaca')"
-                                    :error-messages="form.errors.get('FrecCardiaca')"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- SatO2 -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    :label="`SATO2 ${rangeStr(vnSAT)}`"
-                                    v-model="form.SatO2"
-                                    hide-details="auto"
-                                    :error="form.errors.has('SatO2')"
-                                    :error-messages="form.errors.get('SatO2')"
-                                    suffix="%"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- Peso -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    label="Peso"
-                                    v-model="form.Peso"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Peso')"
-                                    :error-messages="form.errors.get('Peso')"
-                                    suffix="Kg"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- Talla -->
-                            <v-col cols="12" sm="6">
-                                <v-text-field dense outlined
-                                    type="tel"
-                                    label="Talla"
-                                    v-model="form.Talla"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Talla')"
-                                    :error-messages="form.errors.get('Talla')"
-                                    suffix="cm"
-                                ></v-text-field>
-                            </v-col>
-                            <!-- Fecha -->
-                            <v-col cols="12">
-                                <v-text-field dense outlined
-                                    disabled
-                                    type="date"
-                                    label="Fecha de atención"
-                                    v-model="form.Fecha"
-                                    hide-details="auto"
-                                    :error="form.errors.has('Fecha')"
-                                    :error-messages="form.errors.get('Fecha')"
-                                ></v-text-field>
-                            </v-col>
-                        </v-row>
-                    </v-col>
+             
+                        <v-col cols="12" sm="7">
+                            <v-card>
+                                <!-- <v-card-title class="py-2"><v-icon left>mdi-account</v-icon>
+                                    Datos Testigo</v-card-title> -->
+                                    <v-card-title class="py-2" style="display: flex; align-items: center; justify-content: space-between;">
+                                        <div>
+                                            <v-icon left>mdi-account</v-icon>
+                                            Datos Testigo
+                                        </div>
+                                    </v-card-title>  
+                                <v-card-text>
+                                    <v-row>
+                                        <v-col cols="6" sm="6">
+                                            <v-text-field dense outlined
+                                                type="text"
+                                                :label="`Nombres`"
+                                                v-model="form.Nombres"
+                                                hide-details="auto"
+                                                :error="form.errors.has('Nombres')"
+                                                :error-messages="form.errors.get('Nombres')"
+                                            ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="6" sm="6">
+                                            <v-text-field dense outlined
+                                                type="text"
+                                                :label="`Apellido P.`"
+                                                v-model="form.ApellidoPaterno"
+                                                hide-details="auto"
+                                                :error="form.errors.has('ApellidoPaterno')"
+                                                :error-messages="form.errors.get('ApellidoPaterno')"
+                                            ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="6" sm="6">
+                                            <v-text-field dense outlined
+                                                type="text"
+                                                :label="`Apellido M.`"
+                                                v-model="form.ApellidoMaterno"
+                                                hide-details="auto"
+                                                :error="form.errors.has('ApellidoMaterno')"
+                                                :error-messages="form.errors.get('ApellidoMaterno')"
+                                            ></v-text-field>
+                                        </v-col>
+                                        <v-col cols="6" sm="6">
+                                            <v-text-field dense outlined
+                                                type="text"
+                                                :label="`D.N.I.`"
+                                                v-model="form.DNI"
+                                                hide-details="auto"
+                                                :error="form.errors.has('DNI')"
+                                                :error-messages="form.errors.get('DNI')"
+                                              
+                                            ></v-text-field>
+                                            
+                                        </v-col>
+                                    </v-row>
+                                    <br>
+                                    <!-- <div>
+                                    <v-btn text @click="limpiarFormulario">Limpiar</v-btn> 
+                                        <v-btn small rounded depressed class="mt-2"
+                                        @click="$emit('click:clear')"
+                                        v-if="action=='create'"
+                                    >
+                                         <v-icon left>mdi-delete-empty-outline</v-icon>
+                                        Limpiar
+                                    </v-btn>
+                                         <v-btn color="primary" @click="addAll">Agregar</v-btn>
+                                    </div> -->
+                                </v-card-text>
+                                <!-- <v-card-text>
+                                    <v-row>
+                                        <v-col cols="12">
+             
+                                            <v-data-table :headers="headers" :items="form.testigos" >
+                                             
+                                                <template v-slot:[`item.Nombres`]="{ item, index }">
+                                                    <input type="text" v-model="item.Nombres"  />
+                                                </template>
+                                                <template v-slot:[`item.DNI`]="{ item, index }">
+                                                    <input type="text" v-model="item.DNI" />
+                                                </template>
+                                            </v-data-table>
+                                        </v-col>
+                                    </v-row>
+                                </v-card-text> -->
+                            </v-card>
+                        </v-col>
                 </v-row>
             </v-card-text>
-            <v-card-actions>
-                <v-alert dense outlined type="error" v-if="_faltaPagarConsulta" icon="mdi-cash-clock">
-                    El paciente es particular, no pagó consulta médica
-                </v-alert>
+     <v-card-actions>
+             
 
                 <v-spacer></v-spacer>
                 <v-btn color="primary"
@@ -197,30 +193,44 @@ export default {
         BuscarCuenta,
         InfoAtencion,
     },
-
     data() {
         return {
-            icon: 'mdi-heart-pulse',
+            icon: 'mdi-clipboard-account-outline',
             title: 'CONSENTIMIENTO INFORMADO',
             dialog: false,
             saving: false,
             loading: false,
-
+            mostrarHuellasCard: false,
+            readonly: false,
             form: new Form({
-                IdCuenta: null,
+                id: null,
+                observaciones: null,
+                estado: null,
+                img_huellaPaciente: null,
+                img_huellaTestigo: null,
+                img_huellaEmpleado: null,
+                fecha_registro: null,
+                paciente_id: null,
+                empleado_id: null,
+                testigo_id: null,
                 NroHistoria: null,
                 IdAtencion: null,
-                Pulso: null,
-                Temperatura: null,
-                Presion: null,
-                FrecCardiaca: null,
-                FrecRespiratoria: null,
-                Peso: null,
-                Talla: null,
-                SatO2: null,
+                IdPaciente: null,
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                Nombres: null,
+                DNI: null,
+                fecha_registro: null,
+                observaciones: null,
 
-                Fecha: null,
+                testigos: []
+                
             }),
+            formCompleted: false,
+            headers: [
+                { text: "Nombres.", value: "Nombres", sortable: false, "width": "5rem" },
+                { text: "D.N.I.", value: "DNI", sortable: false, "width": "5rem"  }
+            ],
 
             meta: {
                 valoresNormales: [],
@@ -248,13 +258,104 @@ export default {
 
             loadingFiliacion: false,
         }
+
+        
     },
+
 
     computed: {
 
+          
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
+         
+            mostrarHuellas(valor) {
+            this.mostrarHuellasCard = valor;
+        },
+
+            // async addAll() {
+
+            //     try {
+            //         this.form.testigos.push({
+        
+            //             // ApellidoPaterno: this.form.ApellidoPaterno,
+            //             // ApellidoMaterno: this.form.ApellidoMaterno,
+            //             Nombres: this.form.Nombres,
+            //             DNI: this.form.DNI,
+            //             // this.form.Nombre = "",
+                        
+                    
+            //             })
+            //     }
+            //         catch (error) {
+            //             this.$toast2('error', error);
+                        
+            //         }
+            // },
+
+            // addAll() {
+            //         // Verifica si todos los campos del formulario están completos
+            // if (this.form.Nombres && this.form.DNI) {
+            //         try {
+            //         // Agrega los datos a la tabla
+            //         this.form.testigos.push({
+            //             Nombres: this.form.Nombres,
+            //             DNI: this.form.DNI,
+            //         });
+            //         // Limpia los campos después de agregar los datos
+            //         this.form.Nombres = '';
+            //         this.form.DNI = '';
+            //         // Actualiza el estado del formulario a no completado
+            //         this.formCompleted = false;
+            //         } catch (error) {
+            //         this.$toast2('error', error);
+            //         }
+            //     } else {
+            //         this.$toast2('error', 'Completa todos los campos antes de agregar.');
+            //     }
+            // },
+  
+ 
+        //         async addAll() {
+        //     try {
+        //         // Verificar si hay datos válidos en el formulario antes de agregarlos
+        //         if (
+        //             !this.form.Nombres || 
+        //             !this.form.ApellidoPaterno ||
+        //             !this.form.ApellidoMaterno || 
+        //             !this.form.DNI ||
+        //             this.form.Nombres.trim() === '' || 
+        //             this.form.ApellidoPaterno.trim() === '' ||
+        //             this.form.ApellidoMaterno.trim() === '' ||
+        //             this.form.DNI.trim() === ''
+        //         ) {
+        //             throw new Error('Por favor complete todos los campos.');
+        //         }
+
+        //         // Agregar los datos del formulario a la tabla testigos
+        //         this.form.testigos.push({
+        //             ApellidoPaterno: this.form.ApellidoPaterno,
+        //             ApellidoMaterno: this.form.ApellidoMaterno,
+        //             Nombres: this.form.Nombres,
+        //             DNI: this.form.DNI,
+        //         });
+
+        //         // Limpiar los campos del formulario después de agregar los datos
+        //         this.form.ApellidoPaterno = '';
+        //         this.form.ApellidoMaterno = '';
+        //         this.form.Nombres = '';
+        //         this.form.DNI = '';
+
+        //         // Aquí puedes agregar cualquier otra lógica que necesites después de agregar los datos
+
+        //         console.log('Datos agregados correctamente:', this.form.testigos);
+        //     } catch (error) {
+        //         // Manejar cualquier error que pueda ocurrir durante la adición de datos
+        //         console.error('Error al agregar datos:', error);
+        //         this.$toast2('error', error.message);
+        //     }
+        // },
 
         edadDias() {
             let tipoEdad = this.atencion.IdTipoEdad
@@ -355,12 +456,13 @@ export default {
 
         handleBuscarCuenta({atencion, paciente, triaje})
         {
+            console.log('this.atencion--->',paciente)
             this.atencion = atencion
             this.paciente = paciente
             this.form.IdAtencion = atencion.IdAtencion
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
-
+            this.form.paciente_id = paciente.IdPaciente
 
             if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento)
@@ -384,26 +486,46 @@ export default {
                 try {
                     this.loading = true
                     // const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
-                      const {data} = await this.form.get(`/common/consentimientos${item.IdAtencion}`)
+                    let {data} = await this.form.get(`/common/consentimientos/${item.id}`)
+                    console.log('param2sedi11111t-->',data.data); //traigo los datos del back;
 
-                    item = data.data
+                    let paciente = {
+                        "IdPaciente": data.data.paciente_id,
+                        "ApellidosNombres": data.data.ApellidosNombres,
+                        "NroDocumento":data.data.DniNroDocumento,
+                        "NroHistoria": data.data.NroHistoria,
+                    };
+                    console.log('param2sedi2222t-->',paciente); //traigo los datos del back;
 
-                    this.form.IdCuenta = item.IdCuenta,
-                    this.form.NroHistoria = item.NroHistoriaClinica
+                    this.paciente = paciente
+                    
+                    console.log('param2sedi33333t-->',this.paciente); //traigo los datos del back;
 
-                    this.form.IdAtencion = item.IdAtencion,
-                    this.form.Pulso = item.TriajePulso
-                    this.form.Temperatura = item.TriajeTemperatura
 
-                    this.form.FrecCardiaca = item.TriajeFrecCardiaca
-                    this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
-                    this.form.Peso = item.TriajePeso
-                    this.form.Talla = item.TriajeTalla
-                    this.form.SatO2 = item.TriajeSaturacion
-                    this.form.Presion = item.TriajePresion
-                    this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
-                    this.atencion = item.Atencion
-                    this.paciente = item.Paciente
+
+                    this.form.id = item.id,
+                    this.form.observaciones = data.data.observaciones
+                    this.form.fecha_registro = data.data.fecha_registro
+                    this.form.ApellidoMaterno = data.data.ApellidoMaterno
+                    this.form.ApellidoPaterno = data.data.ApellidoPaterno
+                    this.form.DNI = data.data.DNI
+                    this.form.Nombres = data.data.Nombres
+                    this.form.testigo_id = data.data.testigo_id
+
+            //         let cabecera = data.inventarioCabeceras;
+            //            cabecera.forEach(cab => {
+                    
+            //         this.form.testigos.push({
+                      
+            //             ApellidoPaterno: cab.ApellidoPaterno,
+            //             ApellidoMaterno: cab.ApellidoMaterno,
+            //             Nombres: cab.Nombres,
+            //             DNI: cab.DNI,
+                       
+            //         });
+            //    });
+
+
 
                     if(this.esAtencionSis){
                         this.$nextTick(() => {
@@ -420,9 +542,9 @@ export default {
         },
 
         closeForm(){
-            if(this.esAtencionSis){
-                this.$refs.InfoFiliacion.clearData()
-            }
+            // if(this.esAtencionSis){
+            //     this.$refs.InfoFiliacion.clearData()
+            // }
 
             this.form.clear()
             this.form.reset()
@@ -435,21 +557,23 @@ export default {
         },
 
         async onSubmit() {
-            this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
+           // this.form.Filiacion = this.esAtencionSis? this.atencion.Filiacion: null
             // this.form.Filiacion.FechaCaducidad = '2024-01-14'
             try {
                 this.saving = true
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/common/consentimientos`: `/common/consentimientos/${this.form.IdAtencion}`
+                
+
+                const url = method=='POST'? `/common/consentimientos`: `/common/consentimientos/${this.form.id}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Triaje Registrado!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Consentimiento Registrado!')
+                    this.$emit('submited', {action: this.action, item: this.paciente, index: this.index })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Triaje Actualizado!')
+                    this.$toast('success', 'Consentimiento Actualizado!')
                     this.$emit('submited', {action: this.action, item: data.data, index: this.index })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Triaje Eliminado!')
@@ -509,9 +633,9 @@ export default {
 
                     this.atencion.Filiacion = item
 
-                    this.$nextTick(() => {
-                        this.$refs.InfoFiliacion.fillData(item)
-                    })
+                    // this.$nextTick(() => {
+                    //     this.$refs.InfoFiliacion.fillData(item)
+                    // })
 
                 }else{
                     this.$toast('warning', data.error)

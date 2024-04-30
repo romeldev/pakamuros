@@ -15,10 +15,10 @@ class CreateSmTestigosTable extends Migration
     {
         Schema::connection('sisjaen')->create('sm_Testigos', function (Blueprint $table) {
             $table->bigIncrements('id');
-            $table->string('ApellidoPaterno');
-            $table->string('ApellidoMaterno');
-            $table->string('Nombres');
-            $table->string('DNI');
+            $table->string('ApellidoPaterno')->nullable();
+            $table->string('ApellidoMaterno')->nullable();
+            $table->string('Nombres')->nullable();
+            $table->string('DNI')->nullable();
             $table->timestamps();
         });
     }

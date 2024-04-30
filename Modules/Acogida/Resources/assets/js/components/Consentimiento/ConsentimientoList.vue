@@ -27,10 +27,10 @@
                             <v-text-field dense outlined
                                 type="search"
                                 placeholder="Buscar filtro"
-                                v-model="form.BuscarTexto"
+                                v-model="form.NroHistoria"
                                 hide-details="auto"
-                                :error="form.errors.has('BuscarTexto')"
-                                :error-messages="form.errors.get('BuscarTexto')"
+                                :error="form.errors.has('NroHistoria')"
+                                :error-messages="form.errors.get('NroHistoria')"
                                 @search="getData()"
                                 class="input-prepend"
                             >
@@ -49,7 +49,7 @@
                             </v-text-field>
                         </v-col>
                         <!-- Fecha -->
-                        <v-col cols="12" sm="6" md="4">
+                        <!-- <v-col cols="12" sm="6" md="4">
                             <v-text-field dense outlined
                                 clearable
                                 type="date"
@@ -60,7 +60,7 @@
                                 :error-messages="form.errors.get('Fecha')"
                                 @keyup.enter="getData()"
                             ></v-text-field>
-                        </v-col>
+                        </v-col> -->
                     </v-row>
                 </v-col>
             </v-row>
@@ -138,7 +138,7 @@
 export default {
     data() {
         return {
-            icon: 'mdi-heart-pulse',
+            icon: 'mdi-clipboard-account-outline',
 
             title: 'CONSENTIMIENTOS',
 
@@ -146,18 +146,19 @@ export default {
 
             form: new Form({
                 IdCuenta: null,
-                BuscarPor: 'NroCuenta',
+                BuscarPor: 'NroHistoria',
+                NroHistoria: null,
                 BuscarTexto: null,
                 Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
 
             headers: [
-                { text: 'N° Consentimiento', value: 'Id' },
-                { text: 'N° Cuenta', value: 'IdCuenta' },
-                { text: 'Fecha', value: 'TriajeFecha' },
-                // { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
+                { text: 'N° Consentimiento', value: 'id' },
+                // { text: 'N° Cuenta', value: 'IdCuenta' },
+                { text: 'Fecha', value: 'fecha_registro' },
+                { text: 'N° Historia Clínica', value: 'NroHistoria' },
                 // { text: 'N° Archivo', value: 'NumeroArchivo' },
-                { text: 'Paciente', value: 'NombrePaciente' },
+                { text: 'Paciente', value: 'ApellidosNombres' },
                 // { text: 'Servicio', value: 'ServicioIngreso' },
                 // { text: 'Tipo Financiamiento', value: 'FuenteFinanciamiento' },
                 { text: '', value: 'actions', width: 100, align: 'center' },
@@ -172,10 +173,10 @@ export default {
             pageOptions: [ 10, 25, 50, 100 ],
 
             filtros: [
-                { text: 'N° Cuenta', value: 'NroCuenta' },
-                { text: 'N° Historia Clínica', value: 'NumeroHistoria' },
-                { text: 'N° Archivo', value: 'NumeroArchivo' },
-                { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
+                // { text: 'N° Cuenta', value: 'NroCuenta' },
+                { text: 'N° Historia Clínica', value: 'NroHistoria' },
+                // { text: 'N° Archivo', value: 'NumeroArchivo' },
+                // { text: 'Apellidos y Nombres', value: 'ApellidosNombres' },
             ],
         }
     },
@@ -187,6 +188,7 @@ export default {
     methods: {
         clickCrud(action='create', item=null, index=null) {
             this.$emit('click:crud', {action, item, index})
+                console.log('edit1-->',action)
         },
 
         async getData(resetPage=true) {
@@ -198,7 +200,7 @@ export default {
                     page: this.page,
                     itemsPerPage: this.itemsPerPage,
                 }
-                const {data} = await this.form.get('/common/departamentos', {params})
+                const {data} = await this.form.get('/common/consentimientos', {params}) //lista de tabla
                 this.items = data.data
                 this.totalItems = data.meta.total
 
@@ -223,6 +225,23 @@ export default {
         //         this.getData()
         //     }
         // },
+        updateItem({action, item}){
+                console.log('param2s-->',action)
+            if(action=='create'){
+                this.items.unshift(item)
+            } else if(action=='delete'){
+                const foundIndex = this.items.findIndex(x => x.id == item.id)
+                this.items.splice(foundIndex, 1)
+                
+            } else if(action=='edit'){
+                const foundIndex = this.items.findIndex(x => x.id == item.id)
+                this.items.splice(foundIndex, 1, item)
+                console.log('hola'+foundIndex)
+                
+            }else{
+                this.getData()
+            }
+        },
     }
 }
 </script>

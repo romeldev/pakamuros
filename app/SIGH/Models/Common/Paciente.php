@@ -652,4 +652,117 @@ class Paciente extends ModelSIGH {
             'NombreEdad' => "Horas"
         ];
     }
+    // public function save($request)
+    // {
+  
+    //     $this->ApellidoPaterno = $request->ApellidoPaterno;
+    //     $this->ApellidoMaterno = $request->ApellidoMaterno;
+    //     $this->PrimerNombre    = $request->PrimerNombre;
+    //     $this->SegundoNombre = $request->SegundoNombre;
+    //     $this->TercerNombre = $request->TercerNombre;
+    //     $this->FechaNacimiento = $request->FechaNacimiento;
+    //     $this->NroDocumento = $request->NroDocumento;
+    //     $this->Telefono = $request->Telefono;
+    //     $this->DireccionDomicilio = $request->DireccionDomicilio;
+    //     $this->Autogenerado = $request->Autogenerado;
+    //     $this->IdTipoSexo = $request->IdTipoSexo;
+    //     $this->IdProcedencia = $request->IdProcedencia;
+    //     $this->IdGradoInstruccion = $request->IdGradoInstruccion;
+    //     $this->IdEstadoCivil = $request->IdEstadoCivil;
+    //     $this->IdDocIdentidad = $request->IdDocIdentidad;
+    //     $this->IdTipoOcupacion = $request->IdTipoOcupacion;
+
+    //     $this->IdCentroPobladoNacimiento = $request->IdCentroPobladoNacimiento;
+    //     $this->IdCentroPobladoDomicilio = $request->IdCentroPobladoDomicilio;
+    //     $this->NombreMadre = $request->NombreMadre;
+    //     $this->NombrePadre = $request->NombrePadre;
+    //     $this->NroHistoriaClinica = $request->NroHistoriaClinica;
+    //     $this->IdTipoNumeracion = $request->IdTipoNumeracion;
+
+    //     $this->IdCentroPobladoProcedencia = $request->IdCentroPobladoProcedencia;
+    //     $this->Observacion = $request->Observacion;
+    //     $this->IdPaisDomicilio = $request->IdPaisDomicilio;
+    //     $this->IdPaisProcedencia = $request->IdPaisProcedencia;
+    //     $this->IdPaisNacimiento = $request->IdPaisNacimiento;
+    //     $this->IdDistritoProcedencia = $request->IdDistritoProcedencia;
+
+    //     $this->IdDistritoDomicilio = $request->IdDistritoDomicilio;
+    //     $this->IdDistritoNacimiento = $request->IdDistritoNacimiento;
+    //     $this->FichaFamiliar = $request->FichaFamiliar;
+    //     $this->IdEtnia = $request->IdEtnia;
+
+
+    //     $this->GrupoSanguineo = $request->GrupoSanguineo;
+    //     $this->UsoWebReniec = $request->UsoWebReniec;
+    //     $this->IdIdioma = $request->IdIdioma;
+    //     $this->Email = $request->Email;
+    //     $this->madreDocumento = $request->madreDocumento;
+    //     $this->madreApellidoPaterno = $request->madreApellidoPaterno;
+    //     $this->madreApellidoMaterno = $request->madreApellidoMaterno;
+    //     $this->madrePrimerNombre = $request->madrePrimerNombre;
+    //     $this->madreSegundoNombre = $request->madreSegundoNombre;
+
+    //     $this->madreTipoDocumento = $request->madreTipoDocumento;
+    //     $this->NroOrdenHijo = $request->NroOrdenHijo;
+    //     $this->Sector = $request->Sector;
+    //     $this->Sectorista = $request->Sectorista;
+
+    //     $this->padreDocumento = $request->padreDocumento;
+    //     $this->padreTipoDocumento = $request->padreTipoDocumento;
+    //     $this->padreApellidoPaterno = $request->padreApellidoPaterno;
+    //     $this->padreApellidoMaterno = $request->padreApellidoMaterno;
+    //     $this->padrePrimerNombre = $request->padrePrimerNombre;
+    //     $this->padreSegundoNombre = $request->padreSegundoNombre;
+
+    //     $this->TieneAlergias = $request->TieneAlergias;
+    //     $this->Alergias = $request->Alergias;
+    //     $this->Firma = $request->Firma;
+    //     $this->Imagen = $request->Imagen;
+
+    //     $this->save();
+
+    //     return $this;
+    // }
+    // public function saveData($request)
+    // {
+    //     $this->ApellidoPaterno = $request->ApellidoPaterno;
+    //     $this->ApellidoMaterno = $request->ApellidoMaterno;
+    //     $this->PrimerNombre    = $request->PrimerNombre;
+    //     $this->SegundoNombre = $request->SegundoNombre;
+    //     $this->TercerNombre = $request->TercerNombre;
+    //     $this->NroDocumento = $request->NroDocumento;
+    //     $this->NroHistoriaClinica = $request->NroHistoriaClinica;
+    //     $this->saveData();
+  
+        
+    //     return $this;
+    // }
+
+    public function saveData($request)
+    {
+        // Crear una nueva instancia de Paciente
+        $paciente = new Paciente();
+        
+        // Asignar valores del campo 'ApellidosNombre' a las propiedades de nombres y apellidos del paciente
+        $apellidosNombres = $request->input('ApellidosNombre');
+        $nombresApellidos = explode(' ', $apellidosNombres);
+        
+        // Asignar apellidos y nombres
+        $paciente->ApellidoPaterno = $nombresApellidos[0] ?? null; // Primer elemento: ApellidoPaterno
+        $paciente->ApellidoMaterno = $nombresApellidos[1] ?? null; // Segundo elemento: ApellidoMaterno
+        $paciente->PrimerNombre = $nombresApellidos[2] ?? null; // Tercer elemento: PrimerNombre
+        $paciente->SegundoNombre = $nombresApellidos[3] ?? null; // Cuarto elemento: SegundoNombre
+        $paciente->TercerNombre = $nombresApellidos[4] ?? null; // Quinto elemento: TercerNombre
+        
+        // Asignar otros valores
+        $paciente->NroDocumento = $request->input('NroDocumento');
+        $paciente->NroHistoriaClinica = $request->input('NroHistoria');
+    
+        // Guardar el paciente en la base de datos
+        $paciente->save();
+    
+        // Devolver el modelo actualizado
+        return $paciente;
+    }
+
 }
