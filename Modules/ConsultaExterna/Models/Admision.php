@@ -3,12 +3,15 @@
 namespace Modules\ConsultaExterna\Models;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\Consultorio;
+use Modules\Common\Models\Medico;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -420,8 +423,39 @@ class Admision extends Atencion
         }
     }
 
-    public function saveProcedimientos(){
+    public function saveProcedimientos($request){
+        if (!empty($request->IdCuentaVinculada) && !empty($request->IdOrdenVinculada)) {
 
+            $medico = Medico::find($request->IdMedicoIngreso);
+            $atencion = Atencion::firstWhere('IdCuentaAtencion',$request->IdCuentaVinculada);
+            $detalle = RecetaDetalle::find($request->IdOrdenVinculada);
+
+            $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
+                            ->whereIn('IdDiagnostico',$detalle->pluck('idDiagnostico')->toArray());
+
+            foreach ($diagnosticos as $diagnostico) {
+                AtencionDiagnostico::create([
+                    'IdAtencion'        =>$this->IdAtencion,
+                    'IdClasificacionDx' => $diagnostico->IdClasificacionDx, // VERIFICAR
+                    'IdDiagnostico'     => $diagnostico->IdDiagnostico,
+                    'IdSubclasificacionDx'=> $diagnostico->IdSubclasificacionDx, // VERIFICAR
+                ]);
+            }
+            
+            foreach ($detalle as $key => $item) {
+                
+                AtencionProcedimiento::create([
+                    'IdAtencion'    => $this->IdAtencion,
+                    'IdProducto'    => $item->idIten,
+                    'IdDiagnostico' => $item->idDiagnostico,
+                    'CantidadSolicitada'=> $item->CantidadPedida,
+                    'CantidadEjecutada' => 0,
+                    'Observacion'   => $item->observaciones,
+                    'IdResponsable' => $medico->IdEmpleado,
+                    'FechaRegistro' => now(),
+                ]);
+            }
+        }
         
     }
 }
