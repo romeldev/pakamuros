@@ -25,6 +25,7 @@ use Modules\SISPRO\Models\Maestra\Insumo;
 use Modules\SISPRO\Models\Maestra\Medicamento;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Models\Rc\Rc24;
 
 trait FuaBuilder
 {
@@ -393,11 +394,20 @@ trait FuaBuilder
 
     public function calRecetaDetallesServ()
     {
+        $detalles = collect([]);
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
             $detalles = $this->Atencion->RecetasServ->flatMap(function ($recetasServ) {
                 return $recetasServ->Detalles;
             });
-            return $detalles;
+
+            // Verificar si alguno de los codigos de prestacion de la atencion estan en el array ['056', '906', '908']
+            $atencionCodigosPrestacion = $this->Atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
+            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+
+            if($aplicaRC24) { // Filtrar solo los detalles cuyo  procedimientos que se encuentren en la RC24;
+                $codigosPermitidos = Rc24::get()->pluck('CodigoCpms')->toArray();
+                $detalles = $detalles->whereIn('Item.Codigo', $codigosPermitidos)->values();
+            }
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
@@ -406,12 +416,13 @@ trait FuaBuilder
             $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
                 return $evolucionRecetaServ->Detalles;
             });
-            return $detalles;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             dd('calRecetaDetallesServ hosp');
         }
+
+        return $detalles;
     }
 
     public function calSmis()
