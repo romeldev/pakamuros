@@ -2,6 +2,7 @@
 
 namespace Modules\ConsultaExterna\Models;
 
+use App\Models\Configuracion\SubclasificacionDiagnostico;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
@@ -450,11 +451,22 @@ class Admision extends Atencion
                                 ->get();
                           
                 foreach ($diagnosticos as $diagnostico) {
+
+                    $IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
+
+                    // si DX es Definitivo pasa a Repetitivo
+                    if(trim($diagnostico->subClasificacionDx->Codigo) == 'D'){
+                        $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$diagnostico->IdClasificacionDx)
+                                                        ->where('Codigo','R')
+                                                        ->first();
+                        if($subClasificacion) $IdSubclasificacionDx = $subClasificacion->IdSubclasificacionDx;
+                    }
+
                     AtencionDiagnostico::create([
                         'IdAtencion'        =>$this->IdAtencion,
-                        'IdClasificacionDx' => $diagnostico->IdClasificacionDx, // VERIFICAR
+                        'IdClasificacionDx' => $diagnostico->IdClasificacionDx, 
                         'IdDiagnostico'     => $diagnostico->IdDiagnostico,
-                        'IdSubclasificacionDx'=> $diagnostico->IdSubclasificacionDx, // VERIFICAR
+                        'IdSubclasificacionDx'=> $IdSubclasificacionDx, 
                     ]);
                 }
             
