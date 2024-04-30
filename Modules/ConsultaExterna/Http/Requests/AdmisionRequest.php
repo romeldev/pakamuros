@@ -278,31 +278,18 @@ class AdmisionRequest extends FormRequest
 
     public function validarCuentaVinculadaYOrden($validator)
     {   
-        if (!empty($this->IdCuentaVinculada) || !empty($this->IdOrdenVinculada) ) {
-            if (empty($this->IdCuentaVinculada)){  $validator->errors()->add('IdCuentaVinculada', 'Ingrese cuenta vinculada'); return false;}
-            if (empty($this->IdOrdenVinculada)){  $validator->errors()->add('IdOrdenVinculada', 'Ingrese N° Orden'); return false;}
+        if (!empty($this->IdRecetaV) ) {
 
-            // validamos que cuenta exista y pertenece al paciente
-            $cuenta = CuentaAtencion::find($this->IdCuentaVinculada);
-            if ($cuenta) {
-                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){  
-                    $validator->errors()->add('IdCuentaVinculada', 'Cuenta no pertenece al paciente'); 
-                    return false;
-                }
-            }else{
-                $validator->errors()->add('IdCuentaVinculada', 'No se encontró cuenta'); 
-                return false;
-            }
-
-            // validamos si orden pertenece a la cuenta
-            $receta = Receta::find($this->IdOrdenVinculada);
+            // validamos si orden pertenece al paciente
+            $receta = Receta::find($this->IdRecetaV);
+            $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
             if ($receta) {
-                if($receta->idCuentaAtencion != $this->IdCuentaVinculada){  
-                    $validator->errors()->add('IdOrdenVinculada', 'Orden no pertenece a la cuenta'); 
+                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
                     return false;
                 }
             }else{
-                $validator->errors()->add('IdOrdenVinculada', 'No se encontró orden'); 
+                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
                 return false;
             }
         }

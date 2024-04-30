@@ -185,14 +185,14 @@
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
-                                        <b>ATENCION VINCULADA</b>
+                                        <b>ATENCIÓN VINCULADA</b>
 
                                         <v-spacer></v-spacer>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <v-col cols="12" sm="6">
+                                            <!--v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
                                                     label="Cuenta"
                                                     v-model="form.IdCuentaVinculada"
@@ -201,16 +201,16 @@
                                                     :error-messages="form.errors.get('IdCuentaVinculada')"
                                                     
                                                 ></v-text-field>
-                                            </v-col>
+                                            </v-col-->
                                             <!-- IdOrdenPago -->
-                                            <v-col cols="12" sm="6">
+                                            <v-col cols="12">
                                                 <v-text-field dense outlined
                                                     label="N° Orden"
-                                                    v-model="form.IdOrdenVinculada"
+                                                    v-model="form.IdRecetaV"
                                                     hide-details="auto"
-                                                    :error="form.errors.has('IdOrdenVinculada')"
-                                                    :error-messages="form.errors.get('IdOrdenVinculada')"
-                                                    
+                                                    :error="form.errors.has('IdRecetaV')"
+                                                    :error-messages="form.errors.get('IdRecetaV')"
+                                                    type="number"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>
@@ -591,8 +591,8 @@ export default {
                 IdCita: null,
                 EsCitaAdicional: false,
 
-                IdCuentaVinculada:null,
-                IdOrdenVinculada:null
+                //IdCuentaVinculada:null,
+                IdRecetaV:null
 
             }),
 

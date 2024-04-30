@@ -81904,7 +81904,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdCuentaVinculada", null), _defineProperty(_Form, "IdOrdenVinculada", null), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -198310,33 +198310,11 @@ var render = function render() {
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v("ATENCION VINCULADA")]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+  }, [_c("b", [_vm._v("ATENCIÓN VINCULADA")]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "Cuenta",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdCuentaVinculada"),
-      "error-messages": _vm.form.errors.get("IdCuentaVinculada")
-    },
-    model: {
-      value: _vm.form.IdCuentaVinculada,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCuentaVinculada", $$v);
-      },
-      expression: "form.IdCuentaVinculada"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
+      cols: "12"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -198344,15 +198322,16 @@ var render = function render() {
       outlined: "",
       label: "N° Orden",
       "hide-details": "auto",
-      error: _vm.form.errors.has("IdOrdenVinculada"),
-      "error-messages": _vm.form.errors.get("IdOrdenVinculada")
+      error: _vm.form.errors.has("IdRecetaV"),
+      "error-messages": _vm.form.errors.get("IdRecetaV"),
+      type: "number"
     },
     model: {
-      value: _vm.form.IdOrdenVinculada,
+      value: _vm.form.IdRecetaV,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdOrdenVinculada", $$v);
+        _vm.$set(_vm.form, "IdRecetaV", $$v);
       },
-      expression: "form.IdOrdenVinculada"
+      expression: "form.IdRecetaV"
     }
   })], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

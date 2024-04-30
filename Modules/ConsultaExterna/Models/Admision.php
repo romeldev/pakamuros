@@ -5,6 +5,7 @@ namespace Modules\ConsultaExterna\Models;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -430,17 +431,17 @@ class Admision extends Atencion
 
     public function saveProcedimientos($request){
         
-        if (!empty($request->IdCuentaVinculada) && !empty($request->IdOrdenVinculada)) {
+        if (!empty($request->IdRecetaV)) {
 
             $medico = Medico::find($request->IdMedicoIngreso);
-           
-            $atencion = Atencion::firstWhere('IdCuentaAtencion',$request->IdCuentaVinculada);
+            $receta = Receta::find($request->IdRecetaV);
+            $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
 
             $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
             $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
 
             if ($aplicaRC24) {
-                $detalle = RecetaDetalle::where('idReceta',$request->IdOrdenVinculada)
+                $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
                                             ->whereHas('producto', function($q){
                                                 $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
                                             });
@@ -470,9 +471,12 @@ class Admision extends Atencion
                         'FechaRegistro' => now(),
                     ]);
                 }
+
+                $this->IdAtencionV  = $atencion->IdAtencion;
+                $this->IdRecetaV    = $request->IdRecetaV;
+                $this->save();
             }
 
-            
         }
         
     }
