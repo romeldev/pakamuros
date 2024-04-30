@@ -36,12 +36,13 @@
                             </v-col>
                             <v-col cols="12" sm="6" md="7">
                                 <v-select dense outlined
-                                    :items="meta.mServicios"
+                                    :items="_codigosPrestacionales"
                                     label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
+                                    :loading="loadingCodigosPrestacionales"
                                 ></v-select>
                             </v-col>
 
@@ -374,6 +375,9 @@ export default {
             loadedMeda: false,
 
             action: 'create',
+
+            loadingCodigosPrestacionales: false,
+            codigosPrestacionales: [],
         }
     },
 
@@ -385,6 +389,14 @@ export default {
                 return 'AUTO'
             }
         },
+
+        _codigosPrestacionales() {
+            if (this.form.IdAtenciones.length) {
+                return this.codigosPrestacionales
+            }else {
+                return this.meta.mServicios
+            }
+        }
     },
 
     methods: {
@@ -412,11 +424,13 @@ export default {
             if(!this.loadedMeta) this.getMeta()
 
             if(action=='create'){
-                console.error('manejar solo la primera atencion', item.IdAtenciones)
-                this.buildItem(item.IdAtenciones)
+                // console.error('manejar solo la primera atencion', item.IdAtenciones)
+                await this.buildItem(item.IdAtenciones)
             }else {
-                this.getItem(item.IdFua)
+                await this.getItem(item.IdFua)
             }
+
+            this.getCodigosPrestacionalesPorAtencion()
         },
 
         close(){
@@ -425,9 +439,10 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+            this.codigosPrestacionales = []
         },
 
-         async getMeta() {
+        async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -466,6 +481,9 @@ export default {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdFua}`)
                 this.fillItem(data.data)
+
+
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
@@ -514,6 +532,24 @@ export default {
                 }
             } finally {
                 this.saving = false
+            }
+        },
+
+
+        async getCodigosPrestacionalesPorAtencion() {
+            try {
+                this.loadingCodigosPrestacionales = true
+                const params = {
+                    service: 'getCodigosPrestacionalesPorAtencion',
+                    IdAtenciones: this.form.IdAtenciones
+                }
+                const {data} = await axios.get(`/sis/common`, {params})
+                this.codigosPrestacionales = data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingCodigosPrestacionales = false
             }
         },
 

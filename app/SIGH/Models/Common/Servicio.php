@@ -106,6 +106,10 @@ class Servicio extends ModelSIGH {
     }
 
 
+    public function codigosPrestacionales()
+    {
+        return $this->hasMany(ServicioCodPrestacional::class, 'idservicio', 'IdServicio');
+    }
 
 
     public function codigoPrestacional()
