@@ -424,15 +424,22 @@ class Admision extends Atencion
     }
 
     public function saveProcedimientos($request){
+        
         if (!empty($request->IdCuentaVinculada) && !empty($request->IdOrdenVinculada)) {
 
             $medico = Medico::find($request->IdMedicoIngreso);
+           
             $atencion = Atencion::firstWhere('IdCuentaAtencion',$request->IdCuentaVinculada);
-            $detalle = RecetaDetalle::find($request->IdOrdenVinculada);
-
+            //dd($atencion);
+            //dd($request->IdOrdenVinculada);
+            $detalle = RecetaDetalle::where('idReceta',$request->IdOrdenVinculada);
+            //dd($detalle);
+            //dd($detalle->distinct()->pluck('idDiagnostico')->toArray());
             $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
-                            ->whereIn('IdDiagnostico',$detalle->pluck('idDiagnostico')->toArray());
+                            ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
+                            ->get();
 
+            //dd($diagnosticos);
             foreach ($diagnosticos as $diagnostico) {
                 AtencionDiagnostico::create([
                     'IdAtencion'        =>$this->IdAtencion,
@@ -442,11 +449,12 @@ class Admision extends Atencion
                 ]);
             }
             
-            foreach ($detalle as $key => $item) {
-                
+            
+            foreach ($detalle->get() as $item) {
+                //dd($item->idItem);
                 AtencionProcedimiento::create([
                     'IdAtencion'    => $this->IdAtencion,
-                    'IdProducto'    => $item->idIten,
+                    'IdProducto'    => $item->idItem,
                     'IdDiagnostico' => $item->idDiagnostico,
                     'CantidadSolicitada'=> $item->CantidadPedida,
                     'CantidadEjecutada' => 0,
