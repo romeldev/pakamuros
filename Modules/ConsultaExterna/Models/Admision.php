@@ -129,6 +129,9 @@ class Admision extends Atencion
         // 5. guardar programacion
         $this->saveProgramacion();
 
+        // guarda procediminetos es atnecion vinculada
+        $this->saveProcedimientos($request);
+
         return $this;
     }
 
@@ -415,5 +418,10 @@ class Admision extends Atencion
             $programacion->save();
             // dd('programacion', $programacion->toArray());
         }
+    }
+
+    public function saveProcedimientos(){
+
+        
     }
 }

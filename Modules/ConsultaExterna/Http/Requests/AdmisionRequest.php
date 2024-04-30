@@ -3,7 +3,10 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\Services\ServicioRefcon;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -108,6 +111,8 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
 
@@ -270,4 +275,38 @@ class AdmisionRequest extends FormRequest
         }
         return true;
     }
+
+    public function validarCuentaVinculadaYOrden($validator)
+    {   
+        if (!empty($this->IdCuentaVinculada) || !empty($this->IdOrdenVinculada) ) {
+            if (empty($this->IdCuentaVinculada)){  $validator->errors()->add('IdCuentaVinculada', 'Ingrese cuenta vinculada'); return false;}
+            if (empty($this->IdOrdenVinculada)){  $validator->errors()->add('IdOrdenVinculada', 'Ingrese N° Orden'); return false;}
+
+            // validamos que cuenta exista y pertenece al paciente
+            $cuenta = CuentaAtencion::find($this->IdCuentaVinculada);
+            if ($cuenta) {
+                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){  
+                    $validator->errors()->add('IdCuentaVinculada', 'Cuenta no pertenece al paciente'); 
+                    return false;
+                }
+            }else{
+                $validator->errors()->add('IdCuentaVinculada', 'No se encontró cuenta'); 
+                return false;
+            }
+
+            // validamos si orden pertenece a la cuenta
+            $receta = Receta::find($this->IdOrdenVinculada);
+            if ($receta) {
+                if($receta->idCuentaAtencion != $this->IdCuentaVinculada){  
+                    $validator->errors()->add('IdOrdenVinculada', 'Orden no pertenece a la cuenta'); 
+                    return false;
+                }
+            }else{
+                $validator->errors()->add('IdOrdenVinculada', 'No se encontró orden'); 
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

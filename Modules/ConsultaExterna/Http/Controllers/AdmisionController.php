@@ -21,7 +21,8 @@ use Modules\ConsultaExterna\Models\Admision;
 class AdmisionController extends Controller
 {
     public function store(AdmisionRequest $request)
-    {
+    {   
+        //dd($request->all());
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
