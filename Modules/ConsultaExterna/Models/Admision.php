@@ -20,6 +20,7 @@ use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\ServicioDespacho;
 use Modules\Facturacion\Models\ServicioFinanciamiento;
 use Modules\Facturacion\Models\ServicioPago;
+use Modules\SISPRO\Models\Rc\Rc24;
 
 class Admision extends Atencion
 {
@@ -94,6 +95,10 @@ class Admision extends Atencion
 
         // 8. eliminar citas
         $this->cita()->delete();
+
+        // elimina procedimientos y diagnosticos
+        AtencionProcedimiento::where('IdAtencion',$this->IdAtencion)->delete();
+        AtencionDiagnostico::where('IdAtencion', $this->IdAtencion)->delete();
 
         // 9. eliminar atencion
         $this->delete();
@@ -430,39 +435,44 @@ class Admision extends Atencion
             $medico = Medico::find($request->IdMedicoIngreso);
            
             $atencion = Atencion::firstWhere('IdCuentaAtencion',$request->IdCuentaVinculada);
-            //dd($atencion);
-            //dd($request->IdOrdenVinculada);
-            $detalle = RecetaDetalle::where('idReceta',$request->IdOrdenVinculada);
-            //dd($detalle);
-            //dd($detalle->distinct()->pluck('idDiagnostico')->toArray());
-            $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
-                            ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
-                            ->get();
 
-            //dd($diagnosticos);
-            foreach ($diagnosticos as $diagnostico) {
-                AtencionDiagnostico::create([
-                    'IdAtencion'        =>$this->IdAtencion,
-                    'IdClasificacionDx' => $diagnostico->IdClasificacionDx, // VERIFICAR
-                    'IdDiagnostico'     => $diagnostico->IdDiagnostico,
-                    'IdSubclasificacionDx'=> $diagnostico->IdSubclasificacionDx, // VERIFICAR
-                ]);
-            }
+            $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
+            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+
+            if ($aplicaRC24) {
+                $detalle = RecetaDetalle::where('idReceta',$request->IdOrdenVinculada)
+                                            ->whereHas('producto', function($q){
+                                                $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
+                                            });
+                $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
+                                ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
+                                ->get();
+                          
+                foreach ($diagnosticos as $diagnostico) {
+                    AtencionDiagnostico::create([
+                        'IdAtencion'        =>$this->IdAtencion,
+                        'IdClasificacionDx' => $diagnostico->IdClasificacionDx, // VERIFICAR
+                        'IdDiagnostico'     => $diagnostico->IdDiagnostico,
+                        'IdSubclasificacionDx'=> $diagnostico->IdSubclasificacionDx, // VERIFICAR
+                    ]);
+                }
             
-            
-            foreach ($detalle->get() as $item) {
-                //dd($item->idItem);
-                AtencionProcedimiento::create([
-                    'IdAtencion'    => $this->IdAtencion,
-                    'IdProducto'    => $item->idItem,
-                    'IdDiagnostico' => $item->idDiagnostico,
-                    'CantidadSolicitada'=> $item->CantidadPedida,
-                    'CantidadEjecutada' => 0,
-                    'Observacion'   => $item->observaciones,
-                    'IdResponsable' => $medico->IdEmpleado,
-                    'FechaRegistro' => now(),
-                ]);
+                foreach ($detalle->get() as $item) {
+
+                    AtencionProcedimiento::create([
+                        'IdAtencion'    => $this->IdAtencion,
+                        'IdProducto'    => $item->idItem,
+                        'IdDiagnostico' => $item->idDiagnostico,
+                        'CantidadSolicitada'=> $item->CantidadPedida,
+                        'CantidadEjecutada' => 0,
+                        'Observacion'   => $item->observaciones,
+                        'IdResponsable' => $medico->IdEmpleado,
+                        'FechaRegistro' => now(),
+                    ]);
+                }
             }
+
+            
         }
         
     }

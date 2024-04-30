@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\RecetaEstadoDetalle;
 use Awobaz\Compoships\Compoships;
 
@@ -77,5 +78,9 @@ class RecetaDetalle extends ModelSIGH {
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'idDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'idItem', 'IdProducto')->withDefault();
     }
 }
