@@ -48,6 +48,8 @@ class ConsultorioShowResource extends JsonResource
 
             'Servicio' => $this->Servicio->Nombre,
             'TipoServicio' => $this->TipoServicio->Descripcion,
+            'CondicionMaterna' => $this->servicios->CondicionMaterna,
+
 
 
             'ServicioHis' => $this->upsHis,

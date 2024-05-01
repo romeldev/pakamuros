@@ -47,6 +47,7 @@ class ConsultorioResource extends JsonResource
             'Color' => $this->Color,
 
             'Servicio' => $this->Servicio->Nombre,
+            'CondicionMaterna' => $this->servicios->CondicionMaterna,
 
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [

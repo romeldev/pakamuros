@@ -302,6 +302,16 @@
                                                     :error-messages="form.errors.get('GeneraFuaEnCita')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Registra Condición Materna"
+                                                    v-model="form.CondicionMaterna"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('CondicionMaterna')"
+                                                    :error-messages="form.errors.get('CondicionMaterna')"                                                    
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -392,6 +402,7 @@ export default {
                 CodigoRenaes: null,
                 TiempoPromedioAtencion: null,
                 Color:null,
+                CondicionMaterna: null,
 
 
                 ServiciosSis: [],
