@@ -85332,7 +85332,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "Fecha"
       }, {
         text: "Médico",
-        value: "medico"
+        value: "Medico"
       }, {
         text: "Hora Inicio",
         value: "HoraInicio"
@@ -85341,7 +85341,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "HoraFin"
       }, {
         text: "Ocupado Por",
-        value: "empleado"
+        value: "Empleado"
       }, {
         text: "Fecha Registro",
         value: "FechaRegistro"
