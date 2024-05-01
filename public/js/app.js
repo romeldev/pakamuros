@@ -118499,6 +118499,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         CodigoRenaes: null,
         TiempoPromedioAtencion: null,
         Color: null,
+        CondicionMaterna: null,
         ServiciosSis: []
       }),
       meta: {
@@ -205910,7 +205911,30 @@ var render = function render() {
     domProps: {
       innerHTML: _vm._s(_vm.form.errors.get("Filiacion.FechaCaducidad"))
     }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+  }) : _vm._e(), _vm._v(" "), _c("br"), _vm._v(" "), _c("label", {
+    staticClass: "grey--text"
+  }, [_vm._v("¿Es gestante?")]), _vm._v(" "), _c("v-radio-group", {
+    attrs: {
+      row: ""
+    },
+    model: {
+      value: _vm.esGestante,
+      callback: function callback($$v) {
+        _vm.esGestante = $$v;
+      },
+      expression: "esGestante"
+    }
+  }, [_c("v-radio", {
+    attrs: {
+      label: "Sí",
+      value: "si"
+    }
+  }), _vm._v(" "), _c("v-radio", {
+    attrs: {
+      label: "No",
+      value: "no"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "7"
@@ -240531,6 +240555,27 @@ var render = function render() {
         _vm.$set(_vm.form, "GeneraFuaEnCita", $$v);
       },
       expression: "form.GeneraFuaEnCita"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Registra Condición Materna",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("CondicionMaterna"),
+      "error-messages": _vm.form.errors.get("CondicionMaterna")
+    },
+    model: {
+      value: _vm.form.CondicionMaterna,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "CondicionMaterna", $$v);
+      },
+      expression: "form.CondicionMaterna"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

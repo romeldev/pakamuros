@@ -42,6 +42,21 @@
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
+                  
+                        <br>
+                 
+                                <label class="grey--text">¿Es gestante?</label>
+                                <v-radio-group v-model="esGestante" row>
+                                    <v-radio
+                                        label="Sí"
+                                        value="si"
+                                    ></v-radio>
+                                    <v-radio
+                                        label="No"
+                                        value="no"
+                                    ></v-radio>
+                                </v-radio-group>
+                           
                     </v-col>
 
                     <v-col cols="12" sm="7">
