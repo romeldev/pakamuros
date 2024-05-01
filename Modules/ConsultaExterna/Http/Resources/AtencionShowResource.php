@@ -103,6 +103,7 @@ class AtencionShowResource extends JsonResource
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+               
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 
