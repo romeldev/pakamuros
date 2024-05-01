@@ -81904,7 +81904,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdCuentaVinculada", false), _defineProperty(_Form, "IdOrdenPagoVinculada", false), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -198300,6 +198300,39 @@ var render = function render() {
         _vm.$set(_vm.form, "IdTipoEdad", $$v);
       },
       expression: "form.IdTipoEdad"
+    }
+  })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("b", [_vm._v("ATENCIÓN VINCULADA")]), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "my-0"
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "N° Orden",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdRecetaV"),
+      "error-messages": _vm.form.errors.get("IdRecetaV"),
+      type: "number"
+    },
+    model: {
+      value: _vm.form.IdRecetaV,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdRecetaV", $$v);
+      },
+      expression: "form.IdRecetaV"
     }
   })], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
