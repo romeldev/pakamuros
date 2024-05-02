@@ -136,6 +136,8 @@ trait FuaBuilder
 
         $this->Manual = $consultorio->GeneraFuaEnCita?? false;
 
+        // verificar si tiene una cuenta vinculate
+        $this->FuaVinculado = $this->calFuaFinculado();
 
         $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
 
@@ -233,8 +235,6 @@ trait FuaBuilder
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
-
-
             $x = new FuaProcedimiento([
                 'Codigo' => $procedimiento->Producto->CodigoCpt,
                 'CantidadPrescrita' => $procedimiento->CantidadSolicitada,
@@ -257,8 +257,6 @@ trait FuaBuilder
 
             $fuaProcedimientos->push($x);
         }
-
-
 
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);
@@ -307,6 +305,17 @@ trait FuaBuilder
 
         // dd('fua', $this->toArray());
         return $this;
+    }
+
+
+    public function calFuaFinculado()
+    {
+        if($this->Atencion->IdAtencionV){
+            $fuaV = $this->Atencion->AtencionV->Fua;
+            return $fuaV->NroFormato;
+        }else {
+            return null;
+        }
     }
 
     public function calCodigoUps()

@@ -117,6 +117,14 @@ class Fua extends ModelSISPRO {
         'EstadoObservaciones',
 
         'Manual',
+
+        // fua vinculado
+        'VincUdrAuto',
+        'VincLoteAuto',
+        'VincNroAuto',
+        'VincDisaFua',
+        'VincLoteFua',
+        'VincNroFua',
     ];
 
     protected $casts = [
@@ -326,10 +334,15 @@ class Fua extends ModelSISPRO {
     public function getNroFormatoAttribute()
     {
         return implode('-', [
-            $this->FuaDisa,
+            $this->IpressRenaes,
             $this->Lote,
             $this->Correlativo,
         ]);
+        // return implode('-', [
+        //     $this->FuaDisa,
+        //     $this->Lote,
+        //     $this->Correlativo,
+        // ]);
     }
 
     public function getNroFuaAttribute()
@@ -364,6 +377,127 @@ class Fua extends ModelSISPRO {
             $this->PrimerNombre,
             $this->OtrosNombres,
         ]));
+    }
+
+    public function getVincUdrAutoFormatAttribute()
+    {
+        $value = trim($this->VincUdrAuto);
+        return $value!==''? str_pad($value, 3, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getVincLoteAutoFormatAttribute()
+    {
+        $value = trim($this->VincLoteAuto);
+        return $value!==''? str_pad($value, 2, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getVincNroAutoFormatAttribute()
+    {
+        $value = trim($this->VincNroAuto);
+        return $value!==''? str_pad($value, 6, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getCodigoAutorizacionFormatAttribute()
+    {
+        if($this->VincUdrAutoFormat!==null && $this->VincLoteAutoFormat!==null && $this->VincNroAutoFormat!==null) {
+            return implode('-', [
+                $this->VincUdrAutoFormat,
+                $this->VincLoteAutoFormat,
+                $this->VincNroAutoFormat,
+            ]);
+        }else {
+            return null;
+        }
+    }
+
+    public function getVincDisaFuaFormatAttribute()
+    {
+        $value = trim($this->VincDisaFua);
+        return $value!==''? str_pad($value, 8, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getVincLoteFuaFormatAttribute()
+    {
+        $value = trim($this->VincLoteFua);
+        return $value!==''? str_pad($value, 2, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getVincNroFuaFormatAttribute()
+    {
+        $value = trim($this->VincNroFua);
+        return $value!==''? str_pad($value, 8, '0', STR_PAD_LEFT): null;
+    }
+
+    public function getFuaVinculadoFormatAttribute()
+    {
+        if($this->VincDisaFuaFormat!==null && $this->VincLoteFuaFormat!==null && $this->VincNroFuaFormat!==null) {
+            return implode('-', [
+                $this->VincDisaFuaFormat,
+                $this->VincLoteFuaFormat,
+                $this->VincNroFuaFormat,
+            ]);
+        }else {
+            return null;
+        }
+    }
+
+    public function setCodigoAutorizacionAttribute($value)
+    {
+        $parts = explode('-', $value);
+
+        if(count($parts)==3) {
+            $udr = trim($parts[0]?? null);
+            $lote = trim($parts[1]?? null);
+            $nro = trim($parts[2]?? null);
+        }else {
+            $udr = '';
+            $lote = '';
+            $nro = '';
+        }
+
+        $this->VincUdrAuto = $udr!==''? intval($udr): null;
+        $this->VincLoteAuto = $lote!==''? intval($lote): null;
+        $this->VincNroAuto = $nro!==''? intval($nro): null;
+    }
+
+    public function getCodigoAutorizacionAttribute($value)
+    {
+        $udr = trim($this->VincUdrAuto);
+        $lote = trim($this->VincLoteAuto);
+        $nro = trim($this->VincNroAuto);
+
+        if($udr==='' && $lote==='' && $nro==='') return null;
+
+        return implode('-', [$udr, $lote, $nro]);
+    }
+
+    public function setFuaVinculadoAttribute($value)
+    {
+        $parts = explode('-', $value);
+        if(count($parts)==3) {
+            $disa = trim($parts[0]?? null);
+            $lote = trim($parts[1]?? null);
+            $nro = trim($parts[2]?? null);
+        }else {
+            $disa = '';
+            $lote = '';
+            $nro = '';
+        }
+
+        $this->VincDisaFua = $disa!==''? intval($disa): null;
+        $this->VincLoteFua = $lote!==''? intval($lote): null;
+        $this->VincNroFua = $nro!==''? intval($nro): null;
+    }
+
+    public function getFuaVinculadoAttribute($value)
+    {
+        $disa = trim($this->VincDisaFua);
+        $lote = trim($this->VincLoteFua);
+        $nro = trim($this->VincNroFua);
+
+        if($disa==='' && $lote==='' && $nro==='') return null;
+
+        return implode('-', [$disa, $lote, $nro]);
     }
 
     public function deleteData()
@@ -480,7 +614,7 @@ class Fua extends ModelSISPRO {
         $this->IdAtencion = $request->IdAtencion;
         $this->FechaAtencion = $request->FechaAtencion;
         $this->CodigoUps = $request->CodigoUps;
-        $this->CodigoAutorizacion = $request->CodigoAutorizacion;
+        // $this->CodigoAutorizacion = $request->CodigoAutorizacion;
         $this->NroFuaVincular = $request->NroFuaVincular;
 
         // Concepto Prestacional
@@ -517,6 +651,25 @@ class Fua extends ModelSISPRO {
 
         $this->Observacion = $request->Observacion;
         $this->Manual = $request->Manual? true: false;
+
+
+        // Guardar Fua Vinculado
+        $this->FuaVinculado = $request->FuaVinculado;
+        // if($request->FuaVinculado) {
+        //     $parts = explode('-', $request->FuaVinculado);
+        //     $this->VincDisaFua = (int) $parts[0];
+        //     $this->VincLoteFua = (int) $parts[1];
+        //     $this->VincNroFua = (int) $parts[2];
+        // }
+
+        // Guardar Codigo Autorizacion
+        $this->CodigoAutorizacion = $request->CodigoAutorizacion;
+        // if($request->CodigoAutorizacion) {
+        //     $parts = explode('-', $request->CodigoAutorizacion);
+        //     $this->VincUdrAuto = (int) $parts[0];
+        //     $this->VincLoteAuto = (int) $parts[1];
+        //     $this->VincNroAuto = (int) $parts[2];
+        // }
 
         $this->save();
 
@@ -918,22 +1071,22 @@ class Fua extends ModelSISPRO {
         $trama->setValue(65, $this->FechaCorteAdmin? $this->FechaCorteAdmin->format('d/m/Y') : null);
 
         // 66. UDR de código autorización de reporte vinculado
-        $trama->setValue(66, null);
+        $trama->setValue(66, $this->VincUdrAutoFormat);
 
         // 67. Lote de código autorización de reporte vinculado
-        $trama->setValue(67, null);
+        $trama->setValue(67, $this->VincLoteAutoFormat);
 
         // 68. Secuencia de código autorización de reporte vinculado
-        $trama->setValue(68, null);
+        $trama->setValue(68, $this->VincNroAutoFormat);
 
         // 69. DISA o RENAES del FUA vinculado (de acuerdo a la numeración)
-        $trama->setValue(69, null);
+        $trama->setValue(69, $this->VincDisaFuaFormat);
 
         // 70. Lote del FUA vinculado
-        $trama->setValue(70, null);
+        $trama->setValue(70, $this->VincLoteFuaFormat);
 
         // 71. Número de FUA vinculado
-        $trama->setValue(71, null);
+        $trama->setValue(71, $this->VincNroFuaFormat);
 
         // 72. Tipo de documento del responsable de la atención
         $trama->setValue(72, $this->fuaResponsable->IdTipoDocumento);

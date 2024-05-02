@@ -593,6 +593,11 @@ class Atencion extends ModelSIGH
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
     }
 
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
+    }
+
     // Interconsultas
     public function solicitudesEspecialidades(): HasMany
     {
