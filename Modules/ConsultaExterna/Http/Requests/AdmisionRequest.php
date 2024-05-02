@@ -3,7 +3,10 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\Services\ServicioRefcon;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -108,6 +111,8 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
 
@@ -270,4 +275,25 @@ class AdmisionRequest extends FormRequest
         }
         return true;
     }
+
+    public function validarCuentaVinculadaYOrden($validator)
+    {   
+        if (!empty($this->IdRecetaV) ) {
+
+            // validamos si orden pertenece al paciente
+            $receta = Receta::find($this->IdRecetaV);
+            $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+            if ($receta) {
+                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
+                    return false;
+                }
+            }else{
+                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
+                return false;
+            }
+        }
+        return true;
+    }
+
 }

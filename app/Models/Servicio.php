@@ -13,6 +13,9 @@ class Servicio extends Model
 
     protected $casts = [
         'IdTipoServicio' => 'integer',
+        'Codigo' => 'string',
+
+        'CondicionMaterna' => 'integer',
     ];
 
 

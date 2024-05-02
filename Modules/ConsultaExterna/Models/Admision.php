@@ -2,13 +2,18 @@
 
 namespace Modules\ConsultaExterna\Models;
 
+use App\Models\Configuracion\SubclasificacionDiagnostico;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\Consultorio;
+use Modules\Common\Models\Medico;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
 use Modules\Facturacion\Models\OrdenServicio;
@@ -17,6 +22,7 @@ use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\ServicioDespacho;
 use Modules\Facturacion\Models\ServicioFinanciamiento;
 use Modules\Facturacion\Models\ServicioPago;
+use Modules\SISPRO\Models\Rc\Rc24;
 
 class Admision extends Atencion
 {
@@ -92,6 +98,10 @@ class Admision extends Atencion
         // 8. eliminar citas
         $this->cita()->delete();
 
+        // elimina procedimientos y diagnosticos
+        AtencionProcedimiento::where('IdAtencion',$this->IdAtencion)->delete();
+        AtencionDiagnostico::where('IdAtencion', $this->IdAtencion)->delete();
+
         // 9. eliminar atencion
         $this->delete();
 
@@ -128,6 +138,9 @@ class Admision extends Atencion
 
         // 5. guardar programacion
         $this->saveProgramacion();
+
+        // guarda procediminetos es atnecion vinculada
+        $this->saveProcedimientos($request);
 
         return $this;
     }
@@ -415,5 +428,68 @@ class Admision extends Atencion
             $programacion->save();
             // dd('programacion', $programacion->toArray());
         }
+    }
+
+    public function saveProcedimientos($request){
+        
+        if (!empty($request->IdRecetaV)) {
+
+            $medico = Medico::find($request->IdMedicoIngreso);
+            $receta = Receta::find($request->IdRecetaV);
+            $atencion = Atencion::firstWhere('IdCuentaAtencion',$receta->idCuentaAtencion);
+
+            $atencionCodigosPrestacion = $atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
+            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+
+            if ($aplicaRC24) {
+                $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)
+                                            ->whereHas('producto', function($q){
+                                                $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
+                                            });
+                $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
+                                ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
+                                ->get();
+                          
+                foreach ($diagnosticos as $diagnostico) {
+
+                    $IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
+
+                    // si DX es Definitivo pasa a Repetitivo
+                    if(trim($diagnostico->subClasificacionDx->Codigo) == 'D'){
+                        $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$diagnostico->IdClasificacionDx)
+                                                        ->where('Codigo','R')
+                                                        ->first();
+                        if($subClasificacion) $IdSubclasificacionDx = $subClasificacion->IdSubclasificacionDx;
+                    }
+
+                    AtencionDiagnostico::create([
+                        'IdAtencion'        =>$this->IdAtencion,
+                        'IdClasificacionDx' => $diagnostico->IdClasificacionDx, 
+                        'IdDiagnostico'     => $diagnostico->IdDiagnostico,
+                        'IdSubclasificacionDx'=> $IdSubclasificacionDx, 
+                    ]);
+                }
+            
+                foreach ($detalle->get() as $item) {
+
+                    AtencionProcedimiento::create([
+                        'IdAtencion'    => $this->IdAtencion,
+                        'IdProducto'    => $item->idItem,
+                        'IdDiagnostico' => $item->idDiagnostico,
+                        'CantidadSolicitada'=> $item->CantidadPedida,
+                        'CantidadEjecutada' => 0,
+                        'Observacion'   => $item->observaciones,
+                        'IdResponsable' => $medico->IdEmpleado,
+                        'FechaRegistro' => now(),
+                    ]);
+                }
+
+                $this->IdAtencionV  = $atencion->IdAtencion;
+                $this->IdRecetaV    = $request->IdRecetaV;
+                $this->save();
+            }
+
+        }
+        
     }
 }

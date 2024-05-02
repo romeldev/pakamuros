@@ -148,7 +148,8 @@ export default {
                 IdCuenta: null,
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
-                Fecha: this.$moment().format('YYYY-MM-DD'),
+                Fecha: null,
+                // Fecha: this.$moment().format('YYYY-MM-DD'),
             }),
 
             headers: [

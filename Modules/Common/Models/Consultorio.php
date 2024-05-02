@@ -2,7 +2,10 @@
 
 namespace Modules\Common\Models;
 
+use App\Models\Servicio;
 use App\Models\ModelSIGH;
+use Modules\Common\Models\ServicioC;
+use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 
@@ -89,6 +92,11 @@ class Consultorio  extends ModelSIGH
         return $this->hasOne(PuntoCarga::class, 'idServicio', 'IdConsultorio')->withDefault();
     }
 
+    public function servicios()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
+
     public function serviciosSis()
     {
         return $this->belongsToMany(ServicioSis::class, 'SIGH.dbo.ServiciosCodPrestacional', 'idservicio', 'FuaCodigoPrestacion', 'IdConsultorio', 'IdServicio');
@@ -125,6 +133,7 @@ class Consultorio  extends ModelSIGH
         $this->Color = $request->Color;
         $this->save();
 
+        $this->saveServicios($request);
         $this->savePuntoCarga($request);
         $this->saveServiciosSis($request->ServiciosSis);
         // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
@@ -145,6 +154,13 @@ class Consultorio  extends ModelSIGH
 
         $this->ServiciosSis()->sync($data);
     }
+    public function saveServicios($data)
+    {
+        // $servicios = new Servicio();
+        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['CondicionMaterna' =>  $data->CondicionMaterna]); //Actualizo con estado 1
+
+    }
+
 
     public function savePuntoCarga($request)
     {

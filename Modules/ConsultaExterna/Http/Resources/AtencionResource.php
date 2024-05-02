@@ -55,6 +55,7 @@ class AtencionResource extends JsonResource
             'FechaTriaje' => $this->AtencionCe->TriajeFecha,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'MedicoIngreso' => $this->MedicoIngreso->Empleado->ApellidosNombres,
+           
         ];
     }
 }

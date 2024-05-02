@@ -42,6 +42,23 @@
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
+                  
+                        <br>
+                 
+                                <label class="grey--text">¿Es gestante?</label>
+                                <v-radio-group  v-model="form.CondicionMaterna" row>
+                                    <v-radio
+                                        label="Sí"
+                                        :value="1"
+                                        :checked="form.CondicionMaterna === 1"
+                                    ></v-radio>
+                                    <v-radio
+                                        label="No"
+                                        :value="0"
+                                        :checked="form.CondicionMaterna !== 1"
+                                    ></v-radio>
+                                </v-radio-group>
+                           
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -218,8 +235,9 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
+                CondicionMaterna: null,
 
-                Fecha: null,
+                Fecha: '01/05/2024',
             }),
 
             meta: {
@@ -392,6 +410,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
+                    this.form.CondicionMaterna = item.Atencion.CondicionMaterna
+
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -408,6 +428,8 @@ export default {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
+
+                    console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')

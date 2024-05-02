@@ -20,6 +20,7 @@ class TriajeCe extends AtencionCe {
         if($this->Atencion) {
             $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
             $this->TriajeEdad = $this->Atencion->EdadAnios;
+            $this->CondicionMaterna = $this->Atencion->CondicionMaterna;
         }
 
         if(!$this->TriajaFechaRegistro) {
