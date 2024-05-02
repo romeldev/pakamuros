@@ -14,9 +14,11 @@ class AddCodigoEpidemioToTiposDocIdentidadTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('TiposDocIdentidad', function (Blueprint $table) {
-            $table->string('CodigoEpidemio', 1)->default(3);
-        });
+        if (!Schema::connection('sigh')->hasColumn('TiposDocIdentidad', 'CodigoEpidemio')) {
+            Schema::connection('sigh')->table('TiposDocIdentidad', function (Blueprint $table) {
+                $table->string('CodigoEpidemio', 1)->default(3);
+            });
+        }
         //call seeder
         $seeder = new TipoDocumentoTableSeeder();
         $seeder->run();
@@ -29,8 +31,10 @@ class AddCodigoEpidemioToTiposDocIdentidadTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('TiposDocIdentidad', function (Blueprint $table) {
-            $table->dropColumn('CodigoEpidemio');
-        });
+        if (Schema::connection('sigh')->hasColumn('TiposDocIdentidad', 'CodigoEpidemio')) {
+            Schema::connection('sigh')->table('TiposDocIdentidad', function (Blueprint $table) {
+                $table->dropColumn('CodigoEpidemio');
+            });
+        }
     }
 }

@@ -6,7 +6,7 @@
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
             <AtencionField ref="atencionFieldRef" apiUrl="/epidemio/atencion/diabetes" clearable disabledSearched v-model="form.IdCuentaAtencion"
-                @handleItem="handleAtencion" :readonly="readonly" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
+                @handleItem="handleAtencion " :readonly="readonly" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
                 :loading="form.busy" @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
             </AtencionField>
         </template>
@@ -40,22 +40,22 @@
             </v-tabs>
             <v-tabs-items v-model="tab">
                 <v-tab-item value="tab-1">
-                    <FiliacionPaciente :data="form.Paciente" />
+                    <FiliacionPaciente :data="form.Paciente" ref="pacienteRef" />
                 </v-tab-item>
                 <v-tab-item value="tab-2">
-                    <Captacion :data="form.Captacion" />
+                    <Captacion :data="form.Captacion" ref="captacionRef" />
                 </v-tab-item>
                 <v-tab-item value="tab-3">
-                    <Laboratorio :data="form.Laboratorio" />
+                    <Laboratorio :data="form.Laboratorio" ref="LaboratorioRef" />
                 </v-tab-item>
                 <v-tab-item value="tab-4">
-                    <Comorbilidad :data="form.Comorbilidad" />
+                    <Comorbilidad :data="form.Comorbilidad" ref="comorbilidadRef" />
                 </v-tab-item>
                 <v-tab-item value="tab-5">
-                    <Complicacion :data="form.Complicacion" />
+                    <Complicacion :data="form.Complicacion" ref="complicacionRef" />
                 </v-tab-item>
                 <v-tab-item value="tab-6">
-                    <Tratamiento :data="form.Tratamiento" />
+                    <Tratamiento :data="form.Tratamiento" ref="tratamientoRef" />
                 </v-tab-item>
             </v-tabs-items>
             <!-- <v-row dense>
@@ -77,6 +77,7 @@
 </template>
 
 <script>
+import { mapActions, mapState } from "vuex";
 import FiliacionIngreso from "./components/FiliacionIngreso.vue";
 import FiliacionPaciente from "./components/FiliacionPaciente.vue";
 import Captacion from "./components/Captacion.vue";
@@ -106,17 +107,20 @@ export default {
             IdCuentaAtencion: null,
             Paciente: {
                 EESS: null,
-                NroHistoria: null,
+                NroHistoriaClinica: null,
                 NroFicha: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
                 Nombres: null,
                 IdSexo: null,
                 IdPais: null,
+                IdDepartamento: null,
+                IdProvincia: null,
+                IdDistrito: null,
                 FechaNacimiento: null,
                 Edad: null,
                 IdGradoInstruccion: null,
-                IdTipoDocumento: null,
+                IdDocIdentidad: null,
                 NroDocumento: null,
                 UbigeoRes: null,
                 Direccion: null,
@@ -223,7 +227,6 @@ export default {
         },
     },
     created() {
-        this.getResources();
     },
     methods: {
         closeForm() {
@@ -245,19 +248,6 @@ export default {
                 await this.find(data.MovNumero);
             } else {
                 this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
-            }
-        },
-        async getResources() {
-            if (this.metaLoaded) return;
-            try {
-                this.form.busy = true;
-                let { data } = await this.fetchCommon('CRUDNotaSalida');
-                this.meta = data;
-                this.metaLoaded = true;
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
             }
         },
         async find(numero) {
@@ -303,9 +293,20 @@ export default {
             this.form.atencion = new Object();
             this.form.diagnosticos = new Array();
         },
-        handleAtencion(data) {
-            console.log('atencion', data)
+        async handleAtencion(data) {
+            this.form.IdCuentaAtencion = data.IdCuenta;
             this.form.Paciente = data.Paciente;
+            this.form.Paciente.IdPais = data.Paciente.IdPaisDomicilio;
+            this.form.Paciente.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
+            this.form.Paciente.IdProvincia = data.Paciente.IdProvinciaDomicilio;
+            this.form.Paciente.IdDistrito = data.Paciente.IdDistritoDomicilio;
+            this.form.Paciente.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+            this.form.Paciente.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
+            //get data
+            await this.$nextTick()
+            this.$refs.pacienteRef.getProvincias();
+            this.$refs.pacienteRef.getDistritos();
+            console.log('atencion', data.Paciente)
         },
     },
 }

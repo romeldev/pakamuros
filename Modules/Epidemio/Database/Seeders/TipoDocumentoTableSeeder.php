@@ -21,12 +21,12 @@ class TipoDocumentoTableSeeder extends Seeder
         Model::unguard();
 
         $hojas = Excel::toCollection(new ReadImport(), base_path('Modules/Epidemio/Database/Seeders/Data/TablasEpidemiologia.xlsx'));
-        $data = $hojas[1];
+        $data = $hojas[0];
 
         $items = $data->map(function($item) {
             return [
-                'Codigo' => $item['Codigo'],
-                'Descripcion' => $item['Descripcion'],
+                'Codigo' => $item['codigo'],
+                'Descripcion' => $item['descripcion'],
             ];
         })->values()->toArray();
 

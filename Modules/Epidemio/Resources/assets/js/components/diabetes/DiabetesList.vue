@@ -5,10 +5,6 @@
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <!-- <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
-                            outlined clearable></v-autocomplete>
-                    </v-col> -->
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
@@ -112,11 +108,11 @@ export default {
     },
     created() {
         this.getMaestras();
-        this.getResources();
+        // this.getResources();
     },
     methods: {
         ...mapActions({
-            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
+            getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         clearForm() {
@@ -127,17 +123,6 @@ export default {
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
-        },
-        async getResources() {
-            try {
-                this.form.busy = true;
-                let { data } = await this.fetchCommon('getListNotaSalida');
-                this.meta = data;
-            } catch (error) {
-                this.$toast2('error', error);
-            } finally {
-                this.form.busy = false;
-            }
         },
         formato(item, formato = 'ticket') {
             let url = `${this.apiUrl}/${item.MovNumero}/${formato}`

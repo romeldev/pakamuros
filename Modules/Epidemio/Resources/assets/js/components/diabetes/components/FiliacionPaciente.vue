@@ -14,8 +14,8 @@
                                 :error-messages="errors.get('EESS')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="N°Historia" hide-details="auto" v-model="data.NroHistoria"
-                                :error-messages="errors.get('NroHistoria')" readonly dense outlined />
+                            <v-text-field label="N°Historia" hide-details="auto" v-model="data.NroHistoriaClinica"
+                                :error-messages="errors.get('NroHistoriaClinica')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
                             <v-text-field label="N°FICHA" hide-details="auto" v-model="data.NroFicha"
@@ -47,44 +47,52 @@
                 <v-col cols="12" sm="12">
                     <v-row dense>
                         <v-col cols="4">
-                            <v-text-field label="GradoInstruccion" hide-details="auto" v-model="data.GradoInstruccion"
-                                :error-messages="errors.get('GradoInstruccion')" :readonly="readonly" dense outlined />
+                            <v-autocomplete label="GradoInstruccion" hide-details="auto" v-model="data.GradoInstruccion"
+                                :items="gradosInstruccion" :error-messages="errors.get('GradoInstruccion')"
+                                :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="Tipo Documento" hide-details="auto" v-model="data.IdTipoDocumento"
-                                :error-messages="errors.get('IdTipoDocumento')" :readonly="readonly" dense outlined />
+                            <v-autocomplete label="Tipo Documento" hide-details="auto" v-model="data.IdDocIdentidad"
+                                :items="documentosIden" @change="changeDocumentoIden()"
+                                :error-messages="errors.get('IdDocIdentidad')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="4">
                             <v-text-field label="N°Documento" hide-details="auto" v-model="data.NroDocumento"
                                 :error-messages="errors.get('NroDocumento')" :readonly="readonly" dense outlined />
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="Departamento" hide-details="auto" v-model="data.Departamento"
+                        <v-col cols="3">
+                            <v-autocomplete label="Pais" hide-details="auto" v-model="data.IdPais" :items="paises" :loading="busy"
+                                @change="changePais()" :error-messages="errors.get('Pais')" :readonly="readonly" dense
+                                outlined />
+                        </v-col>
+                        <v-col cols="3">
+                            <v-autocomplete label="Departamento" hide-details="auto" v-model="data.IdDepartamento" :loading="busy"
+                                :items="departamentos" @change="changeDepartamento()"
                                 :error-messages="errors.get('Departamento')" :readonly="readonly" dense outlined />
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="Provincia" hide-details="auto" v-model="data.Provincia"
+                        <v-col cols="3">
+                            <v-autocomplete label="Provincia" hide-details="auto" v-model="data.IdProvincia" :loading="busy"
+                                :items="meta.provincias" @change="changeProvincia()"
                                 :error-messages="errors.get('Provincia')" :readonly="readonly" dense outlined />
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="Distrito" hide-details="auto" v-model="data.Distrito"
-                                :error-messages="errors.get('Distrito')" :readonly="readonly" dense outlined />
+                        <v-col cols="3">
+                            <v-autocomplete label="Distrito" hide-details="auto" v-model="data.IdDistrito" :loading="busy"
+                                :items="meta.distritos" :error-messages="errors.get('Distrito')" :readonly="readonly"
+                                dense outlined />
                         </v-col>
-                        <v-col cols="4">
+                        <v-col cols="auto">
                             <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
                                 label="Tiene seguro?" dense :color="data.TieneSeguro ? 'success' : 'error'"
-                                class="custom-checkbox" hide-details  :false-value="2" :true-value="1" >
-                            </v-checkbox>
+                                class="custom-checkbox" hide-details :false-value="2" :true-value="1" />
                         </v-col>
                         <v-col cols="4" v-if="data.TieneSeguro == 1">
-                            <v-text-field label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
-                                :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined>
-                            </v-text-field>
+                            <v-autocomplete label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
+                                :items="tiposSeguros" @change="changeSeguro()"
+                                :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined />
                         </v-col>
-                        <v-col cols="4" v-if="data.TieneSeguro == 1">
+                        <v-col cols="4" v-if="data.TieneSeguro == 1 && data.IdTipoSeguro == 10">
                             <v-text-field label="Otro seguro" hide-details="auto" v-model="data.OtroSeguro"
-                                :error-messages="errors.get('OtroSeguro')" :readonly="readonly" dense outlined>
-                            </v-text-field>
+                                :error-messages="errors.get('OtroSeguro')" :readonly="readonly" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
@@ -95,6 +103,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 import { Errors } from 'vform';
 export default {
     props: {
@@ -114,14 +123,81 @@ export default {
     data() {
         return {
             title: 'I.- INFORMACION - PACIENTE',
+            busy: false,
+            meta: {
+                provincias: [],
+                distritos: [],
+            }
         }
     },
 
     computed: {
+        ...mapState({
+            gradosInstruccion: state => state.epidemio.diabetes.meta.GradosInstruccion || [],
+            documentosIden: state => state.epidemio.diabetes.meta.DocumentosIdent || [],
+            tiposSeguros: state => state.epidemio.diabetes.meta.TiposSeguros || [],
+            paises: state => state.epidemio.diabetes.meta.Paises || [],
+            departamentos: state => state.epidemio.diabetes.meta.Departamentos || [],
+        }),
         fechaNacimiento() {
             return this.data.FechaNacimiento ? this.$moment(this.data.FechaNacimiento).format('DD-MM-YYYY') : null;
-        }
+        },
     },
+    methods: {
+        changeSeguro() {
+            this.data.OtroSeguro = null;
+        },
+        changeDocumentoIden() {
+            this.data.NroDocumento = null;
+        },
+        async changePais() {
+            this.data.Departamento = null;
+            this.data.Provincia = null;
+            this.data.Distrito = null;
+            await this.changeDepartamento();
+        },
+        async changeDepartamento() {
+            this.data.Provincia = null;
+            this.data.Distrito = null;
+            if (!this.data.IdDepartamento) return;
+            this.getProvincias();
+        },
+        async changeProvincia() {
+            this.data.Distrito = null;
+            if (!this.data.IdProvincia) return;
+            this.getDistritos();
+        },
+        async getProvincias() {
+            try {
+                this.busy = true;
+                const params = {
+                    service: "getProvincias",
+                    IdDepartamento: this.data.IdDepartamento,
+                };
+                let { data } = await axios.get(`/common`, { params });
+                this.meta.provincias = data;
+            } catch (error) {
+                this.$toast2("error", error);
+            } finally {
+                this.busy = false;
+            }
+        },
+        async getDistritos() {
+            try {
+                this.busy = true;
+                const params = {
+                    service: "getDistritos",
+                    IdProvincia: this.data.IdProvincia,
+                };
+                let { data } = await axios.get(`/common`, { params });
+                this.meta.distritos = data;
+            } catch (error) {
+                this.$toast2("error", error);
+            } finally {
+                this.busy = false;
+            }
+        },
+    }
 }
 </script>
 <style scoped>

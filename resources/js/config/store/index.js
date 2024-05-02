@@ -29,6 +29,7 @@ import labv1 from '@moduleLab/store';
 
 import printer from './printer';
 import system from './system';
+import epidemio from '@moduleEpi/store';
 
 const dataState = new createPersistedState({
     paths: [
@@ -80,6 +81,7 @@ export default new Vuex.Store({
         farmacia,
         system,
         labv1,
+        epidemio,
     },
     plugins: [dataState],
 });

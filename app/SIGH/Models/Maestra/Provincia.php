@@ -15,6 +15,7 @@ class Provincia extends ModelSIGH {
         'Nombre',
         'IdDepartamento',
         'IdReniec',
+        'CodigoEpidemio',
     ];
 
     protected $casts = [

@@ -1,9 +1,18 @@
 <?php
 
-namespace Modules\Farmacia\Http\Controllers;
+namespace Modules\Epidemio\Http\Controllers;
 
+use App\Models\Admision\TipoDocIdentidad;
+use App\SIGH\Models\Maestra\Departamento;
+use App\SIGH\Models\Maestra\GradoInstruccion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\Epidemio\Models\EstadoCaso;
+use Modules\Epidemio\Models\IndicadorCumplimiento;
+use Modules\Epidemio\Models\TipoCaso;
+use Modules\Epidemio\Models\TipoDiabetes;
+use Modules\Epidemio\Models\TipoSeguro;
+use App\SIGH\Models\Maestra\Pais;
 
 class CommonController extends Controller
 {
@@ -17,6 +26,28 @@ class CommonController extends Controller
         } catch (\Exception $e) {
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+
+    public function diabetesMeta(){
+        $meta['Paises'] = Pais::DisplaySelect();
+        $meta['Departamentos'] = Departamento::DisplaySelect();
+        $meta['EstadosCasos'] = EstadoCaso::DisplaySelect();
+        $meta['IndicadoresCumplimientos'] = IndicadorCumplimiento::DisplaySelect();
+        $meta['TiposCasos'] = TipoCaso::DisplaySelect();
+        $meta['TiposDiabetes'] = TipoDiabetes::DisplaySelect();
+        $meta['TiposSeguros'] = TipoSeguro::DisplaySelect();
+        $meta['DocumentosIdent'] = TipoDocIdentidad::DisplaySelect();
+        $meta['GradosInstruccion'] = GradoInstruccion::DisplaySelect();
+
+        return response()->json($meta);
+    }
+
+    public function provincias(Request $request)
+    {
+        $pais = $request->IdPais;
+        $departamentos = Pais::find($pais)->departamentos()->get();
+        return response()->json($departamentos);
     }
 
 

@@ -3,7 +3,7 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Epidemio\Database\Seeders\PaisDatabaseSeeder;
+use Modules\Epidemio\Database\Seeders\PaisTableSeeder;
 
 class AddCodigoEpidemioToPaisesTable extends Migration
 {
@@ -14,11 +14,13 @@ class AddCodigoEpidemioToPaisesTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('Paises', function (Blueprint $table) {
-            $table->string('CodigoEpidemio', 3)->nullable();
-        });
+        if (!Schema::connection('sigh')->hasColumn('Paises', 'CodigoEpidemio')) {
+            Schema::connection('sigh')->table('Paises', function (Blueprint $table) {
+                $table->string('CodigoEpidemio', 3)->nullable();
+            });
+        }
         //call seeder
-        $seeder = new PaisDatabaseSeeder();
+        $seeder = new PaisTableSeeder();
         $seeder->run();
     }
 
@@ -29,8 +31,10 @@ class AddCodigoEpidemioToPaisesTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('Paises', function (Blueprint $table) {
-            $table->dropColumn('CodigoEpidemio');
-        });
+        if (Schema::connection('sigh')->hasColumn('Paises', 'CodigoEpidemio')) {
+            Schema::connection('sigh')->table('Paises', function (Blueprint $table) {
+                $table->dropColumn('CodigoEpidemio');
+            });
+        }
     }
 }

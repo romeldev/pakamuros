@@ -13,6 +13,7 @@ class GradoInstruccion extends ModelSIGH {
     protected $fillable = [
         'Descripcion',
         'sip2000',
+        'CodigoEpidemio',
     ];
 
     protected $casts = [

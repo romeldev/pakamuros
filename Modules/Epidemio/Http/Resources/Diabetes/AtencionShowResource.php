@@ -28,48 +28,57 @@ class AtencionShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
         return [
-            'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
-            'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
-
+            'IdAtencion' => $this->IdAtencion,
+            'IdPaciente' => $this->IdPaciente,
+            'IdCuenta' => $this->IdCuenta,
             'Paciente' => new PacienteShowResource($this->Paciente),
-
-            'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
-
-            'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
-
-            'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
-
-            'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
-            'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
-            'Files'             => AtencionFileResource::collection($this->files),
-
-            'Egreso' => new EgresoResource($this),
-
-            'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
-
-            'Triaje' => new TriajeCeResource($this->atencionCe),
-
-            'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
-
-            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
-
-            'Consulta' => new ConsultaResource($this),
-
-            'IdFua' => $this->Fua->IdFua ?? null,
-
-            //ESTANCIA ACTUAL
-            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
-            //DATOS ACTUALES
-            'DatosActuales' => [
-                'IdServicio' => $ServicioActual->IdServicio,
-                'Servicio' => $ServicioActual->Nombre,
-                'IdTipoServicio' => $ServicioActual->IdTipoServicio,
-                'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
-                'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
-            ],
-            'CuentaInfo' => $this->InfoText,
         ];
     }
+    // public function toArray($request)
+    // {
+    //     $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
+    //     return [
+    //         'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
+    //         'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
+    //         'Paciente' => new PacienteShowResource($this->Paciente),
+
+    //         'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
+
+    //         'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
+
+    //         'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
+
+    //         'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
+    //         'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
+    //         'Files'             => AtencionFileResource::collection($this->files),
+
+    //         'Egreso' => new EgresoResource($this),
+
+    //         'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
+
+    //         'Triaje' => new TriajeCeResource($this->atencionCe),
+
+    //         'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
+
+    //         'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
+
+    //         'Consulta' => new ConsultaResource($this),
+
+    //         'IdFua' => $this->Fua->IdFua ?? null,
+
+    //         //ESTANCIA ACTUAL
+    //         'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+    //         //DATOS ACTUALES
+    //         'DatosActuales' => [
+    //             'IdServicio' => $ServicioActual->IdServicio,
+    //             'Servicio' => $ServicioActual->Nombre,
+    //             'IdTipoServicio' => $ServicioActual->IdTipoServicio,
+    //             'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
+    //             'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
+    //         ],
+    //         'CuentaInfo' => $this->InfoText,
+    //     ];
+    // }
 }
