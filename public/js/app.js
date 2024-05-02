@@ -88905,7 +88905,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         Peso: null,
         Talla: null,
         SatO2: null,
-        Fecha: null
+        CondicionMaterna: null,
+        Fecha: '01/05/2024'
       }),
       meta: {
         valoresNormales: []
@@ -89067,7 +89068,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
               // if(!this.loadedMeta) this.getMeta()
               if (!(action != 'create')) {
-                _context.next = 36;
+                _context.next = 38;
                 break;
               }
               _context.prev = 7;
@@ -89081,6 +89082,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.form.IdCuenta = item.IdCuenta, _this2.form.NroHistoria = item.NroHistoriaClinica;
               _this2.form.IdAtencion = item.IdAtencion, _this2.form.Pulso = item.TriajePulso;
               _this2.form.Temperatura = item.TriajeTemperatura;
+              _this2.form.CondicionMaterna = item.Atencion.CondicionMaterna;
               _this2.form.FrecCardiaca = item.TriajeFrecCardiaca;
               _this2.form.FrecRespiratoria = item.TriajeFrecRespiratoria;
               _this2.form.Peso = item.TriajePeso;
@@ -89095,22 +89097,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this2.$refs.InfoFiliacion.fillData(_this2.atencion.Filiacion);
                 });
               }
-              _context.next = 33;
+              console.log('this.form--->', _this2.form);
+              _context.next = 35;
               break;
-            case 29:
-              _context.prev = 29;
+            case 31:
+              _context.prev = 31;
               _context.t0 = _context["catch"](7);
               console.error(_context.t0.message);
               _this2.toast('error', 'No se pudo recuperar la informacion del triaje CE.');
-            case 33:
-              _context.prev = 33;
+            case 35:
+              _context.prev = 35;
               _this2.loading = false;
-              return _context.finish(33);
-            case 36:
+              return _context.finish(35);
+            case 38:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[7, 29, 33, 36]]);
+        }, _callee, null, [[7, 31, 35, 38]]);
       }))();
     },
     closeForm: function closeForm() {
@@ -89320,8 +89323,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdCuenta: null,
         BuscarPor: 'NroCuenta',
         BuscarTexto: null,
-        Fecha: this.$moment().format('YYYY-MM-DD')
+        Fecha: null
+        // Fecha: this.$moment().format('YYYY-MM-DD'),
       }),
+
       headers: [{
         text: 'N° Cuenta',
         value: 'IdCuenta'
@@ -118532,6 +118537,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 6:
               if (action !== 'create') {
                 itemTmp = JSON.parse(JSON.stringify(item));
+                console.log('->', itemTmp);
                 _this.form.fill(itemTmp);
               }
             case 7:
@@ -205918,21 +205924,23 @@ var render = function render() {
       row: ""
     },
     model: {
-      value: _vm.esGestante,
+      value: _vm.form.CondicionMaterna,
       callback: function callback($$v) {
-        _vm.esGestante = $$v;
+        _vm.$set(_vm.form, "CondicionMaterna", $$v);
       },
-      expression: "esGestante"
+      expression: "form.CondicionMaterna"
     }
   }, [_c("v-radio", {
     attrs: {
       label: "Sí",
-      value: "si"
+      value: 1,
+      checked: _vm.form.CondicionMaterna === 1
     }
   }), _vm._v(" "), _c("v-radio", {
     attrs: {
       label: "No",
-      value: "no"
+      value: 0,
+      checked: _vm.form.CondicionMaterna !== 1
     }
   })], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
