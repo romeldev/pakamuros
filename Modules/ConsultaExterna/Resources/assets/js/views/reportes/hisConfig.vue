@@ -4,7 +4,7 @@
         <v-row>
             <v-col cols="12" class="d-flex">
                 
-                <v-icon left>{{ icon }}</v-icon>Imprime Formato HIS
+                <v-icon left>{{ icon }}</v-icon>Hisear Atenciones
                 <v-spacer></v-spacer>
                 <v-btn color="primary" small rounded @click="getData()">
                     <v-icon left>mdi-magnify</v-icon>
@@ -106,7 +106,7 @@
         <v-row>
           <!--  -->
           <v-col cols="12">
-            <table style="width: 100%;" border="1" v-for="(item, index) in items" :key="index">
+            <table style="width: 100%;margin-bottom: 10px;" border="1" v-for="(item, index) in items" :key="index">
               <thead v-if="index == 0">
                 <tr>
                     <td rowspan="2" class="text-center" style="width: 1000px;">
@@ -129,24 +129,25 @@
               </thead>
               <tbody>
                 <tr>
-                    <td class="text-left">NOMBRE Y APELLIDOS: {{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</td>
+                    <td class="text-left pl-1">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong></td>
                     <td colspan="8" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
-                      <v-btn small icon @click="addRegistro(item.IdAtencion, det)">
+                      <v-btn small icon @click="updateAtencion(item.IdAtencion)">
                         <v-icon small>
-                          mdi-card-plus
+                          mdi-sync
                         </v-icon>
                       </v-btn>
                     </td>
                 </tr>
                 <tr v-for="(det, indexDet) in item.Detalles" :key="indexDet" class="hover-row">
-                  <td class="text-left" style="width: 1000px;">
-                    <input
+                  <td class="text-left pl-1" style="width: 1000px;">
+                    <!--input
                         :class="{
                             'input-cell': true,
                         }"
                         :value="det.Descripcion"
                         @input="onFieldChange($event,item.IdAtencion, det)"
-                    >
+                      -->
+                      {{ det.Descripcion }}
                   </td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoP }}</td>
                   <td class="text-center" style="width: 20px;">{{ det.TipoD }}</td>
@@ -168,14 +169,9 @@
                       </v-btn>
                   </td>
                 </tr>
-                <tr>
-                  <td colspan="9" class="nb"></td>
-                </tr>
-                <br>
               </tbody> 
             </table>
             <v-btn v-if="items.length>0" color="primary" small rounded @click="registrar()">
-              <!--v-icon left>mdi-magnify</v-icon-->
                 Registrar
             </v-btn>
           </v-col>
@@ -185,7 +181,7 @@
 </template>
 
 <script>
-import { mapState } from "vuex";
+//import { mapState } from "vuex";
 export default {
   data() {
     return {
@@ -223,12 +219,12 @@ export default {
     };
   },
 
-  computed: {
+  /*computed: {
     ...mapState({
       printers: (state) => state.printer.printers,
       connections: (state) => state.printer.connections,
     }),
-  },
+  },*/
 
   mounted() {
     this.getMeta();
@@ -238,9 +234,8 @@ export default {
 
   methods: {
 
-    addRegistro(idAtencion, detalle){
-      console.log('dddd');
-
+    async updateAtencion(idAtencion){
+      await this.getDataAtencion(idAtencion);
     },
 
     onFieldChange(event,idAtencion, detalle){
@@ -292,11 +287,13 @@ export default {
         const payload  = {
          'data': this.items
         };
-        const { data } = await this.form.post("/his/registrar",payload);
+        const { data } = await this.form.post("/his/registrar",payload)
+        this.items = []
+        this.generaReporte();
       }catch (error) {
-        this.$toast("error", error.message);
+        this.$toast("error", error.message)
       } finally {
-        this.loadingMeta = false;
+        this.loadingMeta = false
       }
 
     },
@@ -315,6 +312,7 @@ export default {
         this.form.Turno = "M";
       } else {
         this.form.Turno = "T";
+        this.changeTurno();
       }
     },
 
@@ -330,7 +328,7 @@ export default {
 
     validateForm() {
 
-      console.log(this.form.data())
+      //console.log(this.form.data())
       this.form.errors.clear();
       if (this.form.IdMedico == null) {
         this.form.errors.set("IdMedico", "Seleccione un médico");
@@ -350,7 +348,7 @@ export default {
       return this.form.errors.any()==false;
     },
 
-    generateReport() {
+    /*generateReport() {
       if(this.validateForm() == false) return;
 
       const params = [
@@ -365,6 +363,17 @@ export default {
       ].join("&");
 
       window.open(`/externa/atenciones/reporte/his?${params}`, "_blank");
+    },*/
+
+    generaReporte(){
+      const params = [
+        `IdMedico=${this.form.IdMedico}`,
+        `IdServicio=${this.form.IdServicio}`,
+        `Turno=${this.form.Turno}`,
+        `FechaFin=${this.form.FechaFin}`,
+        `FechaInicio=${this.form.FechaInicio}`,
+      ].join("&");
+      window.open(`/his/reporte/pdf?${params}`, "_blank");
     },
 
     onChangeBuscarPor() {
@@ -406,14 +415,30 @@ export default {
         };
         const { data } = await this.form.get("/his/config",{ params });
         this.items = data.data
-        console.log(JSON.stringify(data));
+        if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
       }catch (error) {
         this.$toast("error", error.message);
       } finally {
         this.loadingMeta = false;
       }
-      
+    },
 
+    async getDataAtencion(idAtencion){
+      try{
+        const params = {
+          'idAtencion' : idAtencion
+        };
+        const { data } = await this.form.get("/his/atencion",{ params })
+        const index = this.items.findIndex(item => item.IdAtencion == idAtencion)
+        if (index !== -1) {
+          this.items.splice(index, 1, data.data)
+        }
+        this.$toast('info','Se revirtieron los cambios')
+      }catch (error) {
+        this.$toast("error", error.message);
+      } finally {
+        this.loadingMeta = false;
+      }
     }
   },
 };

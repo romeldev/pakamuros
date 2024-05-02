@@ -5,6 +5,8 @@ namespace Modules\His\Models;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
+use App\SIGH\Models\Maestra\Edad;
+use App\SIGH\Models\Maestra\Sexo;
 
 class HisAtencion extends ModelSIGH
 {
@@ -68,6 +70,7 @@ class HisAtencion extends ModelSIGH
         'IdTipoCondicionAlServicio' => 'integer',
         'IdTipoCondicionALEstab'    => 'integer',
         'FechaIngreso'     => 'date',
+        'FechaNacimiento'   => 'date',
         'IdUsuarioModifica' => 'integer',
         'FechaCrea'         => 'datetime',
         'FechaModifica'     => 'datetime',
@@ -92,6 +95,16 @@ class HisAtencion extends ModelSIGH
     public function distritoProcedencia()
     {
         return $this->belongsTo(Distrito::class, 'IdDistritoProcedencia', 'IdDistrito')->withDefault();
+    }
+
+    public function tipoEdad()
+    {
+        return $this->belongsTo(Edad::class, 'IdEdad', 'IdTipoEdad');
+    }
+
+    public function sexo()
+    {
+        return $this->belongsTo(Sexo::class,'IdSexo', 'IdTipoSexo');
     }
 
 

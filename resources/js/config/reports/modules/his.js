@@ -1,0 +1,24 @@
+export default {
+    icon: "mdi-file-document",
+    clave: "CONSULTA EXTERNA",
+    title: "His",
+    color: "",
+    items: [
+        {
+            icon: "mdi-file-document-multiple",
+            title: "Hisear Atenciones",
+            to: { name: "externa.reportes.hisConfig"},
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Imprime Formato HIS",
+            to: {
+                name: "externa.reportes.his2",
+            },
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
+    ],
+};

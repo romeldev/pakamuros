@@ -110,12 +110,8 @@ class HisController extends Controller
 
     public function hisConfig(Request $request)
     {   
-        //dd($request->IdServicio);
-        $incluyeCpt     = $request->Procedimientos == 'true' ? true : false;
-        $incuyeOm       = $request->Ordenes == 'true' ? true : false;
         $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
         
-
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
@@ -123,17 +119,15 @@ class HisController extends Controller
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        //$params = Parametro::where('Tipo', 'DATOS_GENERALES')->get();
-
-        //$servicio = Servicio::find($IdServicio);
-
-        //$medico = Medico::find($IdMedico);
-
-        $query = Atencion::where('IdServicioIngreso', $IdServicio)
-            ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
-            ->whereNotNull('FechaEgreso')
-            ->where('IdMedicoIngreso', $IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+        $atenciones = Atencion::where('Atenciones.IdServicioIngreso', $IdServicio)
+            ->whereNotIn('Atenciones.IdAtencion', function ($query) {
+                $query->select('IdAtencion')
+                    ->from('HisAtenciones');
+            })
+            ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+            ->whereNotNull('Atenciones.FechaEgreso')
+            ->where('Atenciones.IdMedicoIngreso', $IdMedico)
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, Atenciones.FechaIngreso, 23), ' ', Atenciones.HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
             ->with([
                 'Paciente.DistritoProcedencia.Provincia.Departamento',
                 'Paciente.Etnia',
@@ -142,27 +136,42 @@ class HisController extends Controller
                 'AtencionDiagnosticos.HisLab2',
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
-            ])
-            ->when($incuyeOm == true, function($q){
-                $q->with('RecetasDetallesServ.Item');
-            })
-            ->when($incluyeCpt == true, function($q){
-                $q->with(['Procedimientos',
-                            'Procedimientos.HisLab',
-                            'Procedimientos.HisLab2',
-                            'Procedimientos.HisLab3',
-                            ]);
-            });
 
-        $atenciones = $query->get();
+                'Procedimientos',
+                'Procedimientos.HisLab',
+                'Procedimientos.HisLab2',
+                'Procedimientos.HisLab3'
+            ])->get();
 
+        //dd($atenciones);
 
         return AtencionHisResource::collection($atenciones);
     }
 
+    public function hisAtencion(Request $request){
+
+        $atencion = Atencion::where('IdAtencion',$request->idAtencion)
+            ->with([
+                'Paciente.DistritoProcedencia.Provincia.Departamento',
+                'Paciente.Etnia',
+                'AtencionDiagnosticos.Diagnostico',
+                'AtencionDiagnosticos.HisLab',
+                'AtencionDiagnosticos.HisLab2',
+                'AtencionDiagnosticos.HisLab3',
+                'AtencionDiagnosticos.SubClasificacionDx',
+
+                'Procedimientos',
+                'Procedimientos.HisLab',
+                'Procedimientos.HisLab2',
+                'Procedimientos.HisLab3',
+            ])->first();
+
+        return new AtencionHisResource($atencion);
+    }
+
     public function reporteHis(Request $request)
     {   
-        //dd("xxxx");
+
         $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
         
 
@@ -178,7 +187,7 @@ class HisController extends Controller
         $servicio = Servicio::find($IdServicio);
 
         $medico = Medico::find($IdMedico);
-
+        //dd($fechaFin->format('Y-m-d H:i'));
         $query = HisAtencion::where('IdServicio', $IdServicio)
             ->where('IdMedico', $IdMedico)
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
@@ -195,14 +204,15 @@ class HisController extends Controller
                 'Procedimientos.HisLab3'
             ]);
 
-        $his = $query->get();
+        $hisAtenciones = $query->get();
+        //dd($his);
         //$view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
-        $view = view('consultaexterna::reports.his.index', compact('his', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin','incuyeTriaje'));
-        /*  
+        $view = view('his::reports.his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin','incuyeTriaje'));
+         
 
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
-        return $pdf->stream("HIS.pdf");*/
+        return $pdf->stream("HIS.pdf");
         return $view;
     }
 }

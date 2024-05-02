@@ -1,42 +1,36 @@
 @php
     $blockCounter = 1;
-
-    function buscarDX($diagnosticos, $idDx){
-        $diagnostico = $diagnosticos->first(function ($dx) use ($idDx) {
-                        return $dx->IdDiagnostico == $idDx;
-                    });
-        return $diagnostico;
-    }
 @endphp
 
 
-@foreach ($atenciones as $atencion)
+@foreach ($hisAtenciones as $his)
     @php
-        $paciente = $atencion->Paciente;
+        //$paciente = $his->Paciente;
 
-        $Dia = $atencion->FechaIngreso->format('d');
+        $Dia = $his->FechaIngreso->format('d');
         $puerpera = '';
         $Gestante = '';
-        $Financiamiento = $atencion->IdFormaPago;
-        $Etnia = $paciente->Etnia->IdEtniaSis;
+        $Financiamiento = $his->IdFormaPago;
+        $Etnia = $his->Etnia->IdEtniaSis;
         
-        $ApellidosNombres = $paciente->ApellidosNombres;
-        $NroDocumento = $paciente->NroDocumento;
-        $NroHistoria = $paciente->NroDocumento; //$paciente->NroHistoria;
-        $FechaNacimiento = $paciente->FechaNacimiento->format('d/m/Y');
+        $ApellidosNombres = $his->ApellidoPaterno.' '.$his->ApellidoMaterno.' '.$his->PrimerNombre;
+        $NroDocumento = $his->NroDocumento;
+        $NroHistoria = $his->NroDocumento; //$paciente->NroHistoria;
+        //dd($his->FechaNacimiento->format('d/m/Y'));
+        $FechaNacimiento = $his->FechaNacimiento->format('d/m/Y');
 
-        $DistritoProcedencia = $paciente->DistritoProcedencia->Nombre
-            .' ('.$paciente->DistritoProcedencia->Provincia->Nombre.')'
-            .' ('.$paciente->DistritoProcedencia->Provincia->Departamento->Nombre.')';
+        $DistritoProcedencia = $his->DistritoProcedencia->Nombre
+            .' ('.$his->DistritoProcedencia->Provincia->Nombre.')'
+            .' ('.$his->DistritoProcedencia->Provincia->Departamento->Nombre.')';
 
         $CentroPoblado = '';
 
-        $Edad = $atencion->Edad;
-        $TipoEdad = $atencion->TipoEdad->Codigo;
-        $TipoSexo = $paciente->Sexo->IdTipoSexo;
+        $Edad = $his->Edad;
+        $TipoEdad = $his->TipoEdad->Codigo;
+        $TipoSexo = $his->Sexo->IdTipoSexo;
 
         if ($incuyeTriaje) {
-            $Triaje = $atencion->AtencionCe;
+            $Triaje = $his->AtencionCe;
         }
         
 
@@ -49,10 +43,10 @@
         $Hb = '';
 
 
-        $CondicionS = $atencion->IdTipoCondicionAlServicio;
-        $CondicionE = $atencion->IdTipoCondicionALEstab;
+        $CondicionS = $his->IdTipoCondicionAlServicio;
+        $CondicionE = $his->IdTipoCondicionALEstab;
 
-        $atencionx = $atencion->IdAtencion;
+        $atencionx = $his->IdAtencion;
 
         // 1	Nuevo
         // 2	Reingreso
@@ -63,13 +57,13 @@
 
         $counter = 1;
         $orden = 1;
-        foreach ($atencion->AtencionDiagnosticos as $key => $dx) {
+        foreach ($his->Diagnosticos as $key => $dx) {
             $item = (object) [
-                'Orden' => $counter,
+                'Orden' => $dx->Orden,
                 'Descripcion' => $dx->Diagnostico->Descripcion,
-                'TipoP'     =>  $dx->SubClasificacionDx->Codigo=='P'? 'X': '',
-                'TipoD'     =>  $dx->SubClasificacionDx->Codigo=='D'? 'X': '',
-                'TipoR'     =>  $dx->SubClasificacionDx->Codigo=='R'? 'X': '',
+                'TipoP'     =>  $dx->TipoDx=='P'? 'X': '',
+                'TipoD'     =>  $dx->TipoDx=='D'? 'X': '',
+                'TipoR'     =>  $dx->TipoDx=='R'? 'X': '',
                 'Lab1'      =>  $dx->HisLab->Valor ?? '',
                 'Lab2'      =>  $dx->HisLab2->Valor ?? '',
                 'Lab3'      =>  $dx->HisLab3->Valor ?? '',
@@ -80,43 +74,19 @@
             $counter++;
         }
 
-        if($incuyeOm) {
 
-            foreach ($atencion->RecetasDetallesServ as $key => $detalleServ) {
 
-                $diagnostico = buscarDX($atencion->AtencionDiagnosticos, $detalleServ->idDiagnostico);
-
-                $item = (object) [
-                    'Orden' => $counter,
-                    'Descripcion'   => $detalleServ->Item->Nombre,
-                    'TipoP'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='P'? 'X': '') : '',
-                    'TipoD'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='D'? 'X': '') : '',
-                    'TipoR'         => $diagnostico ? ($diagnostico->SubClasificacionDx->Codigo =='R'? 'X': '') : '',
-                    'Lab1'          => '',
-                    'Lab2'          => '',
-                    'Lab3'          => '',
-                    'Codigo' => $detalleServ->Item->Codigo,
-                    //'Orden'     =>  $orden++,
-                ];
-                $detalles->push($item);
-                $counter++;
-            }
-    
-        }
-
-        if ($incluyeCpt) { 
-
-            foreach ($atencion->Procedimientos as $key => $procedimiento) {
+            foreach ($his->Procedimientos as $key => $procedimiento) {
 
                 //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
-                $subClasificacionDx = $procedimiento->SubClasificacionDx;
+                $tipoDx = $procedimiento->TipoDx;
 
                 $item = (object) [
-                    'Orden' => $counter,
+                    'Orden' => $procedimiento->Orden,
                     'Descripcion'   => $procedimiento->Producto->Nombre,
-                    'TipoP'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
-                    'TipoD'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
-                    'TipoR'         => $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
+                    'TipoP'         => $tipoDx =='P'? 'X' : '',
+                    'TipoD'         => $tipoDx =='D'? 'X': '',
+                    'TipoR'         => $tipoDx =='R'? 'X': '',
                     'Lab1'          => $procedimiento->HisLab->Valor ?? '',
                     'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
                     'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
@@ -126,8 +96,8 @@
                 $detalles->push($item);
                 $counter++;
             }
-        }
 
+        $detalles = $detalles->sortBy('Orden');
         $descripLimit = 50;
 
     @endphp
@@ -136,7 +106,7 @@
     @foreach ($detalles->chunk(3) as $key => $_detalles)
 
         @if ($key == 0)
-            @include('consultaexterna::reports.hisConfig.block', [
+            @include('his::reports.his.block', [
                 '_ApellidosNombres' => $ApellidosNombres,
                 '_FechaNacimiento' => $FechaNacimiento,
         
@@ -167,7 +137,7 @@
                 '_atencion'  => $atencionx, 
             ])
         @else
-            @include('consultaexterna::reports.hisConfig.block', [
+            @include('his::reports.his.block', [
                 '_detalles' => $_detalles->values(),
                 'breakPage' => $blockCounter==13,
             ])

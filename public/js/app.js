@@ -91635,17 +91635,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-
+//import { mapState } from "vuex";
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
@@ -91685,28 +91684,38 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loadedMeta: false
     };
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    printers: function printers(state) {
-      return state.printer.printers;
-    },
-    connections: function connections(state) {
-      return state.printer.connections;
-    }
-  })),
+  /*computed: {
+    ...mapState({
+      printers: (state) => state.printer.printers,
+      connections: (state) => state.printer.connections,
+    }),
+  },*/
   mounted: function mounted() {
     this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
   },
   methods: {
-    addRegistro: function addRegistro(idAtencion, detalle) {
-      console.log('dddd');
+    updateAtencion: function updateAtencion(idAtencion) {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.next = 2;
+              return _this.getDataAtencion(idAtencion);
+            case 2:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
     },
     onFieldChange: function onFieldChange(event, idAtencion, detalle) {
-      var _this = this;
+      var _this2 = this;
       clearTimeout(this.timeoutId);
       this.timeoutId = setTimeout(function () {
-        _this.updateDescripcion(event.target.value, idAtencion, detalle);
+        _this2.updateDescripcion(event.target.value, idAtencion, detalle);
       }, 500);
     },
     updateDescripcion: function updateDescripcion(newDescripcion, idAtencion, detalle) {
@@ -91755,37 +91764,39 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     registrar: function registrar() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var payload, _yield$_this2$form$po, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var payload, _yield$_this3$form$po, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context.prev = 0;
-              _this2.items;
+              _context2.prev = 0;
+              _this3.items;
               payload = {
-                'data': _this2.items
+                'data': _this3.items
               };
-              _context.next = 5;
-              return _this2.form.post("/his/registrar", payload);
+              _context2.next = 5;
+              return _this3.form.post("/his/registrar", payload);
             case 5:
-              _yield$_this2$form$po = _context.sent;
-              data = _yield$_this2$form$po.data;
-              _context.next = 12;
+              _yield$_this3$form$po = _context2.sent;
+              data = _yield$_this3$form$po.data;
+              _this3.items = [];
+              _this3.generaReporte();
+              _context2.next = 14;
               break;
-            case 9:
-              _context.prev = 9;
-              _context.t0 = _context["catch"](0);
-              _this2.$toast("error", _context.t0.message);
-            case 12:
-              _context.prev = 12;
-              _this2.loadingMeta = false;
-              return _context.finish(12);
-            case 15:
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast("error", _context2.t0.message);
+            case 14:
+              _context2.prev = 14;
+              _this3.loadingMeta = false;
+              return _context2.finish(14);
+            case 17:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[0, 9, 12, 15]]);
+        }, _callee2, null, [[0, 11, 14, 17]]);
       }))();
     },
     autoSelectMedico: function autoSelectMedico() {
@@ -91802,6 +91813,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.form.Turno = "M";
       } else {
         this.form.Turno = "T";
+        this.changeTurno();
       }
     },
     changeTurno: function changeTurno() {
@@ -91814,7 +91826,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     validateForm: function validateForm() {
-      console.log(this.form.data());
+      //console.log(this.form.data())
       this.form.errors.clear();
       if (this.form.IdMedico == null) {
         this.form.errors.set("IdMedico", "Seleccione un médico");
@@ -91833,10 +91845,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
       return this.form.errors.any() == false;
     },
-    generateReport: function generateReport() {
-      if (this.validateForm() == false) return;
-      var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "Ordenes=".concat(this.form.ordenes), "Procedimientos=".concat(this.form.procedimientos), "Triaje=".concat(this.form.triaje), "Turno=".concat(this.form.Turno), "FechaFin=".concat(this.form.FechaFin), "FechaInicio=".concat(this.form.FechaInicio)].join("&");
-      window.open("/externa/atenciones/reporte/his?".concat(params), "_blank");
+    /*generateReport() {
+      if(this.validateForm() == false) return;
+        const params = [
+        `IdMedico=${this.form.IdMedico}`,
+        `IdServicio=${this.form.IdServicio}`,
+        `Ordenes=${this.form.ordenes}`,
+        `Procedimientos=${this.form.procedimientos}`,
+        `Triaje=${this.form.triaje}`,
+        `Turno=${this.form.Turno}`,
+        `FechaFin=${this.form.FechaFin}`,
+        `FechaInicio=${this.form.FechaInicio}`,
+      ].join("&");
+        window.open(`/externa/atenciones/reporte/his?${params}`, "_blank");
+    },*/
+    generaReporte: function generaReporte() {
+      var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "Turno=".concat(this.form.Turno), "FechaFin=".concat(this.form.FechaFin), "FechaInicio=".concat(this.form.FechaInicio)].join("&");
+      window.open("/his/reporte/pdf?".concat(params), "_blank");
     },
     onChangeBuscarPor: function onChangeBuscarPor() {
       if (this.form.BuscarPor == "MesAtencion") {
@@ -91854,44 +91879,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     getMeta: function getMeta() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var params, _yield$_this3$form$ge, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.prev = 0;
-              _this3.loadingMeta = true;
-              params = {
-                service: "getMetaReporteHis"
-              };
-              _context2.next = 5;
-              return _this3.form.get("/externa/common", {
-                params: params
-              });
-            case 5:
-              _yield$_this3$form$ge = _context2.sent;
-              data = _yield$_this3$form$ge.data;
-              _this3.meta = data;
-              _this3.loadedMeta = true;
-              _context2.next = 14;
-              break;
-            case 11:
-              _context2.prev = 11;
-              _context2.t0 = _context2["catch"](0);
-              _this3.$toast("error", _context2.t0.message);
-            case 14:
-              _context2.prev = 14;
-              _this3.loadingMeta = false;
-              return _context2.finish(14);
-            case 17:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    getData: function getData() {
       var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
         var params, _yield$_this4$form$ge, data;
@@ -91899,31 +91886,111 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              params = _objectSpread({}, _this4.form.data());
-              _context3.next = 4;
-              return _this4.form.get("/his/config", {
+              _this4.loadingMeta = true;
+              params = {
+                service: "getMetaReporteHis"
+              };
+              _context3.next = 5;
+              return _this4.form.get("/externa/common", {
                 params: params
               });
-            case 4:
+            case 5:
               _yield$_this4$form$ge = _context3.sent;
               data = _yield$_this4$form$ge.data;
-              _this4.items = data.data;
-              console.log(JSON.stringify(data));
-              _context3.next = 13;
+              _this4.meta = data;
+              _this4.loadedMeta = true;
+              _context3.next = 14;
               break;
-            case 10:
-              _context3.prev = 10;
+            case 11:
+              _context3.prev = 11;
               _context3.t0 = _context3["catch"](0);
               _this4.$toast("error", _context3.t0.message);
-            case 13:
-              _context3.prev = 13;
+            case 14:
+              _context3.prev = 14;
               _this4.loadingMeta = false;
-              return _context3.finish(13);
-            case 16:
+              return _context3.finish(14);
+            case 17:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 10, 13, 16]]);
+        }, _callee3, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    getData: function getData() {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var params, _yield$_this5$form$ge, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              params = _objectSpread({}, _this5.form.data());
+              _context4.next = 4;
+              return _this5.form.get("/his/config", {
+                params: params
+              });
+            case 4:
+              _yield$_this5$form$ge = _context4.sent;
+              data = _yield$_this5$form$ge.data;
+              _this5.items = data.data;
+              if (data.data.length == 0) _this5.$toast('info', 'Sin Atenciones por Hisear');
+              _context4.next = 13;
+              break;
+            case 10:
+              _context4.prev = 10;
+              _context4.t0 = _context4["catch"](0);
+              _this5.$toast("error", _context4.t0.message);
+            case 13:
+              _context4.prev = 13;
+              _this5.loadingMeta = false;
+              return _context4.finish(13);
+            case 16:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    getDataAtencion: function getDataAtencion(idAtencion) {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var params, _yield$_this6$form$ge, data, index;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              _context5.prev = 0;
+              params = {
+                'idAtencion': idAtencion
+              };
+              _context5.next = 4;
+              return _this6.form.get("/his/atencion", {
+                params: params
+              });
+            case 4:
+              _yield$_this6$form$ge = _context5.sent;
+              data = _yield$_this6$form$ge.data;
+              index = _this6.items.findIndex(function (item) {
+                return item.IdAtencion == idAtencion;
+              });
+              if (index !== -1) {
+                _this6.items.splice(index, 1, data.data);
+              }
+              _this6.$toast('info', 'Se revirtieron los cambios');
+              _context5.next = 14;
+              break;
+            case 11:
+              _context5.prev = 11;
+              _context5.t0 = _context5["catch"](0);
+              _this6.$toast("error", _context5.t0.message);
+            case 14:
+              _context5.prev = 14;
+              _this6.loadingMeta = false;
+              return _context5.finish(14);
+            case 17:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -209165,7 +209232,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("Imprime Formato HIS\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("Hisear Atenciones\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
     attrs: {
       color: "primary",
       small: "",
@@ -209298,7 +209365,8 @@ var render = function render() {
     return _c("table", {
       key: index,
       staticStyle: {
-        width: "100%"
+        width: "100%",
+        "margin-bottom": "10px"
       },
       attrs: {
         border: "1"
@@ -209374,8 +209442,8 @@ var render = function render() {
         width: "30px"
       }
     }, [_vm._v("3°")])])]) : _vm._e(), _vm._v(" "), _c("tbody", [_c("tr", [_c("td", {
-      staticClass: "text-left"
-    }, [_vm._v("NOMBRE Y APELLIDOS: " + _vm._s(item.Paciente.ApellidoPaterno + " " + item.Paciente.ApellidoMaterno + " " + item.Paciente.PrimerNombre))]), _vm._v(" "), _c("td", {
+      staticClass: "text-left pl-1"
+    }, [_vm._v("NOMBRE Y APELLIDOS: "), _c("strong", [_vm._v(_vm._s(item.Paciente.ApellidoPaterno + " " + item.Paciente.ApellidoMaterno + " " + item.Paciente.PrimerNombre))])]), _vm._v(" "), _c("td", {
       staticClass: "text-left",
       attrs: {
         colspan: "8"
@@ -209387,35 +209455,23 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.addRegistro(item.IdAtencion, _vm.det);
+          return _vm.updateAtencion(item.IdAtencion);
         }
       }
     }, [_c("v-icon", {
       attrs: {
         small: ""
       }
-    }, [_vm._v("\n                      mdi-card-plus\n                    ")])], 1)], 1)]), _vm._v(" "), _vm._l(item.Detalles, function (det, indexDet) {
+    }, [_vm._v("\n                      mdi-sync\n                    ")])], 1)], 1)]), _vm._v(" "), _vm._l(item.Detalles, function (det, indexDet) {
       return _c("tr", {
         key: indexDet,
         staticClass: "hover-row"
       }, [_c("td", {
-        staticClass: "text-left",
+        staticClass: "text-left pl-1",
         staticStyle: {
           width: "1000px"
         }
-      }, [_c("input", {
-        "class": {
-          "input-cell": true
-        },
-        domProps: {
-          value: det.Descripcion
-        },
-        on: {
-          input: function input($event) {
-            return _vm.onFieldChange($event, item.IdAtencion, det);
-          }
-        }
-      })]), _vm._v(" "), _c("td", {
+      }, [_vm._v("\n                  " + _vm._s(det.Descripcion) + "\n              ")]), _vm._v(" "), _c("td", {
         staticClass: "text-center",
         staticStyle: {
           width: "20px"
@@ -209483,12 +209539,7 @@ var render = function render() {
           small: ""
         }
       }, [_vm._v("\n                      mdi mdi-delete\n                    ")])], 1)], 1)]);
-    }), _vm._v(" "), _c("tr", [_c("td", {
-      staticClass: "nb",
-      attrs: {
-        colspan: "9"
-      }
-    })]), _vm._v(" "), _c("br")], 2)]);
+    })], 2)]);
   }), _vm._v(" "), _vm.items.length > 0 ? _c("v-btn", {
     attrs: {
       color: "primary",
@@ -537278,6 +537329,7 @@ var map = {
 	"./emergencia.js": "./resources/js/config/reports/modules/emergencia.js",
 	"./estadistica.js": "./resources/js/config/reports/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/config/reports/modules/farmacia.js",
+	"./his.js": "./resources/js/config/reports/modules/his.js",
 	"./hospitalizacion.js": "./resources/js/config/reports/modules/hospitalizacion.js",
 	"./laboratorio.js": "./resources/js/config/reports/modules/laboratorio.js"
 };
@@ -537374,22 +537426,6 @@ __webpack_require__.r(__webpack_exports__);
     title: "Disponibilidad de Citas",
     to: {
       name: "prog.reporte.progMedica"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }, {
-    icon: "mdi-file-document-multiple",
-    title: "Configurar His",
-    to: {
-      name: "externa.reportes.hisConfig"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }, {
-    icon: "mdi-file-document",
-    title: "Imprime Formato HIS 2",
-    to: {
-      name: "externa.reportes.his2"
     },
     clave: "ID_ImprimeFormatoHIS",
     color: ""
@@ -537586,6 +537622,41 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "id_saldos",
     color: "error"
+  }]
+});
+
+/***/ }),
+
+/***/ "./resources/js/config/reports/modules/his.js":
+/*!****************************************************!*\
+  !*** ./resources/js/config/reports/modules/his.js ***!
+  \****************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  icon: "mdi-file-document",
+  clave: "CONSULTA EXTERNA",
+  title: "His",
+  color: "",
+  items: [{
+    icon: "mdi-file-document-multiple",
+    title: "Hisear Atenciones",
+    to: {
+      name: "externa.reportes.hisConfig"
+    },
+    clave: "ID_ImprimeFormatoHIS",
+    color: ""
+  }, {
+    icon: "mdi-file-document",
+    title: "Imprime Formato HIS",
+    to: {
+      name: "externa.reportes.his2"
+    },
+    clave: "ID_ImprimeFormatoHIS",
+    color: ""
   }]
 });
 

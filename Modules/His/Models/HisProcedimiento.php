@@ -51,5 +51,7 @@ class HisProcedimiento extends ModelSIGH
         return $this->belongsTo(HisLab::class, 'IdHisLab3', 'Id')->withDefault();
     }
 
+    
+
 
 }

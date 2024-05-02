@@ -280,16 +280,16 @@ class AtencionController extends Controller
             });
 
         $atenciones = $query->get();
-        //$view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
-        $view = view('consultaexterna::reports.hisConfig.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
-        /*  
+        $view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
+        //$view = view('consultaexterna::reports.hisConfig.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
+         
         if ($request->format == 'html') {
             return $view;
         }
 
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
-        return $pdf->stream("HIS.pdf");*/
+        return $pdf->stream("HIS.pdf");
         return $view;
     }
 

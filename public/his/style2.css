@@ -28,6 +28,7 @@ table, td, th {
 
 table, td.nb {
     border: none !important;
+    height: 4px;
 }
 
 table, td.no-padding {

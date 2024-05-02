@@ -85,12 +85,9 @@
     <td rowspan="1">{{ $_CondicionE==1? 'N': ''  }}</td>
     <td rowspan="1">{{ $_CondicionS==1? 'N': ''  }}</td>
     <td colspan="3" class="text-left">
-        <!--span class="dx-descrip">
+        <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
-        </span-->
-        @if ($detalle)
-            <input type="text" class="input-cell" value="{{$detalle->Descripcion ?? ''}}">
-        @endif
+        </span>
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
@@ -101,13 +98,6 @@
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
-    @if ($detalle)
-        <td>
-            <i class="mdi mdi-chevron-up-circle size-icon"></i>
-            <i class="mdi mdi-chevron-down-circle size-icon"></i>
-            <i class="mdi mdi-delete size-icon"></i>
-        </td>
-    @endif
     
 </tr>
 <tr>
@@ -124,8 +114,8 @@
     {{-- <td>{{ $_Edad }}</td> --}}
     {{-- <td>{{ $_TipoEdad=='A'? 'A': '' }}</td> --}}
     {{-- <td>{{ $_TipoSexo==1? 'M': '' }}</td> --}}
-    <td rowspan="1">{{ $_TipoEdad=='A'? 'A': '' }}</td>
-    <td rowspan="3">{{ $_TipoSexo==2? 'F': '' }}</td>
+    <td rowspan="1">{{ $_TipoEdad=='M'? 'M': '' }}</td>
+    <td rowspan="2">{{ $_TipoSexo==2? 'F': '' }}</td>
     <td rowspan="1" class="dark">TALLA</td>
     <td rowspan="1">{{ $_Talla  }}</td>
     <td rowspan="1">{{ $_CondicionE==3? 'C': ''  }}</td>
@@ -138,14 +128,10 @@
     {{-- <td>{{ $_CondicionE==1? 'N': ''  }}</td> --}}
     {{-- <td>{{ $_CondicionS==1? 'N': ''  }}</td> --}}
     <td colspan="3" class="text-left">
-        <!--span class="dx-descrip">
+        <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
 
-        </span-->
-        @if ($detalle)
-            <input type="text" class="input-cell" value="{{$detalle->Descripcion ?? ''}}">
-        @endif
-        
+        </span> 
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
@@ -156,13 +142,6 @@
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
-    @if ($detalle)
-        <td>
-            <i class="mdi mdi-chevron-up-circle size-icon"></i>
-            <i class="mdi mdi-chevron-down-circle size-icon"></i>
-            <i class="mdi mdi-delete size-icon"></i>
-        </td>
-    @endif
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(2); ?>
@@ -188,12 +167,9 @@
     <td rowspan="1">{{ $_CondicionS==2? 'R': '' }}</td>
 
     <td colspan="3" class="text-left">
-        <!--span class="dx-descrip">
+        <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
-        </span-->
-        @if ($detalle)
-        <input type="text" class="input-cell" value="{{$detalle->Descripcion ?? ''}}">
-        @endif
+        </span>
         
     </td>
     {{-- <td>20</td> --}}
@@ -205,13 +181,6 @@
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
-    @if ($detalle)
-        <td>
-            <i class="mdi mdi-chevron-up-circle size-icon"></i>
-            <i class="mdi mdi-chevron-down-circle size-icon"></i>
-            <i class="mdi mdi-delete size-icon"></i>
-        </td>
-    @endif
 </tr>
 
 <tr>

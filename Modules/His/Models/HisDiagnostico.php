@@ -4,6 +4,8 @@ namespace Modules\His\Models;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Diagnostico;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
+use Modules\ConsultaExterna\Models\HisLab;
 
 class HisDiagnostico extends ModelSIGH
 {
@@ -33,6 +35,22 @@ class HisDiagnostico extends ModelSIGH
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'Codigo', 'codigoCIEsinPto')->withDefault();
+    }
+    /*public function subClasificacionDx()
+    {
+        return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
+    }*/
+
+    public function hisLab(){
+        return $this->belongsTo(HisLab::class,'IdHisLab','Id');
+    }
+
+    public function hisLab2(){
+        return $this->belongsTo(HisLab::class,'IdHisLab2','Id');
+    }
+
+    public function hisLab3(){
+        return $this->belongsTo(HisLab::class,'IdHisLab3','Id');
     }
 
 
