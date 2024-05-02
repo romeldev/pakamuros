@@ -211,6 +211,7 @@
                                                     :error="form.errors.has('IdRecetaV')"
                                                     :error-messages="form.errors.get('IdRecetaV')"
                                                     type="number"
+                                                    :disabled="action !='create'"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>

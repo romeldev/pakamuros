@@ -282,13 +282,23 @@ class AdmisionRequest extends FormRequest
 
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
-            $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+            
             if ($receta) {
+                
+                $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+
                 if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
                     $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
                     return false;
                 }
+
+                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
+                    $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
+                    return false;
+                }
+                
             }else{
+
                 $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
                 return false;
             }
