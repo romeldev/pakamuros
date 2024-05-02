@@ -429,6 +429,7 @@ export default {
 
             if(action!=='create'){
                 const itemTmp = JSON.parse(JSON.stringify(item));
+                console.log('->',itemTmp);
                 this.form.fill(itemTmp)
             }
         },

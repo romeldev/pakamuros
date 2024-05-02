@@ -77,7 +77,7 @@ class FuaShowResource extends JsonResource
             'FechaAtencion' => $this->FechaAtencion,
             'CodigoUps' => $this->CodigoUps,
             'CodigoAutorizacion' => $this->CodigoAutorizacion,
-            'NroFuaVincular' => $this->NroFuaVincular,
+            'FuaVinculado' => $this->FuaVinculado,
 
             // Concepto Prestacional
             'IdModalidadAtencion' => $this->IdModalidadAtencion,

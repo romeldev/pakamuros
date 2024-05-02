@@ -48,6 +48,8 @@ class ConsultorioResource extends JsonResource
 
             'Servicio' => $this->Servicio->Nombre,
             'CondicionMaterna' => $this->servicios->CondicionMaterna,
+            'Codigo' => $this->servicios->Codigo,
+
 
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [

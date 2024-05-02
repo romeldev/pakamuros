@@ -107,6 +107,7 @@ class Atencion extends ModelSIGH
         'AlturaUterina',
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
+        'CondicionMaterna',
 
         // (new)
         'IdFua',
@@ -153,6 +154,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas' => 'integer',
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
+        'CondicionMaterna' => 'integer',
     ];
 
     protected $appends = [
@@ -591,6 +593,11 @@ class Atencion extends ModelSIGH
     public function sisFua()
     {
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
     }
 
     // Interconsultas

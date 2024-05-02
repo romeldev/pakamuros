@@ -156,17 +156,9 @@ class Consultorio  extends ModelSIGH
     }
     public function saveServicios($data)
     {
-        $data = collect($data);
+        // $servicios = new Servicio();
+        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['CondicionMaterna' =>  $data->CondicionMaterna]); //Actualizo con estado 1
 
-        $data = $data->mapWithKeys(function($row){
-            return [
-                $row['Codigo'] => [
-                    'CondicionMaterna' => $this->CondicionMaterna,
-                ]
-            ];
-        })->toArray();
-
-        $this->ServiciosSis()->sync($data);
     }
 
 

@@ -348,6 +348,10 @@ export default {
                 Manual: false,
                 Observaciones: [],
                 Observacion: null,
+
+
+                CodigoAutorizacion: null,
+                FuaVinculado: null,
             }),
 
             meta: {

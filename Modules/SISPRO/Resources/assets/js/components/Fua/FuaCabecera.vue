@@ -284,9 +284,10 @@
                                 :error-messages="form.errors.get('CodigoUps')"
                             ></v-select>
                         </v-col>
-                        <!-- Reporte Vinculado -->
+                        <!-- CodigoAutorizacion -->
                         <v-col cols="6">
                             <v-text-field dense outlined
+                                placeholder="____-____-____"
                                 label="Cod.Autorización"
                                 v-model="form.CodigoAutorizacion"
                                 hide-details="auto"
@@ -294,13 +295,15 @@
                                 :error-messages="form.errors.get('CodigoAutorizacion')"
                             ></v-text-field>
                         </v-col>
+                        <!-- FuaVinculado -->
                         <v-col cols="6">
                             <v-text-field dense outlined
-                                label="N° Fua Vincular"
-                                v-model="form.NroFuaVincular"
+                                placeholder="____-____-____"
+                                label="Fua Vinculado"
+                                v-model="form.FuaVinculado"
                                 hide-details="auto"
-                                :error="form.errors.has('NroFuaVincular')"
-                                :error-messages="form.errors.get('NroFuaVincular')"
+                                :error="form.errors.has('FuaVinculado')"
+                                :error-messages="form.errors.get('FuaVinculado')"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -393,6 +396,12 @@
                                 :disabled="form.IdDestinoAsegurado!=9"
                             ></v-text-field>
                         </v-col>
+
+
+                        
+
+
+
                     </v-row>
                 </v-card-text>
             </v-card>
