@@ -121,19 +121,19 @@
                                         </v-col>
                                     </v-row>
                                     <br>
-                                    <!-- <div>
-                                    <v-btn text @click="limpiarFormulario">Limpiar</v-btn> 
+                                    <div>
+                                    <!-- <v-btn text @click="limpiarFormulario">Limpiar</v-btn> 
                                         <v-btn small rounded depressed class="mt-2"
                                         @click="$emit('click:clear')"
                                         v-if="action=='create'"
                                     >
                                          <v-icon left>mdi-delete-empty-outline</v-icon>
                                         Limpiar
-                                    </v-btn>
+                                    </v-btn> -->
                                          <v-btn color="primary" @click="addAll">Agregar</v-btn>
-                                    </div> -->
+                                    </div>
                                 </v-card-text>
-                                <!-- <v-card-text>
+                                <v-card-text>
                                     <v-row>
                                         <v-col cols="12">
              
@@ -145,10 +145,20 @@
                                                 <template v-slot:[`item.DNI`]="{ item, index }">
                                                     <input type="text" v-model="item.DNI" />
                                                 </template>
+                                                <!-- <template v-slot:[`item.actions`]="{ item }">
+                                                    <v-btn @click="removeDetail(item)" icon small>
+                                                        <v-icon>mdi-delete-empty-outline</v-icon>
+                                                    </v-btn>
+                                                </template> -->
+                                                <template #actions="{ item }">
+                                                    <v-btn icon @click="removeDetail(item)" x-small :disable="readonly">
+                                                        <v-icon color="error">mdi-delete</v-icon>
+                                                    </v-btn>
+                                                </template>
                                             </v-data-table>
                                         </v-col>
                                     </v-row>
-                                </v-card-text> -->
+                                </v-card-text>
                             </v-card>
                         </v-col>
                 </v-row>
@@ -212,7 +222,6 @@ export default {
                 fecha_registro: null,
                 paciente_id: null,
                 empleado_id: null,
-                testigo_id: null,
                 NroHistoria: null,
                 IdAtencion: null,
                 IdPaciente: null,
@@ -228,8 +237,9 @@ export default {
             }),
             formCompleted: false,
             headers: [
-                { text: "Nombres.", value: "Nombres", sortable: false, "width": "5rem" },
-                { text: "D.N.I.", value: "DNI", sortable: false, "width": "5rem"  }
+                { text: "Nombres.", value: "nombre", sortable: false, "width": "5rem" },
+                { text: "D.N.I.", value: "dni", sortable: false, "width": "5rem"  },
+                { text: "", value: "actions", sortable: false, "width": "24px" }
             ],
 
             meta: {
@@ -262,10 +272,7 @@ export default {
         
     },
 
-
-    computed: {
-
-          
+    computed: {  
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
         }),
@@ -273,89 +280,7 @@ export default {
             mostrarHuellas(valor) {
             this.mostrarHuellasCard = valor;
         },
-
-            // async addAll() {
-
-            //     try {
-            //         this.form.testigos.push({
         
-            //             // ApellidoPaterno: this.form.ApellidoPaterno,
-            //             // ApellidoMaterno: this.form.ApellidoMaterno,
-            //             Nombres: this.form.Nombres,
-            //             DNI: this.form.DNI,
-            //             // this.form.Nombre = "",
-                        
-                    
-            //             })
-            //     }
-            //         catch (error) {
-            //             this.$toast2('error', error);
-                        
-            //         }
-            // },
-
-            // addAll() {
-            //         // Verifica si todos los campos del formulario están completos
-            // if (this.form.Nombres && this.form.DNI) {
-            //         try {
-            //         // Agrega los datos a la tabla
-            //         this.form.testigos.push({
-            //             Nombres: this.form.Nombres,
-            //             DNI: this.form.DNI,
-            //         });
-            //         // Limpia los campos después de agregar los datos
-            //         this.form.Nombres = '';
-            //         this.form.DNI = '';
-            //         // Actualiza el estado del formulario a no completado
-            //         this.formCompleted = false;
-            //         } catch (error) {
-            //         this.$toast2('error', error);
-            //         }
-            //     } else {
-            //         this.$toast2('error', 'Completa todos los campos antes de agregar.');
-            //     }
-            // },
-  
- 
-        //         async addAll() {
-        //     try {
-        //         // Verificar si hay datos válidos en el formulario antes de agregarlos
-        //         if (
-        //             !this.form.Nombres || 
-        //             !this.form.ApellidoPaterno ||
-        //             !this.form.ApellidoMaterno || 
-        //             !this.form.DNI ||
-        //             this.form.Nombres.trim() === '' || 
-        //             this.form.ApellidoPaterno.trim() === '' ||
-        //             this.form.ApellidoMaterno.trim() === '' ||
-        //             this.form.DNI.trim() === ''
-        //         ) {
-        //             throw new Error('Por favor complete todos los campos.');
-        //         }
-
-        //         // Agregar los datos del formulario a la tabla testigos
-        //         this.form.testigos.push({
-        //             ApellidoPaterno: this.form.ApellidoPaterno,
-        //             ApellidoMaterno: this.form.ApellidoMaterno,
-        //             Nombres: this.form.Nombres,
-        //             DNI: this.form.DNI,
-        //         });
-
-        //         // Limpiar los campos del formulario después de agregar los datos
-        //         this.form.ApellidoPaterno = '';
-        //         this.form.ApellidoMaterno = '';
-        //         this.form.Nombres = '';
-        //         this.form.DNI = '';
-
-        //         // Aquí puedes agregar cualquier otra lógica que necesites después de agregar los datos
-
-        //         console.log('Datos agregados correctamente:', this.form.testigos);
-        //     } catch (error) {
-        //         // Manejar cualquier error que pueda ocurrir durante la adición de datos
-        //         console.error('Error al agregar datos:', error);
-        //         this.$toast2('error', error.message);
-        //     }
-        // },
 
         edadDias() {
             let tipoEdad = this.atencion.IdTipoEdad
@@ -423,7 +348,40 @@ export default {
             this.paciente = {}
             this.atencion = {}
         },
-        
+        removeDetail(index) {
+                let testigo_id = index.testigo_id;
+             //  let idCabecera = this.form.idCabecera;
+                console.log('---->',index)
+
+                // Realizar la solicitud para eliminar el detalle al backend
+                  //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
+                  axios.get(`/consentimiento/detalle_testigo/${testigo_id}`)
+                        .then(response => {
+                            // Manejar la respuesta del servidor, si es necesario
+                            let rpta = response.data;
+                            console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
+                            console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
+                         
+                            if(rpta.response == 'success')
+                            {
+                                console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+
+                                this.$toast('success',rpta.message);
+                                // this.form.testigos.splice(index.idx_xyz, 1);
+                                this.form.splice(index, 1);
+                                this.form.testigos
+                            }else{
+                                console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
+                                
+                                this.$toast('error',rpta.message);
+                            }
+                            
+                        })
+                        .catch(error => {
+                            // Manejar errores en la solicitud
+                            console.error('Error al eliminar detalle:', error);
+                        });
+            },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -487,7 +445,7 @@ export default {
                     this.loading = true
                     // const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
                     let {data} = await this.form.get(`/common/consentimientos/${item.id}`)
-                    console.log('param2sedi11111t-->',data.data); //traigo los datos del back;
+                    // console.log('param2sedi11111t-->',data.data); //traigo los datos del back;
 
                     let paciente = {
                         "IdPaciente": data.data.paciente_id,
@@ -495,13 +453,8 @@ export default {
                         "NroDocumento":data.data.DniNroDocumento,
                         "NroHistoria": data.data.NroHistoria,
                     };
-                    console.log('param2sedi2222t-->',paciente); //traigo los datos del back;
 
                     this.paciente = paciente
-                    
-                    console.log('param2sedi33333t-->',this.paciente); //traigo los datos del back;
-
-
 
                     this.form.id = item.id,
                     this.form.observaciones = data.data.observaciones
@@ -510,21 +463,22 @@ export default {
                     this.form.ApellidoPaterno = data.data.ApellidoPaterno
                     this.form.DNI = data.data.DNI
                     this.form.Nombres = data.data.Nombres
-                    this.form.testigo_id = data.data.testigo_id
 
-            //         let cabecera = data.inventarioCabeceras;
-            //            cabecera.forEach(cab => {
-                    
-            //         this.form.testigos.push({
-                      
-            //             ApellidoPaterno: cab.ApellidoPaterno,
-            //             ApellidoMaterno: cab.ApellidoMaterno,
-            //             Nombres: cab.Nombres,
-            //             DNI: cab.DNI,
-                       
-            //         });
-            //    });
 
+                    let obtengo_testigos = data.data.testigo_id;
+
+  
+                    obtengo_testigos.forEach(i => {
+                        
+                        data = {
+                            'nombre': i.nombre,
+                            'apellidospaterno': i.apellidospaterno,
+                            'apellidosmaterno': i.apellidosmaterno,
+                            'dni': i.dni,
+                            // 'testigo_id': i.testigo_id,
+                        }
+                        this.form.testigos.push(data)
+                    });
 
 
                     if(this.esAtencionSis){
@@ -542,9 +496,7 @@ export default {
         },
 
         closeForm(){
-            // if(this.esAtencionSis){
-            //     this.$refs.InfoFiliacion.clearData()
-            // }
+
 
             this.form.clear()
             this.form.reset()
@@ -646,6 +598,48 @@ export default {
             } finally {
                 this.loadingFiliacion = false
             }
+        },
+        
+
+        addAll() {
+
+            if (
+                this.form.Nombres &&
+                this.form.ApellidoPaterno &&
+                this.form.ApellidoMaterno &&
+                this.form.DNI
+            ) {
+                // Verificar si el DNI ya existe en el array
+                const dniExistente = this.form.testigos.some(testigo => testigo.dni === this.form.DNI);
+                
+                if (dniExistente) {
+                    // Mostrar un mensaje de error o manejar el caso de DNI duplicado
+                    this.$toast('warning', 'El DNI ya está ingresado.')
+                    return; // Detener la ejecución de la función si el DNI ya existe
+                }
+
+                let data = {
+                    'nombre': this.form.Nombres,
+                    'apellidospaterno': this.form.ApellidoPaterno,
+                    'apellidosmaterno': this.form.ApellidoMaterno,
+                    'dni': this.form.DNI,
+                }
+                this.form.testigos.push(data)
+
+
+                this.form.Nombres = '',
+                this.form.ApellidoPaterno = '',
+                this.form.ApellidoMaterno = '',
+                this.form.DNI = '',
+
+                this.$toast('success', 'Testigo agregado.')
+
+            }else{
+                this.$toast('info', 'Todos los campos son obligatorios.')
+                
+            }
+
+            console.log('funcionok--->',this.form.testigos);
         }
     }
 }

@@ -136,6 +136,7 @@ Route::prefix('common')->group(function() {
         Route::get('consentimientos/buscar/atencion-cuenta', 'ConsentimientoController@buscarAtencionCuenta');
         Route::get('consentimientos/buscar/atencion-paciente', 'ConsentimientoController@buscarAtencionPaciente');
         Route::get('consentimientos/buscar/atencion-paciente/{paciente}', 'ConsentimientoController@buscarAtencionPaciente');
+        Route::get('detalle_testigo/{id}', 'ConsentimientoController@detalle_testigo');
 
         Route::apiResource('/departamentos','DepartamentoHospitalController')
         ->parameters(['departamentos' => 'departamentos']);

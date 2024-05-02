@@ -23,8 +23,9 @@ class CreateSmConsentimientosTable extends Migration
             $table->date('fecha_registro')->nullable();
             $table->integer('paciente_id')->nullable();
             $table->integer('empleado_id')->nullable();
-            $table->unsignedBigInteger('testigo_id')->nullable(); // Columna para la clave foránea
-            $table->foreign('testigo_id')->references('id')->on('sm_Testigos'); // Definición de la clave foránea
+            $table->string('testigo_id')->nullable();
+            // $table->unsignedBigInteger('testigo_id')->nullable(); 
+            // $table->foreign('testigo_id')->references('id')->on('sm_Testigos'); 
     
             $table->timestamps();
         });

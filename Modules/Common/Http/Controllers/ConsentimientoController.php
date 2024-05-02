@@ -23,84 +23,7 @@ use Modules\ConsultaExterna\Http\Requests\TriajeBuscarCuentaRequest;
 
 class ConsentimientoController extends Controller
 {
-    // public function index(Request $request)
-    // {
-    //     $query = Triaje::with([
-    //         'Paciente',
-    //         'Atencion.ServicioIngreso',
-    //         'Atencion.FuenteFinanciamiento',
-    //         'Atencion.DatosAdicionales.SisFiliacion.EstablecimientoAdscrito',
-    //     ])
-    //     ->whereNotNull('TriajeFecha')
-    //     ->has('atencion')
-    //     ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request) {
-    //         $query->whereHas('Atencion', function($query) use($request) {
-    //             $query->where('IdCuentaAtencion', $request->BuscarTexto);
-    //         });
-    //     })
-    //     ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function($query) use($request) {
-    //         $query->whereHas('Atencion.Paciente', function($query) use($request) {
-    //             $query->where('NroDocumento', $request->BuscarTexto);
-    //         });
-    //     })
-    //     ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function($query) use($request) {
-    //         $query->whereHas('Atencion.Paciente', function($query) use($request) {
-    //             $query->where('NroHistoriaClinica', $request->BuscarTexto);
-    //         });
-    //     })
-    //     ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function($query) use($request) {
-    //         $query->whereHas('Atencion.Paciente', function($query) use($request) {
-    //             $name = str_replace(' ', '', trim($request->BuscarTexto));
-    //             return $query->whereRaw("RTRIM(CONCAT(ApellidoPaterno, ApellidoMaterno, PrimerNombre, SegundoNombre)) like '%$name%'");
-    //         });
-    //     })
-    //     ->when($request->Fecha, function($query) use($request) {
-    //         return $query->whereDate('TriajeFecha', $request->Fecha);
-    //     })
-    //     ;
-
-    //     $data = $query->latest('TriajeFecha')
-    //         ->paginate($request->itemsPerPage);
-
-    //     return TriajeResource::collection($data);
-    // }
-
-    //     public function index(Request $request)
-    // {
-    //     // Obtener todos los consentimientos con sus respectivos pacientes
-    //     $consentimientos = Consentimiento::with('paciente')->get();
-    //     // ->paginate($request->itemsPerPage);
-
-    //     return Consentimiento::collection($data);
-
-    //     // Retornar la vista con los datos
-    //     // return view('ruta_de_la_vista', compact('consentimientos'));
-
-  
-    // }
-    // public function index(Request $request)
-    // {
-    //     $data = Consentimiento::query()
-            
-    //         ->paginate($request->itemsPerPage?? 10);
-            
-
-        
-    //     return ConsentimientoResource::collection($data);
-    // }
-
-        //     public function index(Request $request)
-        // {
-        //     $data = Consentimiento::query()
-        //     ->when($request->BuscarPor == 'NroHistoria' && $request->BuscarTexto, function ($query) use ($request) {
-        //         $query->whereHas('paciente', function ($query) use ($request) {
-        //             $query->where('NroHistoriaClinica', $request->BuscarTexto);
-        //         });
-        //     })
-        //     ->paginate($request->itemsPerPage ?? 10);
-    
-        // return ConsentimientoResource::collection($data);
-        // }
+   
         public function index(Request $request)
         {
             // Start with querying Consentimiento model
@@ -137,34 +60,7 @@ class ConsentimientoController extends Controller
         return response()->json('Ok', 200);
     }
 
-    // public function update(TriajeRequest $request, Triaje $triaje)
-    // {
-    //     DB::connection('sigh_ext')->beginTransaction();
-    //     try {
-    //         $triaje->saveData($request);
-    //         auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::MODIFICAR, "IdAtencion: $triaje->idAtencion");
-    //         // return new TriajeShowResource($triaje);
-    //         DB::connection('sigh_ext')->commit();
-    //         return new TriajeShowResource($triaje);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sigh_ext')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
 
-    //     public function update(ConsentimientoRequest $request, Consentimiento $consentimiento)
-    // {
-    //     DB::connection('sisjaen')->beginTransaction();
-    //     try {
-    //         $consentimiento->saveData($request);
-           
-    //         DB::connection('sisjaen')->commit();
-    //         return new ConsentimientoResource($consentimiento);
-    //     } catch (\Exception $e) {
-    //         DB::connection('sisjaen')->rollBack();
-    //         return response()->json($e->getMessage(), 500);
-    //     }
-    // }
 
         public function update(ConsentimientoRequest $request, Consentimiento $consentimiento)
         {
@@ -202,8 +98,6 @@ class ConsentimientoController extends Controller
         DB::connection('sisjaen')->beginTransaction();
         try {
             $deleted = $consentimiento->deleteData();
-            // auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
-            // return response()->json([ 'deleted' => $deleted ]);
             DB::connection('sisjaen')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
@@ -228,23 +122,6 @@ class ConsentimientoController extends Controller
         ]);
     }
 
-    // public function buscarAtencionPacientee(Paciente $paciente)
-    // {
-    //     $atencion = $paciente->atenciones()
-    //     // ->where('IdTipoServicio', TipoServicio::CONSULTORIOS_EXTERNA)
-    //     ->latest('IdAtencion')
-    //     ->first();
-
-    //     // $triaje = ($atencion && $atencion->atencionCe->NroHistoriaClinica)? $atencion->atencionCe: null;
-
-    //     // $paciente = $atencion? $atencion->paciente: null;
-
-    //     return response()->json( [
-    //         // 'atencion' => $atencion? new TriajeAtencionResource($atencion): null,
-    //         'paciente' => $paciente? new TriajePacienteResource($paciente): null,
-    //         'triaje' => $triaje,
-    //     ]);
-    // }
         public function buscarAtencionPaciente(Paciente $paciente)
         {
             // Buscar los datos del paciente
@@ -263,5 +140,45 @@ class ConsentimientoController extends Controller
             return response()->json([
                 'paciente' => $datosPaciente,
             ]);
+        }
+        public function detalle_testigo($id){
+            DB::connection('sisjaen')->beginTransaction();
+            try {
+                // Obtener el registro de Consentimientos
+                $consentimiento = Consentimiento::find($id);
+        
+                // Verificar si el consentimiento existe
+                if (!$consentimiento) {
+                    throw new \Exception("El consentimiento con ID $id no existe.");
+                }
+        
+                // Decodificar la cadena JSON de testigo_id
+                $testigosIds = json_decode($consentimiento->testigo_id);
+        
+                // Eliminar el ID específico del testigo
+                // Supongamos que queremos eliminar el testigo con ID 2
+                $testigoIdAEliminar = 2;
+                $key = array_search($testigoIdAEliminar, $testigosIds);
+                if ($key !== false) {
+                    unset($testigosIds[$key]);
+                }
+        
+                // Codificar nuevamente la matriz en formato JSON
+                $consentimiento->testigo_id = json_encode(array_values($testigosIds));
+        
+                // Guardar los cambios en el registro de Consentimientos
+                $consentimiento->save();
+        
+                // Confirmar la transacción si la operación fue exitosa
+                DB::connection('sisjaen')->commit();
+        
+                return response()->json(['response' => 'success','message' => 'Testigo eliminado correctamente']);
+            } catch (\Exception $e) {
+                // Revertir la transacción en caso de error
+                DB::connection('sisjaen')->rollBack();
+        
+                // Devolver una respuesta JSON con el mensaje de error
+                return response()->json(['response' => 'error','message' => $e->getMessage()]);
+            }
         }
 }

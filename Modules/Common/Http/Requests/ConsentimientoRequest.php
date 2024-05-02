@@ -33,7 +33,7 @@ class ConsentimientoRequest extends FormRequest
             'fecha_registro' => 'nullable|date_format:Y-m-d',
             'paciente_id' => 'nullable|integer',
             'empleado_id' => 'nullable|integer',
-            'testigo_id' => 'nullable|integer',
+            'testigo_id' => 'nullable|string',
          
    
         ];
