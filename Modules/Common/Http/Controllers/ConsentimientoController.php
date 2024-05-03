@@ -60,8 +60,6 @@ class ConsentimientoController extends Controller
         return response()->json('Ok', 200);
     }
 
-
-
         public function update(ConsentimientoRequest $request, Consentimiento $consentimiento)
         {
             DB::connection('sisjaen')->beginTransaction();
@@ -83,8 +81,7 @@ class ConsentimientoController extends Controller
                 DB::connection('sisjaen')->rollBack();
                 return response()->json($e->getMessage(), 500);
             }
-    }
-
+        }
 
     public function show(Consentimiento $consentimiento)
     {
@@ -142,10 +139,13 @@ class ConsentimientoController extends Controller
             ]);
         }
         public function detalle_testigo($id){
+         
             DB::connection('sisjaen')->beginTransaction();
+           
             try {
                 // Obtener el registro de Consentimientos
                 $consentimiento = Consentimiento::find($id);
+                dd($id); 
         
                 // Verificar si el consentimiento existe
                 if (!$consentimiento) {
@@ -153,7 +153,8 @@ class ConsentimientoController extends Controller
                 }
         
                 // Decodificar la cadena JSON de testigo_id
-                $testigosIds = json_decode($consentimiento->testigo_id);
+                $testigosIds = json_decode($id->testigo_id);
+             
         
                 // Eliminar el ID específico del testigo
                 // Supongamos que queremos eliminar el testigo con ID 2

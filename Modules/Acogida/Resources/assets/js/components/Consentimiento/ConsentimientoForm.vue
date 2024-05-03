@@ -115,6 +115,10 @@
                                                 hide-details="auto"
                                                 :error="form.errors.has('DNI')"
                                                 :error-messages="form.errors.get('DNI')"
+                                                @input="validateDNI"
+                                                maxlength="8"
+                                                required autocomplete="off" 
+                                                onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" min="1" 
                                               
                                             ></v-text-field>
                                             
@@ -145,16 +149,16 @@
                                                 <template v-slot:[`item.DNI`]="{ item, index }">
                                                     <input type="text" v-model="item.DNI" />
                                                 </template>
-                                                <!-- <template v-slot:[`item.actions`]="{ item }">
+                                                <template v-slot:[`item.actions`]="{ item }">
                                                     <v-btn @click="removeDetail(item)" icon small>
                                                         <v-icon>mdi-delete-empty-outline</v-icon>
                                                     </v-btn>
-                                                </template> -->
-                                                <template #actions="{ item }">
+                                                </template>
+                                                <!-- <template #actions="{ item }">
                                                     <v-btn icon @click="removeDetail(item)" x-small :disable="readonly">
                                                         <v-icon color="error">mdi-delete</v-icon>
                                                     </v-btn>
-                                                </template>
+                                                </template> -->
                                             </v-data-table>
                                         </v-col>
                                     </v-row>
@@ -231,15 +235,16 @@ export default {
                 DNI: null,
                 fecha_registro: null,
                 observaciones: null,
-
+                errors: new Map(),
                 testigos: []
+             
                 
             }),
             formCompleted: false,
             headers: [
                 { text: "Nombres.", value: "nombre", sortable: false, "width": "5rem" },
                 { text: "D.N.I.", value: "dni", sortable: false, "width": "5rem"  },
-                { text: "", value: "actions", sortable: false, "width": "24px" }
+                // { text: "", value: "actions", sortable: false, "width": "24px" }
             ],
 
             meta: {
@@ -348,40 +353,56 @@ export default {
             this.paciente = {}
             this.atencion = {}
         },
+        validateDNI() {
+        let dni = this.form.DNI;
+
+        // Eliminar caracteres no numéricos
+        dni = dni.replace(/\D/g, '');
+
+        // Limitar a 6 dígitos
+        dni = dni.substring(0, 8);
+
+        this.form.DNI = dni;
+
+        // Validar si la entrada es válida
+        const regex = /^\d{8}$/;
+
+        if (!regex.test(dni)) {
+            this.form.errors.set('DNI', 'El DNI debe tener exactamente 8 dígitos');
+        } else {
+            this.form.errors.delete('DNI');
+        }
+    },
+
+
+
         removeDetail(index) {
-                let testigo_id = index.testigo_id;
-             //  let idCabecera = this.form.idCabecera;
-                console.log('---->',index)
+            let testigo_id = index.testigo_id; // Suponiendo que el ID del testigo se llama 'id'
+            console.log('---->', index);
 
-                // Realizar la solicitud para eliminar el detalle al backend
-                  //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
-                  axios.get(`/consentimiento/detalle_testigo/${testigo_id}`)
-                        .then(response => {
-                            // Manejar la respuesta del servidor, si es necesario
-                            let rpta = response.data;
-                            console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
-                            console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
-                         
-                            if(rpta.response == 'success')
-                            {
-                                console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+            axios.get(`/common/detalle_testigo/${testigo_id}`)
+                .then(response => {
+                    let rpta = response.data;
+                    console.log(rpta);
 
-                                this.$toast('success',rpta.message);
-                                // this.form.testigos.splice(index.idx_xyz, 1);
-                                this.form.splice(index, 1);
-                                this.form.testigos
-                            }else{
-                                console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
-                                
-                                this.$toast('error',rpta.message);
-                            }
-                            
-                        })
-                        .catch(error => {
-                            // Manejar errores en la solicitud
-                            console.error('Error al eliminar detalle:', error);
-                        });
-            },
+                    if (rpta.response === 'success') {
+                        console.log('elimino1');
+                        this.$toast('success', rpta.message);
+
+                        // Encuentra el índice del objeto en this.form y elimínalo
+                        let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
+                        if (idx !== -1) {
+                            this.form.splice(idx, 1);
+                        }
+                    } else {
+                        console.log('elimino2');
+                        this.$toast('error', rpta.message);
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al eliminar detalle:', error);
+                });
+        },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
