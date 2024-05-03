@@ -14,7 +14,7 @@
                                 :error-messages="errors.get('EESS')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="N°Historia" hide-details="auto" v-model="data.NroHistoriaClinica"
+                            <v-text-field label="N°Archivo" hide-details="auto" v-model="data.NroHistoriaClinica"
                                 :error-messages="errors.get('NroHistoriaClinica')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">

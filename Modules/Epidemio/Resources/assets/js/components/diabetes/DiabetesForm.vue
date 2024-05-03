@@ -78,6 +78,7 @@
 
 <script>
 import { mapActions, mapState } from "vuex";
+import moment from 'moment';
 import FiliacionIngreso from "./components/FiliacionIngreso.vue";
 import FiliacionPaciente from "./components/FiliacionPaciente.vue";
 import Captacion from "./components/Captacion.vue";
@@ -132,7 +133,7 @@ export default {
                 OtroSeguro: null,
             },
             Captacion: {
-                FechaCap: null,
+                FechaCap: moment().startOf('month').format('YYYY-MM-DD'),
                 IdTipoCaso: null,
                 TiempoEnfAnios: null,
                 TiempoEnfMeses: null,
@@ -302,11 +303,13 @@ export default {
             this.form.Paciente.IdDistrito = data.Paciente.IdDistritoDomicilio;
             this.form.Paciente.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
             this.form.Paciente.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
-            //get data
             await this.$nextTick()
             this.$refs.pacienteRef.getProvincias();
             this.$refs.pacienteRef.getDistritos();
-            console.log('atencion', data.Paciente)
+            //captacion
+            this.form.Captacion.Peso = data.Triaje.Peso;
+            this.form.Captacion.Talla = data.Triaje.Talla;
+            console.log('Triaje', data.Triaje)
         },
     },
 }

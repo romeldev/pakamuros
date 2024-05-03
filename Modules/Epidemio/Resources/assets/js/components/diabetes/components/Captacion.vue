@@ -9,27 +9,27 @@
             <v-row dense>
                 <v-col cols="6">
                     <v-text-field label="FechaCapacitación" hide-details="auto" v-model="data.FechaCap"
-                        :error-messages="errors.get('FechaCap')" readonly dense outlined />
+                        :error-messages="errors.get('FechaCap')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso"
-                        :error-messages="errors.get('IdTipoCaso')" readonly dense outlined />
+                    <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
+                        :error-messages="errors.get('IdTipoCaso')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
-                        :error-messages="errors.get('TiempoEnfAnios')" readonly dense outlined />
+                        :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
-                        :error-messages="errors.get('TiempoEnfMeses')" readonly dense outlined />
+                        :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
-                        :error-messages="errors.get('IdTipoDiabetes')" readonly dense outlined />
+                    <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes" :items="tiposDiabetes" @change="changeTipoDiabetes()"
+                        :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
-                    <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
-                        :error-messages="errors.get('OtroTipoDiabetes')" readonly dense outlined />
+                    <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes" :disabled="data.IdTipoDiabetes != 7"
+                        :error-messages="errors.get('OtroTipoDiabetes')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="4">
                     <v-text-field label="Peso corporal(Kg.)" v-mask="'##.##'" hide-details="auto" v-model="data.Peso"
@@ -58,8 +58,8 @@
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
-                        v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" :readonly="readonly"
-                        dense outlined />
+                        v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" :readonly="readonly" dense
+                        outlined />
                 </v-col>
                 <v-col cols="4">
                     <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
@@ -79,6 +79,7 @@
 </template>
 
 <script>
+import { mapState } from "vuex";
 import { Errors } from 'vform';
 export default {
     props: {
@@ -100,6 +101,18 @@ export default {
             title: 'II.- FECHA DE CAPTACIÓN',
         }
     },
+
+    computed: {
+        ...mapState({
+            tiposCasos: state => state.epidemio.diabetes.meta.TiposCasos || [],
+            tiposDiabetes: state => state.epidemio.diabetes.meta.TiposDiabetes || [],
+        }),
+    },
+    methods:{
+        changeTipoDiabetes(){
+            this.data.OtroTipoDiabetes = null;
+        }
+    }
 }
 </script>
 <style scoped>

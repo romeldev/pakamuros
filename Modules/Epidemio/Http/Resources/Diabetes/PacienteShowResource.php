@@ -67,7 +67,7 @@ class PacienteShowResource extends JsonResource
             'IdProvinciaDomicilio' => (int)$this->DistritoProcedencia->IdProvincia,
             'IdDepartamentoDomicilio' => optional(optional($this->DistritoProcedencia)->provincia)->IdDepartamento,
             'TipoFinanciamiento' => $this->tipoFinanciamiento,
-            'TipoFinanciamientoGeneraPago' => $this->tipoFinanciamiento->GeneraPago,
+            'TipoFinanciamientoGeneraPago' =>optional($this->tipoFinanciamiento)->GeneraPago,
 
             // CALCULADO
             'ApellidosNombres' => $this->ApellidosNombres,

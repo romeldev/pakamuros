@@ -33,6 +33,7 @@ class AtencionShowResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
             'Paciente' => new PacienteShowResource($this->Paciente),
+            'Triaje' => new TriajeCeResource($this->atencionCe),
         ];
     }
     // public function toArray($request)
