@@ -48,15 +48,13 @@ class DetalleHisResource extends JsonResource
             $detalles->push($item);
         }
 
-        $detalles = $detalles->sortBy('Orden');
+        $detalles = $detalles->sortBy('Orden')->values();
 
         return [
             'IdAtencion' => $this->IdAtencion,
             'Detalles' => $detalles,
             'Paciente'  => $this->ApellidosNombres,
             'FechaNacimiento'   => $this->FechaNacimiento,
-
-
         ];
     }
 }

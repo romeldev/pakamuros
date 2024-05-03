@@ -156,8 +156,8 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
-                  <td style="width: 80px;">
-                      <v-btn small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
+                  <td style="width: 50px;">
+                      <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-chevron-up-circle
                         </v-icon>
@@ -212,19 +212,13 @@ export default {
 
       meta: {
         servicios: [],
-        servicios: [],
+        medicos: [],
       },
       loadingMeta: false,
       loadedMeta: false,
     };
   },
 
-  /*computed: {
-    ...mapState({
-      printers: (state) => state.printer.printers,
-      connections: (state) => state.printer.connections,
-    }),
-  },*/
 
   mounted() {
     this.getMeta();
@@ -348,23 +342,6 @@ export default {
       return this.form.errors.any()==false;
     },
 
-    /*generateReport() {
-      if(this.validateForm() == false) return;
-
-      const params = [
-        `IdMedico=${this.form.IdMedico}`,
-        `IdServicio=${this.form.IdServicio}`,
-        `Ordenes=${this.form.ordenes}`,
-        `Procedimientos=${this.form.procedimientos}`,
-        `Triaje=${this.form.triaje}`,
-        `Turno=${this.form.Turno}`,
-        `FechaFin=${this.form.FechaFin}`,
-        `FechaInicio=${this.form.FechaInicio}`,
-      ].join("&");
-
-      window.open(`/externa/atenciones/reporte/his?${params}`, "_blank");
-    },*/
-
     generaReporte(){
       const params = [
         `IdMedico=${this.form.IdMedico}`,
@@ -450,7 +427,6 @@ table, td.nb {
 }
 .hover-row:hover {
   background-color: #f0f0f0;
-  /*cursor: pointer;*/
 }
 .input-cell {
   width: 100% !important;

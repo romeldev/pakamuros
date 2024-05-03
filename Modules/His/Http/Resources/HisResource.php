@@ -16,9 +16,7 @@ class HisResource extends JsonResource
     public function toArray($request)
     {   
        
-
         return [
-
             'IdAtencion'        => $this->IdAtencion,
             'Paciente'          => $this->ApellidosNombres,
             'NroDocumento'      => $this->NroDocumento,
@@ -26,8 +24,6 @@ class HisResource extends JsonResource
             'FechaIngreso'      => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
             'FechaCrea'     => $this->FechaCrea,
             'UsuarioCrea'   => $this->UsuarioCrea->ApellidosNombres,
-
-
         ];
     }
 }

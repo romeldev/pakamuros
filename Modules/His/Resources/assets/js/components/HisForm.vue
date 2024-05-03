@@ -18,8 +18,7 @@
       </v-card-title>
       <v-card-text class="pt-3" ref="form">        
         <v-row :loading="loading">
-          <!--v-col class="d-flex" cols="12" md="12">  </v-col-->
-          <table style="width: 100%;margin-bottom: 10px;" border="1" v-if="item" >
+          <table style="width: 100%;margin: 10px;" border="1" v-if="item" >
               <thead>
                 <tr>
                     <td rowspan="2" class="text-center" style="width: 1000px;">
@@ -60,7 +59,6 @@
               </tbody> 
             </table>
         </v-row>
-
       </v-card-text>
       <v-card-actions v-if="item">
         <v-spacer></v-spacer>
@@ -82,13 +80,14 @@
 export default {
   data() {
     return {
-      apiResource: '/common/punto-carga',
       icon: "mdi-clipboard-check",
       title: "Actividades Hiseadas",
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,
+
+      form: new Form(),
 
       item: null,
 
@@ -113,6 +112,7 @@ export default {
         this.loading = true
         const params = {IdAtencion: idAtencion}
         const { data } = await this.form.get("/his/his-atencion", { params })
+        console.log(JSON.stringify(data.data));
         this.item = data.data
         this.loading = true
       } catch (error) {

@@ -3,6 +3,7 @@
 namespace Modules\His\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
@@ -44,65 +45,6 @@ class HisController extends Controller
         return HisResource::collection($his);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('his::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
-
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('his::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('his::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
-    }
 
     public function registrar(Request $request){
         $data = $request->all();
@@ -161,8 +103,6 @@ class HisController extends Controller
                 'Procedimientos.HisLab3'
             ])->get();
 
-        //dd($atenciones);
-
         return AtencionHisResource::collection($atenciones);
     }
 
@@ -202,6 +142,7 @@ class HisController extends Controller
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3'
             ])->first();
+
         return new DetalleHisResource($his);
     }
 
@@ -209,12 +150,18 @@ class HisController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try{
-            HisAtencion::where('IdAtencion',$request->IdAtencion)->delete();
+
+            $his = HisAtencion::where('IdAtencion',$request->IdAtencion)->first();
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $his->IdAtencion, $his->getTable(), deviceName(), new DetalleHisResource($his));
+            $his->delete();
             DB::connection('sigh')->commit();
             return ['message' => True];
+
         }catch(\Exception $e){
+
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
+
         }
     }
 

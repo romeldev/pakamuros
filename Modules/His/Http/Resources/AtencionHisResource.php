@@ -16,7 +16,7 @@ class AtencionHisResource extends JsonResource
     {   
         $counter = 1;
         $detalles = collect([]);
-        foreach ($this->AtencionDiagnosticos as $key => $dx) {
+        foreach ($this->AtencionDiagnosticos as $dx) {
             $item = (object) [
                 'Orden' => $counter,
                 'Descripcion' =>    $dx->Diagnostico->Descripcion,
@@ -37,7 +37,7 @@ class AtencionHisResource extends JsonResource
             $counter++;
         }
 
-        foreach ($this->Procedimientos as $key => $procedimiento) {
+        foreach ($this->Procedimientos as $procedimiento) {
 
             $subClasificacionDx = $procedimiento->SubClasificacionDx;
 
@@ -72,7 +72,6 @@ class AtencionHisResource extends JsonResource
             'IdTipoCondicionALEstab' => $this->IdTipoCondicionALEstab,
             'IdTipoServicio' => $this->IdTipoServicio,
             'Paciente' => $this->Paciente,
-            //'FechaIngreso' => $this->FechaIngreso,
             'IdFinanciamiento' => $this->IdFormaPago,
             'Etnia' => $this->paciente->Etnia->IdEtniaSis,
             'DistritoProcedencia' => $this->paciente->DistritoProcedencia->Nombre
@@ -86,7 +85,6 @@ class AtencionHisResource extends JsonResource
             'CondicionS' => $this->IdTipoCondicionAlServicio,
             'CondicionE' => $this->IdTipoCondicionALEstab,
             'Detalles' => $detalles,
-
 
         ];
     }
