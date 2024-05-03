@@ -108,10 +108,10 @@
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
                 <template v-slot:[`item.FechaIngreso`]="{ item }">
-                  {{ $moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                  {{ $moment(item.FechaIngreso).format('DD/MM/YYYY HH:mm') }}
                 </template>
                 <template v-slot:[`item.FechaCrea`]="{ item }">
-                  {{ $moment(item.FechaCrea, "YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                  {{ $moment(item.FechaCrea).format('DD/MM/YYYY HH:mm') }}
                 </template>
 
 

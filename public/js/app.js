@@ -123724,7 +123724,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 6:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
-              _this3.$toast("info", "Punto de carga Eliminado!");
+              _this3.$toast("info", "Registro eliminado");
               _this3.$emit("submited", {
                 action: _this3.action,
                 item: _this3.item
@@ -210058,9 +210058,10 @@ var render = function render() {
     }, [_vm._v("CODIGO CIE/CPT")]), _vm._v(" "), _c("td", {
       staticClass: "text-center",
       staticStyle: {
-        width: "50px"
+        width: "10px"
       },
       attrs: {
+        colspan: "2",
         rowspan: "2"
       }
     })]), _vm._v(" "), _c("tr", [_c("td", {
@@ -210098,7 +210099,7 @@ var render = function render() {
     }, [_vm._v("NOMBRE Y APELLIDOS: "), _c("strong", [_vm._v(_vm._s(item.Paciente.ApellidoPaterno + " " + item.Paciente.ApellidoMaterno + " " + item.Paciente.PrimerNombre))])]), _vm._v(" "), _c("td", {
       staticClass: "text-left",
       attrs: {
-        colspan: "8"
+        colspan: "9"
       }
     }, [_vm._v("(*)FECHA DE NACIMIENTO: " + _vm._s(_vm.$moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format("DD/MM/YYYY")) + " \n                  "), _c("v-btn", {
       attrs: {
@@ -210159,8 +210160,9 @@ var render = function render() {
           width: "60px"
         }
       }, [_vm._v(_vm._s(det.Codigo))]), _vm._v(" "), _c("td", {
+        staticClass: "text-center",
         staticStyle: {
-          width: "50px"
+          width: "5px"
         }
       }, [indexDet != 0 ? _c("v-btn", {
         attrs: {
@@ -210176,7 +210178,12 @@ var render = function render() {
         attrs: {
           small: ""
         }
-      }, [_vm._v("\n                      mdi mdi-chevron-up-circle\n                    ")])], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
+      }, [_vm._v("\n                      mdi mdi-chevron-up-circle\n                    ")])], 1) : _vm._e()], 1), _vm._v(" "), _c("td", {
+        staticClass: "text-center",
+        staticStyle: {
+          width: "5px"
+        }
+      }, [_c("v-btn", {
         attrs: {
           small: "",
           icon: ""
@@ -247520,13 +247527,13 @@ var render = function render() {
       key: "item.FechaIngreso",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaIngreso, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
+        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaIngreso).format("DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "item.FechaCrea",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaCrea, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm")) + "\n            ")];
+        return [_vm._v("\n              " + _vm._s(_vm.$moment(item.FechaCrea).format("DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "item.actions",

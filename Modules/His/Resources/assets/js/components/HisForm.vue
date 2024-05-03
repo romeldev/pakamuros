@@ -137,7 +137,7 @@ export default {
         this.form.clear()
         const params = {IdAtencion: this.item.IdAtencion}
         const { data } = await this.form.get("/his/delete", { params })
-        this.$toast("info", "Punto de carga Eliminado!");
+        this.$toast("info", "Registro eliminado");
         this.$emit("submited", {
           action: this.action,
           item: this.item,

@@ -115,7 +115,7 @@
                     <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
-                    <td rowspan="2" class="text-center" style="width: 50px;"></td>
+                    <td colspan="2" rowspan="2" class="text-center" style="width: 10px;"></td>
                 </tr>
                 <tr>
                   <td class="text-center" style="width: 20px;">P</td>
@@ -130,7 +130,7 @@
               <tbody>
                 <tr>
                     <td class="text-left pl-1">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong></td>
-                    <td colspan="8" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
+                    <td colspan="9" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
                       <v-btn small icon @click="updateAtencion(item.IdAtencion)">
                         <v-icon small>
                           mdi-sync
@@ -156,13 +156,15 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
-                  <td style="width: 50px;">
+                  <td class="text-center" style="width: 5px;">
                       <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-chevron-up-circle
                         </v-icon>
                       </v-btn>
-                      <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
+                  </td>
+                  <td class="text-center" style="width: 5px;">
+                    <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-delete
                         </v-icon>

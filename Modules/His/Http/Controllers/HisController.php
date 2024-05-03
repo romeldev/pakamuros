@@ -39,7 +39,6 @@ class HisController extends Controller
                                 ->where('IdServicio', $IdServicio)
                                 ->where('IdMedico', $IdMedico)
                                 ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
-                                //->get();
                                 ->paginate($request->itemsPerPage);
 
         return HisResource::collection($his);
