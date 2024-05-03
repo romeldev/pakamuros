@@ -43,7 +43,7 @@ export default [
     { // atenciones hiseadas
         path: "/spa/externa/reportes/his-atenciones",
         name: "externa.reportes.his.atenciones",
-        component: require('@moduleHis/views/hisAtenciones.vue').default,
+        component: require('@moduleHis/views/HisAtenciones.vue').default,
     },
     {
         path: "/spa/externa/atenciones",

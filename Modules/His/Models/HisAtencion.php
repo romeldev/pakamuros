@@ -78,6 +78,10 @@ class HisAtencion extends ModelSIGH
         'FechaModifica'     => 'datetime',
     ];
 
+    public function getApellidosNombresAttribute()
+    {
+        return trim(implode(" ", [$this->ApellidoPaterno, $this->ApellidoMaterno,  $this->PrimerNombre, $this->SegundoNombre]));
+    }
 
     public function diagnosticos()
     {

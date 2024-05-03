@@ -14,6 +14,7 @@ use Modules\His\Models\HisAtencion;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
+use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
 
 class HisController extends Controller
@@ -26,17 +27,20 @@ class HisController extends Controller
     {   
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
-        $IdMedico = $request->IdMedico; // Empleado: 1963
+        $IdMedico = $request->IdMedico;
 
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        $his = HisAtencion::with(['Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroDocumento'])
-            ->where('IdServicio', $IdServicio)
-            ->where('IdMedico', $IdMedico)
-            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+        $his = HisAtencion::with([/*'Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroDocumento',*/
+                                    'usuarioCrea'
+                                    ])
+                                ->where('IdServicio', $IdServicio)
+                                ->where('IdMedico', $IdMedico)
+                                ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+                                //->get();
+                                ->paginate($request->itemsPerPage);
 
-            ->get();
         return HisResource::collection($his);
     }
 
@@ -162,7 +166,7 @@ class HisController extends Controller
         return AtencionHisResource::collection($atenciones);
     }
 
-    public function hisAtencion(Request $request){
+    public function atencion(Request $request){
 
         $atencion = Atencion::where('IdAtencion',$request->idAtencion)
             ->with([
@@ -181,6 +185,37 @@ class HisController extends Controller
             ])->first();
 
         return new AtencionHisResource($atencion);
+    }
+
+    public function hisAtencion(Request $request){
+
+        $his = HisAtencion::where('IdAtencion', $request->IdAtencion)
+            ->with([
+                'DistritoProcedencia.Provincia.Departamento',
+                'Etnia',
+                'Diagnosticos',
+                'Procedimientos',
+                'Diagnosticos.HisLab',
+                'Diagnosticos.HisLab2',
+                'Diagnosticos.HisLab3',
+                'Procedimientos.HisLab',
+                'Procedimientos.HisLab2',
+                'Procedimientos.HisLab3'
+            ])->first();
+        return new DetalleHisResource($his);
+    }
+
+    public function delete(Request $request){
+
+        DB::connection('sigh')->beginTransaction();
+        try{
+            HisAtencion::where('IdAtencion',$request->IdAtencion)->delete();
+            DB::connection('sigh')->commit();
+            return ['message' => True];
+        }catch(\Exception $e){
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
     public function reporteHis(Request $request)

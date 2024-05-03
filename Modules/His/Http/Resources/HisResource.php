@@ -2,6 +2,7 @@
 
 namespace Modules\His\Http\Resources;
 
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class HisResource extends JsonResource
@@ -17,8 +18,15 @@ class HisResource extends JsonResource
        
 
         return [
-            
-            'IdAtencion'
+
+            'IdAtencion'        => $this->IdAtencion,
+            'Paciente'          => $this->ApellidosNombres,
+            'NroDocumento'      => $this->NroDocumento,
+            'Edad'              => $this->Edad,
+            'FechaIngreso'      => Carbon::parse($this->FechaIngreso->format('Y-m-d') . ' ' . $this->HoraIngreso),
+            'FechaCrea'     => $this->FechaCrea,
+            'UsuarioCrea'   => $this->UsuarioCrea->ApellidosNombres,
+
 
         ];
     }
