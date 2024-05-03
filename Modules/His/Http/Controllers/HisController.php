@@ -14,6 +14,7 @@ use Modules\His\Models\HisAtencion;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
+use Modules\His\Http\Resources\HisResource;
 
 class HisController extends Controller
 {
@@ -21,9 +22,22 @@ class HisController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
-    {
-        return view('his::index');
+    public function index(Request $request)
+    {   
+        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
+        $IdServicio = $request->IdServicio;
+        $IdMedico = $request->IdMedico; // Empleado: 1963
+
+        $fechaInicio = Carbon::create($request->FechaInicio);
+        $fechaFin = Carbon::create($request->FechaFin);
+
+        $his = HisAtencion::with(['Paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroDocumento'])
+            ->where('IdServicio', $IdServicio)
+            ->where('IdMedico', $IdMedico)
+            ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
+
+            ->get();
+        return HisResource::collection($his);
     }
 
     /**

@@ -18,5 +18,6 @@ Route::prefix('his')->group(function() {
     Route::post('registrar', 'HisController@registrar');
     Route::get('config', 'HisController@hisConfig');
     Route::get('atencion', 'HisController@hisAtencion');
+    Route::get('atenciones', 'HisController@index');
     Route::get('reporte/pdf', 'HisController@reporteHis');
 });

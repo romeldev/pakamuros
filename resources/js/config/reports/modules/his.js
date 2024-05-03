@@ -12,6 +12,14 @@ export default {
             color: "",
         },
         {
+            icon: "mdi-file-document-multiple",
+            title: "Atenciones Hiseadas",
+            //to: { name: "his.atenciones"},
+            to: { name: "externa.reportes.his.atenciones"},
+            clave: "ID_ImprimeFormatoHIS",
+            color: "",
+        },
+        {
             icon: "mdi-file-document",
             title: "Imprime Formato HIS",
             to: {
