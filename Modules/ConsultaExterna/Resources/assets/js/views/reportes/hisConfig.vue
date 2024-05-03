@@ -83,25 +83,6 @@
               :error-messages="form.errors.get('FechaFin')"
             ></v-text-field>
           </v-col>
-          <!--v-col class="col-md-2 col-lg-2 py-0">
-            <v-checkbox label="Agregar Procedimientos"
-                      hide-details="auto"
-                      v-model="form.procedimientos">
-            </v-checkbox>
-          </v-col>
-          <v-col class="col-md-2 col-lg-2 py-0">
-            <v-checkbox label="Agregar Órdenes Médicas"
-                        hide-details="auto"
-                        v-model="form.ordenes">
-            </v-checkbox>
-          </v-col>
-          <v-col class="col-md-2 col-lg-2 py-0">
-            <v-checkbox label="Agregar Triaje"
-                    hide-details="auto"
-                    v-model="form.triaje">
-            </v-checkbox>
-          </v-col-->
-
         </v-row>
         <v-row>
           <!--  -->

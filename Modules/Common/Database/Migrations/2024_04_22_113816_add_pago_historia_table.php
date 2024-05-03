@@ -15,7 +15,7 @@ class AddPagoHistoriaTable extends Migration
     {
         Schema::connection('sigh')->table('HistoriasClinicas', function (Blueprint $table) {
             $table->dateTime('FechaPago')->nullable();
-            $table->string('Observacion')->nullable();
+            //$table->string('Observacion')->nullable();
         });
     }
 
@@ -28,7 +28,7 @@ class AddPagoHistoriaTable extends Migration
     {
         Schema::connection('sigh')->table('HistoriasClinicas', function (Blueprint $table) {
             $table->dropColumn('FechaPago');
-            $table->dropColumn('Observacion');
+            //$table->dropColumn('Observacion');
         });
     }
 }
