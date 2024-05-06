@@ -91,6 +91,7 @@ class AtencionShowResource extends JsonResource
             'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'SincronizaLab'=>$this->ServicioIngreso->SincronizaLab,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,

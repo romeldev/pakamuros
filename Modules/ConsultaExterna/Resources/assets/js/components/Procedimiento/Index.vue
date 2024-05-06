@@ -13,6 +13,7 @@
             :readonly="readonly"
             :IdAtencion="IdAtencion"
             :items="items"
+            
         />
     </div>
 </template>

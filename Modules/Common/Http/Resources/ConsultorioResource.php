@@ -47,10 +47,8 @@ class ConsultorioResource extends JsonResource
             'Color' => $this->Color,
 
             'Servicio' => $this->Servicio->Nombre,
-            'CondicionMaterna' => $this->servicios->CondicionMaterna,
-            'Codigo' => $this->servicios->Codigo,
-
-
+            'SincronizaLab'=>$this->SincronizaLab,
+         
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
                     'Codigo' => $row->IdServicio,

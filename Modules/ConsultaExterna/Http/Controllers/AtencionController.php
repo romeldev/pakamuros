@@ -36,7 +36,7 @@ class AtencionController extends Controller
     {
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-
+    
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',

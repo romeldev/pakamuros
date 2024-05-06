@@ -11,13 +11,21 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+            <v-spacer></v-spacer>
+            <v-btn small color="info" class="ml-3"
+                icon
+                @click="clickCrud()"
+                v-if="!readonly"
+                title="Sincronizar Procedimientos"
+            >
+                <v-icon>mdi-update</v-icon>
+                {{ atencion }}                
+            </v-btn>
         </v-card-subtitle>
         <v-divider class="ma-0" v-if="items.length"></v-divider>
         <v-card-text class="pa-0" v-if="items.length">
-
             <template v-for="(item, key) in items">
                 <v-card :key="`card-${key}`" tile flat>
-
                     <v-row no-gutters class="pa-2">
                         <v-col cols="12">
                             <!-- Menu -->
@@ -73,6 +81,8 @@ export default {
         readonly: { type: Boolean },
         items: { type: Array, default: () => [] },
         IdAtencion: { type: Number },
+        diagnosticos:{type:Array,default:()=>[]},
+        atencion:{type:Array,default:()=>[]},
     },
 
     data() {
@@ -83,7 +93,7 @@ export default {
             apiResource: '/externa/atencion-procedimientos',
 
             form: new Form({
-
+              
             }),
         }
     },

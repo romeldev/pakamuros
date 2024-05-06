@@ -7,7 +7,7 @@
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
-                </v-btn>
+                </v-btn>                
             </v-card-title>
             <v-card-text>
                 <v-row class="mt-1">
