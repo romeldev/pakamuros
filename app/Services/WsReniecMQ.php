@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use Illuminate\Support\Facades\Http;
+use Modules\Common\Models\Parametro;
 
 class WsReniecMQ
 {
@@ -41,7 +42,12 @@ class WsReniecMQ
     private static function fetchWS($dni, $config)
     {
         $servicio   = "http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx";
-        $credenciales = (object)config('wsreniecmq.credentials');
+        // $credenciales = (object)config('wsreniecmq.credentials');
+        $credenciales = (object)[
+            'app' => Parametro::findKey('RENIEC.APP'),
+            'usuario' => Parametro::findKey('RENIEC.USUARIO'),
+            'clave' => Parametro::findKey('RENIEC.CLAVE')
+        ];
 
         $xml = view($config['template'], compact('dni', 'credenciales'))->render();
         $fetchService = config('app.fetch_bridge');
@@ -66,7 +72,7 @@ class WsReniecMQ
             if (isset($xml->Body->obtenerDatosBasicosResponse->obtenerDatosBasicosResult->string)) {
                 $respuesta = $xml->Body->obtenerDatosBasicosResponse->obtenerDatosBasicosResult->string;
                 $respuesta = (array)$respuesta;
-                if ($respuesta[0] != '0000'){
+                if ($respuesta[0] != '0000') {
                     throw new \Exception($respuesta[1], 1);
                 }
                 return $respuesta;
