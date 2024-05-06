@@ -2,6 +2,7 @@
 
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionShowResource extends JsonResource
@@ -18,9 +19,21 @@ class AtencionShowResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
+            'TiempoEnfermedad' => $this->tiempoEnfermedad(),
             'Paciente' => new PacienteShowResource($this->Paciente),
             'Triaje' => new TriajeCeResource($this->atencionCe),
         ];
+    }
+
+    public function tiempoEnfermedad(){
+        $atencion = $this->Paciente->cuentaDetectoDiabetes();
+        if(!$atencion) return [0, 0];
+        $fecha = $atencion->FechaIngreso;
+        $fecha = new \DateTime($fecha);
+        $hoy = new \DateTime();
+        $interval = $hoy->diff($fecha);
+        // dd($interval, $atencion->FechaIngreso, $fecha, $hoy);
+        return [$interval->y, $interval->m];
     }
     // public function toArray($request)
     // {

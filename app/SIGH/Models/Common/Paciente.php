@@ -20,7 +20,8 @@ use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoNumeracionHistoria;
 use Carbon\Carbon;
 
-class Paciente extends ModelSIGH {
+class Paciente extends ModelSIGH
+{
 
     protected $table = 'SIGH.dbo.Pacientes';
 
@@ -150,18 +151,18 @@ class Paciente extends ModelSIGH {
     }
 
     //calcular la condicion en el establecimiento
-    public static function calCondEstab($IdPaciente, $Fecha=null, $IdAtencion=null)
+    public static function calCondEstab($IdPaciente, $Fecha = null, $IdAtencion = null)
     {
-        if($Fecha==null) {
+        if ($Fecha == null) {
             $Fecha = now();
-        }else {
-            if(!$Fecha instanceof Carbon) {
+        } else {
+            if (!$Fecha instanceof Carbon) {
                 $Fecha = Carbon::createFromFormat('Y-m-d H:i', $Fecha);
             }
         }
 
         // $ts = '2022-10-21 16:57:00';
-        $ts = $Fecha->format('Y-m-d H:i').':00';
+        $ts = $Fecha->format('Y-m-d H:i') . ':00';
 
         $atencionesAnio = Atencion::query()
             ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
@@ -169,12 +170,12 @@ class Paciente extends ModelSIGH {
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
             ->whereRaw("convert(DATETIME, FechaIngreso + ' ' + HoraIngreso) <= {ts'$ts'}")
-            ->when($IdAtencion, function($q) use($IdAtencion){
+            ->when($IdAtencion, function ($q) use ($IdAtencion) {
                 $q->where('IdAtencion', '<>', $IdAtencion);
             })
             ->count();
 
-        if($atencionesAnio > 0 ){
+        if ($atencionesAnio > 0) {
             return self::COND_CONTINUADOR;
         }
 
@@ -185,20 +186,20 @@ class Paciente extends ModelSIGH {
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
             ->count();
 
-        if($atencionesAnioPasado > 0 ){
+        if ($atencionesAnioPasado > 0) {
             return self::COND_REINGRESANTE;
-        }else {
+        } else {
             return self::COND_NUEVO;
         }
     }
 
     //calcular la condicion en el servicio
-    public static function calCondServ($IdPaciente, $Fecha=null, $IdAtencion=null, $IdServicio)
+    public static function calCondServ($IdPaciente, $Fecha = null, $IdAtencion = null, $IdServicio)
     {
-        if($Fecha==null) {
+        if ($Fecha == null) {
             $Fecha = now();
-        }else {
-            if(!$Fecha instanceof Carbon) {
+        } else {
+            if (!$Fecha instanceof Carbon) {
                 $Fecha = Carbon::createFromFormat('Y-m-d H:i', $Fecha);
             }
         }
@@ -209,9 +210,9 @@ class Paciente extends ModelSIGH {
         // }
 
         $servicio = Servicio::find($IdServicio);
-        $IdEspecialidad = $servicio? $servicio->IdEspecialidad: null;
+        $IdEspecialidad = $servicio ? $servicio->IdEspecialidad : null;
 
-        $ts = $Fecha->format('Y-m-d H:i').':00';
+        $ts = $Fecha->format('Y-m-d H:i') . ':00';
 
         $atencionesAnio = Atencion::query()
             ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
@@ -219,16 +220,16 @@ class Paciente extends ModelSIGH {
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', $Fecha->format('Y'))
             ->whereRaw("convert(DATETIME, FechaIngreso + ' ' + HoraIngreso) <= {ts'$ts'}")
-            ->when($IdAtencion, function($q) use($IdAtencion){
+            ->when($IdAtencion, function ($q) use ($IdAtencion) {
                 $q->where('IdAtencion', '<>', $IdAtencion);
             })
-            ->whereHas('ServicioIngreso', function($q) use($IdEspecialidad){
+            ->whereHas('ServicioIngreso', function ($q) use ($IdEspecialidad) {
                 $q->where('IdEspecialidad', $IdEspecialidad);
             })
             ->count();
 
 
-        if($atencionesAnio > 0 ){
+        if ($atencionesAnio > 0) {
             return self::COND_CONTINUADOR;
         }
 
@@ -237,14 +238,14 @@ class Paciente extends ModelSIGH {
             ->where('IdPaciente', $IdPaciente)
             ->whereNotNull('FechaEgreso')
             ->whereYear('FechaIngreso', '<', $Fecha->format('Y'))
-            ->whereHas('ServicioIngreso', function($q) use($IdEspecialidad){
+            ->whereHas('ServicioIngreso', function ($q) use ($IdEspecialidad) {
                 $q->where('IdEspecialidad', $IdEspecialidad);
             })
             ->count();
 
-        if($atencionesAnioPasado > 0 ){
+        if ($atencionesAnioPasado > 0) {
             return self::COND_REINGRESANTE;
-        }else {
+        } else {
             return self::COND_NUEVO;
         }
     }
@@ -253,10 +254,10 @@ class Paciente extends ModelSIGH {
     {
         $model = new self();
 
-        $ubigeoNacimiento = ltrim($data['cod_depa_naci'].$data['cod_prov_naci'].$data['cod_dist_naci'], '0');
+        $ubigeoNacimiento = ltrim($data['cod_depa_naci'] . $data['cod_prov_naci'] . $data['cod_dist_naci'], '0');
         $distritoNacimiento = Distrito::where('IdReniec', $ubigeoNacimiento)->first();
 
-        $ubigeoDomicilio = ltrim($data['cod_depa_domi'].$data['cod_prov_domi'].$data['cod_dist_domi'], '0');
+        $ubigeoDomicilio = ltrim($data['cod_depa_domi'] . $data['cod_prov_domi'] . $data['cod_dist_domi'], '0');
         $distritoDomicilio = Distrito::where('IdReniec', $ubigeoDomicilio)->first();
 
         $model->IdDocIdentidad = DocIdentidad::DNI;
@@ -265,16 +266,16 @@ class Paciente extends ModelSIGH {
         $model->ApellidoMaterno = $data['apellido_materno'];
 
         $nombres = ConsultaReniec::decodeNombres($data['nombres']);
-        
+
         $model->PrimerNombre = $nombres['primer_nombre'];
         $model->SegundoNombre = $nombres['segundo_nombre'];
         $model->TercerNombre = $nombres['tercer_nombre'];
-        
-        $model->FechaNacimiento = $data['fecha_naci']? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']): null;
+
+        $model->FechaNacimiento = $data['fecha_naci'] ? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']) : null;
         $model->IdTipoSexo = $data['sexo'];
         $model->DireccionDomicilio = $data['direccion'];
-        $model->IdDistritoNacimiento = $distritoNacimiento? $distritoNacimiento->IdDistrito: null;
-        $model->IdDistritoDomicilio = $distritoDomicilio? $distritoDomicilio->IdDistrito: null;
+        $model->IdDistritoNacimiento = $distritoNacimiento ? $distritoNacimiento->IdDistrito : null;
+        $model->IdDistritoDomicilio = $distritoDomicilio ? $distritoDomicilio->IdDistrito : null;
         $model->IdPaisDomicilio = Pais::PERU;
         $model->Imagen = $data['imagen'];
         $model->Firma = $data['firma'];
@@ -312,7 +313,7 @@ class Paciente extends ModelSIGH {
             $this->attributes['madreSegundoNombre'],
         ]));
 
-        return $nombre?? null;
+        return $nombre ?? null;
     }
 
     public function getNombrePadreAttribute()
@@ -324,7 +325,7 @@ class Paciente extends ModelSIGH {
             $this->attributes['padreSegundoNombre'],
         ]));
 
-        return $nombre?? null;
+        return $nombre ?? null;
     }
 
     public function getApellidosNombresAttribute()
@@ -337,7 +338,7 @@ class Paciente extends ModelSIGH {
             $this->TercerNombre,
         ]));
     }
-    
+
     public function getNombresAttribute()
     {
         return trim(implode(" ", [
@@ -351,10 +352,10 @@ class Paciente extends ModelSIGH {
     public function getOtrosNombresAttribute()
     {
         $value = "";
-        if($segundoNombre = trim($this->SegundoNombre)){
+        if ($segundoNombre = trim($this->SegundoNombre)) {
             $value .= "$segundoNombre";
         }
-        if($tercerNombre = trim($this->TercerNombre)){
+        if ($tercerNombre = trim($this->TercerNombre)) {
             $value .= " $tercerNombre";
         }
         return $value;
@@ -365,8 +366,8 @@ class Paciente extends ModelSIGH {
     {
         return trim(implode(" - ", [
             $this->ApellidosNombres,
-            'D:'.$this->NroDocumento,
-            'H:'.$this->NroHistoriaClinica,
+            'D:' . $this->NroDocumento,
+            'H:' . $this->NroHistoriaClinica,
         ]));
     }
 
@@ -385,39 +386,40 @@ class Paciente extends ModelSIGH {
         $IdTipoEdad = $this->IdTipoEdad;
         $Edad = $this->Edad;
 
-        if($IdTipoEdad == Edad::YEARS) {
+        if ($IdTipoEdad == Edad::YEARS) {
             return "$Edad años";
-        }else if($IdTipoEdad == Edad::MONTHS) {
+        } else if ($IdTipoEdad == Edad::MONTHS) {
             return "$Edad meses";
-        }else if($IdTipoEdad == Edad::DAYS) {
+        } else if ($IdTipoEdad == Edad::DAYS) {
             return "$Edad dias";
-        }else if($IdTipoEdad == Edad::HOURS) {
+        } else if ($IdTipoEdad == Edad::HOURS) {
             return "$Edad horas";
         }
         return null;
     }
-    
-    public function getEdadDescripcionAttribute(){
+
+    public function getEdadDescripcionAttribute()
+    {
         $edad = Edad::find($this->IdTipoEdad);
-        return $edad->Codigo.'-'.$edad->Descripcion;
+        return $edad->Codigo . '-' . $edad->Descripcion;
     }
-    
+
 
     public function getIdTipoEdadAttribute()
     {
-        if(!$this->FechaNacimiento) return null;
+        if (!$this->FechaNacimiento) return null;
         $years = $this->FechaNacimiento->diff(now())->format('%y');
-        if($years > 0){
+        if ($years > 0) {
             return Edad::YEARS;
-        }else{
+        } else {
             $months = $this->FechaNacimiento->diff(now())->format('%m');
-            if($months > 0) {
+            if ($months > 0) {
                 return Edad::MONTHS;
-            }else {
+            } else {
                 $days = $this->FechaNacimiento->diff(now())->format('%d');
-                if($days > 0) {
+                if ($days > 0) {
                     return Edad::DAYS;
-                }else {
+                } else {
                     return Edad::HOURS;
                 }
             }
@@ -426,17 +428,17 @@ class Paciente extends ModelSIGH {
 
     public function getEdadAttribute()
     {
-        if(!$this->FechaNacimiento) return null;
+        if (!$this->FechaNacimiento) return null;
 
         $IdTipoEdad = $this->IdTipoEdad;
 
-        if($IdTipoEdad == Edad::YEARS) {
+        if ($IdTipoEdad == Edad::YEARS) {
             return $this->FechaNacimiento->diff(now())->format('%y');
-        }else if($IdTipoEdad == Edad::MONTHS) {
+        } else if ($IdTipoEdad == Edad::MONTHS) {
             return $this->FechaNacimiento->diff(now())->format('%m');
-        }else if($IdTipoEdad == Edad::DAYS) {
+        } else if ($IdTipoEdad == Edad::DAYS) {
             return $this->FechaNacimiento->diff(now())->format('%d');
-        }else if($IdTipoEdad == Edad::HOURS) {
+        } else if ($IdTipoEdad == Edad::HOURS) {
             return $this->FechaNacimiento->diff(now())->format('%h');
         }
 
@@ -449,7 +451,7 @@ class Paciente extends ModelSIGH {
             $this->ApellidoPaterno,
             $this->ApellidoMaterno,
             $this->PrimerNombre,
-            $this->SegundoNombre?? "",
+            $this->SegundoNombre ?? "",
             $this->IdTipoSexo,
             $this->FechaNacimiento
         );
@@ -495,11 +497,13 @@ class Paciente extends ModelSIGH {
         return $this->hasOne(PacienteDatosAdd::class, 'idPaciente', 'IdPaciente')->withDefault();
     }
 
-    public function sunasaPacienteHistorico() {
+    public function sunasaPacienteHistorico()
+    {
         return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente');
     }
 
-    public function sunasa() {
+    public function sunasa()
+    {
         return $this->hasOne(SunasaPacienteHistorico::class, 'idPaciente', 'IdPaciente')->withDefault();
     }
 
@@ -591,16 +595,16 @@ class Paciente extends ModelSIGH {
             ['IdPaciente', '<>', $this->IdPaciente],
         ])->first();
 
-        if($otroPaciente){
-            return "Ya existe el Nro Historia Clínica: ".$otroPaciente->first()->NroHistoriaClinica;
-        }else{
+        if ($otroPaciente) {
+            return "Ya existe el Nro Historia Clínica: " . $otroPaciente->first()->NroHistoriaClinica;
+        } else {
             $otroPaciente = Paciente::where([
                 ['Autogenerado', $this->Autogenerado],
                 ['IdPaciente', '<>', $this->IdPaciente],
             ])->first();
 
-            if($otroPaciente){
-                return 'El  Nro Historia del  Paciente: '.$otroPaciente->IdPaciente.' tiene el mismo Autogenerado (APat,AMat,Pnom,Snom,Nacim,Sexo)';
+            if ($otroPaciente) {
+                return 'El  Nro Historia del  Paciente: ' . $otroPaciente->IdPaciente . ' tiene el mismo Autogenerado (APat,AMat,Pnom,Snom,Nacim,Sexo)';
             }
         }
         return null;
@@ -619,7 +623,7 @@ class Paciente extends ModelSIGH {
     public static function calcularEdad($desdeFecha, $hastaFecha)
     {
         $years = $desdeFecha->diff($hastaFecha)->format('%y');
-        if($years > 0){
+        if ($years > 0) {
             return [
                 'Edad' => $years,
                 'TipoEdad' => Edad::YEARS,
@@ -628,7 +632,7 @@ class Paciente extends ModelSIGH {
         }
 
         $months = $desdeFecha->diff($hastaFecha)->format('%m');
-        if($months > 0) {
+        if ($months > 0) {
             return [
                 'Edad' => $months,
                 'TipoEdad' => Edad::MONTHS,
@@ -637,7 +641,7 @@ class Paciente extends ModelSIGH {
         }
 
         $days = $desdeFecha->diff($hastaFecha)->format('%d');
-        if($days > 0) {
+        if ($days > 0) {
             return [
                 'Edad' => $days,
                 'TipoEdad' => Edad::DAYS,
@@ -651,5 +655,17 @@ class Paciente extends ModelSIGH {
             'TipoEdad' => Edad::HOURS,
             'NombreEdad' => "Horas"
         ];
+    }
+
+    public function cuentaDetectoDiabetes()
+    {
+        return $this->atenciones()->where(function ($query) {
+            $query->whereHas('diagnosticos.diagnostico', function ($query) {
+                $query->where('Descripcion', 'like', '%diabete%');
+            })->orWhereHas('atencionDiagnosticos.diagnostico', function ($query) {
+                $query->where('Descripcion', 'like', '%diabete%');
+            });
+        })->orderBy('FechaIngreso', 'desc')
+            ->first();
     }
 }
