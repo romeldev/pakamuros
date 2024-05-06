@@ -2,18 +2,14 @@
 
 namespace Modules\Common\Models;
 
-use Carbon\Carbon;
-use Awobaz\Compoships\Compoships;
-use Illuminate\Support\Facades\DB;
-use App\Models\ModelSIGH;
-use App\Models\ModelSISJAEN;
+use App\Models\ModelBase;
 
 
 
 /*El Consultorio es un alias vinculado a la tabla servicios */
-class Testigo  extends ModelSISJAEN
+class Testigo  extends ModelBase
 {
-    protected $table = 'sm_Testigos'; 
+    protected $table = 'sm_Testigos';
 
     protected $primaryKey = 'id';
 
@@ -22,16 +18,16 @@ class Testigo  extends ModelSISJAEN
         'ApellidoMaterno',
         'Nombres',
         'DNI',
-       
-     
+
+
     ];
 
     protected $casts = [
 
     ];
 
-  
-    
+
+
     public function saveData($request)
     {
        // $this->IdServicio = $request->IdServicio;
@@ -40,15 +36,15 @@ class Testigo  extends ModelSISJAEN
         $this->ApellidoMaterno = $request->ApellidoMaterno;
         $this->Nombres = $request->Nombres?? null;
         $this->DNI = $request->DNI?? null;
-      
+
 
         $this->save();
         return $this;
     }
 
-   
 
- 
+
+
 
     public function deleteData()
     {
@@ -60,5 +56,5 @@ class Testigo  extends ModelSISJAEN
         return $this->delete();
 
     }
-   
+
 }

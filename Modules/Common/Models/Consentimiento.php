@@ -73,6 +73,7 @@ class Consentimiento extends ModelBase
             $idTestigosArray[] = $idtestigo;
         }
         //Registramos consentimiento
+        DD($idTestigosArray);
 
         $consentimiento = new Consentimiento();
         // Asignar valores de $request a las propiedades del consentimiento
@@ -90,9 +91,7 @@ class Consentimiento extends ModelBase
         $consentimiento->testigo_id = json_encode($idTestigosArray);
 
         // Obtener los datos del usuario logueado
-        $user = Auth::user();
-        $id = $user->id;
-        $consentimiento->empleado_id = $id;
+        $consentimiento->empleado_id = auth()->id();
 
         // Guardar el consentimiento en la base de datos
         $consentimiento->save();
