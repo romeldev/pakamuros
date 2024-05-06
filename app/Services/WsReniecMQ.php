@@ -1,7 +1,6 @@
 <?php
 
 namespace App\Services;
-
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Parametro;
 
@@ -42,7 +41,6 @@ class WsReniecMQ
     private static function fetchWS($dni, $config)
     {
         $servicio   = "http://wsvmin.minsa.gob.pe/wsreniecmq/serviciomq.asmx";
-        // $credenciales = (object)config('wsreniecmq.credentials');
         $credenciales = (object)[
             'app' => Parametro::findKey('RENIEC.APP'),
             'usuario' => Parametro::findKey('RENIEC.USUARIO'),
@@ -50,23 +48,17 @@ class WsReniecMQ
         ];
 
         $xml = view($config['template'], compact('dni', 'credenciales'))->render();
-        $fetchService = config('app.fetch_bridge');
-        $response = Http::withHeaders([
-            'User-Agent' => getUserAgent(),
-        ])->post($fetchService, [
-            'url' => $servicio,
-            'method' => 'POST',
-            'body' => $xml,
-            'headers' => [
-                'content-type' => 'text/xml; charset=utf-8',
-                "SOAPAction" => $config['SOAPAction'],
-            ]
-        ]);
 
+        $response = Http::withHeaders([
+            'content-type' => 'text/xml; charset=utf-8',
+            "SOAPAction" => $config['SOAPAction'],
+        ])
+        ->withBody($xml, 'text/xml; charset=utf-8')
+        ->post($servicio);
 
         // Llamar a método SOAP de interés
         if ($response->status() == 200) {
-            $xml = $response->json();
+            $xml = $response->body();
             $xml = str_replace('soap:', '', $xml);
             $xml = simplexml_load_string($xml);
             if (isset($xml->Body->obtenerDatosBasicosResponse->obtenerDatosBasicosResult->string)) {
