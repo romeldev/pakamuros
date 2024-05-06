@@ -50,7 +50,6 @@ class ConsentimientoController extends Controller
     {
         DB::beginTransaction();
         try {
-
             $consentimiento = Consentimiento::store($request);
             DB::commit();
         } catch (\Throwable $th) {

@@ -73,7 +73,6 @@ class Consentimiento extends ModelBase
             $idTestigosArray[] = $idtestigo;
         }
         //Registramos consentimiento
-        DD($idTestigosArray);
 
         $consentimiento = new Consentimiento();
         // Asignar valores de $request a las propiedades del consentimiento

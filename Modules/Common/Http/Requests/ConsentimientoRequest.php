@@ -6,20 +6,6 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class ConsentimientoRequest extends FormRequest
 {
-    /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
-     *  Reglas de validación que se aplicaran al request
-     * @return array
-     */
-    
     public function rules()
     {
         return [
@@ -34,10 +20,8 @@ class ConsentimientoRequest extends FormRequest
             'paciente_id' => 'nullable|integer',
             'empleado_id' => 'nullable|integer',
             'testigo_id' => 'nullable|string',
-         
-   
         ];
     }
-    
+
 
 }
