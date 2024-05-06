@@ -15,33 +15,33 @@
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
                         :error-messages="errors.get('IdTipoCaso')" :readonly="readonly" dense outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
                     <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly" dense
                         outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
                     <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
                         v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly" dense
                         outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
                     <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
                         :items="tiposDiabetes" @change="changeTipoDiabetes()"
                         :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly" dense outlined />
                 </v-col>
-                <v-col cols="6">
+                <v-col cols="3">
                     <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
                         :disabled="data.IdTipoDiabetes != 7" :error-messages="errors.get('OtroTipoDiabetes')"
                         :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="Peso corporal" v-mask="'##.##'" hide-details="auto" v-model="data.Peso"
+                    <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso"
                         :error-messages="errors.get('Peso')" :readonly="readonly" dense outlined suffix="Kg." />
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field label="Talla" v-mask="'##.##'" hide-details="auto" v-model="data.Talla"
-                        :error-messages="errors.get('Talla')" :readonly="readonly" dense outlined suffix="m/cm" />
+                    <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla"
+                        :error-messages="errors.get('Talla')" :readonly="readonly" dense outlined suffix="cm." />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura"
@@ -49,18 +49,19 @@
                         suffix="cm." />
                 </v-col>
                 <v-col cols="3">
-                    <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto" v-model="data.Presion"
-                        :error-messages="errors.get('Presion')" :readonly="readonly" dense outlined />
+                    <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
+                        v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly" dense
+                        outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="N°Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
-                        v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" :readonly="readonly"
-                        dense outlined />
+                        v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" v-mask="'###'"
+                        :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
-                        v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" :readonly="readonly" dense
-                        outlined />
+                        v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
+                        :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="4">
                     <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
@@ -121,17 +122,17 @@ export default {
 
         edadDias() {
             let tipoEdad = this.data.IdTipoEdad
-            let edad = this.isNull(this.data.Edad)? 0: parseInt(this.data.Edad)
-            if(isNaN(edad)) edad = 0
+            let edad = this.isNull(this.data.Edad) ? 0 : parseInt(this.data.Edad)
+            if (isNaN(edad)) edad = 0
 
-            if( !this.isNull(tipoEdad) ){
-                if( tipoEdad==1) { //anios
+            if (!this.isNull(tipoEdad)) {
+                if (tipoEdad == 1) { //anios
                     return edad * 365
                 }
-                if( tipoEdad==2) { //mes
+                if (tipoEdad == 2) { //mes
                     return edad * 30
                 }
-                if( tipoEdad==3) { //dias
+                if (tipoEdad == 3) { //dias
                     return edad
                 }
             }
@@ -148,7 +149,6 @@ export default {
                 const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
 
                 const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
-                console.log(x  )
 
                 return matchSexo && matchEdad
             })
@@ -193,7 +193,6 @@ export default {
         getValorNormal(key) {
             let range = []
             let item = this._valoresNormales.find(x => x.IdTriajeVariable == key) || null
-            console.log(key, item, this._valoresNormales )
             return item
         },
     }

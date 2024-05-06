@@ -308,7 +308,10 @@ export default {
             //captacion
             this.form.Captacion.Peso = data.Triaje.Peso;
             this.form.Captacion.Talla = data.Triaje.Talla;
-            console.log('Triaje', data.Triaje)
+            this.form.Captacion.Presion = data.Triaje.Presion;
+            this.form.Captacion.IdTipoEdad = data.Triaje.IdTipoEdad;
+            this.form.Captacion.IdTipoSexo = data.Triaje.IdTipoSexo;
+            this.form.Captacion.Edad = data.Triaje.Edad;
         },
     },
 }
