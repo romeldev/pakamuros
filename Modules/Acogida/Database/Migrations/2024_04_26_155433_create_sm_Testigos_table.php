@@ -13,7 +13,7 @@ class CreateSmTestigosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sisjaen')->create('sm_Testigos', function (Blueprint $table) {
+        Schema::create('sm_Testigos', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('ApellidoPaterno')->nullable();
             $table->string('ApellidoMaterno')->nullable();

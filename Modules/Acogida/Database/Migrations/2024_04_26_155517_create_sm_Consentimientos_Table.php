@@ -13,7 +13,7 @@ class CreateSmConsentimientosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sisjaen')->create('sm_Consentimientos', function (Blueprint $table) {
+        Schema::create('sm_Consentimientos', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->string('observaciones')->nullable();
             $table->integer('estado')->nullable();
@@ -24,9 +24,9 @@ class CreateSmConsentimientosTable extends Migration
             $table->integer('paciente_id')->nullable();
             $table->integer('empleado_id')->nullable();
             $table->string('testigo_id')->nullable();
-            // $table->unsignedBigInteger('testigo_id')->nullable(); 
-            // $table->foreign('testigo_id')->references('id')->on('sm_Testigos'); 
-    
+            // $table->unsignedBigInteger('testigo_id')->nullable();
+            // $table->foreign('testigo_id')->references('id')->on('sm_Testigos');
+
             $table->timestamps();
         });
     }

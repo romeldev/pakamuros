@@ -23,34 +23,34 @@ use Modules\ConsultaExterna\Http\Requests\TriajeBuscarCuentaRequest;
 
 class ConsentimientoController extends Controller
 {
-   
+
         public function index(Request $request)
         {
             // Start with querying Consentimiento model
             $query = Consentimiento::query();
-        
+
             // Include the relationship with Paciente model
             $query->with('paciente');
-        
+
             // Conditional search based on NroHistoria
             $query->when($request->NroHistoria, function($q, $value) {
                 $q->whereHas('paciente', function($q) use ($value) {
                     $q->where("NroHistoriaClinica", "like", "%{$value}%");
                 });
             });
-        
+
             // Paginate the results
             $data = $query->paginate($request->itemsPerPage ?? 10);
-            
+
             // Return the collection of Consentimiento resources
             return ConsentimientoResource::collection($data);
         }
-  
+
     public function store(ConsentimientoRequest $request)
     {
         DB::connection('sisjaen')->beginTransaction();
         try {
-           
+
             $consentimiento = Consentimiento::store($request);
             DB::connection('sisjaen')->commit();
         } catch (\Throwable $th) {
@@ -66,7 +66,7 @@ class ConsentimientoController extends Controller
             try {
                 // Actualizar los datos del consentimiento
                 $consentimiento->saveData($request);
-                
+
                 // Actualizar los datos del testigo si existe en la solicitud
                 if ($request->has('testigo')) {
                     $testigoData = $request->input('testigo');
@@ -74,7 +74,7 @@ class ConsentimientoController extends Controller
                     $testigo->fill($testigoData);
                     $testigo->save();
                 }
-                
+
                 DB::connection('sisjaen')->commit();
                 return new ConsentimientoResource($consentimiento);
             } catch (\Exception $e) {
@@ -132,30 +132,30 @@ class ConsentimientoController extends Controller
                 'NroHistoriaClinica' => $paciente->NroHistoriaClinica,
                 // Agrega otras propiedades del paciente que necesites
             ];
-        
+
             // Retornar los datos del paciente en formato JSON
             return response()->json([
                 'paciente' => $datosPaciente,
             ]);
         }
         public function detalle_testigo($id){
-         
+
             DB::connection('sisjaen')->beginTransaction();
-           
+
             try {
                 // Obtener el registro de Consentimientos
                 $consentimiento = Consentimiento::find($id);
-                dd($id); 
-        
+                dd($id);
+
                 // Verificar si el consentimiento existe
                 if (!$consentimiento) {
                     throw new \Exception("El consentimiento con ID $id no existe.");
                 }
-        
+
                 // Decodificar la cadena JSON de testigo_id
                 $testigosIds = json_decode($id->testigo_id);
-             
-        
+
+
                 // Eliminar el ID específico del testigo
                 // Supongamos que queremos eliminar el testigo con ID 2
                 $testigoIdAEliminar = 2;
@@ -163,21 +163,21 @@ class ConsentimientoController extends Controller
                 if ($key !== false) {
                     unset($testigosIds[$key]);
                 }
-        
+
                 // Codificar nuevamente la matriz en formato JSON
                 $consentimiento->testigo_id = json_encode(array_values($testigosIds));
-        
+
                 // Guardar los cambios en el registro de Consentimientos
                 $consentimiento->save();
-        
+
                 // Confirmar la transacción si la operación fue exitosa
                 DB::connection('sisjaen')->commit();
-        
+
                 return response()->json(['response' => 'success','message' => 'Testigo eliminado correctamente']);
             } catch (\Exception $e) {
                 // Revertir la transacción en caso de error
                 DB::connection('sisjaen')->rollBack();
-        
+
                 // Devolver una respuesta JSON con el mensaje de error
                 return response()->json(['response' => 'error','message' => $e->getMessage()]);
             }
