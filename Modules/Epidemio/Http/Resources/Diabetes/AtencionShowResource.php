@@ -3,20 +3,6 @@
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
 use Illuminate\Http\Resources\Json\JsonResource;
-use Modules\Common\Http\Resources\AtencionFileResource;
-use Modules\Common\Http\Resources\EstanciaResource;
-use Modules\Common\Http\Resources\InterconsultaOldShowResource;
-use Modules\Common\Http\Resources\InterconsultaShowResource;
-
-use Modules\Common\Http\Resources\RecetaFarmResource;
-use Modules\Common\Http\Resources\RecetaServResource;
-use Modules\Common\Http\Resources\SolicitudProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionDiagnosticoResource;
-use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
-use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
-use Modules\ConsultaExterna\Http\Resources\EgresoResource;
-use Modules\ConsultaExterna\Http\Resources\TriajeCeResource;
-use Modules\Rehabilitacion\Http\Resources\OrdenTerapiaResource;
 
 class AtencionShowResource extends JsonResource
 {
