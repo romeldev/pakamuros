@@ -159,4 +159,22 @@ class DepartamentoHospitalController extends Controller
                 return response()->json($e->getMessage(), 500);
             }
         } 
+         public function buscarNombre(Request $request)
+                        {
+                                // Obtener el nombre de la solicitud
+            $nombre = $request->input('Nombre');
+
+            // Realizar la búsqueda en la base de datos para verificar si el nombre ya existe
+            $nombreExistente = DepartamentoHospital::where('Nombre', $nombre)->first();
+
+            // Si el nombre existe en la base de datos
+            if ($nombreExistente) {
+                // Devolver un mensaje de error indicando que el nombre ya existe
+                return response()->json(['error' => 'El nombre ya existe'], 400);
+            } else {
+                // Si el nombre no existe en la base de datos, se puede considerar válido
+                return response()->json(['success' => 'Nombre disponible'], 200);
+            }
+   
+                }
 }

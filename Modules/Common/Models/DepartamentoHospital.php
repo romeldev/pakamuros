@@ -35,4 +35,5 @@ class DepartamentoHospital extends ModelSIGH
         // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
         return $this;
     }
+  
 }
