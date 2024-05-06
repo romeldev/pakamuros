@@ -44,6 +44,7 @@ use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
+use Modules\Epidemio\Models\EpiPaciente;
 use Modules\Farmacia\Models\FarmPreVenta;
 use Modules\Refcon\Models\Referencia;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
@@ -473,6 +474,11 @@ class Atencion extends ModelSIGH
     public function paciente(): BelongsTo
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
+
+    public function epiPaciente(): BelongsTo
+    {
+        return $this->belongsTo(EpiPaciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
     // TODO: deprecated

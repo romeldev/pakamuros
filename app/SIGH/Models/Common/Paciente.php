@@ -656,16 +656,4 @@ class Paciente extends ModelSIGH
             'NombreEdad' => "Horas"
         ];
     }
-
-    public function cuentaDetectoDiabetes()
-    {
-        return $this->atenciones()->where(function ($query) {
-            $query->whereHas('diagnosticos.diagnostico', function ($query) {
-                $query->where('Descripcion', 'like', '%diabete%');
-            })->orWhereHas('atencionDiagnosticos.diagnostico', function ($query) {
-                $query->where('Descripcion', 'like', '%diabete%');
-            });
-        })->orderBy('FechaIngreso', 'desc')
-            ->first();
-    }
 }

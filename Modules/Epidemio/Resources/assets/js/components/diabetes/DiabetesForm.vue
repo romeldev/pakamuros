@@ -312,6 +312,10 @@ export default {
             this.form.Captacion.IdTipoEdad = data.Triaje.IdTipoEdad;
             this.form.Captacion.IdTipoSexo = data.Triaje.IdTipoSexo;
             this.form.Captacion.Edad = data.Triaje.Edad;
+            this.form.Captacion.TiempoEnfAnios = data.TiempoEnfermedad[0];
+            this.form.Captacion.TiempoEnfMeses = data.TiempoEnfermedad[1];
+            this.form.Captacion.NroConsultas = data.CEPorDiabetes12Meses;
+            this.form.Captacion.NroHospi = data.HospPorDiabetes12Meses;
         },
     },
 }

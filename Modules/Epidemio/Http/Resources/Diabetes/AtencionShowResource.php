@@ -3,6 +3,7 @@
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
 use App\SIGH\Models\Common\Atencion;
+use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 class AtencionShowResource extends JsonResource
@@ -19,20 +20,22 @@ class AtencionShowResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
-            'TiempoEnfermedad' => $this->tiempoEnfermedad(),
-            'Paciente' => new PacienteShowResource($this->Paciente),
+            'Paciente' => new PacienteShowResource($this->EpiPaciente),
             'Triaje' => new TriajeCeResource($this->atencionCe),
+            //calculados
+            'TiempoEnfermedad' => $this->tiempoEnfermedad(),
+            'CEPorDiabetes12Meses' => $this->EpiPaciente->cePorDiabetes12Meses->count(),
+            'HospPorDiabetes12Meses' => $this->EpiPaciente->hospPorDiabetes12Meses->count(),
         ];
     }
 
-    public function tiempoEnfermedad(){
-        $atencion = $this->Paciente->cuentaDetectoDiabetes();
-        if(!$atencion) return [0, 0];
+    public function tiempoEnfermedad()
+    {
+        $atencion = $this->EpiPaciente->cuentaDetectoDiabetes;
+        if (!$atencion) return [null, null];
         $fecha = $atencion->FechaIngreso;
-        $fecha = new \DateTime($fecha);
-        $hoy = new \DateTime();
-        $interval = $hoy->diff($fecha);
-        // dd($interval, $atencion->FechaIngreso, $fecha, $hoy);
+        $hoy = Carbon::now();
+        $interval = $fecha->diff($hoy);
         return [$interval->y, $interval->m];
     }
     // public function toArray($request)
