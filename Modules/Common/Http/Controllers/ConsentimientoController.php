@@ -48,13 +48,13 @@ class ConsentimientoController extends Controller
 
     public function store(ConsentimientoRequest $request)
     {
-        DB::connection('sisjaen')->beginTransaction();
+        DB::beginTransaction();
         try {
 
             $consentimiento = Consentimiento::store($request);
-            DB::connection('sisjaen')->commit();
+            DB::commit();
         } catch (\Throwable $th) {
-            DB::connection('sisjaen')->rollBack();
+            DB::rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
         }
         return response()->json('Ok', 200);
@@ -62,7 +62,7 @@ class ConsentimientoController extends Controller
 
         public function update(ConsentimientoRequest $request, Consentimiento $consentimiento)
         {
-            DB::connection('sisjaen')->beginTransaction();
+            DB::beginTransaction();
             try {
                 // Actualizar los datos del consentimiento
                 $consentimiento->saveData($request);
@@ -75,10 +75,10 @@ class ConsentimientoController extends Controller
                     $testigo->save();
                 }
 
-                DB::connection('sisjaen')->commit();
+                DB::commit();
                 return new ConsentimientoResource($consentimiento);
             } catch (\Exception $e) {
-                DB::connection('sisjaen')->rollBack();
+                DB::rollBack();
                 return response()->json($e->getMessage(), 500);
             }
         }
@@ -92,13 +92,13 @@ class ConsentimientoController extends Controller
 
     public function destroy(Consentimiento $consentimiento)
     {
-        DB::connection('sisjaen')->beginTransaction();
+        DB::beginTransaction();
         try {
             $deleted = $consentimiento->deleteData();
-            DB::connection('sisjaen')->commit();
+            DB::commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
-            DB::connection('sisjaen')->rollBack();
+            DB::rollBack();
 
             return response()->json($e->getMessage(), 500);
         }
@@ -140,7 +140,7 @@ class ConsentimientoController extends Controller
         }
         public function detalle_testigo($id){
 
-            DB::connection('sisjaen')->beginTransaction();
+            DB::beginTransaction();
 
             try {
                 // Obtener el registro de Consentimientos
@@ -171,12 +171,12 @@ class ConsentimientoController extends Controller
                 $consentimiento->save();
 
                 // Confirmar la transacción si la operación fue exitosa
-                DB::connection('sisjaen')->commit();
+                DB::commit();
 
                 return response()->json(['response' => 'success','message' => 'Testigo eliminado correctamente']);
             } catch (\Exception $e) {
                 // Revertir la transacción en caso de error
-                DB::connection('sisjaen')->rollBack();
+                DB::rollBack();
 
                 // Devolver una respuesta JSON con el mensaje de error
                 return response()->json(['response' => 'error','message' => $e->getMessage()]);
