@@ -20,7 +20,7 @@
         <v-row :loading="loading">
           <table style="width: 100%;margin: 10px;" border="1" v-if="item" >
               <thead>
-                <tr>
+                <tr class="head">
                     <td rowspan="2" class="text-center" style="width: 1000px;">
                       DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
                     </td>
@@ -28,7 +28,7 @@
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
                 </tr>
-                <tr>
+                <tr class="head">
                   <td class="text-center" style="width: 20px;">P</td>
                   <td class="text-center" style="width: 20px;">D</td>
                   <td class="text-center" style="width: 20px;">R</td>
@@ -39,7 +39,7 @@
               </thead>
               <tbody>
                 <tr>
-                    <td class="text-left pl-1">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente }}</strong></td>
+                    <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente }}</strong></td>
                     <td colspan="8" class="text-left">
                       (*)FECHA DE NACIMIENTO: {{ $moment(item.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
                     </td>

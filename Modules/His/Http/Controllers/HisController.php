@@ -26,6 +26,10 @@ class HisController extends Controller
      */
     public function index(Request $request)
     {   
+        $request->validate([
+            'IdMedico' => 'required',
+            'IdServicio' => 'required'
+        ]);
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico;
@@ -68,7 +72,11 @@ class HisController extends Controller
     }
 
     public function hisConfig(Request $request)
-    {   
+    {  
+        $request->validate([
+            'IdMedico' => 'required',
+            'IdServicio' => 'required'
+        ]); 
         $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
         
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';

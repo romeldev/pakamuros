@@ -338,8 +338,11 @@ export default {
                 
             } catch (error) {
                 console.error(error)
-                this.$toast("error", error.message);              
-                return false
+                this.$toast("error", error.message);
+                if (error.response && error.response.status == 419) {
+                    window.location.reload(true);
+                }           
+                //return false
             }
         },
 

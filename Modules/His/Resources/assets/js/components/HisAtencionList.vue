@@ -326,9 +326,11 @@ export default {
         };
         const { data } = await this.form.get("/his/atenciones",{ params });
         this.items = data.data
-        //if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
+        if(data.data.length == 0) this.$toast('info', 'Sin resultados')
       }catch (error) {
-        this.$toast("error", error.message);
+        if (error.response && error.response.status != 422) {
+          this.$toast("error", error.message);
+        }
       } finally {
         this.loadingMeta = false;
       }

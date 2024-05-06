@@ -89,7 +89,7 @@
           <v-col cols="12">
             <table style="width: 100%;margin-bottom: 10px;" border="1" v-for="(item, index) in items" :key="index">
               <thead v-if="index == 0">
-                <tr>
+                <tr class="head">
                     <td rowspan="2" class="text-center" style="width: 1000px;">
                       DIAGNÓSTICO MOTIVO DE CONSULTA Y/O ACTIVIDAD DE SALUD
                     </td>
@@ -98,7 +98,7 @@
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
                     <td colspan="2" rowspan="2" class="text-center" style="width: 10px;"></td>
                 </tr>
-                <tr>
+                <tr class="head">
                   <td class="text-center" style="width: 20px;">P</td>
                   <td class="text-center" style="width: 20px;">D</td>
                   <td class="text-center" style="width: 20px;">R</td>
@@ -110,7 +110,11 @@
               </thead>
               <tbody>
                 <tr>
-                    <td class="text-left pl-1">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong></td>
+                    <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong>
+                      <v-chip x-small color="teal" text-color="white">
+                        {{ item.IdAtencion }}
+                      </v-chip>
+                    </td>
                     <td colspan="9" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
                       <v-btn small icon @click="updateAtencion(item.IdAtencion)">
                         <v-icon small>
@@ -303,28 +307,6 @@ export default {
       }
     },
 
-    validateForm() {
-
-      //console.log(this.form.data())
-      this.form.errors.clear();
-      if (this.form.IdMedico == null) {
-        this.form.errors.set("IdMedico", "Seleccione un médico");
-      }
-      if (this.form.IdServicio == null) {
-        this.form.errors.set("IdServicio", "Seleccione un servicio");
-      }
-      if (this.form.Turno == null) {
-        this.form.errors.set("Turno", "Seleccione un turno");
-      }
-      if (this.form.FechaInicio == null || this.form.FechaInicio == "") {
-        this.form.errors.set("FechaInicio", "Seleccione la fecha inicial");
-      }
-      if (this.form.FechaFin == null || this.form.FechaFin == "") {
-        this.form.errors.set("FechaFin", "Seleccione la fecha final");
-      }
-      return this.form.errors.any()==false;
-    },
-
     generaReporte(){
       const params = [
         `IdMedico=${this.form.IdMedico}`,
@@ -334,22 +316,6 @@ export default {
         `FechaInicio=${this.form.FechaInicio}`,
       ].join("&");
       window.open(`/his/reporte/pdf?${params}`, "_blank");
-    },
-
-    onChangeBuscarPor() {
-      if (this.form.BuscarPor == "MesAtencion") {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM");
-        }
-      } else {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM-DD");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM-DD");
-        }
-      }
     },
 
     async getMeta() {
@@ -377,7 +343,9 @@ export default {
         this.items = data.data
         if(data.data.length == 0) this.$toast('info', 'Sin Atenciones por Hisear')
       }catch (error) {
-        this.$toast("error", error.message);
+        if (error.response && error.response.status != 422) {
+          this.$toast("error", error.message);
+        }
       } finally {
         this.loadingMeta = false;
       }
@@ -406,7 +374,8 @@ export default {
 
 <style>
 table, td.nb {
-    border: none !important;
+    /*border: none !important;*/
+    border-color: #c5c5c3;
 }
 .hover-row:hover {
   background-color: #f0f0f0;
@@ -414,6 +383,13 @@ table, td.nb {
 .input-cell {
   width: 100% !important;
   outline: 0 !important;
+}
+
+.head{
+  background-color: #ededed;
+}
+.p-color{
+  background-color: #e7f4ff;
 }
 
 </style>

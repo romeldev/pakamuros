@@ -33,12 +33,12 @@ export default [
     {
         path: "/spa/externa/reportes/his",
         name: "externa.reportes.his2",
-        component: require('@moduleCE/views/reportes/his2.vue').default,
+        component: require('@moduleHis/views/reportes/his.vue').default,
     },
     { // armar his
         path: "/spa/externa/reportes/his-config",
         name: "externa.reportes.hisConfig",
-        component: require('@moduleCE/views/reportes/hisConfig.vue').default,
+        component: require('@moduleHis/views/hisConfig.vue').default,
     },
     { // atenciones hiseadas
         path: "/spa/externa/reportes/his-atenciones",

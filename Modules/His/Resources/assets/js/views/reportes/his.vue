@@ -166,6 +166,7 @@ export default {
         this.form.Turno = "M";
       } else {
         this.form.Turno = "T";
+        this.changeTurno();
       }
     },
 
