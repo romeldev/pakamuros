@@ -146,7 +146,6 @@ export default {
                     cab.Cantidad = cab.Cantidad - cantidad;
                 }
             });
-            this.handleChange([])
 
             // Realizar la solicitud para eliminar el detalle al backend
             if (idCabeceraDetalle !== undefined) {
@@ -157,7 +156,12 @@ export default {
                         console.log(response.data); // Puedes imprimir la respuesta del servidor en la consola
 
                         // Eliminar el detalle localmente en el formulario después de la respuesta exitosa del servidor
-                        this.form.splice(index, 1);
+                        this.form.forEach((frm,indice) => {
+                            if(frm.idCabeceraDetalle === index.idCabeceraDetalle){
+                                this.form.splice(indice, 1);
+                            }
+                        });
+
                         
                     })
                     .catch(error => {
@@ -166,7 +170,7 @@ export default {
                     });
             } else {
                 // Si no hay un id definido, simplemente elimina el detalle localmente en el formulario
-                this.form.splice(index, 1);
+                this.form.splice(index.cont, 1);
             }
         },
         

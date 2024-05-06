@@ -347,7 +347,7 @@ export default {
         saving: false,
         action: "create",
         apiUrl: "/farmacia/inventario",
-
+        i : 0,
         selectedItem: null,
         meta: [],
         detalleProductos: [],
@@ -533,6 +533,7 @@ export default {
 
         try {
             this.form.DetallesProductos.push({
+                cont: this.i++,
                 // IdPuntoCarga: e.value,
                 // RegistroSanitario: text,
                 // EsPreVenta: false,
@@ -845,9 +846,9 @@ export default {
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                   if (this.action === 'create') {
-                    let cabecera = this.selectedItem;
-                    console.log('cabecera--->',cabecera);
-                    if(cabecera && cabecera.length !== 0 ){
+                    let cabecera = this.form.Detalles; //producto
+                    let cabeceraDetalles = this.form.DetallesProductos; //producto
+                    if(cabecera.length !== 0 && cabeceraDetalles.length !== 0 ){
                     //  const params = { service: "getRInventario",  id_inventario };
                     // let id_inventario = this.form.idInventario;
                         let { data } = await this.form.post(this.apiUrl);
@@ -1161,36 +1162,47 @@ export default {
          removeDetail(index) {
                 let idCabecera = index.idCabecera;
              //  let idCabecera = this.form.idCabecera;
-                console.log('---->',index)
+                console.log('---->',index.Cantidad)
 
-                // Realizar la solicitud para eliminar el detalle al backend
-                  //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
-                  axios.get(`/farmacia/detalle_del/${idCabecera}`)
-                        .then(response => {
-                            // Manejar la respuesta del servidor, si es necesario
-                            let rpta = response.data;
-                            console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
-                            console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
-                         
+                if(index.Cantidad !=0){
+                    this.$toast('waning','debe borrar su detalle....');
+                    return;
+                }
 
-                            if(rpta.response == 'success')
-                            {
-                                console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+                if(idCabecera != undefined){
 
-                                this.$toast('success',rpta.message);
-                                this.form.Detalles.splice(index.idx_xyz, 1);
-                                this.form.Detalles
-                            }else{
-                                console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
-                                
-                                this.$toast('error',rpta.message);
-                            }
+                    // Realizar la solicitud para eliminar el detalle al backend
+                     //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
+                    axios.get(`/farmacia/detalle_del/${idCabecera}`)
+                            .then(response => {
+                                // Manejar la respuesta del servidor, si es necesario
+                                let rpta = response.data;
+                                console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
+                                console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
                             
-                        })
-                        .catch(error => {
-                            // Manejar errores en la solicitud
-                            console.error('Error al eliminar detalle:', error);
-                        });
+
+                                if(rpta.response == 'success')
+                                {
+                                    console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+
+                                    this.$toast('success',rpta.message);
+                                    this.form.Detalles.splice(index.idx_xyz, 1);
+                                    this.form.Detalles
+                                }else{
+                                    console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
+                                    
+                                    this.$toast('error',rpta.message);
+                                }
+                                
+                            })
+                            .catch(error => {
+                                // Manejar errores en la solicitud
+                                console.error('Error al eliminar detalle:', error);
+                            });
+                    
+                }else{
+                    this.form.Detalles.splice(index.idx_xyz, 1);
+                }
             },
 
         // removeDetail(index) {
