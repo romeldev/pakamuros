@@ -838,7 +838,7 @@ export default {
             }
 
         },
-        handleConsumo(atencion, item, type) {
+        async handleConsumo(atencion, item, type) {
             //clear
             this.form.IdOrdenPago = null;
             this.form.IdPreventa = null;
@@ -857,6 +857,7 @@ export default {
             this.form.Total = item.Total;
             this.form.Efectivo = item.Total;
             this.form.Exoneraciones = item.ImporteExonerado;
+            this.consultaFiliacionSis();
             if (type === 'OrdenSrv') {
                 this.form.IdOrdenPago = item.IdOrdenPago;
                 this.params.orden = item.IdOrdenPago;
