@@ -128,7 +128,6 @@ class Paquete extends ModelSISPRO {
     public static function generaNombre($anio, $mes, $correlativo=null)
     {
         if($correlativo==null){
-
             $paquete = Periodo::query()
             ->where('Anio', $anio)
             ->where('Mes', $mes)
@@ -161,7 +160,6 @@ class Paquete extends ModelSISPRO {
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
         $this->save();
-        // dd('Paquete', $this->toArray());
 
         $this->savePaqueteFuas($request->Fuas);
 
@@ -176,6 +174,7 @@ class Paquete extends ModelSISPRO {
     {
         // Asociar fuas al paquete y cambiar estado de fua a empaquetado
         $IdsFuas = collect($data)->pluck('IdFua')->toArray();
+
         $this->fuas()->sync($IdsFuas);
         Fua::whereIn('IdFua', $IdsFuas)->update([
             'IdEstado' => EstadoFua::EMPAQUETADO
@@ -242,6 +241,7 @@ class Paquete extends ModelSISPRO {
             'FuaSmis',
         ]);
 
+
         $tramas = [
             'Atenciones' => [],
             'Diagnosticos' => [],
@@ -255,6 +255,7 @@ class Paquete extends ModelSISPRO {
         ];
 
         foreach($fuas as $fua){
+
             $tramas['Atenciones'][] = $fua->getTrama($this->Periodo->Anio, $this->Periodo->Mes);
 
             foreach($fua->FuaDiagnosticos as $fuaDiagnostico){
