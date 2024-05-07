@@ -59,27 +59,67 @@
             <v-row class="mx-2 pb-5">
                 <!-- Motivo -->
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2" label="Motivo de consulta" v-model="form.Motivo" hide-details="auto"
+                    <v-textarea dense outlined
+                        rows="2"
+                        label="Motivo de consulta"
+                        v-model="form.Motivo"
+                        hide-details="auto"
                         :error="form.errors.has('Motivo')"
-                        :error-messages="form.errors.get('Motivo')"></v-textarea>
+                        :error-messages="form.errors.get('Motivo')"
+                    ></v-textarea>
                 </v-col>
                 <!-- TiempoEnfermedad -->
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2" label="Tiempo de efermedad" v-model="form.TiempoEnfermedad" hide-details="auto"
+                    <v-textarea dense outlined
+                        rows="2"
+                        label="Tiempo de efermedad"
+                        v-model="form.TiempoEnfermedad"
+                        hide-details="auto"
                         :error="form.errors.has('TiempoEnfermedad')"
-                        :error-messages="form.errors.get('TiempoEnfermedad')"></v-textarea>
+                        :error-messages="form.errors.get('TiempoEnfermedad')"
+                    ></v-textarea>
                 </v-col>
                 <!-- Relato -->
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2" label="Relato" v-model="form.Relato" hide-details="auto"
+                    <v-textarea dense outlined
+                        rows="2"
+                        label="Relato"
+                        v-model="form.Relato"
+                        hide-details="auto"
                         :error="form.errors.has('Relato')"
-                        :error-messages="form.errors.get('Relato')"></v-textarea>
+                        :error-messages="form.errors.get('Relato')"
+                    ></v-textarea>
                 </v-col>
                 <!-- Antecedentes -->
                 <v-col cols="12" sm="6">
-                    <v-textarea dense rows="2" label="Antecedentes" v-model="form.Antecedentes" hide-details="auto"
+                    <v-textarea dense outlined
+                        rows="2"
+                        label="Antecedentes"
+                        v-model="form.Antecedentes"
+                        hide-details="auto"
                         :error="form.errors.has('Antecedentes')"
-                        :error-messages="form.errors.get('Antecedentes')"></v-textarea>
+                        :error-messages="form.errors.get('Antecedentes')"
+                    ></v-textarea>
+                </v-col>
+                <!-- Rams -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="Rams"
+                        v-model="form.Rams"
+                        hide-details="auto"
+                        :error="form.errors.has('Rams')"
+                        :error-messages="form.errors.get('Rams')"
+                    ></v-text-field>
+                </v-col>
+                <!-- Transfusiones -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="Transfusiones"
+                        v-model="form.Transfusiones"
+                        hide-details="auto"
+                        :error="form.errors.has('Transfusiones')"
+                        :error-messages="form.errors.get('Transfusiones')"
+                    ></v-text-field>
                 </v-col>
             </v-row>
         </div>
@@ -104,9 +144,14 @@
             <v-row class="mx-2 mt-3">
                 <!-- Apreciacion -->
                 <v-col cols="12">
-                    <v-textarea dense rows="2" label="Apreciacion" v-model="form.Apreciacion"
-                        hide-details="auto" :error="form.errors.has('Apreciacion')"
-                        :error-messages="form.errors.get('Apreciacion')"></v-textarea>
+                    <v-textarea dense outlined
+                        rows="2"
+                        label="Apreciacion"
+                        v-model="form.Apreciacion"
+                        hide-details="auto"
+                        :error="form.errors.has('Apreciacion')"
+                        :error-messages="form.errors.get('Apreciacion')"
+                    ></v-textarea>
                 </v-col>
                 <error-message :message="form.errors.get('IdAtencion')" />
                 <error-message :message="form.errors.get('IdServicio')" />
@@ -115,20 +160,24 @@
 
         <v-card-actions class="mx-3" v-if="form.IdEvolucion">
             <v-btn
-                v-if="form.IdEvolucion"
+                v-if="form.IdEvolucion != evolucionCero.IdEvolucion"
                 @click="printEvolucion()"
                 title="Imprimir evolucion"
+                class="info"
             >
-                <v-icon left>mdi-printer</v-icon>
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                EVOLUCIÓN
             </v-btn>
 
             <v-btn
-                v-if="form.IdEvolucion && esEvolucionCero"
+                v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
                 @click="$refs.HistoriaEmergencia.open()"
                 title="Historia de emergencia"
+                class="emergencia"
+
             >
+                <v-icon left>mdi-file-document-outline</v-icon>
                 HISTORIA
-                <v-chip color="error" x-small class="ml-2">new</v-chip>
             </v-btn>
 
             <v-spacer></v-spacer>
@@ -147,7 +196,6 @@
             >
                 Guardar
             </v-btn>
-
         </v-card-actions>
         <HistoriaEmergencia ref="HistoriaEmergencia" :IdAtencion="form.IdAtencion" />
     </v-card>
@@ -160,9 +208,11 @@ import { mapState } from 'vuex'
 import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
     props: {
+        evolucionCero: { type: Object, default: () => {} },
         esEvolucionCero: { type: Boolean, default: false },
         esEvolucionActual: { type: Boolean, default: false },
         readMode: { type: Boolean, default: false },
+        evoluciones: { type: Array, default: () => [] },
     },
 
     components: {
@@ -207,6 +257,9 @@ export default {
 
                 IdSignoVital: null,
                 SignoVital: {},
+
+                Rams: {},
+                Transfusiones: {},
             }),
         }
     },
@@ -260,7 +313,7 @@ export default {
                 const url = `/emergencia/evoluciones/${this.form.IdEvolucion}`
                 const { data } = await this.form.submit(method, url)
                 // return;
-                this.$toast('success', 'Evolucion eliminada!')
+                this.$toast('success', 'Evolucion eliminada!', { position: "toast-top-center" })
                 this.$store.commit('emergencia/atencion/DELETE_EVOLUCION', this.form.IdEvolucion)
 
 

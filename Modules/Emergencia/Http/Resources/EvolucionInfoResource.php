@@ -68,6 +68,10 @@ class EvolucionInfoResource extends JsonResource
                 'Fr',
                 'Fecha',
             ]),
+
+
+            'Rams' => $this->Extras['Rams']?? null,
+            'Transfusiones' => $this->Extras['Transfusiones']?? null,
         ];
     }
 }

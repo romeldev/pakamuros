@@ -206,6 +206,24 @@ class EvolucionController extends Controller
         return $pdf->inline();
     }
 
+
+    public function historia2(Request $request, Evolucion $evolucion)
+    {
+        $view = view('emergencia::reports.hc.index', compact('evolucion'))->render();
+        // return $view;
+
+        if($request->format=='html') {
+            return $view;
+        }
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '40mm');
+        $pdf->setOption('margin-bottom', '20mm');
+        $pdf->setOption('header-html', view('emergencia::reports.evolucion.header')->render());
+        $pdf->setOption('footer-html', view('emergencia::reports.evolucion.footer')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
     public function savePrescripcion(Request $request, Evolucion $evolucion)
     {
         DB::beginTransaction();

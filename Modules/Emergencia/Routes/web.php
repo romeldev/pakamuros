@@ -58,6 +58,7 @@ Route::prefix('emergencia')->group(function() {
     Route::get('/atenciones/{atencion}/papeleta', 'AtencionController@papeleta');
     Route::get('/atenciones/{atencion}/epicrisis', 'AtencionController@epicrisis');
     Route::get('/atenciones/{atencion}/historia', 'AtencionController@historia');
+    Route::get('/atenciones/{atencion}/historia2', 'AtencionController@historia2');
 
     Route::get('/atenciones/{atencion}/historia-emergencia', 'AtencionController@getHistoriaEmergencia');
     Route::delete('/atenciones/{atencion}/historia-emergencia', 'AtencionController@deleteHistoriaEmergencia');

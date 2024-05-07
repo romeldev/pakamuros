@@ -45,7 +45,8 @@ class Evolucion extends ModelBase {
         'Antecedentes',
         'Secuencia',
 
-        'Prescripcion'
+        'Prescripcion',
+        'Extras',
     ];
 
     protected $casts = [
@@ -56,6 +57,7 @@ class Evolucion extends ModelBase {
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
         'IdSignoVital' => 'integer',
+        'Extras' => 'array',
     ];
 
     public function servicio()
@@ -208,6 +210,14 @@ class Evolucion extends ModelBase {
         $this->Prescripcion = $request->Prescripcion;
 
         $this->IdSignoVital = $request->IdSignoVital;
+
+
+        // Datos extras
+        $extras = $this->Extras;
+        $extras['Rams'] = $request->Rams;
+        $extras['Transfusiones'] = $request->Transfusiones;
+        $this->Extras = $extras;
+
         $this->save();
 
         if($isNew) {

@@ -344,6 +344,21 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
+    public function historia2(Request $request, Atencion $atencion)
+    {
+
+        $evolucion = $atencion->EvolucionCero;
+
+        $view = view('emergencia::reports.hc.index', compact('atencion', 'evolucion'))->render();
+        return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
     public function papeleta(Request $request, Atencion $atencion)
     {
         $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
