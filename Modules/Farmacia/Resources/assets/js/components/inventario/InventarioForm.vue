@@ -16,18 +16,22 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Inventario" hide-details="auto" dense outlined
-                                v-model="form.numeroInventario" :readonly="readonly" :loading="form.busy"
+                                v-model="form.numeroInventario" :readonly="action !='create'" :loading="form.busy"
                                 :error-messages="form.errors.get('numeroInventario')" :disabled="disabledForm">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="6">
-                            <!-- <v-text-field label="Fecha Registro" hide-details="auto" dense outlined
-                            :disabled="disable.FechaCreacion" :readonly="readonly" v-model="form.FechaCreacion"
-                            :loading="form.busy" type="date" :error-messages="form.errors.get('FechaCreacion')">
-                         </v-text-field> -->
+                        <!-- <v-col cols="6">
+                          
                             <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
                                 type="date" v-model="form.FechaCreacion" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaCreacion')">
+                            </v-text-field>
+                        </v-col> -->
+                        <v-col cols="6">
+                          
+                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined  :readonly="action !='create'"
+                                type="date" v-model="form.FechaCreacion" :loading="form.busy"
+                                :error-messages="getFechaCreacionError()">
                             </v-text-field>
                         </v-col>
                     </v-row>
@@ -503,6 +507,24 @@ export default {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
            this.form.idAlmacen = this.idFarmNIFDefault;
         },
+        getFechaCreacionError() {
+            const fechaCreacion = new Date(this.form.FechaCreacion);
+            const hoy = new Date();
+            
+            // Verifica si la fecha de creación está vacía o es inválida
+            if (!this.form.FechaCreacion || isNaN(fechaCreacion.getTime())) {
+                return ['Por favor, introduce una fecha de hoy.'];
+            }
+            
+            // Verifica si la fecha de creación no es igual a la fecha de hoy
+            if (fechaCreacion.toDateString() !== hoy.toDateString()) {
+                return ['La fecha de creación debe ser igual a la fecha de hoy.'];
+            }
+            
+            // No hay errores
+            return [];
+         },
+    
         clearCuenta() {
             this.form.IdCuenta = null;
             this.form.CuentaInfo = null;
@@ -532,6 +554,18 @@ export default {
         async addAll() {
 
         try {
+            if (!this.form.RegistroSanitario || !this.form.Lote || !this.form.Cantidad || !this.form.FechaVencimiento) {
+            throw new Error('Todos los campos obligatorios deben ser llenados.');
+        }
+        // Validar que la cantidad sea mayor que 0
+        if (this.form.Cantidad <= 0) {
+            throw new Error('La cantidad debe ser mayor que 0.');
+        }
+            // Validar que el Lote tenga al menos 6 dígitos
+            if (this.form.Lote.length < 6) {
+            throw new Error('El Lote debe tener al menos 6 dígitos.');
+        }
+
             this.form.DetallesProductos.push({
                 cont: this.i++,
                 // IdPuntoCarga: e.value,
@@ -1263,6 +1297,23 @@ export default {
                 this.$toast2('error', 'La Fecha de Vencimiento debe ser mayor a la fecha actual');
                 this.form.FechaVencimiento = ""
             }
+        },
+        validafechaActual(val){
+                    // Obtener la fecha actual
+            const fechaActual = new Date();
+            // Obtener la fecha del valor pasado como parámetro
+            const FechaCreacion = new Date(val);
+
+            // Comparar si la fecha de registro es diferente al día actual
+            if (
+                FechaCreacion.getFullYear() !== fechaActual.getFullYear() ||
+                FechaCreacion.getMonth() !== fechaActual.getMonth() ||
+                FechaCreacion.getDate() !== fechaActual.getDate()
+            ) {
+                // La fecha de registro no es el día actual
+                throw new Error('La fecha de registro debe ser el día actual.');
+            }
+        
         }
     },
 }

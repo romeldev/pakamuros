@@ -21,10 +21,10 @@
                     <input type="date" v-model="item.FechaVencimiento" :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.idTipoSalidaBienInsumo`]="{ item, index }">
-                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo" />
+                    <textarea rows="1" v-model="item.idTipoSalidaBienInsumo"  :disabled="habilita" />
                 </template>
                 <template v-slot:[`item.Cantidad`]="{ item, index }">
-                    <input type="number" v-model="item.Cantidad" />
+                    <input type="number" v-model="item.Cantidad"   :readonly="action !='edit'" />
                 </template>
                 <template v-slot:[`item.PrecioDistribucion`]="{ item, index }">
                     <input type="number" v-model="item.Precio" :disabled="habilita" />
