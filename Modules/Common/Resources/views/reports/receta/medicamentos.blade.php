@@ -39,9 +39,10 @@
     if($atencion->IdTipoServicio == 2){ // emergencia
         $servicio = $receta->Evolucion->Servicio;
     }
-
-
+    $logoHospital = logoHospital('base64');
+    
     $diagnosticos = $receta->Detalles->pluck('Diagnostico')->unique('Codigo')->values();
+    
 
 @endphp
     <div class="row">
@@ -49,8 +50,10 @@
             <div class="panel panel-default">
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-xs-4">
-                            <img src="http://sgh.hospitaljaen.gob.pe/img/logo/logo.png" alt="logo" height="50px">
+                        <div class="col-xs-4">  
+                            @if ($logoHospital)                                
+                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
+                            @endif                                
                         </div>
                         <div class="col-xs-8 text-right">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>
@@ -168,7 +171,9 @@
 
                     <div class="row">
                         <div class="col-xs-6">
-                            <img src="{{ url('/img/logo/logo.png') }}" alt="logo" height="50px">
+                            @if ($logoHospital)                                
+                                <img src="{{ $logoHospital }}" alt="Logo" height="50px">
+                            @endif                             
                         </div>
                         <div class="col-xs-6 text-right">
                             <span class="receta-codigo">N° {{ $receta->idReceta }}</span>

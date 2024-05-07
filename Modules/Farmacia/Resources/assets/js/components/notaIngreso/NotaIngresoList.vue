@@ -68,11 +68,15 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
-                        :permissions="permissions">
+                    <CDataActionsDial hiddeEdit :hiddeDelete="hiddeDelete(item)"
+                        @click="$emit('click:crud', $event, item)" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="ticket(item)">
+                                @click="formato(item)">
+                                <v-icon>mdi-invoice-text-outline </v-icon>
+                            </v-btn>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -92,7 +96,7 @@ export default {
         apiUrl: "/farmacia/nota/ingreso",
         title: "FARMACIA-NOTA-INGRESO",
         icon: "mdi-clipboard-arrow-down-outline",
-        permissions: "NIF",
+        permissions: "NI",
         form: new Form({
             almacenId: null,
             conceptoId: null,
@@ -161,9 +165,12 @@ export default {
                 this.form.busy = false;
             }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
+        },
+        hiddeDelete(item) {
+            return item.EstadoId == 0 || ([4, 19].includes(item.IdTipoConcepto));
         },
     },
 };

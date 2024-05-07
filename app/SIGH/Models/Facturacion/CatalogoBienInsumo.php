@@ -4,8 +4,11 @@ namespace App\SIGH\Models\Facturacion;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Farmacia\Saldo;
-use Modules\Facturacion\Models\TipoFinanciamiento;
+use Modules\Farmacia\Models\SaldoDetallado;
 use Modules\Farmacia\Models\TipoSalidaBienInsumo;
+use Modules\Facturacion\Models\TipoFinanciamiento;
+use App\SIGH\Models\Facturacion\PuntoCargaBienInsumo;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -135,6 +138,10 @@ class CatalogoBienInsumo extends ModelSIGH
     public function saldos()
     {
         return $this->hasMany(Saldo::class, 'idProducto', 'IdProducto');
+    }
+    public function saldosDetallados()
+    {
+        return $this->hasMany(SaldoDetallado::class, 'idProducto', 'IdProducto');
     }
 
     public function preciosActivos()

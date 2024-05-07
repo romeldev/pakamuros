@@ -51,6 +51,13 @@
                                         </v-col>
                                     </v-row>
                                 </v-card-text>
+                                <v-card-actions>
+                                    <v-spacer></v-spacer>
+                                    <v-btn small @click="addEvaluacion()" color="primary" :disabled="readonly">
+                                        <v-icon>mdi-content-save-edit-outline</v-icon>
+                                        CARGAR EVALUACIÓN AL FORMULARIO Y EDITAR
+                                    </v-btn>
+                                </v-card-actions>
                             </v-card>
                         </v-tab-item>
                     </v-tabs-items>
@@ -65,11 +72,15 @@ import Odontograma from './Odontograma.vue';
 import ResumenCondiciones from './ResumenCondiciones.vue';
 import { processDientesRaw } from '@moduleOdonto/plugins/helpers'
 export default {
+    props: {
+        readonly: { type: Boolean, default: false },
+    },
     components: { Odontograma, ResumenCondiciones },
     data: () => ({
         tab: 'tab-1',
         dialog: false,
         busy: false,
+        data: null,
         items: [],
         dientes: [],
     }),
@@ -99,6 +110,7 @@ export default {
             try {
                 this.busy = true;
                 const { data } = await axios.get(`/odonto/evaluacion/${id}`);
+                this.data = data;
                 let dientesIni = data.DientesIni;
                 dientesIni = processDientesRaw(dientesIni);
                 this.dientes = dientesIni;
@@ -114,13 +126,20 @@ export default {
         },
         back() {
             this.tab = 'tab-1';
+            this.data = null;
             this.dientes = [];
         },
         close() {
             this.tab = 'tab-1';
+            this.data = null;
             this.items = [];
             this.dientes = [];
             this.dialog = false;
+        },
+        addEvaluacion() {
+            if (!this.data) return;
+            this.$emit('handleItem', this.data);
+            this.close();
         }
     },
 }

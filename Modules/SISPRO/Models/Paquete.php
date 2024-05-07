@@ -2,19 +2,14 @@
 
 namespace Modules\SISPRO\Models;
 
-use App\Events\GenericEvent;
 use App\Models\ModelSISPRO;
+use App\Services\OpenClinic;
 use App\Services\ServicioSoasis;
 use App\SIGH\Models\Common\Empleado;
-use GuzzleHttp\Client;
-use GuzzleHttp\Psr7\Request as GuzzleRequest;
-use Modules\SISPRO\Http\Resources\ResumenResource;
 use Modules\SISPRO\Models\Maestra\EstadoPaquete;
 use Modules\SISPRO\Models\Maestra\EstadoEnvio;
 use Modules\SISPRO\Models\Maestra\PasoSemaforo;
-
-use Illuminate\Support\Facades\Http;
-use Illuminate\Support\Facades\Storage;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\SISPRO\Models\Maestra\EstadoFua;
 
 class Paquete extends ModelSISPRO {
@@ -77,6 +72,10 @@ class Paquete extends ModelSISPRO {
         'RespuestaConsulta' => 'array',
     ];
 
+    public function sisTrama()
+    {
+        return $this->hasOne(SisTrama::class, 'SIS_NOMBRE_PAQUETE', 'Nombre')->withDefault();
+    }
 
     public function getAnioMesAttribute()
     {
@@ -302,15 +301,20 @@ class Paquete extends ModelSISPRO {
         //     $textResumen,
         // ]);
 
-        $paquetePath = storage_path('app/paquetes');
+        $folderPaquetes = storage_path('app/paquetes');
+        $folderPaquetesGenerados = storage_path('app/paquetes_generados');
+        $folderPaquetesTmp = storage_path('app/paquetes_tmp');
 
-        //ver si la carpeta no existe y crearla
-        if(!file_exists($paquetePath)){
-            mkdir($paquetePath);
+        if(!file_exists($folderPaquetes)) {
+            mkdir($folderPaquetes, 0777, true);
         }
 
-        if(!file_exists($paquetePath.'/tmp')){
-            mkdir($paquetePath.'/tmp');
+        if(!file_exists($folderPaquetesGenerados)){
+            mkdir($folderPaquetesGenerados, 0777, true);
+        }
+
+        if(!file_exists($folderPaquetesTmp)){
+            mkdir($folderPaquetesTmp, 0777, true);
         }
 
         $tmpFolder = $this->createFuaTmpFolder([
@@ -323,13 +327,15 @@ class Paquete extends ModelSISPRO {
             'Servicios' => $textServicios,
             'Smis' => $textSmis,
             'Resumen' => $textResumen,
-        ], $paquetePath);
+        ], $folderPaquetesTmp);
 
         $password = param('SOASIS.PASSWORD_ZIP');
-        $output = $this->filepath;
-        $res = zipped($tmpFolder, $output, $password);
+
+        // $res = zipped($tmpFolder, $this->filepath, $password);
+        
+        $res = zipped($tmpFolder, $this->filepathGenerados, $password);
+
         $this->eliminarCarpeta($tmpFolder);
-        // dd($output, $res, $tmpFolder);
 
         $res = (array) $res;
         $succes = $res['success']?? false;
@@ -341,27 +347,27 @@ class Paquete extends ModelSISPRO {
         }
     }
 
-    public function createFuaTmpFolder($data, $paquetePath)
+    public function createFuaTmpFolder($data, $folderTmp)
     {
         // generar un nombre de carpeta unico
-        $tempFolder = $paquetePath.'/tmp/'.uniqid();
+        $tmpFolder = $folderTmp.'/'.uniqid();
 
         // crear si la carpeta no existe y crearla
-        if(!file_exists($tempFolder)){
-            mkdir($tempFolder);
+        if(!file_exists($tmpFolder)){
+            mkdir($tmpFolder);
         }
 
-        file_put_contents($tempFolder.'/'.'ATENCION.TXT', $data['Atenciones']);
-        file_put_contents($tempFolder.'/'.'ATENCIONDIA.TXT', $data['Diagnosticos']);
-        file_put_contents($tempFolder.'/'.'ATENCIONMED.TXT', $data['Medicamentos']);
-        file_put_contents($tempFolder.'/'.'ATENCIONINS.TXT', $data['Insumos']);
-        file_put_contents($tempFolder.'/'.'ATENCIONPRO.TXT', $data['Procedimientos']);
-        file_put_contents($tempFolder.'/'.'ATENCIONRN.TXT', $data['Rns']);
-        file_put_contents($tempFolder.'/'.'ATENCIONSER.TXT', $data['Servicios']);
-        file_put_contents($tempFolder.'/'.'ATENCIONSMI.TXT', $data['Smis']);
-        file_put_contents($tempFolder.'/'.'RESUMEN.TXT', $data['Resumen']);
+        file_put_contents($tmpFolder.'/'.'ATENCION.TXT', $data['Atenciones']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONDIA.TXT', $data['Diagnosticos']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONMED.TXT', $data['Medicamentos']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONINS.TXT', $data['Insumos']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONPRO.TXT', $data['Procedimientos']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONRN.TXT', $data['Rns']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONSER.TXT', $data['Servicios']);
+        file_put_contents($tmpFolder.'/'.'ATENCIONSMI.TXT', $data['Smis']);
+        file_put_contents($tmpFolder.'/'.'RESUMEN.TXT', $data['Resumen']);
 
-        return $tempFolder;
+        return $tmpFolder;
     }
 
     function eliminarCarpeta($carpeta) {
@@ -387,15 +393,26 @@ class Paquete extends ModelSISPRO {
     public function deleteZip()
     {
         if(file_exists($this->filepath)){
-            return unlink($this->filepath);
+            unlink($this->filepath);
         }
-        return false;
+
+        if(file_exists($this->filepathGenerados)){
+            unlink($this->filepathGenerados);
+        }
+
+        return true;
     }
 
     public function getFilepathAttribute()
     {
         return storage_path("app/paquetes/{$this->Nombre}");
     }
+
+    public function getFilepathGeneradosAttribute()
+    {
+        return storage_path("app/paquetes_generados/{$this->Nombre}");
+    }
+
 
     public function getContentsAttribute()
     {
@@ -406,9 +423,26 @@ class Paquete extends ModelSISPRO {
 
     public function enviar()
     {
+        $openClinic = new OpenClinic();
+        // $res = $openClinic->enviarPaquete($this->filepath);
+        $res = $openClinic->enviarPaquete($this->filepathGenerados);
+
+        if($res['success']) {
+            $this->RespuestaEnvio = $res['data'];
+            $this->IdEstado = EstadoPaquete::ENVIADO;
+            $this->FechaEnvio = now();
+            $this->save();
+
+            $this->Fuas()->update(['IdEstado' => EstadoFua::ENVIADO]);
+        }
+
+        return $res;
+    }
+
+    public function enviarOld()
+    {
         $servicioSoasis = new ServicioSoasis();
         $res = $servicioSoasis->registraPaquete($this->Nombre, $this->Contents);
-
         if($res['status']) $this->guardarRespuestaEnvio($res['data']);
         return $res;
     }

@@ -42,7 +42,7 @@ class RelMod extends ModelSIGH
         'NiEsCompra'                => 'boolean',
         'NiEsDevolucionPaciente'    => 'boolean',
         'TipoPrecioParaNiNs'        => 'integer',
-        'TipoSuministro'            => 'integer',
+        'DocumentoUltimoNumero'     => 'integer',
     ];
 
     public function concepto()

@@ -22,11 +22,7 @@ class ConsultaSis {
 		$this->clave = param('CONSULTA_SIS.CLAVE');
 		$this->dni = param('CONSULTA_SIS.DNI');
 		$this->url = param('CONSULTA_SIS.URL');
-		// $this->url = urlIp($this->url);
-
-        $this->pkCenterService = new PkCenter();
 	}
-
 
     public function consultarSis($type, $document_type=null, $document_number=null, $disa=null, $format=null, $contract=null, $correlative=null)
     {
@@ -88,58 +84,48 @@ class ConsultaSis {
 
     public function consulta($opcion, $tipoDocumento=null, $nroDocumento=null, $disa=null, $tipoFormato=null, $nroContrato=null, $correlativo=null)
     {
-        $res = $this->consultarSis($opcion, $tipoDocumento, $nroDocumento, $disa, $tipoFormato, $nroContrato, $correlativo);
-        return $res;
-
+        // return $this->consultarSis($opcion, $tipoDocumento, $nroDocumento, $disa, $tipoFormato, $nroContrato, $correlativo);
+        // return $res;
         $res = [
             'success' => false,
             'message' => null,
             'data' => null,
         ];
-
         $sessionRes = $this->getSession();
 		if($sessionRes['success']===false) return $sessionRes;
 		$session = $sessionRes['data']['session'];
 
+
         $body =
         '<?xml version="1.0" encoding="utf-8"?>
-			<soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
-				xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
-				<soap:Body>
-					<ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
-						<intOpcion>1</intOpcion>
-						<strAutorizacion>'.$session.'</strAutorizacion>
-						<strDni>'.$this->dni.'</strDni>
-						<strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
-						<strNroDocumento>'.$nroDocumento.'</strNroDocumento>
+            <soap:Envelope xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+                xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/">
+                <soap:Body>
+                    <ConsultarAfiliadoFuaE xmlns="http://sis.gob.pe/">
+                        <intOpcion>'.$opcion.'</intOpcion>
+                        <strAutorizacion>'.$session.'</strAutorizacion>
+                        <strDni>'.$this->dni.'</strDni>
+                        <strTipoDocumento>'.$tipoDocumento.'</strTipoDocumento>
+                        <strNroDocumento>'.$nroDocumento.'</strNroDocumento>
                         <strDisa>'.$disa.'</strDisa>
-						<strTipoFormato>'.$tipoFormato.'</strTipoFormato>
-						<strNroContrato>'.$nroContrato.'</strNroContrato>
-						<strCorrelativo>'.$correlativo.'></strCorrelativo>
-					</ConsultarAfiliadoFuaE>
-				</soap:Body>
+                        <strTipoFormato>'.$tipoFormato.'</strTipoFormato>
+                        <strNroContrato>'.$nroContrato.'</strNroContrato>
+                        <strCorrelativo>'.$correlativo.'></strCorrelativo>
+                    </ConsultarAfiliadoFuaE>
+                </soap:Body>
         </soap:Envelope>';
 
+        $headers = [
+            'content-type' => 'text/xml; charset=utf-8',
+            "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
+        ];
         
         try {
-            $fetchService = config('sis.bridge');
-
-            $response = Http::withHeaders([
-                'User-Agent' => getUserAgent(),
-            ])->post($fetchService, [
-                'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
-                'method' => 'POST',
-                'body' => $body,
-                'headers' => [
-                    'content-type' => 'text/xml; charset=utf-8',
-                    "SOAPAction" => "http://sis.gob.pe/ConsultarAfiliadoFuaE",
-                ]
-            ]);
-
-            $httpCode = $response->status();
+            $response = $this->fetch($this->url, $body, $headers);
+            $httpCode = $response['status'];
 
             if($httpCode===200){
-                $xml = $response->json();
+                $xml = $response['data'];
                 $xml = str_replace('soap:', '', $xml);
                 $xml = simplexml_load_string($xml);
     
@@ -196,25 +182,17 @@ class ConsultaSis {
             </soap:Body>
         </soap:Envelope>';
 
+        $headers = [
+            'content-type' => 'text/xml; charset=utf-8',
+            "SOAPAction" => "http://sis.gob.pe/GetSession",
+        ];
+
         try {
-            $fetchService = config('sis.bridge');
-
-            $response = Http::withHeaders([
-                'User-Agent' => getUserAgent(),
-            ])->post($fetchService, [
-                'url' => 'http://app.sis.gob.pe/sisWSAFI/Service.asmx',
-                'method' => 'POST',
-                'body' => $body,
-                'headers' => [
-                    'content-type' => 'text/xml; charset=utf-8',
-                    "SOAPAction" => "http://sis.gob.pe/GetSession",
-                ]
-            ]);
-
-            $httpCode = $response->status();
+            $response = $this->fetch($this->url, $body, $headers);
+            $httpCode = $response['status'];
 
 			if($httpCode==200){
-				$body = $response->json();
+				$body = $response['data'];
 				$xml = str_replace('soap:', '', $body);
             	$xml = simplexml_load_string($xml);
 
@@ -237,5 +215,33 @@ class ConsultaSis {
         }
 
         return $res;
+    }
+
+    public function fetch($url, $content, $headers)
+    {
+        if(config('app.consulta_sis_with_bridge')==false) {
+            $response = Http::withHeaders($headers)
+            ->withBody($content, 'text/xml; charset=utf-8')
+            ->post($url);
+
+            return [
+                'status' => $response->status(),
+                'data' => $response->body(),
+            ];
+        }else {
+            $response = Http::withHeaders([
+                'User-Agent' => getUserAgent(),
+            ])->post(config('sis.bridge'), [
+                'url' => $url,
+                'method' => 'POST',
+                'body' => $content,
+                'headers' => $headers
+            ]);
+
+            return [
+                'status' => $response->status(),
+                'data' => $response->json(),
+            ];
+        }
     }
 }

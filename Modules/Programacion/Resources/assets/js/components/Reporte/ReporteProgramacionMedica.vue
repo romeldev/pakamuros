@@ -23,17 +23,7 @@
         <v-card-text class="py-1 px-0">
         <v-row class="m-1">
             <v-col class="col-md-3 col-lg-3">
-                <v-autocomplete dense outlined clearable
-                    label="Médico"
-                    :items="medicos"
-                    placeholder="Médico"
-                    v-model="form.medicoId"
-                    hide-details="auto"
-                    class="input-prepend"
-                    @keyup="buscarMedico($event)"
-                    prepend-inner-icon="mdi-account-search"
-                >
-                </v-autocomplete>
+                <CBuscadorMedico  @selected="selected" />
             </v-col>
             <v-col class="col-md-3 col-lg-3">
                 <v-autocomplete dense outlined clearable
@@ -67,23 +57,40 @@
                     placeholder="Servicio Ingreso"
                     v-model="form.servicioId"
                     hide-details="auto"
+                    @change="getData()"
                     class="input-prepend"
                     >
                 </v-autocomplete>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fecha_desde" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
+                <v-text-field v-model="form.fecha_desde" 
+                    type="date" clearable
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Inicio" 
+                    hide-details dense
+                    @keyup.enter="getData()"
                     outlined></v-text-field>
             </v-col>
             <v-col class="col-md-2 col-lg-2">
-                <v-text-field v-model="form.fecha_hasta" type="date" clearable
-                    value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
+                <v-text-field v-model="form.fecha_hasta" 
+                    type="date" clearable
+                    value-format="yyyy-MM-dd" 
+                    format="dd/MM/yyyy" 
+                    label="Fecha Fin" 
+                    hide-details dense
+                    @keyup.enter="getData()"
                     outlined></v-text-field>
             </v-col>
         </v-row>
         <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
             hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact" class="mt-3">
+            <template v-slot:[`item.NOMBRE_MEDICO`]="{ item }">
+                {{ item.NOMBRE_MEDICO | capitalize }}
+            </template>
+            <template v-slot:[`item.FECHA_PROGR`]="{ item }">
+                {{ $moment(item.FECHA_PROGR).format('DD/MM/YYYY') }}
+            </template>
         </v-data-table>
         </v-card-text>
         <v-card-actions>
@@ -97,84 +104,13 @@
             </v-pagination>
         </v-card-actions>
     </v-card>
-    <!--v-row class="fill-height justify-center align-center">
-        <v-col class="col-md-6 col-mg-6 text-center">
-            <v-card outlined class="m-4 elevation-1">
-                <v-card-title>
-                    {{title}}
-                </v-card-title>
-                <v-card-text>
-                    <v-row>
-                        <v-col class="col-md-12">
-                            <v-autocomplete dense outlined clearable
-                            :items="meta.departamentos"
-                            :loading="loadingMeta"
-                            label="Departamento"
-                            placeholder="Departamento"
-                            v-model="form.departamentoId"
-                            hide-details="auto"
-                            class="input-prepend"
-                            @change="departamentoChange()"
-                            >
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col class="col-md-12">
-                            <v-autocomplete dense outlined clearable
-                            :items="especialidades"
-                            label="Especialidad"
-                            placeholder="Especialidad"
-                            v-model="form.especialidadId"
-                            hide-details="auto"
-                            class="input-prepend"
-                            @change="especialidadChange()"
-                            >
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col class="col-md-12">
-                            <v-autocomplete dense outlined clearable
-                            :items="servicios"
-                            label="Servicio"
-                            placeholder="Servicio"
-                            v-model="form.servicioId"
-                            hide-details="auto"
-                            :error="form.errors.has('departamentoId')"
-                            :error-messages="form.errors.get('departamentoId')"
-                            class="input-prepend"
-                            >
-                            </v-autocomplete>
-                        </v-col>
-                        <v-col class="col-md-6 col-lg-6">
-                            <v-text-field v-model="form.fecha_desde" type="date" clearable
-                                value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Inicio" hide-details dense
-                                outlined></v-text-field>
-                        </v-col>
-                        <v-col class="col-md-6 col-lg-6">
-                            <v-text-field v-model="form.fecha_hasta" type="date" clearable
-                                value-format="yyyy-MM-dd" format="dd/MM/yyyy" label="Fecha Fin" hide-details dense
-                                outlined></v-text-field>
-                        </v-col>
-                        <v-col class="col-md-12">
-                            <v-btn color="success" @click="exportExcel()">
-                                <v-icon left> mdi-microsoft-excel </v-icon>Exportar Excel
-                            </v-btn>
-                            <v-btn color="orange lighten-2" :href="urlPowerBi" target="_blank"> 
-                                <img src="./img/powerbi_icon.svg" alt="Power BI" style="width: 24px; height: 24px;"/> 
-                                Power BI
-                            </v-btn>
-                        </v-col>
-                        
-                        
-                    </v-row>
-                    
-                    
-                </v-card-text>
-            </v-card>
-        </v-col>
-    </v-row-->
     
   </template>
   
   <script>
+import { capitalize } from 'lodash';
+import CBuscadorMedico from '../../../../../../../resources/js/components/common/CBuscadorMedico.vue';
+
   export default {
     data: () => ({
         icon: "mdi-clipboard-account",
@@ -228,16 +164,24 @@
         this.getData();
     },
     methods: {
+
+        selected(medicoId){
+            this.form.medicoId = medicoId
+            this.getData()
+        },
+
         departamentoChange(){
             this.servicios = []
             this.form.especialidadId = null
             this.form.servicioId = null
             this.especialidades = this.meta.especialidades.filter(x => x.IdDepartamento == this.form.departamentoId)
+            this.getData()
             
         },
         especialidadChange(){
             this.form.servicioId = null
             this.servicios = this.meta.servicios.filter(x => x.IdEspecialidad == this.form.especialidadId)
+            this.getData()
         },
         exportExcel(){
 
@@ -246,22 +190,6 @@
             });
             window.open(`/programacion/prog-medica/excel?${query}`, '_blank')
         },
-        async buscarMedico(event){
-            const dato = event.target.value
-            if (dato.length >= 4) {
-                try {
-                const {data} = await axios.post('/programacion/buscar-medico',{
-                    data : event.target.value
-                });
-                this.medicos = data
-                //console.log('data::'+JSON.stringify(data));
-            } catch (error) {
-                this.$toast("error", error.message);
-            }
-            }
-            
-        },
-
         async getMeta(){
             try {
                 this.loadingMeta = true;

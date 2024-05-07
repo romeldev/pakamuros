@@ -1,0 +1,13 @@
+{
+    "name": "OpenClinic",
+    "alias": "openclinic",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\OpenClinic\\Providers\\OpenClinicServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

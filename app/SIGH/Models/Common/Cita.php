@@ -4,8 +4,10 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use App\SIGH\Models\ConsultaExterna\ProgramacionMedica;
+use App\SIGH\Models\Maestra\Especialidad;
 use Carbon\Carbon;
 use Modules\Facturacion\Models\CatalogoServicio;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 
 class Cita extends ModelSIGH {
 
@@ -78,6 +80,11 @@ class Cita extends ModelSIGH {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function atencionCe()
+    {
+        return $this->hasOne(AtencionCe::class, 'idAtencion', 'IdAtencion')->withDefault();
+    }
+
     public function cuenta(){
         return $this->hasOneThrough(
             CuentaAtencion::class,
@@ -96,6 +103,11 @@ class Cita extends ModelSIGH {
     public function servicio()
     {
         return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
+    }
+
+    public function especialidad()
+    {
+        return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');
     }
 
     public function paciente(){

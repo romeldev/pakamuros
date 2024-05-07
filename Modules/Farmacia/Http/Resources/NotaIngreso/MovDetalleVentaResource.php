@@ -17,7 +17,7 @@ class MovDetalleVentaResource extends JsonResource
         $ventaDetalle = $this->ventaDetalle;
         $devoluciones = $ventaDetalle->devoluciones->where('idProducto', $this->idProducto);
         $devoluciones = $devoluciones->map(function ($item) {
-            $detalles = $item->detalles->where('LoteTrim', $this->LoteTrim);
+            $detalles = $item->detalles->where('Lote', $this->Lote);
             $item->detalles = $detalles;
             return $item;
         });
@@ -28,7 +28,7 @@ class MovDetalleVentaResource extends JsonResource
             'Item'          => $this->Item,
             'MovNumero'     => $this->MovNumero,
             'MovTipo'       => $this->MovTipo,
-            'Lote'              => $this->LoteTrim,
+            'Lote'              => $this->Lote,
             'FechaVencimiento'  => $this->FechaVencimiento->format('Y-m-d'),
             'Cantidad'          => $this->Cantidad,
             'Precio'            => $this->Precio,

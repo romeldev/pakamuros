@@ -10,30 +10,54 @@
 
             <v-spacer></v-spacer>
 
+
+
+
             <v-btn color="info" @click="openFua()" v-if="atencion.IdFua" rounded small>
                 <v-icon left>mdi-grid</v-icon>
                 FUA
             </v-btn>
+
+            <v-menu offset-y v-if="atencion.IdFua">
+                <template v-slot:activator="{ on, attrs }">
+                    <v-btn icon small v-bind="attrs" v-on="on" :loading="synchronizingFua" title="Sincronizar FUA">
+                        <v-icon>mdi-update</v-icon>
+                    </v-btn>
+                </template>
+                <v-list dense class="py-0">
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'diagnosticos')">
+                        <v-list-item-title>
+                            Diágnosticos
+                        </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'farmacia')">
+                        <v-list-item-title>
+                            Farmacia
+                        </v-list-item-title>
+                    </v-list-item>
+                    <v-list-item @click="onSyncFua(atencion.IdFua, 'procedimientos')">
+                        <v-list-item-title>
+                            Procedimientos
+                        </v-list-item-title>
+                    </v-list-item>
+                </v-list>
+            </v-menu>
+
         </v-card-title>
         <v-card-text>
             <v-row>
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined
-                        :items="printers"
-                        label="Impresora de Oficio"
-                        v-model="form.IdPrinterOficio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdPrinterOficio')"
-                        :error-messages="form.errors.get('IdPrinterOficio')"
-                    >
-                        <template v-slot:item="{item}">
+                    <v-autocomplete dense outlined :items="printers" label="Impresora de Oficio"
+                        v-model="form.IdPrinterOficio" hide-details="auto" :error="form.errors.has('IdPrinterOficio')"
+                        :error-messages="form.errors.get('IdPrinterOficio')">
+                        <template v-slot:item="{ item }">
                             <v-list-item-content>
-                                <v-list-item-title>{{item.Nombre}}</v-list-item-title>
-                                <v-list-item-subtitle>{{item.Conexion}}</v-list-item-subtitle>
+                                <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
+                                <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
                             </v-list-item-content>
 
                             <v-list-item-action>
-                                <v-chip x-small :color="item.Online? 'success': 'error'">
+                                <v-chip x-small :color="item.Online ? 'success' : 'error'">
                                     {{ item.OnlineStatus }}
                                 </v-chip>
                             </v-list-item-action>
@@ -41,22 +65,17 @@
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-autocomplete dense outlined
-                        :items="printers"
-                        label="Impresora de Tiket"
-                        v-model="form.IdPrinterTicket"
-                        hide-details="auto"
-                        :error="form.errors.has('IdPrinterTicket')"
-                        :error-messages="form.errors.get('IdPrinterTicket')"
-                    >
-                        <template v-slot:item="{item}">
+                    <v-autocomplete dense outlined :items="printers" label="Impresora de Tiket"
+                        v-model="form.IdPrinterTicket" hide-details="auto" :error="form.errors.has('IdPrinterTicket')"
+                        :error-messages="form.errors.get('IdPrinterTicket')">
+                        <template v-slot:item="{ item }">
                             <v-list-item-content>
-                                <v-list-item-title>{{item.Nombre}}</v-list-item-title>
-                                <v-list-item-subtitle>{{item.Conexion}}</v-list-item-subtitle>
+                                <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
+                                <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
                             </v-list-item-content>
 
                             <v-list-item-action>
-                                <v-chip x-small :color="item.Online? 'success': 'error'">
+                                <v-chip x-small :color="item.Online ? 'success' : 'error'">
                                     {{ item.OnlineStatus }}
                                 </v-chip>
                             </v-list-item-action>
@@ -65,16 +84,8 @@
                 </v-col>
 
                 <v-col cols="12">
-                    <v-treeview
-                        :open="openLevel"
-                        v-model="form.Reportes"
-                        :items="reports"
-                        :selection-type="selectionType"
-                        selectable
-                        :open-all="true"
-                        open-on-click
-                        return-object
-                    >
+                    <v-treeview :open="openLevel" v-model="form.Reportes" :items="reports"
+                        :selection-type="selectionType" selectable :open-all="true" open-on-click return-object>
                         <template v-slot:prepend="{ item }">
                             <v-icon v-if="item.error" color="error" :title="item.error">
                                 mdi-alert-octagram
@@ -90,10 +101,7 @@
                         </template>
                     </v-treeview>
 
-                    <ErrorMessage
-                        v-if="form.errors.has('Reportes')"
-                        :message="form.errors.get('Reportes')"
-                    />
+                    <ErrorMessage v-if="form.errors.has('Reportes')" :message="form.errors.get('Reportes')" />
                 </v-col>
 
                 <!-- <v-col cols="12">
@@ -105,17 +113,17 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 
 export default {
     props: {
-        atencion: { type: Object, default: () => {} },
-        odontoEvaluacion: { type: Object, default: () => {} },
-        recetasFarm: { type: Array, default: () => [ ] },
-        recetasServ: { type: Array, default: () => [ ] },
-        solicitudesProcedimientos: { type: Array, default: () => [ ] },
-        ordenesTerapias: { type: Array, default: () => [ ] },
-        interconsultas: { type: Array, default: () => [ ] },
+        atencion: { type: Object, default: () => { } },
+        odontoEvaluacion: { type: Object, default: () => { } },
+        recetasFarm: { type: Array, default: () => [] },
+        recetasServ: { type: Array, default: () => [] },
+        solicitudesProcedimientos: { type: Array, default: () => [] },
+        ordenesTerapias: { type: Array, default: () => [] },
+        interconsultas: { type: Array, default: () => [] },
     },
 
     data() {
@@ -133,7 +141,9 @@ export default {
 
             printing: false,
 
-            openLevel: []
+            openLevel: [],
+
+            synchronizingFua: false,
         }
     },
 
@@ -147,8 +157,8 @@ export default {
     },
 
     mounted() {
-        this.form.IdPrinterOficio = localStorage.getItem('ce.IdPrinterOficio')? parseInt(localStorage.getItem('ce.IdPrinterOficio')): null
-        this.form.IdPrinterTicket = localStorage.getItem('ce.IdPrinterTicket')? parseInt(localStorage.getItem('ce.IdPrinterTicket')): null
+        this.form.IdPrinterOficio = localStorage.getItem('ce.IdPrinterOficio') ? parseInt(localStorage.getItem('ce.IdPrinterOficio')) : null
+        this.form.IdPrinterTicket = localStorage.getItem('ce.IdPrinterTicket') ? parseInt(localStorage.getItem('ce.IdPrinterTicket')) : null
     },
 
     computed: {
@@ -161,7 +171,7 @@ export default {
             let index = 0
 
             // Hoja de atencion
-            if(this.atencion.Egreso.TieneEgreso) {
+            if (this.atencion.Egreso.TieneEgreso) {
                 index++
                 reports.push({
                     id: index,
@@ -171,7 +181,7 @@ export default {
                     copies: 1,
                 })
             }
-            if(this.odontoEvaluacion.id) {
+            if (this.odontoEvaluacion.id) {
                 index++
                 reports.push({
                     id: index,
@@ -193,7 +203,7 @@ export default {
             // }
 
             // Recetas
-            if(this.recetasFarm.length) {
+            if (this.recetasFarm.length) {
                 index++
                 let report = {
                     id: index,
@@ -202,7 +212,7 @@ export default {
 
                 report.children = this.recetasFarm.map(x => {
                     index++
-                    return  {
+                    return {
                         id: index,
                         name: `Receta ${x.IdReceta}`,
                         url: `/common/receta-farms/${x.IdReceta}/prescripcion`,
@@ -215,7 +225,7 @@ export default {
             }
 
             // Apoyo DX
-            if(this.recetasServ.length) {
+            if (this.recetasServ.length) {
                 index++
                 let report = {
                     id: index,
@@ -224,7 +234,7 @@ export default {
 
                 report.children = this.recetasServ.map(x => {
                     index++
-                    return  {
+                    return {
                         id: index,
                         name: `Solicitud ${x.IdReceta}`,
                         url: `/common/receta-servs/${x.IdReceta}/ticket?session=${this.$user().session_id}`,
@@ -237,7 +247,7 @@ export default {
             }
 
             // Procedimientos
-            if(this.solicitudesProcedimientos.length) {
+            if (this.solicitudesProcedimientos.length) {
                 index++
                 let report = {
                     id: index,
@@ -246,7 +256,7 @@ export default {
 
                 report.children = this.solicitudesProcedimientos.map(x => {
                     index++
-                    return  {
+                    return {
                         id: index,
                         name: `Solicitud ${x.IdSolicitudProc}`,
                         url: `/common/solicitudes-procedimientos/${x.IdSolicitudProc}/ticket?session=${this.$user().session_id}`,
@@ -258,7 +268,7 @@ export default {
             }
 
             // Terapias
-            if(this.ordenesTerapias.length) {
+            if (this.ordenesTerapias.length) {
                 index++
                 let report = {
                     id: index,
@@ -267,7 +277,7 @@ export default {
 
                 report.children = this.ordenesTerapias.map(x => {
                     index++
-                    return  {
+                    return {
                         id: index,
                         name: `Orden ${x.IdOrdenTerapia}`,
                         url: `/rehabilitacion/ordenes-terapias/${x.IdOrdenTerapia}/hoja-medico`,
@@ -280,7 +290,7 @@ export default {
             }
 
             // Interconsultas
-            if(this.interconsultas.length) {
+            if (this.interconsultas.length) {
                 index++
                 let report = {
                     id: index,
@@ -289,7 +299,7 @@ export default {
 
                 report.children = this.interconsultas.map(x => {
                     index++
-                    return  {
+                    return {
                         id: index,
                         name: `Solicitud ${x.IdInterconsulta}`,
                         url: `/common/interconsultas/${x.IdInterconsulta}/ticket?session=${this.$user().session_id}`,
@@ -311,17 +321,63 @@ export default {
     },
 
     methods: {
+        ...mapActions({
+            sendToPrintMany: "printer/sendToPrintMany",
+        }),
+        async onSyncFua(IdFua, Context) {
+            try {
+                this.synchronizingFua = true
+                const params = { Context }
+                const { data } = await this.form.get(`/sis/fuas/${IdFua}/sync`, { params })
+
+
+                if (Context == 'farmacia') {
+                    if (data.success) {
+                        this.$toast('success', 'Medicamentos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar medicamentos')
+                    }
+                }
+
+                if (Context == 'procedimientos') {
+                    if (data.success) {
+                        this.$toast('success', 'Procedimientos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar procedimientos')
+                    }
+                }
+
+                if (Context == 'diagnosticos') {
+                    if (data.success) {
+                        this.$toast('success', 'Diagnósticos sincronizados correctamente')
+                    } else {
+                        this.$toast('error', 'Error al sincronizar diagnósticos')
+                    }
+                }
+
+            } catch (error) {
+                console.log(error)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+                this.synchronizingFua = false
+            }
+        },
+
         openFua() {
             window.open(`/sis/fuas/${this.atencion.IdFua}/pdf`, '_blank')
         },
 
         async onPrint() {
-            if(this.validateForm()==false) return
+            if (this.validateForm() == false) return
             try {
                 this.printing = true
                 this.printResults = []
-                const {data} = await this.form.post('/soporte/printers/print')
-                this.printResults = data.data
+                const resp = await this.sendToPrintMany(this.form.data())
+                let body = await resp.json()
+                this.printResults = body
+                // const {data} = await this.form.post('/soporte/printers/print')
+                // this.printResults = data.data
 
             } catch (error) {
                 console.error(error.message)
@@ -332,14 +388,14 @@ export default {
         },
 
         loadPrintErrors(reports) {
-            if (this.printResults.length==0) return reports;
+            if (this.printResults.length == 0) return reports;
             return reports.map(item => {
-                if(item.children && Array.isArray(item.children)) {
+                if (item.children && Array.isArray(item.children)) {
                     item.children = this.loadPrintErrors(item.children)
-                }else{
+                } else {
                     let host = window.location.origin;
-                    let res = this.printResults.find(x => x.file===`${host}${item.url}`);
-                    if(res) {
+                    let res = this.printResults.find(x => x.file === `${host}${item.url}`);
+                    if (res) {
                         item.success = res.success
                         item.error = res.error
                     }
@@ -351,39 +407,39 @@ export default {
         validateForm() {
             this.form.clear()
 
-            const hayOficios = this.form.Reportes.filter(x => x.format==='OFICIO').length>0
+            const hayOficios = this.form.Reportes.filter(x => x.format === 'OFICIO').length > 0
 
-            const hayTickets = this.form.Reportes.filter(x => x.format==='TICKET').length>0
+            const hayTickets = this.form.Reportes.filter(x => x.format === 'TICKET').length > 0
 
-            if( hayOficios==0 && hayTickets==0 ){
+            if (hayOficios == 0 && hayTickets == 0) {
                 this.form.errors.set('Reportes', 'Debe seleccionar al menos un reporte')
             }
 
-            if( hayOficios ) {
-                const printerOficio = this.printers.find(x => x.value==this.form.IdPrinterOficio)
-                if(printerOficio) {
+            if (hayOficios) {
+                const printerOficio = this.printers.find(x => x.value == this.form.IdPrinterOficio)
+                if (printerOficio) {
                     // validar si la impresora esta online
-                }else {
+                } else {
                     this.form.errors.set('IdPrinterOficio', 'Debe seleccionar la impresora de oficios')
                 }
             }
 
-            if( hayTickets ) {
-                const printerTicket = this.printers.find(x => x.value==this.form.IdPrinterTicket)
-                if(printerTicket) {
+            if (hayTickets) {
+                const printerTicket = this.printers.find(x => x.value == this.form.IdPrinterTicket)
+                if (printerTicket) {
                     // validar si la impresora esta online
-                }else {
+                } else {
                     this.form.errors.set('IdPrinterTicket', 'Debe seleccionar la impresora de tickets')
                 }
             }
 
-            return this.form.errors.any()==false
+            return this.form.errors.any() == false
 
         },
 
-        openNewTab(item){
+        openNewTab(item) {
             window.open(item.url, '_blank')
         },
     }
-  }
+}
 </script>

@@ -56,6 +56,11 @@ class Parametro extends ModelSIGH {
         $this->attributes['ValorTexto'] = $value;
     }
 
+    public function scopeGetValues($query, array $parametros)
+    {
+        return $query->whereIn('IdParametro', $parametros)->get();
+    }
+
     public function saveData($request)
     {
         if($this->IdParametro==null) {

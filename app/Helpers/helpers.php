@@ -44,6 +44,11 @@ function watermark($input, $output, $watermark, $alpha = 0.5, $possition = 'F')
 
 function zipped($input, $output, $password)
 {
+    // output es el filepath del archivo zip, deseo verificar que la carpeta exista
+    $folder = dirname($output);
+
+    if (!file_exists($folder)) mkdir($folder, 0777, true);
+
     $bin = base_path('bin/helper/helper');
 
     $comando = "{$bin} --action=zipped --input=$input --output=$output --password=$password";
@@ -121,11 +126,12 @@ if (!function_exists('snappy')) {
 if (!function_exists('getDatosEncabezadoPdf')) {
     function getDatosEncabezadoPdf()
     {
+        $parametros = Parametro::whereIn('IdParametro', [205, 206, 207, 339])->get();
         $cabecera = array();
-        $cabecera["nombre_establecimiento"] = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 205")[0]->ValorTexto;
-        $cabecera["direccion"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 206")[0]->ValorTexto;
-        $cabecera["telefono"]              = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 207")[0]->ValorTexto;
-        $cabecera["ruc"]                    = DB::connection("sqlsrv_sigh")->select("exec ParametrosSeleccionarPorId 339")[0]->ValorTexto;
+        $cabecera["nombre_establecimiento"] = $parametros->where('IdParametro', 205)->first()->ValorTexto;
+        $cabecera["direccion"]              = $parametros->where('IdParametro', 206)->first()->ValorTexto;
+        $cabecera["telefono"]              = $parametros->where('IdParametro', 207)->first()->ValorTexto;
+        $cabecera["ruc"]                    = $parametros->where('IdParametro', 339)->first()->ValorTexto;
         $cabecera["usuario"]                = optional(auth()->user())->FullName;
         return (object) $cabecera;
     }
@@ -357,7 +363,7 @@ if (!function_exists('getUserAgent')) {
     function getUserAgent()
     {
         if (auth()->check()) {
-            return auth()->id() . '|' . removeAccents( auth()->user()->FullName);
+            return auth()->id() . '|' . removeAccents(auth()->user()->FullName);
         }
         return request()->header('X-User-Agent') ?? (request()->header('x-user-agent') ?? request()->header('User-Agent'));
     }
@@ -370,9 +376,9 @@ if (!function_exists('removeAccents')) {
     }
 }
 
-function strLimit($text, $limit=null, $completeWith='')
+function strLimit($text, $limit = null, $completeWith = '')
 {
-    if($limit){
+    if ($limit) {
         return strlen($text) > $limit ? substr($text, 0, $limit) . $completeWith : $text;
     }
 }
@@ -383,7 +389,8 @@ function Year($string)
     return Carbon::parse($string)->format('Y');
 }
 
-function Len($string) {
+function Len($string)
+{
     return strlen($string);
 }
 
@@ -400,31 +407,58 @@ function param($key)
 function logoApp()
 {
     $pathLogoApp = Modules\Common\Models\Parametro::findKey('IMAGEN.APP');
-    $urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
+    $urlLogo = Storage::disk('public')->exists($pathLogoApp) ? Storage::disk('public')->url($pathLogoApp) : null;
     return $urlLogo;
 }
 
-function logoHospital($type='value')
+function logoHospital($type = 'value')
 {
     $value = Modules\Common\Models\Parametro::findKey('IMAGEN.HOSPITAL');
 
-    if($type == 'value'){
+    if ($type == 'value') {
         return $value;
     }
 
-    if(Storage::disk('public')->exists($value)==false){
+    if (Storage::disk('public')->exists($value) == false) {
         return null;
     }
 
-    if($type == 'path'){
+    if ($type == 'path') {
         return Storage::disk('public')->path($value);
     }
 
-    if($type == 'url'){
+    if ($type == 'url') {
         return Storage::disk('public')->url($value);
     }
 
-    if($type == 'base64'){
+    if ($type == 'base64') {
+        $ext = explode('.', $value)[1];
+        $content64 = base64_encode(Storage::disk('public')->get($value));
+        return "data:image/{$ext};base64,{$content64}";
+    }
+}
+
+function logoRegion($type = 'value')
+{
+    $value = Modules\Common\Models\Parametro::findKey('IMAGEN.REGION');
+
+    if ($type == 'value') {
+        return $value;
+    }
+
+    if (Storage::disk('public')->exists($value) == false) {
+        return null;
+    }
+
+    if ($type == 'path') {
+        return Storage::disk('public')->path($value);
+    }
+
+    if ($type == 'url') {
+        return Storage::disk('public')->url($value);
+    }
+
+    if ($type == 'base64') {
         $ext = explode('.', $value)[1];
         $content64 = base64_encode(Storage::disk('public')->get($value));
         return "data:image/{$ext};base64,{$content64}";
@@ -442,15 +476,15 @@ function urlIp($value)
     return str_replace($hosname, $ip, $value);
 }
 
-function fill($value, $char='0', $length=6)
+function fill($value, $char = '0', $length = 6)
 {
-    if(trim($value)==='') return $value;
+    if (trim($value) === '') return $value;
     $value = str_pad($value, $length, "0", STR_PAD_LEFT);
 
     return substr($value, 0, $length);
 }
 
-if (! function_exists('make_watermark')) {
+if (!function_exists('make_watermark')) {
     /**
      * Generate watermark image path from string
      *
@@ -494,18 +528,25 @@ if (! function_exists('make_watermark')) {
     }
 }
 
-if (! function_exists('getUserAuth')) {
+if (!function_exists('getUserAuth')) {
     function getUserAuth()
     {
-        $user = auth()->user() ?? User::whereNotNull('session_id')->firstWhere('session_id',request()->session);
+        $user = auth()->user() ?? User::whereNotNull('session_id')->firstWhere('session_id', request()->session);
         return $user;
     }
 }
 
 function truncateText($text, $length = 100)
 {
-    if(strlen($text)+3 > $length){
+    if (strlen($text) + 3 > $length) {
         return substr($text, 0, $length) . '...';
     }
     return $text;
+}
+
+if (!function_exists('capitalize')) {
+    function capitalize($text)
+    {
+        return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
+    }
 }

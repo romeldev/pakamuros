@@ -2,6 +2,7 @@
 
 namespace Modules\Farmacia\Http\Requests;
 
+use App\Models\Facturacion\Proveedor;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\FarmAlmacen;
 use Illuminate\Foundation\Http\FormRequest;
@@ -11,8 +12,6 @@ use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\NotaIngreso;
 use Modules\Farmacia\Models\RelMod;
-use Modules\Farmacia\Rules\RecetaFarmDespachoRule;
-use Modules\Farmacia\Rules\StockPuedeDispensarRule;
 
 class NotaIngresoStoreRequest extends FormRequest
 {
@@ -24,45 +23,47 @@ class NotaIngresoStoreRequest extends FormRequest
     public function rules()
     {
         return [
-            'MovNumero' => "nullable",
-            'MovTipo' => "nullable",
-            'FechaCreacion' => "nullable",
-            'Estado' => "nullable",
-            'IdAlmacenOrigen' => "required|numeric",
-            'IdAlmacenDestino' => "required|numeric",
+            'MovNumero'                 => "nullable",
+            'MovTipo'                   => "nullable",
+            'FechaCreacion'             => "nullable",
+            'Estado'                    => "nullable",
+            'IdAlmacenOrigen'           => "required|numeric",
+            'IdAlmacenDestino'          => "required|numeric",
             //
-            'IdTipoConcepto' => "required|numeric",
-            'DocumentoIdTipo' => "required|numeric",
-            'DocumentoOrigenId' => "required|numeric",
-            'IdTipoCompra' => "required|numeric",
-            'Observaciones' => "nullable",
+            'IdTipoConcepto'            => "required|numeric",
+            'DocumentoIdTipo'           => "required|numeric",
+            'DocumentoOrigenId'         => "required|numeric",
+            'IdTipoCompra'              => "nullable|numeric",
+            'Observaciones'             => "nullable",
             //
-            'DocumentoNumero' => "nullable",
-            'DocumentoOrigenNumero' => "nullable",
-            'IdTipoProceso' => "required|numeric",
-            'FechaRecepcion' => "required|date",
-            'FechaDocOrigen' => "nullable",
-            'NumeroProceso' => "nullable",
+            'DocumentoNumero'           => "nullable",
+            'DocumentoOrigenNumero'     => "nullable",
+            'IdTipoProceso'             => "nullable|numeric",
+            'FechaRecepcion'            => "required|date",
+            'FechaDocOrigen'            => "nullable",
+            'NumeroProceso'             => "nullable",
             //RUC
-            'RUC' => "nullable",
-            'Proveedor' => "nullable",
-            'Foraneo' => "nullable",
-            'IdComprobantePago' => "nullable",
-            'Serie' => "nullable",
-            'Correlativo' => "nullable",
-            'RazonSocial' => "nullable",
-            'IdCuenta' => "nullable",
-            'CuentaInfo' => "nullable",
-            'HC' => "nullable",
-            'Paciente' => "nullable",
-            'Detalles' => "nullable",
+            'IdProveedor'               => "nullable|numeric",
+            'RUC'                       => "nullable",
+            'Proveedor'                 => "nullable",
+            'Foraneo'                   => "nullable",
+            'IdComprobantePago'         => "nullable",
+            'Serie'                     => "nullable",
+            'Correlativo'               => "nullable",
+            'RazonSocial'               => "nullable",
+            'IdCuenta'                  => "nullable",
+            'CuentaInfo'                => "nullable",
+            'HC'                        => "nullable",
+            'Paciente'                  => "nullable",
+            'Detalles'                  => "nullable",
             // PRODUCTOS
-            'TipoPrecioNiN' => "nullable",
+            'TipoPrecioNiN'             => "nullable",
             'EsUnaDonacionOestrategico' => "nullable",
-            // "Detalles" => "required|array|gt:0",
-            "Detalles.*.IdProducto" => "required|numeric",
-            "Detalles.*.Cantidad" => "required|numeric|gt:0",
-            "Detalles.*.Precio" => "required|numeric|gt:0",
+            'Detalles'                  => 'required|array|min:1',
+            "Detalles.*.IdProducto"     => "required|numeric",
+            "Detalles.*.Cantidad"       => "required|numeric|gt:0",
+            "Detalles.*.Precio"         => "required|numeric|gt:0",
+            'Detalles.*.Total'          => 'required|numeric|gt:0',
         ];
     }
 
@@ -144,9 +145,13 @@ class NotaIngresoStoreRequest extends FormRequest
             if ($isConcept01 && !isset($this->NumeroProceso)) {
                 $validator->errors()->add('NumeroProceso', 'El N° de Proceso es requerido');
             }
-            if (!isset($this->RUC)) {
-                $validator->errors()->add('RUC', 'El RUC es requerido');
+            if ($isConcept01 && !isset($this->IdTipoCompra)) {
+                $validator->errors()->add('IdTipoCompra', 'El Tipo de Compra es requerido');
             }
+            if ($isConcept01 && !isset($this->IdTipoProceso)) {
+                $validator->errors()->add('IdTipoProceso', 'El Tipo de Proceso es requerido');
+            }
+            $this->validateRUC($validator);
         }
         /**ES DEVOLUCION PACIENTE*/
         $esDevolucionPac = $conceptRes['NiEsDevolucionPaciente'];
@@ -203,8 +208,9 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoNumero;
         $mov = MovIngreso::query()
-            ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
-            ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
+            // ->whereRaw("ISNUMERIC(DocumentoNUmero) = 1")
+            // ->where(DB::raw("CAST(DocumentoNumero AS BIGINT)"), $nroDocumento)
+            ->whereNroDocumento($nroDocumento)
             ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
             ->where('idTipoConcepto', $this->IdTipoConcepto)
             ->first();
@@ -217,12 +223,32 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = NotaIngreso::query()
-            ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
-            ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
+            // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
+            // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
+            ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))
             ->where('OrigenIdTipo', $this->DocumentoOrigenId)
             ->first();
         if ($mov) {
             $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+        }
+    }
+
+    public function validateRUC($validator)
+    {
+        $ruc = $this->RUC;
+        $ruc = preg_replace('/[^0-9]/', '', $ruc);
+        if (!isset($this->RUC)) {
+            $validator->errors()->add('RUC', 'El RUC es requerido');
+        }
+        if (strlen($ruc) != 11) {
+            $validator->errors()->add('RUC', 'El RUC debe tener 11 digitos');
+        }
+        $proveedor = Proveedor::where('RUC', $ruc)->first();
+        if (empty($proveedor)) {
+            $validator->errors()->add('RUC', 'El RUC no se encuentra en la tabla de proveedores');
+        }
+        if (!empty($proveedor) && $proveedor->idProveedor != $this->IdProveedor) {
+            $validator->errors()->add('Proveedor', 'El RUC no coincide con el proveedor seleccionado');
         }
     }
 }

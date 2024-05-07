@@ -1,0 +1,89 @@
+body {
+    font-family: Arial, sans-serif;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+table, th, td {
+    /* border: 1px solid black; */
+}
+
+th, td {
+    padding: 5px;
+    text-align: left;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+.custom-ul {
+    /* list-style-type: none; */
+    margin: 0px;
+    padding-left: 20px;
+}
+
+.text-center {
+    text-align: center;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    border-bottom: 2px solid black;
+}
+
+.card {
+    padding: 5px;
+    border-radius: 0px;
+}
+
+.card.orange {
+    background-color: #FFCB04;
+}
+
+.card.grey {
+    background-color: #ececec;
+}
+
+.card.grey-bold {
+    background-color: #d4d4d4;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.title {
+    font-size: 28px;
+    font-weight: bold;
+    border-bottom: 2px solid black;
+}
+
+.custom-list {
+    margin: 0; padding-left: 20px;
+}
+
+.tr-header {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+.table .grey {
+    padding-top: 12px;
+    padding-bottom: 12px;
+    text-align: left;
+    background-color:  #d4d4d4 !important;
+}
+
+.table td, .table th {
+    border: 1px solid #ddd;
+    padding: 5px;
+}
+
+.table tr:nth-child(even){background-color: #f2f2f2;}
+
+  

@@ -223,7 +223,8 @@ class User extends Authenticatable
         return $this->belongsToMany(TipoCargo::class, 'EmpleadosCargos', 'idEmpleado', 'idCargo');
     }
 
-    public function lugaresTrabajoPivot(){
+    public function lugaresTrabajoPivot()
+    {
         return $this->hasMany(EmpleadoLugarTrabajo::class, 'idEmpleado', 'IdEmpleado');
     }
 

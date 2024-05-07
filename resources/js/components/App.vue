@@ -25,6 +25,7 @@ export default {
     this.$store.commit("SET_REPORT_PERMISSIONS", this.reportes);
     this.$store.commit("SET_ENV_LARAVEL", this.env);
     this.$store.commit("system/SET_CONFIG", this.config);
+    this.$store.commit('printer/SET_PRINTER_SERVER_URL', this.config.PrinterServerUrl)
     this.$store.dispatch("DISPATCH_LOGS"); /*
     var a = performance.now();
     var result = [1, 2, 3, 4, 5, 6, 7, 8].divides();

@@ -8,8 +8,8 @@
             </tr>
         </thead>
         <tbody>
-            <template v-for="(item) in _dientes">
-                <tr v-for="(cond, mapKey) in item.condiciones" :key="`C${mapKey}`">
+            <template v-for="(item, key) in _dientes">
+                <tr v-for="(cond, mapKey) in item.condiciones" :key="`C${key}${mapKey}`">
                     <td v-if="mapKey == 0" :rowspan="item.condiciones.length">{{ item.cuadrante }}{{ item.posicion }}
                     </td>
                     <td>{{ cond.seccion_nombre }}</td>
@@ -36,11 +36,18 @@ export default {
                 //     return index === self.findIndex((t) => t.condicion_id === cond.condicion_id);
                 // });
                 // console.log(condiciones);
+                //sort by seccion_nombre
+                condiciones.sort((a, b) => {
+                    return a.seccion_nombre.localeCompare(b.seccion_nombre);
+                });
                 return {
                     cuadrante: diente.cuadrante,
                     posicion: diente.posicion,
+                    text: `${diente.cuadrante}${diente.posicion}`,
                     condiciones: condiciones,
                 };
+            }).sort((a, b) => {
+                return a.text.localeCompare(b.text);
             });
         },
     }
@@ -88,6 +95,7 @@ tr.matched>td {
 td {
     text-align: center;
 }
+
 td:last-child {
     text-align: left;
 }

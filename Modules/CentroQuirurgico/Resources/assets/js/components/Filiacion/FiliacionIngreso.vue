@@ -1,0 +1,155 @@
+<template>
+    <v-card outlined>
+        <v-simple-table dense>
+            <template v-slot:default>
+                <thead>
+                    <tr>
+                        <th class="text-center" colspan="2">
+                            {{ title }}
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <th width="100">Cuenta</th>
+                        <td>
+                            {{ atencion.IdCuenta }}
+                            <v-chip class="ml-3" x-small dark
+                                :color="atencion.EstadoCuentaColor"
+                            >{{atencion.EstadoCuenta}}</v-chip>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Financiamiento</th>
+                        <td>
+                            {{ atencion.FuenteFinanciamiento }}
+                            <span
+                                v-if="atencion.IdFuenteFinanciamiento==3"
+                                v-html="atencion.CodigoAsegurado"
+                            ></span>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Servicio</th>
+                        <td>{{ atencion.ServicioIngreso }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Fecha</th>
+                        <td>{{ atencion.FechaHoraIngreso | moment('DD/MM/YYYY HH:mm a') }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>Médico</th>
+                        <td>{{ atencion.MedicoIngreso }}</td>
+                    </tr>
+
+                    <tr>
+                        <th>DX Ingreso</th>
+                        <td>
+                            <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
+                                <li v-for="(diagnostico, key) in diagnosticosIngreso" :key="key">
+                                    <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Diagnostico}} - <i>({{ diagnostico.SubClasificacionDx }})</i>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th>DX Egreso</th>
+                        <td>
+                            <ul style="padding-left: 0px; margin-bottom: 0; list-style-type: none;">
+                                <li v-for="(diagnostico, key) in diagnosticosEgreso" :key="key">
+                                    <b>{{diagnostico.Codigo}}:</b> {{diagnostico.Diagnostico}} - <i>({{ diagnostico.SubClasificacionDx }})</i>
+                                </li>
+                            </ul>
+                        </td>
+                    </tr>
+
+                    <tr>
+                        <th>Cond.Estab</th>
+                        <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlEstab)?.text }}</td>
+                    </tr>
+                    <tr>
+                        <th>Cond.Servicio</th>
+                        <td>{{ condiciones.find(x => x.value == atencion.IdTipoCondicionAlServicio)?.text }}</td>
+                    </tr>
+
+                </tbody>
+            </template>
+        </v-simple-table>
+        <!-- <pre>{{ condiciones }}</pre> -->
+    </v-card>
+</template>
+
+<script>
+import { mapState } from 'vuex';
+
+export default {
+    props: {
+        atencion: { type: Object },
+    },
+
+    data() {
+        return {
+            title: 'I.- INGRESO',
+
+            countdown: '',
+        }
+    },
+
+    computed: {
+        ...mapState({
+            condiciones: state => state.repo.maestras.tiposCondicionPaciente,
+        }),
+
+        diagnosticosIngreso(){
+            return this.atencion.Diagnosticos.filter(x => x.IdClasificacionDx == 2);
+        },
+
+        diagnosticosEgreso(){
+            return this.atencion.Diagnosticos.filter(x => x.IdClasificacionDx == 3);
+        },
+    },
+
+    mounted() {
+        this.updateCountdown();
+        this.timer = setInterval(this.updateCountdown, 1000);
+    },
+
+    beforeDestroy() {
+        clearInterval(this.timer);
+    },
+
+    methods: {
+        updateCountdown() {
+            let fecha = this.atencion.FechaHoraIngreso
+            // fecha = '2023-02-06 15:09:00'
+            let diff = this.$moment().diff(this.$moment(fecha));
+            let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            if(days == 0){
+                if(hours == 0){
+                    if(minutes == 0){
+                        this.countdown = `${seconds} segundos`;
+                    }else {
+                        this.countdown = `${minutes} minutos`;
+                    }
+                }else {
+                    this.countdown = `${hours} horas`;
+                }
+            }else {
+                this.countdown = `${days} dias`;
+            }
+        }
+    }
+}
+</script>
+
+<style>
+
+</style>

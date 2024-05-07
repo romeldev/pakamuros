@@ -127,6 +127,14 @@ class Sistema extends ModelSIGH {
         $this->updateValue('PKCENTER.TOKEN', $request->Token);
     }
 
+    public function saveArfsis($request)
+    {
+        $this->updateValue('ARFSIS.URL', $request->Url);
+        $this->updateValue('ARFSIS.USUARIO', $request->Usuario);
+        $this->updateValue('ARFSIS.CLAVE', $request->Clave);
+        $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
+    }
+
     public function getLogosAttribute()
     {
         return (object)[
@@ -201,6 +209,16 @@ class Sistema extends ModelSIGH {
         return (object)[
             'Url' => $this->getValue('PKCENTER.URL'),
             'Token' => $this->getValue('PKCENTER.TOKEN'),
+        ];
+    }
+
+    public function getArfsisAttribute()
+    {
+        return (object)[
+            'Url' => $this->getValue('ARFSIS.URL'),
+            'Usuario' => $this->getValue('ARFSIS.USUARIO'),
+            'Clave' => $this->getValue('ARFSIS.CLAVE'),
+            'Activo' => $this->getValue('ARFSIS.ACTIVO'),
         ];
     }
 

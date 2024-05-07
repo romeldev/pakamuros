@@ -1,7 +1,7 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter :iconTag="icon" iconColor="success" :textTag="title" @click:search="getData()"
+            <CDataFilter :iconTag="icon" iconColor="error" :textTag="title" @click:search="getData()"
                 @click:clean="clearForm()" filter clearable :crud="$can(permissions, 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
@@ -27,10 +27,6 @@
                         <v-text-field label="N° Documento" v-model="form.documentoNumero" hide-details dense outlined
                             clearable @keydown.enter="getData()">
                         </v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -72,7 +68,11 @@
                         :permissions="permissions">
                         <template #body.prepend>
                             <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="ticket(item)">
+                                @click="formato(item)">
+                                <v-icon>mdi-invoice-text-outline </v-icon>
+                            </v-btn>
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                                @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
                         </template>
@@ -92,14 +92,13 @@ export default {
         apiUrl: "/farmacia/nota/salida",
         title: "FARMACIA-NOTA-SALIDA",
         icon: "mdi-clipboard-arrow-up-outline",
-        permissions: "NSF",
+        permissions: "NS",
         form: new Form({
             almacenId: null,
             conceptoId: null,
             comprobante: null,
             movNumero: null,
             documentoNumero: null,
-            idCuenta: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -151,7 +150,7 @@ export default {
         async getResources() {
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getListNotaIngreso');
+                let { data } = await this.fetchCommon('getListNotaSalida');
                 this.meta = data;
             } catch (error) {
                 this.$toast2('error', error);
@@ -159,8 +158,8 @@ export default {
                 this.form.busy = false;
             }
         },
-        ticket(item) {
-            let url = `${this.apiUrl}/${item.MovNumero}/ticket`
+        formato(item, formato = 'ticket') {
+            let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
         },
     },

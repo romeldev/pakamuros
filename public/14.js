@@ -9,35 +9,37 @@
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCE/components/Admision/AdmisionForm.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Admision/AdmisionForm.vue");
+/* harmony import */ var _moduleCQX_components_ReporteAnestesiologo_ReporteAnestesiologo_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleCQX/components/ReporteAnestesiologo/ReporteAnestesiologo.vue */ "./Modules/CentroQuirurgico/Resources/assets/js/components/ReporteAnestesiologo/ReporteAnestesiologo.vue");
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    AdmisionForm: _moduleCE_components_Admision_AdmisionForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+    ReporteAnestesiologo: _moduleCQX_components_ReporteAnestesiologo_ReporteAnestesiologo_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  data: function data() {
+    return {
+      diagnostico: null
+    };
   },
   mounted: function mounted() {
     var _this = this;
     this.$nextTick(function () {
-      // this.$refs.ConsultaReferencia.open()
+      // this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
+      // return 
 
-      _this.$refs.ConsultaColegioMedico.open();
-
-      // this.$refs.AdmisionForm.open({
-      //     action: 'create',
-      //     item: {
-      //         IdProgramacion: 39952,
-      //         HoraInicio: '11:00',
-      //         HoraFin: '11:15',
-      //     }
-      // })
-
-      // this.$refs.AdmisionForm.open({
-      //     action: 'show',
-      //     item: {
-      //         IdAtencion: '684410',
-      //     }
-      // })
+      var item = {
+        IdSolicitudSop: 11470,
+        IdReporteAc: 3
+      };
+      _this.$refs.ReporteAnestesiologo.open({
+        action: 'edit',
+        item: item
+      });
     });
+  },
+  methods: {
+    handleBuscarDiagnostico: function handleBuscarDiagnostico(data) {
+      console.log(data);
+    }
   }
 });
 
@@ -57,27 +59,35 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("v-card", {
-    staticClass: "mx-auto mt-5",
+  return _c("div", [_c("ReporteAnestesiologo", {
+    ref: "ReporteAnestesiologo"
+  }), _vm._v(" "), _c("v-text-field", {
+    staticClass: "pa-5",
     attrs: {
-      width: "400",
-      flat: ""
+      outlined: "",
+      dense: "",
+      "hide-details": "auto",
+      placeholder: "Seleccione diagnostico"
+    },
+    scopedSlots: _vm._u([{
+      key: "append-outer",
+      fn: function fn() {
+        return [_c("BuscarDiagnosticoDialog", {
+          ref: "BuscarDiagnosticoDialog",
+          on: {
+            select: _vm.handleBuscarDiagnostico
+          }
+        })];
+      },
+      proxy: true
+    }]),
+    model: {
+      value: _vm.diagnostico,
+      callback: function callback($$v) {
+        _vm.diagnostico = $$v;
+      },
+      expression: "diagnostico"
     }
-  }, [_c("v-card-text", {
-    staticClass: "text-center"
-  }, [_c("v-btn", {
-    staticClass: "info",
-    on: {
-      click: function click($event) {
-        return _vm.$refs.ConsultaReferencia.open();
-      }
-    }
-  }, [_vm._v("Consultar Referencia")])], 1), _vm._v(" "), _c("ConsultaReferencia", {
-    ref: "ConsultaReferencia"
-  }), _vm._v(" "), _c("ConsultaColegioMedico", {
-    ref: "ConsultaColegioMedico"
-  }), _vm._v(" "), _c("AdmisionForm", {
-    ref: "AdmisionForm"
   })], 1);
 };
 var staticRenderFns = [];

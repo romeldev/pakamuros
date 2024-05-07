@@ -9,14 +9,24 @@ use App\Models\Servicio;
 use App\User;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\Validator;
 use Modules\CentroQuirurgico\Http\Resources\PacienteCQXDatosResource;
 use Modules\CentroQuirurgico\Http\Resources\SOPSolicitudListResource;
 use Modules\CentroQuirurgico\Models\Complicacion;
 use Modules\CentroQuirurgico\Models\ConsecuenciaNotratamiento;
+use Modules\CentroQuirurgico\Models\DestinoPaciente;
+use Modules\CentroQuirurgico\Models\Programacion;
+use Modules\CentroQuirurgico\Models\Sala;
 use Modules\CentroQuirurgico\Models\SOPPEstado;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
+use Modules\CentroQuirurgico\Models\TipoAnestesia;
 use Modules\CentroQuirurgico\Models\TipoComplicacion;
+use Modules\CentroQuirurgico\Models\TipoDrenaje;
+use Modules\CentroQuirurgico\Models\TipoRecuentoGasa;
 use Modules\CentroQuirurgico\Models\Turno;
+use Modules\Common\Models\CatalogoEspecialidad;
+use Modules\Common\Models\Consultorio;
+use Modules\Maestro\Models\TipoServicio;
 
 class CommonController extends Controller
 {
@@ -54,9 +64,15 @@ class CommonController extends Controller
 
     private function buscarCatalogoServicios(Request $request)
     {
+        $validator = Validator::make($request->all(), [
+            'searchText' => 'required',
+            'IdTipoFinanciamiento' => 'required|integer',
+            'ptsCarga' => 'nullable|string',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
         $query = FactCatalogoServicios::select("IdProducto", "Codigo", "NoCubreSIS")
             ->withoutAccentsColumn("Nombre")
-            ->whereHas('FactCatalogoServiciosHosp', function ($q) use($request) {
+            ->whereHas('FactCatalogoServiciosHosp', function ($q) use ($request) {
                 $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
             })
             ->where('idEstado', '<>', 0);
@@ -113,17 +129,90 @@ class CommonController extends Controller
         return response()->json($records);
     }
 
-    private function getCRUDProgramacionCab(){
+    private function getCRUDProgramacionCab()
+    {
         $meta['turnos'] = Turno::IsSOP()->DisplaySelect();
 
         return response()->json($meta);
     }
 
-    private function getCRUDProgramacion(){
+    private function getCRUDProgramacion()
+    {
         $meta['turnos'] = Turno::IsNotSOP()->DisplaySelect();
         $meta['estados'] = SOPPEstado::DisplaySelect();
         $meta['tipos_edad'] = TipoEdad::DisplaySelect();
 
         return response()->json($meta);
+    }
+
+    private function getMetaReporteAnestesiologo()
+    {
+        $data['tiposAnestesia'] = TipoAnestesia::displaySelect();
+        $data['tiposRecuentoGasa'] = TipoRecuentoGasa::displaySelect();
+        $data['tiposDrenaje'] = TipoDrenaje::displaySelect();
+        $data['destinosPaciente'] = DestinoPaciente::displaySelect();
+        $data['consultoriosHosp'] = Consultorio::where('IdTipoServicio', TipoServicio::HOSPITALIZACION)->displaySelect();
+        return response(['data' => $data]);
+    }
+
+    private function getMetaProgramacionForm()
+    {
+        $data['tiposAnestesia'] = TipoAnestesia::displaySelect();
+        $data['especialidades'] = CatalogoEspecialidad::displaySelect();
+        $data['salas'] = Sala::displaySelect();
+        return response(['data' => $data]);
+    }
+
+    public function getMetaCirugiaSeguraForm()
+    {
+        $data['itemsEntrada']  = [
+            [
+                'Tipo' => 'check',
+                'Label' => 'Se ha marcado la zona a ser operada',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'No se aplica',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'Se ha completado la revisión de seguridad de la anestesia',
+            ],
+            [
+                'Tipo' => 'check',
+                'Label' => 'Oxímetro colocado en el panciente y funcionando',
+            ],
+        ];
+        $data['itemsPausa']  = [];
+        $data['itemsSalida']  = [];
+        return response(['data' => $data]);
+    }
+
+
+    public function getDisponibilidadSala($request)
+    {
+        $data = [];
+        if($request->Fecha && $request->IdSala){
+
+            $programaciones = Programacion::whereDate('FechaProg', $request->Fecha)
+                ->where('IdSala', $request->IdSala)
+                ->when($request->IdProgramacion, function($q, $value){
+                    return $q->where('IdProgramacion', '<>', $value);
+                })
+                ->get()
+                ;
+
+            $maxOrden = 10;
+            for ($i = 1; $i <= $maxOrden; $i++) {
+                $programacion = $programaciones->firstWhere('Orden', $i);
+                $data[] = [
+                    'Orden' => $i,
+                    'Disponible' => $programacion==null,
+                    'IdProgramacion' => $programacion? $programacion->IdProgramacion : null,
+                ];
+            }
+        }
+
+        return response()->json(['data' => $data]);
     }
 }

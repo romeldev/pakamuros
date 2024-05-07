@@ -36,7 +36,8 @@ class IngresoResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->Triaje->Atencion->IdCuenta,
 
-            'FechaCreacion' => $this->FechaCreacion,
+            'FechaRegistro' => $this->FechaRegistro,
+
             'ApellidosNombres' => $this->ApellidosNombres,
             'EdadDescripcion' => $this->EdadDescripcion,
             // RELACIONES

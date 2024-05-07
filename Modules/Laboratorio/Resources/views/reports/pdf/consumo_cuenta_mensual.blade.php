@@ -23,6 +23,7 @@
                     <br>
                 @endforeach
                 <span>Mes: {!! $cabecera->mes !!} </span> <br>
+                <span>Tipos Financiamiento: {!! $cabecera->tiposFinancimiento  !!} </span> <br>
             </td>
         </tr>
     </table>

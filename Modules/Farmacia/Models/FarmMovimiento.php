@@ -68,6 +68,12 @@ class FarmMovimiento extends ModelSIGH
         return DB::connection("sqlsrv_sigh")->select("exec FarmMovimientoVentasDetalleSeleccionarPorMovNumero @MovNumero = '$mov_numero', @MovTipo = 'S';");
     }
 
+    public function scopeWhereNroDocumento($query, $nroDocumento)
+    {
+        return $query->where(DB::raw("RTRIM(LTRIM(DocumentoNumero))"), trim($nroDocumento))
+            ->whereNotNull('DocumentoNumero');
+    }
+
     public function detalles()
     {
         return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
@@ -113,12 +119,24 @@ class FarmMovimiento extends ModelSIGH
         return $this->belongsTo(TipoDocumento::class, 'DocumentoIdtipo', 'idTipoDocumento');
     }
 
-    public function ordenBien(){
+    public function ordenBien()
+    {
         return $this->belongsTo(FactOrdenBien::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
     }
 
-    public function documentoView(){
+    public function documentoView()
+    {
         return $this->hasOne(MovDocumentoView::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo'])->withDefault();
+    }
+
+    public function programa()
+    {
+        return $this->belongsTo(Programa::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo']);
+    }
+
+    public function donacion()
+    {
+        return $this->hasOne(Donacion::class, ['movNumero', 'movTipo'], ['MovNumero', 'MovTipo']);
     }
 
     public function getAuditTablaAttribute()
@@ -129,26 +147,26 @@ class FarmMovimiento extends ModelSIGH
     public function saveData($request)
     {
         $action = 'A';
-        $this->idAlmacenOrigen = $request->IdAlmacenOrigen;
-        $this->idAlmacenDestino = $request->IdAlmacenDestino;
-        $this->idTipoConcepto = $request->IdTipoConcepto;
-        $this->DocumentoIdtipo = $request->DocumentoIdTipo;
-        $this->DocumentoNumero = $request->DocumentoNumero;
-        $this->Observaciones = $request->Observaciones;
-        $this->Total = $request->Total;
+        $this->idAlmacenOrigen = $request['IdAlmacenOrigen'];
+        $this->idAlmacenDestino = $request['IdAlmacenDestino'];
+        $this->idTipoConcepto = $request['IdTipoConcepto'];
+        $this->DocumentoIdtipo = $request['DocumentoIdTipo'];
+        $this->DocumentoNumero = $request['DocumentoNumero'];
+        $this->Observaciones = $request['Observaciones'];
+        $this->Total = $request['Total'];
         if (isset($this->MovNumero) && isset($this->MovTipo)) {
             //EDIT ACTIONS
             $action = 'M';
-            $this->idEstadoMovimiento = $request->IdEstadoMovimiento;
-            $this->idMotivoAnulacion = $request->IdMotivoAnulacion;
-            $this->fechaAnulacion = $request->FechaAnulacion;
-            $this->idUsuarioAnulacion = $request->IdUsuarioAnulacion;
-            if (isset($request->IdUsuarioAnulacion)) {
+            $this->idEstadoMovimiento = $request['IdEstadoMovimiento'];
+            $this->idMotivoAnulacion = $request['IdMotivoAnulacion'];
+            $this->fechaAnulacion = $request['FechaAnulacion'];
+            $this->idUsuarioAnulacion = $request['IdUsuarioAnulacion'];
+            if (isset($request['IdUsuarioAnulacion'])) {
                 $action = 'E';
             }
         } else {
-            $this->MovNumero = $request->MovNumero;
-            $this->MovTipo = $request->MovTipo;
+            $this->MovNumero = $request['MovNumero'];
+            $this->MovTipo = $request['MovTipo'];
             $this->fechaCreacion = Carbon::now()->format('Y-m-d H:i:s');
             $this->idUsuario = auth()->id();
             $this->idEstadoMovimiento = 1;

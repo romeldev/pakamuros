@@ -89,7 +89,7 @@
 </template>
 
 <script>
-import { mapState } from 'vuex'
+import { mapState, mapActions } from 'vuex'
 
 export default {
     data() {
@@ -124,6 +124,9 @@ export default {
     },
 
     methods: {
+        ...mapActions({
+            sendToPrintMany: "printer/sendToPrintMany",
+        }),
         changePrinter() {
             localStorage.setItem('cita.IdPrinterTicket', this.form.IdPrinterTicket)
         },
@@ -138,8 +141,8 @@ export default {
 
             this.form.Reportes[0].url = `${Url}?session_id=${this.$user().session_id}`
             this.form.Reportes[0].copies = copies
-            if(localStorage.getItem('common.IdPrinterTicket')) {
-                this.form.IdPrinterTicket = parseInt(localStorage.getItem('common.IdPrinterTicket'))
+            if(localStorage.getItem('cita.IdPrinterTicket')) {
+                this.form.IdPrinterTicket = parseInt(localStorage.getItem('cita.IdPrinterTicket'))
             }
         },
 
@@ -207,7 +210,14 @@ export default {
 
                 try {
                     this.printing = true
-                    const {data} = await this.form.post('/soporte/printers/print')
+                    // const {data} = await this.form.post('/soporte/printers/print')
+                    /*INIT DIRECT PRINT*/
+                    const resp = await this.sendToPrintMany(this.form.data())
+                    let temp = await resp.json()
+                    let data = { data: temp }
+                    data.state = temp.some(x => x.success == false) ? false : true
+                    data.message = temp[0].error || { message: 'Error al imprimir' }
+                    /*END DIRECT PRINT*/
 
 
                     if(data.state) {

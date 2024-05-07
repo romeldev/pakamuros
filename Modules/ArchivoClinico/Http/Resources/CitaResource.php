@@ -33,7 +33,8 @@ class CitaResource extends JsonResource
             "pacienteNombre"    => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             //"cita"              => $this->cita,
             "ultimoMovimiento"  => $this->ultimoMovimiento,
-            "facturacionCuentaAtencion" => $this->facturacionCuentaAtencion,
+            "facturacionCuentaAtencion" => $this->atencion->facturacionCuentasAtencion,
+            "ordenServicio"     => $this->atencion->ordenesServicio
         ];
     }
 }

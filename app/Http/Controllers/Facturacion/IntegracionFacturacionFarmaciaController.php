@@ -9,6 +9,7 @@ use Modules\Caja\Models\CajaComprobantePago;
 use App\Models\Facturacion\Empleado;
 use App\Models\Facturacion\Paciente;
 use App\Models\Facturacion\Proveedor;
+use Modules\Caja\Models\CajaDevoluciones;
 
 class IntegracionFacturacionFarmaciaController extends Controller
 {
@@ -173,32 +174,39 @@ class IntegracionFacturacionFarmaciaController extends Controller
         return $respuestaAPI;
     }
 
-    public function newCreditNote($idCajaComprobantePago, $idTipoNota, $motivo, $idCajero, $idGestionCaja)
+    public function newCreditNote(int $idDevolucion)
     {
         //        $idCajaComprobantePago              = 1109;
-        $objComprobante = CajaComprobantePago::find($idCajaComprobantePago);
-
-        if (empty($objComprobante)) {
-            throw new \Exception("No se ha encontrado el comprobante con el ID $idCajaComprobantePago");
+        $devolucion = CajaDevoluciones::find($idDevolucion);
+        if (empty($devolucion)) {
+            throw new \Exception("No se ha encontrado la devolución con el ID $idDevolucion");
         }
+
+        $idTipoNota = $devolucion->IdTipoNotaFact;
+        $objComprobante = $devolucion->comprobante;
+        $motivo = $devolucion->motivo;
+        $idCajero = $devolucion->idUsuario;
+        $idGestionCaja = $devolucion->IdGestionCaja;
+        $serieNota = $devolucion->Serie;
+        $nroNota = $devolucion->Correlativo;
 
         // OBTENER DATOS DE CAJA
         $cajero = Empleado::find($idCajero);
         $gestionCaja = CajaGestion::find($idGestionCaja);
         $caja = Caja::find($gestionCaja->IdCaja);
 
-        // Crear serie de nota de crédito acorde a la serie del documento oficial
-        $letraComprobante = substr($objComprobante->NroSerie, 0, 1);
-        $nroComprobante = substr($objComprobante->NroSerie, -2);
+        // // Crear serie de nota de crédito acorde a la serie del documento oficial
+        // $letraComprobante = substr($objComprobante->NroSerie, 0, 1);
+        // $nroComprobante = substr($objComprobante->NroSerie, -2);
 
-        // Crear serie nota de credito
-        $serieNota = $letraComprobante . 'C' . $nroComprobante;
+        // // Crear serie nota de credito
+        // $serieNota = $letraComprobante . 'C' . $nroComprobante;
 
 
         // DATOS GENERALES ---------------------------------------------------------------------------------------------
         $comprobanteAPI = array();
         $comprobanteAPI["serie_documento"] = $serieNota;
-        $comprobanteAPI["numero_documento"] = "#";
+        $comprobanteAPI["numero_documento"] = $nroNota;
         $comprobanteAPI["fecha_de_emision"] = date('Y-m-d');
         $comprobanteAPI["hora_de_emision"] = date('H:i:s');
         $comprobanteAPI["codigo_tipo_documento"] = "07";

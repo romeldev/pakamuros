@@ -35,23 +35,24 @@
                     </v-col>
                 </template>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
-                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
-                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
-                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
+                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
+                        :disabled="disable.IdAlmacenOrigen || isNull(form.IdTipoConcepto)"
+                        v-model="form.IdAlmacenOrigen" :items="meta['almacenesFiltrados']" :readonly="readonly"
+                        :loading="form.busy" :error-messages="form.errors.get('IdAlmacenOrigen')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
                     <v-autocomplete label="Concepto" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
                         :items="conceptos" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdTipoConcepto')" @change="changeConcepto()">
+                        :disabled="isNull(form.IdAlmacenDestino)" :error-messages="form.errors.get('IdTipoConcepto')"
+                        @change="changeConcepto()">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
-                    <v-autocomplete label="Farmacia Origen" hide-details="auto" dense outlined
-                        :disabled="disable.IdAlmacenOrigen" v-model="form.IdAlmacenOrigen"
-                        :items="meta['almacenesDestino']" :readonly="readonly" :loading="form.busy"
-                        :error-messages="form.errors.get('IdAlmacenOrigen')">
+                    <v-autocomplete label="Farmacia Destino" hide-details="auto" dense outlined
+                        :background-color="form.IdAlmacenDestino ? 'blue lighten-5' : 'error lighten-4'"
+                        v-model="form.IdAlmacenDestino" :items="almacenes" :loading="form.busy" :readonly="readonly"
+                        :error-messages="form.errors.get('IdAlmacenDestino')" @change="changeAlmacen($event)">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="4">
@@ -79,14 +80,14 @@
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Ruc Proveedor" hide-details="auto" dense outlined v-model="form.RUC"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('RUC')">
+                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy" v-mask="'###########'"
+                                @keydown.enter="fetchProveedor()" :error-messages="form.errors.get('RUC')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="9">
-                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.ProveedorI"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('ProveedorI')">
+                            <v-text-field label="Proveedor" hide-details="auto" dense outlined v-model="form.Proveedor"
+                                :disabled="disable.Proveedor" readonly :loading="form.busy"
+                                :error-messages="form.errors.get('Proveedor')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -101,9 +102,8 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Documento" hide-details="auto" dense outlined
-                                v-mask="'################'" :disabled="disable.DocumentoNumero"
-                                v-model="form.DocumentoNumero" :readonly="readonly" :loading="form.busy"
-                                :error-messages="form.errors.get('DocumentoNumero')">
+                                :disabled="disable.DocumentoNumero" v-model="form.DocumentoNumero" :readonly="readonly"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoNumero')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
@@ -144,7 +144,8 @@
                                     <v-btn class="font-custom control-label" :disabled="disable.Foraneo" small text
                                         @click="changeForaneo()" :readonly="readonly">
                                         <v-icon>
-                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' : 'mdi-checkbox-blank-outline' }}
+                                            {{ form.Foraneo ? 'mdi-checkbox-marked-outline' :
+                          'mdi-checkbox-blank-outline' }}
                                         </v-icon>
                                         Paciente Foráneo
                                     </v-btn>
@@ -219,7 +220,7 @@
                         FARMACIA
                     </v-btn>
                     <BuscarMedicamento ref="BuscarMedicamento" @click:select="handleBuscarMedicamento"
-                        :closeAfterSelect="false" :tipoPrecioNiN="form.TipoPrecioNiN" />
+                        :closeAfterSelect="false" :tipoPrecioNiNs="form.TipoPrecioNiNs" />
                 </v-col>
                 <v-col cols="12">
                     <CSlimDataTable :items="form.Detalles" :respHeaders="respHeaders"
@@ -298,12 +299,18 @@
                 </v-col>
             </v-row>
         </template>
+        <template #prepend.actions>
+            <v-card-actions class="py-0">
+                <v-spacer></v-spacer>
+                <strong>TOTAL: {{ form.Total }}</strong>
+            </v-card-actions>
+        </template>
     </CDataForm>
 </template>
 
 <script>
 import { mapActions, mapState } from "vuex";
-import BuscarMedicamento from '../BuscarMedicamento.vue'
+import BuscarMedicamento from './BuscarMedicamento.vue'
 export default {
     components: {
         BuscarMedicamento
@@ -338,6 +345,7 @@ export default {
             NumeroProceso: null,
             //RUC
             IdComprobantePago: null,
+            IdProveedor: null,
             RUC: null,
             Proveedor: null,
             Foraneo: false,
@@ -351,7 +359,7 @@ export default {
             Detalles: [],
             IdMotivoAnulacion: null,
             // PRODUCTOS
-            TipoPrecioNiN: null,
+            TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
         }),
@@ -380,7 +388,7 @@ export default {
     }),
     computed: {
         ...mapState({
-            idFarmVentaDefault: state => state.farmacia.maestras.IdFarmVenta,
+            idFarmNIFDefault: state => state.farmacia.maestras.IdFarmNIF,
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
         }),
         respHeaders() {
@@ -396,7 +404,7 @@ export default {
                 { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "10rem" },
                 { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                { text: "Precio Venta", value: "Precio", sortable: false, "width": "5rem" },
+                { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
@@ -415,7 +423,7 @@ export default {
             return this.meta['conceptos'].filter(x => x.TipoMov === 'E'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
-            ).map(x => ({ ...x, disabled: [4, 19].includes(x.value) }));
+            ).map(x => ({ ...x, disabled: this.disableDistriInvent ? [4, 19].includes(x.value) : false }));
         },
         concepto() {
             if (!this.form.IdTipoConcepto) return null;
@@ -443,6 +451,9 @@ export default {
         isCentroSalud() {
             return this.meta['config']?.[282] === 'S';
         },
+        disableDistriInvent(){
+            return this.meta['config']?.['CAN_DISTRI_INVEN'] === '0';
+        },
         disableDetails() {
             return this.disable.Detalles || this.readonly;
         },
@@ -464,7 +475,7 @@ export default {
             this.form.reset();
             this.form.clear();
             this.form.errors.clear();
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
         },
         clearCuenta() {
             this.form.IdCuenta = null;
@@ -484,9 +495,8 @@ export default {
             this.form.Detalles = [];
         },
         async openForm(action = 'create', data) {
-            this.form.IdAlmacenDestino = this.idFarmVentaDefault;
+            this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.action = action;
-            console.log(data, action);
             this.dialog = true;
             if (data) {
                 this.form.fillMatch(data);
@@ -536,7 +546,7 @@ export default {
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
                     this.$emit("event:success", data);
-                } if (this.action === 'delete') {
+                } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
                 }
@@ -551,9 +561,26 @@ export default {
             if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
-                let { data } = await this.fetchCommon('getCRUDNotaIngreso');
+                let { data } = await this.fetchCommon('CRUDNotaIngreso');
                 this.meta = data;
                 this.metaLoaded = true;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async fetchProveedor() {
+            this.form.Proveedor = null;
+            this.form.IdProveedor = null;
+            if (!this.form.RUC) return;
+            try {
+                this.form.busy = true;
+                let params = { service: 'BuscarProveedor' }
+                params.params = { ruc: this.form.RUC };
+                let { data } = await this.fetchCommon(params);
+                this.form.Proveedor = data.RazonSocial;
+                this.form.IdProveedor = data.IdProveedor;
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -595,12 +622,12 @@ export default {
         async getAlmacenesFiltrados(filter) {
             try {
                 this.form.busy = true;
-                this.meta['almacenesDestino'] = [];
+                this.meta['almacenesFiltrados'] = [];
                 this.form.IdAlmacenOrigen = null;
                 let params = { service: 'almacenesFiltrar' }
                 params.params = { filter: filter };
                 let { data } = await this.fetchCommon(params);
-                this.meta['almacenesDestino'] = data;
+                this.meta['almacenesFiltrados'] = data;
                 if (data.length === 1) {
                     this.form.IdAlmacenOrigen = data[0].value;
                 }
@@ -615,7 +642,9 @@ export default {
                 this.form.busy = true;
                 let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
                 this.form.IdTipoConcepto = data.IdTipoConcepto;
-                await this.changeConcepto();
+                this.form.IdAlmacenDestino = data.IdAlmacenDestino;
+                // await this.changeConcepto();
+                await this.getAlmacenesByConcept();
                 this.form.fillMatch(data);
             } catch (error) {
                 this.$toast2('error', error);
@@ -675,14 +704,14 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_VENTA", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NIF", value);
             }
             this.form.IdAlmacenDestino = value;
         },
         changeForaneo() {
             this.form.Foraneo = !this.form.Foraneo;
-            this.form.RUC = null;
-            this.form.Proveedor = null;
+            // this.form.RUC = null;
+            // this.form.Proveedor = null;
         },
         clearByConcepto() {
             this.form.DocumentoIdTipo = null;
@@ -695,6 +724,7 @@ export default {
             this.form.FechaDocOrigen = null;
             this.form.IdTipoProceso = null;
             this.form.NumeroProceso = null;
+            this.form.IdProveedor = null;
             this.form.RUC = null;
             this.form.Proveedor = null;
             this.form.Foraneo = false;
@@ -752,7 +782,7 @@ export default {
             }
             await this.getAlmacenesByConcept();
             /**PRODUCTOS*/
-            this.form.TipoPrecioNiN = item.TipoPrecioParaNiNs;
+            this.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
             if (item.value == 3) {
                 //Donaciones
                 this.form.EsUnaDonacionOestrategico = 4;
@@ -763,7 +793,6 @@ export default {
             } else {
                 this.form.EsUnaDonacionOestrategico = 0;
             }
-            console.log(item);
         },
 
         async getAlmacenesByConcept() {
@@ -776,9 +805,20 @@ export default {
         },
 
         changeCantidad(item) {
-            if (item.Cantidad > item.CantidadMax) {
+            if (item.hasOwnProperty('CantidadMax') && item.Cantidad > item.CantidadMax) {
                 item.Cantidad = item.CantidadMax;
             }
+            let total = item.Cantidad * item.Precio;
+            item.Total = parseFloat(total).toFixed(2);
+            this.calcTotal();
+        },
+
+        calcTotal() {
+            let total = 0;
+            this.form.Detalles.forEach(x => {
+                total += parseFloat(x.Total);
+            });
+            this.form.Total = total.toFixed(2);
         },
 
         removeDetail(index) {

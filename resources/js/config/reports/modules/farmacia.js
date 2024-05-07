@@ -26,6 +26,13 @@ export default {
             color: "",
         },
         {
+            icon: "img-gestion-stock",
+            title: "Gestion de Stocks",
+            to: { name: "farmacia.reporte.gestion_stock" },
+            clave: "id_saldos",
+            color: "",
+        },
+        {
             icon: "mdi-file-document",
             title: "Consumo por pac/diag",
             to: { name: "farmacia.reporte.consumo_diagnostico" },
@@ -73,6 +80,20 @@ export default {
             to: { name: "farmacia.reporte.saldos.detallado" },
             clave: "id_saldos",
             color: "",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Kardex",
+            to: { name: "farmacia.reporte.kardex" },
+            clave: "id_kardex",
+            color: "error",
+        },
+        {
+            icon: "mdi-file-document",
+            title: "Devoluciones Paciente",
+            to: { name: "farmacia.reporte.devoluciones.paciente" },
+            clave: "id_saldos",
+            color: "error",
         },
     ],
 };

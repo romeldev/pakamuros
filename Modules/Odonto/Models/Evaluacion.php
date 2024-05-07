@@ -27,6 +27,7 @@ class Evaluacion extends ModelBase
         "extraer",
         "cpod_ceod",
         "observaciones",
+        "IdUsuarioRegistra"
     ];
 
     protected $casts = [
@@ -109,6 +110,7 @@ class Evaluacion extends ModelBase
 
     public function storeOrUpdate($data)
     {
+        $action = isset($this->id) ? 'M' : 'A';
         $this->cuenta_id = $data['CuentaId'];
         $this->cariados = $data['Cariados'];
         $this->obturados = $data['Obturados'];
@@ -124,12 +126,16 @@ class Evaluacion extends ModelBase
         $this->indice_pc = $data['IndicePC'];
         $this->iho_s = $data['ihoS'];
         $this->observaciones = $data['Observaciones'];
+        if ($action == 'A') {
+            $this->IdUsuarioRegistra = auth()->id();
+        }
         $this->save();
         //SAVE INDICE HIGIENE ORAL
         // IndHigOralSimp::storeOrUpdate($data['IndiceHigieneOralSimple'], $this->id);
         // SAVE CONDICIONES DENTALES
         $this->condicionesDientes()->delete();
         CondicionDiente::storeCondicionesDientes($data['DientesIni'], $this->id);
+        auditSIGH($this, $action);
 
         return $this;
     }
