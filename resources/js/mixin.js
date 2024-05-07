@@ -20,7 +20,7 @@ const mixin = {
             const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
 
             // Validar que el fua sea editable (Abierto y Observado)
-            const fuaEditable = atencion.IdFua? [1, 5].includes(atencion.IdEstadoFua): false
+            const fuaEditable = atencion.IdFua? [1, 5].includes(atencion.IdEstadoFua): true
 
             // return {
             //     esDiaAtencion,

@@ -1,5 +1,6 @@
 <template>
     <div>
+        <!-- Editable {{  ateCeEditable  }} -->
         <Diagnosticos
             :readonly="!ateCeEditable"
             :IdAtencion="atencion.IdAtencion"
