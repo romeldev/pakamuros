@@ -2,11 +2,11 @@
 
 namespace Modules\His\Models;
 
-use App\Models\ModelSIGH;
+use App\Models\ModelBase;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use Modules\ConsultaExterna\Models\HisLab;
 
-class HisProcedimiento extends ModelSIGH
+class HisProcedimiento extends ModelBase
 {
     protected $table = 'HisProcedimientos';
     protected $primaryKey   = "Id";
@@ -15,6 +15,7 @@ class HisProcedimiento extends ModelSIGH
     protected $fillable = [
         "IdHis",
         "Codigo",
+        "IdSubclasificacionDx",
         "TipoDx",
         "Orden",
         "IdHisLab",
@@ -24,6 +25,7 @@ class HisProcedimiento extends ModelSIGH
 
     public $casts = [
         'IdHis'     => 'integer',
+        'IdSubclasificacionDx' => 'integer',
         'Orden'     => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',

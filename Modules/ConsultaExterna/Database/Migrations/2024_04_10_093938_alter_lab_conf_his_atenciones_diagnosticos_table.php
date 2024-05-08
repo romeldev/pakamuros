@@ -18,9 +18,6 @@ class AlterLabConfHisAtencionesDiagnosticosTable extends Migration
             $table->unsignedBigInteger('IdHisLab2')->nullable();
             $table->unsignedBigInteger('IdHisLab3')->nullable();
 
-            /*$table->foreign('IdHisLab')->references('Codigo')->on('HisLab');
-            $table->foreign('IdHisLab2')->references('Codigo')->on('HisLab');
-            $table->foreign('IdHisLab3')->references('Codigo')->on('HisLab');*/
         });
     }
 

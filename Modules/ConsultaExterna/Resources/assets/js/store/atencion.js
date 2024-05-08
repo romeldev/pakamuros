@@ -46,6 +46,9 @@ export default {
         odontoEvaluacionLoaded: false,
 
         canNavCe: true,
+
+        otrasActividades: [],
+        otrasActividadesLoaded: false,
     },
 
     getters: {
@@ -142,6 +145,11 @@ export default {
             state.odontoEvaluacionLoaded = true
         },
 
+        SET_ACTIVIDADES: (state, value) => {
+            state.otrasActividades = value
+            state.otrasActividadesLoaded = true
+        },
+
         RESET_STATE: (state) => {
             state.IdAtencion = null
             state.atencion = { paciente: {} }
@@ -181,6 +189,9 @@ export default {
             state.odontoEvaluacionLoaded = false
 
             state.canNavCe = true
+
+            state.otrasActividades = [], //His
+            state.otrasActividadesLoaded = false //His
         },
     },
 
@@ -220,6 +231,8 @@ export default {
                 commit('SET_ORDENES_TERAPIAS', data.OrdenesTerapias)
                 commit('SET_PROCEDIMIENTOS', data.Procedimientos)
                 commit('SET_ODONTO_EVALUACION', data.OdontoEvaluacion)
+
+                commit('SET_ACTIVIDADES', data.OtrasActividades) //His
             })
         },
 

@@ -38,7 +38,7 @@ export default [
     { // armar his
         path: "/spa/externa/reportes/his-config",
         name: "externa.reportes.hisConfig",
-        component: require('@moduleHis/views/hisConfig.vue').default,
+        component: require('@moduleHis/views/HisConfig.vue').default,
     },
     { // atenciones hiseadas
         path: "/spa/externa/reportes/his-atenciones",

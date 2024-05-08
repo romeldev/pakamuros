@@ -56,7 +56,11 @@ class EgresoRequest extends FormRequest
 
                 // validar que al menos tenga un diagnostico
                 if($this->atencion->AtencionDiagnosticos->count()==0) {
-                    $validator->errors()->add('Diagnosticos', 'La atencion no tiene diagnósticos');
+
+                    if($this->atencion->otrasActividades->count() == 0){
+                        $validator->errors()->add('Diagnosticos', 'La atencion no tiene diagnósticos');
+                    }
+                        
                 }
 
                 // validar que la atencion tenga algun tipo de recurso consumido (medicamentos, apoyo_dx, solicitudes_procedimientos, solicitudes)

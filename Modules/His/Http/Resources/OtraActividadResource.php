@@ -1,0 +1,35 @@
+<?php
+
+namespace Modules\His\Http\Resources;
+
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class OtraActividadResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @param  \Illuminate\Http\Request
+     * @return array
+     */
+    public function toArray($request)
+    {
+        return [
+            'Id'            => $this->Id,
+            'IdAtencion'    => $this->IdAtencion,
+            'IdProducto'    => $this->IdProducto,
+            'IdSubclasificacionDx' => $this->IdSubclasificacionDx,
+            'Actividad'      => $this->Producto->Nombre,
+
+            'IdHisLab'      => $this->IdHisLab,
+            'IdHisLab2'     => $this->IdHisLab2,
+            'IdHisLab3'     => $this->IdHisLab3,
+
+            'HisLab' => $this->HisLab,
+            'HisLab2' => $this->HisLab2,
+            'HisLab3' => $this->HisLab3,
+            'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
+
+        ];
+    }
+}

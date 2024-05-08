@@ -2,15 +2,16 @@
 
 namespace Modules\His\Models;
 
-use App\Models\ModelSIGH;
+use App\Models\ModelBase;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\ConsultaExterna\AtencionCe;
 use App\SIGH\Models\Maestra\Etnia;
 use App\SIGH\Models\Maestra\Distrito;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Sexo;
 use Modules\Common\Models\Empleado;
 
-class HisAtencion extends ModelSIGH
+class HisAtencion extends ModelBase
 {
     protected $table = 'HisAtenciones';
     protected $primaryKey   = "Id";
@@ -49,9 +50,9 @@ class HisAtencion extends ModelSIGH
         
         
         "IdUsuarioCrea",
-        "IdUsuarioModifica",
+        //"IdUsuarioModifica",
         "FechaCrea",
-        "FechaModifica",
+        //"FechaModifica",
         "Estado"
     ];
 
@@ -73,9 +74,9 @@ class HisAtencion extends ModelSIGH
         'IdTipoCondicionALEstab'    => 'integer',
         'FechaIngreso'     => 'date',
         'FechaNacimiento'   => 'date',
-        'IdUsuarioModifica' => 'integer',
+        //'IdUsuarioModifica' => 'integer',
         'FechaCrea'         => 'datetime',
-        'FechaModifica'     => 'datetime',
+        //'FechaModifica'     => 'datetime',
     ];
 
     public function getApellidosNombresAttribute()
@@ -121,6 +122,11 @@ class HisAtencion extends ModelSIGH
     public function usuarioCrea()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCrea','IdEmpleado');
+    }
+
+    public function atencionCe()
+    {
+        return $this->hasOne(AtencionCe::class, 'idAtencion','IdAtencion');// revisar relacion; 
     }
 
 
@@ -169,6 +175,7 @@ class HisAtencion extends ModelSIGH
                 HisDiagnostico::create([
                     'IdHis'     => $this->Id,
                     'Codigo'    => $detalle['Codigo'],
+                    'IdSubclasificacionDx' => $detalle['IdSubclasificacionDx'],
                     'TipoDx'    => trim($tipoDx),
                     'Orden'     => $key+1,
                     'IdHisLab'  => $detalle['IdLab1'],
@@ -181,6 +188,7 @@ class HisAtencion extends ModelSIGH
                 HisProcedimiento::create([
                     'IdHis'     => $this->Id,
                     'Codigo'    => $detalle['Codigo'],
+                    'IdSubclasificacionDx' => $detalle['IdSubclasificacionDx'],
                     'TipoDx'    => trim($tipoDx),
                     'Orden'     => $key+1,
                     'IdHisLab'  => $detalle['IdLab1'],

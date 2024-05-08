@@ -13,10 +13,11 @@ class CreateHisProcedimientosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->create('HisProcedimientos', function (Blueprint $table) {
+        Schema::create('HisProcedimientos', function (Blueprint $table) {
             $table->increments('Id');
             $table->unsignedInteger('IdHis');
             $table->string('Codigo',20);
+            $table->unsignedBigInteger('IdSubclasificacionDx');
             $table->string('TipoDx',5);
             $table->integer('Orden');
             $table->unsignedBigInteger('IdHisLab')->nullable();
@@ -34,6 +35,6 @@ class CreateHisProcedimientosTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->dropIfExists('HisProcedimientos');
+        Schema::dropIfExists('HisProcedimientos');
     }
 }

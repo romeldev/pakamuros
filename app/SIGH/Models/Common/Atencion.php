@@ -45,6 +45,8 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Farmacia\Models\FarmPreVenta;
+use Modules\His\Models\HisAtencion;
+use Modules\His\Models\OtraActividad;
 use Modules\Refcon\Models\Referencia;
 use Modules\Rehabilitacion\Models\OrdenTerapia;
 use Modules\SISPRO\Models\Fua;
@@ -308,6 +310,16 @@ class Atencion extends ModelSIGH
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function otrasActividades()
+    {
+        return $this->hasMany(OtraActividad::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function hisAtencion()
+    {
+        return $this->hasOne(HisAtencion::class,'IdAtencion', 'IdAtencion');//->withDefault();
     }
 
     public function ordenesTerapias()

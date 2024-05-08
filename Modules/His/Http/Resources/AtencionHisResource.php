@@ -44,6 +44,7 @@ class AtencionHisResource extends JsonResource
             $item = (object) [
                 'Orden' => $counter,
                 'Descripcion'   =>  $procedimiento->Producto->Nombre,
+                'IdSubclasificacionDx' => $procedimiento->IdSubclasificacionDx,
                 'TipoP'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
                 'TipoD'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
                 'TipoR'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
@@ -54,6 +55,30 @@ class AtencionHisResource extends JsonResource
                 'IdLab2'        =>  $procedimiento->IdHisLab2,
                 'IdLab3'        =>  $procedimiento->IdHisLab3,
                 'Codigo'        =>  trim($procedimiento->Producto->Codigo),
+                'TipoAct'       =>  'PRO'
+            ];
+            $detalles->push($item);
+            $counter++;
+        }
+
+        foreach ($this->OtrasActividades as $actividad) {
+
+            $subClasificacionDx = $actividad->SubClasificacionDx;
+
+            $item = (object) [
+                'Orden' => $counter,
+                'Descripcion'   =>  $actividad->Producto->Nombre,
+                'IdSubclasificacionDx' => $actividad->IdSubclasificacionDx,
+                'TipoP'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='P'? 'X': '') : '',
+                'TipoD'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='D'? 'X': '') : '',
+                'TipoR'         =>  $subClasificacionDx ? ($subClasificacionDx->Codigo =='R'? 'X': '') : '',
+                'Lab1'          =>  $actividad->HisLab->Valor ?? '',
+                'Lab2'          =>  $actividad->HisLab2->Valor ?? '',
+                'Lab3'          =>  $actividad->HisLab3->Valor ?? '',
+                'IdLab1'        =>  $actividad->IdHisLab,
+                'IdLab2'        =>  $actividad->IdHisLab2,
+                'IdLab3'        =>  $actividad->IdHisLab3,
+                'Codigo'        =>  trim($actividad->Producto->Codigo),
                 'TipoAct'       =>  'PRO'
             ];
             $detalles->push($item);

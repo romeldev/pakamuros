@@ -197,8 +197,8 @@ export default {
     };
   },
 
-  mounted() {
-    this.getMeta();
+  async mounted() {
+    await this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
   },
@@ -228,6 +228,7 @@ export default {
     autoSelectMedico() {
       const IdMedico = this.$user().medico?.IdMedico
       if(IdMedico) {
+        this.meta.medicos = this.meta.medicos.filter(medico => medico.value == IdMedico)
         this.form.IdMedico = IdMedico
       }
     },

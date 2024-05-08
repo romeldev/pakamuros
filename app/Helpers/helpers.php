@@ -6,7 +6,9 @@ use App\Exports\CommonExport;
 use App\Helpers\Needle;
 use App\Helpers\PeriodoHelper;
 use App\Models\Auditoria;
+use App\Models\Authorization\UsuarioRol;
 use App\SIGH\Models\Common\Auditoria as CommonAuditoria;
+use App\SIGH\Models\Common\Medico;
 use App\SIGH\Models\Common\Parametro;
 use App\User;
 use Illuminate\Pagination\LengthAwarePaginator;
@@ -562,4 +564,13 @@ if (!function_exists('capitalize')) {
     {
         return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
     }
+}
+
+function hasRol($IdRol){
+    return UsuarioRol::where('IdEmpleado', auth()->id())
+                ->where('IdRol',$IdRol)->first();
+}
+
+function isMedico(){
+    return Medico::where('IdEmpleado',auth()->id())->first();
 }

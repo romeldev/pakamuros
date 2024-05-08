@@ -137,13 +137,16 @@ export default {
         this.form.clear()
         const params = {IdAtencion: this.item.IdAtencion}
         const { data } = await this.form.get("/his/delete", { params })
-        this.$toast("info", "Registro eliminado");
-        this.$emit("submited", {
-          action: this.action,
-          item: this.item,
-        });
+        if(data.message){
+          this.$toast("info", "Registro eliminado");
+          this.$emit("submited", {
+            action: this.action,
+            item: this.item,
+          });
 
-        this.closeForm();
+          this.closeForm();
+        } else this.$toast("info", "La atención no le pertenece");
+        
       } catch (error) {
         if (error.response && error.response.status != 422) {
           this.$toast("error", error.message);

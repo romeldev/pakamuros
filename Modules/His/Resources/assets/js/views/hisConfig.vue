@@ -1,5 +1,5 @@
 <template>
-    <v-card elevation="0" class="m-2">
+    <v-card :loading="loading" elevation="0" class="m-2">
       <v-card-title class="pb-1">
         <v-row>
             <v-col cols="12" class="d-flex">
@@ -96,7 +96,7 @@
                     <td colspan="3" class="text-center" style="width: 60px;"> TIPO DE DX </td>
                     <td colspan="3" class="text-center" style="width: 90px;">LAB</td>
                     <td rowspan="2" class="text-center" style="width: 60px;">CODIGO CIE/CPT</td>
-                    <td colspan="2" rowspan="2" class="text-center" style="width: 10px;"></td>
+                    <td colspan="2" rowspan="2" class="text-center" style="width: 60px;"></td>
                 </tr>
                 <tr class="head">
                   <td class="text-center" style="width: 20px;">P</td>
@@ -110,12 +110,14 @@
               </thead>
               <tbody>
                 <tr>
-                    <td class="text-left pl-1 p-color">NOMBRE Y APELLIDOS: <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong>
+                    <td class="text-left pl-1 p-color">APELLIDOS Y NOMBRE : 
+                      <strong>{{ item.Paciente.ApellidoPaterno+' '+item.Paciente.ApellidoMaterno+' '+item.Paciente.PrimerNombre }}</strong> | 
                       <v-chip x-small color="teal" text-color="white">
                         {{ item.IdAtencion }}
-                      </v-chip>
+                      </v-chip>  
+                      {{ $moment(item.FechaIngreso).format('DD/MM/YYYY') }}
                     </td>
-                    <td colspan="9" class="text-left">(*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento, "YYYY-MM-DD").format('DD/MM/YYYY') }} 
+                    <td colspan="9" class="text-left"> (*)FECHA DE NACIMIENTO: {{ $moment(item.Paciente.FechaNacimiento/*, "YYYY-MM-DD"*/).format('DD/MM/YYYY') }} 
                       <v-btn small icon @click="updateAtencion(item.IdAtencion)">
                         <v-icon small>
                           mdi-sync
@@ -141,14 +143,14 @@
                   <td class="text-center" style="width: 30px;">{{ det.Lab2 }}</td>
                   <td class="text-center" style="width: 30px;">{{ det.Lab3 }}</td>
                   <td class="text-center" style="width: 60px;">{{ det.Codigo }}</td>
-                  <td class="text-center" style="width: 5px;">
+                  <td class="text-center" style="width: 30px;">
                       <v-btn v-if="indexDet != 0" small icon @click="handleAccion('SUBIR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-chevron-up-circle
                         </v-icon>
                       </v-btn>
                   </td>
-                  <td class="text-center" style="width: 5px;">
+                  <td class="text-center" style="width: 30px;">
                     <v-btn small icon @click="handleAccion('ELIMINAR', item.IdAtencion, det)">
                         <v-icon small>
                           mdi mdi-delete
@@ -158,13 +160,21 @@
                 </tr>
               </tbody> 
             </table>
-            <v-btn v-if="items.length>0" color="primary" small rounded @click="registrar()">
+            <v-btn v-if="items.length>0" color="primary" small rounded @click="confirmar()">
                 Registrar
             </v-btn>
           </v-col>
         </v-row>
+        
       </v-card-text>
+      <v-overlay :value="isSending" relative>
+        <div>
+            <v-progress-circular indeterminate size="40" color="primary"></v-progress-circular>
+            <p>Registrando datos...</p>
+        </div>
+      </v-overlay>
     </v-card>
+    
 </template>
 
 <script>
@@ -203,12 +213,17 @@ export default {
       },
       loadingMeta: false,
       loadedMeta: false,
+
+      loading: false,
+
+      isSending: false
+
     };
   },
 
 
-  mounted() {
-    this.getMeta();
+  async mounted() {
+    await this.getMeta();
     this.autoSelectMedico();
     this.autoSelectTurno();
   },
@@ -219,7 +234,7 @@ export default {
       await this.getDataAtencion(idAtencion);
     },
 
-    onFieldChange(event,idAtencion, detalle){
+    /*onFieldChange(event,idAtencion, detalle){
       clearTimeout(this.timeoutId);
       this.timeoutId = setTimeout(() => {
         this.updateDescripcion(event.target.value, idAtencion, detalle)
@@ -236,7 +251,7 @@ export default {
         atencion.Detalles[index].Descripcion = newDescripcion
       }
 
-    },
+    },*/
 
     handleAccion(accion, idAtencion, detalle){
 
@@ -263,18 +278,37 @@ export default {
 
     },
 
+    confirmar(){
+
+      const message = `¿Desea continuar?`
+      this.$store.dispatch("SHOW_CONFIRM", {
+          title: "",
+          message: message,
+          callback: async () => {
+              await this.registrar();
+          },
+      });
+
+    },
+
     async registrar(){
-      try{this.items
+      try{
+
+        this.isSending = true
         const payload  = {
          'data': this.items
         };
         const { data } = await this.form.post("/his/registrar",payload)
-        this.items = []
-        this.generaReporte();
+        if (data.message) {
+          this.items = []
+          this.isSending = false
+          this.generaReporte();
+        } else this.$toast("info", 'Las atenciones no le pertenecen')
+        
       }catch (error) {
         this.$toast("error", error.message)
       } finally {
-        this.loadingMeta = false
+        this.isSending = false
       }
 
     },
@@ -282,6 +316,7 @@ export default {
     autoSelectMedico() {
       const IdMedico = this.$user().medico?.IdMedico
       if(IdMedico) {
+        this.meta.medicos = this.meta.medicos.filter(medico => medico.value == IdMedico)
         this.form.IdMedico = IdMedico
       }
     },
@@ -336,6 +371,7 @@ export default {
 
     async getData(){
       try{
+        this.loading = true;
         const params = {
           ...this.form.data()
         };
@@ -347,7 +383,7 @@ export default {
           this.$toast("error", error.message);
         }
       } finally {
-        this.loadingMeta = false;
+        this.loading = false;
       }
     },
 
@@ -365,7 +401,7 @@ export default {
       }catch (error) {
         this.$toast("error", error.message);
       } finally {
-        this.loadingMeta = false;
+        //this.loadingMeta = false;
       }
     }
   },

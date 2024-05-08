@@ -56,7 +56,7 @@
         $detalles = collect([]);
 
         $counter = 1;
-        $orden = 1;
+        //$orden = 1;
         foreach ($his->Diagnosticos as $key => $dx) {
             $item = (object) [
                 'Orden' => $dx->Orden,

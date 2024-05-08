@@ -15,6 +15,8 @@ use Modules\His\Models\HisAtencion;
 use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Medico;
+use App\SIGH\Models\Facturacion\CatalogoServicio;
+use Modules\His\Http\Resources\ActividadResource;
 use Modules\His\Http\Resources\DetalleHisResource;
 use Modules\His\Http\Resources\HisResource;
 
@@ -51,28 +53,42 @@ class HisController extends Controller
 
     public function registrar(Request $request){
         $data = $request->all();
-        //dd($data);
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try{
+
+            if (!$this->validaAcceso($request[0]['IdMedicoIngreso'])) {
+                return ['message' => false];
+            }
             foreach ($data as $data) {
                 (new HisAtencion())->saveHis($data);
             }
-            DB::connection('sigh')->commit();
+            DB::commit();
             return ['message' => True];
         }catch(\Exception $e){
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
         
 
     }
 
+    public function validaAcceso($IdMedico){
+        $rol = hasRol(1);
+        if(!$rol){ // si no es Administrador
+            $medico = isMedico();
+            if( !$medico || $medico->IdMedico != $IdMedico){
+                return false;
+            } else return true;
+        } else return true;
+    }
+
     public function reportePdf(){
 
     }
 
-    public function hisConfig(Request $request)
+    public function hisearAtencion(Request $request)
     {  
+       
         $request->validate([
             'IdMedico' => 'required',
             'IdServicio' => 'required'
@@ -86,11 +102,18 @@ class HisController extends Controller
         $fechaInicio = Carbon::create($request->FechaInicio);
         $fechaFin = Carbon::create($request->FechaFin);
 
-        $atenciones = Atencion::where('Atenciones.IdServicioIngreso', $IdServicio)
-            ->whereNotIn('Atenciones.IdAtencion', function ($query) {
+        $atenciones = Atencion::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
+            /*->whereNotExists(function ($query) {
+                $query->select(DB::connection('sqlsrv')->raw(1))
+                        ->from('[dbo].[HisAtenciones]')
+                        ->whereColumn('[dbo].[HisAtenciones].IdAtencion', 'Atenciones.IdAtencion');
+            })*/
+            /*->whereNotIn('Atenciones.IdAtencion', function ($query) {
                 $query->select('IdAtencion')
-                    ->from('HisAtenciones');
-            })
+                ->from('HisAtenciones')
+                ->connection('sqlsrv');
+            })*/
+            //->doesntHave('HisAtencion')
             ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->whereNotNull('Atenciones.FechaEgreso')
             ->where('Atenciones.IdMedicoIngreso', $IdMedico)
@@ -107,8 +130,18 @@ class HisController extends Controller
                 'Procedimientos',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
-                'Procedimientos.HisLab3'
-            ])->get();
+                'Procedimientos.HisLab3',
+
+                'OtrasActividades.Producto',
+                'OtrasActividades.HisLab',
+                'OtrasActividades.HisLab2',
+                'OtrasActividades.HisLab3',
+            ])
+            ->orderBy('Atenciones.FechaIngreso')->get();
+
+            $atenciones = $atenciones->filter(function ($atencion) {
+                return $atencion->HisAtencion === null; // Filtra registros donde HisAtencion es null
+            });
 
         return AtencionHisResource::collection($atenciones);
     }
@@ -125,10 +158,15 @@ class HisController extends Controller
                 'AtencionDiagnosticos.HisLab3',
                 'AtencionDiagnosticos.SubClasificacionDx',
 
-                'Procedimientos',
+                'Procedimientos.Producto',
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3',
+
+                'OtrasActividades.Producto',
+                'OtrasActividades.HisLab',
+                'OtrasActividades.HisLab2',
+                'OtrasActividades.HisLab3',
             ])->first();
 
         return new AtencionHisResource($atencion);
@@ -155,18 +193,23 @@ class HisController extends Controller
 
     public function delete(Request $request){
 
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try{
 
             $his = HisAtencion::where('IdAtencion',$request->IdAtencion)->first();
+
+            if (!$this->validaAcceso($his->IdMedico)) {
+                return ['message' => false];
+            }
+
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $his->IdAtencion, $his->getTable(), deviceName(), new DetalleHisResource($his));
             $his->delete();
-            DB::connection('sigh')->commit();
+            DB::commit();
             return ['message' => True];
 
         }catch(\Exception $e){
 
-            DB::connection('sigh')->rollBack();
+            DB::rollBack();
             return response()->json($e->getMessage(), 500);
 
         }
@@ -177,7 +220,6 @@ class HisController extends Controller
 
         $incuyeTriaje   = $request->Triaje == 'true' ? true : false;
         
-
         $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
@@ -190,7 +232,7 @@ class HisController extends Controller
         $servicio = Servicio::find($IdServicio);
 
         $medico = Medico::find($IdMedico);
-        //dd($fechaFin->format('Y-m-d H:i'));
+
         $query = HisAtencion::where('IdServicio', $IdServicio)
             ->where('IdMedico', $IdMedico)
             ->whereRaw("CONCAT(CONVERT(VARCHAR, FechaIngreso, 23), ' ', HoraIngreso) BETWEEN ? And ?", [$fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i')])
@@ -205,11 +247,10 @@ class HisController extends Controller
                 'Procedimientos.HisLab',
                 'Procedimientos.HisLab2',
                 'Procedimientos.HisLab3'
-            ]);
+            ])
+            ->orderBy('FechaIngreso');
 
         $hisAtenciones = $query->get();
-        //dd($his);
-        //$view = view('consultaexterna::reports.his.index', compact('atenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin', 'incluyeCpt','incuyeOm','incuyeTriaje'));
         $view = view('his::reports.his.index', compact('hisAtenciones', 'params', 'servicio', 'medico', 'turno', 'fechaInicio', 'fechaFin','incuyeTriaje'));
          
 
@@ -217,5 +258,17 @@ class HisController extends Controller
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
         return $view;
+    }
+
+    public function actividades(Request $request){
+        $data = CatalogoServicio::where('EsCPT', 1)
+                                    ->where(function ($q) use ($request) {
+                                        $q->where('Nombre', 'like', "%{$request->search}%")
+                                        ->orWhere('Codigo','like', "%$request->search%");
+                                    })
+                                    ->orderBy('Nombre')
+                                    ->paginate($request->itemsPerPage ?? 10);
+
+        return ActividadResource::collection($data);
     }
 }

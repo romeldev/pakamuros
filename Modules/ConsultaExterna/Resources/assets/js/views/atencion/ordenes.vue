@@ -47,6 +47,20 @@
                 :readMode="readonly"
             />
         </v-col>
+        <!-- Otras Actividades para His -->
+        <v-col cols="12">
+            <OtrasActividades ref="OtrasActividades"
+                :readonly="readonly"
+                :IdAtencion="atencion.IdAtencion"
+                :IdPaciente="atencion.IdPaciente"
+                :IdServicio="atencion.IdServicioIngreso"
+                :IdMedico="atencion.IdMedicoIngreso"
+                :items="OtrasActividades"
+                :Diagnosticos="diagnosticos"
+                :readMode="readonly"
+                :SubClasificacionesDx="SubClasificacionesDx"
+            />
+        </v-col>
     </v-row>
 </template>
 
@@ -56,6 +70,7 @@ import Recetas from '../../components/Receta/Index.vue'
 import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 import OrdenTerapias from '@moduleReh/components/OrdenTerapia/Index.vue'
+import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
 
 export default {
     components: {
@@ -63,6 +78,7 @@ export default {
         ApoyoDx,
         SolicitudesProcedimientos,
         OrdenTerapias,
+        OtrasActividades
     },
 
     data() {
@@ -80,6 +96,9 @@ export default {
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+            SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx,
+            OtrasActividades: state => state.externa.atencion.otrasActividades, //agregado
+
         }),
 
         readonly() {

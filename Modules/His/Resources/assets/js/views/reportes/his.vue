@@ -124,7 +124,7 @@ export default {
         Turno: null,
         procedimientos: false,
         ordenes: false,
-        triaje: true,
+        triaje: false,
         FechaInicio: this.$moment().format("YYYY-MM-DD 07:30"),
         FechaFin: this.$moment().format("YYYY-MM-DD 13:59"),
       }),

@@ -4,7 +4,6 @@ namespace Modules\His\Http\Controllers;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Modules\ConsultaExterna\Models\HisLab;
 
 class CommonController extends Controller

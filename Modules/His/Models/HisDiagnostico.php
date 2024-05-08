@@ -2,12 +2,11 @@
 
 namespace Modules\His\Models;
 
-use App\Models\ModelSIGH;
+use App\Models\ModelBase;
 use App\SIGH\Models\Common\Diagnostico;
-use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Modules\ConsultaExterna\Models\HisLab;
 
-class HisDiagnostico extends ModelSIGH
+class HisDiagnostico extends ModelBase
 {
     protected $table = 'HisDiagnosticos';
     protected $primaryKey   = "Id";
@@ -17,6 +16,7 @@ class HisDiagnostico extends ModelSIGH
         "IdHis",
         "Codigo",
         "TipoDx",
+        "IdSubclasificacionDx",
         "Orden",
         "IdHisLab",
         "IdHisLab2",
@@ -26,6 +26,7 @@ class HisDiagnostico extends ModelSIGH
     public $casts = [
         'IdHis'     => 'integer',
         'Orden'     => 'integer',
+        'IdSubclasificacionDx' => 'integer',
         'IdHisLab'  => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',

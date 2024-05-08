@@ -13,7 +13,7 @@ class CreateHisAtencionesTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->create('HisAtenciones', function (Blueprint $table) {
+        Schema::create('HisAtenciones', function (Blueprint $table) {
             $table->increments('Id');
             $table->unsignedBigInteger('IdAtencion')->unique();
             $table->unsignedBigInteger('IdServicio');
@@ -49,9 +49,9 @@ class CreateHisAtencionesTable extends Migration
 
             
             $table->dateTime('FechaCrea');
-            $table->dateTime('FechaModifica')->nullable();
+            //$table->dateTime('FechaModifica')->nullable();
             $table->unsignedBigInteger('IdUsuarioCrea');
-            $table->unsignedBigInteger('IdUsuarioModifica')->nullable();
+            //$table->unsignedBigInteger('IdUsuarioModifica')->nullable();
             $table->string('Estado',1)->default('1');
         });
     }
@@ -63,6 +63,6 @@ class CreateHisAtencionesTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->dropIfExists('HisAtenciones');
+        Schema::dropIfExists('HisAtenciones');
     }
 }
