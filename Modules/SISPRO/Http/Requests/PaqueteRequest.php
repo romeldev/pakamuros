@@ -25,9 +25,16 @@ class PaqueteRequest extends FormRequest
             'Anio' => 'required',
             'Mes' => 'required',
             'IdPeriodo' => 'required|integer',
-            'Correlativo' => 'nullable|digits:5'
+            'Correlativo' => 'nullable|digits:5',
             // 'Fuas' => 'required|array|min:1',
         ];
+
+        if($this->PaqueteAuto){
+            $rules['Fuas'] = 'required|array|min:1';
+        }else {
+            $rules['FuasManuales'] = 'required';
+        }
+
         return $rules;
     }
 

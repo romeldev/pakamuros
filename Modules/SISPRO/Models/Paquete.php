@@ -161,21 +161,41 @@ class Paquete extends ModelSISPRO {
         $this->IdDigitador = auth()->id();
         $this->save();
 
-        $this->savePaqueteFuas($request->Fuas);
+        if($request->PaqueteAuto){
+            $IdsFuas = collect($data)->pluck('IdFua')->toArray();
+            $this->savePaqueteFuas($IdsFuas);
+        }else {
+            $IdsFuas = $this->generaArrayFuas($request->FuasManuales);
+            // dd($IdsFuas);
+            $this->savePaqueteFuas($IdsFuas);
+        }
 
         $this->saveResumen();
-
         $this->generaZip();
+
 
         return $this;
     }
 
-    public function savePaqueteFuas($data)
+    public function generaArrayFuas($text)
+    {
+        $lines = collect(explode("\n", $text))->filter(function($line) {
+            $value = trim($line);
+            return $value !== '' && ctype_digit($value);
+        })->unique()->toArray();
+
+        $fuas = Fua::whereIn('IdFua', $lines)->get();
+
+        $IdFuas = $fuas->pluck('IdFua')->toArray();
+
+        return $IdFuas;
+    }
+
+    public function savePaqueteFuas($IdsFuas)
     {
         // Asociar fuas al paquete y cambiar estado de fua a empaquetado
-        $IdsFuas = collect($data)->pluck('IdFua')->toArray();
-
         $this->fuas()->sync($IdsFuas);
+
         Fua::whereIn('IdFua', $IdsFuas)->update([
             'IdEstado' => EstadoFua::EMPAQUETADO
         ]);
@@ -278,6 +298,8 @@ class Paquete extends ModelSISPRO {
             //     $tramas['Smis'][] = $fuaSmi->trama;
             // }
         }
+
+
         $tramas['Resumen'][] = $this->Resumen->Trama;
 
         $textAtenciones = implode("\n", $tramas['Atenciones']);
@@ -289,6 +311,7 @@ class Paquete extends ModelSISPRO {
         $textRns = implode("\n", $tramas['Rns']);
         $textServicios = implode("\n", $tramas['Servicios']);
         $textResumen = implode("\n", $tramas['Resumen']);
+
 
         // dd([
         //     $textAtenciones,
