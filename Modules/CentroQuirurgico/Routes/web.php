@@ -36,7 +36,8 @@ Route::prefix('cqx')->group(function () {
     });
 
 
-    Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
+    // Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
+    // Route::get('solicitudes-sop/{solicitudSop}', 'SolicitudSopController@show');
 
     Route::apiResource('reportes-anestesiologicos', 'ReporteAnestesiologoController')->parameters([
         'reportes-anestesiologicos' => 'reporteAnestesiologo'

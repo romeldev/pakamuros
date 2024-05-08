@@ -15,14 +15,13 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $this->createPaquete();
+
+        dd('test....');
     }
 
     function createPaquete()
     {
         $fuas = DB::connection('sispro')->table('vw_fuas_observados_solo_refingreso')->get();
-
-        dd($fuas->count());
 
         // agrugar cada 400 fuas
         $grupos = $fuas->chunk(400);
