@@ -120,7 +120,7 @@ Route::prefix('emergencia')->group(function() {
 
     Route::put('/evoluciones/{evolucion}/prescripcion', 'EvolucionController@savePrescripcion');
 
-    Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
+    // Route::post('/evolucion-prescripciones', 'EvolucionPrescripcionController@storeMany');
 
     Route::apiResource('/evolucion-dietas', 'EvolucionDietaController')->parameters([
         'evolucion-dietas' => 'evolucionDieta'
