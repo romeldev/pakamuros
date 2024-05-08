@@ -35,7 +35,6 @@ Route::prefix('cqx')->group(function () {
         Route::resource('programacion', SOPProgramacionController::class);
     });
 
-
     // Route::get('solicitudes-sop/{solicitudSop}', [SolicitudSopController::class, 'show']);
     // Route::get('solicitudes-sop/{solicitudSop}', 'SolicitudSopController@show');
 

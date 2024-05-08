@@ -19,7 +19,7 @@ DB::listen(function($e){
 
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
 
-Route::get('/test', 'TestController@index');
+Route::get('/test2', 'TestController@index');
 
 Route::view('fua', 'consultaexterna::fua');
 
