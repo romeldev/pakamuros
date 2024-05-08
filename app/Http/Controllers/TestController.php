@@ -22,7 +22,7 @@ class TestController extends Controller
     {
         $fuas = DB::connection('sispro')->table('vw_fuas_observados_solo_refingreso')->get();
 
-        // dd($fuas->count());
+        dd($fuas->count());
 
         // agrugar cada 400 fuas
         $grupos = $fuas->chunk(400);
