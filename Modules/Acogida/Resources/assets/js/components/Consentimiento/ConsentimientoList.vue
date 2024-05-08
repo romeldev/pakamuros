@@ -159,6 +159,7 @@ export default {
                 { text: 'N° Historia Clínica', value: 'NroHistoria' },
                 // { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Paciente', value: 'ApellidosNombres' },
+                { text: 'Cuenta Atencion', value: 'idCuentaAtencion' },
                 // { text: 'Servicio', value: 'ServicioIngreso' },
                 // { text: 'Tipo Financiamiento', value: 'FuenteFinanciamiento' },
                 { text: '', value: 'actions', width: 100, align: 'center' },

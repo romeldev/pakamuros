@@ -60,7 +60,7 @@
                             <br>
                             <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
                              type="date" v-model="form.fecha_registro" :loading="form.busy"
-                            :error-messages="form.errors.get('fecha_registro')">
+                            :error-messages="form.errors.get('fecha_registro')" :disabled="disabledForm">
                             </v-text-field>
                         </v-col>  
 
@@ -155,7 +155,7 @@
                                                     </v-btn>
                                                 </template>
                                                 <!-- <template #actions="{ item }">
-                                                    <v-btn icon @click="removeDetail(item)" x-small :disable="readonly">
+                                                    <v-btn icon @click="removeDetail(item)">
                                                         <v-icon color="error">mdi-delete</v-icon>
                                                     </v-btn>
                                                 </template> -->
@@ -216,6 +216,7 @@ export default {
             loading: false,
             mostrarHuellasCard: false,
             readonly: false,
+            disabledForm: true,
             form: new Form({
                 id: null,
                 observaciones: null,
@@ -223,17 +224,22 @@ export default {
                 img_huellaPaciente: null,
                 img_huellaTestigo: null,
                 img_huellaEmpleado: null,
-                fecha_registro: null,
+             //   fecha_registro: null,
+                fecha_registro: Moment().format('YYYY-MM-DD'),
                 paciente_id: null,
                 empleado_id: null,
-                NroHistoria: null,
+                testigo_id: null,
+                idCuentaAtencion: null,
                 IdAtencion: null,
+                NroHistoria: null,
+             //   IdAtencion: null,
                 IdPaciente: null,
+                IdAtencion: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
                 Nombres: null,
                 DNI: null,
-                fecha_registro: null,
+              //  fecha_registro: null,
                 observaciones: null,
                 errors: new Map(),
                 testigos: []
@@ -244,7 +250,7 @@ export default {
             headers: [
                 { text: "Nombres.", value: "nombre", sortable: false, "width": "5rem" },
                 { text: "D.N.I.", value: "dni", sortable: false, "width": "5rem"  },
-                // { text: "", value: "actions", sortable: false, "width": "24px" }
+                { text: "", value: "actions", width: 60, aligh: "right" }
             ],
 
             meta: {
@@ -376,33 +382,99 @@ export default {
 
 
 
-        removeDetail(index) {
-            let testigo_id = index.testigo_id; // Suponiendo que el ID del testigo se llama 'id'
-            console.log('---->', index);
+        // removeDetail(index) {
+        //     let testigo_id = index.testigo_id; // Suponiendo que el ID del testigo se llama 'id'
+        //     console.log('---->', index);
 
-            axios.get(`/common/detalle_testigo/${testigo_id}`)
-                .then(response => {
-                    let rpta = response.data;
-                    console.log(rpta);
+        //     axios.get(`/common/detalle_testigo/${testigo_id}`)
+        //         .then(response => {
+        //             let rpta = response.data;
+        //             console.log(rpta);
 
-                    if (rpta.response === 'success') {
-                        console.log('elimino1');
-                        this.$toast('success', rpta.message);
+        //             if (rpta.response === 'success') {
+        //                 console.log('elimino1');
+        //                 this.$toast('success', rpta.message);
 
-                        // Encuentra el índice del objeto en this.form y elimínalo
-                        let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
-                        if (idx !== -1) {
-                            this.form.splice(idx, 1);
+        //                 // Encuentra el índice del objeto en this.form y elimínalo
+        //                 let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
+        //                 if (idx !== -1) {
+        //                     this.form.splice(idx, 1);
+        //                 }
+        //             } else {
+        //                 console.log('elimino2');
+        //                 this.$toast('error', rpta.message);
+        //             }
+        //         })
+        //         .catch(error => {
+        //             console.error('Error al eliminar detalle:', error);
+        //         });
+        // },
+        //   removeDetail(index) {
+        //         let testigo_id = index.testigo_id;
+        //         console.log('verificar---->', index);
+
+        //         // Verifica si testigo_id está definido
+        //         if (testigo_id !== undefined) {
+        //             axios.get(`/common/detalle_testigo/${testigo_id}`)
+        //                 .then(response => {
+        //                     let rpta = response.data;
+        //                     console.log(rpta);
+
+        //                     if (rpta.response === 'success') {
+        //                         console.log('elimino1');
+        //                         this.$toast('success', rpta.message);
+
+        //                         // Encuentra el índice del objeto en this.form y elimínalo
+        //                         let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
+        //                         if (idx !== -1) {
+        //                             this.form.splice(idx, 1);
+        //                         }
+        //                     } else {
+        //                         console.log('elimino2');
+        //                         this.$toast('error', rpta.message);
+        //                     }
+        //                 })
+        //                 .catch(error => {
+        //                     console.error('Error al eliminar detalle:', error);
+        //                 });
+        //         } else {
+        //             console.error('ID de testigo no definido.');
+        //         }
+        //     },
+                removeDetail(index) {
+            let id = index.id; // Suponiendo que el ID del consentimiento se llama 'consentimiento_id'
+            let testigo_id = index.testigo_id;
+            console.log('verificar---->', index);
+
+            // Verifica si consentimiento_id y testigo_id están definidos
+            if (id !== undefined && testigo_id !== undefined) {
+                axios.get(`/common/detalle_testigo/${id}/${testigo_id}`)
+                    .then(response => {
+                        let rpta = response.data;
+                        console.log(rpta);
+
+                        if (rpta.response === 'success') {
+                            console.log('elimino1');
+                            this.$toast('success', rpta.message);
+
+                            // Encuentra el índice del objeto en this.form y elimínalo
+                            let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
+                            if (idx !== -1) {
+                                this.form.splice(idx, 1);
+                            }
+                        } else {
+                            console.log('elimino2');
+                            this.$toast('error', rpta.message);
                         }
-                    } else {
-                        console.log('elimino2');
-                        this.$toast('error', rpta.message);
-                    }
-                })
-                .catch(error => {
-                    console.error('Error al eliminar detalle:', error);
-                });
+                    })
+                    .catch(error => {
+                        console.error('Error al eliminar detalle:', error);
+                    });
+            } else {
+                console.error('ID de consentimiento o testigo no definido.');
+            }
         },
+
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -496,7 +568,7 @@ export default {
                             'apellidospaterno': i.apellidospaterno,
                             'apellidosmaterno': i.apellidosmaterno,
                             'dni': i.dni,
-                            // 'testigo_id': i.testigo_id,
+                            'testigo_id': i.datatestigos,
                         }
                         this.form.testigos.push(data)
                     });

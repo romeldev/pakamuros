@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Resources;
 
+use Carbon\Carbon;
 use Modules\Common\Models\Testigo;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -16,6 +17,7 @@ class ConsentimientoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $fechaCreacion =  Carbon::parse($this->fecha_registro);
         $idstestigos = json_decode($this->testigo_id);
         $datatestigos = [];
         foreach ($idstestigos as $key => $i) {
@@ -25,7 +27,9 @@ class ConsentimientoResource extends JsonResource
                 'nombre'=> $testigo->Nombres,
                 'apellidospaterno'=> $testigo->ApellidoPaterno,
                 'apellidosmaterno'=> $testigo->ApellidoMaterno,
-                'dni'=> $testigo->DNI
+                'dni'=> $testigo->DNI,
+                // 'id'=> $testigo->id,
+                
 
             );
         }
@@ -36,10 +40,14 @@ class ConsentimientoResource extends JsonResource
             'img_huellaPaciente' => $this->img_huellaPaciente,
             'img_huellaEmpleado' => $this->img_huellaEmpleado,
             'img_huellaTestigo' => $this->img_huellaTestigo,
-            'fecha_registro' => $this->fecha_registro,
+          //  'fecha_registro' => $this->fecha_registro,
+          'fecha_registro' => $fechaCreacion->format('Y-m-d'),
             'paciente_id' => $this->paciente_id,
             'empleado_id' => $this->empleado_id,
             'testigo_id' => $datatestigos,
+            'idCuentaAtencion' => $this->idCuentaAtencion,
+
+            'idCuentaAtencion' => $this->atencion->IdAtencion ?? null,
 
             'NroHistoria' => $this->paciente->NroHistoriaClinica ?? null,
             'ApellidosNombres' => $this->paciente->ApellidosNombres ?? null,
@@ -48,6 +56,8 @@ class ConsentimientoResource extends JsonResource
             'ApellidoMaterno' => $this->testigo->ApellidoMaterno ?? null,
             'Nombres' => $this->testigo->Nombres ?? null,
             'DNI' => $this->testigo->DNI ?? null,
+           // 'id' => $this->testigo->id ?? null,
+            
 
         ];
     }

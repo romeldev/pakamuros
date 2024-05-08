@@ -2,13 +2,14 @@
 
 namespace Modules\Common\Models;
 
-use App\Models\ModelBase;
 use Carbon\Carbon;
+use App\Models\ModelBase;
 use App\Models\ModelSIGH;
 use App\Models\ModelSISJAEN;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Testigo;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Support\Facades\Auth;
 
@@ -29,7 +30,8 @@ class Consentimiento extends ModelBase
         'fecha_registro',
         'paciente_id',
         'empleado_id',
-        'testigo_id'
+        'testigo_id',
+        'idCuentaAtencion'
     ];
 
     protected $casts = [
@@ -38,12 +40,17 @@ class Consentimiento extends ModelBase
         'paciente_id' => 'integer',
         'empleado_id' => 'integer',
         'testigo_id' => 'string',
+        'idCuentaAtencion' => 'integer',
 
     ];
 
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'paciente_id', 'IdPaciente');
+    }
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdAtencion');
     }
 
     public static function store($request)
@@ -81,10 +88,15 @@ class Consentimiento extends ModelBase
         $consentimiento->img_huellaPaciente = $request->img_huellaPaciente;
         $consentimiento->img_huellaEmpleado = $request->img_huellaEmpleado;
         $consentimiento->img_huellaTestigo = $request->img_huellaTestigo;
-        $consentimiento->fecha_registro = $request->fecha_registro;
+     //   $consentimiento->fecha_registro = $request->fecha_registro;
+     $consentimiento->fecha_registro = $request->fecha_registro = Carbon::now()->format('Y-m-d H:i:s');
+
 
         // Asignar el id del paciente
         $consentimiento->paciente_id = $request->paciente_id;
+
+           // Asignar el id de la cuenta
+           $consentimiento->idCuentaAtencion = $request->IdAtencion;
 
         // Asignar el id del testigo al consentimiento
         $consentimiento->testigo_id = json_encode($idTestigosArray);
@@ -140,7 +152,7 @@ class Consentimiento extends ModelBase
             'img_huellaPaciente' => $request->img_huellaPaciente ?? null,
             'img_huellaEmpleado' => $request->img_huellaEmpleado ?? null,
             'img_huellaTestigo' => $request->img_huellaTestigo ?? null,
-            'fecha_registro' => $request->fecha_registro,
+            'fecha_registro' => $request->fecha_registro = Carbon::now()->format('Y-m-d H:i:s'),
             'testigo_id' => json_encode($idTestigosArray)
         ]);
 

@@ -11,7 +11,7 @@ class ConsentimientoRequest extends FormRequest
         return [
             //
             'id' => 'nullable|integer',
-            'observaciones'=> 'nullable|string',
+            'observaciones'=> 'required|string',
             'estado' => 'nullable|integer',
             'img_huellaPaciente'=> 'nullable|string',
             'img_huellaEmpleado'=> 'nullable|string',
@@ -20,6 +20,7 @@ class ConsentimientoRequest extends FormRequest
             'paciente_id' => 'nullable|integer',
             'empleado_id' => 'nullable|integer',
             'testigo_id' => 'nullable|string',
+            'idCuentaAtencion' => 'nullable|integer',
         ];
     }
 
