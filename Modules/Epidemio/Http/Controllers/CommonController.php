@@ -13,6 +13,7 @@ use Modules\Epidemio\Models\TipoCaso;
 use Modules\Epidemio\Models\TipoDiabetes;
 use Modules\Epidemio\Models\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
+use Modules\Common\Models\Parametro;
 
 class CommonController extends Controller
 {
@@ -30,6 +31,7 @@ class CommonController extends Controller
 
 
     public function diabetesMeta(){
+        $meta['EESS'] = Parametro::findKey('DATOS_GENERALES.CODIGO');
         $meta['Paises'] = Pais::DisplaySelect();
         $meta['Departamentos'] = Departamento::DisplaySelect();
         $meta['EstadosCasos'] = EstadoCaso::DisplaySelect();

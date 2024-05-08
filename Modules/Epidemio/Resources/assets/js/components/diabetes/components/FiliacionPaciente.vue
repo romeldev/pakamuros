@@ -14,12 +14,12 @@
                                 :error-messages="errors.get('EESS')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="N°Archivo" hide-details="auto" v-model="data.NroHistoriaClinica"
-                                :error-messages="errors.get('NroHistoriaClinica')" readonly dense outlined />
+                            <v-text-field label="Historia Clinica" hide-details="auto" v-model="data.NroDocumento"
+                                :error-messages="errors.get('NroDocumento')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="N°FICHA" hide-details="auto" v-model="data.NroFicha"
-                                :error-messages="errors.get('NroFicha')" readonly dense outlined />
+                            <v-text-field label="N°Archivo" hide-details="auto" v-model="data.NroHistoriaClinica"
+                                :error-messages="errors.get('NroHistoriaClinica')" readonly dense outlined />
                         </v-col>
                         <v-col cols="8">
                             <v-text-field label="Nombres" hide-details="auto" v-model="data.ApellidosNombres"
@@ -29,17 +29,23 @@
                             <v-text-field label="Sexo" hide-details="auto" v-model="data.Sexo"
                                 :error-messages="errors.get('Sexo')" readonly dense outlined />
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="FechaNacimiento" hide-details="auto" v-model="fechaNacimiento" readonly
-                                :error-messages="errors.get('readonly')" dense outlined />
+                        <v-col cols="3">
+                            <v-text-field label="FechaNacimiento" hide-details="auto" type="date"
+                                v-model="fechaNacimiento" readonly :error-messages="errors.get('readonly')" dense
+                                outlined />
                         </v-col>
-                        <v-col cols="4">
-                            <v-text-field label="Edad" hide-details="auto" v-mask="'###'" v-model="data.EdadText"
-                                :error-messages="errors.get('EdadText')" readonly dense outlined />
+                        <v-col cols="3">
+                            <v-text-field label="Edad" hide-details="auto" v-mask="'###'" v-model="data.Edad"
+                                :error-messages="errors.get('Edad')" readonly dense outlined />
                         </v-col>
-                        <v-col cols="4">
+                        <v-col cols="3">
                             <v-text-field label="Telefono" v-mask="'#########'" hide-details="auto"
                                 v-model="data.Telefono" :error-messages="errors.get('Telefono')" :readonly="readonly"
+                                dense outlined />
+                        </v-col>
+                        <v-col cols="3">
+                            <v-text-field label="Telefono Acompañante" v-mask="'#########'" hide-details="auto"
+                                v-model="data.Celular" :error-messages="errors.get('Celular')" :readonly="readonly"
                                 dense outlined />
                         </v-col>
                     </v-row>
@@ -61,24 +67,28 @@
                                 :error-messages="errors.get('NroDocumento')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="Pais" hide-details="auto" v-model="data.IdPais" :items="paises" :loading="busy"
-                                @change="changePais()" :error-messages="errors.get('Pais')" :readonly="readonly" dense
-                                outlined />
+                            <v-autocomplete label="Pais" hide-details="auto" v-model="data.IdPais" :items="paises"
+                                :loading="busy" @change="changePais()" :error-messages="errors.get('Pais')"
+                                :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="Departamento" hide-details="auto" v-model="data.IdDepartamento" :loading="busy"
-                                :items="departamentos" @change="changeDepartamento()"
+                            <v-autocomplete label="Departamento" hide-details="auto" v-model="data.IdDepartamento"
+                                :loading="busy" :items="departamentos" @change="changeDepartamento()"
                                 :error-messages="errors.get('Departamento')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="Provincia" hide-details="auto" v-model="data.IdProvincia" :loading="busy"
-                                :items="meta.provincias" @change="changeProvincia()"
+                            <v-autocomplete label="Provincia" hide-details="auto" v-model="data.IdProvincia"
+                                :loading="busy" :items="meta.provincias" @change="changeProvincia()"
                                 :error-messages="errors.get('Provincia')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="3">
-                            <v-autocomplete label="Distrito" hide-details="auto" v-model="data.IdDistrito" :loading="busy"
-                                :items="meta.distritos" :error-messages="errors.get('Distrito')" :readonly="readonly"
-                                dense outlined />
+                            <v-autocomplete label="Distrito" hide-details="auto" v-model="data.IdDistrito"
+                                :loading="busy" :items="meta.distritos" :error-messages="errors.get('Distrito')"
+                                :readonly="readonly" dense outlined />
+                        </v-col>
+                        <v-col cols="12">
+                            <v-text-field label="Dirección" hide-details="auto" v-model="data.Direccion"
+                                :error-messages="errors.get('Direccion')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="auto">
                             <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"

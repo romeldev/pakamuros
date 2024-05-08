@@ -5,6 +5,7 @@ namespace Modules\Epidemio\Http\Resources\Diabetes;
 use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Arr;
 
 class AtencionShowResource extends JsonResource
 {
@@ -26,6 +27,7 @@ class AtencionShowResource extends JsonResource
             'TiempoEnfermedad' => $this->tiempoEnfermedad(),
             'CEPorDiabetes12Meses' => $this->EpiPaciente->cePorDiabetes12Meses->count(),
             'HospPorDiabetes12Meses' => $this->EpiPaciente->hospPorDiabetes12Meses->count(),
+            'Laboratorio' => $this->laboratorio(),
         ];
     }
 
@@ -37,6 +39,23 @@ class AtencionShowResource extends JsonResource
         $hoy = Carbon::now();
         $interval = $fecha->diff($hoy);
         return [$interval->y, $interval->m];
+    }
+
+    public function laboratorio(): array
+    {
+        $values = [];
+        $recetasLab = $this->RecetasServ->where('IdPuntoCarga', 2);
+        $recetasLab->load('OrdenLab.Examenes.Pruebas');
+        foreach ($recetasLab as $value) {
+            $ordenLab = $value->OrdenLab;
+            if (!$ordenLab)  continue;
+            foreach ($ordenLab->Examenes as $examen) {
+                foreach ($examen->Pruebas as $prueba) {
+                    dd($prueba->toArray());
+                }
+            }
+        }
+        return $values;
     }
     // public function toArray($request)
     // {

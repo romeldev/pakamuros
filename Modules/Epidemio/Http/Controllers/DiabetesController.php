@@ -5,6 +5,7 @@ namespace Modules\Epidemio\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use Modules\Epidemio\Http\Requests\DiabetesRequest;
 use Modules\Epidemio\Http\Resources\Diabetes\AtencionShowResource;
 
 class DiabetesController extends Controller
@@ -14,14 +15,9 @@ class DiabetesController extends Controller
         return [];
     }
 
-    public function store(Request $request)
+    public function store(DiabetesRequest $request)
     {
-        //
-    }
-
-    public function show($id)
-    {
-        return view('epidemio::show');
+        dd($request->all());
     }
 
     public function update(Request $request, $id)

@@ -100,7 +100,7 @@ export default {
         title: "FORMULARIO DIABETES",
         dialog: false,
         action: "create",
-        apiUrl: "/farmacia/nota/salida",
+        apiUrl: "/epidemio/diabetes",
         meta: [],
         metaLoaded: false,
         tab: 'tab-1',
@@ -216,6 +216,9 @@ export default {
         }),
     }),
     computed: {
+        ...mapState({
+            eess: state => state.epidemio.diabetes.meta.EESS,
+        }),
         readonly() {
             return this.action === 'read' || this.action === 'delete';
         },
@@ -243,6 +246,7 @@ export default {
         async openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+            this.form.Paciente.EESS = this.eess;
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -295,12 +299,25 @@ export default {
         },
         async handleAtencion(data) {
             this.form.IdCuentaAtencion = data.IdCuenta;
-            this.form.Paciente = data.Paciente;
+            this.form.Paciente.IdPaciente = data.Paciente.IdPaciente;
+            this.form.Paciente.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+            this.form.Paciente.ApellidoPaterno = data.Paciente.ApellidoPaterno;
+            this.form.Paciente.ApellidoMaterno = data.Paciente.ApellidoMaterno;
+            this.form.Paciente.Nombres = data.Paciente.Nombres;
+            this.form.Paciente.ApellidosNombres = data.Paciente.ApellidosNombres;
+            this.form.Paciente.Sexo = data.Paciente.Sexo;
+            this.form.Paciente.IdSexo = data.Paciente.IdSexo;
             this.form.Paciente.IdPais = data.Paciente.IdPaisDomicilio;
             this.form.Paciente.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
             this.form.Paciente.IdProvincia = data.Paciente.IdProvinciaDomicilio;
             this.form.Paciente.IdDistrito = data.Paciente.IdDistritoDomicilio;
-            this.form.Paciente.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+            this.form.Paciente.Direccion = data.Paciente.DireccionDomicilio;
+            this.form.Paciente.FechaNacimiento = data.Paciente.FechaNacimiento;
+            this.form.Paciente.Edad = data.Paciente.Edad;
+            this.form.Paciente.IdGradoInstruccion = data.Paciente.IdGradoInstruccion;
+            this.form.Paciente.IdDocIdentidad = data.Paciente.IdDocIdentidad;
+            this.form.Paciente.NroDocumento = data.Paciente.NroDocumento;
+            this.form.Paciente.Telefono = data.Paciente.Telefono;
             this.form.Paciente.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
             await this.$nextTick()
             this.$refs.pacienteRef.getProvincias();
@@ -316,6 +333,8 @@ export default {
             this.form.Captacion.TiempoEnfMeses = data.TiempoEnfermedad[1];
             this.form.Captacion.NroConsultas = data.CEPorDiabetes12Meses;
             this.form.Captacion.NroHospi = data.HospPorDiabetes12Meses;
+            //laboratorio
+            this.form.Laboratorio.Glicemia = data.Laboratorio.Glicemia;
         },
     },
 }
