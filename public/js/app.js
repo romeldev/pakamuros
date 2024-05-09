@@ -85362,7 +85362,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "Fecha"
       }, {
         text: "Médico",
-        value: "medico"
+        value: "Medico"
+      }, {
+        text: "Servicio",
+        value: "Especialidad"
+      }, {
+        text: "Consultorio",
+        value: "Servicio"
       }, {
         text: "Hora Inicio",
         value: "HoraInicio"
@@ -85371,7 +85377,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         value: "HoraFin"
       }, {
         text: "Ocupado Por",
-        value: "empleado"
+        value: "Empleado"
       }, {
         text: "Fecha Registro",
         value: "FechaRegistro"
@@ -201861,7 +201867,7 @@ var render = function render() {
       outlined: "",
       dense: "",
       items: _vm.meta.especialidades,
-      label: "Servicio",
+      label: "Especialidad",
       "hide-details": "auto",
       clearable: ""
     },
