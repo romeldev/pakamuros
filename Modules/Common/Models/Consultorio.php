@@ -44,6 +44,8 @@ class Consultorio  extends ModelSIGH
         'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
+        'CondicionMaterna',
+        'UsaModuloOdontologico',
     ];
 
     protected $casts = [
@@ -131,6 +133,8 @@ class Consultorio  extends ModelSIGH
         $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
+        $this->CondicionMaterna = $request->CondicionMaterna;
+        $this->UsaModuloOdontologico =$request->UsaModuloOdontologico;
         $this->save();
 
         $this->saveServicios($request);
