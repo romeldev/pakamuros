@@ -265,7 +265,7 @@ class Admision extends Atencion
 
         if($esPacienteNuevo) {
             $historia = HistoriaClinica::where('IdPaciente',$this->IdPaciente)->first();
-            if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago 
+            if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago (migraciones) 
 
                 $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
                 $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
@@ -276,7 +276,6 @@ class Admision extends Atencion
                     'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
                 ];
             }
-            
         }
 
         $ordenServicio = $this->OrdenServicioAdmisionCe;

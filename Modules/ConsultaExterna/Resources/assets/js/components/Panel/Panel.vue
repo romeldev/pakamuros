@@ -1,5 +1,10 @@
 <template>
     <v-card flat>
+        <!-- Atencion: {{ atencion.IdAtencion }} <br>
+        IdFua: {{ atencion.IdFua }} <br>
+        IdEstadoFua: {{ atencion.IdEstadoFua }} <br>
+        FechaIngreso: {{ atencion.FechaHoraIngreso }} <br>
+        AteEditable: {{ ateCeEditable }} <br> -->
         <v-card-subtitle class="externa white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
@@ -70,14 +75,11 @@
         </v-bottom-navigation>
 
         <v-card-text class="pt-3 px-3">
-
             <v-alert dense border="left" type="error" v-if="atencionFechaExacta && !fechaActualIgualFechaIngreso &&!tieneAlta">
                 El sistema esta configurado para atender solo en la fecha citada  <b>({{ $moment(atencion.FechaHoraIngreso).format('DD/MM/YYYY') }})</b>
             </v-alert>
-
             <router-view />
         </v-card-text>
-
     </v-card>
 </template>
 
@@ -116,14 +118,12 @@ export default {
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
         this.btnNav = menuIndex || 0
-
         // console.log({
         //     'tieneAlta': this.tieneAlta,
         //     'fechaActualIgualFechaIngreso': this.fechaActualIgualFechaIngreso,
         //     'atencionFechaExacta': this.atencionFechaExacta,
         // })
     },
-
     methods: {
         navigateTo(path) {
             // Obtén la ruta actual
@@ -166,6 +166,10 @@ export default {
         fechaActualIgualFechaIngreso() {
             return this.$moment().format('DD/MM/YYYY') == this.$moment(this.atencion.FechaHoraIngreso).format('DD/MM/YYYY')
         },
+
+        ateEditable() {
+            return 'se puede editar'
+        }
     },
     watch: {
         group () {

@@ -323,6 +323,24 @@ class Fua extends ModelSISPRO {
         return $this->belongsTo(EstadoFua::class, 'IdEstado', 'IdEstado');
     }
 
+    public function getOrigenRefNumeroFormatAttribute()
+    {
+        $original = trim($this->OrigenRefNumero);
+        // $original = '123-456';
+
+        if($original==='') return null;
+
+        $parts = explode('-', $original);
+
+        $numero = count($parts)==1? trim($parts[0]): trim($parts[1]);
+
+        $numero = (int) $numero;
+
+        $formated = fill($numero, '0', 6);
+
+        return $formated;
+    }
+
     public function getNroFormatoAttribute()
     {
         return implode('-', [
@@ -843,7 +861,8 @@ class Fua extends ModelSISPRO {
         $trama->setValue(40, $this->OrigenRefRenaes? str_pad($this->OrigenRefRenaes, '10', '0', STR_PAD_LEFT): null);
 
         // 41. Número de hoja de referencia
-        $trama->setValue(41, $this->OrigenRefNumero);
+        // dd('OrigenRefNumeroFormat', $this->OrigenRefNumeroFormat);
+        $trama->setValue(41, $this->OrigenRefNumeroFormat);
 
         // 42. Prestación principal de la atención
         $trama->setValue(42, $this->CodigoPrestacion);
@@ -867,6 +886,7 @@ class Fua extends ModelSISPRO {
         $trama->setValue(48, $this->DestinoRefRenaes);
 
         // 49. Número de hoja de referencia/contrareferencia
+        
         $trama->setValue(49, $this->DestinoRefNumero);
 
         // 50. Fecha de parto o fecha probable de parto
@@ -1127,6 +1147,8 @@ class Fua extends ModelSISPRO {
         $trama->setValue(40, $this->OrigenRefRenaes? str_pad($this->OrigenRefRenaes, '10', '0', STR_PAD_LEFT): null);
 
         // 41. Número de hoja de referencia
+
+
         $trama->setValue(41, $this->OrigenRefNumero);
 
         // 42. Prestación principal de la atención

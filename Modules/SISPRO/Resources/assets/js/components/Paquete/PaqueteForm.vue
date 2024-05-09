@@ -11,7 +11,20 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" sm="6">
+                    <!-- PaqueteAuto -->
+                    <v-col cols="12" sm="2">
+                        <v-switch dense outlined inset
+                            class="mt-0"
+                            label="Auto"
+                            v-model="form.PaqueteAuto"
+                            hide-details="auto"
+                            :error="form.errors.has('PaqueteAuto')"
+                            :error-messages="form.errors.get('PaqueteAuto')"
+                        ></v-switch>
+                    </v-col>
+
+                    <!-- IdPeriodo -->
+                    <v-col cols="12" sm="4">
                         <v-select dense outlined
                             :items="meta.periodos"
                             item-value="IdPeriodo"
@@ -52,6 +65,7 @@
                         </v-select>
                     </v-col>
 
+                    <!-- Correlativo -->
                     <v-col cols="12" sm="6">
                         <v-text-field dense outlined
                             label="Correlativo"
@@ -65,73 +79,98 @@
                         ></v-text-field>
                     </v-col>
 
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            type="date"
-                            label="Desde"
-                            v-model="filtro.FechaInicio"
-                            hide-details="auto"
-                            :error="filtro.errors.has('FechaInicio')"
-                            :error-messages="filtro.errors.get('FechaInicio')"
-                            @keyup.enter="getFuas()"
-                        ></v-text-field>
+                    <!-- Fuas array -->
+                    <v-col cols="12" v-if="form.PaqueteAuto">
+                        <v-row>
+                            <!-- Filtro Desde -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="date"
+                                    label="Desde"
+                                    v-model="filtro.FechaInicio"
+                                    hide-details="auto"
+                                    :error="filtro.errors.has('FechaInicio')"
+                                    :error-messages="filtro.errors.get('FechaInicio')"
+                                    @keyup.enter="getFuas()"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- Filtro Hasta -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    type="date"
+                                    label="Hasta"
+                                    v-model="filtro.FechaFin"
+                                    hide-details="auto"
+                                    :error="filtro.errors.has('FechaFin')"
+                                    :error-messages="filtro.errors.get('FechaFin')"
+                                    @keyup.enter="getFuas()"
+        
+                                    append-outer-icon="mdi-magnify"
+                                    @click:append-outer="getFuas()"
+                                ></v-text-field>
+                            </v-col>
+        
+                            <!-- Fuas -->
+                            <v-col cols="12">
+                                <v-card outlined>
+                                    <v-data-table dense
+                                        :headers="fuaHeaders"
+                                        :items="fuas"
+                                        disable-sort
+                                        disable-filtering
+                                        disable-pagination
+                                        hide-default-footer
+                                        :loading="loadingFuas"
+                                        item-key="IdFua"
+                                        show-select
+                                        v-model="form.Fuas"
+                                    >
+                                        <template v-slot:[`item.FechaAtencion`]="{ item }" >
+                                            {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
+                                        </template>
+        
+                                        <template v-slot:[`item.Estado`]="{ item }" >
+                                            <v-chip x-small dark
+                                                :color="`#${item.Estado.Color}`"
+                                            >{{item.Estado.Descripcion}}</v-chip>
+                                        </template>
+                                        <template v-slot:[`item.actions`]="{ item }" >
+                                            <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
+                                                <v-icon>mdi-eye</v-icon>
+                                            </v-btn>
+                                        </template>
+                                    </v-data-table>
+                                </v-card>
+                                <error-message class="ml-3 mt-1"
+                                    :v-if="form.errors.has('Fuas')"
+                                    :message="form.errors.get('Fuas')"
+                                ></error-message>
+                            </v-col>
+                        </v-row>
                     </v-col>
                     
-                    <v-col cols="12" sm="6">
-                        <v-text-field dense outlined
-                            type="date"
-                            label="Hasta"
-                            v-model="filtro.FechaFin"
+                    <!-- FuasManuales -->
+                    <v-col cols="12" v-else>
+                        <v-textarea dense outlined
+                            clearable
+                            label="Fuas Manuales"
+                            v-model="form.FuasManuales"
                             hide-details="auto"
-                            :error="filtro.errors.has('FechaFin')"
-                            :error-messages="filtro.errors.get('FechaFin')"
-                            @keyup.enter="getFuas()"
-
-                            append-outer-icon="mdi-magnify"
-                            @click:append-outer="getFuas()"
-                        ></v-text-field>
-                    </v-col>
-
-                    <v-col cols="12">
-                        <v-card outlined>
-                            <v-data-table dense
-                                :headers="fuaHeaders"
-                                :items="fuas"
-                                disable-sort
-                                disable-filtering
-                                disable-pagination
-                                hide-default-footer
-                                :loading="loadingFuas"
-                                item-key="IdFua"
-                                show-select
-                                v-model="form.Fuas"
-                            >
-                                <template v-slot:[`item.FechaAtencion`]="{ item }" >
-                                    {{ item.FechaAtencion | moment('DD/MM/YYYY HH:mm') }}
-                                </template>
-
-                                <template v-slot:[`item.Estado`]="{ item }" >
-                                    <v-chip x-small dark
-                                        :color="`#${item.Estado.Color}`"
-                                    >{{item.Estado.Descripcion}}</v-chip>
-                                </template>
-                                <template v-slot:[`item.actions`]="{ item }" >
-                                    <v-btn small icon @click="$refs.FuaForm.open({ action: 'show', item })">
-                                        <v-icon>mdi-eye</v-icon>
-                                    </v-btn>
-                                </template>
-                            </v-data-table>
-
-                            <error-message class="ml-3"
-                                :v-if="form.errors.has('Fuas')"
-                                :message="form.errors.get('Fuas')"
-                            ></error-message>
-                        </v-card>
+                            :error="form.errors.has('FuasManuales')"
+                            :error-messages="form.errors.get('FuasManuales')"
+                        ></v-textarea>
+                     
                     </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
-                Seleccionados: {{form.Fuas.length}}
+                <span v-if="form.PaqueteAuto">
+                    Fuas Seleccionados: {{form.Fuas.length}}
+                </span>
+                <span v-else>
+                    Fuas ingresados: {{  fuasManualesCounter }}
+                </span>
+
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -185,6 +224,9 @@ export default {
                 Anio: null,
                 Mes: null,
                 Correlativo: null,
+
+                FuasManuales: '',
+                PaqueteAuto: true,
             }),
 
             filtro: new Form({
@@ -249,7 +291,12 @@ export default {
 
                 return `${codigoEstablecimiento}-${this.form.Anio}-${this.form.Mes}`
             }
-        }
+        },
+
+        fuasManualesCounter() {
+            let lines = this.form.FuasManuales.split('\n')
+            return lines.filter(l => l.trim().length).length
+        },
     },
 
     methods: {
