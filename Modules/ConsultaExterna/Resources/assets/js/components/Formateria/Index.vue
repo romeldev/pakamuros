@@ -10,17 +10,20 @@
 
             <v-spacer></v-spacer>
 
-
-
-
-            <v-btn color="info" @click="openFua()" v-if="atencion.IdFua" rounded small>
-                <v-icon left>mdi-grid</v-icon>
-                FUA
+            <v-btn color="info" rounded small
+                @click="openFua()"
+                v-if="atencion.IdFua"
+            >
+                <v-icon left>mdi-grid</v-icon> FUA
             </v-btn>
 
             <v-menu offset-y v-if="atencion.IdFua">
                 <template v-slot:activator="{ on, attrs }">
-                    <v-btn icon small v-bind="attrs" v-on="on" :loading="synchronizingFua" title="Sincronizar FUA">
+                    <v-btn icon small v-bind="attrs" v-on="on"
+                        :loading="synchronizingFua"
+                        title="Sincronizar FUA"
+                        :disabled="!ateCeEditable"
+                    >
                         <v-icon>mdi-update</v-icon>
                     </v-btn>
                 </template>
