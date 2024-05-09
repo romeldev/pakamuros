@@ -31,7 +31,7 @@ export default [
         component: require('@moduleCE/views/reportes/his.vue').default,
     },
     {
-        path: "/spa/externa/reportes/his",
+        path: "/spa/externa/reportes/his-atenciones",
         name: "externa.reportes.his2",
         component: require('@moduleHis/views/reportes/his.vue').default,
     },

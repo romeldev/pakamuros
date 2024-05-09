@@ -19878,7 +19878,7 @@ __webpack_require__.r(__webpack_exports__);
   name: "externa.reportes.his",
   component: __webpack_require__(/*! @moduleCE/views/reportes/his.vue */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue")["default"]
 }, {
-  path: "/spa/externa/reportes/his",
+  path: "/spa/externa/reportes/his-atenciones",
   name: "externa.reportes.his2",
   component: __webpack_require__(/*! @moduleHis/views/reportes/his.vue */ "./Modules/His/Resources/assets/js/views/reportes/his.vue")["default"]
 }, {

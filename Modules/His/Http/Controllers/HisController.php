@@ -74,7 +74,7 @@ class HisController extends Controller
 
     public function validaAcceso($IdMedico){
         $rol = hasRol(1);
-        if(!$rol){ // si no es Administrador
+        if(!$rol){ // si no es Administrador verifica si le pertenece al medico
             $medico = isMedico();
             if( !$medico || $medico->IdMedico != $IdMedico){
                 return false;
@@ -104,14 +104,9 @@ class HisController extends Controller
 
         $atenciones = Atencion::with(['HisAtencion'])->where('Atenciones.IdServicioIngreso', $IdServicio)
             /*->whereNotExists(function ($query) {
-                $query->select(DB::connection('sqlsrv')->raw(1))
-                        ->from('[dbo].[HisAtenciones]')
-                        ->whereColumn('[dbo].[HisAtenciones].IdAtencion', 'Atenciones.IdAtencion');
-            })*/
-            /*->whereNotIn('Atenciones.IdAtencion', function ($query) {
-                $query->select('IdAtencion')
-                ->from('HisAtenciones')
-                ->connection('sqlsrv');
+                $query->select(DB::raw(1))
+                        ->from('HisAtenciones')
+                        ->whereColumn('IdAtencion', 'Atenciones.IdAtencion');
             })*/
             //->doesntHave('HisAtencion')
             ->where('Atenciones.idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
@@ -140,7 +135,7 @@ class HisController extends Controller
             ->orderBy('Atenciones.FechaIngreso')->get();
 
             $atenciones = $atenciones->filter(function ($atencion) {
-                return $atencion->HisAtencion === null; // Filtra registros donde HisAtencion es null
+                return $atencion->HisAtencion === null;
             });
 
         return AtencionHisResource::collection($atenciones);
