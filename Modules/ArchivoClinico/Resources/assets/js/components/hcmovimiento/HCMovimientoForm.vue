@@ -193,7 +193,7 @@
                                 {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
                               </td>
                               <td class="text-truncate">
-                                {{ $moment(item.fecha_cita,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') }}
+                                {{ $moment(item.fecha_cita).format('DD/MM/YYYY HH:mm') }}
                               </td>
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
                                 {{ item.ultimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
