@@ -215,8 +215,6 @@ class Cita extends ModelSIGH {
     }
 
     public function updateCitaTransferencia($cupo){
-        //dd($cita2->IdCita);
-        //$cita = Cita::find($cita2->IdCita);
 
         $fecha = Carbon::parse($cupo['Fecha']);
         
