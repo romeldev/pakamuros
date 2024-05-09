@@ -127,13 +127,12 @@ export default {
                 Direccion: null,
                 Telefono: null,
                 Celular: null,
-                Asegurado: null,
-                TieneSeguro: 2,
+                Asegurado: 2,
                 IdTipoSeguro: null,
                 OtroSeguro: null,
             },
             Captacion: {
-                FechaCap: moment().startOf('month').format('YYYY-MM-DD'),
+                FechaCaptacion: moment().startOf('month').format('YYYY-MM-DD'),
                 IdTipoCaso: null,
                 TiempoEnfAnios: null,
                 TiempoEnfMeses: null,
@@ -335,6 +334,17 @@ export default {
             this.form.Captacion.NroHospi = data.HospPorDiabetes12Meses;
             //laboratorio
             this.form.Laboratorio.Glicemia = data.Laboratorio.Glicemia;
+            this.form.Laboratorio.GlicemiaPostPrandial = data.Laboratorio.GlicemiaPostPrandial;
+            this.form.Laboratorio.TTG = data.Laboratorio.TTG;
+            this.form.Laboratorio.HemoGlicolisada = data.Laboratorio.HemoGlicolisada;
+            this.form.Laboratorio.Microalbuminuria = data.Laboratorio.Microalbuminuria;
+            this.form.Laboratorio.Proteinuria = data.Laboratorio.Proteinuria;
+            this.form.Laboratorio.ColesterolLDL = data.Laboratorio.ColesterolLDL;
+            this.form.Laboratorio.ColesterolHDL = data.Laboratorio.ColesterolHDL;
+            this.form.Laboratorio.ColesterolTotal = data.Laboratorio.ColesterolTotal;
+            this.form.Laboratorio.Trigliceridos = data.Laboratorio.Trigliceridos;
+            this.form.Laboratorio.CreatininaSerica = data.Laboratorio.CreatininaSerica;
+            //comorbilidad
         },
     },
 }

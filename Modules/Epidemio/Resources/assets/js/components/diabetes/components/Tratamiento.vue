@@ -99,7 +99,7 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdCumplimiento"
-                        :error-messages="errors.get('IdCumplimiento')" dense outlined />
+                        :items="indicadores" :error-messages="errors.get('IdCumplimiento')" dense outlined />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -108,6 +108,7 @@
 
 <script>
 import { Errors } from 'vform';
+import { mapState } from "vuex";
 export default {
     props: {
         data: {
@@ -127,6 +128,12 @@ export default {
         return {
             title: 'VI.- Tratamiento',
         }
+    },
+
+    computed: {
+        ...mapState({
+            indicadores: state => state.epidemio.diabetes.meta.IndicadoresCumplimientos || [],
+        }),
     },
     methods: {
         changeTratamiento() {

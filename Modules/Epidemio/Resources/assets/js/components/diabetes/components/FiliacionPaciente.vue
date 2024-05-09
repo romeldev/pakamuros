@@ -91,16 +91,16 @@
                                 :error-messages="errors.get('Direccion')" :readonly="readonly" dense outlined />
                         </v-col>
                         <v-col cols="auto">
-                            <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
-                                label="Tiene seguro?" dense :color="data.TieneSeguro ? 'success' : 'error'"
+                            <v-checkbox v-model="data.Asegurado" :error-messages="errors.get('Asegurado')"
+                                label="Tiene seguro?" dense :color="data.Asegurado ? 'success' : 'error'"
                                 class="custom-checkbox" hide-details :false-value="2" :true-value="1" />
                         </v-col>
-                        <v-col cols="4" v-if="data.TieneSeguro == 1">
+                        <v-col cols="4" v-if="data.Asegurado == 1">
                             <v-autocomplete label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
                                 :items="tiposSeguros" @change="changeSeguro()"
                                 :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined />
                         </v-col>
-                        <v-col cols="4" v-if="data.TieneSeguro == 1 && data.IdTipoSeguro == 10">
+                        <v-col cols="4" v-if="data.Asegurado == 1 && data.IdTipoSeguro == 10">
                             <v-text-field label="Otro seguro" hide-details="auto" v-model="data.OtroSeguro"
                                 :error-messages="errors.get('OtroSeguro')" :readonly="readonly" dense outlined />
                         </v-col>
@@ -150,7 +150,7 @@ export default {
             departamentos: state => state.epidemio.diabetes.meta.Departamentos || [],
         }),
         fechaNacimiento() {
-            return this.data.FechaNacimiento ? this.$moment(this.data.FechaNacimiento).format('DD-MM-YYYY') : null;
+            return this.data.FechaNacimiento ? this.$moment(this.data.FechaNacimiento).format('YYYY-MM-DD') : null;
         },
     },
     methods: {

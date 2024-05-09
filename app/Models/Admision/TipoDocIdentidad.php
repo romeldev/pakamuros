@@ -15,14 +15,14 @@ class TipoDocIdentidad extends ModelSIGH
         'CodigoHIS',
         'CodigoSIS',
         'CodigoRefcon',
-        'CodigoEpidemio',
+        'CodigoDiabetes',
     ];
 
     protected $casts = [
         'IdDocIdentidad' => 'integer',
         'CodigoSIS' => 'integer',
         'CodigoRefcon' => 'integer',
-        'CodigoEpidemio' => 'integer',
+        'CodigoDiabetes' => 'integer',
     ];
 
     public function scopeDisplaySelect($builder)

@@ -17,7 +17,7 @@ class Distrito extends ModelSIGH {
         'IdProvincia',
         'IdReniec',
         'nombreEncriptado',
-        'CodigoEpidemio',
+        'CodigoDiabetes',
     ];
 
     public function scopeDisplaySelect($builder)

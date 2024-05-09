@@ -21,7 +21,7 @@ class PacienteShowResource extends JsonResource
             'PrimerNombre' => $this->PrimerNombre,
             'SegundoNombre' => $this->SegundoNombre,
             'TercerNombre' => $this->TercerNombre,
-            'FechaNacimiento' => $this->FechaNacimiento,
+            'FechaNacimiento' => $this->FechaNacimiento->format('Y-m-d'),
             'NroDocumento' => $this->NroDocumento,
             'Telefono' => $this->Telefono,
             'DireccionDomicilio' => $this->DireccionDomicilio,

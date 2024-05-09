@@ -8,8 +8,8 @@
         <v-card-text>
             <v-row dense>
                 <v-col cols="6">
-                    <v-text-field label="FechaCapacitación" hide-details="auto" v-model="data.FechaCap"
-                        :error-messages="errors.get('FechaCap')" :readonly="readonly" dense outlined />
+                    <v-text-field label="Fecha Captación" hide-details="auto" v-model="data.FechaCaptacion"
+                        :error-messages="errors.get('FechaCaptacion')" :readonly="readonly" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
@@ -62,17 +62,6 @@
                     <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
                         v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
                         :readonly="readonly" dense outlined />
-                </v-col>
-                <v-col cols="4">
-                    <v-checkbox v-model="data.TieneSeguro" :error-messages="errors.get('TieneSeguro')"
-                        label="Tiene seguro?" dense :color="data.TieneSeguro ? 'success' : 'error'"
-                        class="custom-checkbox" hide-details>
-                    </v-checkbox>
-                </v-col>
-                <v-col cols="4" v-if="data.TieneSeguro">
-                    <v-text-field label="Tipo seguro" hide-details="auto" v-model="data.IdTipoSeguro"
-                        :error-messages="errors.get('IdTipoSeguro')" :readonly="readonly" dense outlined>
-                    </v-text-field>
                 </v-col>
             </v-row>
 

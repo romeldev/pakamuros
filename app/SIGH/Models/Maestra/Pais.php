@@ -15,7 +15,7 @@ class Pais extends ModelSIGH {
     protected $fillable = [
         'Codigo',
         'Nombre',
-        'CodigoEpidemio'
+        'CodigoDiabetes'
     ];
 
     public function scopeDisplaySelect($builder)

@@ -7,11 +7,11 @@ use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\GradoInstruccion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Epidemio\Models\EstadoCaso;
-use Modules\Epidemio\Models\IndicadorCumplimiento;
-use Modules\Epidemio\Models\TipoCaso;
-use Modules\Epidemio\Models\TipoDiabetes;
-use Modules\Epidemio\Models\TipoSeguro;
+use Modules\Epidemio\Models\Diabetes\EstadoCaso;
+use Modules\Epidemio\Models\Diabetes\IndicadorCumplimiento;
+use Modules\Epidemio\Models\Diabetes\TipoCaso;
+use Modules\Epidemio\Models\Diabetes\TipoDiabetes;
+use Modules\Epidemio\Models\Diabetes\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
 use Modules\Common\Models\Parametro;
 

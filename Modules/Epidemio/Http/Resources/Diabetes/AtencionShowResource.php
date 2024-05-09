@@ -2,10 +2,9 @@
 
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
-use App\SIGH\Models\Common\Atencion;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Arr;
+use Modules\Epidemio\Models\Diabetes\ConfigLab;
 
 class AtencionShowResource extends JsonResource
 {
@@ -44,63 +43,39 @@ class AtencionShowResource extends JsonResource
     public function laboratorio(): array
     {
         $values = [];
+        $configsLab = ConfigLab::all();
+        $codigos = $configsLab->pluck('Codigo');
+        // $ordenes = \Modules\Laboratorio\Models\v1\Orden::whereHas('Examenes', function ($query) {
+        //     $query->whereHas('Plantilla', function ($query) {
+        //         $query->whereIn('codigo', ['82947', '83036', '82043', '84180', '83721', '82465', '84478', '83718', '82565']);
+        //     });
+        // })
+        // ->whereNotNull('IdReceta')
+        // ->take(10)
+        // ->orderBy('FechaCreacion', 'desc')
+        // ->get();
+        // dd($ordenes->toArray());
         $recetasLab = $this->RecetasServ->where('IdPuntoCarga', 2);
-        $recetasLab->load('OrdenLab.Examenes.Pruebas');
+        // $recetasLab->load('OrdenLab.Examenes.Pruebas');
+        $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
+            $query->whereHas('Plantilla', function ($query) use ($codigos) {
+                $query->whereIn('codigo', $codigos->toArray());
+            })->with(['Pruebas', 'Plantilla']);
+        }]);
+        // dd($recetasLab->toArray());
+
         foreach ($recetasLab as $value) {
             $ordenLab = $value->OrdenLab;
             if (!$ordenLab)  continue;
             foreach ($ordenLab->Examenes as $examen) {
+                $config = $configsLab->where('Codigo', $examen->Plantilla->codigo)->first();
+                if (!$config)  continue;
                 foreach ($examen->Pruebas as $prueba) {
-                    dd($prueba->toArray());
+                    $values[$config->Parametro] = $prueba->Resultado;
+                    continue;
                 }
             }
         }
         return $values;
     }
-    // public function toArray($request)
-    // {
-    //     $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
-    //     return [
-    //         'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
-    //         'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
-
-    //         'Paciente' => new PacienteShowResource($this->Paciente),
-
-    //         'Diagnosticos' => AtencionDiagnosticoResource::collection($this->AtencionDiagnosticos),
-
-    //         'RecetasFarm' =>  RecetaFarmResource::collection($this->RecetasFarm),
-
-    //         'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
-
-    //         'Interconsultas' => InterconsultaShowResource::collection($this->AtencionInterconsultas),
-    //         'InterconsultasOld' => InterconsultaOldShowResource::collection($this->solicitudesEspecialidades),
-    //         'Files'             => AtencionFileResource::collection($this->files),
-
-    //         'Egreso' => new EgresoResource($this),
-
-    //         'SolicitudesProcedimientos' => SolicitudProcedimientoResource::collection($this->SolicitudesProcedimientos),
-
-    //         'Triaje' => new TriajeCeResource($this->atencionCe),
-
-    //         'OrdenesTerapias' => OrdenTerapiaResource::collection($this->OrdenesTerapias),
-
-    //         'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
-
-    //         'Consulta' => new ConsultaResource($this),
-
-    //         'IdFua' => $this->Fua->IdFua ?? null,
-
-    //         //ESTANCIA ACTUAL
-    //         'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
-    //         //DATOS ACTUALES
-    //         'DatosActuales' => [
-    //             'IdServicio' => $ServicioActual->IdServicio,
-    //             'Servicio' => $ServicioActual->Nombre,
-    //             'IdTipoServicio' => $ServicioActual->IdTipoServicio,
-    //             'TipoServicio' => $ServicioActual->TipoServicio->Descripcion,
-    //             'TipoServicioAbreviatura' => $ServicioActual->TipoServicio->Abreviatura,
-    //         ],
-    //         'CuentaInfo' => $this->InfoText,
-    //     ];
-    // }
 }

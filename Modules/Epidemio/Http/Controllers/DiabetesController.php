@@ -34,39 +34,12 @@ class DiabetesController extends Controller
     {
         $hideFutures = $request->hideFutures;
         $query = Atencion::with([
-            'cuenta',
-            'Estancias',
-            'Estancias.Servicio',
-            'Estancias.Diagnostico',
-            'Estancias.MedicoRecibe.Empleado',
-            'Estancias.MedicoEnvia.Empleado',
-            'Estancias.Cama',
-            'Estancias.Cama.ServicioPropietario',
-            'Estancias.Cama.ServicioUbicacionActual',
-            'Estancias.Cama.TipoCama',
-            'Estancias.Cama.EstadoCama',
-
-            'AtencionDiagnosticos',
-            'AtencionDiagnosticos.Diagnostico',
-            'AtencionDiagnosticos.SubClasificacionDx',
-            'AtencionDiagnosticos.OrdenDx',
-
-            'RecetasFarm',
-            'RecetasFarm.Estado',
-            'RecetasFarm.PuntoCarga',
-            'RecetasFarm.Detalles.Item',
-
-            'RecetasServ',
-            'RecetasServ.Estado',
-            'RecetasServ.PuntoCarga',
-            'RecetasServ.Detalles.Item',
-
-            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+            'AtencionCe',
+            'EpiPaciente.CePorDiabetes12Meses',
+            'EpiPaciente.HospPorDiabetes12Meses',
 
             'medicoIngreso.empleado',
-            'tipoServicio',
-            'servicioIngreso',
-            'datosAdicionales',
+            'RecetasServ',
         ])
             ->orderBy('FechaIngreso', 'desc')
             ->orderBy('HoraIngreso', 'desc');
