@@ -171,22 +171,14 @@ class CitaController extends Controller
             }
 
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
-            $auditoria = $citaActual->toArray();
+            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
 
-            $this->updateCita($citaActual, $cupo);
-
-            $atencion= Atencion::find($cita['IdAtencion']);
-
-            $this->updateAtencion($atencion, $cupo);
-
+            $citaActualizada = $citaActual->updateCitaTransferencia($cupo);
+           
             (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
-
-            $citaActualizada =  Cita::find($cita['IdCita']);
 
             event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
             event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
-
-            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $auditoria);
 
             DB::connection('sigh')->commit();
             return response()->json(['message' => '']);
@@ -220,27 +212,5 @@ class CitaController extends Controller
         return false;
     }
 
-    public function updateCita($cita, $cupo){
-        Cita::find($cita->IdCita)->update([
-            'IdProgramacion'=> $cupo['IdProgramacion'],
-            'Fecha'         => $cupo['Fecha'],
-            'HoraInicio'    => $cupo['HoraInicio'],
-            'HoraFin'       => $cupo['HoraFin'],
-            'IdMedico'      => $cupo['IdMedico'],
-            'IdEspecialidad'=> $cupo['IdEspecialidad'],
-            'IdServicio'    => $cupo['IdServicio'],
-            'EsCitaAdicional' => 0
-        ]);
-    }
-
-    public function updateAtencion($atencion, $cupo){
-        Atencion::find($atencion->IdAtencion)->update([
-            'FechaIngreso'      => $cupo['Fecha'],
-            'HoraIngreso'       => $cupo['HoraInicio'],
-            'IdMedicoIngreso'   => $cupo['IdMedico'],
-            'IdEspecialidad'    => $cupo['IdEspecialidad'],
-            'IdServicioIngreso' => $cupo['IdServicio'],
-
-        ]);
-    }
+    
 }
