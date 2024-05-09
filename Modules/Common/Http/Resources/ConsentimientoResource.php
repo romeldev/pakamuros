@@ -28,8 +28,8 @@ class ConsentimientoResource extends JsonResource
                 'apellidospaterno'=> $testigo->ApellidoPaterno,
                 'apellidosmaterno'=> $testigo->ApellidoMaterno,
                 'dni'=> $testigo->DNI,
-                // 'id'=> $testigo->id,
-                
+                'id'=> $testigo->id,
+         
 
             );
         }
@@ -52,8 +52,12 @@ class ConsentimientoResource extends JsonResource
             'NroHistoria' => $this->paciente->NroHistoriaClinica ?? null,
             'ApellidosNombres' => $this->paciente->ApellidosNombres ?? null,
             'DniNroDocumento' => $this->paciente->NroDocumento ?? null,
+            'Edad' => $this->paciente->Edad ?? null,
+            'ApellidosyNombres' => $this->empleado->ApellidosNombres ?? null,
+            'DNIE' => $this->empleado->DNI ?? null,
             'ApellidoPaterno' => $this->testigo->ApellidoPaterno ?? null,
             'ApellidoMaterno' => $this->testigo->ApellidoMaterno ?? null,
+            'DireccionDomicilio' => $this->testigo->DireccionDomicilio ?? null,
             'Nombres' => $this->testigo->Nombres ?? null,
             'DNI' => $this->testigo->DNI ?? null,
            // 'id' => $this->testigo->id ?? null,

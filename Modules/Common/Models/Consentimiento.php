@@ -10,6 +10,7 @@ use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Testigo;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Support\Facades\Auth;
 
@@ -51,6 +52,10 @@ class Consentimiento extends ModelBase
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'idCuentaAtencion', 'IdAtencion');
+    }
+    public function empleado()
+    {
+        return $this->belongsTo(Empleado::class, 'empleado_id', 'IdEmpleado');
     }
 
     public static function store($request)

@@ -99,14 +99,29 @@
                             </v-btn>
                         </template>
                         <v-list dense>
+                            <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                <v-list-item-title>
+                                    <v-icon left>mdi-file</v-icon>
+                                    Reporte
+                                </v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="clickCrud('show', item, index )" v-if="$canItem('AtencionesTriaje', 'Consultar')">
-                                <v-list-item-title>Ver</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon left  color="blue">mdi-eye</v-icon>
+                                    Ver
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item, index )" v-if="$canItem('AtencionesTriaje', 'Modificar')">
-                                <v-list-item-title>Editar</v-list-item-title>
+                                <v-list-item-title>
+                                    <v-icon left color="green">mdi-pencil</v-icon>
+                                    Editar
+                                </v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="$canItem('AtencionesTriaje', 'Eliminar')">
-                                <v-list-item-title>Eliminar</v-list-item-title>
+                                <v-list-item-title  class="error--text">
+                                    <v-icon left color="error">mdi-delete</v-icon>
+                                    Eliminar
+                                </v-list-item-title>
                             </v-list-item>
                         </v-list>
                     </v-menu>
@@ -242,6 +257,11 @@ export default {
             }else{
                 this.getData()
             }
+        },
+        generaReporte(item) {
+            console.log(item)
+            // window.open(`/common/consentimientos/pdf`);
+            window.open(`/common/consentimientos/pdf/${item.id}`);
         },
     }
 }

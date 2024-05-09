@@ -380,85 +380,26 @@ export default {
         }
     },
 
-
-
-        // removeDetail(index) {
-        //     let testigo_id = index.testigo_id; // Suponiendo que el ID del testigo se llama 'id'
-        //     console.log('---->', index);
-
-        //     axios.get(`/common/detalle_testigo/${testigo_id}`)
-        //         .then(response => {
-        //             let rpta = response.data;
-        //             console.log(rpta);
-
-        //             if (rpta.response === 'success') {
-        //                 console.log('elimino1');
-        //                 this.$toast('success', rpta.message);
-
-        //                 // Encuentra el índice del objeto en this.form y elimínalo
-        //                 let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
-        //                 if (idx !== -1) {
-        //                     this.form.splice(idx, 1);
-        //                 }
-        //             } else {
-        //                 console.log('elimino2');
-        //                 this.$toast('error', rpta.message);
-        //             }
-        //         })
-        //         .catch(error => {
-        //             console.error('Error al eliminar detalle:', error);
-        //         });
-        // },
-        //   removeDetail(index) {
-        //         let testigo_id = index.testigo_id;
-        //         console.log('verificar---->', index);
-
-        //         // Verifica si testigo_id está definido
-        //         if (testigo_id !== undefined) {
-        //             axios.get(`/common/detalle_testigo/${testigo_id}`)
-        //                 .then(response => {
-        //                     let rpta = response.data;
-        //                     console.log(rpta);
-
-        //                     if (rpta.response === 'success') {
-        //                         console.log('elimino1');
-        //                         this.$toast('success', rpta.message);
-
-        //                         // Encuentra el índice del objeto en this.form y elimínalo
-        //                         let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
-        //                         if (idx !== -1) {
-        //                             this.form.splice(idx, 1);
-        //                         }
-        //                     } else {
-        //                         console.log('elimino2');
-        //                         this.$toast('error', rpta.message);
-        //                     }
-        //                 })
-        //                 .catch(error => {
-        //                     console.error('Error al eliminar detalle:', error);
-        //                 });
-        //         } else {
-        //             console.error('ID de testigo no definido.');
-        //         }
-        //     },
                 removeDetail(index) {
-            let id = index.id; // Suponiendo que el ID del consentimiento se llama 'consentimiento_id'
-            let testigo_id = index.testigo_id;
-            console.log('verificar---->', index);
-
+            let id_testigo = index.id; // Suponiendo que el ID del consentimiento se llama 'consentimiento_id'
+            let id_consentimietno = this.form.id;
+            console.log('id_testigo---->', id_testigo);
+            console.log('id_consentimietno---->', id_consentimietno);
+              
             // Verifica si consentimiento_id y testigo_id están definidos
-            if (id !== undefined && testigo_id !== undefined) {
-                axios.get(`/common/detalle_testigo/${id}/${testigo_id}`)
+            if (id_consentimietno !== undefined && id_testigo !== undefined) {
+                axios.get(`/common/detalle_testigo/${id_consentimietno}/${id_testigo}`)
                     .then(response => {
                         let rpta = response.data;
                         console.log(rpta);
+                        return;
 
                         if (rpta.response === 'success') {
                             console.log('elimino1');
                             this.$toast('success', rpta.message);
 
                             // Encuentra el índice del objeto en this.form y elimínalo
-                            let idx = this.form.findIndex(item => item.testigo_id === testigo_id);
+                            let idx = this.form.findIndex(item => item.id_testigo === id_testigo);
                             if (idx !== -1) {
                                 this.form.splice(idx, 1);
                             }
@@ -539,6 +480,7 @@ export default {
                     // const {data} = await this.form.get(`/ce/triajes/${item.IdAtencion}`)
                     let {data} = await this.form.get(`/common/consentimientos/${item.id}`)
                     // console.log('param2sedi11111t-->',data.data); //traigo los datos del back;
+                    console.log('editar-->',data);
 
                     let paciente = {
                         "IdPaciente": data.data.paciente_id,
@@ -568,7 +510,7 @@ export default {
                             'apellidospaterno': i.apellidospaterno,
                             'apellidosmaterno': i.apellidosmaterno,
                             'dni': i.dni,
-                            'testigo_id': i.datatestigos,
+                            'id': i.id,
                         }
                         this.form.testigos.push(data)
                     });

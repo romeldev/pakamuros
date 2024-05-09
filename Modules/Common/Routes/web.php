@@ -17,6 +17,9 @@ Route::prefix('common')->group(function() {
     Route::get('/', 'CommonController@index');
 
     Route::post('/terminal', 'TerminalController@index');
+    // Route::get('consentimientos/{fua}/pdf', 'ConsentimientoReporteController@pdf');
+     Route::get('consentimientos/pdf/{id}', 'ConsentimientoReporteController@pdf');
+     Route::get('pdf', 'ConsentimientoReporteController@pdf');
 
     // RECETAS FARMACIA
     Route::apiResource('/receta-servs', 'RecetaServController');
@@ -73,6 +76,12 @@ Route::prefix('common')->group(function() {
 
     Route::prefix('catalogo')->group(function() {
         Route::get('paquetes', 'CatalogoController@catalogoPaquetes');
+    });
+    
+    // Consentimiento
+    Route::group(['prefix' => 'reporte'], function () {
+        Route::get('ici_diario', 'ConsentimientoReporteController@reporte_ici_diario');
+       
     });
 
     //  FILE ATENCION
@@ -136,7 +145,7 @@ Route::prefix('common')->group(function() {
         Route::get('consentimientos/buscar/atencion-cuenta', 'ConsentimientoController@buscarAtencionCuenta');
         Route::get('consentimientos/buscar/atencion-paciente', 'ConsentimientoController@buscarAtencionPaciente');
         Route::get('consentimientos/buscar/atencion-paciente/{paciente}', 'ConsentimientoController@buscarAtencionPaciente');
-        Route::get('detalle_testigo/{id}', 'ConsentimientoController@detalle_testigo');
+        Route::get('detalle_testigo/{id_concentimie}/{id_testigo}', 'ConsentimientoController@detalle_testigo');
 
         Route::apiResource('/departamentos','DepartamentoHospitalController')
         ->parameters(['departamentos' => 'departamentos']);

@@ -137,81 +137,22 @@ class ConsentimientoController extends Controller
                 'paciente' => $datosPaciente,
             ]);
         }
-        // public function detalle_testigo($id){
-
-        //     DB::beginTransaction();
-
-        //     try {
-        //         // Obtener el registro de Consentimientos
-        //         $consentimiento = Consentimiento::find($id);
-        //         dd($id);
-
-        //         // Verificar si el consentimiento existe
-        //         if (!$consentimiento) {
-        //             throw new \Exception("El consentimiento con ID $id no existe.");
-        //         }
-
-        //         // Decodificar la cadena JSON de testigo_id
-        //         $testigosIds = json_decode($id->testigo_id);
-
-
-        //         // Eliminar el ID específico del testigo
-        //         // Supongamos que queremos eliminar el testigo con ID 2
-        //         $testigoIdAEliminar = 2;
-        //         $key = array_search($testigoIdAEliminar, $testigosIds);
-        //         if ($key !== false) {
-        //             unset($testigosIds[$key]);
-        //         }
-
-        //         // Codificar nuevamente la matriz en formato JSON
-        //         $consentimiento->testigo_id = json_encode(array_values($testigosIds));
-
-        //         // Guardar los cambios en el registro de Consentimientos
-        //         $consentimiento->save();
-
-        //         // Confirmar la transacción si la operación fue exitosa
-        //         DB::commit();
-
-        //         return response()->json(['response' => 'success','message' => 'Testigo eliminado correctamente']);
-        //     } catch (\Exception $e) {
-        //         // Revertir la transacción en caso de error
-        //         DB::rollBack();
-
-        //         // Devolver una respuesta JSON con el mensaje de error
-        //         return response()->json(['response' => 'error','message' => $e->getMessage()]);
-        //     }
-        // }
-        public function detalle_testigo($id){
+       
+        public function detalle_testigo($id_concentimie,$id_testigo){
 
             DB::beginTransaction();
         
             try {
                 // Obtener el registro de Consentimientos
-                $consentimiento = Consentimiento::find($id);
-        
-                // Verificar si el consentimiento existe
-                if (!$consentimiento) {
-                    throw new \Exception("El consentimiento con ID $id no existe.");
-                }
-        
-                // Decodificar la cadena JSON de testigo_id del consentimiento
-                $testigosIds = json_decode($consentimiento->testigo_id);
-        
-                // Eliminar el ID específico del testigo
-                // Supongamos que queremos eliminar el testigo con ID 2
-                $testigoIdAEliminar = 2;
-                $key = array_search($testigoIdAEliminar, $testigosIds);
-                if ($key !== false) {
-                    unset($testigosIds[$key]);
-                }
-        
-                // Codificar nuevamente la matriz en formato JSON
-                $consentimiento->testigo_id = json_encode(array_values($testigosIds));
-        
-                // Guardar los cambios en el registro de Consentimientos
+                $consentimiento = Consentimiento::find($id_concentimie);
+                $testigos_ids = json_decode($consentimiento->testigo_id);
+
+                $testigos_ids = array_values(array_diff($testigos_ids, array($id_testigo)));
+
+
+                $consentimiento->testigo_id = json_encode($testigos_ids);
                 $consentimiento->save();
-        
-                // Confirmar la transacción si la operación fue exitosa
+
                 DB::commit();
         
                 return response()->json(['response' => 'success','message' => 'Testigo eliminado correctamente']);
