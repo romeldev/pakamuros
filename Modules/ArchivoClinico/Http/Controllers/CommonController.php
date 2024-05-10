@@ -157,20 +157,17 @@ class CommonController extends Controller
         $meta['motivoMovimiento']       = MotivoMovimientoHistoria::displaySelect();
         $meta['servicio']               = Consultorio::where('idEstado',1)->displaySelect();
         $meta['empleado']               = [
-                                            'EmpleadoId' => auth()->user()->IdEmpleado,
-                                            'ApellidoPaterno' => auth()->user()->ApellidoPaterno,
-                                            'ApellidoMaterno' => auth()->user()->ApellidoMaterno,
-                                            'Nombres' => auth()->user()->Nombres,
-                                            'EmpleadoNombres' => auth()->user()->Nombres .' '.auth()->user()->ApellidoPaterno .' '.auth()->user()->ApellidoMaterno,
-                                            'Usuario' => auth()->user()->Usuario,
-                                        ];
+                                            [
+                                                'value' => auth()->user()->IdEmpleado,
+                                                'text' => auth()->user()->ApellidoPaterno . ' ' . auth()->user()->ApellidoMaterno .' '.auth()->user()->Nombres,
+                                            ]
+                                          ];
+
         $meta['idArchivoClinico']         = Parametro::where('Tipo','ID')
                                                     ->where('Codigo','ARCHIVO_CLINICO')
                                                     ->select('ValorInt')
                                                     ->first();
-
-
-
+                                                    
         return response()->json($meta);
     }
 
