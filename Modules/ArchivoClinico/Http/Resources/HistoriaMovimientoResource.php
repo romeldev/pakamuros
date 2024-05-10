@@ -25,6 +25,7 @@ class HistoriaMovimientoResource extends JsonResource
         return [
             'paciente_id'               => $this->IdPaciente,
             'fecha_cita'                => Carbon::parse($this->FechaMovimiento)->format('Y-m-d H:i:s'),
+            'fecha_solicitud'           => null,
             'hc'                        => $this->NroHistoriaClinica,
             'forma_pago'                => null,
             'servicio'                  => $destino,
