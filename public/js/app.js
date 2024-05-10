@@ -86066,7 +86066,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               data = _context2.sent;
               if (data) {
                 index = _this2.items.findIndex(function (e) {
-                  return e.Id = id;
+                  return e.Id == id;
                 });
                 if (index >= 0) _this2.items.splice(index, 1);
               }

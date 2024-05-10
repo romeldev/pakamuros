@@ -31,7 +31,7 @@ class AtencionHisResource extends JsonResource
                 'IdLab3'    =>  $dx->IdHisLab3,
                 'Codigo'    =>  trim($dx->Diagnostico->codigoCIEsinPto) ,//$dx->Diagnostico->Codigo,
                 'TipoAct'   =>  'DX',
-                'IdSubClasificacionDX'  => $dx->IdSubclasificacionDx
+                'IdSubclasificacionDx'  => $dx->IdSubclasificacionDx
             ];
             $detalles->push($item);
             $counter++;

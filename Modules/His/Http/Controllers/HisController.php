@@ -53,6 +53,7 @@ class HisController extends Controller
 
     public function registrar(Request $request){
         $data = $request->all();
+        //dd($data);
         DB::beginTransaction();
         try{
 
