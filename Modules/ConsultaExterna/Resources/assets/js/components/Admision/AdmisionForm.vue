@@ -42,7 +42,7 @@
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
-                        <row>
+                        <v-row>
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
@@ -192,17 +192,6 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <!--v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
-                                                    label="Cuenta"
-                                                    v-model="form.IdCuentaVinculada"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdCuentaVinculada')"
-                                                    :error-messages="form.errors.get('IdCuentaVinculada')"
-                                                    
-                                                ></v-text-field>
-                                            </v-col-->
-                                            <!-- IdOrdenPago -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
                                                     label="N° Orden"
@@ -219,7 +208,7 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
-                        </row>
+                        </v-row>
                         
                     </v-col>
                     

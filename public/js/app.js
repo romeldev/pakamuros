@@ -83935,9 +83935,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _context.next = 2;
+              if (!data.IdRecetaV) {
+                _context.next = 4;
+                break;
+              }
+              _this.$store.dispatch("SHOW_CONFIRM", {
+                title: "",
+                message: 'La cita tiene una cuenta vinvulada',
+                callback: function callback() {
+                  _this.transferirCita(data);
+                }
+              });
+              _context.next = 6;
+              break;
+            case 4:
+              _context.next = 6;
               return _this.transferirCita(data);
-            case 2:
+            case 6:
             case "end":
               return _context.stop();
           }
@@ -198055,7 +198069,7 @@ var render = function render() {
       cols: "12",
       sm: "6"
     }
-  }, [_c("row", [_c("v-col", {
+  }, [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }

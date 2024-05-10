@@ -165,7 +165,15 @@ export default {
         },
 
         async onSelect(data) {
-            await this.transferirCita(data);
+            if (data.IdRecetaV) {
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: 'La cita tiene una cuenta vinvulada',
+                    callback: () => {
+                        this.transferirCita(data);
+                    },
+                });
+            }else await this.transferirCita(data);
         },
 
         async open(programacion, item) {
