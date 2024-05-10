@@ -25,29 +25,30 @@ class ConsultorioResource extends JsonResource
             'Activo' => $this->Activo,
             'IdProducto' => $this->IdProducto,
             'EsPuntoCarga' => $this->PuntoCarga->IdPuntoCarga? true: false,
-            
+
             'IdTipoSexo' => $this->IdTipoSexo,
             'IdTipoEdad' => $this->IdTipoEdad,
             'EdadMinima' => $this->EdadMinima,
             'EdadMaxima' => $this->EdadMaxima,
-            
+
             'GeneraFuaEnCita' => $this->GeneraFuaEnCita,
             'CostoCeroCe' => $this->CostoCeroCE==='S',
             'RequiereTriaje' => $this->RequiereTriaje,
-            
+
             'UsaModuloNinoSano' => $this->UsaModuloNinoSano,
             'UsaModuloMaterno' => $this->UsaModuloMaterno,
-            
+
             'EsTriajeEmer' => $this->EsTriajeEmer,
             'EsTopicoEmer' => $this->EsTopicoEmer,
             'EsObservacionEmer' => $this->EsObservacionEmer,
-            
+
             'CodigoRenaes' => $this->CodigoRenaes,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
             'Color' => $this->Color,
+            'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
+            'UsaModuloOdontologico' => $this->UsaModuloOdontologico,
 
             'Servicio' => $this->Servicio->Nombre,
-            'CondicionMaterna' => $this->servicios->CondicionMaterna,
             'Codigo' => $this->servicios->Codigo,
 
 
@@ -66,7 +67,7 @@ class ConsultorioResource extends JsonResource
             case 1:$EdadMinima =$this->EdadMinima/365; break;
             case 2:$EdadMinima =$this->EdadMinima/30;break;
             case 3:$EdadMinima =$this->EdadMinima;break;
-            case 4:$EdadMinima =$this->EdadMinima;break;            
+            case 4:$EdadMinima =$this->EdadMinima;break;
         }
         return $EdadMinima;
     }
@@ -76,7 +77,7 @@ class ConsultorioResource extends JsonResource
             case 1:$EdadMaxima =$this->EdadMaxima/365; break;
             case 2:$EdadMaxima =$this->EdadMaxima/30;break;
             case 3:$EdadMaxima =$this->EdadMaxima;break;
-            case 4:$EdadMaxima =$this->EdadMaxima;break;            
+            case 4:$EdadMaxima =$this->EdadMaxima;break;
         }
         return $EdadMaxima;
     }

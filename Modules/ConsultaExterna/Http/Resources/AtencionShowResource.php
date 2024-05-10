@@ -66,6 +66,9 @@ class AtencionShowResource extends JsonResource
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
+            'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
+            'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
+            'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
             'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
             'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
@@ -103,7 +106,7 @@ class AtencionShowResource extends JsonResource
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
-               
+
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 

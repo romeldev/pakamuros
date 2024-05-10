@@ -15,9 +15,6 @@ class AddCondicionMaternaToAtenciones extends Migration
     {
         Schema::connection('sigh')->table('Atenciones', function (Blueprint $table) {
             $table->integer('CondicionMaterna')->nullable();
-          
-
-
         });
     }
 
