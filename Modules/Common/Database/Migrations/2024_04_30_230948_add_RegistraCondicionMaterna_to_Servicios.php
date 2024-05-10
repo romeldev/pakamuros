@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddCondicionMaternaToServicios extends Migration
+class AddRegistraCondicionMaternaToServicios extends Migration
 {
     /**
      * Run the migrations.
@@ -14,8 +14,8 @@ class AddCondicionMaternaToServicios extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->integer('CondicionMaterna')->nullable();
-          
+            $table->boolean('RegistraCondicionMaterna')->default(false);
+
 
 
         });
@@ -29,7 +29,7 @@ class AddCondicionMaternaToServicios extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('CondicionMaterna');
+            $table->dropColumn('RegistraCondicionMaterna');
         });
     }
 }

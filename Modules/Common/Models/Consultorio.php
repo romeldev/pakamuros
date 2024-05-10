@@ -44,7 +44,7 @@ class Consultorio  extends ModelSIGH
         'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
-        'CondicionMaterna',
+        'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
     ];
 
@@ -67,6 +67,7 @@ class Consultorio  extends ModelSIGH
         'UsaModuloNinoSano' => 'boolean',
         'UsaModuloMaterno' => 'boolean',
         'UsaModuloOdontologico' => 'boolean',
+        'RegistraCondicionMaterna' => 'boolean',
 
         'EsTriajeEmer' => 'boolean',
         'EsTopicoEmer' => 'boolean',
@@ -134,7 +135,7 @@ class Consultorio  extends ModelSIGH
         $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
-        $this->CondicionMaterna = $request->CondicionMaterna;
+        $this->RegistraCondicionMaterna = $request->RegistraCondicionMaterna;
         $this->UsaModuloOdontologico =$request->UsaModuloOdontologico;
         $this->save();
 
@@ -162,7 +163,7 @@ class Consultorio  extends ModelSIGH
     public function saveServicios($data)
     {
         // $servicios = new Servicio();
-        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['CondicionMaterna' =>  $data->CondicionMaterna]); //Actualizo con estado 1
+        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['RegistraCondicionMaterna' =>  $data->RegistraCondicionMaterna]); //Actualizo con estado 1
 
     }
 

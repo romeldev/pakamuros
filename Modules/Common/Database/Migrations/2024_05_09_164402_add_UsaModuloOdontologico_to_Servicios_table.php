@@ -15,7 +15,7 @@ class AddUsaModuloOdontologicoToServiciosTable extends Migration
     {
         if (!Schema::connection('sigh')->hasColumn('Servicios', 'UsaModuloOdontologico')) {
             Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-                $table->integer('UsaModuloOdontologico')->default(false);
+                $table->boolean('UsaModuloOdontologico')->default(false);
             });
         }
     }
