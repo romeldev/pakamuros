@@ -90,9 +90,9 @@ class MovimientoHCController extends Controller
         $tipoServicio = $tipoMotivoServicio[intval($request->IdMotivo)];
 
         $data = HistoriaSolicitada::with(['atencion:IdAtencion,IdCuentaAtencion,IdFormaPago,idFuenteFinanciamiento',
-                                    'servicio:IdServicio,Nombre',
+                                    'servicio:IdServicio,Nombre,CostoCeroCE,Triaje',
                                     'atencion.cuenta:IdCuentaAtencion',
-                                    'atencion.ordenesServicio:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
+                                    'atencion.ordenesServicio',//:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
@@ -134,64 +134,6 @@ class MovimientoHCController extends Controller
         return HistoriaSolicitadaResource::collection($data);
     }
 
-    /*public function listHospitalizacionFilter( Request $request){
-        $this->validate($request, [
-            'IdMotivo' => 'required',
-            'fecha' => 'required',
-            'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
-        ]);
-
-        $tipoMotivoServicio = [
-            1 =>  1, //CE
-            2 =>  3, // HOSPI
-            3 =>  2// EMER
-        ];
-        $tipoServicio = $tipoMotivoServicio[intval($request->IdMotivo)];
-
-        $data  = Atencion::with(['servicioIngreso:IdServicio,Nombre',
-                                'paciente:IdPaciente,NroHistoriaClinica,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre',
-                                'formaPago:IdTipoFinanciamiento,Descripcion,GeneraPago',
-                                'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
-                                'ultimoMovimiento.destino:IdServicio,Nombre',
-                                'facturacionCuentasAtencion:IdCuentaAtencion,IdEstado'
-                                ])
-                                ->where('IdTipoServicio','=',$tipoServicio)
-                                //->whereDate('FechaIngreso','>=','2024-01-01')
-                                ->when($request->hc, function($q, $value){
-                                    $q->whereHas('paciente', function ($q) use ($value) {
-                                        $q->where('NroHistoriaClinica','=', $value);
-                                    });
-                                })
-                                ->when($request->servicio_destino, function($q, $value){
-                                    $q->where('IdServicioIngreso','=', $value);
-                                })
-                                ->when(!$request->hc, function ($q) use ($request) {
-                                    $q->when($request->fecha, function ($q) use ($request) {
-                                        if ($request->operadorFiltro) {
-                                            if ($request->operadorFiltro == 'entre') {
-                                                $q->whereDate('FechaIngreso', '>=', $request->fecha)
-                                                    ->whereDate('FechaIngreso', '<=', $request->fecha_hasta ? $request->fecha_hasta : $request->fecha);
-                                            } else {
-                                                $q->whereDate('FechaIngreso', $request->operadorFiltro, $request->fecha);
-                                            }
-                                        } else {
-                                            $q->whereDate('FechaIngreso', '=', $request->fecha);
-                                        }
-                                    })
-                                    ->when($request->turno != 'X', function($q)use ($request){
-                                        if($request->turno == 'M'){
-                                            $q->whereTime('HoraIngreso', '<=', '12:59:00');
-                                        }else{
-                                            $q->whereTime('HoraIngreso', '>=', '13:00:00');
-                                        }
-                                    });
-                                })
-                                ->get();
-
-        return AtencionHospResource::collection($data);
-
-    }*/
-
     public function listEmpleadoFilter(Request $request){
         $data = trim($request->data);
         return  Empleado::when($data, function($q, $value){
@@ -200,10 +142,13 @@ class MovimientoHCController extends Controller
     }
 
     public function hcLast(Request $request){
+
         $data = Paciente::selectRaw('IdPaciente,NroHistoriaClinica hc, CONCAT(ApellidoPaterno, \' \', ApellidoMaterno, \' \', PrimerNombre) as pacienteNombre')
                                 ->with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
-                                ->where('NroHistoriaClinica', '=', $request->hc)->get();
+                                ->where('NroHistoriaClinica', '=', $request->hc)
+                                ->first();
+
        return response()->json($data);
     }
 
@@ -260,13 +205,17 @@ class MovimientoHCController extends Controller
     }
 
     public function movimientoGenerico(Request $request){
+
         $this->validate($request, [
             'hc'                => 'required',
             'servicio_destino'  => 'required'
         ]);
+        
         $data = Paciente::with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
-                                ->where('NroHistoriaClinica', '=', $request->hc)->get();
+                                ->where('NroHistoriaClinica', '=', $request->hc)
+                                ->get();
+
         return HistoriaMovimientoResource::collection($data);
     }
 
@@ -274,7 +223,7 @@ class MovimientoHCController extends Controller
     public function store(Request $request)
     {   
         $formData = $request->input('formData');
-        $generaHistoriaSolicitada = array(4,5,6,8,10);
+        $generaHistoriaSolicitada = array(4,5,6,8,10); // IdMotivo que va a generar registro de historia solicitada
         $idMotivo = intval($formData['IdMotivo']);
         DB::connection('sigh')->beginTransaction();
         
@@ -321,16 +270,18 @@ class MovimientoHCController extends Controller
 
     public function update(Request $request)
     {   
+
         DB::connection('sigh')->beginTransaction();
         try {
 
-            MovimientoHistoria::find($request->IdMovimiento)->update([
-                'IdEmpleadoTransporte'  => $request->IdEmpleadoTransporte,
-                'IdEmpleadoRecepcion'   => $request->IdEmpleadoRecepcion,
-                'Observacion'           => $request->Observacion,
-            ]);
+            $movimiento = MovimientoHistoria::find($request->IdMovimiento);
+            Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray() );
+            $movimiento->IdEmpleadoTransporte = $request->IdEmpleadoTransporte;
+            $movimiento->IdEmpleadoRecepcion = $request->IdEmpleadoRecepcion;
+            $movimiento->Observacion = $request->Observacion;
+            $movimiento->save();
             DB::connection('sigh')->commit();
-            return response()->json(['message'=>true , 'data'=> $request->all()]);
+            return new MovimientoHCResource($movimiento);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e, 500);
@@ -389,6 +340,6 @@ class MovimientoHCController extends Controller
             'IdServicio'        => $historia['servicio_id'],
             'IdAtencion'        => isset($historia['atencion_id']) ? $historia['atencion_id'] : null
         ]);
-        //dd('xx');
+
     }
 }

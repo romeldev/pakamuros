@@ -17,6 +17,7 @@ use Modules\Caja\Http\Resources\ComprobanteDocResource;
 use Modules\Caja\Http\Resources\GestionResource;
 use Modules\Caja\Models\CajaDevoluciones;
 use Modules\Caja\Models\CajaGestion;
+use Modules\Common\Models\Parametro;
 
 class CajaController extends Controller
 {
@@ -39,7 +40,6 @@ class CajaController extends Controller
 
     public function buscarComprobante(Request $request)
     {
-        $configuracion      = app('config')->get('facturacion');
         try {
             $serie          = strtoupper($request->serie);
             $correlativo    = str_pad($request->correlativo, 6, "0", STR_PAD_LEFT);
@@ -55,8 +55,7 @@ class CajaController extends Controller
                     if ($factControl && $factControl->respuesta) {
                         $respuesta = $factControl->respuesta;
                         // Agregar URL del sitio web
-                        $configuracion      = app('config')->get('facturacion');
-                        $respuesta->url = $configuracion['url'];
+                        $respuesta->url = Parametro::findKey('FACTURACION.URL');
                         return response()->json(['data' => ['respuesta' => $comprobante], 'status' => 500, 'message' => "El comprobante ya ha sido anulado/devuelto."]);
                     }
                     throw new \Exception("El comprobante ya ha sido anulado/devuelto.");
@@ -92,8 +91,7 @@ class CajaController extends Controller
 
             if ($respuesta->success) {
                 // Agregar URL del sitio web
-                $configuracion      = app('config')->get('facturacion');
-                $respuesta->url = $configuracion['url'];
+                $respuesta->url = Parametro::findKey('FACTURACION.URL');
 
                 // Realizar cambios sobre el comprobante
                 $objComprobante = CajaComprobantePago::find($idComprobantePago);
