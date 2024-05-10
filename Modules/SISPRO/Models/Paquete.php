@@ -162,7 +162,7 @@ class Paquete extends ModelSISPRO {
         $this->save();
 
         if($request->PaqueteAuto){
-            $IdsFuas = collect($data)->pluck('IdFua')->toArray();
+            $IdsFuas = collect($request->Fuas)->pluck('IdFua')->toArray();
             $this->savePaqueteFuas($IdsFuas);
         }else {
             $IdsFuas = $this->generaArrayFuas($request->FuasManuales);
