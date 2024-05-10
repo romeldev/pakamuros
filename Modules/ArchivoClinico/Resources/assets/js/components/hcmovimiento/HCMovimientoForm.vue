@@ -190,10 +190,10 @@
                               </td>
                               <td>{{ item.forma_pago?.Descripcion ?? ''}}</td>
                               <td class="text-truncate"> 
-                                {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"YYYY-MM-DD HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
+                                {{ item.fecha_solicitud ? $moment(item.fecha_solicitud,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') : ''}}
                               </td>
                               <td class="text-truncate">
-                                {{ $moment(item.fecha_cita).format('DD/MM/YYYY HH:mm') }}
+                                {{ $moment(item.fecha_cita,"DD-MM-YYYY HH:mm").format('DD/MM/YYYY HH:mm') }}
                               </td>
                               <td :class="item.ultimoMovimiento ? 'text-truncate': 'text-truncate text-info'" class="text-truncate">
                                 {{ item.ultimoMovimiento?.destino?.Nombre ?? 'ARCHIVO CLINICO' }}
@@ -690,8 +690,9 @@
 
         if (item.forma_pago) {
           if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') { // SOLO SE FILTRA PAGO SI ES POR CE
+            if(item.servicio.CostoCeroCE == 'S')return message; // si servicio no tiene costo
             if(!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';
-            else if (item.ordenServicio[0].IdEstadoFacturacion != 4) message += ' Falta realizar pago';
+            else if (item.ordenServicio.IdEstadoFacturacion != 4 && item.montoPago > 0) message += ' Falta realizar pago';
           }
         }
         

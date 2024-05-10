@@ -13,8 +13,11 @@ class HistoriaSolicitadaResource extends JsonResource
      * @return array
      */
     public function toArray($request)
-    {
+    {   
+        $ordenServicio = $this->atencion->ordenesServicio->first();
+
         return [
+
             "idHistoriaSolicitada" => $this->IdHistoriaSolicitada,
             "atencion_id"       => $this->IdAtencion,
             "paciente_id"       => $this->paciente->IdPaciente,
@@ -30,7 +33,8 @@ class HistoriaSolicitadaResource extends JsonResource
             "pacienteNombre"    => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
             "ultimoMovimiento"  => $this->ultimoMovimiento,
             "facturacionCuentaAtencion" => $this->atencion->cuenta,
-            "ordenServicio"     => $this->atencion->ordenesServicio
+            "ordenServicio"     => $ordenServicio ?? null,
+            "montoPago"         => isset($ordenServicio->ordenServicioPago->servicioPagos) ? $ordenServicio->ordenServicioPago->servicioPagos->sum('Total') : 0
         ];
     }
 }

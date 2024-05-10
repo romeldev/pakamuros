@@ -63365,7 +63365,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       if (item.forma_pago) {
         if (item.forma_pago.GeneraPago == 1 && this.form.IdMotivo == '1') {
           // SOLO SE FILTRA PAGO SI ES POR CE
-          if (!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';else if (item.ordenServicio[0].IdEstadoFacturacion != 4) message += ' Falta realizar pago';
+          if (item.servicio.CostoCeroCE == 'S') return message; // si servicio no tiene costo
+          if (!item.facturacionCuentaAtencion) message += ' Falta Generar Cuenta Facturacion';else if (item.ordenServicio.IdEstadoFacturacion != 4 && item.montoPago > 0) message += ' Falta realizar pago';
         }
       }
       return message;
@@ -175543,9 +175544,9 @@ var render = function render() {
           staticClass: "text-truncate"
         }, [_vm._v("\n                            " + _vm._s(item.pacienteNombre) + "\n                          ")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_item$forma_pago$Desc = (_item$forma_pago = item.forma_pago) === null || _item$forma_pago === void 0 ? void 0 : _item$forma_pago.Descripcion) !== null && _item$forma_pago$Desc !== void 0 ? _item$forma_pago$Desc : ""))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v(" \n                            " + _vm._s(item.fecha_solicitud ? _vm.$moment(item.fecha_solicitud, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") : "") + "\n                          ")]), _vm._v(" "), _c("td", {
+        }, [_vm._v(" \n                            " + _vm._s(item.fecha_solicitud ? _vm.$moment(item.fecha_solicitud, "DD-MM-YYYY HH:mm").format("DD/MM/YYYY HH:mm") : "") + "\n                          ")]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v("\n                            " + _vm._s(_vm.$moment(item.fecha_cita).format("DD/MM/YYYY HH:mm")) + "\n                          ")]), _vm._v(" "), _c("td", {
+        }, [_vm._v("\n                            " + _vm._s(_vm.$moment(item.fecha_cita, "DD-MM-YYYY HH:mm").format("DD/MM/YYYY HH:mm")) + "\n                          ")]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate",
           "class": item.ultimoMovimiento ? "text-truncate" : "text-truncate text-info"
         }, [_vm._v("\n                            " + _vm._s((_item$ultimoMovimient = (_item$ultimoMovimient2 = item.ultimoMovimiento) === null || _item$ultimoMovimient2 === void 0 || (_item$ultimoMovimient2 = _item$ultimoMovimient2.destino) === null || _item$ultimoMovimient2 === void 0 ? void 0 : _item$ultimoMovimient2.Nombre) !== null && _item$ultimoMovimient !== void 0 ? _item$ultimoMovimient : "ARCHIVO CLINICO") + "\n                          ")]), _vm._v(" "), _c("td", {
@@ -175565,7 +175566,7 @@ var render = function render() {
           }
         })], 1)])];
       }
-    }], null, false, 3829519344)
+    }], null, false, 4192563750)
   }) : _vm._e(), _vm._v(" "), _vm.action != "create" ? _c("v-data-table", {
     staticClass: "mt-4",
     attrs: {

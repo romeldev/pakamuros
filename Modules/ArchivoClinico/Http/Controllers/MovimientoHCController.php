@@ -90,9 +90,9 @@ class MovimientoHCController extends Controller
         $tipoServicio = $tipoMotivoServicio[intval($request->IdMotivo)];
 
         $data = HistoriaSolicitada::with(['atencion:IdAtencion,IdCuentaAtencion,IdFormaPago,idFuenteFinanciamiento',
-                                    'servicio:IdServicio,Nombre',
+                                    'servicio:IdServicio,Nombre,CostoCeroCE,Triaje',
                                     'atencion.cuenta:IdCuentaAtencion',
-                                    'atencion.ordenesServicio:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
+                                    'atencion.ordenesServicio',//:IdOrden,IdCuentaAtencion,IdEstadoFacturacion',
                                     'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,NroHistoriaClinica',
                                     'ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino,FechaMovimiento',
                                     'ultimoMovimiento.destino:IdServicio,Nombre',
