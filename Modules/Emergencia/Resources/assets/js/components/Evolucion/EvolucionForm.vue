@@ -171,7 +171,7 @@
 
             <v-btn
                 v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
-                @click="$refs.HistoriaEmergencia.open()"
+                @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
 
@@ -197,7 +197,7 @@
                 Guardar
             </v-btn>
         </v-card-actions>
-        <HistoriaEmergencia ref="HistoriaEmergencia" :IdAtencion="form.IdAtencion" />
+        <!-- <HistoriaEmergencia ref="HistoriaEmergencia" :IdAtencion="form.IdAtencion" /> -->
     </v-card>
 </template>
 
@@ -205,7 +205,7 @@
 import ExamenFisico from './ExamenFisico.vue'
 import EvolucionSV from './EvolucionSV.vue'
 import { mapState } from 'vuex'
-import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
+// import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 export default {
     props: {
         evolucionCero: { type: Object, default: () => {} },
@@ -218,7 +218,7 @@ export default {
     components: {
         ExamenFisico,
         EvolucionSV,
-        HistoriaEmergencia,
+        // HistoriaEmergencia,
     },
 
     data() {
@@ -285,7 +285,11 @@ export default {
         },
 
         printEvolucion() {
-            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/historia`, '_blank')
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte`, '_blank')
+        },
+
+        printHistoria() {
+            window.open(`/emergencia/atenciones/${this.form.IdAtencion}/historia`, '_blank')
         },
 
         async onSubmit() {

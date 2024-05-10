@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -59,6 +60,18 @@ class Evolucion extends ModelBase {
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
     ];
+
+
+    public function getPrescripcionItemsAttribute()
+    {
+        $value = trim($this->attributes['Prescripcion']?? '');
+
+        $lines = collect(explode("\n", $value))->filter(function($item){
+            return trim($item) != '';
+        })->toArray();
+
+        return $lines;
+    }
 
     public function servicio()
     {
@@ -161,6 +174,10 @@ class Evolucion extends ModelBase {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function procedimientos()
+    {
+        return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
+    }
 
     public function saveData($request)
     {

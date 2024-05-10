@@ -75,6 +75,11 @@ export default [
                         component: require('@moduleEmer/views/evolucion/diagnosticos').default,
                     },
                     {
+                        path: "procedimientos",
+                        name: "emer.atencion.evolucion.procedimientos",
+                        component: require('@moduleEmer/views/evolucion/procedimientos').default,
+                    },
+                    {
                         path: "prescripcion",
                         name: "emer.atencion.evolucion.prescripcion",
                         component: require('@moduleEmer/views/evolucion/prescripcion').default,

@@ -1,280 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Evolucion</title>
 
-@extends('emergencia::layouts.bootstrap')
+    {{-- importar hce.css --}}
+    <link rel="stylesheet" href="{{ asset('css/hce.css') }}">
+</head>
+<body>
+    @php
+        $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+        $paciente = $atencion->paciente;
+        $triaje = $atencion->triajeIngreso;
 
-@section('content')
+        $sv = $triaje->ingreso->signosVitales;
 
-@php
+        $historia = $atencion->historiaEmergencia;
 
+        $ef = $historia->ExamenFisico?? [];
 
+        $diagnosticos = $evolucion->EvolucionDiagnosticos;
 
-    $atencion = $evolucion->atencion;
-    $paciente = $atencion->paciente;
+        $examenesAuxiliares = $evolucion->RecetasDetallesServ;
 
-    $sisFiliacion = $atencion->datosAdicionales->sisFiliacion;
-    $codigoAsegurado = $sisFiliacion->CodigoAsegurado;
+        $medicamentos = $evolucion->RecetasDetallesFarm;
+        $prescripciones = $evolucion->PrescripcionItems;
 
-    $prescripcion = $evolucion? $evolucion->Prescripcion: null;
-    $prescripcion = explode("\n", trim($prescripcion));
+        $interconsultas = $evolucion->Interconsultas;
 
-    $evolucionDiagnosticos = $evolucion->evolucionDiagnosticos()
-    ->with([
-        'Diagnostico',
-    ])
-    ->get();
+        $diagnosticosEgreso = $atencion->AtencionDiagnosticosEgreso;
 
-    $filiacion = $atencion->datosAdicionales->sisFiliacion;
+        $procedimientos = $evolucion->Procedimientos;
+    @endphp
 
+    {{-- TITULO --}}
+    <div class="text-center">
+        <h2>EVOLUCIÓN CLÍNICA</h2>
+    </div>
 
-    $estanciaActual = $atencion->estanciaActual;
+    <br>
+    {{-- ADMISION Y PACIENTE --}}
+    <table border="0" width="100%">
+        <tr>
+            <td width="50%">
+                <table class="table table-padding">
+                    <tr>
+                        <td class="text-bold" width="170px;">Cuenta</td>
+                        <td>{{ $atencion->IdCuenta }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Financiamiento</td>
+                        <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Apellidos y Nombres</td>
+                        <td>{{ $paciente->ApellidosNombres }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Fecha Ingreso</td>
+                        <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Hora Ingreso</td>
+                        <td>{{ $atencion->HoraIngreso }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Consultorio Medico</td>
+                        <td>{{ $atencion->ServicioIngreso->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Prioridad</td>
+                        <td>{{ $atencion->Gravedad->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Acompañante</td>
+                        <td>{{ $atencion->DatosAdicionales->NombreAcompaniante }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Codigo del asegurado</td>
+                        <td>{{ $filiacion->CodigoAsegurado }}</td>
+                    </tr>
+                </table>
+            </td>
+            <td width="50%">
+                <table class="table table-padding">
+                    <tr>
+                        <td class="text-bold" width="100px;">Nro Historia</td>
+                        <td>{{ $paciente->NroHistoriaClinica }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">{{ $paciente->DocIdentidad->Descripcion }}</td>
+                        <td>{{ $paciente->NroDocumento }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Sexo</td>
+                        <td>{{ $paciente->Sexo->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Edad</td>
+                        <td>{{ $paciente->EdadText }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">F.Nacimiento</td>
+                        <td>{{ $paciente->FechaNacimiento? $paciente->FechaNacimiento->format('d/m/Y'): null }}</td>
+                    </tr>
+        
+                    <tr>
+                        <td class="text-bold">Telefono</td>
+                        <td>{{ $paciente->Telefono }}</td>
+                    </tr>
+        
+                    <tr>
+                        <td class="text-bold">Ubigeo</td>
+                        <td>{{ $paciente->UbigeoDomicilio }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">C.Poblado</td>
+                        <td>{{ $paciente->CentroPobladoDomicilio->Nombre }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Direccion</td>
+                        <td>{{ $paciente->DireccionDomicilio }}</td>
+                    </tr>
+        
+                </table>
+            </td>
+        </tr>
+    </table>
 
-    $dietas = $evolucion->evolucionDietas()->with([
-        'TipoRacion',
-        'Consistencia',
-        'DietaTipo1',
-        'DietaTipo2',
-    ])->get();
+    <br>
+    {{-- SIGNOS VITALES --}}
+    <div>
+        <div class="text-bold mb-1">SIGNOS VITALES</div>
+        <table class="table table-border table-padding">
+            <tr>
+                <td class="text-center text-bold">PA</td>
+                <td class="text-center text-bold">FC</td>
+                <td class="text-center text-bold">FR</td>
+                <td class="text-center text-bold">SAT02</td>
+                <td class="text-center text-bold">TEMP</td>
+                <td class="text-center text-bold">PESO</td>
+                <td class="text-center text-bold">TALLA</td>
+            </tr>
+            <tr>
+                <td class="text-center">{{ $sv->Presion? $sv->Presion.' mmHg': '' }}</td>
+                <td class="text-center">{{ $sv->Fc? $sv->Fc.' r.p.m': '' }}</td>
+                <td class="text-center">{{ $sv->Fr? $sv->Fr.' l.p.m': '' }}</td>
+                <td class="text-center">{{ $sv->Sato2? $sv->Sato2.' %': '' }}</td>
+                <td class="text-center">{{ $sv->Temp? $sv->Temp.' °C': '' }}</td>
+                <td class="text-center">{{ $sv->Peso? $sv->Peso.' kg': '' }}</td>
+                <td class="text-center">{{ $sv->Talla? $sv->Talla.' cm': '' }}</td>
+            </tr>
+        </table>
+    </div>
 
+    <br>
+    <!-- DIAGNÓSTICOS DE INGRESO -->
+    <div>
+        <div class="text-bold mb-1">DIAGNÓSTICOS</div>
+        <table class="table table-border table-padding">
+            <tr>
+                <td class="text-bold text-center" width="80">CIE-10</td>
+                <td class="text-bold">DESCRIPCIÓN</td>
+                <td class="text-bold text-center" width="35">D</td>
+                <td class="text-bold text-center" width="35">P</td>
+                <td class="text-bold text-center" width="35">R</td>
+            </tr>
 
-    $recetasDetallesFarm = $evolucion->recetasDetallesFarm()
-    ->whereHas('Item', function($q){
-        $q->where('TipoProducto', 0);
-    })
-    ->with([
-        'Item',
-        'Via',
-        'Dosis',
-        'Diagnostico',
-    ])
-    ->orderBy('idReceta', 'desc')->get();
-
-
-    $recetasDetallesServ = $evolucion->recetasDetallesServ()
-    ->with([
-        'Item',
-        'Diagnostico',
-        'RecetaServ.PuntoCarga',
-    ])
-    ->orderBy('idReceta', 'desc')->get();
-
-    // dd('agregar los procedimientos al plan', $recetasDetallesServ->toArray());
-
-
-
-    // dd( $evolucion->recetasDetallesServ );
-    $interconsultas = $evolucion->interconsultas()
-    ->with([
-        'EspecialidadSolicitada'
-    ])
-    ->get();
-
-    // dd('imprimir signos vitales de la evolucion', $evolucion->signoVital->toArray());
-
-    // dd($interconsultas->toArray());
-@endphp
-
-<style>
-    .descrip {
-        padding-left: 26px;
-    }
-</style>
-
-<div class="container">
-    <div class="row">
-        <div class="col-xs-12 text-center text-bold">
-            <h3>EVOLUCIÓN CLÍNICA</h3>
-        </div>
-
-        {{-- DATSO GENERALES --}}
-        <div class="col-xs-12" style="margin-bottom: 10px;">
-            <div class="row">
-                <div class="col-xs-8">
-                    <b>SERVICIO: </b>{{ $estanciaActual->Servicio->Nombre }}
-                </div>
-                <div class="col-xs-4">
-                    <b>CAMA: </b>{{ $evolucion->IdCama? $evolucion->Cama->Codigo: '---' }}
-                </div>
-
-                <div class="col-xs-4">
-                    <b>Fecha: </b>{{ $evolucion->Fecha->format('d/m/Y h:i') }}
-                </div>
-            </div>
-        </div>
-
-        {{-- PACIENTE --}}
-        <div class="col-xs-12" style="margin-bottom: 10px;">
-            <div class="row">
-                <div class="col-xs-9">
-                    <b>APELLIDOS Y NOMBRES: </b>{{ $atencion->Paciente->ApellidosNombres }}
-                </div>
-                <div class="col-xs-3">
-                    <b>EDAD: </b>{{ $atencion->EdadText }}
-                </div>
-
-                <div class="col-xs-4">
-                    <b>SEXO: </b>{{ $atencion->Paciente->Sexo->Descripcion }}
-                </div>
-                <div class="col-xs-4">
-                    <b>HISTORIA: </b>{{ $atencion->Paciente->NroHistoriaClinica }}
-                </div>
-                <div class="col-xs-4">
-                    <b>SIS: </b>{{ $filiacion->CodigoAsegurado }}
-                </div>
-            </div>
-        </div>
-
-        {{-- PACIENTE --}}
-        <div class="col-xs-12" style="margin-bottom: 10px;">
-            <table width="100%" class="table table-bordered">
+            @foreach ($diagnosticos as $item)
                 <tr class="text-center">
-                    <th width="80px" class="text-center">T°</th>
-                    <th width="80px" class="text-center">PA</th>
-                    <th width="80px" class="text-center">FR</th>
-                    <th width="80px" class="text-center">FC</th>
-                    <th width="80px" class="text-center">O2</th>
-                    <th width="80px" class="text-center">Pulso</th>
-                    <th width="80px" class="text-center">Peso</th>
-                    <th width="80px" class="text-center">Talla</th>
-                </tr>
-                <tr class="text-center">
+                    <td>{{ $item->Diagnostico->Codigo }}</td>
+                    <td class="text-left">{{ $item->Diagnostico->Descripcion }}</td>
                     <td>
-                        {{ $evolucion->SignoVital->Temp}} °C
+                        {{$item->SubClasificacionDx->Codigo=='D'? 'X': ''}}
                     </td>
                     <td>
-                        {{ $evolucion->SignoVital->Presion}} mmHg
+                        {{$item->SubClasificacionDx->Codigo=='P'? 'X': ''}}
                     </td>
                     <td>
-                        {{ $evolucion->SignoVital->Fc}} l.p.m
-                    </td>
-                    <td>
-                        {{ $evolucion->SignoVital->Fr}} r.p.m
-                    </td>
-                    <td>
-                        {{ $evolucion->SignoVital->Sato2}} %
-                    </td>
-                    <td>
-                        {{ $evolucion->SignoVital->Pulso}}
-                    </td>
-                    <td>
-                        {{ $evolucion->SignoVital->Peso}} kg
-                    </td>
-                    <td>
-                        {{ $evolucion->SignoVital->Talla}} cm
+                        {{$item->SubClasificacionDx->Codigo=='R'? 'X': ''}}
                     </td>
                 </tr>
+            @endforeach
+        </table>
+    </div>
+
+    <br>
+    {{-- ANAMNESIS --}}
+    <div>
+        <div class="text-bold mb-1">1.ANAMNESIS</div>
+        algo...
+    </div>
+
+    <br>
+    {{-- EXAMEN FÍSICO --}}
+    <div>
+        <div class="text-bold mb-1">EXAMEN FÍSICO</div>
+        <table class="table table-border table-padding">
+            <tr>
+                <td class="text-bold" width="120">General:</td>
+                <td>{{ $ef['EFGeneral']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Respiratorio:</td>
+                <td>{{ $ef['EFRespiratorio']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Cardiovascular:</td>
+                <td>{{ $ef['EFCardiovascular']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Abdomen:</td>
+                <td>{{ $ef['EFAbdomen']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Neurologico:</td>
+                <td>{{ $ef['EFNeurologico']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Genitourinario:</td>
+                <td>{{ $ef['EFGenitourinario']?? '' }}</td>
+            </tr>
+            <tr>
+                <td class="text-bold">Otros:</td>
+                <td>{{ $ef['Otros']?? '' }}</td>
+            </tr>
+        </table>
+    </div>
+
+    <br>
+    
+    <div style="page-break-after: always;"></div>
+        <br>
+        {{-- EXAMENES AUXILIARES --}}
+        <div>
+            <div class="text-bold mb-1">EXAMENES AUXILIARES</div>
+            <table class="table table-border table-padding">
+                <tr class="text-bold text-center">
+                    <td width="80">CÓDIGO</td>
+                    <td class="text-left">DESCRIPCIÓN</th>
+                    <td width="140">ÁREA</td>
+                    <td width="80">CANTIDAD</td>
+                </tr>
+
+                @foreach ($examenesAuxiliares as $item)
+                    <tr class="text-center">
+                        <td>{{ $item->Item->Codigo }}</td>
+                        <td class="text-left">{{ $item->Item->Nombre }}</td>
+                        <td>{{ $item->RecetaServ->PuntoCarga->Descripcion }}</td>
+                        <td>{{ $item->CantidadPedida }}</td>
+                    </tr>
+                @endforeach
             </table>
         </div>
 
-        {{-- DIAGNÓSTICO --}}
-        <div class="col-xs-12">
-            <b>DIAGNÓSTICOS:</b>
+        <br>
+        {{-- TRATAMIENTO --}}
+        <div>
+            <div class="text-bold mb-1">TRATAMIENTO</div>
+            <table class="table table-border table-padding">
+                @php $index = 0; @endphp
 
-            <div class="descrip text-justify">
-                <ul  style="padding-left: 20px;">
-                    @foreach ($evolucionDiagnosticos as $dx)
-                        <li>{{ $dx->Diagnostico->Codigo.' - '.$dx->Diagnostico->Descripcion }}</li>
-                    @endforeach
-                </ul>
-            </div>
+                {{-- PRESCRIPCION --}}
+                @foreach ($prescripciones as $prescripcion)
+                    @php $index++;@endphp
+                    <tr>
+                        <td width="20">{{ $index }}</td>
+                        <td>{{ $prescripcion }}</td>
+                    </tr>
+                @endforeach
 
-            {{-- <div class="descrip">
-                <table class="table table-condensed" style="margin-bottom: 10px">
-                    <tbody>
-                        @foreach ($evolucionDiagnosticos as $dx)
-                            <tr>
-                                <td width="60">{{ $dx->Diagnostico->Codigo }}</td>
-                                <td>{{ $dx->Diagnostico->Descripcion }}</td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
-            </div> --}}
+
+                {{-- MEDICAMENTOS --}}
+                @foreach ($medicamentos as $item)
+                    @if ($item->Item->TipoProducto=='0')
+                        @php $index++;@endphp
+                        <tr>
+                            <td width="20">{{ $index }}</td>
+                            <td>{{ $item->Indicacion }}</td>
+                        </tr>
+                    @endif
+                @endforeach
+            </table>
         </div>
 
-        {{-- 1. ANAMNESIS --}}
-        <div class="col-xs-12">
-            <b>1. ANAMNESIS:</b>
-
-            <div class="descrip text-justify">
-                <p>Subjetivo: {{$evolucion->Subjetivo }}</p>
-            </div>
+        <br>
+        <!-- INTERCONSULTAS SOLICITADAS/REALIZADAS -->
+        <div>
+            <div class="text-bold mb-1">INTERCONSULTAS SOLICITADAS/REALIZADAS</div>
+            <table class="table table-border table-padding">
+                <tr class="text-left text-bold">
+                    <td>ESPECIALIDAD</td>
+                    <td width="200">MOTIVO</td>
+                </tr>
+                @foreach ($interconsultas as $item)
+                    <tr>
+                        <td>{{ $item->EspecialidadSolicitada->Nombre }}</td>
+                        <td>{{ $item->MotivoInterconsulta->Descripcion }}</td>
+                    </tr>
+                @endforeach
+            </table>
         </div>
 
-        {{-- 2. EXAMEN FISICO --}}
-        <div class="col-xs-12">
-            <b>2. EXAMEN FISICO:</b>
+        <br>
+        <!-- PROCEDIMIENTOS MÉDICOS - QUIRÚRGICOS QUE SE REALIZARÓN -->
+        <div>
+            <div class="text-bold mb-1">PROCEDIMIENTOS MÉDICOS - QUIRÚRGICOS QUE SE REALIZARÓN</div>
+            <table class="table table-border table-padding">
+                <tr class="text-center text-bold">
+                    <td width="80">CÓDIGO</td>
+                    <td class="text-left">DESCRIPCIÓN</td>
+                    <td width="80">DX</td>
+                </tr>
 
-            <div class="descrip text-justify">
-                @if ($evolucion->EFGeneral)
-                    <p>General: {{$evolucion->EFGeneral}} </p>
-                @endif
-                @if ($evolucion->EFRespiratorio)
-                    <p>Respiratorio: {{$evolucion->EFRespiratorio}} </p>
-                @endif
-                @if ($evolucion->EFCardiovascular)
-                    <p>Cardiovascular: {{$evolucion->EFCardiovascular}} </p>
-                @endif
-                @if ($evolucion->EFAbdomen)
-                    <p>Abdomen: {{$evolucion->EFAbdomen}} </p>
-                @endif
-                @if ($evolucion->EFNeurologico)
-                    <p>Neurologico: {{$evolucion->EFNeurologico}} </p>
-                @endif
-                @if ($evolucion->EFLocomotor)
-                    <p>Locomotor: {{$evolucion->EFLocomotor}} </p>
-                @endif
-                @if ($evolucion->Otros)
-                    <p>Otros: {{$evolucion->Otros}} </p>
-                @endif
-            </div>
+                @foreach ($procedimientos as $item)
+                <tr>
+                    <td>{{ $item->Producto->Codigo }}</td>
+                    <td>{{ $item->Producto->Nombre }}</td>
+                    <td>{{ $item->Diagnostico->codigo }}</td>
+                </tr>
+{{-- 
+                @php
+                    dd($item->toArray());
+                @endphp --}}
+                    
+                @endforeach
+            </table>
+        </div>
+        <br>
+
+        <!-- DIAGNÓSTICOS DE EGRESO -->
+        <div>
+            <div class="text-bold mb-1">DIAGNÓSTICOS DE EGRESO</div>
+            <table class="table table-border table-padding">
+                <tr>
+                    <td class="text-bold text-center" width="80">CIE-10</td>
+                    <td class="text-bold">DESCRIPCIÓN</td>
+                    <td class="text-bold text-center" width="35">D</td>
+                    <td class="text-bold text-center" width="35">P</td>
+                    <td class="text-bold text-center" width="35">R</td>
+                </tr>
+
+                @foreach ($diagnosticosEgreso as $item)
+                    <tr class="text-center">
+                        <td>{{ $item->Diagnostico->Codigo }}</td>
+                        <td class="text-left">{{ $item->Diagnostico->Descripcion }}</td>
+                        <td>
+                            {{$item->SubClasificacionDx->Codigo=='D'? 'X': ''}}
+                        </td>
+                        <td>
+                            {{$item->SubClasificacionDx->Codigo=='P'? 'X': ''}}
+                        </td>
+                        <td>
+                            {{$item->SubClasificacionDx->Codigo=='R'? 'X': ''}}
+                        </td>
+                    </tr>
+                @endforeach
+            </table>
         </div>
 
-        {{-- 3. APRECIACION --}}
-        <div class="col-xs-12">
-            <b>3. APRECIACION:</b>
-            <div class="descrip text-justify">
-                {{ $evolucion->Apreciacion }}
-            </div>
+        <br>
+        <!-- DIAGNÓSTICOS DE EGRESO -->
+        <div>
+            <span class="text-bold">DESTINO DE EGRESADO: </span> {{ $atencion->DestinoAtencion->Descripcion }}
+            <br>
+            <span class="text-bold">FECHA ALTA: </span> {{ $atencion->FechaEgreso? $atencion->FechaHoraEgreso->format('d/m/Y H:i') : '' }}
+        </div>
+        <br>
+
+        <!-- RESPONSABLE -->
+        <div class="text-center" style="margin-top: 80px;">
+            <span>
+                <span class="text-bold" style="border-top: 1px solid #000;">
+                    {{ $evolucion->Medico->Empleado->ApellidosNombres }}
+                </span>
+                <br>
+                <span>Médico Responsable</span>
+            </span>
         </div>
 
-        {{-- 4. PLAN --}}
-        <div class="col-xs-12">
-            <b>4. PLAN:</b>
-            <div class="descrip">
-                <ol style="padding-left: 20px;">
-                    @foreach ($prescripcion as $value)
-                        <li>{{ $value }}</li>
-                    @endforeach
 
-                    {{-- Recetas Medicas --}}
-                    @foreach ($recetasDetallesFarm as $recetaDetalle)
-                        <li>{{ $recetaDetalle->Indicacion }}</li>
-                    @endforeach
-
-                    {{-- Solicitudes Apoyo DX --}}
-                    @foreach ($recetasDetallesServ as $recetaDetalleServ)
-                        <li>{{ $recetaDetalleServ->Item->Nombre }}</li>
-                    @endforeach
-
-                    {{-- Interconsultas --}}
-                    @foreach ($interconsultas as $interconsulta)
-                        <li>INTERCONSULTA: {{ $interconsulta->EspecialidadSolicitada->Nombre }}</li>
-                    @endforeach
-
-                </ol>
-            </div>
-
-        </div>
-
-        <div class="col-xs-12">
-            <b>MEDICO:</b> {{ $evolucion->Medico->Empleado->ApellidosNombres }}
-        </div>
-    </div>
-</div>
-
-@endsection
-
-<style>
-    th, td {
-        padding: 2px !important;
-    }
-</style>
+</body>
+</html>

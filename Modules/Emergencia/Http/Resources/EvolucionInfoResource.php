@@ -72,6 +72,8 @@ class EvolucionInfoResource extends JsonResource
 
             'Rams' => $this->Extras['Rams']?? null,
             'Transfusiones' => $this->Extras['Transfusiones']?? null,
+
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
         ];
     }
 }

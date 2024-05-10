@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\EstablecimientoNoMinsa;
@@ -11,6 +12,7 @@ use Illuminate\Routing\Controller;
 use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class SelectController extends Controller
 {
@@ -53,17 +55,22 @@ class SelectController extends Controller
 
     public function procedimientos(Request $request)
     {
-
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
         }
 
+        $IdPuntoCarga = $request->IdPuntoCarga;
+
+        if($IdPuntoCarga == 0 && $request->IdServicio) {
+            $punto = PuntoCarga::where('idServicio', $request->IdServicio)->first();
+            $IdPuntoCarga = $punto? $punto->IdPuntoCarga : 0;
+        }
 
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
-            ->whereHas('Puntos', function ($q) use ($request) {
-                return $q->where('IdPuntoCarga', $request->IdPuntoCarga);
+            ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
+                return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
             ->whereHas('Precios', function ($q) use ($request) {
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)

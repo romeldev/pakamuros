@@ -128,8 +128,8 @@ export default {
             menus: [
                 { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
                 { title: 'Diagnosticos', name: 'diagnosticos', icon: 'mdi-loupe' },
+                { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
-                // { title: 'Dietas', name: 'dietas', icon: 'mdi-food' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },

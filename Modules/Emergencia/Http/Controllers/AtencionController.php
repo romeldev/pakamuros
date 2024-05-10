@@ -164,6 +164,10 @@ class AtencionController extends Controller
                     'EvolucionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
 
                     'SignoVital',
+
+
+                    'Procedimientos.Producto',
+                    'Procedimientos.Diagnostico',
                 ]);
             },
         ]);
@@ -221,7 +225,6 @@ class AtencionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
 
     public function saveAlta(AltaRequest $request, AtencionAlta $atencion)
     {
@@ -293,6 +296,8 @@ class AtencionController extends Controller
             'Interconsultas.MedicoSolicitado.Empleado',
             'Interconsultas.TipoInterconsulta',
             'Interconsultas.InterconsultaDiagnosticos.Diagnostico',
+
+           
         ]);
 
         // return $atencion;
@@ -331,7 +336,7 @@ class AtencionController extends Controller
         }
     }
 
-    public function historia(Request $request, Atencion $atencion)
+    public function historiaOld(Request $request, Atencion $atencion)
     {
         $viewHeader = view('emergencia::reports.common.header')->render();
         $view = view('emergencia::reports.atencion.historia', compact('atencion'))->render();
@@ -344,16 +349,40 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
-    public function historia2(Request $request, Atencion $atencion)
+    public function historia(Request $request, Atencion $atencion)
     {
+        $atencion->load([
+            'AtencionDiagnosticosEgreso.Diagnostico',
+            'AtencionDiagnosticosEgreso.SubClasificacionDx',
+        ]);
+
+        // dd($atencion->AtencionDiagnosticosEgreso->toArray());
 
         $evolucion = $atencion->EvolucionCero;
 
+        $evolucion->load([
+            'EvolucionDiagnosticos.Diagnostico',
+            'EvolucionDiagnosticos.SubClasificacionDx',
+            'RecetasDetallesServ.Item',
+            'RecetasDetallesServ.Diagnostico',
+            'RecetasDetallesServ.RecetaServ.PuntoCarga',
+            'Interconsultas.EspecialidadSolicitada',
+            'Interconsultas.MotivoInterconsulta',
+
+            'RecetasDetallesFarm.Item',
+            'Procedimientos.Producto',
+            'Procedimientos.Diagnostico',
+
+        ]);
+        // dd($evolucion->PrescripcionItems);
         $view = view('emergencia::reports.hc.index', compact('atencion', 'evolucion'))->render();
-        return $view;
+
+        if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
@@ -363,9 +392,7 @@ class AtencionController extends Controller
     {
         $view = view('emergencia::reports.atencion.papeleta', compact('atencion'))->render();
 
-        if($request->format=='html'){
-            return $view;
-        }
+        if($request->format=='html') return $view;
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
