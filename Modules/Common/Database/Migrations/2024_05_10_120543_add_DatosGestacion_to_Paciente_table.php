@@ -61,7 +61,6 @@ class AddDatosGestacionToPacienteTable extends Migration
             $UltimRegla->subYears(1);
             $paciente->FechaUltimaMenstruacion = $UltimRegla;
             $paciente->save();
-            $cuentas[] = $value->IdCuentaAtencion;
         }
     }
 }

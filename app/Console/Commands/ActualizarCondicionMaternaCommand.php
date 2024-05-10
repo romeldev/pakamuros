@@ -57,7 +57,13 @@ class ActualizarCondicionMaternaCommand extends Command
                     $value->FechaUltimaMenstruacion = null;
                     $value->EsGestante = false;
                     $value->save();
+                    $temps[] = $value->IdPaciente;
                 }
+            }
+            if (count($temps) == 0) {
+                $this->info('No se encontraron cuentas para cerrar');
+            }else{
+                $this->info('Se actualizaron las siguientes pacientes: '.implode(', ', $temps));
             }
         } catch (\Throwable $th) {
             $this->error($th->getMessage());
