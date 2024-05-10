@@ -2,11 +2,8 @@
 
 namespace Modules\ConsultaExterna\Models;
 
-<<<<<<< HEAD
 use App\Models\Configuracion\SubclasificacionDiagnostico;
-=======
 use App\Models\HistoriaClinica\HistoriaClinica;
->>>>>>> 51cca6a600a8d825c9eaa35241ade588f487ce47
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
