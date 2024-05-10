@@ -14,7 +14,7 @@
             <v-spacer></v-spacer>
             <v-btn small color="info" class="ml-3"
                 icon
-                @click="clickCrud()"
+                @click="sincronizaLab()"
                 v-if="!readonly && atencion.SincronizaLab=='1'"
                 title="Sincronizar Procedimientos"
             >
@@ -99,23 +99,9 @@
                         </v-progress-linear>
                     </template>
                 </template>  
-                <template v-slot:[`item.Resultado`]="{ item }" class="px-0 py-0">                
+                <template v-slot:[`item.Resultado`]="{ item }">                
                     <template v-if="item.Resultado" >         
-                        <!-- <v-checkbox                        
-                        label=""
-                        :color="item.Resultado.length <= 50 ? 'success' : ''"                      
-                        input-value="true"
-                        value                     
-                        
-                        hide-details
-                        ></v-checkbox> 
-                                           -->
-                        <v-icon
-                         dark
-                         small
-                        >
-                        home
-                        </v-icon>
+                        <v-icon :color="item.Resultado.length <= 50 ? 'success' : 'danger'">mdi-check</v-icon>                        
                     </template>
                 </template>  
 
@@ -177,7 +163,7 @@ export default {
             title: 'PROCEDIMIENTOS',
             loading: false,
             apiResource: '/externa/atencion-procedimientos',
-
+            apiSincroniza:'/externa/atenciones/sincroniza-lab',
             form: new Form({
               
             }),
@@ -203,8 +189,18 @@ export default {
             this.$emit('click:crud', {action, item})
         },
 
-        sincronizaLab(){
-
+        async sincronizaLab(){            
+            const parametros ={
+                 IdAtencion:this.IdAtencion,
+                 IdAtencionV:this.atencion.IdAtencionV,
+                 IdRecetaV:this.atencion.IdRecetaV,
+            };                        
+            const url = `${this.apiSincroniza}`;
+            try {               
+                const response = await axios.put(url, parametros);
+            } catch (error) {                
+                console.error('Error al sincronizar con el procedimiento almacenado:', error);
+            }            
         },
 
         updateItem({action, item}){

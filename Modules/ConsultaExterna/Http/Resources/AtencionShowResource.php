@@ -47,6 +47,8 @@ class AtencionShowResource extends JsonResource
             'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
+            'IdRecetaV'=> $this->IdRecetaV,
+            'IdAtencionV'=>$this->IdAtencionV,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,

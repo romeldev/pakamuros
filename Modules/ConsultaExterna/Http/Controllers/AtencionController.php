@@ -319,4 +319,8 @@ class AtencionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function saveSincronizaLab(Request $request){
+        dd($request->toArray());
+    }
 }
