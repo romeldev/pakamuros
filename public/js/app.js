@@ -87238,6 +87238,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     var menuIndex = this.menus.findIndex(function (menu) {
       return menu.path === _this.$router.currentRoute.name;
     });
+    if (!this.atencion.UsaModuloOdontologico) {
+      this.menus = this.menus.filter(function (menu) {
+        return menu.path !== 'externa.atencion.odonto';
+      });
+    }
     this.btnNav = menuIndex || 0;
 
     // console.log({
@@ -118504,7 +118509,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         CodigoRenaes: null,
         TiempoPromedioAtencion: null,
         Color: null,
-        CondicionMaterna: null,
+        RegistraCondicionMaterna: null,
+        UsaModuloOdontologico: null,
         ServiciosSis: []
       }),
       meta: {
@@ -201816,7 +201822,7 @@ var render = function render() {
       form: _vm.form,
       readonly: _vm.readonly
     }
-  })], 1), _vm._v(" "), _vm.atencion.Paciente.IdTipoSexo == 2 ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.atencion.Paciente.IdTipoSexo == 2 && _vm.atencion.RegistraCondicionMaterna ? _c("v-col", {
     staticClass: "col-border-top",
     attrs: {
       cols: "12"
@@ -240580,15 +240586,36 @@ var render = function render() {
       dense: "",
       label: "Registra Condición Materna",
       "hide-details": "auto",
-      error: _vm.form.errors.has("CondicionMaterna"),
-      "error-messages": _vm.form.errors.get("CondicionMaterna")
+      error: _vm.form.errors.has("RegistraCondicionMaterna"),
+      "error-messages": _vm.form.errors.get("RegistraCondicionMaterna")
     },
     model: {
-      value: _vm.form.CondicionMaterna,
+      value: _vm.form.RegistraCondicionMaterna,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "CondicionMaterna", $$v);
+        _vm.$set(_vm.form, "RegistraCondicionMaterna", $$v);
       },
-      expression: "form.CondicionMaterna"
+      expression: "form.RegistraCondicionMaterna"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Usa Módulo Odontológico",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("UsaModuloOdontologico"),
+      "error-messages": _vm.form.errors.get("UsaModuloOdontologico")
+    },
+    model: {
+      value: _vm.form.UsaModuloOdontologico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "UsaModuloOdontologico", $$v);
+      },
+      expression: "form.UsaModuloOdontologico"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
