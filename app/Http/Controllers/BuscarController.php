@@ -1090,4 +1090,16 @@ class BuscarController extends Controller
 
         return BuscarEmpleadoMedicoResource::collection($data);
     }
+
+    public function buscarEmpleado(Request $request){
+        $data = [];
+        if($request->data){
+            $data = Empleado::when($request->data, function($q,$value){
+                $q->whereRaw("CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ',Nombres) LIKE ?", ["%$value%"]); 
+                })
+                ->displaySelect();
+        }
+        return $data;
+  
+    }
 }

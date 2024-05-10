@@ -62309,7 +62309,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
               _this.filtroFecha = _this.noGenerico[_this.form.IdMotivo] ? true : false; // para ocultar ciertos formularios
-              //this.items = [];
+              _this.items = [];
               _this.form.clear();
               _this.form.reset();
               _this.dialog = true;
@@ -62317,12 +62317,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this.tab = 0;
               _this.origen = null;
               if (_this.loadedMeta) {
-                _context.next = 11;
+                _context.next = 12;
                 break;
               }
-              _context.next = 11;
+              _context.next = 12;
               return _this.getMeta();
-            case 11:
+            case 12:
               // cargo los datos del usuario por defecto
               _this.empleadosRecepcion = _this.meta.empleado;
               _this.empleadosTransporte = _this.meta.empleado;
@@ -62344,7 +62344,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this.loading = false;
                 }
               }
-            case 17:
+            case 18:
             case "end":
               return _context.stop();
           }
@@ -62603,7 +62603,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               params = _objectSpread({}, _this5.form.data());
               esGenerico = _this5.noGenerico[_this5.form.IdMotivo] ? false : true;
               if (!esGenerico) {
-                _context4.next = 11;
+                _context4.next = 10;
                 break;
               }
               _context4.next = 6;
@@ -62613,20 +62613,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 6:
               _yield$_this5$form$ge = _context4.sent;
               _data2 = _yield$_this5$form$ge.data;
-              console.log('DATA::' + JSON.stringify(_data2.data));
               _this5.items = _data2.data;
               return _context4.abrupt("return", false);
-            case 11:
+            case 10:
               if (!(_this5.form.IdMotivo == '7')) {
-                _context4.next = 19;
+                _context4.next = 18;
                 break;
               }
               // si es transferencia de servicios
               //this.form.servicio_origen = null
               _this5.origen = null;
-              _context4.next = 15;
+              _context4.next = 14;
               return _this5.form.get("/archivoclinico/hc-last?hc=" + _this5.form.hc);
-            case 15:
+            case 14:
               _yield$_this5$form$ge2 = _context4.sent;
               _data3 = _yield$_this5$form$ge2.data;
               if (_data3) {
@@ -62635,36 +62634,36 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this5.transferencia = _data3;
               } else _this5.$toast("info", 'Historia clínica no existe!!');
               return _context4.abrupt("return", false);
-            case 19:
+            case 18:
               //this.items = [];
               _this5.loading = true;
-              _context4.next = 22;
+              _context4.next = 21;
               return _this5.form.get(_this5.ApiFilter[_this5.form.IdMotivo], {
                 params: params
               });
-            case 22:
+            case 21:
               _yield$_this5$form$ge3 = _context4.sent;
               data = _yield$_this5$form$ge3.data;
               _this5.items = data.data;
               if (_this5.items.length == 0) _this5.$toast("info", 'Sin resultados');
               _this5.tab = 0;
-              _context4.next = 32;
+              _context4.next = 31;
               break;
-            case 29:
-              _context4.prev = 29;
+            case 28:
+              _context4.prev = 28;
               _context4.t0 = _context4["catch"](0);
               if (_context4.t0.response && _context4.t0.response.status != 422) {
                 _this5.$toast("error", _context4.t0.message);
               }
-            case 32:
-              _context4.prev = 32;
+            case 31:
+              _context4.prev = 31;
               _this5.loading = false;
-              return _context4.finish(32);
-            case 35:
+              return _context4.finish(31);
+            case 34:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 29, 32, 35]]);
+        }, _callee4, null, [[0, 28, 31, 34]]);
       }))();
     },
     mostrarMensaje: function mostrarMensaje(item) {

@@ -419,7 +419,7 @@ export default {
     async open({ action = "create", item = null}) {
 
       this.filtroFecha = this.noGenerico[this.form.IdMotivo] ? true : false // para ocultar ciertos formularios
-      //this.items = [];
+      this.items = [];
       this.form.clear();
       this.form.reset();
       this.dialog = true;
@@ -637,7 +637,6 @@ export default {
 
         if (esGenerico) { // si es generico 
           const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
-          console.log('DATA::'+JSON.stringify(data.data));
           this.items = data.data;
           return false
         }
