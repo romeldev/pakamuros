@@ -13,10 +13,11 @@ class AddUsaModuloOdontologicoToServiciosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->integer('UsaModuloOdontologico')->nullable();
-          
-        });
+        if (!Schema::connection('sigh')->hasColumn('Servicios', 'UsaModuloOdontologico')) {
+            Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+                $table->integer('UsaModuloOdontologico')->default(false);
+            });
+        }
     }
 
     /**
@@ -26,8 +27,8 @@ class AddUsaModuloOdontologicoToServiciosTable extends Migration
      */
     public function down()
     {
-        Schema::table('Servicios', function (Blueprint $table) {
-
+        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+            $table->dropColumn('UsaModuloOdontologico');
         });
     }
 }
