@@ -9,20 +9,12 @@ use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Establecimiento;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
-<<<<<<< HEAD
-use Modules\SISPRO\Models\Fua;
-=======
 use Modules\SISPRO\Models\Paquete;
->>>>>>> 51cca6a600a8d825c9eaa35241ade588f487ce47
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
-<<<<<<< HEAD
-        $fua = Fua::where('IdAtencion', 723590)->first();
-        dd($fua->getTrama('2024', '05'));
-=======
 
         dd('test....');
     }
@@ -194,7 +186,6 @@ class TestController extends Controller
             }
         }
         return $position;
->>>>>>> 51cca6a600a8d825c9eaa35241ade588f487ce47
     }
 
     public function seed()

@@ -83941,7 +83941,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               }
               _this.$store.dispatch("SHOW_CONFIRM", {
                 title: "",
-                message: 'La cita tiene una cuenta vinvulada',
+                message: 'La Cita tiene una atencion vinvulada',
                 callback: function callback() {
                   _this.transferirCita(data);
                 }

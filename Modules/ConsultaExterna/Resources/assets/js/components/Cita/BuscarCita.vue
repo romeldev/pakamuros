@@ -168,7 +168,7 @@ export default {
             if (data.IdRecetaV) {
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
-                    message: 'La cita tiene una cuenta vinvulada',
+                    message: 'La Cita tiene una atencion vinvulada',
                     callback: () => {
                         this.transferirCita(data);
                     },
