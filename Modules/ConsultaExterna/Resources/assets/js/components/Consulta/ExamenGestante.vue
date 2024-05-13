@@ -31,7 +31,7 @@
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaProbableParto')"
                                 :readonly="readonly">
                                 <template #append>
-                                    <CalcGestacional ref="calcGestacional" @submit="saveCalcGestacional"/>
+                                    <CalcGestacional ref="calcGestacional" @submit="saveCalcGestacional" :disabled="disabled || readonly"/>
                                 </template>
                             </v-text-field>
                         </v-col>

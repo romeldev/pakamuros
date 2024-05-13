@@ -1,5 +1,5 @@
 <template>
-    <v-menu v-model="isOpen" :close-on-content-click="false" :close-on-press-espace="false" :close-on-click="false"
+    <v-menu v-model="isOpen" :close-on-content-click="false" :close-on-press-espace="false" :close-on-click="false" :disabled="disabled"
         :nudge-width="100" :max-width="400" offset-y>
         <template v-slot:activator="{ on, attrs }">
             <v-btn v-bind="attrs" v-on="on" icon small>
@@ -54,6 +54,9 @@
 
 <script>
 export default {
+    props: {
+        disabled: { type: Boolean, default: false },
+    },
     data: () => ({
         isOpen: false,
         form: new Form({
