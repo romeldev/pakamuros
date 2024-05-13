@@ -123462,24 +123462,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 5:
               _yield$_this2$form$ge = _context2.sent;
               data = _yield$_this2$form$ge.data;
-              console.log(JSON.stringify(data.data));
               _this2.item = data.data;
               _this2.loading = true;
-              _context2.next = 15;
+              _context2.next = 14;
               break;
-            case 12:
-              _context2.prev = 12;
+            case 11:
+              _context2.prev = 11;
               _context2.t0 = _context2["catch"](0);
               _this2.$toast("error", _context2.t0.message);
-            case 15:
-              _context2.prev = 15;
+            case 14:
+              _context2.prev = 14;
               _this2.loading = false;
-              return _context2.finish(15);
-            case 18:
+              return _context2.finish(14);
+            case 17:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 12, 15, 18]]);
+        }, _callee2, null, [[0, 11, 14, 17]]);
       }))();
     },
     close: function close() {
@@ -123498,15 +123497,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context3.prev = 0;
               _this3.saving = true;
               _this3.form.clear();
-              console.log('item:::' + JSON.stringify(_this3.item));
               params = {
                 Id: _this3.item.Id
               };
-              _context3.next = 7;
+              _context3.next = 6;
               return _this3.form.get("/his/delete", {
                 params: params
               });
-            case 7:
+            case 6:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
               if (data.message) {
@@ -123517,23 +123515,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
                 _this3.closeForm();
               } else _this3.$toast("info", "La atención no le pertenece");
-              _context3.next = 15;
+              _context3.next = 14;
               break;
-            case 12:
-              _context3.prev = 12;
+            case 11:
+              _context3.prev = 11;
               _context3.t0 = _context3["catch"](0);
               if (_context3.t0.response && _context3.t0.response.status != 422) {
                 _this3.$toast("error", _context3.t0.message);
               }
-            case 15:
-              _context3.prev = 15;
+            case 14:
+              _context3.prev = 14;
               _this3.saving = false;
-              return _context3.finish(15);
-            case 18:
+              return _context3.finish(14);
+            case 17:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 12, 15, 18]]);
+        }, _callee3, null, [[0, 11, 14, 17]]);
       }))();
     },
     closeForm: function closeForm() {

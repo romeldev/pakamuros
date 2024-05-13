@@ -112,7 +112,6 @@ export default {
         this.loading = true
         const params = {IdAtencion: idAtencion}
         const { data } = await this.form.get("/his/his-atencion", { params })
-        console.log(JSON.stringify(data.data));
         this.item = data.data
         this.loading = true
       } catch (error) {
@@ -135,7 +134,6 @@ export default {
       try {
         this.saving = true
         this.form.clear()
-        console.log('item:::'+JSON.stringify(this.item));
         const params = {Id: this.item.Id}
         const { data } = await this.form.get("/his/delete", { params })
         if(data.message){
