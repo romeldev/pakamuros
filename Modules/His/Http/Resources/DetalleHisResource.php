@@ -51,6 +51,7 @@ class DetalleHisResource extends JsonResource
         $detalles = $detalles->sortBy('Orden')->values();
 
         return [
+            'Id'            => $this->Id,
             'IdAtencion'    => $this->IdAtencion,
             'IdServicio'    => $this->IdServicio,
             'IdMedico'      => $this->IdMedico,

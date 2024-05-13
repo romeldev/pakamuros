@@ -566,9 +566,16 @@ if (!function_exists('capitalize')) {
     }
 }
 
-function hasRol($IdRol){
+function hasRol($search){
     return UsuarioRol::where('IdEmpleado', auth()->id())
-                ->where('IdRol',$IdRol)->first();
+                        ->when(is_numeric($search), function ($query) use ($search) {
+                            return $query->where('IdRol', $search);
+                        }, function ($query) use ($search) {
+                            return $query->whereHas('rol', function ($query) use ($search) {
+                                $query->where('Nombre', $search);
+                            });
+                        })
+                        ->first();
 }
 
 function isMedico(){

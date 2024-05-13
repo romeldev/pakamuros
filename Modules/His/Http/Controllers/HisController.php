@@ -2,11 +2,11 @@
 
 namespace Modules\His\Http\Controllers;
 
+use App\Models\Authorization\Rol;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -22,17 +22,13 @@ use Modules\His\Http\Resources\HisResource;
 
 class HisController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
     public function index(Request $request)
     {   
         $request->validate([
             'IdMedico' => 'required',
             'IdServicio' => 'required'
         ]);
-        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
+
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico;
 
@@ -52,8 +48,8 @@ class HisController extends Controller
 
 
     public function registrar(Request $request){
+
         $data = $request->all();
-        //dd($data);
         DB::beginTransaction();
         try{
 
@@ -74,17 +70,14 @@ class HisController extends Controller
     }
 
     public function validaAcceso($IdMedico){
-        $rol = hasRol(1);
+
+        $rol = hasRol(Rol::ID_ADMINISTRADOR);
         if(!$rol){ // si no es Administrador verifica si le pertenece al medico
             $medico = isMedico();
             if( !$medico || $medico->IdMedico != $IdMedico){
                 return false;
             } else return true;
         } else return true;
-    }
-
-    public function reportePdf(){
-
     }
 
     public function hisearAtencion(Request $request)
@@ -94,9 +87,7 @@ class HisController extends Controller
             'IdMedico' => 'required',
             'IdServicio' => 'required'
         ]); 
-        $incuyeTriaje   = true; //$request->Triaje == 'true' ? true : false;
         
-        $turno = $request->Turno == 'M' ? 'MAÑANA' : 'TARDE';
         $IdServicio = $request->IdServicio;
         $IdMedico = $request->IdMedico; // Empleado: 1963
 
@@ -192,7 +183,7 @@ class HisController extends Controller
         DB::beginTransaction();
         try{
 
-            $his = HisAtencion::where('IdAtencion',$request->IdAtencion)->first();
+            $his = HisAtencion::find($request->Id);
 
             if (!$this->validaAcceso($his->IdMedico)) {
                 return ['message' => false];

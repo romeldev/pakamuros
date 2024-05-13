@@ -135,7 +135,8 @@ export default {
       try {
         this.saving = true
         this.form.clear()
-        const params = {IdAtencion: this.item.IdAtencion}
+        console.log('item:::'+JSON.stringify(this.item));
+        const params = {Id: this.item.Id}
         const { data } = await this.form.get("/his/delete", { params })
         if(data.message){
           this.$toast("info", "Registro eliminado");

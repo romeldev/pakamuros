@@ -17,6 +17,7 @@ class HisResource extends JsonResource
     {   
        
         return [
+            'Id'                => $this->Id,
             'IdAtencion'        => $this->IdAtencion,
             'Paciente'          => $this->ApellidosNombres,
             'NroDocumento'      => $this->NroDocumento,

@@ -123267,7 +123267,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     validateForm: function validateForm() {
-      //console.log(this.form.data())
       this.form.errors.clear();
       if (this.form.IdMedico == null) {
         this.form.errors.set("IdMedico", "Seleccione un médico");
@@ -123290,22 +123289,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       var params = ["IdMedico=".concat(this.form.IdMedico), "IdServicio=".concat(this.form.IdServicio), "Turno=".concat(this.form.Turno), "FechaFin=".concat(this.form.FechaFin), "FechaInicio=".concat(this.form.FechaInicio)].join("&");
       window.open("/his/reporte/pdf?".concat(params), "_blank");
     },
-    /*
-    onChangeBuscarPor() {
-      if (this.form.BuscarPor == "MesAtencion") {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM");
-        }
-      } else {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM-DD");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM-DD");
-        }
-      }
-    },*/
     getMeta: function getMeta() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
@@ -123345,40 +123328,48 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }))();
     },
     getData: function getData() {
-      var _this4 = this;
+      var _arguments = arguments,
+        _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$_this4$form$ge, data;
+        var resetPage, params, _yield$_this4$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context4.prev = 0;
-              params = _objectSpread({}, _this4.form.data());
-              _context4.next = 4;
+              resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
+              if (resetPage) _this4.page = 1;
+              _context4.prev = 2;
+              params = _objectSpread(_objectSpread({}, _this4.form.data()), {}, {
+                page: _this4.page,
+                itemsPerPage: _this4.itemsPerPage
+              });
+              _context4.next = 6;
               return _this4.form.get("/his/atenciones", {
                 params: params
               });
-            case 4:
+            case 6:
               _yield$_this4$form$ge = _context4.sent;
               data = _yield$_this4$form$ge.data;
               _this4.items = data.data;
+              _this4.totalItems = data.meta.total;
+              _this4.pageCount = data.meta.last_page;
               if (data.data.length == 0) _this4.$toast('info', 'Sin resultados');
-              _context4.next = 13;
+              _context4.next = 17;
               break;
-            case 10:
-              _context4.prev = 10;
-              _context4.t0 = _context4["catch"](0);
+            case 14:
+              _context4.prev = 14;
+              _context4.t0 = _context4["catch"](2);
               if (_context4.t0.response && _context4.t0.response.status != 422) {
                 _this4.$toast("error", _context4.t0.message);
               }
-            case 13:
-              _context4.prev = 13;
+            case 17:
+              _context4.prev = 17;
               _this4.loadingMeta = false;
-              return _context4.finish(13);
-            case 16:
+              return _context4.finish(17);
+            case 20:
             case "end":
               return _context4.stop();
           }
-        }, _callee4, null, [[0, 10, 13, 16]]);
+        }, _callee4, null, [[2, 14, 17, 20]]);
       }))();
     },
     updateItem: function updateItem(_ref) {
@@ -123507,14 +123498,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context3.prev = 0;
               _this3.saving = true;
               _this3.form.clear();
+              console.log('item:::' + JSON.stringify(_this3.item));
               params = {
-                IdAtencion: _this3.item.IdAtencion
+                Id: _this3.item.Id
               };
-              _context3.next = 6;
+              _context3.next = 7;
               return _this3.form.get("/his/delete", {
                 params: params
               });
-            case 6:
+            case 7:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
               if (data.message) {
@@ -123525,23 +123517,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
                 _this3.closeForm();
               } else _this3.$toast("info", "La atención no le pertenece");
-              _context3.next = 14;
+              _context3.next = 15;
               break;
-            case 11:
-              _context3.prev = 11;
+            case 12:
+              _context3.prev = 12;
               _context3.t0 = _context3["catch"](0);
               if (_context3.t0.response && _context3.t0.response.status != 422) {
                 _this3.$toast("error", _context3.t0.message);
               }
-            case 14:
-              _context3.prev = 14;
+            case 15:
+              _context3.prev = 15;
               _this3.saving = false;
-              return _context3.finish(14);
-            case 17:
+              return _context3.finish(15);
+            case 18:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 11, 14, 17]]);
+        }, _callee3, null, [[0, 12, 15, 18]]);
       }))();
     },
     closeForm: function closeForm() {

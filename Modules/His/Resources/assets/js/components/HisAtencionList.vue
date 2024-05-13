@@ -126,9 +126,6 @@
                             <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <!--v-list-item @click="clickCrud('edit', item)">
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item-->
                             <v-list-item @click="clickCrud('delete', item)">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
@@ -256,7 +253,6 @@ export default {
 
     validateForm() {
 
-      //console.log(this.form.data())
       this.form.errors.clear();
       if (this.form.IdMedico == null) {
         this.form.errors.set("IdMedico", "Seleccione un médico");
@@ -287,23 +283,6 @@ export default {
       window.open(`/his/reporte/pdf?${params}`, "_blank");
     },
 
-    /*
-    onChangeBuscarPor() {
-      if (this.form.BuscarPor == "MesAtencion") {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM");
-        }
-      } else {
-        if (this.form.Fecha == null) {
-          this.form.Fecha = this.$moment().format("YYYY-MM-DD");
-        } else {
-          this.form.Fecha = this.$moment(this.form.Fecha).format("YYYY-MM-DD");
-        }
-      }
-    },*/
-
     async getMeta() {
       try {
         this.loadingMeta = true;
@@ -320,13 +299,18 @@ export default {
       }
     },
 
-    async getData(){
+    async getData(resetPage=true){
+      if(resetPage) this.page = 1
       try{
         const params = {
-          ...this.form.data()
+          ...this.form.data(),
+          page: this.page,
+          itemsPerPage: this.itemsPerPage,
         };
         const { data } = await this.form.get("/his/atenciones",{ params });
         this.items = data.data
+        this.totalItems = data.meta.total;        
+        this.pageCount = data.meta.last_page;
         if(data.data.length == 0) this.$toast('info', 'Sin resultados')
       }catch (error) {
         if (error.response && error.response.status != 422) {
