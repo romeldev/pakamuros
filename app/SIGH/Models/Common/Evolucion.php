@@ -61,6 +61,20 @@ class Evolucion extends ModelBase {
         'Extras' => 'array',
     ];
 
+    public function getExamenFisicoAttribute()
+    {
+        return [
+            'General' => $this->EFGeneral,
+            'Respiratorio' => $this->EFRespiratorio,
+            'Cardiovascular' => $this->EFCardiovascular,
+            'Abdomen' => $this->EFAbdomen,
+            'Neurologico' => $this->EFNeurologico,
+            'Genitourinario' => $this->EFGenitourinario,
+            'Locomotor' => $this->EFLocomotor,
+            'Otros' => $this->Otros,
+        ];
+    }
+
 
     public function getPrescripcionItemsAttribute()
     {
@@ -71,6 +85,11 @@ class Evolucion extends ModelBase {
         })->toArray();
 
         return $lines;
+    }
+
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, ['IdAtencion', 'SecuenciaEstancia'], ['IdAtencion', 'Secuencia']);
     }
 
     public function servicio()
@@ -179,6 +198,12 @@ class Evolucion extends ModelBase {
         return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function evolucionProcedimientos()
+    {
+        return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+
     public function saveData($request)
     {
         $this->Fecha = $request->Fecha;
@@ -224,7 +249,7 @@ class Evolucion extends ModelBase {
         $this->Relato = $request->Relato;
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
-        $this->Prescripcion = $request->Prescripcion;
+        // $this->Prescripcion = $request->Prescripcion;
 
         $this->IdSignoVital = $request->IdSignoVital;
 
@@ -353,6 +378,7 @@ class Evolucion extends ModelBase {
             ];
         }
 
+
         // ELIMINAR DIAGNOSTICOS
         $deletes = $this->evolucionDiagnosticos()->delete();
 
@@ -371,6 +397,9 @@ class Evolucion extends ModelBase {
         $deletes = $this->evolucionRecetasServ->each(function(RecetaServ $receta){
             $receta->removeData();
         });
+
+        // ELIMINAR PROCEDIMIENTOS EJECUTADOS EN LA EVOLUCION
+        $deletes = $this->evolucionProcedimientos()->delete();
 
         $deleted = $this->delete();
 

@@ -208,7 +208,7 @@ class EvolucionController extends Controller
 
         // dd($evolucion->toArray());
 
-        $view = view('emergencia::reports.evolucion.index', compact('atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.evolucion', compact('atencion', 'evolucion'))->render();
 
         if($request->format=='html') return $view;
         
@@ -216,6 +216,8 @@ class EvolucionController extends Controller
         $pdf->setOption('margin-top', '30mm');
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();

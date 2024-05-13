@@ -9,6 +9,7 @@
             :items="procedimientos"
             :diagnosticos="diagnosticos"
             :IdEvolucion="IdEvolucion"
+            :readonly="!evoEmEditable"
         />
     </div>
 </template>

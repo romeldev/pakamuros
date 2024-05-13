@@ -186,6 +186,7 @@
                 @click="onDelete()"
                 :loading="deleting"
                 v-if="esEvolucionActual"
+                :disabled="ateEmTieneAlta"
             >
                 Eliminar
             </v-btn>
@@ -193,6 +194,7 @@
                 @click="onSubmit()"
                 :loading="saving"
                 v-if="!readMode"
+                :disabled="ateEmTieneAlta"
             >
                 Guardar
             </v-btn>

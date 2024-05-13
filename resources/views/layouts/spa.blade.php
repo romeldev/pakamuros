@@ -24,6 +24,7 @@
         <link rel="shortcut icon" href="{{$urlLogo}}" />
     @endif
 
+
     <script src="{{ mix('/js/app.js') }}" defer></script>
 
     <link href="{{ mix('css/app.css')  }}" rel="stylesheet">

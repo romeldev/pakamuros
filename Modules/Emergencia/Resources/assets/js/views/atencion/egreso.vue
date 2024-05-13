@@ -1,42 +1,341 @@
 <template>
-    <div>
-        <AltaForm
-            :atencion="atencion"
-            :evolucionActual="evolucionActual"
-            :estanciaActual="estanciaActual"
-            :diagnosticos="diagnosticos"
-            class="mx-auto"
-        />
-    </div>
+    <v-card outlined width="700" class="mx-auto">
+        <v-card-title>
+            <v-icon left>{{ icon }}</v-icon>
+            <span>{{ title }}</span>
+        </v-card-title>
+        <v-card-text>
+            <v-row>
+
+                
+                 <!-- Info -->
+                 <v-col cols="12">
+                    <v-card outlined color="green lighten-5">
+                        <v-card-text>
+                            <v-row no-gutters>
+                                <v-col cols="12">
+                                    <b>Servicio:</b> {{ form.Servicio }}
+                                </v-col>
+                                <v-col cols="12">
+                                    <b>Médico: </b>{{ form.Medico }}
+                                </v-col>
+                                <v-col cols="12">
+                                    <b>Diagnósticos: </b>
+                                    <ul class="mb-0 text-caption">
+                                        <li v-for="(item, key) in form.Diagnosticos" :key="key">
+                                            {{ `${item.Codigo} - ${item.Descripcion} (${item.SubClasificacion})` }}
+                                        </li>
+                                    </ul>
+                                </v-col>
+                                <v-col cols="6">
+                                    <b>F.Alta: </b>{{ form.Fecha? $moment(form.Fecha).format('DD/MM/YYYY HH:mm'): '__/__/____ __:__' }}
+                                </v-col>
+                                <v-col cols="6">
+                                    <b>Cama: </b>{{ form.Cama?? '_______________' }}
+                                </v-col>
+                            </v-row>
+                        </v-card-text>
+                    </v-card>
+
+                    <span v-if="form.errors.has('IdServicio')" class="error--text text-caption ml-3">
+                        {{ form.errors.get('IdServicio') }}
+                    </span>
+                    <span v-if="form.errors.has('IdMedico')" class="error--text text-caption ml-3">
+                        {{ form.errors.get('IdMedico') }}
+                    </span>
+                    <span v-if="form.errors.has('Diagnosticos')" class="error--text text-caption ml-3">
+                        {{ form.errors.get('Diagnosticos') }}
+                    </span>
+                </v-col>
+
+
+                <!-- IdDestino -->
+                <v-col cols="12" sm="6">
+                    <v-select dense rows="2" outlined
+                        :items="meta.destinosAtencion"
+                        label="Destino"
+                        v-model="form.IdDestino"
+                        hide-details="auto"
+                        :error="form.errors.has('IdDestino')"
+                        :error-messages="form.errors.get('IdDestino')"
+                        :readonly="readonly"
+                        :loading="loadingMeta"
+                    ></v-select>
+                </v-col>
+                <!-- IdTipo -->
+                <v-col cols="12" sm="6">
+                    <v-select dense rows="2" outlined
+                        :items="meta.tiposAlta"
+                        label="Tipo"
+                        v-model="form.IdTipo"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipo')"
+                        :error-messages="form.errors.get('IdTipo')"
+                        :readonly="readonly"
+                    ></v-select>
+                </v-col>
+                <!-- IdCondicion -->
+                <v-col cols="12" sm="6">
+                    <v-select dense rows="2" outlined
+                        :items="meta.condicionesAlta"
+                        label="Condición"
+                        v-model="form.IdCondicion"
+                        hide-details="auto"
+                        :error="form.errors.has('IdCondicion')"
+                        :error-messages="form.errors.get('IdCondicion')"
+                        :readonly="readonly"
+                    ></v-select>
+                </v-col>
+                <!-- NroActaDef -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense rows="2" outlined
+                        label="N° Acta defunción"
+                        v-model="form.NroActaDef"
+                        hide-details="auto"
+                        :error="form.errors.has('NroActaDef')"
+                        :error-messages="form.errors.get('NroActaDef')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                
+                <!-- Pronostico -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Pronostico y evolución"
+                        v-model="form.Pronostico"
+                        hide-details="auto"
+                        :error="form.errors.has('Pronostico')"
+                        :error-messages="form.errors.get('Pronostico')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- Recomendaciones -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Recomendaciones y tratamientos"
+                        v-model="form.Recomendaciones"
+                        hide-details="auto"
+                        :error="form.errors.has('Recomendaciones')"
+                        :error-messages="form.errors.get('Recomendaciones')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- Enfermedad -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Resumen de la enfermedad actual"
+                        v-model="form.Enfermedad"
+                        hide-details="auto"
+                        :error="form.errors.has('Enfermedad')"
+                        :error-messages="form.errors.get('Enfermedad')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- Procedimientos -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Procedimientos Médicos - Quirúrgicos"
+                        v-model="form.Procedimientos"
+                        hide-details="auto"
+                        :error="form.errors.has('Procedimientos')"
+                        :error-messages="form.errors.get('Procedimientos')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+            </v-row>
+        </v-card-text>
+        <v-card-actions>
+            <v-btn  v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()">
+                <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
+                PAPELETA
+            </v-btn>
+            <v-btn  v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()">
+                <v-icon left>mdi-file-replace-outline</v-icon>
+                EPICRISIS
+            </v-btn>
+            <!-- <pre>{{ alta }}</pre> -->
+            <v-spacer></v-spacer>
+            <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">DAR DE ALTA</v-btn>
+            <v-btn class="error" :loading="saving" @click="onDelete()" v-else>REVERTIR ALTA</v-btn>
+        </v-card-actions>
+    </v-card>
 </template>
 
 <script>
-import AltaForm from '@moduleEmer/components/Alta/AltaForm.vue'
-import { mapState, mapGetters } from 'vuex'
+
+import { mapState } from 'vuex';
 
 export default {
-    components: {
-        AltaForm,
+    data() {
+        return {
+            icon: 'mdi-door-open',
+            title: 'ALTA',
+            saving: false,
+
+            form: new Form({
+                Fecha: null,
+                IdServicio: null,
+                IdMedico: null,
+
+                IdDestino: null,
+                IdTipo: null,
+                IdCondicion: null,
+                NroActaDef: null,
+                IdCama: null,
+
+                Pronostico: null,
+                Recomendaciones: null,
+                Enfermedad: null,
+                Procedimientos: null,
+
+                Diagnosticos: [],
+
+                // Relaciones
+                Servicio: null,
+                Cama: null,
+                Medico: null,
+            }),
+
+
+            meta: {
+                tiposReferencia: [],
+                destinosAtencion: [],
+                tiposAlta: [],
+                condicionesAlta: [],
+            },
+            loadingMeta: false,
+        }
     },
 
     computed: {
         ...mapState({
-            atencion: (state) => state.emergencia.atencion.atencion,
-            evoluciones: (state) => state.emergencia.atencion.evoluciones,
-            diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+            atencion: state => state.emergencia.atencion.atencion,
+            estancias: state => state.emergencia.atencion.estancias || [],
+            evoluciones: state => state.emergencia.atencion.evoluciones || [],
+            alta: state => state.emergencia.atencion.alta,
         }),
 
-        ...mapGetters({
-            evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
-        }),
+        readonly() {
+            return !!this.alta?.Fecha
+        },
+    },
 
-        // esEvolucionActual(){
-        //     const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
-        //     const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
-        //     return esEvolucionActual && esMedicoDeEvolucion
-        // },
-    }
+    watch: {
+        'alta': {
+            deep: true,
+            immediate: true,
+            handler(value) {
+                this.form.reset()
+                if(value) {
+                    // console.log('actualiza alta form', value)
+                    this.form.fill(value)
+                }else {
+                    // console.log('calcular los datos por defaul del alta')
+                    this.initForm()
+                }
+            },
+        },
+    },
+
+    mounted() {
+        this.getMeta()
+    },
+
+    methods: {
+        initForm() {
+            const evolucion = this.evoluciones[0]?? null
+            const estancia = this.estancias[0]?? null
+
+            if(evolucion) {
+                this.form.IdServicio = evolucion.IdServicio
+                this.form.Servicio = evolucion.Servicio
+
+                this.form.IdMedico = evolucion.IdMedico
+                this.form.Medico = evolucion.Medico
+
+                if(estancia) {
+                    this.form.IdCama = evolucion.IdCama
+                    this.form.Cama = evolucion.Cama
+                }
+
+                this.form.Diagnosticos = evolucion.Diagnosticos.map(item => {
+                    const codigoSubClasificacion = item.SubClasificacionDx.charAt(0).toUpperCase();
+                    return {
+                        IdDiagnostico: item.IdDiagnostico,
+                        Codigo: item.Codigo,
+                        Descripcion: item.Diagnostico,
+                        SubClasificacion: item.SubClasificacionDx,
+                        Orden: item.OrdenDx,
+                        IdOrden: item.IdOrdenDx,
+                    }
+                })
+            }
+        },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaAltaForm'
+                }
+                const {data} = await axios.get('/emergencia/common', {params})
+                this.meta = data
+                this.loadedMeta = true
+            } catch (error) {
+                this.$toast('error', error.message)
+            } finally {
+                this.loadingMeta = false
+            }
+        },
+
+        async onSave() {
+            try {
+                this.saving = true
+                const {data} = await this.form.put(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`)
+                this.$toast('success', 'Alta registrada correctamente!')
+                this.$store.commit('emergencia/atencion/SET_ALTA', data.data)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocrrió un error al registrar el alta')
+            } finally {
+                this.saving = false
+            }
+        },
+
+        async onDelete() {
+            var comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+            if(comentario===null) return
+            if(comentario.trim()==='') {
+                this.$toast('error', 'Debe ingresar un comentario para revertir el alta')
+                return
+            }
+
+            try {
+                this.deleting = true
+                const {data} = await axios.delete(`/emergencia/atenciones/${this.atencion.IdAtencion}/alta`, { data: { Motivo: comentario } })
+                this.$toast('success', 'Se ha revertido el alta correctamente')
+                this.$store.commit('emergencia/atencion/SET_ALTA', null)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al revertir el alta')
+            } finally {
+                this.deleting = false
+            }
+        },
+
+        generatePapeleta(item) {
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/papeleta`
+            window.open(url,'_blank');
+        },
+
+        generateEpicrisis(item) {
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/epicrisis`
+            window.open(url,'_blank');
+        },
+    },
+
+
+
 }
 </script>
 

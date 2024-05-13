@@ -1,10 +1,5 @@
 <template>
     <v-row>
-        <!-- <v-col cols="12">
-            btnNav: {{ btnNav }} <br>
-            buttonName: {{ buttonName }}
-        </v-col> -->
-        <!-- menu -->
         <v-col cols="4">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
@@ -150,8 +145,8 @@ export default {
 
         ...mapState({
             atencion: state => state.emergencia.atencion.atencion,
-            evoluciones: state => state.emergencia.atencion.atencion.Evoluciones,
-            estancias: state => state.emergencia.atencion.atencion.Estancias,
+            evoluciones: state => state.emergencia.atencion.evoluciones,
+            estancias: state => state.emergencia.atencion.estancias,
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,

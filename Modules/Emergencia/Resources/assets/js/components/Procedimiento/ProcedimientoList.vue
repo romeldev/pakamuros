@@ -29,7 +29,7 @@
                     </v-chip>
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y tabindex="-1">
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -47,13 +47,13 @@
                                     Ver
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readonly">
                                 <v-list-item-title>
                                     <v-icon left>mdi-pencil</v-icon>
                                     Editar
                                 </v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readonly">
                                 <v-list-item-title class="error--text">
                                     <v-icon left color="error">mdi-delete</v-icon>
                                     Eliminar

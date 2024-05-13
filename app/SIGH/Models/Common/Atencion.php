@@ -645,8 +645,8 @@ class Atencion extends ModelSIGH
     public function evolucionCero()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
-            ->orderBy('SecuenciaEstancia')
-            // ->orderBy('IdEvolucion')
+            // ->orderBy('SecuenciaEstancia')
+            ->orderBy('IdEvolucion')
         ;
     }
 
@@ -663,6 +663,11 @@ class Atencion extends ModelSIGH
     public function alta()
     {
         return $this->hasOne(Alta::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function atencionAlta()
+    {
+        return $this->hasOne(AtencionAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionDiagnosticos()

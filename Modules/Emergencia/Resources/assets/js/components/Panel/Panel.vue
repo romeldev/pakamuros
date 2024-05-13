@@ -13,9 +13,21 @@
                         {{atencion.IdCuenta}}
                     </v-chip>
 
+
+
                     <span class="pt-1">
                         <b>{{ menu.text }}</b>
                     </span>
+
+
+                    <span class="ml-3">
+                        Alta: {{ ateEmTieneAlta }}
+                    </span>
+                    <span class="ml-3">
+                        Evo(edit): {{ evoEmEditable }}
+                    </span>
+
+
                     <v-spacer/>
 
 

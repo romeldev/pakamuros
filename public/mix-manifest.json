@@ -1,6 +1,8 @@
 {
-    "/js/app.js": "/js/app.js?id=1c8a424080fd386a0773",
+    "/js/app.js": "/js/app.js?id=b44694dc15ce36a689ac",
     "/css/app.css": "/css/app.css?id=9286f4d45bdb0fe2a8b6",
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
-    "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b"
+    "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
+    "/css/oficio.css": "/css/oficio.css?id=4b8df5606bf509ec87fa",
+    "/css/ticket.css": "/css/ticket.css?id=d41d8cd98f00b204e980"
 }

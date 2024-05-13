@@ -21997,369 +21997,6 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue":
-/*!*************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue ***!
-  \*************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true&");
-/* harmony import */ var _AltaDiagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AltaDiagnosticos.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _AltaDiagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  "390d6c6e",
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaDiagnosticos.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&":
-/*!**********************************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& ***!
-  \**********************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_style_index_0_id_390d6c6e_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true&":
-/*!********************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true& ***!
-  \********************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaDiagnosticos_vue_vue_type_template_id_390d6c6e_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue":
-/*!*****************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue ***!
-  \*****************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./AltaForm.vue?vue&type=template&id=13b373e7& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7&");
-/* harmony import */ var _AltaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./AltaForm.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _AltaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7&":
-/*!************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7& ***!
-  \************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaForm.vue?vue&type=template&id=13b373e7& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AltaForm_vue_vue_type_template_id_13b373e7___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue":
-/*!************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue ***!
-  \************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EpisodioClinico.vue?vue&type=template&id=c88c6d88& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88&");
-/* harmony import */ var _EpisodioClinico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EpisodioClinico.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _EpisodioClinico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js&":
-/*!*************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js& ***!
-  \*************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EpisodioClinico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EpisodioClinico.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_EpisodioClinico_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88&":
-/*!*******************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88& ***!
-  \*******************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./EpisodioClinico.vue?vue&type=template&id=c88c6d88& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_EpisodioClinico_vue_vue_type_template_id_c88c6d88___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue":
-/*!**************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue ***!
-  \**************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ReferenciaDestino.vue?vue&type=template&id=1e5a75ca& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca&");
-/* harmony import */ var _ReferenciaDestino_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReferenciaDestino.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _ReferenciaDestino_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js&":
-/*!***************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js& ***!
-  \***************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReferenciaDestino_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReferenciaDestino.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ReferenciaDestino_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca&":
-/*!*********************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca& ***!
-  \*********************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ReferenciaDestino.vue?vue&type=template&id=1e5a75ca& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ReferenciaDestino_vue_vue_type_template_id_1e5a75ca___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue":
-/*!*********************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue ***!
-  \*********************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./RevertirAlta.vue?vue&type=template&id=d8d976a0& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0&");
-/* harmony import */ var _RevertirAlta_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./RevertirAlta.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
-  _RevertirAlta_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  null,
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js&":
-/*!**********************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js& ***!
-  \**********************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RevertirAlta_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./RevertirAlta.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_RevertirAlta_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0&":
-/*!****************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0& ***!
-  \****************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./RevertirAlta.vue?vue&type=template&id=d8d976a0& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_RevertirAlta_vue_vue_type_template_id_d8d976a0___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
 /***/ "./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue":
 /*!*************************************************************************************!*\
   !*** ./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue ***!
@@ -22442,93 +22079,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AtencionList_vue_vue_type_template_id_0988a561_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_AtencionList_vue_vue_type_template_id_0988a561_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
-
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue":
-/*!*******************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue ***!
-  \*******************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true& */ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true&");
-/* harmony import */ var _HistoriaEmergencia_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./HistoriaEmergencia.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& */ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
-
-
-
-
-
-/* normalize component */
-
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
-  _HistoriaEmergencia_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
-  false,
-  null,
-  "011272ff",
-  null
-  
-)
-
-/* hot reload */
-if (false) { var api; }
-component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue"
-/* harmony default export */ __webpack_exports__["default"] = (component.exports);
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js&":
-/*!********************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js& ***!
-  \********************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaEmergencia.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&":
-/*!****************************************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& ***!
-  \****************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_style_index_0_id_011272ff_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true&":
-/*!**************************************************************************************************************************************!*\
-  !*** ./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true& ***!
-  \**************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
-
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_HistoriaEmergencia_vue_vue_type_template_id_011272ff_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -25108,6 +24658,282 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue":
+/*!***********************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue ***!
+  \***********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=c4ae5eaa& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa&");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa&":
+/*!******************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa& ***!
+  \******************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=c4ae5eaa& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_c4ae5eaa___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue":
+/*!***********************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue ***!
+  \***********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProcedimientoForm.vue?vue&type=template&id=3dd0f451& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451&");
+/* harmony import */ var _ProcedimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProcedimientoForm.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ProcedimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ProcedimientoForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451&":
+/*!******************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451& ***!
+  \******************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ProcedimientoForm.vue?vue&type=template&id=3dd0f451& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoForm_vue_vue_type_template_id_3dd0f451___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue":
+/*!***********************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue ***!
+  \***********************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProcedimientoList.vue?vue&type=template&id=71ca1b2b& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b&");
+/* harmony import */ var _ProcedimientoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProcedimientoList.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _ProcedimientoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ProcedimientoList.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b&":
+/*!******************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b& ***!
+  \******************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./ProcedimientoList.vue?vue&type=template&id=71ca1b2b& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_ProcedimientoList_vue_vue_type_template_id_71ca1b2b___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue ***!
+  \*************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SelectProcedimiento.vue?vue&type=template&id=1508a591& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591&");
+/* harmony import */ var _SelectProcedimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./SelectProcedimiento.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _SelectProcedimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SelectProcedimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./SelectProcedimiento.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_SelectProcedimiento_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591&":
+/*!********************************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591& ***!
+  \********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./SelectProcedimiento.vue?vue&type=template&id=1508a591& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_SelectProcedimiento_vue_vue_type_template_id_1508a591___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteAltasEM.vue":
 /*!**************************************************************************************!*\
   !*** ./Modules/Emergencia/Resources/assets/js/components/Reporte/ReporteAltasEM.vue ***!
@@ -25458,6 +25284,10 @@ __webpack_require__.r(__webpack_exports__);
       name: "emer.atencion.evolucion.diagnosticos",
       component: __webpack_require__(/*! @moduleEmer/views/evolucion/diagnosticos */ "./Modules/Emergencia/Resources/assets/js/views/evolucion/diagnosticos.vue")["default"]
     }, {
+      path: "procedimientos",
+      name: "emer.atencion.evolucion.procedimientos",
+      component: __webpack_require__(/*! @moduleEmer/views/evolucion/procedimientos */ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue")["default"]
+    }, {
       path: "prescripcion",
       name: "emer.atencion.evolucion.prescripcion",
       component: __webpack_require__(/*! @moduleEmer/views/evolucion/prescripcion */ "./Modules/Emergencia/Resources/assets/js/views/evolucion/prescripcion.vue")["default"]
@@ -25581,7 +25411,8 @@ __webpack_require__.r(__webpack_exports__);
     recetasServ: [],
     recetasServLoaded: false,
     alergias: [],
-    alergiasLoaded: false
+    alergiasLoaded: false,
+    alta: null
   },
   getters: {
     GET_APPNAME: function GET_APPNAME(state) {
@@ -25658,6 +25489,9 @@ __webpack_require__.r(__webpack_exports__);
         item.Prescripcion = Prescripcion;
       }
     },
+    SET_ALTA: function SET_ALTA(state, value) {
+      state.alta = value;
+    },
     RESET_STATE: function RESET_STATE(state) {
       state.IdAtencion = null;
       state.atencion = {
@@ -25682,6 +25516,7 @@ __webpack_require__.r(__webpack_exports__);
       state.pacienteLoaded = false;
       state.alergias = [];
       state.alergiasLoaded = false;
+      state.alta = null;
     },
     SET_PACIENTE_ALERGIAS: function SET_PACIENTE_ALERGIAS(state, value) {
       state.paciente.TieneAlergias = value.TieneAlergias;
@@ -25741,12 +25576,17 @@ __webpack_require__.r(__webpack_exports__);
         url: "/emergencia/atenciones/".concat(IdAtencion, "/info"),
         method: 'GET'
       }).then(function (data) {
-        commit('SET_ATENCION', data);
+        commit('SET_ALTA', data.Alta);
+        delete data.Alta;
         commit('SET_PACIENTE', data.Paciente);
-        commit('SET_ESTANCIAS', data.Estancias);
-        commit('SET_DIAGNOSTICOS', data.Diagnosticos);
+        delete data.Paciente;
         commit('SET_EVOLUCIONES', data.Evoluciones);
-        // dispatch('getEstancias')
+        delete data.Evoluciones;
+        commit('SET_DIAGNOSTICOS', data.Diagnosticos);
+        delete data.Diagnosticos;
+        commit('SET_ESTANCIAS', data.Estancias);
+        delete data.Estancias;
+        commit('SET_ATENCION', data);
       });
     },
     fetchEstancias: function fetchEstancias(_ref6) {
@@ -26964,6 +26804,75 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_prescripcion_vue_vue_type_template_id_4353f39c___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
 /* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_prescripcion_vue_vue_type_template_id_4353f39c___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue":
+/*!***********************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue ***!
+  \***********************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./procedimientos.vue?vue&type=template&id=d25ef320& */ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320&");
+/* harmony import */ var _procedimientos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./procedimientos.vue?vue&type=script&lang=js& */ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _procedimientos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js&":
+/*!************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js& ***!
+  \************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_procedimientos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./procedimientos.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_procedimientos_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320&":
+/*!******************************************************************************************************************!*\
+  !*** ./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320& ***!
+  \******************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./procedimientos.vue?vue&type=template&id=d25ef320& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_procedimientos_vue_vue_type_template_id_d25ef320___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -92704,691 +92613,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js&":
-/*!**********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=script&lang=js& ***!
-  \**********************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    form: {
-      type: Object
-    },
-    formKey: {
-      type: String
-    },
-    title: {
-      type: String
-    },
-    IdClasificacionDx: {
-      type: Number
-    },
-    readonly: {
-      type: Boolean
-    }
-  },
-  data: function data() {
-    return {
-      headers: [{
-        text: 'CIE',
-        value: 'Codigo'
-      }, {
-        text: 'Descripcion',
-        value: 'Diagnostico'
-      }, {
-        text: 'Tipo',
-        value: 'IdSubClasificacionDx',
-        align: 'center',
-        width: 120
-      }, {
-        text: 'Orden',
-        value: 'IdOrdenDx',
-        align: 'center',
-        width: 120
-      }, {
-        text: '',
-        value: 'actions',
-        width: 100,
-        align: 'center'
-      }],
-      indexEdit: null
-    };
-  },
-  computed: _objectSpread(_objectSpread({
-    items: function items() {
-      return this.form[this.formKey];
-    }
-  }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
-    subclasificacionesDx: function subclasificacionesDx(state) {
-      return state.repo.maestras.subclasificacionesDx;
-    },
-    ordenesDx: function ordenesDx(state) {
-      return state.repo.maestras.ordenesDx;
-    }
-  })), {}, {
-    tiposDx: function tiposDx() {
-      var _this = this;
-      return this.subclasificacionesDx.filter(function (x) {
-        return x.IdClasificacionDx == _this.IdClasificacionDx;
-      });
-    }
-  }),
-  methods: {
-    addItem: function addItem(_ref) {
-      var item = _ref.item;
-      var foundItem = this.items.find(function (x) {
-        return x.IdDiagnostico == item.IdDiagnostico;
-      });
-      if (foundItem) {
-        this.$toast('warning', 'El diagnóstico ya fue agregado');
-        return;
-      }
-      this.items.push({
-        IdDiagnostico: item.IdDiagnostico,
-        Codigo: item.Codigo,
-        Diagnostico: item.Descripcion,
-        IdSubClasificacionDx: null,
-        IdOrdenDx: null
-      });
-    },
-    removeItem: function removeItem(item, index) {
-      this.items.splice(index, 1);
-    },
-    handleForm: function handleForm(_ref2) {
-      var action = _ref2.action,
-        item = _ref2.item,
-        index = _ref2.index;
-      // console.log('handleForm', item)
-      var itemsTmp = JSON.parse(JSON.stringify(this.items));
-      if (action == 'create') {
-        var foundItem = itemsTmp.find(function (x) {
-          return x.IdDiagnostico == item.IdDiagnostico;
-        });
-        if (foundItem) {
-          this.$toast('warning', "El diagnostico \"".concat(item.Diagnostico, "\" ya fue agregado"));
-          return;
-        }
-        // itemsTmp.unshift(item)
-
-        this.items.unshift(item);
-      } else if (action == 'delete') {
-        // itemsTmp.splice(index, 1)
-      } else if (action == 'edit') {
-        // itemsTmp.splice(index, 1, item)
-      }
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js&":
-/*!**************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=script&lang=js& ***!
-  \**************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _EpisodioClinico_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./EpisodioClinico.vue */ "./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue");
-/* harmony import */ var _ReferenciaDestino_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ReferenciaDestino.vue */ "./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue");
-/* harmony import */ var _AltaDiagnosticos_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./AltaDiagnosticos.vue */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue");
-/* harmony import */ var _RevertirAlta_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./RevertirAlta.vue */ "./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue");
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-
-
-
-
-
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    atencion: {
-      type: Object
-    },
-    evolucionActual: {
-      type: Object
-    },
-    estanciaActual: {
-      type: Object
-    },
-    diagnosticos: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    }
-  },
-  components: {
-    EpisodioClinico: _EpisodioClinico_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    ReferenciaDestino: _ReferenciaDestino_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    Diagnosticos: _AltaDiagnosticos_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
-    RevertirAlta: _RevertirAlta_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
-  },
-  data: function data() {
-    var _ref;
-    return _ref = {
-      tab: 0,
-      // title: 'ALTA MEDICA',
-      icon: 'mdi-door-open'
-    }, _defineProperty(_ref, "icon", 'mdi-file'), _defineProperty(_ref, "title", 'EGRESO'), _defineProperty(_ref, "loading", false), _defineProperty(_ref, "saving", false), _defineProperty(_ref, "deleting", false), _defineProperty(_ref, "form", new Form({
-      IdAtencion: null,
-      IdDestinoAtencion: null,
-      IdServicioEgreso: null,
-      FechaHoraEgreso: null,
-      IdMedicoEgreso: null,
-      IdTipoAlta: null,
-      IdCamaEgreso: null,
-      NroActaDef: null,
-      // datos adicionales alta
-      IdCondicionAlta: null,
-      FechaHoraEgresoAdm: null,
-      // datos adicionales alta
-      Pronostico: null,
-      RecomendacionesyTratamiento: null,
-      EnfermedadActual: null,
-      IdTipoReferenciaDestino: null,
-      IdEstablecimientoDestino: null,
-      NroReferenciaDestino: null,
-      CodigoEstablecimientoDestino: null,
-      // info
-      EstablecimientoDestino: null,
-      // info
-
-      // Clase: UcEpisodioClinico
-      cmdEpisodiosHistoricos: null,
-      IdEpisodio: null,
-      EpisodioNuevo: true,
-      EpisodioCerrar: true,
-      DiagnosticosEgreso: [],
-      DiagnosticosComplicaciones: [],
-      DiagnosticosNacimientos: [],
-      DiagnosticosMortalidad: [],
-      SeRealizoNecropsia: true,
-      ServicioEgreso: null,
-      MedicoEgreso: null,
-      // falta implementar
-      IdMedicoRespNacimiento: null,
-      TieneNecropsia: false,
-      // (new)
-      ProcQuirurgicos: null
-    })), _defineProperty(_ref, "meta", {
-      tiposReferencia: [],
-      destinosAtencion: [],
-      tiposAlta: [],
-      condicionesAlta: []
-    }), _defineProperty(_ref, "loadingMeta", false), _defineProperty(_ref, "loadedMeta", false), _defineProperty(_ref, "tieneAlta", false), _defineProperty(_ref, "CLASIF_COMPLICACIONES", 6), _defineProperty(_ref, "CLASIF_NACIMIENTOS", 5), _defineProperty(_ref, "CLASIF_MORTALIDAD", 4), _defineProperty(_ref, "CLASIF_EGRESO", 3), _ref;
-  },
-  mounted: function mounted() {
-    this.getMeta();
-    this.setDataForm();
-  },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_4__["mapState"])({
-    servicios: function servicios(state) {
-      return state.repo.maestras.servicios;
-    }
-  })), {}, {
-    serviciosPorTipo: function serviciosPorTipo() {
-      return this.servicios.filter(function (servicio) {
-        return servicio.IdTipoServicio == 2;
-      });
-    },
-    requiereCama: function requiereCama() {
-      var _this = this;
-      var servicioEgreso = this.serviciosPorTipo.find(function (servicio) {
-        return servicio.IdServicio == _this.form.IdServicioEgreso;
-      });
-      return servicioEgreso ? servicioEgreso.EsObservacionEmergencia : false;
-    },
-    readonly: function readonly() {
-      return this.tieneAlta;
-    }
-  }),
-  methods: {
-    setDataForm: function setDataForm() {
-      var _this2 = this;
-      this.tieneAlta = !!this.atencion.FechaHoraEgreso;
-      if (this.tieneAlta) {
-        this.form.IdAtencion = this.atencion.IdAtencion;
-        this.form.IdDestinoAtencion = this.atencion.IdDestinoAtencion;
-        this.form.IdTipoAlta = this.atencion.IdTipoAlta;
-        this.form.IdMedicoEgreso = this.atencion.IdMedicoEgreso;
-        this.form.IdCondicionAlta = this.atencion.IdCondicionAlta;
-        this.form.FechaHoraEgreso = this.$moment(this.atencion.FechaHoraEgreso).format('YYYY-MM-DDTHH:mm');
-        this.form.FechaHoraEgresoAdm = this.atencion.FechaHoraEgresoAdm;
-        this.form.IdCamaEgreso = this.atencion.IdCamaEgreso;
-        this.form.IdServicioEgreso = this.atencion.IdServicioEgreso;
-        this.form.MedicoEgreso = this.atencion.MedicoEgreso;
-        this.form.Pronostico = this.atencion.Pronostico;
-        this.form.RecomendacionesyTratamiento = this.atencion.RecomendacionesyTratamiento;
-        this.form.EnfermedadActual = this.atencion.EnfermedadActual;
-        this.form.NroActaDef = this.atencion.NroActaDef;
-        this.form.ProcQuirurgicos = this.atencion.ProcQuirurgicos;
-        this.form.ServicioEgreso = this.atencion.ServicioEgreso;
-        this.form.DiagnosticosEgreso = this.diagnosticos.filter(function (x) {
-          return x.IdClasificacionDx == _this2.CLASIF_EGRESO;
-        });
-        // console.log('atencion diagnosticos', this.form.data())
-      } else {
-        this.setDataFormDefault();
-      }
-    },
-    setDataFormDefault: function setDataFormDefault() {
-      this.form.IdAtencion = this.atencion.IdAtencion;
-      this.form.IdServicioEgreso = this.estanciaActual.IdServicio;
-      this.form.ServicioEgreso = this.estanciaActual.Servicio;
-      if (this.$user() && this.$user().IdMedico) {
-        this.form.IdMedicoEgreso = this.$user().IdMedico;
-        this.form.MedicoEgreso = this.$user().ApellidosNombres;
-      }
-      this.form.FechaHoraEgreso = this.$moment().format('YYYY-MM-DDTHH:mm');
-
-      // console.log('dx ultima evolucion', this.evolucionActual.Diagnosticos)
-
-      this.form.DiagnosticosEgreso = this.evolucionActual.Diagnosticos.map(function (item) {
-        return {
-          IdDiagnostico: item.IdDiagnostico,
-          Codigo: item.Codigo,
-          Diagnostico: item.Diagnostico,
-          IdSubClasificacionDx: null,
-          IdOrdenDx: item.IdOrdenDx
-        };
-      });
-
-      // this.form.DiagnosticosEgreso = this.diagnosticos.filter(x => x.IdClasificacionDx==this.CLASIF_EGRESO)
-    },
-    changeDestinoAtencion: function changeDestinoAtencion() {
-      this.form.IdTipoReferenciaDestino = null;
-      this.form.IdEstablecimientoDestino = null;
-      this.form.NroReferenciaDestino = null;
-      this.form.CodigoEstablecimientoDestino = null;
-      this.form.EstablecimientoDestino = null;
-      this.form.IdTipoAlta = null;
-      this.form.IdCondicionAlta = null;
-
-      // Domicilio-Alta, otros, citado
-      if ([20, 26, 65].includes(this.form.IdDestinoAtencion)) {
-        this.form.IdTipoAlta = 1; // Alta por indicacion medica
-        this.form.IdCondicionAlta = 2; // Mejorado
-      }
-
-      // Referncias/Contrareferencia
-      if ([24, 77, 78, 79].includes(this.form.IdDestinoAtencion)) {
-        this.form.IdTipoAlta = 4; // Referencia
-        this.form.IdCondicionAlta = 2; // Mejorado
-      }
-
-      // Morgue
-      if (this.form.IdDestinoAtencion == 25) {
-        this.form.IdTipoAlta = 1; // Alta por indicacion medica
-        this.form.IdCondicionAlta = 4; // Fallecido
-      }
-
-      // hospitalizacion
-      if (this.form.IdDestinoAtencion == 21) {
-        this.form.IdTipoAlta = 6;
-        this.form.IdCondicionAlta = 2; // Mejorado
-      }
-    },
-    getMeta: function getMeta() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var params, _yield$axios$get, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this3.loadingMeta = true;
-              params = {
-                service: 'getMetaAltaForm'
-              };
-              _context.next = 5;
-              return axios.get('/emergencia/common', {
-                params: params
-              });
-            case 5:
-              _yield$axios$get = _context.sent;
-              data = _yield$axios$get.data;
-              _this3.meta = data;
-              _this3.loadedMeta = true;
-              _context.next = 14;
-              break;
-            case 11:
-              _context.prev = 11;
-              _context.t0 = _context["catch"](0);
-              _this3.$toast('error', _context.t0.message);
-            case 14:
-              _context.prev = 14;
-              _this3.loadingMeta = false;
-              return _context.finish(14);
-            case 17:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    onSave: function onSave() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _yield$_this4$form$pu, data, res;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.prev = 0;
-              _this4.saving = true;
-              _context2.next = 4;
-              return _this4.form.put("/emergencia/atenciones/".concat(_this4.form.IdAtencion, "/alta"));
-            case 4:
-              _yield$_this4$form$pu = _context2.sent;
-              data = _yield$_this4$form$pu.data;
-              res = data.data;
-              _this4.$toast('success', res.message);
-              _this4.tieneAlta = true;
-              _context2.next = 14;
-              break;
-            case 11:
-              _context2.prev = 11;
-              _context2.t0 = _context2["catch"](0);
-              _this4.$toast('error', _context2.t0.message);
-            case 14:
-              _context2.prev = 14;
-              _this4.saving = false;
-              return _context2.finish(14);
-            case 17:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    varificarIntervaloEstanciaMaxima: function varificarIntervaloEstanciaMaxima() {
-      var EstanciaMaxHospitalizacion = 30;
-      var FechaIngreso = this.$moment(this.atencion.FechaHoraIngreso);
-      var FechaHoraEgreso = this.$moment(this.form.FechaHoraEgreso);
-      var diffDays = FechaHoraEgreso.diff(FechaIngreso, 'days') + 1;
-      if (diffDays > EstanciaMaxHospitalizacion) {
-        var message = "El intervalo entre la fecha de ingreso y egreso es mayor que la estancia m\xE1xima (".concat(EstanciaMaxHospitalizacion, " d\xEDas). Fecha de Ingreso: ").concat(FechaHoraEgreso.format('DD/MM/YYYY'), " -  Fecha de Egreso: ").concat(FechaHoraEgreso.format('DD/MM/YYYY'), ". Es correcto?");
-        return window.confirm(message);
-      }
-      return true;
-    },
-    handleRevertirAlta: function handleRevertirAlta(data) {
-      this.tieneAlta = false;
-      this.form.clear();
-      this.form.reset();
-      this.setDataFormDefault();
-    },
-    generateHistoria: function generateHistoria(item) {
-      var url = "/emergencia/atenciones/".concat(this.atencion.IdAtencion, "/historia");
-      window.open(url, '_blank');
-    },
-    generatePapeleta: function generatePapeleta(item) {
-      var url = "/emergencia/atenciones/".concat(this.atencion.IdAtencion, "/papeleta");
-      window.open(url, '_blank');
-    },
-    generateEpicrisis: function generateEpicrisis(item) {
-      var url = "/emergencia/atenciones/".concat(this.atencion.IdAtencion, "/epicrisis");
-      window.open(url, '_blank');
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js&":
-/*!*********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=script&lang=js& ***!
-  \*********************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
-function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
-function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
-function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
-function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    form: {
-      type: Object
-    }
-  },
-  data: function data() {
-    return {
-      title: 'EPISODIO CLINICO',
-      loadingEpisodios: false,
-      episodios: []
-    };
-  },
-  computed: {
-    _episodios: function _episodios() {
-      return this.episodios.map(function (episodio) {
-        return _objectSpread(_objectSpread({}, episodio), {}, {
-          disabled: false
-          // disabled: !!x.FechaCierre
-        });
-      });
-    }
-  },
-
-  methods: {
-    getEpisodios: function getEpisodios(IdPaciente) {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this.loadingEpisodios = true;
-              _context.next = 4;
-              return axios.get("/emergencia/pacientes/".concat(IdPaciente, "/episodios-clinicos"));
-            case 4:
-              _yield$axios$get = _context.sent;
-              data = _yield$axios$get.data;
-              _this.loadingEpisodios = true;
-              _this.episodios = data.data.map(function (x) {
-                return _objectSpread(_objectSpread({}, x), {}, {
-                  text: "Episodio #".concat(x.IdEpisodio)
-                });
-              });
-              _context.next = 14;
-              break;
-            case 10:
-              _context.prev = 10;
-              _context.t0 = _context["catch"](0);
-              console.log('error', _context.t0.message);
-              _this.$toast('error', 'No se pudo obtener los episodios clinicos');
-            case 14:
-              _context.prev = 14;
-              _this.loadingEpisodios = false;
-              return _context.finish(14);
-            case 17:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 10, 14, 17]]);
-      }))();
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js&":
-/*!***********************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=script&lang=js& ***!
-  \***********************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    form: {
-      type: Object
-    },
-    tiposReferencia: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    }
-  },
-  data: function data() {
-    return {
-      title: 'REFERENCIA DESTINO'
-    };
-  },
-  computed: {
-    _establecimientoDestino: function _establecimientoDestino() {
-      if (this.form.IdEstablecimientoDestino) {
-        if (this.form.CodigoEstablecimientoDestino) {
-          return "".concat(this.form.CodigoEstablecimientoDestino, " - ").concat(this.form.EstablecimientoDestino);
-        } else {
-          return this.form.EstablecimientoDestino;
-        }
-      } else {
-        return '';
-      }
-    },
-    _disabled: function _disabled() {
-      return ![24, 77, 78, 79].includes(this.form.IdDestinoAtencion);
-    }
-  },
-  methods: {
-    handleChangeTipoReferencia: function handleChangeTipoReferencia() {
-      this.form.IdEstablecimientoDestino = null;
-      this.form.CodigoEstablecimientoDestino = null;
-      this.form.EstablecimientoDestino = null;
-    },
-    openBuscarEstablecimiento: function openBuscarEstablecimiento() {
-      var noMinsa = this.form.IdTipoReferenciaDestino == 2 ? 1 : 0;
-      this.$refs.BuscarEstablecimiento.openForm(noMinsa);
-    },
-    handleBuscarEstablecimiento: function handleBuscarEstablecimiento(_ref) {
-      var item = _ref.item;
-      // console.log('handleBuscarEstablecimiento', item)
-      this.form.IdEstablecimientoDestino = item.IdEstablecimiento;
-      this.form.CodigoEstablecimientoDestino = item.Codigo;
-      this.form.EstablecimientoDestino = item.Nombre;
-      this.$refs.BuscarEstablecimiento.closeForm();
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js&":
-/*!******************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=script&lang=js& ***!
-  \******************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: ['IdAtencion'],
-  data: function data() {
-    return {
-      icon: 'mdi-alert',
-      title: 'REVERTIR EGRESO',
-      dialog: false,
-      deleting: false,
-      form: new Form({
-        IdAtencion: null,
-        Motivo: null
-      })
-    };
-  },
-  mounted: function mounted() {},
-  methods: {
-    open: function open() {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = true;
-    },
-    close: function close() {
-      this.form.clear();
-      this.form.reset();
-      this.dialog = false;
-    },
-    onDelete: function onDelete() {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$_this$form$del, data, res, _error$response;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this.deleting = true;
-              _context.next = 4;
-              return _this.form["delete"]("/emergencia/atenciones/".concat(_this.IdAtencion, "/alta"));
-            case 4:
-              _yield$_this$form$del = _context.sent;
-              data = _yield$_this$form$del.data;
-              res = data.data;
-              _this.$toast('success', res.message);
-              _this.$emit('submited', res);
-              _this.close();
-              _context.next = 15;
-              break;
-            case 12:
-              _context.prev = 12;
-              _context.t0 = _context["catch"](0);
-              if ((_context.t0 === null || _context.t0 === void 0 || (_error$response = _context.t0.response) === null || _error$response === void 0 ? void 0 : _error$response.status) !== 422) {
-                _this.$toast('error', _context.t0.message);
-              }
-            case 15:
-              _context.prev = 15;
-              _this.deleting = false;
-              return _context.finish(15);
-            case 18:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 12, 15, 18]]);
-      }))();
-    }
-  }
-});
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=script&lang=js&":
 /*!**********************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=script&lang=js& ***!
@@ -93634,271 +92858,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context2.stop();
           }
         }, _callee2, null, [[0, 9, 13, 16]]);
-      }))();
-    }
-  }
-});
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js&":
-/*!****************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=script&lang=js& ***!
-  \****************************************************************************************************************************************************************************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
-function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
-function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
-function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-/* harmony default export */ __webpack_exports__["default"] = ({
-  props: {
-    IdAtencion: {
-      type: Number
-    }
-  },
-  data: function data() {
-    return {
-      icon: 'mdi-file',
-      title: 'HISTORIA CLINICA DE EMERGENCIA',
-      loading: false,
-      saving: false,
-      dialog: false,
-      form: new Form({
-        IdHistoria: null,
-        IdMedico: null,
-        IdAtencion: null,
-        Anamnesis: {},
-        Antecedentes: null,
-        Rams: null,
-        Transfusiones: null,
-        SignosVitales: {},
-        ExamenFisico: {},
-        DiagnosticosIngreso: [],
-        ExamenesAuxiliares: null,
-        Tratamiento: [],
-        Interconsultas: null,
-        ProcMedQuir: [],
-        DiagnosticosEgreso: [],
-        IdDestinoAtencion: null,
-        FechaAlta: null,
-        Medico: null
-      }),
-      meta: {
-        tiposReferencia: [],
-        destinosAtencion: [],
-        tiposAlta: [],
-        condicionesAlta: []
-      },
-      loadingMeta: false,
-      loadedMeta: false,
-      dialogDx: false,
-      deleting: false
-    };
-  },
-  mounted: function mounted() {
-    // this.open()
-  },
-  methods: {
-    onPrint: function onPrint() {
-      window.open("/emergencia/atenciones/".concat(this.IdAtencion, "/historia"), '_blank');
-    },
-    handleBuscadorDiagnostico: function handleBuscadorDiagnostico(_ref) {
-      var item = _ref.item;
-      var findItem = this.form.DiagnosticosEgreso.find(function (x) {
-        return x.Codigo == item.Codigo;
-      });
-      if (findItem) {
-        this.$toast('warning', 'El diagnostico ya se encuentra en la lista');
-        return;
-      }
-      this.form.DiagnosticosEgreso.push({
-        IdDiagnostico: item.IdDiagnostico,
-        Codigo: item.Codigo,
-        Descripcion: item.Descripcion,
-        SubClasificacionCodigo: 'D'
-      });
-      this.$toast('info', 'El diagnostico se encuentra a la lista');
-    },
-    onDestinoAtencionChange: function onDestinoAtencionChange() {
-      if (this.form.IdDestinoAtencion == null) {
-        this.form.FechaAlta = null;
-      } else {
-        this.form.FechaAlta = this.$moment().format('YYYY-MM-DDTHH:mm');
-      }
-    },
-    open: function open() {
-      this.form.reset();
-      this.form.clear();
-      this.dialog = true;
-      if (!this.loadedMeta) this.getMeta();
-      this.getHistoriaEmergencia();
-    },
-    close: function close() {
-      this.form.reset();
-      this.form.clear();
-      this.dialog = false;
-    },
-    onCopyDxIngreso: function onCopyDxIngreso() {
-      this.form.DiagnosticosEgreso = this.form.DiagnosticosIngreso.map(function (x) {
-        return {
-          IdDiagnostico: x.IdDiagnostico,
-          Descripcion: x.Descripcion,
-          Codigo: x.Codigo,
-          SubClasificacionCodigo: x.SubClasificacionCodigo
-        };
-      });
-    },
-    getHistoriaEmergencia: function getHistoriaEmergencia() {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$get, data, item;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _this.loading = true;
-              _context.next = 4;
-              return axios.get("/emergencia/atenciones/".concat(_this.IdAtencion, "/historia-emergencia"));
-            case 4:
-              _yield$axios$get = _context.sent;
-              data = _yield$axios$get.data;
-              item = data.data;
-              item.FechaAlta = item.FechaAlta ? _this.$moment(item.FechaAlta).format('YYYY-MM-DDTHH:mm') : null;
-              _this.form.fill(item);
-              if (_this.form.IdHistoria == null) {
-                _this.form.IdMedico = _this.$user().IdMedico;
-                _this.form.Medico = _this.$user().ApellidosNombres;
-              }
-              _context.next = 16;
-              break;
-            case 12:
-              _context.prev = 12;
-              _context.t0 = _context["catch"](0);
-              console.error(_context.t0.message);
-              _this.$toast('error', 'Error al cargar los datos de la historia clínica de emergencia.');
-            case 16:
-              _context.prev = 16;
-              _this.loading = false;
-              return _context.finish(16);
-            case 19:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 12, 16, 19]]);
-      }))();
-    },
-    saveHistoriaEmergencia: function saveHistoriaEmergencia() {
-      var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _yield$_this2$form$pu, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
-            case 0:
-              _context2.prev = 0;
-              _this2.saving = true;
-              _context2.next = 4;
-              return _this2.form.put("/emergencia/atenciones/".concat(_this2.IdAtencion, "/historia-emergencia"));
-            case 4:
-              _yield$_this2$form$pu = _context2.sent;
-              data = _yield$_this2$form$pu.data;
-              if (_this2.form.IdHistoria == null) {
-                _this2.$toast('success', 'Datos registrados.');
-                _this2.form.IdHistoria = data.data.IdHistoria;
-              } else {
-                _this2.$toast('success', 'Datos actualizados.');
-              }
-              _context2.next = 13;
-              break;
-            case 9:
-              _context2.prev = 9;
-              _context2.t0 = _context2["catch"](0);
-              console.error(_context2.t0.message);
-              _this2.$toast('error', 'Error al cargar los datos de la historia clínica de emergencia.');
-            case 13:
-              _context2.prev = 13;
-              _this2.saving = false;
-              return _context2.finish(13);
-            case 16:
-            case "end":
-              return _context2.stop();
-          }
-        }, _callee2, null, [[0, 9, 13, 16]]);
-      }))();
-    },
-    deleteHistoriaEmergencia: function deleteHistoriaEmergencia() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _yield$_this3$form$de, data;
-        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
-            case 0:
-              _context3.prev = 0;
-              _this3.deleting = true;
-              _context3.next = 4;
-              return _this3.form["delete"]("/emergencia/atenciones/".concat(_this3.IdAtencion, "/historia-emergencia"));
-            case 4:
-              _yield$_this3$form$de = _context3.sent;
-              data = _yield$_this3$form$de.data;
-              _this3.$toast('info', 'Datos eliminados.');
-              _this3.close();
-              _context3.next = 14;
-              break;
-            case 10:
-              _context3.prev = 10;
-              _context3.t0 = _context3["catch"](0);
-              console.error(_context3.t0.message);
-              _this3.$toast('error', 'Error al borrar los datos de la historia.');
-            case 14:
-              _context3.prev = 14;
-              _this3.deleting = false;
-              return _context3.finish(14);
-            case 17:
-            case "end":
-              return _context3.stop();
-          }
-        }, _callee3, null, [[0, 10, 14, 17]]);
-      }))();
-    },
-    getMeta: function getMeta() {
-      var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var params, _yield$axios$get2, data;
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              _context4.prev = 0;
-              _this4.loadingMeta = true;
-              params = {
-                service: 'getMetaAltaForm'
-              };
-              _context4.next = 5;
-              return axios.get('/emergencia/common', {
-                params: params
-              });
-            case 5:
-              _yield$axios$get2 = _context4.sent;
-              data = _yield$axios$get2.data;
-              _this4.meta = data;
-              _this4.loadedMeta = true;
-              _context4.next = 14;
-              break;
-            case 11:
-              _context4.prev = 11;
-              _context4.t0 = _context4["catch"](0);
-              _this4.$toast('error', _context4.t0.message);
-            case 14:
-              _context4.prev = 14;
-              _this4.loadingMeta = false;
-              return _context4.finish(14);
-            case 17:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -94418,7 +93377,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _ExamenFisico_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ExamenFisico.vue */ "./Modules/Emergencia/Resources/assets/js/components/Evolucion/ExamenFisico.vue");
 /* harmony import */ var _EvolucionSV_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./EvolucionSV.vue */ "./Modules/Emergencia/Resources/assets/js/components/Evolucion/EvolucionSV.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
-/* harmony import */ var _Atencion_HistoriaEmergencia_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ./../Atencion/HistoriaEmergencia.vue */ "./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
@@ -94431,7 +93389,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
-
+// import HistoriaEmergencia from './../Atencion/HistoriaEmergencia.vue'
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     evolucionCero: {
@@ -94459,8 +93417,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   components: {
     ExamenFisico: _ExamenFisico_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    EvolucionSV: _EvolucionSV_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    HistoriaEmergencia: _Atencion_HistoriaEmergencia_vue__WEBPACK_IMPORTED_MODULE_3__["default"]
+    EvolucionSV: _EvolucionSV_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    // HistoriaEmergencia,
   },
   data: function data() {
     return {
@@ -94516,7 +93474,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.Medico = medico.ApellidosNombres;
     },
     printEvolucion: function printEvolucion() {
-      window.open("/emergencia/evoluciones/".concat(this.form.IdEvolucion, "/historia"), '_blank');
+      window.open("/emergencia/evoluciones/".concat(this.form.IdEvolucion, "/reporte"), '_blank');
+    },
+    printHistoria: function printHistoria() {
+      window.open("/emergencia/atenciones/".concat(this.form.IdAtencion, "/historia"), '_blank');
     },
     onSubmit: function onSubmit() {
       var _this = this;
@@ -98563,7 +97524,7 @@ __webpack_require__.r(__webpack_exports__);
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    readMode: {
+    readonly: {
       type: Boolean,
       "default": false
     },
@@ -98617,7 +97578,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    readMode: {
+    readonly: {
       type: Boolean,
       "default": false
     },
@@ -98721,6 +97682,480 @@ __webpack_require__.r(__webpack_exports__);
     getItems: function getItems(text) {
       if (text == null) return [];
       return text.split("\n");
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./ProcedimientoForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue");
+/* harmony import */ var _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./ProcedimientoList.vue */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue");
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean
+    },
+    IdAtencion: {
+      type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdPuntoCarga: {
+      type: Number
+    },
+    items: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    diagnosticos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    IdServicio: {
+      type: Number
+    },
+    IdEvolucion: {
+      type: Number
+    }
+  },
+  components: {
+    ResourceForm: _ProcedimientoForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    ResourceList: _ProcedimientoList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _SelectProcedimiento_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./SelectProcedimiento.vue */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdPuntoCarga: {
+      type: Number
+    },
+    diagnosticos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    IdServicio: {
+      type: Number
+    }
+  },
+  components: {
+    SelectProcedimiento: _SelectProcedimiento_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  },
+  data: function data() {
+    return {
+      icon: 'mdi-hammer-screwdriver',
+      title: 'PROCEDIMIENTO',
+      apiResource: '/externa/atencion-procedimientos',
+      dialog: false,
+      saving: false,
+      loading: false,
+      form: new Form({
+        IdAtencionProcedimiento: null,
+        IdAtencion: null,
+        IdProducto: null,
+        IdDiagnostico: null,
+        CantidadSolicitada: null,
+        CantidadEjecutada: null,
+        Observacion: null,
+        IdEvolucion: null
+      }),
+      action: null
+    };
+  },
+  watch: {
+    'form.CantidadEjecutada': {
+      immediate: true,
+      handler: function handler(value) {
+        this.form.CantidadSolicitada = value;
+      }
+    }
+  },
+  methods: {
+    open: function open(_ref) {
+      var _this = this;
+      var _ref$action = _ref.action,
+        action = _ref$action === void 0 ? 'create' : _ref$action,
+        _ref$item = _ref.item,
+        item = _ref$item === void 0 ? null : _ref$item;
+      this.form.clear();
+      this.form.reset();
+      this.dialog = true;
+      this.action = action;
+      if (action != 'create') {
+        this.form.fill(item);
+        this.$nextTick(function () {
+          _this.$refs.SelectProcedimiento.findAndSelect(item.IdProducto);
+        });
+      } else {
+        this.form.IdAtencion = item.IdAtencion;
+        this.form.IdEvolucion = item.IdEvolucion;
+        // this.form.CantidadSolicitada = 1
+        this.form.CantidadEjecutada = 1;
+      }
+    },
+    close: function close() {
+      this.form.clear();
+      this.form.reset();
+      this.dialog = false;
+      this.action = null;
+      // this.$refs.SelectProcedimiento.initFocus()
+    },
+    onSubmit: function onSubmit() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var method, url, _yield$_this2$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this2.saving = true;
+              _this2.form.clear();
+              method = _this2.action == 'edit' ? 'PUT' : _this2.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this2.apiResource) : "".concat(_this2.apiResource, "/").concat(_this2.form.IdAtencionProcedimiento);
+              _context.next = 7;
+              return _this2.form.submit(method, url);
+            case 7:
+              _yield$_this2$form$su = _context.sent;
+              data = _yield$_this2$form$su.data;
+              // return
+              if (_this2.action == 'create') {
+                _this2.$toast('success', 'Procedimiento Registrado!');
+                _this2.$emit('submited', {
+                  action: _this2.action,
+                  item: data.data
+                });
+              } else if (_this2.action == 'edit') {
+                _this2.$toast('success', 'Procedimiento Actualizado!');
+                _this2.$emit('submited', {
+                  action: _this2.action,
+                  item: data.data
+                });
+              } else if (_this2.action == 'delete') {
+                _this2.$toast('info', 'Procedimiento Eliminado!');
+                _this2.$emit('submited', {
+                  action: _this2.action,
+                  item: _this2.form.data()
+                });
+              }
+              _this2.close();
+              _context.next = 16;
+              break;
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](0);
+              _this2.$toast('error', _context.t0.message);
+            case 16:
+              _context.prev = 16;
+              _this2.saving = false;
+              return _context.finish(16);
+            case 19:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 13, 16, 19]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    readonly: {
+      type: Boolean
+    },
+    items: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    IdAtencion: {
+      type: Number
+    },
+    IdEvolucion: {
+      type: Number
+    }
+  },
+  data: function data() {
+    return {
+      icon: 'mdi-hammer-screwdriver',
+      title: 'PROCEDIMIENTOS',
+      loading: false,
+      apiResource: '/externa/atencion-procedimientos',
+      form: new Form({}),
+      headers: [{
+        text: 'Codigo',
+        value: 'CodigoProducto',
+        width: 80
+      }, {
+        text: 'Descripcion',
+        value: 'NombreProducto'
+      }, {
+        text: 'DX',
+        value: 'CodigoDx',
+        width: 80,
+        align: 'center'
+      }, {
+        text: 'Ejecutado',
+        value: 'CantidadEjecutada',
+        width: 80,
+        align: 'center'
+      }, {
+        text: '',
+        value: 'actions',
+        width: 60,
+        align: 'center'
+      }]
+    };
+  },
+  methods: {
+    clickCrud: function clickCrud() {
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      if (action == 'create') {
+        item = {
+          IdAtencion: this.IdAtencion,
+          IdEvolucion: this.IdEvolucion
+        };
+      }
+      this.$emit('click:crud', {
+        action: action,
+        item: item
+      });
+    },
+    updateItem: function updateItem(_ref) {
+      var action = _ref.action,
+        item = _ref.item;
+      if (action == 'edit') {
+        var index = this.items.findIndex(function (x) {
+          return x.IdAtencionProcedimiento == item.IdAtencionProcedimiento;
+        });
+        this.items.splice(index, 1, item);
+      } else if (action == 'delete') {
+        var _index = this.items.findIndex(function (x) {
+          return x.IdAtencionProcedimiento == item.IdAtencionProcedimiento;
+        });
+        this.items.splice(_index, 1);
+      } else {
+        this.items.push(item);
+      }
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    label: {
+      type: String,
+      "default": 'Buscar'
+    },
+    value: {
+      type: undefined
+    },
+    error: {
+      type: Boolean
+    },
+    errorMessages: {
+      type: Array
+    },
+    IdPuntoCarga: {
+      type: Number
+    },
+    IdTipoFinanciamiento: {
+      type: Number
+    },
+    IdServicio: {
+      type: Number
+    }
+  },
+  data: function data() {
+    return {
+      loading: null,
+      items: [],
+      timer: null,
+      page: 0,
+      pageCount: 0,
+      search: ''
+    };
+  },
+  watch: {
+    search: function search(value) {
+      var _this = this;
+      if (value !== null && value.length > 0) {
+        clearTimeout(this.timer);
+        this.timer = setTimeout(function () {
+          _this.getData();
+        }, 500);
+      }
+    }
+  },
+  methods: {
+    initFocus: function initFocus() {
+      var _this2 = this;
+      this.$nextTick(function () {
+        _this2.$refs.autocomplete.focus();
+      });
+    },
+    findAndSelect: function findAndSelect(id) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this3.items = [];
+              _this3.loading = true;
+              _context.next = 5;
+              return axios.get("/common/select/procedimientos?findId=".concat(id));
+            case 5:
+              _yield$axios$get = _context.sent;
+              data = _yield$axios$get.data;
+              _this3.items.push(data.data);
+
+              //selecciona el primer elemento del autocomplete
+              _this3.$nextTick(function () {
+                _this3.$refs.autocomplete.selectItem(_this3.items[0]);
+                _this3.$emit('input', id);
+              });
+              _context.next = 15;
+              break;
+            case 11:
+              _context.prev = 11;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this3.$toast('error', 'Error al consultar y seleccionar el procedimientos');
+            case 15:
+              _context.prev = 15;
+              _this3.loading = false;
+              return _context.finish(15);
+            case 18:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 11, 15, 18]]);
+      }))();
+    },
+    getData: function getData() {
+      var _arguments = arguments,
+        _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var resetPage, params, _yield$axios$get2, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
+              if (resetPage) _this4.page = 1;
+              _context2.prev = 2;
+              _this4.items = [];
+              _this4.pageCount = 0;
+              _this4.loading = true;
+              params = {
+                search: _this4.search,
+                page: _this4.page,
+                IdTipoFinanciamiento: _this4.IdTipoFinanciamiento,
+                IdPuntoCarga: _this4.IdPuntoCarga,
+                IdServicio: _this4.IdServicio
+              };
+              _context2.next = 9;
+              return axios.get('/common/select/procedimientos', {
+                params: params
+              });
+            case 9:
+              _yield$axios$get2 = _context2.sent;
+              data = _yield$axios$get2.data;
+              _this4.items = data.data.map(function (item) {
+                return _objectSpread(_objectSpread({}, item), {}, {
+                  value: item.IdProducto,
+                  text: _this4.search
+                });
+              });
+              _this4.pageCount = data.data.length == 0 ? 0 : data.meta.last_page;
+              _context2.next = 19;
+              break;
+            case 15:
+              _context2.prev = 15;
+              _context2.t0 = _context2["catch"](2);
+              console.error(_context2.t0.message);
+              _this4.$toast('error', 'Error al consultar el catalogo de procedimientos');
+            case 19:
+              _context2.prev = 19;
+              _this4.loading = false;
+              return _context2.finish(19);
+            case 22:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[2, 15, 19, 22]]);
+      }))();
     }
   }
 });
@@ -99306,34 +98741,249 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _moduleEmer_components_Alta_AltaForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleEmer/components/Alta/AltaForm.vue */ "./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue");
-/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
 function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
 function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 
-
 /* harmony default export */ __webpack_exports__["default"] = ({
-  components: {
-    AltaForm: _moduleEmer_components_Alta_AltaForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+  data: function data() {
+    return {
+      icon: 'mdi-door-open',
+      title: 'ALTA',
+      saving: false,
+      form: new Form({
+        Fecha: null,
+        IdServicio: null,
+        IdMedico: null,
+        IdDestino: null,
+        IdTipo: null,
+        IdCondicion: null,
+        NroActaDef: null,
+        IdCama: null,
+        Pronostico: null,
+        Recomendaciones: null,
+        Enfermedad: null,
+        Procedimientos: null,
+        Diagnosticos: [],
+        // Relaciones
+        Servicio: null,
+        Cama: null,
+        Medico: null
+      }),
+      meta: {
+        tiposReferencia: [],
+        destinosAtencion: [],
+        tiposAlta: [],
+        condicionesAlta: []
+      },
+      loadingMeta: false
+    };
   },
-  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.emergencia.atencion.atencion;
     },
-    evoluciones: function evoluciones(state) {
-      return state.emergencia.atencion.evoluciones;
+    estancias: function estancias(state) {
+      return state.emergencia.atencion.estancias || [];
     },
-    diagnosticos: function diagnosticos(state) {
-      return state.emergencia.atencion.diagnosticos;
+    evoluciones: function evoluciones(state) {
+      return state.emergencia.atencion.evoluciones || [];
+    },
+    alta: function alta(state) {
+      return state.emergencia.atencion.alta;
     }
-  })), Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapGetters"])({
-    evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
-    estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL'
-  }))
+  })), {}, {
+    readonly: function readonly() {
+      var _this$alta;
+      return !!((_this$alta = this.alta) !== null && _this$alta !== void 0 && _this$alta.Fecha);
+    }
+  }),
+  watch: {
+    'alta': {
+      deep: true,
+      immediate: true,
+      handler: function handler(value) {
+        this.form.reset();
+        if (value) {
+          // console.log('actualiza alta form', value)
+          this.form.fill(value);
+        } else {
+          // console.log('calcular los datos por defaul del alta')
+          this.initForm();
+        }
+      }
+    }
+  },
+  mounted: function mounted() {
+    this.getMeta();
+  },
+  methods: {
+    initForm: function initForm() {
+      var _this$evoluciones$, _this$estancias$;
+      var evolucion = (_this$evoluciones$ = this.evoluciones[0]) !== null && _this$evoluciones$ !== void 0 ? _this$evoluciones$ : null;
+      var estancia = (_this$estancias$ = this.estancias[0]) !== null && _this$estancias$ !== void 0 ? _this$estancias$ : null;
+      if (evolucion) {
+        this.form.IdServicio = evolucion.IdServicio;
+        this.form.Servicio = evolucion.Servicio;
+        this.form.IdMedico = evolucion.IdMedico;
+        this.form.Medico = evolucion.Medico;
+        if (estancia) {
+          this.form.IdCama = evolucion.IdCama;
+          this.form.Cama = evolucion.Cama;
+        }
+        this.form.Diagnosticos = evolucion.Diagnosticos.map(function (item) {
+          var codigoSubClasificacion = item.SubClasificacionDx.charAt(0).toUpperCase();
+          return {
+            IdDiagnostico: item.IdDiagnostico,
+            Codigo: item.Codigo,
+            Descripcion: item.Diagnostico,
+            SubClasificacion: item.SubClasificacionDx,
+            Orden: item.OrdenDx,
+            IdOrden: item.IdOrdenDx
+          };
+        });
+      }
+    },
+    getMeta: function getMeta() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.loadingMeta = true;
+              params = {
+                service: 'getMetaAltaForm'
+              };
+              _context.next = 5;
+              return axios.get('/emergencia/common', {
+                params: params
+              });
+            case 5:
+              _yield$axios$get = _context.sent;
+              data = _yield$axios$get.data;
+              _this.meta = data;
+              _this.loadedMeta = true;
+              _context.next = 14;
+              break;
+            case 11:
+              _context.prev = 11;
+              _context.t0 = _context["catch"](0);
+              _this.$toast('error', _context.t0.message);
+            case 14:
+              _context.prev = 14;
+              _this.loadingMeta = false;
+              return _context.finish(14);
+            case 17:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    onSave: function onSave() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _yield$_this2$form$pu, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.saving = true;
+              _context2.next = 4;
+              return _this2.form.put("/emergencia/atenciones/".concat(_this2.atencion.IdAtencion, "/alta"));
+            case 4:
+              _yield$_this2$form$pu = _context2.sent;
+              data = _yield$_this2$form$pu.data;
+              _this2.$toast('success', 'Alta registrada correctamente!');
+              _this2.$store.commit('emergencia/atencion/SET_ALTA', data.data);
+              _context2.next = 14;
+              break;
+            case 10:
+              _context2.prev = 10;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this2.$toast('error', 'Ocrrió un error al registrar el alta');
+            case 14:
+              _context2.prev = 14;
+              _this2.saving = false;
+              return _context2.finish(14);
+            case 17:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    onDelete: function onDelete() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var comentario, _yield$axios$delete, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              comentario = prompt("Por favor, introduce un comentario para confirmar la operación:");
+              if (!(comentario === null)) {
+                _context3.next = 3;
+                break;
+              }
+              return _context3.abrupt("return");
+            case 3:
+              if (!(comentario.trim() === '')) {
+                _context3.next = 6;
+                break;
+              }
+              _this3.$toast('error', 'Debe ingresar un comentario para revertir el alta');
+              return _context3.abrupt("return");
+            case 6:
+              _context3.prev = 6;
+              _this3.deleting = true;
+              _context3.next = 10;
+              return axios["delete"]("/emergencia/atenciones/".concat(_this3.atencion.IdAtencion, "/alta"), {
+                data: {
+                  Motivo: comentario
+                }
+              });
+            case 10:
+              _yield$axios$delete = _context3.sent;
+              data = _yield$axios$delete.data;
+              _this3.$toast('success', 'Se ha revertido el alta correctamente');
+              _this3.$store.commit('emergencia/atencion/SET_ALTA', null);
+              _context3.next = 20;
+              break;
+            case 16:
+              _context3.prev = 16;
+              _context3.t0 = _context3["catch"](6);
+              console.error(_context3.t0.message);
+              _this3.$toast('error', 'Ocurrió un error al revertir el alta');
+            case 20:
+              _context3.prev = 20;
+              _this3.deleting = false;
+              return _context3.finish(20);
+            case 23:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[6, 16, 20, 23]]);
+      }))();
+    },
+    generatePapeleta: function generatePapeleta(item) {
+      var url = "/emergencia/atenciones/".concat(this.atencion.IdAtencion, "/papeleta");
+      window.open(url, '_blank');
+    },
+    generateEpicrisis: function generateEpicrisis(item) {
+      var url = "/emergencia/atenciones/".concat(this.atencion.IdAtencion, "/epicrisis");
+      window.open(url, '_blank');
+    }
+  }
 });
 
 /***/ }),
@@ -99579,7 +99229,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       IdEvolucion: null
     };
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     evoluciones: function evoluciones(state) {
       return state.emergencia.atencion.evoluciones;
     }
@@ -99595,13 +99245,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL'
-  })), {}, {
-    esEvolucionActual: function esEvolucionActual() {
-      var esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico;
-      var esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion;
-      return esEvolucionActual && esMedicoDeEvolucion;
-    }
-  }),
+  })),
   watch: {
     '$route.params.IdEvolucion': {
       immediate: true,
@@ -99714,12 +99358,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         name: 'diagnosticos',
         icon: 'mdi-loupe'
       }, {
+        title: 'Procedimientos',
+        name: 'procedimientos',
+        icon: 'mdi-hammer-screwdriver'
+      }, {
         title: 'Prescripcion',
         name: 'prescripcion',
         icon: 'mdi-prescription'
-      },
-      // { title: 'Dietas', name: 'dietas', icon: 'mdi-food' },
-      {
+      }, {
         title: 'Medicamentos',
         name: 'recetas',
         icon: 'mdi-pill'
@@ -99751,10 +99397,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return state.emergencia.atencion.atencion;
     },
     evoluciones: function evoluciones(state) {
-      return state.emergencia.atencion.atencion.Evoluciones;
+      return state.emergencia.atencion.evoluciones;
     },
     estancias: function estancias(state) {
-      return state.emergencia.atencion.atencion.Estancias;
+      return state.emergencia.atencion.estancias;
     },
     navigationLoading: function navigationLoading(state) {
       return state.config.navigationLoading;
@@ -99851,7 +99497,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       IdEvolucion: null
     };
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.emergencia.atencion.atencion;
     },
@@ -99873,13 +99519,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL'
-  })), {}, {
-    esEvolucionActual: function esEvolucionActual() {
-      var esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico;
-      var esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion;
-      return esEvolucionActual && esMedicoDeEvolucion;
-    }
-  }),
+  })),
   watch: {
     '$route.params.IdEvolucion': {
       immediate: true,
@@ -99962,6 +99602,75 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js&":
+/*!********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=script&lang=js& ***!
+  \********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+/* harmony import */ var _components_Procedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./../../components/Procedimiento/Index.vue */ "./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  components: {
+    Procedimientos: _components_Procedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+  },
+  data: function data() {
+    return {
+      loading: false,
+      IdEvolucion: null
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    atencion: function atencion(state) {
+      return state.emergencia.atencion.atencion;
+    },
+    evoluciones: function evoluciones(state) {
+      return state.emergencia.atencion.evoluciones;
+    },
+    servicios: function servicios(state) {
+      return state.repo.maestras.servicios;
+    }
+  })), {}, {
+    evolucion: function evolucion() {
+      var _this = this;
+      return this.evoluciones.find(function (x) {
+        return x.IdEvolucion == _this.IdEvolucion;
+      }) || {};
+    },
+    diagnosticos: function diagnosticos() {
+      return this.evolucion.Diagnosticos || [];
+    },
+    procedimientos: function procedimientos() {
+      return this.evolucion.Procedimientos || [];
+    }
+  }),
+  watch: {
+    '$route.params.IdEvolucion': {
+      immediate: true,
+      handler: function handler(val) {
+        if (val !== undefined && val !== null) {
+          this.IdEvolucion = parseInt(val);
+        } else {
+          this.IdEvolucion = null;
+        }
+      }
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/evolucion/recetas.vue?vue&type=script&lang=js&":
 /*!*************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/evolucion/recetas.vue?vue&type=script&lang=js& ***!
@@ -100017,11 +99726,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL'
   })), {}, {
-    esEvolucionActual: function esEvolucionActual() {
-      var esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico;
-      var esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion;
-      return esEvolucionActual && esMedicoDeEvolucion;
-    },
     _IdFarmacia: function _IdFarmacia() {
       var _this2 = this;
       var evoServicio = this.servicios.find(function (x) {
@@ -100078,7 +99782,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       IdEvolucion: null
     };
   },
-  computed: _objectSpread(_objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
       return state.emergencia.atencion.atencion;
     },
@@ -100100,13 +99804,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapGetters"])({
     evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL'
-  })), {}, {
-    esEvolucionActual: function esEvolucionActual() {
-      var esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico;
-      var esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion;
-      return esEvolucionActual && esMedicoDeEvolucion;
-    }
-  }),
+  })),
   watch: {
     '$route.params.IdEvolucion': {
       immediate: true,
@@ -209464,978 +209162,6 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true&":
-/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=template&id=390d6c6e&scoped=true& ***!
-  \********************************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-card", {
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-subtitle", {
-    staticClass: "pb-0 pt-2"
-  }, [_vm._v("\n        " + _vm._s(_vm.title) + "\n    ")]), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pa-0"
-  }, [!_vm.readonly ? _c("BuscadorDiagnostico", {
-    ref: "BuscadorDiagnostico",
-    staticClass: "px-3 py-2",
-    on: {
-      selected: _vm.addItem
-    }
-  }) : _vm._e(), _vm._v(" "), _c("v-data-table", {
-    attrs: {
-      dense: "",
-      headers: _vm.headers,
-      items: _vm.items,
-      "disable-filtering": "",
-      "disable-pagination": "",
-      "disable-sort": "",
-      "hide-default-footer": ""
-    },
-    scopedSlots: _vm._u([{
-      key: "item.Diagnostico",
-      fn: function fn(_ref) {
-        var item = _ref.item,
-          index = _ref.index;
-        return [_c("span", [_vm._v(_vm._s(item.Diagnostico))]), _vm._v(" "), _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".IdDiagnostico")) ? _c("v-icon", {
-          attrs: {
-            color: "error",
-            title: _vm.form.errors.get("".concat(_vm.formKey, ".").concat(index, ".IdDiagnostico"))
-          }
-        }, [_vm._v("\n                    mdi-alert-circle-outline\n                ")]) : _vm._e()];
-      }
-    }, {
-      key: "item.IdSubClasificacionDx",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
-        return [_c("select", {
-          directives: [{
-            name: "model",
-            rawName: "v-model",
-            value: item.IdSubClasificacionDx,
-            expression: "item.IdSubClasificacionDx"
-          }],
-          "class": {
-            "input-cell": true,
-            "input-invalid": _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".IdSubClasificacionDx"))
-          },
-          attrs: {
-            title: _vm.form.errors.get("".concat(_vm.formKey, ".").concat(index, ".IdSubClasificacionDx")) || ""
-          },
-          on: {
-            change: function change($event) {
-              var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
-                return o.selected;
-              }).map(function (o) {
-                var val = "_value" in o ? o._value : o.value;
-                return val;
-              });
-              _vm.$set(item, "IdSubClasificacionDx", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
-            }
-          }
-        }, [_c("option", {
-          domProps: {
-            value: null
-          }
-        }, [_vm._v("Seleccione")]), _vm._v(" "), _vm._l(_vm.tiposDx, function (x, key) {
-          return _c("option", {
-            key: key,
-            domProps: {
-              value: x.value,
-              innerHTML: _vm._s(x.text)
-            }
-          });
-        })], 2)];
-      }
-    }, {
-      key: "item.IdOrdenDx",
-      fn: function fn(_ref3) {
-        var item = _ref3.item,
-          index = _ref3.index;
-        return [_c("select", {
-          directives: [{
-            name: "model",
-            rawName: "v-model",
-            value: item.IdOrdenDx,
-            expression: "item.IdOrdenDx"
-          }],
-          "class": {
-            "input-cell": true,
-            "input-invalid": _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".IdOrdenDx"))
-          },
-          attrs: {
-            title: _vm.form.errors.get("".concat(_vm.formKey, ".").concat(index, ".IdOrdenDx")) || ""
-          },
-          on: {
-            change: function change($event) {
-              var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
-                return o.selected;
-              }).map(function (o) {
-                var val = "_value" in o ? o._value : o.value;
-                return val;
-              });
-              _vm.$set(item, "IdOrdenDx", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
-            }
-          }
-        }, [_c("option", {
-          domProps: {
-            value: null
-          }
-        }, [_vm._v("Seleccione")]), _vm._v(" "), _vm._l(_vm.ordenesDx, function (x, key) {
-          return _c("option", {
-            key: key,
-            domProps: {
-              value: x.value,
-              innerHTML: _vm._s(x.text)
-            }
-          });
-        })], 2)];
-      }
-    }, {
-      key: "item.actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item,
-          index = _ref4.index;
-        return [!_vm.readonly ? _c("v-btn", {
-          attrs: {
-            icon: "",
-            small: ""
-          },
-          on: {
-            click: function click($event) {
-              return _vm.removeItem(item, index);
-            }
-          }
-        }, [_c("v-icon", {
-          attrs: {
-            small: ""
-          }
-        }, [_vm._v("mdi-delete")])], 1) : _vm._e()];
-      }
-    }], null, true)
-  }), _vm._v(" "), _vm.form.errors.has(_vm.formKey) ? _c("ErrorMessage", {
-    attrs: {
-      message: _vm.form.errors.get(_vm.formKey)
-    }
-  }) : _vm._e()], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7&":
-/*!************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaForm.vue?vue&type=template&id=13b373e7& ***!
-  \************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-card", {
-    attrs: {
-      loading: _vm.loading,
-      outlined: "",
-      width: "700px"
-    }
-  }, [_c("v-card-title", [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer")], 1), _vm._v(" "), _c("v-card-text", [_c("v-tabs", {
-    attrs: {
-      "show-arrows": "",
-      "align-with-title": ""
-    },
-    model: {
-      value: _vm.tab,
-      callback: function callback($$v) {
-        _vm.tab = $$v;
-      },
-      expression: "tab"
-    }
-  }, [_c("v-tab", {
-    attrs: {
-      href: "#tab-egreso"
-    }
-  }, [_vm._v("\n                3.1 Egreso\n            ")])], 1), _vm._v(" "), _c("v-tabs-items", {
-    staticClass: "pt-5",
-    model: {
-      value: _vm.tab,
-      callback: function callback($$v) {
-        _vm.tab = $$v;
-      },
-      expression: "tab"
-    }
-  }, [_c("v-tab-item", {
-    attrs: {
-      value: "tab-egreso",
-      eager: ""
-    }
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.serviciosPorTipo,
-      label: "Servicio egreso",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdServicioEgreso"),
-      "error-messages": _vm.form.errors.get("IdServicioEgreso"),
-      disabled: ""
-    },
-    model: {
-      value: _vm.form.ServicioEgreso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "ServicioEgreso", $$v);
-      },
-      expression: "form.ServicioEgreso"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      type: "datetime-local",
-      label: "Fecha Alta",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("FechaHoraEgreso"),
-      "error-messages": _vm.form.errors.get("FechaHoraEgreso"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.FechaHoraEgreso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "FechaHoraEgreso", $$v);
-      },
-      expression: "form.FechaHoraEgreso"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.meta.destinosAtencion,
-      "item-text": "text2",
-      label: "Destino ".concat(this.form.IdDestinoAtencion || ""),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdDestinoAtencion"),
-      "error-messages": _vm.form.errors.get("IdDestinoAtencion"),
-      readonly: _vm.readonly
-    },
-    on: {
-      change: _vm.changeDestinoAtencion
-    },
-    model: {
-      value: _vm.form.IdDestinoAtencion,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdDestinoAtencion", $$v);
-      },
-      expression: "form.IdDestinoAtencion"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.meta.tiposAlta,
-      "item-text": "text2",
-      label: "Tipo Alta",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdTipoAlta"),
-      "error-messages": _vm.form.errors.get("IdTipoAlta"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.IdTipoAlta,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoAlta", $$v);
-      },
-      expression: "form.IdTipoAlta"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "Medico Egreso",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdMedicoEgreso"),
-      "error-messages": _vm.form.errors.get("IdMedicoEgreso"),
-      disabled: ""
-    },
-    model: {
-      value: _vm.form.MedicoEgreso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "MedicoEgreso", $$v);
-      },
-      expression: "form.MedicoEgreso"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.meta.condicionesAlta,
-      "item-text": "text2",
-      label: "Condicion Alta",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdCondicionAlta"),
-      "error-messages": _vm.form.errors.get("IdCondicionAlta"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.IdCondicionAlta,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCondicionAlta", $$v);
-      },
-      expression: "form.IdCondicionAlta"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "N° Acta Def.",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("NroActaDef"),
-      "error-messages": _vm.form.errors.get("NroActaDef"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.NroActaDef,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "NroActaDef", $$v);
-      },
-      expression: "form.NroActaDef"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "3"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      label: "Cama Egreso",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdCamaEgreso"),
-      "error-messages": _vm.form.errors.get("IdCamaEgreso"),
-      disabled: _vm.requiereCama
-    },
-    model: {
-      value: _vm.form.IdCamaEgreso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCamaEgreso", $$v);
-      },
-      expression: "form.IdCamaEgreso"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [false ? undefined : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      rows: "2",
-      outlined: "",
-      label: "Pronostico y Evolucion",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Pronostico"),
-      "error-messages": _vm.form.errors.get("Pronostico"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.Pronostico,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Pronostico", $$v);
-      },
-      expression: "form.Pronostico"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      rows: "2",
-      outlined: "",
-      label: "Recomendaciones y Tratamiento",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("RecomendacionesyTratamiento"),
-      "error-messages": _vm.form.errors.get("RecomendacionesyTratamiento"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.RecomendacionesyTratamiento,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "RecomendacionesyTratamiento", $$v);
-      },
-      expression: "form.RecomendacionesyTratamiento"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      rows: "2",
-      outlined: "",
-      label: "Resumen Enfermedad Actual",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("EnfermedadActual"),
-      "error-messages": _vm.form.errors.get("EnfermedadActual"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.EnfermedadActual,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "EnfermedadActual", $$v);
-      },
-      expression: "form.EnfermedadActual"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      rows: "2",
-      outlined: "",
-      label: "Procedimientos Medicos - Quirurgicos",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("ProcQuirurgicos"),
-      "error-messages": _vm.form.errors.get("ProcQuirurgicos"),
-      readonly: _vm.readonly
-    },
-    model: {
-      value: _vm.form.ProcQuirurgicos,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "ProcQuirurgicos", $$v);
-      },
-      expression: "form.ProcQuirurgicos"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("Diagnosticos", {
-    ref: "DiagnosticosEgreso",
-    attrs: {
-      items: _vm.form.DiagnosticosEgreso,
-      form: _vm.form,
-      formKey: "DiagnosticosEgreso",
-      IdClasificacionDx: _vm.CLASIF_EGRESO,
-      title: "Diagnosticos de Egreso",
-      readonly: _vm.readonly
-    },
-    on: {
-      "update:items": function updateItems($event) {
-        return _vm.$set(_vm.form, "DiagnosticosEgreso", $event);
-      }
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-tab-item", {
-    attrs: {
-      value: "tab-complicaciones",
-      eager: ""
-    }
-  }, [_c("Diagnosticos", {
-    ref: "DiagnosticosComplicaciones",
-    attrs: {
-      items: _vm.form.DiagnosticosComplicaciones,
-      form: _vm.form,
-      formKey: "DiagnosticosComplicaciones",
-      IdClasificacionDx: _vm.CLASIF_COMPLICACIONES,
-      title: "Diagnosticos Complicaciones"
-    },
-    on: {
-      "update:items": function updateItems($event) {
-        return _vm.$set(_vm.form, "DiagnosticosComplicaciones", $event);
-      }
-    }
-  })], 1), _vm._v(" "), _c("v-tab-item", {
-    attrs: {
-      value: "tab-nacimientos",
-      eager: ""
-    }
-  }, [_c("Diagnosticos", {
-    ref: "DiagnosticosNacimientos",
-    attrs: {
-      items: _vm.form.DiagnosticosNacimientos,
-      form: _vm.form,
-      formKey: "DiagnosticosNacimientos",
-      IdClasificacionDx: _vm.CLASIF_NACIMIENTOS,
-      title: "Diagnosticos de Muerte Fetal"
-    },
-    on: {
-      "update:items": function updateItems($event) {
-        return _vm.$set(_vm.form, "DiagnosticosNacimientos", $event);
-      }
-    }
-  })], 1), _vm._v(" "), _c("v-tab-item", {
-    attrs: {
-      value: "tab-mortalidad",
-      eager: ""
-    }
-  }, [_c("v-checkbox", {
-    attrs: {
-      dense: "",
-      label: "Se realizó necropsia",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("TieneNecropsia"),
-      "error-messages": _vm.form.errors.get("TieneNecropsia")
-    },
-    model: {
-      value: _vm.form.TieneNecropsia,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "TieneNecropsia", $$v);
-      },
-      expression: "form.TieneNecropsia"
-    }
-  }), _vm._v(" "), _c("Diagnosticos", {
-    ref: "DiagnosticosMortalidad",
-    attrs: {
-      items: _vm.form.DiagnosticosMortalidad,
-      form: _vm.form,
-      formKey: "DiagnosticosMortalidad",
-      IdClasificacionDx: _vm.CLASIF_MORTALIDAD,
-      title: "Diagnosticos de Mortalidad",
-      readonly: _vm.readonly
-    },
-    on: {
-      "update:items": function updateItems($event) {
-        return _vm.$set(_vm.form, "DiagnosticosMortalidad", $event);
-      }
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm.tieneAlta ? _c("v-btn", {
-    attrs: {
-      outlined: "",
-      color: "success"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.generatePapeleta();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-file-document-arrow-right-outline")]), _vm._v("\n            PAPELETA\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.tieneAlta ? _c("v-btn", {
-    attrs: {
-      outlined: "",
-      color: "orange"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.generateEpicrisis();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-file-replace-outline")]), _vm._v("\n            EPICRISIS\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.tieneAlta ? _c("v-btn", {
-    attrs: {
-      color: "success",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSave();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-check")]), _vm._v("\n            Aceptar\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.tieneAlta ? _c("v-btn", {
-    attrs: {
-      color: "error",
-      text: "",
-      loading: _vm.deleting
-    },
-    on: {
-      click: function click($event) {
-        return _vm.$refs.RevertirAlta.open();
-      }
-    }
-  }, [_vm._v("\n            Revertir\n        ")]) : _vm._e()], 1), _vm._v(" "), _c("RevertirAlta", {
-    ref: "RevertirAlta",
-    attrs: {
-      IdAtencion: _vm.atencion.IdAtencion
-    },
-    on: {
-      submited: _vm.handleRevertirAlta
-    }
-  })], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88&":
-/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/EpisodioClinico.vue?vue&type=template&id=c88c6d88& ***!
-  \*******************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-card", {
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-subtitle", {
-    staticClass: "pb-1 pt-2"
-  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      "single-line": "",
-      clearable: "",
-      items: _vm._episodios,
-      "item-value": "IdEpisodio",
-      "item-text": "text",
-      label: "Episodio",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdEpisodio"),
-      "error-messages": _vm.form.errors.get("IdEpisodio"),
-      loading: _vm.loadingEpisodios,
-      disabled: _vm.form.EpisodioNuevo
-    },
-    scopedSlots: _vm._u([{
-      key: "item",
-      fn: function fn(_ref) {
-        var item = _ref.item;
-        return [_c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                " + _vm._s(item.text) + "\n                                "), item.FechaCierre ? _c("v-chip", {
-          staticClass: "ml-3",
-          attrs: {
-            outlined: "",
-            color: "error",
-            "x-small": ""
-          }
-        }, [_vm._v("Cerrado")]) : _c("v-chip", {
-          staticClass: "ml-3",
-          attrs: {
-            outlined: "",
-            color: "success",
-            "x-small": ""
-          }
-        }, [_vm._v("Abierto")])], 1), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v("\n                                Fecha: " + _vm._s(_vm._f("moment")(item.FechaApertura, "DD/MM/YYYY")) + "\n                                "), item.FechaCierre ? _c("span", [_vm._v("\n                                    - " + _vm._s(_vm._f("moment")(item.FechaCierre, "DD/MM/YYYY")) + "\n                                ")]) : _vm._e(), _vm._v(" "), _c("br"), _vm._v("\n                                Servicio: " + _vm._s(item.Servicio) + " "), _c("br"), _vm._v("\n                                Tipo: " + _vm._s(item.TipoServicio) + " "), _c("br"), _vm._v("\n                                Cuenta: " + _vm._s(item.IdCuentaAtencion) + " -  " + _vm._s(_vm._f("moment")(item.FechaIngreso, "DD/MM/YYYY")) + "\n                            ")])], 1)];
-      }
-    }]),
-    model: {
-      value: _vm.form.IdEpisodio,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdEpisodio", $$v);
-      },
-      expression: "form.IdEpisodio"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-checkbox", {
-    attrs: {
-      dense: "",
-      label: "Nuevo Episodio",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("EpisodioNuevo"),
-      "error-messages": _vm.form.errors.get("EpisodioNuevo")
-    },
-    on: {
-      change: function change($event) {
-        _vm.form.IdEpisodio = null;
-      }
-    },
-    model: {
-      value: _vm.form.EpisodioNuevo,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "EpisodioNuevo", $$v);
-      },
-      expression: "form.EpisodioNuevo"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-checkbox", {
-    attrs: {
-      dense: "",
-      label: "Cierre de Episodio",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("EpisodioCerrar"),
-      "error-messages": _vm.form.errors.get("EpisodioCerrar")
-    },
-    model: {
-      value: _vm.form.EpisodioCerrar,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "EpisodioCerrar", $$v);
-      },
-      expression: "form.EpisodioCerrar"
-    }
-  })], 1)], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/ReferenciaDestino.vue?vue&type=template&id=1e5a75ca& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-card", {
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-subtitle", {
-    staticClass: "pb-1 pt-2"
-  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      "single-line": "",
-      items: _vm.tiposReferencia,
-      label: "Tipo",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdTipoReferenciaDestino"),
-      "error-messages": _vm.form.errors.get("IdTipoReferenciaDestino"),
-      disabled: _vm._disabled
-    },
-    on: {
-      change: _vm.handleChangeTipoReferencia
-    },
-    model: {
-      value: _vm.form.IdTipoReferenciaDestino,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdTipoReferenciaDestino", $$v);
-      },
-      expression: "form.IdTipoReferenciaDestino"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      label: "Establecimiento",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdEstablecimientoDestino"),
-      "error-messages": _vm.form.errors.get("IdEstablecimientoDestino"),
-      readonly: "",
-      "append-icon": "mdi-magnify",
-      disabled: _vm._disabled
-    },
-    on: {
-      "click:append": function clickAppend($event) {
-        return _vm.openBuscarEstablecimiento();
-      }
-    },
-    model: {
-      value: _vm._establecimientoDestino,
-      callback: function callback($$v) {
-        _vm._establecimientoDestino = $$v;
-      },
-      expression: "_establecimientoDestino"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      dense: "",
-      label: "Nro Referencia",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("NroReferenciaDestino"),
-      "error-messages": _vm.form.errors.get("NroReferenciaDestino"),
-      disabled: _vm._disabled
-    },
-    model: {
-      value: _vm.form.NroReferenciaDestino,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "NroReferenciaDestino", $$v);
-      },
-      expression: "form.NroReferenciaDestino"
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("BuscarEstablecimiento", {
-    ref: "BuscarEstablecimiento",
-    on: {
-      "click:select": _vm.handleBuscarEstablecimiento
-    }
-  })], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0&":
-/*!****************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/RevertirAlta.vue?vue&type=template&id=d8d976a0& ***!
-  \****************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-dialog", {
-    attrs: {
-      scrollable: "",
-      width: "420",
-      persistent: ""
-    },
-    model: {
-      value: _vm.dialog,
-      callback: function callback($$v) {
-        _vm.dialog = $$v;
-      },
-      expression: "dialog"
-    }
-  }, [_c("v-card", [_c("v-card-title", [_c("v-icon", {
-    attrs: {
-      left: "",
-      color: "error"
-    }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3"
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-textarea", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      rows: "3",
-      label: "Motivo*",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("Motivo"),
-      "error-messages": _vm.form.errors.get("Motivo")
-    },
-    model: {
-      value: _vm.form.Motivo,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "Motivo", $$v);
-      },
-      expression: "form.Motivo"
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      color: "error",
-      loading: _vm.deleting
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onDelete();
-      }
-    }
-  }, [_vm._v("\n                Aceptar\n            ")])], 1)], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=template&id=0988a561&scoped=true&":
 /*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=template&id=0988a561&scoped=true& ***!
@@ -210743,777 +209469,6 @@ var render = function render() {
       expression: "form.page"
     }
   })], 1)], 1);
-};
-var staticRenderFns = [];
-render._withStripped = true;
-
-
-/***/ }),
-
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true&":
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=template&id=011272ff&scoped=true& ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! exports provided: render, staticRenderFns */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
-/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
-var render = function render() {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("v-dialog", {
-    attrs: {
-      width: "900",
-      scrollable: "",
-      persistent: "",
-      fullscreen: _vm.$vuetify.breakpoint.smAndDown
-    },
-    model: {
-      value: _vm.dialog,
-      callback: function callback($$v) {
-        _vm.dialog = $$v;
-      },
-      expression: "dialog"
-    }
-  }, [_c("v-card", {
-    staticClass: "imprimir",
-    attrs: {
-      outlined: "",
-      loading: _vm.loading
-    }
-  }, [_c("v-card-title", [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        return _vm.close();
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-divider", {
-    staticClass: "my-0"
-  }), _vm._v(" "), _c("v-card-text", {
-    staticClass: "pt-3"
-  }, [_c("v-row", [_c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("b"), _vm._v(" "), _c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("ANAMNESIS/ENFERMEDAD ACTUAL")])]), _vm._v(" "), _c("tr", [_c("th", {
-    attrs: {
-      width: "160"
-    }
-  }, [_vm._v("Motivo de consulta:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.Anamnesis.Motivo))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Tiempo de enfermedad:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.Anamnesis.TiempoEnfermedad))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Relato:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.Anamnesis.Relato))])])])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", [_vm._v("ANTECEDENTES IMPORTANTES")])]), _vm._v(" "), _c("tr", [_c("td", [_vm._v(_vm._s(_vm.form.Antecedentes || "."))])])])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      width: "130"
-    }
-  }, [_vm._v("RAMS")]), _vm._v(" "), _c("td", [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.Rams,
-      expression: "form.Rams"
-    }],
-    "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Rams")
-    },
-    attrs: {
-      title: _vm.form.errors.get("Rams") || ""
-    },
-    domProps: {
-      value: _vm.form.Rams
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "Rams", $event.target.value);
-      }
-    }
-  })])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("TRANSFUSIONES")]), _vm._v(" "), _c("td", [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.Transfusiones,
-      expression: "form.Transfusiones"
-    }],
-    "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Transfusiones")
-    },
-    attrs: {
-      title: _vm.form.errors.get("Transfusiones") || ""
-    },
-    domProps: {
-      value: _vm.form.Transfusiones
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "Transfusiones", $event.target.value);
-      }
-    }
-  })])])])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "7"
-    }
-  }, [_vm._v("SIGNOS VITALES")])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", [_vm._v("PA")]), _vm._v(" "), _c("th", [_vm._v("FC")]), _vm._v(" "), _c("th", [_vm._v("FR")]), _vm._v(" "), _c("th", [_vm._v("SATO2")]), _vm._v(" "), _c("th", [_vm._v("TEMP")]), _vm._v(" "), _c("th", [_vm._v("PESO")]), _vm._v(" "), _c("th", [_vm._v("TALLA")])]), _vm._v(" "), _vm.form.SignosVitales ? _c("tr", {
-    staticClass: "text-center"
-  }, [_c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Presion || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Fc || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Fr || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Sato2 || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Temp || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Peso || "-"))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.SignosVitales.Talla || "-"))])]) : _vm._e()])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("EXAMEN FISICO:")])]), _vm._v(" "), _c("tr", [_c("th", {
-    attrs: {
-      width: "160"
-    }
-  }, [_vm._v("General:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFGeneral))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Respiratorio:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFRespiratorio))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Cardiovascular:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFCardiovascular))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Abdomen:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFAbdomen))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Neurologico:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFNeurologico))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Genitourinario:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.EFGenitourinario))])]), _vm._v(" "), _c("tr", [_c("th", [_vm._v("Otros:")]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.form.ExamenFisico.Otros))])])])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "5"
-    }
-  }, [_vm._v("DIAGNOSTICOS INGRESO")])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", {
-    attrs: {
-      width: "80"
-    }
-  }, [_vm._v("CIE-10")]), _vm._v(" "), _c("th", [_vm._v("DESCRIPCION")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("D")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("P")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("R")])]), _vm._v(" "), _vm._l(_vm.form.DiagnosticosIngreso, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", [_vm._v(_vm._s(item.Codigo))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_vm._v(_vm._s(item.Descripcion))]), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosIngreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "D",
-        onclick: "return false;"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo, "D")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosIngreso[key], "SubClasificacionCodigo", "D");
-        }
-      }
-    })]), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosIngreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "P",
-        onclick: "return false;"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo, "P")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosIngreso[key], "SubClasificacionCodigo", "P");
-        }
-      }
-    })]), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosIngreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "R",
-        onclick: "return false;"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosIngreso[key].SubClasificacionCodigo, "R")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosIngreso[key], "SubClasificacionCodigo", "R");
-        }
-      }
-    })])]);
-  })], 2)]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "5"
-    }
-  }, [_vm._v("EXAMENES AUXILIARES")])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", {
-    attrs: {
-      width: "80"
-    }
-  }, [_vm._v("CODIGO")]), _vm._v(" "), _c("th", [_vm._v("DESCRIPCION")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "200"
-    }
-  }, [_vm._v("AREA")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "105"
-    }
-  }, [_vm._v("CANTIDAD")])]), _vm._v(" "), _vm._l(_vm.form.ExamenesAuxiliares, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", [_vm._v(_vm._s(item.Codigo))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_vm._v(_vm._s(item.Descripcion))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.Area))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.Cantidad))])]);
-  })], 2)]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("TRATAMIENTO")])]), _vm._v(" "), _vm._l(_vm.form.Tratamiento, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", {
-      attrs: {
-        width: "35"
-      }
-    }, [_vm._v(_vm._s(key + 1))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.Tratamiento[key],
-        expression: "form.Tratamiento[key]"
-      }],
-      "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Tratamiento.".concat(key))
-      },
-      attrs: {
-        title: _vm.form.errors.get("Tratamiento.".concat(key)) || ""
-      },
-      domProps: {
-        value: _vm.form.Tratamiento[key]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.Tratamiento, key, $event.target.value);
-        }
-      }
-    })])]);
-  })], 2)]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("INTERCONSULTAS SOLICITADAS/REALIZADAS")])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", [_vm._v("ESPECIALIDAD")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "200"
-    }
-  }, [_vm._v("MOTIVO")])]), _vm._v(" "), _vm._l(_vm.form.Interconsultas, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", {
-      staticClass: "text-left"
-    }, [_vm._v(_vm._s(item.Especialidad))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_vm._v(_vm._s(item.Motivo))])]);
-  })], 2)]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("\n                                PROCEDIMIENTOS MEDICOS - QUIRURGICOS QUE SE REALIZARON\n                            ")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_c("v-btn", {
-    attrs: {
-      small: "",
-      icon: "",
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.form.ProcMedQuir.push("");
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      small: ""
-    }
-  }, [_vm._v("mdi-plus")])], 1)], 1)]), _vm._v(" "), _vm._l(_vm.form.ProcMedQuir, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", {
-      attrs: {
-        width: "35"
-      }
-    }, [_vm._v(_vm._s(key + 1))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.ProcMedQuir[key],
-        expression: "form.ProcMedQuir[key]"
-      }],
-      "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("ProcMedQuir.".concat(key))
-      },
-      attrs: {
-        title: _vm.form.errors.get("ProcMedQuir.".concat(key)) || ""
-      },
-      domProps: {
-        value: _vm.form.ProcMedQuir[key]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.ProcMedQuir, key, $event.target.value);
-        }
-      }
-    })]), _vm._v(" "), _c("td", [_c("v-btn", {
-      attrs: {
-        small: "",
-        icon: "",
-        color: "error",
-        tabindex: "-1"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.form.ProcMedQuir.splice(key, 1);
-        }
-      }
-    }, [_c("v-icon", {
-      attrs: {
-        small: ""
-      }
-    }, [_vm._v("mdi-delete")])], 1)], 1)]);
-  })], 2), _vm._v(" "), _c("error-message", {
-    attrs: {
-      message: _vm.form.errors.get("ProcMedQuir")
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      colspan: "3"
-    }
-  }, [_vm._v("\n                                DIAGNOSTICOS EGRESO\n                            ")]), _vm._v(" "), _c("th", {
-    staticClass: "text-center",
-    attrs: {
-      colspan: "3"
-    }
-  }, [_c("v-btn", {
-    attrs: {
-      small: "",
-      icon: "",
-      color: "primary"
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialogDx = true;
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      small: ""
-    }
-  }, [_vm._v("mdi-magnify")])], 1), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      small: "",
-      icon: "",
-      color: "primary",
-      title: "Copiar DX ingreso"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onCopyDxIngreso();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      small: ""
-    }
-  }, [_vm._v("mdi-content-copy")])], 1)], 1)]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", {
-    attrs: {
-      width: "80"
-    }
-  }, [_vm._v("CIE-10")]), _vm._v(" "), _c("th", {
-    attrs: {
-      colspan: "2"
-    }
-  }, [_vm._v("DESCRIPCION")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("D")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("P")]), _vm._v(" "), _c("th", {
-    attrs: {
-      width: "35"
-    }
-  }, [_vm._v("R")])]), _vm._v(" "), _vm._l(_vm.form.DiagnosticosEgreso, function (item, key) {
-    return _c("tr", {
-      key: key,
-      staticClass: "text-center"
-    }, [_c("td", [_vm._v(_vm._s(item.Codigo))]), _vm._v(" "), _c("td", {
-      staticClass: "text-left"
-    }, [_vm._v(_vm._s(item.Descripcion))]), _vm._v(" "), _c("td", {
-      attrs: {
-        width: "35"
-      }
-    }, [_c("v-icon", {
-      attrs: {
-        small: "",
-        icon: "",
-        color: "error",
-        tabindex: "-1"
-      },
-      on: {
-        click: function click($event) {
-          return _vm.form.DiagnosticosEgreso.splice(key, 1);
-        }
-      }
-    }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosEgreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "D"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo, "D")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosEgreso[key], "SubClasificacionCodigo", "D");
-        }
-      }
-    })]), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosEgreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "P"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo, "P")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosEgreso[key], "SubClasificacionCodigo", "P");
-        }
-      }
-    })]), _vm._v(" "), _c("td", [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo,
-        expression: "form.DiagnosticosEgreso[key].SubClasificacionCodigo"
-      }],
-      attrs: {
-        type: "radio",
-        value: "R"
-      },
-      domProps: {
-        checked: _vm._q(_vm.form.DiagnosticosEgreso[key].SubClasificacionCodigo, "R")
-      },
-      on: {
-        change: function change($event) {
-          return _vm.$set(_vm.form.DiagnosticosEgreso[key], "SubClasificacionCodigo", "R");
-        }
-      }
-    })])]);
-  })], 2)]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", [_vm._v("DESTINO DE EGRESADO")]), _vm._v(" "), _c("th", [_vm._v("FECHA DE ALTA")])]), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
-  }, [_c("td", [_c("select", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.IdDestinoAtencion,
-      expression: "form.IdDestinoAtencion"
-    }],
-    "class": {
-      "input-cell input-cell-center": true,
-      "input-invalid": _vm.form.errors.has("IdDestinoAtencion")
-    },
-    on: {
-      change: [function ($event) {
-        var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
-          return o.selected;
-        }).map(function (o) {
-          var val = "_value" in o ? o._value : o.value;
-          return val;
-        });
-        _vm.$set(_vm.form, "IdDestinoAtencion", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
-      }, function ($event) {
-        return _vm.onDestinoAtencionChange();
-      }]
-    }
-  }, [_c("option", {
-    domProps: {
-      value: null
-    }
-  }, [_vm._v("---")]), _vm._v(" "), _vm._l(_vm.meta.destinosAtencion, function (item, key) {
-    return _c("option", {
-      key: key,
-      domProps: {
-        value: item.value
-      }
-    }, [_vm._v(_vm._s(item.text))]);
-  })], 2)]), _vm._v(" "), _c("td", [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.FechaAlta,
-      expression: "form.FechaAlta"
-    }],
-    "class": {
-      "input-cell input-cell-center": true,
-      "input-invalid": _vm.form.errors.has("FechaAlta")
-    },
-    attrs: {
-      type: "datetime-local"
-    },
-    domProps: {
-      value: _vm.form.FechaAlta
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "FechaAlta", $event.target.value);
-      }
-    }
-  })])])])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("table", {
-    attrs: {
-      width: "100%",
-      border: "1"
-    }
-  }, [_c("tr", [_c("th", {
-    attrs: {
-      width: "80"
-    }
-  }, [_vm._v("MEDICO")]), _vm._v(" "), _c("td", [_vm._v("\n                                " + _vm._s(_vm.form.Medico) + "\n                            ")])])]), _vm._v(" "), _c("error-message", {
-    attrs: {
-      message: _vm.form.errors.get("IdMedico")
-    }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm.form.IdHistoria ? _c("v-btn", {
-    attrs: {
-      outlined: "",
-      color: "info"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onPrint();
-      }
-    }
-  }, [_vm._v("Imprimir")]) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.form.IdHistoria ? _c("v-btn", {
-    attrs: {
-      outlined: "",
-      color: "error",
-      loading: _vm.deleting
-    },
-    on: {
-      click: function click($event) {
-        return _vm.deleteHistoriaEmergencia();
-      }
-    }
-  }, [_vm._v("Eliminar")]) : _vm._e(), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      outlined: "",
-      color: "primary",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.saveHistoriaEmergencia();
-      }
-    }
-  }, [_vm._v(_vm._s(_vm.form.IdHistoria ? "Actualizar" : "Generar"))])], 1), _vm._v(" "), _c("v-dialog", {
-    attrs: {
-      width: "420",
-      scrollable: "",
-      persistent: ""
-    },
-    model: {
-      value: _vm.dialogDx,
-      callback: function callback($$v) {
-        _vm.dialogDx = $$v;
-      },
-      expression: "dialogDx"
-    }
-  }, [_c("v-card", [_c("v-card-title", [_vm._v("\n                    BUSCAR DIAGNOSTICOS\n                    "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        _vm.dialogDx = false;
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("BuscadorDiagnostico", {
-    ref: "BuscadorDiagnostico",
-    on: {
-      selected: _vm.handleBuscadorDiagnostico
-    }
-  })], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -212274,7 +210229,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.$refs.HistoriaEmergencia.open();
+        return _vm.printHistoria();
       }
     }
   }, [_c("v-icon", {
@@ -212284,7 +210239,8 @@ var render = function render() {
   }, [_vm._v("mdi-file-document-outline")]), _vm._v("\n            HISTORIA\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.esEvolucionActual ? _c("v-btn", {
     attrs: {
       color: "error",
-      loading: _vm.deleting
+      loading: _vm.deleting,
+      disabled: _vm.ateEmTieneAlta
     },
     on: {
       click: function click($event) {
@@ -212294,19 +210250,15 @@ var render = function render() {
   }, [_vm._v("\n            Eliminar\n        ")]) : _vm._e(), _vm._v(" "), !_vm.readMode ? _c("v-btn", {
     attrs: {
       color: "primary",
-      loading: _vm.saving
+      loading: _vm.saving,
+      disabled: _vm.ateEmTieneAlta
     },
     on: {
       click: function click($event) {
         return _vm.onSubmit();
       }
     }
-  }, [_vm._v("\n            Guardar\n        ")]) : _vm._e()], 1) : _vm._e(), _vm._v(" "), _c("HistoriaEmergencia", {
-    ref: "HistoriaEmergencia",
-    attrs: {
-      IdAtencion: _vm.form.IdAtencion
-    }
-  })], 1);
+  }, [_vm._v("\n            Guardar\n        ")]) : _vm._e()], 1) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -217313,7 +215265,11 @@ var render = function render() {
     }
   }, [_vm._v("mdi-cash")]), _vm._v("\n                    " + _vm._s(_vm.atencion.IdCuenta) + "\n                ")], 1), _vm._v(" "), _c("span", {
     staticClass: "pt-1"
-  }, [_c("b", [_vm._v(_vm._s(_vm.menu.text))])]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
+  }, [_c("b", [_vm._v(_vm._s(_vm.menu.text))])]), _vm._v(" "), _c("span", {
+    staticClass: "ml-3"
+  }, [_vm._v("\n                    Alta: " + _vm._s(_vm.ateEmTieneAlta) + "\n                ")]), _vm._v(" "), _c("span", {
+    staticClass: "ml-3"
+  }, [_vm._v("\n                    Evo(edit): " + _vm._s(_vm.evoEmEditable) + "\n                ")]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm._l(_vm.menus, function (menu, key) {
     return [menu.path == "emer.atencion.evolucion" ? _c("v-btn", {
       key: key,
       attrs: {
@@ -217438,7 +215394,7 @@ var render = function render() {
     ref: "ResourceForm",
     attrs: {
       IdEvolucion: _vm.IdEvolucion,
-      readMode: _vm.readMode
+      readonly: _vm.readonly
     },
     on: {
       submited: function submited($event) {
@@ -217489,7 +215445,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + " " + _vm._s((_this$form$IdPrescrip = this.form.IdPrescripcion) !== null && _this$form$IdPrescrip !== void 0 ? _this$form$IdPrescrip : "") + "\n\n        "), _c("v-spacer"), _vm._v(" "), _vm.readMode == false ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + " " + _vm._s((_this$form$IdPrescrip = this.form.IdPrescripcion) !== null && _this$form$IdPrescrip !== void 0 ? _this$form$IdPrescrip : "") + "\n\n        "), _c("v-spacer"), _vm._v(" "), !_vm.readonly ? _c("v-btn", {
     attrs: {
       color: "primary",
       dark: "",
@@ -217595,6 +215551,485 @@ var render = function render() {
       });
     }), 0)], 1)], 1)], 1);
   }), 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/Index.vue?vue&type=template&id=c4ae5eaa& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("ResourceForm", {
+    ref: "resourceForm",
+    staticClass: "pa-3",
+    attrs: {
+      readonly: _vm.readonly,
+      IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+      IdPuntoCarga: _vm.IdPuntoCarga,
+      diagnosticos: _vm.diagnosticos,
+      IdServicio: _vm.IdServicio
+    },
+    on: {
+      submited: function submited($event) {
+        return _vm.$refs.resourceList.updateItem($event);
+      }
+    }
+  }), _vm._v(" "), _c("ResourceList", {
+    ref: "resourceList",
+    attrs: {
+      readonly: _vm.readonly,
+      IdAtencion: _vm.IdAtencion,
+      items: _vm.items,
+      IdEvolucion: _vm.IdEvolucion
+    },
+    on: {
+      "click:crud": function clickCrud($event) {
+        return _vm.$refs.resourceForm.open($event);
+      }
+    }
+  })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoForm.vue?vue&type=template&id=3dd0f451& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      width: "900",
+      scrollable: "",
+      persistent: "",
+      fullscreen: _vm.$vuetify.breakpoint.xsOnly
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      loading: _vm.loading
+    }
+  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", {
+    staticClass: "mt-1"
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "12"
+    }
+  }, [_c("SelectProcedimiento", {
+    ref: "SelectProcedimiento",
+    attrs: {
+      label: "Procedimiento",
+      error: _vm.form.errors.has("IdProducto"),
+      "error-messages": _vm.form.errors.get("IdProducto"),
+      IdTipoFinanciamiento: _vm.IdTipoFinanciamiento,
+      IdPuntoCarga: _vm.IdPuntoCarga,
+      IdServicio: _vm.IdServicio
+    },
+    model: {
+      value: _vm.form.IdProducto,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdProducto", $$v);
+      },
+      expression: "form.IdProducto"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      "item-value": "IdDiagnostico",
+      "item-text": function itemText(x) {
+        return "".concat(x.Codigo, " - ").concat(x.Diagnostico);
+      },
+      items: _vm.diagnosticos,
+      label: "Diagnóstico",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdDiagnostico"),
+      "error-messages": _vm.form.errors.get("IdDiagnostico")
+    },
+    model: {
+      value: _vm.form.IdDiagnostico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDiagnostico", $$v);
+      },
+      expression: "form.IdDiagnostico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "number",
+      min: "1",
+      label: "Cant.Solicitada",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("CantidadSolicitada"),
+      "error-messages": _vm.form.errors.get("CantidadSolicitada"),
+      disabled: ""
+    },
+    model: {
+      value: _vm.form.CantidadSolicitada,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "CantidadSolicitada", $$v);
+      },
+      expression: "form.CantidadSolicitada"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "3"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "number",
+      min: "1",
+      label: "Cant.Ejecutada",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("CantidadEjecutada"),
+      "error-messages": _vm.form.errors.get("CantidadEjecutada")
+    },
+    model: {
+      value: _vm.form.CantidadEjecutada,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "CantidadEjecutada", $$v);
+      },
+      expression: "form.CantidadEjecutada"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      rows: "2",
+      items: _vm.diagnosticos,
+      label: "Observación",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Observacion"),
+      "error-messages": _vm.form.errors.get("Observacion")
+    },
+    model: {
+      value: _vm.form.Observacion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Observacion", $$v);
+      },
+      expression: "form.Observacion"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("span", [_c("sup", [_vm._v("*PUNTO CARGA: " + _vm._s(_vm.IdPuntoCarga))])]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Agregar")]) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+    attrs: {
+      color: "success",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Modificar")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/ProcedimientoList.vue?vue&type=template&id=71ca1b2b& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", {
+    staticClass: "mt-1"
+  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), !_vm.readonly ? _c("v-btn", {
+    staticClass: "ml-3",
+    attrs: {
+      small: "",
+      color: "primary",
+      icon: "",
+      title: "Nuevo Procedimiento"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.clickCrud();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-plus")])], 1) : _vm._e()], 1), _vm._v(" "), _vm.items.length ? _c("v-divider", {
+    staticClass: "ma-0"
+  }) : _vm._e(), _vm._v(" "), _vm.items.length ? _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
+    attrs: {
+      dense: "",
+      headers: _vm.headers,
+      items: _vm.items,
+      "disable-sort": "",
+      "disable-filtering": "",
+      "disable-pagination": "",
+      "hide-default-footer": "",
+      loading: _vm.loading
+    },
+    scopedSlots: _vm._u([{
+      key: "item.CodigoDx",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_c("v-chip", {
+          attrs: {
+            "x-small": "",
+            color: "success",
+            outlined: ""
+          }
+        }, [_vm._v("\n                    " + _vm._s(item.CodigoDx) + "\n                ")])];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item,
+          index = _ref2.index;
+        return [_c("v-menu", {
+          attrs: {
+            "offset-y": "",
+            tabindex: "-1"
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  icon: "",
+                  small: "",
+                  tabindex: "-1"
+                }
+              }, "v-btn", attrs, false), on), [_c("v-icon", {
+                attrs: {
+                  small: ""
+                }
+              }, [_vm._v("mdi-cog")])], 1)];
+            }
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("show", item, index);
+            }
+          }
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-eye")]), _vm._v("\n                                Ver\n                            ")], 1)], 1), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("edit", item, index);
+            }
+          }
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-pencil")]), _vm._v("\n                                Editar\n                            ")], 1)], 1) : _vm._e(), _vm._v(" "), !_vm.readonly ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item, index);
+            }
+          }
+        }, [_c("v-list-item-title", {
+          staticClass: "error--text"
+        }, [_c("v-icon", {
+          attrs: {
+            left: "",
+            color: "error"
+          }
+        }, [_vm._v("mdi-delete")]), _vm._v("\n                                Eliminar\n                            ")], 1)], 1) : _vm._e()], 1)], 1)];
+      }
+    }], null, true)
+  })], 1) : _vm._e()], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Procedimiento/SelectProcedimiento.vue?vue&type=template&id=1508a591& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-autocomplete", {
+    ref: "autocomplete",
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: _vm.label,
+      items: _vm.items,
+      value: _vm.value,
+      loading: _vm.loading,
+      "search-input": _vm.search,
+      "hide-details": "auto",
+      error: _vm.error,
+      "error-messages": _vm.errorMessages
+    },
+    on: {
+      input: function input($event) {
+        return _vm.$emit("input", $event);
+      },
+      "update:searchInput": function updateSearchInput($event) {
+        _vm.search = $event;
+      },
+      "update:search-input": function updateSearchInput($event) {
+        _vm.search = $event;
+      }
+    },
+    scopedSlots: _vm._u([{
+      key: "append",
+      fn: function fn() {
+        return [_c("v-icon", [_vm._v("mdi-magnify")])];
+      },
+      proxy: true
+    }, {
+      key: "item",
+      fn: function fn(data) {
+        return [_c("v-list-item-content", [_c("v-list-item-title", [_vm._v(_vm._s("".concat(data.item.Codigo, " - ").concat(data.item.Nombre)))])], 1)];
+      }
+    }, {
+      key: "selection",
+      fn: function fn(data) {
+        return [_vm._v("\n        " + _vm._s("".concat(data.item.Codigo, " - ").concat(data.item.Nombre)) + "\n    ")];
+      }
+    }, {
+      key: "append-item",
+      fn: function fn() {
+        return [_c("v-pagination", {
+          staticClass: "mx-auto",
+          attrs: {
+            dense: "",
+            length: _vm.pageCount,
+            "total-visible": "7"
+          },
+          on: {
+            input: function input($event) {
+              return _vm.getData(false);
+            }
+          },
+          model: {
+            value: _vm.page,
+            callback: function callback($$v) {
+              _vm.page = $$v;
+            },
+            expression: "page"
+          }
+        })];
+      },
+      proxy: true
+    }])
+  });
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -218458,17 +216893,297 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
+  var _vm$form$Cama;
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_c("AltaForm", {
+  return _c("v-card", {
     staticClass: "mx-auto",
     attrs: {
-      atencion: _vm.atencion,
-      evolucionActual: _vm.evolucionActual,
-      estanciaActual: _vm.estanciaActual,
-      diagnosticos: _vm.diagnosticos
+      outlined: "",
+      width: "700"
     }
-  })], 1);
+  }, [_c("v-card-title", [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("span", [_vm._v(_vm._s(_vm.title))])], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      outlined: "",
+      color: "green lighten-5"
+    }
+  }, [_c("v-card-text", [_c("v-row", {
+    attrs: {
+      "no-gutters": ""
+    }
+  }, [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Servicio:")]), _vm._v(" " + _vm._s(_vm.form.Servicio) + "\n                            ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Médico: ")]), _vm._v(_vm._s(_vm.form.Medico) + "\n                            ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("b", [_vm._v("Diagnósticos: ")]), _vm._v(" "), _c("ul", {
+    staticClass: "mb-0 text-caption"
+  }, _vm._l(_vm.form.Diagnosticos, function (item, key) {
+    return _c("li", {
+      key: key
+    }, [_vm._v("\n                                        " + _vm._s("".concat(item.Codigo, " - ").concat(item.Descripcion, " (").concat(item.SubClasificacion, ")")) + "\n                                    ")]);
+  }), 0)]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("b", [_vm._v("F.Alta: ")]), _vm._v(_vm._s(_vm.form.Fecha ? _vm.$moment(_vm.form.Fecha).format("DD/MM/YYYY HH:mm") : "__/__/____ __:__") + "\n                            ")]), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("b", [_vm._v("Cama: ")]), _vm._v(_vm._s((_vm$form$Cama = _vm.form.Cama) !== null && _vm$form$Cama !== void 0 ? _vm$form$Cama : "_______________") + "\n                            ")])], 1)], 1)], 1), _vm._v(" "), _vm.form.errors.has("IdServicio") ? _c("span", {
+    staticClass: "error--text text-caption ml-3"
+  }, [_vm._v("\n                    " + _vm._s(_vm.form.errors.get("IdServicio")) + "\n                ")]) : _vm._e(), _vm._v(" "), _vm.form.errors.has("IdMedico") ? _c("span", {
+    staticClass: "error--text text-caption ml-3"
+  }, [_vm._v("\n                    " + _vm._s(_vm.form.errors.get("IdMedico")) + "\n                ")]) : _vm._e(), _vm._v(" "), _vm.form.errors.has("Diagnosticos") ? _c("span", {
+    staticClass: "error--text text-caption ml-3"
+  }, [_vm._v("\n                    " + _vm._s(_vm.form.errors.get("Diagnosticos")) + "\n                ")]) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      items: _vm.meta.destinosAtencion,
+      label: "Destino",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdDestino"),
+      "error-messages": _vm.form.errors.get("IdDestino"),
+      readonly: _vm.readonly,
+      loading: _vm.loadingMeta
+    },
+    model: {
+      value: _vm.form.IdDestino,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdDestino", $$v);
+      },
+      expression: "form.IdDestino"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      items: _vm.meta.tiposAlta,
+      label: "Tipo",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdTipo"),
+      "error-messages": _vm.form.errors.get("IdTipo"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdTipo,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipo", $$v);
+      },
+      expression: "form.IdTipo"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      items: _vm.meta.condicionesAlta,
+      label: "Condición",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdCondicion"),
+      "error-messages": _vm.form.errors.get("IdCondicion"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.IdCondicion,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdCondicion", $$v);
+      },
+      expression: "form.IdCondicion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      label: "N° Acta defunción",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("NroActaDef"),
+      "error-messages": _vm.form.errors.get("NroActaDef"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.NroActaDef,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "NroActaDef", $$v);
+      },
+      expression: "form.NroActaDef"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      label: "Pronostico y evolución",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Pronostico"),
+      "error-messages": _vm.form.errors.get("Pronostico"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Pronostico,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Pronostico", $$v);
+      },
+      expression: "form.Pronostico"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      label: "Recomendaciones y tratamientos",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Recomendaciones"),
+      "error-messages": _vm.form.errors.get("Recomendaciones"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Recomendaciones,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Recomendaciones", $$v);
+      },
+      expression: "form.Recomendaciones"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      label: "Resumen de la enfermedad actual",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Enfermedad"),
+      "error-messages": _vm.form.errors.get("Enfermedad"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Enfermedad,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Enfermedad", $$v);
+      },
+      expression: "form.Enfermedad"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-textarea", {
+    attrs: {
+      dense: "",
+      rows: "2",
+      outlined: "",
+      label: "Procedimientos Médicos - Quirúrgicos",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Procedimientos"),
+      "error-messages": _vm.form.errors.get("Procedimientos"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.Procedimientos,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Procedimientos", $$v);
+      },
+      expression: "form.Procedimientos"
+    }
+  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_vm.ateEmTieneAlta ? _c("v-btn", {
+    attrs: {
+      outlined: "",
+      color: "success"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.generatePapeleta();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-file-document-arrow-right-outline")]), _vm._v("\n            PAPELETA\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.ateEmTieneAlta ? _c("v-btn", {
+    attrs: {
+      outlined: "",
+      color: "orange"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.generateEpicrisis();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-file-replace-outline")]), _vm._v("\n            EPICRISIS\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.readonly ? _c("v-btn", {
+    staticClass: "success",
+    attrs: {
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSave();
+      }
+    }
+  }, [_vm._v("DAR DE ALTA")]) : _c("v-btn", {
+    staticClass: "error",
+    attrs: {
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onDelete();
+      }
+    }
+  }, [_vm._v("REVERTIR ALTA")])], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -218711,7 +217426,7 @@ var render = function render() {
       items: _vm.diagnosticos,
       loading: _vm.loading,
       IdClasificacion: 7,
-      readMode: !_vm.esEvolucionActual
+      readMode: !_vm.evoEmEditable
     }
   })], 1);
 };
@@ -218958,7 +217673,7 @@ var render = function render() {
       loading: _vm.loading,
       IdTipoServicio: 4,
       IdEvolucion: _vm.evolucion.IdEvolucion,
-      readMode: !_vm.esEvolucionActual
+      readMode: !_vm.evoEmEditable
     }
   })], 1);
 };
@@ -218987,9 +217702,43 @@ var render = function render() {
     attrs: {
       IdEvolucion: _vm.evolucion.IdEvolucion,
       evoluciones: _vm.evoluciones,
-      readMode: !_vm.esEvolucionActual
+      readonly: !_vm.esEvolucionActual
     }
   });
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/views/evolucion/procedimientos.vue?vue&type=template&id=d25ef320& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("Procedimientos", {
+    ref: "Procedimientos",
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion,
+      IdTipoFinanciamiento: _vm.atencion.IdTipoFinanciamiento,
+      IdPuntoCarga: 0,
+      IdServicio: _vm.evolucion.IdServicio,
+      items: _vm.procedimientos,
+      diagnosticos: _vm.diagnosticos,
+      IdEvolucion: _vm.IdEvolucion,
+      readonly: !_vm.evoEmEditable
+    }
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -219021,7 +217770,7 @@ var render = function render() {
       items: _vm.recetasFarm,
       loading: _vm.loading,
       IdEvolucion: _vm.evolucion.IdEvolucion,
-      readMode: !_vm.esEvolucionActual,
+      readMode: !_vm.evoEmEditable,
       IdFarmacia: _vm._IdFarmacia
     }
   });
@@ -219056,7 +217805,7 @@ var render = function render() {
       items: _vm.recetasServ,
       loading: _vm.loading,
       IdEvolucion: _vm.evolucion.IdEvolucion,
-      readMode: !_vm.esEvolucionActual
+      readMode: !_vm.evoEmEditable
     }
   })], 1);
 };
@@ -319868,25 +318617,6 @@ exports.push([module.i, "\n/* /deep/ .v-text-field{\n    width: 150px;\n    text
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&":
-/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& ***!
-  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.input-cell[data-v-390d6c6e] {\n    width: 100% !important;\n    outline: 0 !important;\n    -moz-text-align-last:center !important;\n         text-align-last:center !important;\n}\n.input-cell[data-v-390d6c6e]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-invalid[data-v-390d6c6e] {\n    border: solid;\n    border-width: 0 0 2px 0!important;\n    border-color: red !important\n}\n", ""]);
-
-// exports
-
-
-/***/ }),
-
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css&":
 /*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css& ***!
@@ -319900,25 +318630,6 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 // module
 exports.push([module.i, "\n.input-prepend[data-v-0988a561] .v-input__prepend-outer {\n    margin-top: 0px !important;\n}\n@keyframes heartbeat-0988a561 {\n0% {\n        transform: scale(1);\n        /* background-color: red; */\n}\n50% {\n        transform: scale(1.5);\n        /* background-color: yellow; */\n}\n100% {\n        transform: scale(1);\n        /* background-color: blue; */\n}\n}\n.heartbeat-chip[data-v-0988a561] {\n    animation: heartbeat-0988a561 1s infinite;\n}\n.shake[data-v-0988a561] {\n    /* --colorA: #f24983; */\n    /* border: 1px solid red; */\n    animation: 0.1s linear 0s normal none infinite running shake-0988a561;\n    /* filter: drop-shadow(0 0 2px var(--colorA)) drop-shadow(0 0 5px var(--colorA))\n        drop-shadow(0 0 10px var(--colorA)); */\n}\n@keyframes shake-0988a561 {\n25% {\n    transform: translateX(4px);\n}\n50% {\n    transform: translateX(-4px);\n}\n75% {\n    transform: translateX(4px);\n}\n}\n", ""]);
-
-// exports
-
-
-/***/ }),
-
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&":
-/*!***********************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& ***!
-  \***********************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
-// imports
-
-
-// module
-exports.push([module.i, "\n.input-cell[data-v-011272ff] {\n    width: 100% !important;\n    outline: 0 !important;\n    /* text-align-last:center !important; */\n}\n.input-cell-center[data-v-011272ff] {\n    -moz-text-align-last:center !important;\n         text-align-last:center !important;\n}\n.input-cell[data-v-011272ff]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-invalid[data-v-011272ff] {\n    border: solid;\n    border-width: 1px !important;\n    border-color: red !important\n}\n@media print {\n.imprimir[data-v-011272ff] {\n        display: block !important;\n}\n}\n\n", ""]);
 
 // exports
 
@@ -394055,36 +392766,6 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Alta/AltaDiagnosticos.vue?vue&type=style&index=0&id=390d6c6e&scoped=true&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
 /***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css&":
 /*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css& ***!
@@ -394094,36 +392775,6 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/AtencionList.vue?vue&type=style&index=0&id=0988a561&scoped=true&lang=css&");
-
-if(typeof content === 'string') content = [[module.i, content, '']];
-
-var transform;
-var insertInto;
-
-
-
-var options = {"hmr":true}
-
-options.transform = transform
-options.insertInto = undefined;
-
-var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
-
-if(content.locals) module.exports = content.locals;
-
-if(false) {}
-
-/***/ }),
-
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&":
-/*!***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& ***!
-  \***************************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Emergencia/Resources/assets/js/components/Atencion/HistoriaEmergencia.vue?vue&type=style&index=0&id=011272ff&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
@@ -537532,6 +536183,15 @@ var mixin = {
     },
     atencionFechaExacta: function atencionFechaExacta(state) {
       return state.system.config.AtencionCeFechaExacta == '1';
+    },
+    atencionEm: function atencionEm(state) {
+      return state.emergencia.atencion.atencion || {};
+    },
+    altaEm: function altaEm(state) {
+      return state.emergencia.atencion.alta;
+    },
+    evolucionesEm: function evolucionesEm(state) {
+      return state.emergencia.atencion.evoluciones || [];
     }
   })), {}, {
     ateCeEditable: function ateCeEditable() {
@@ -537553,6 +536213,35 @@ var mixin = {
       // }
 
       return esDiaAtencion && esMedicoAtencion && fuaEditable;
+    },
+    ateEmTieneAlta: function ateEmTieneAlta() {
+      var _this$altaEm;
+      return !!((_this$altaEm = this.altaEm) !== null && _this$altaEm !== void 0 && _this$altaEm.Fecha);
+    },
+    evoEmEditable: function evoEmEditable() {
+      var _ultimaEvolucion$IdEv, _this$$route$params$I, _evolucion$IdMedico;
+      var ultimaEvolucion = this.evolucionesEm[0] || null;
+      var IdUltimaEvolucion = (_ultimaEvolucion$IdEv = ultimaEvolucion === null || ultimaEvolucion === void 0 ? void 0 : ultimaEvolucion.IdEvolucion) !== null && _ultimaEvolucion$IdEv !== void 0 ? _ultimaEvolucion$IdEv : null;
+      var IdEvolucion = (_this$$route$params$I = this.$route.params.IdEvolucion) !== null && _this$$route$params$I !== void 0 ? _this$$route$params$I : null;
+      var evolucion = IdEvolucion ? this.evolucionesEm.find(function (x) {
+        return x.IdEvolucion == IdEvolucion;
+      }) : null;
+      var IdMedicoEvolucion = (_evolucion$IdMedico = evolucion === null || evolucion === void 0 ? void 0 : evolucion.IdMedico) !== null && _evolucion$IdMedico !== void 0 ? _evolucion$IdMedico : null;
+      var IdMedicoUsuario = this.$user().IdMedico;
+      var TieneAlta = this.ateEmTieneAlta;
+      var params = {
+        TieneAlta: TieneAlta,
+        IdEvolucion: IdEvolucion,
+        IdMedicoEvolucion: IdMedicoEvolucion,
+        IdMedicoUsuario: IdMedicoUsuario,
+        IdUltimaEvolucion: IdUltimaEvolucion
+      };
+      console.log('evoEditable', params);
+      if (TieneAlta) {
+        return false;
+      } else {
+        return IdEvolucion == IdUltimaEvolucion && IdMedicoEvolucion == IdMedicoUsuario;
+      }
     }
   }),
   methods: {
