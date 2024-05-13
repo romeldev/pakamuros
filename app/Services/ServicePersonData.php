@@ -23,7 +23,7 @@ class ServicePersonData
             ],
         ];
 
-        $res = $client->request('GET', '/api/ruc/'.$ruc, $parameters);
+        $res = $client->request('GET', '/api/sunat/consulta/ruc/'.$ruc, $parameters);
         $response = json_decode($res->getBody()->getContents(), true);
 
         return $response;
