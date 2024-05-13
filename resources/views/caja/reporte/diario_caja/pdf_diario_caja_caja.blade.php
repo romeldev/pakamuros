@@ -4,11 +4,18 @@
 </head>
 
 <body>
+    @php
+        $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+        $getValue = function($codigo) use($datosGenerales) {
+            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
+        };
+        $nombre =  $getValue('NOMBRE');      
+    @endphp
     <table class="full-width">
         <tr>
             <td class="text-center">
                 <br>
-                <h4>HOSPITAL GENERAL JAÉN</h4>
+                <h4>{{$nombre }}</h4>
             </td>
         </tr>
         <tr>
