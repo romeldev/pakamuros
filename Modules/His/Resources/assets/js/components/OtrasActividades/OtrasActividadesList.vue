@@ -3,10 +3,10 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <b class="mt-1">{{ title }}</b>
-            <v-btn small color="primary" class="ml-3"
+            <v-btn small color="primary" class="ml-3" 
                 icon
                 @click="clickCrud('create', null, null)"
-                v-if="!readMode"
+                v-if="!readMode /*&& Diagnosticos.length == 0*/"
                 title="Nueva Orden"
             >
                 <v-icon>mdi-plus</v-icon>
@@ -70,6 +70,7 @@ export default {
     props: {
         readMode: { type: Boolean, default: false },
         IdAtencion: { type: Number },
+        Diagnosticos: { type: Array, default: () => [] },
         //IdServicio: { type: Number },
         IdMedico: { type: Number },
         items: { type: Array, default: () => [] },

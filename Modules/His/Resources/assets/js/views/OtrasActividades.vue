@@ -10,6 +10,7 @@
             :IdServicio="IdServicio"
             :IdMedico="IdMedico"
             :items="items"
+            :Diagnosticos="Diagnosticos"
             :loading="loading"
         />
     </div>

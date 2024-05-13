@@ -123625,28 +123625,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   mounted: function mounted() {
     this.getMeta();
+    //console.log('diagnosticos::'+JSON.stringify(this.Diagnosticos));
   },
+
   methods: {
-    onAddProcedimiento: function onAddProcedimiento(item) {
-      var foundItem = this.form.Procedimientos.find(function (x) {
-        return x.IdProcedimiento == item.IdProcedimiento;
-      });
-      if (foundItem) {
-        this.$toast('warning', 'El procedimiento ya fue agregado');
-        this.$refs.BuscarProcedimiento.reset();
-        return;
-      }
-      this.form.Procedimientos.push({
-        IdProcedimiento: item.IdProcedimiento,
-        Codigo: item.Codigo,
-        Descripcion: item.Descripcion,
-        Indicaciones: null
-      });
-      this.$refs.BuscarProcedimiento.reset();
-    },
-    onRemoveProcedimiento: function onRemoveProcedimiento(item, index) {
-      this.form.Procedimientos.splice(index, 1);
-    },
+    /*onAddProcedimiento(item){
+        const foundItem = this.form.Procedimientos.find(x => x.IdProcedimiento==item.IdProcedimiento)
+        if(foundItem){
+            this.$toast('warning', 'El procedimiento ya fue agregado')
+            this.$refs.BuscarProcedimiento.reset()
+            return
+        }
+        this.form.Procedimientos.push({
+            IdProcedimiento: item.IdProcedimiento,
+            Codigo: item.Codigo,
+            Descripcion: item.Descripcion,
+            Indicaciones: null,
+        })
+        this.$refs.BuscarProcedimiento.reset()
+    },*/
+    /*onRemoveProcedimiento(item, index){
+        this.form.Procedimientos.splice(index, 1)
+    },*/
     open: function open(_ref) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -123811,6 +123811,12 @@ __webpack_require__.r(__webpack_exports__);
     },
     IdAtencion: {
       type: Number
+    },
+    Diagnosticos: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     },
     //IdServicio: { type: Number },
     IdMedico: {
@@ -248481,7 +248487,7 @@ var render = function render() {
     }
   }, [_vm._v(_vm._s(_vm.icon))]), _vm._v(" "), _c("b", {
     staticClass: "mt-1"
-  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), !_vm.readMode ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.title))]), _vm._v(" "), !_vm.readMode /*&& Diagnosticos.length == 0*/ ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       small: "",
@@ -249119,6 +249125,7 @@ var render = function render() {
       IdServicio: _vm.IdServicio,
       IdMedico: _vm.IdMedico,
       items: _vm.items,
+      Diagnosticos: _vm.Diagnosticos,
       loading: _vm.loading
     },
     on: {

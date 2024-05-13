@@ -152,10 +152,11 @@ export default {
 
     mounted() {
         this.getMeta()
+        //console.log('diagnosticos::'+JSON.stringify(this.Diagnosticos));
     },
 
     methods: {
-        onAddProcedimiento(item){
+        /*onAddProcedimiento(item){
             const foundItem = this.form.Procedimientos.find(x => x.IdProcedimiento==item.IdProcedimiento)
             if(foundItem){
                 this.$toast('warning', 'El procedimiento ya fue agregado')
@@ -169,11 +170,11 @@ export default {
                 Indicaciones: null,
             })
             this.$refs.BuscarProcedimiento.reset()
-        },
+        },*/
 
-        onRemoveProcedimiento(item, index){
+        /*onRemoveProcedimiento(item, index){
             this.form.Procedimientos.splice(index, 1)
-        },
+        },*/
 
         async open({action='create', item=null, index=null}){
             this.form.clear()
