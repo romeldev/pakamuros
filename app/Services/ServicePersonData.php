@@ -3,9 +3,32 @@
 namespace App\Services;
 
 use GuzzleHttp\Client;
+use Modules\Common\Models\Parametro;
 
 class ServicePersonData
 {
+    public static function ruc($ruc)
+    {
+
+        $url = Parametro::findKey('PKCENTER.URL');
+        $token = Parametro::findKey('PKCENTER.TOKEN');
+
+        $client = new Client(['base_uri' => $url, 'verify' => false]);
+        $parameters = [
+            'http_errors' => false,
+            'connect_timeout' => 5,
+            'headers' => [
+                'Authorization' => 'Bearer '.$token,
+                'Accept' => 'application/json',
+            ],
+        ];
+
+        $res = $client->request('GET', '/api/sunat/consulta/ruc/'.$ruc, $parameters);
+        $response = json_decode($res->getBody()->getContents(), true);
+
+        return $response;
+    }
+
     public static function service($type, $number)
     {
 
