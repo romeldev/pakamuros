@@ -16,7 +16,6 @@ use Modules\Farmacia\Models\MovIngreso;
 use Modules\Farmacia\Models\TipoReceta;
 use Modules\Farmacia\Models\TipoProceso;
 use App\Models\Farmacia\FarmTipoConcepto;
-use App\Services\ServicePersonData;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use Illuminate\Support\Facades\Validator;
 use Modules\Farmacia\Models\SubComponente;
@@ -362,7 +361,6 @@ class CommonController extends Controller
     public function BuscarProveedor($request)
     {
         $ruc = $request->ruc;
-        $resp = (object)ServicePersonData::ruc( $ruc);
         $proveedor = \App\Models\Facturacion\Proveedor::where('Ruc', $ruc)->first();
         if (empty($proveedor)) {
             $proveedor = (\Modules\Caja\Models\Person::findOrFetch(6, $ruc))->proveedor;
