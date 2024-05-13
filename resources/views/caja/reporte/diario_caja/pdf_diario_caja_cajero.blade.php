@@ -16,7 +16,7 @@
         $direccion =  $getValue('DIRECCION');
         $telefono =  $getValue('TELEFONO');
 
-        $logoHospital = logoHospital('base64');    
+        $logoHospital = logoHospital('base64');
     @endphp
     <table class="full-width">
         <tr>
@@ -203,10 +203,10 @@
                 <thead class="">
                     <tr>
                         <th class="border-top-bottom desc-9 text-left" width="60px">CÓDIGO</th>
-                        <th class="border-top-bottom desc-9 text-left" width="400px">NOMBRE</th>
+                        <th class="border-top-bottom desc-9 text-left" width="480px">NOMBRE</th>
                         <th class="border-top-bottom desc-9 text-left" width="80px">CANTIDAD</th>
                         <th class="border-top-bottom desc-9 text-left" width="80px">P. UNIT.</th>
-                        <th class="border-top-bottom desc-9 text-left" width="80px">EXON.</th>
+                        {{-- <th class="border-top-bottom desc-9 text-left" width="80px">EXON.</th> --}}
                         <th class="border-top-bottom desc-9 text-left" width="80px">SUBTOTAL</th>
                     </tr>
                 </thead>
@@ -214,7 +214,7 @@
                     @foreach ($contenido as $contenidoFila)
                         @php
                             $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
-                            $subTotalFila -= $contenidoFila->Exoneraciones;
+                            // $subTotalFila -= $contenidoFila->Exoneraciones;
                             $exoneracionGrupal_a += $contenidoFila->Exoneraciones;
                             $subTotalGrupal += $subTotalFila;
                         @endphp
@@ -224,16 +224,18 @@
                             <th class="desc-9 text-left font-none">{{ number_format($contenidoFila->Cantidad, 2) }}
                             </th>
                             <th class="desc-9 text-left font-none">
-                                {{ number_format($contenidoFila->PrecioUnitario, 2) }}</th>
-                            <th class="desc-9 text-left font-none">
-                                {{ number_format( $contenidoFila->Exoneraciones, 2) }}</th>
+                                {{ number_format($contenidoFila->PrecioUnitario, 2) }}
+                            </th>
+                            {{-- <th class="desc-9 text-left font-none">
+                                {{ number_format( $contenidoFila->Exoneraciones, 2) }}
+                            </th> --}}
                             <th class="desc-9 text-left font-none">
                                 {{ number_format( $subTotalFila, 2) }}</th>
                         </tr>
                     @endforeach
                     <tr class="bg bg-grey">
                         <th colspan="4" class="desc-9 text-right font-none">RESUMEN → &nbsp; &nbsp;</th>
-                        <th class="desc-9 text-left font-none">{{ number_format($exoneracionGrupal_a, 2) }}</th>
+                        {{-- <th class="desc-9 text-left font-none">{{ number_format($exoneracionGrupal_a, 2) }}</th> --}}
                         <th class="desc-9 text-left font-none">{{ number_format($subTotalGrupal, 2) }}</th>
                     </tr>
                 </tbody>
