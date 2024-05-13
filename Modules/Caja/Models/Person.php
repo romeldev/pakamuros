@@ -47,7 +47,7 @@ class Person extends ModelBase
         } else {
             $resp = (object)ServicePersonData::ruc( $number);
         }
-        if (!$resp->success) throw new \Exception($resp->message);
+        if (!$resp || !$resp->success) throw new \Exception($resp->message);
         $data = (object)$resp->data;
         $person = new Person();
         $person->identity_document_type_id = $type;
