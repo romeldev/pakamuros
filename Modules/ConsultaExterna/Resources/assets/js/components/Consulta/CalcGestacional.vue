@@ -14,7 +14,7 @@
             <v-card-text>
                 <v-row dense>
                     <v-col cols="12" sm="12">
-                        <v-select :items="metodos" v-model="form.metodo" label="F.Probable Parto" hide-details="auto"
+                        <v-select :items="metodos" v-model="form.metodo" label="Metodo Cálculo" hide-details="auto"
                             dense outlined @change="calcular()">
                         </v-select>
                     </v-col>
