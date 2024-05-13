@@ -425,7 +425,7 @@ table, td.nb {
   background-color: #ededed;
 }
 .p-color{
-  background-color: #e7f4ff;
+  background-color: #e5e5e5;
 }
 
 </style>

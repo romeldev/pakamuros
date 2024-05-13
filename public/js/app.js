@@ -19878,7 +19878,7 @@ __webpack_require__.r(__webpack_exports__);
   name: "externa.reportes.his",
   component: __webpack_require__(/*! @moduleCE/views/reportes/his.vue */ "./Modules/ConsultaExterna/Resources/assets/js/views/reportes/his.vue")["default"]
 }, {
-  path: "/spa/externa/reportes/his-atenciones",
+  path: "/spa/externa/reportes/his-reporte",
   name: "externa.reportes.his2",
   component: __webpack_require__(/*! @moduleHis/views/reportes/his.vue */ "./Modules/His/Resources/assets/js/views/reportes/his.vue")["default"]
 }, {
@@ -325039,7 +325039,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../node_module
 
 
 // module
-exports.push([module.i, "\ntable, td.nb {\r\n    /*border: none !important;*/\r\n    border-color: #c5c5c3;\n}\n.hover-row:hover {\r\n  background-color: #f0f0f0;\n}\n.input-cell {\r\n  width: 100% !important;\r\n  outline: 0 !important;\n}\n.head{\r\n  background-color: #ededed;\n}\n.p-color{\r\n  background-color: #e7f4ff;\n}\r\n\r\n", ""]);
+exports.push([module.i, "\ntable, td.nb {\r\n    /*border: none !important;*/\r\n    border-color: #c5c5c3;\n}\n.hover-row:hover {\r\n  background-color: #f0f0f0;\n}\n.input-cell {\r\n  width: 100% !important;\r\n  outline: 0 !important;\n}\n.head{\r\n  background-color: #ededed;\n}\n.p-color{\r\n  background-color: #e5e5e5;\n}\r\n\r\n", ""]);
 
 // exports
 
