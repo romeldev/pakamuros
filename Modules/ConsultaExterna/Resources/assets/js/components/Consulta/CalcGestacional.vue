@@ -19,7 +19,7 @@
                         </v-select>
                     </v-col>
                     <v-col cols="12" sm="12">
-                        <v-text-field v-model="form.fum" label="F. Ultima Regla" type="date" hide-details="auto" dense
+                        <v-text-field v-model="form.fum" label="F. Ultima Mestruación" type="date" hide-details="auto" dense
                             :max="$moment().format('YYYY-MM-DD')" required outlined @change="calcular()">
                         </v-text-field>
                     </v-col>

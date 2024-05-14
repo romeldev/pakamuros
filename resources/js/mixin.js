@@ -7,6 +7,7 @@ const mixin = {
 
         ...mapState({
             atencionCe: state => state.externa.atencion.atencion,
+            consulta: (state) => state.externa.atencion.consulta,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 
@@ -30,11 +31,15 @@ const mixin = {
 
             return esDiaAtencion && esMedicoAtencion && fuaEditable
         },
+
+        pacienteEsGestante(){
+            return this.consulta.Gestante.IdCondicionMaterna == 1
+        }
     },
 
     methods: {
 
-        
+
 
         $showDoc(id) {
             window.open(`/firma/docs/${id}`, '_blank')

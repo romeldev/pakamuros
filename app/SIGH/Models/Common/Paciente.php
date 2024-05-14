@@ -97,10 +97,9 @@ class Paciente extends ModelSIGH {
         'Imagen',
         'Firma',
         //Gestante
-        'EdadGestacionalSemanas',
-        'EdadGestacionalDias',
         'IdCondicionMaterna',
         'FechaUltimaMenstruacion',
+        'FechaProbableParto',
 
     ];
 
@@ -134,7 +133,9 @@ class Paciente extends ModelSIGH {
 
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
+        'IdCondicionMaterna' => 'integer',
         'FechaUltimaMenstruacion' => 'date',
+        'FechaProbableParto' => 'date',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -658,5 +659,23 @@ class Paciente extends ModelSIGH {
             'TipoEdad' => Edad::HOURS,
             'NombreEdad' => "Horas"
         ];
+    }
+
+    public function getEdadGestacionalSemanasAttribute()
+    {
+        if(!$this->FechaUltimaMenstruacion) return null;
+        $fecha = $this->FechaUltimaMenstruacion;
+        $hoy = now();
+        $semanas = $fecha->diffInWeeks($hoy);
+        return $semanas;
+    }
+
+    public function getEdadGestacionalDiasAttribute()
+    {
+        if(!$this->FechaUltimaMenstruacion) return null;
+        $fecha = $this->FechaUltimaMenstruacion;
+        $hoy = now();
+        $diff = $fecha->diff($hoy);
+        return $diff->d;
     }
 }
