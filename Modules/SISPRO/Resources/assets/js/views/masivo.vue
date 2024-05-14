@@ -204,7 +204,7 @@ export default {
                     IdAtenciones: data.item.IdAtenciones,
                     IdResponsableFinal: data.payload.IdResponsableFinal,
                 }
-
+                
                 const res = await axios.get(`/sis/fuas/build/data`, {params})
 
                 const fuaData = res.data.data
