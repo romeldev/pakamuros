@@ -14,7 +14,7 @@ class AddCondicionMaternaToServicios extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean('CondicionMaterna')->default(value:false);
+            $table->boolean('CondicionMaterna')->default(false);
           
 
 

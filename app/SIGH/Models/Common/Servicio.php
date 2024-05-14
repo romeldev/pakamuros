@@ -42,6 +42,7 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia',
         'UsaModuloNinoSano',
         'UsaModuloMaterno',
+        'UsaModuloOdontologico',
         'UsaGalenHos',
         'TipoEdad',
         'UsaFUA',
@@ -71,6 +72,8 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
         'UsaGalenHos' => 'boolean',
+        'UsaModuloMaterno' => 'boolean',
+        'UsaModuloOdontologico' => 'boolean',
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',
