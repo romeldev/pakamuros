@@ -20,4 +20,6 @@ Route::prefix('general')->group(function () {
     Route::apiResource('diagnosticos', 'DiagnosticoController');
     Route::apiResource('tareas-programadas', 'TareaProgramadaController')->only(['index', 'store', 'show', 'update', 'destroy'])->parameter('tareas-programadas', 'tareaProgramada');
     Route::apiResource('transaccion', 'TransactionController')->only(['index', 'destroy']);
+
+    Route::post('/asignar-cuenta', 'PacienteNNController@asignarCuenta');
 });

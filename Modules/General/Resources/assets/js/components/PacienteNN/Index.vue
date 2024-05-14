@@ -187,7 +187,7 @@ export default {
                 const params = {
                     ...this.form.data(),
                 };
-                const { data } = await this.form.post("/buscar/paciente-asignado",{params})
+                const { data } = await this.form.post("/general/asignar-cuenta",{params})
             } catch (error) {
                 this.$toast("error", error.message);
             } finally {

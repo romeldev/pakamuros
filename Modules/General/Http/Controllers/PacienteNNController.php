@@ -7,7 +7,7 @@ use Illuminate\Routing\Controller;
 
 class PacienteNNController extends Controller
 {
-    public function AsignarCuenta(Request $request){
+    public function asignarCuenta(Request $request){
         dd($request->all());
     }
     
