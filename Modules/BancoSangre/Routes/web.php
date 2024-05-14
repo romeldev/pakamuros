@@ -17,8 +17,8 @@ Route::group(["middleware" => "auth", "prefix" => 'bancosangre'], function () {
     Route::get('common', 'CommonController@index');
 
 
-    Route::get('records', 'BancoSangreController@index');
-    Route::get('resources', 'BancoSangreController@resources');
+    // Route::get('records', 'BancoSangreController@index');
+    // Route::get('resources', 'BancoSangreController@resources');
 
     Route::group(['prefix' => 'donacion', 'namespace' => 'Seleccion'],function () {
 

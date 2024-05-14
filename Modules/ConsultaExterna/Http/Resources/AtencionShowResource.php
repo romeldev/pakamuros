@@ -135,6 +135,7 @@ class AtencionShowResource extends JsonResource
             'Consulta' => new ConsultaResource($this),
 
             'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
 
             //ESTANCIA ACTUAL
             'EstanciaActual' => new EstanciaResource($this->EstanciaActual),

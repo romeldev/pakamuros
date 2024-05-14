@@ -31,7 +31,7 @@
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaProbableParto')"
                                 :readonly="readonly">
                                 <template #append>
-                                    <CalcGestacional ref="calcGestacional" />
+                                    <CalcGestacional ref="calcGestacional" @submit="saveCalcGestacional" :disabled="disabled || readonly"/>
                                 </template>
                             </v-text-field>
                         </v-col>
@@ -49,9 +49,6 @@
                                         v-model="form.Gestante.EdadGestacionalSemanas" :disabled="disabled"
                                         hide-details="auto" v-mask="'####'"
                                         :error-messages="form.errors.get('Gestante.EdadGestacionalSemanas')">
-                                        <template #append>
-                                            <CalcGestacional ref="calcGestacional" />
-                                        </template>
                                     </v-text-field>
                                 </v-col>
                                 <v-col cols="12" md="6">
@@ -107,7 +104,10 @@ export default {
                 this.$toast2('error', error)
             }
         },
-        async calcGestacional() {
+        saveCalcGestacional(values) {
+            this.form.Gestante.EdadGestacionalSemanas = values.edadGestacionalSemanas
+            this.form.Gestante.EdadGestacionalDias = values.edadGestacionalDias
+            this.form.Gestante.FechaProbableParto = values.fechaProbableParto
         }
     }
 }

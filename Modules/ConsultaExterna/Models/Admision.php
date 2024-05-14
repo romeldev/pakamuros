@@ -3,6 +3,7 @@
 namespace Modules\ConsultaExterna\Models;
 
 use App\Models\Configuracion\SubclasificacionDiagnostico;
+use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
@@ -47,7 +48,7 @@ class Admision extends Atencion
     }
 
     public function deleteAdmision()
-    {   
+    {
 
         $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
 
@@ -104,7 +105,7 @@ class Admision extends Atencion
             $this->procedimientos()->delete();
             $this->atencionDiagnosticos()->delete();
             Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
-        }      
+        }
 
         // 9. eliminar atencion
         $this->delete();
@@ -124,7 +125,7 @@ class Admision extends Atencion
 
         // 1. guardar cuenta
         $this->saveCuenta($request);
-        
+
         // 2. guardar atencion
         $this->saveAtencion($request);
 
@@ -280,14 +281,18 @@ class Admision extends Atencion
         ];
 
         if($esPacienteNuevo) {
-            $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
-            $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
-            $productos[] = [
-                'IdProducto' => $IdProductoFolder,
-                'Precio' => $PrecioFolder,
-                'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-                'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
-            ];
+            $historia = HistoriaClinica::where('IdPaciente',$this->IdPaciente)->first();
+            if(empty($historia->FechaPago)){ // verifica si tiene fecha de pago (migraciones)
+
+                $IdProductoFolder = Parametro::find(17)->ValorInt; // Producto apertura de historia
+                $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+                $productos[] = [
+                    'IdProducto' => $IdProductoFolder,
+                    'Precio' => $PrecioFolder,
+                    'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                    'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                ];
+            }
         }
 
         $ordenServicio = $this->OrdenServicioAdmisionCe;
@@ -435,7 +440,7 @@ class Admision extends Atencion
     }
 
     public function saveAtencionVinculada($request){
-        
+
         if (!empty($request->IdRecetaV)) {
 
             $medico = Medico::find($request->IdMedicoIngreso);
@@ -452,20 +457,20 @@ class Admision extends Atencion
                                             ->whereHas('producto', function($q){
                                                 $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
                                             });
-                
+
                 // obtengo solo los diagnosticos del detalle
                 $diagnosticos = AtencionDiagnostico::where('IdAtencion',$atencion->IdAtencion)
                                 ->whereIn('IdDiagnostico',$detalle->distinct()->pluck('idDiagnostico')->toArray())
                                 ->get();
 
                 $this->saveDiagnosticos($diagnosticos, $receta);
-                
+
                 $this->saveProcedimientos($detalle->get(), $medico);
 
                 $this->IdAtencionV  = $atencion->IdAtencion;
                 $this->IdRecetaV    = $request->IdRecetaV;
                 $this->save();
-                
+
                 // receta a estado despachado
                 $receta->idEstado = 2;
                 $receta->save();
@@ -473,7 +478,7 @@ class Admision extends Atencion
             }
 
         }
-        
+
     }
 
     public function saveDiagnosticos($diagnosticos,$receta){
@@ -482,12 +487,12 @@ class Admision extends Atencion
         if ($receta->IdPuntoCarga == 2) {
             AtencionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
-                'IdClasificacionDx' => 1, 
-                'IdDiagnostico'     => 15906, //DX Z01.7 
-                'IdSubclasificacionDx'=> 102, 
+                'IdClasificacionDx' => 1,
+                'IdDiagnostico'     => 15906, //DX Z01.7
+                'IdSubclasificacionDx'=> 102,
             ]);
         }
-                  
+
         foreach ($diagnosticos as $diagnostico) {
 
             $IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
@@ -502,9 +507,9 @@ class Admision extends Atencion
 
             AtencionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
-                'IdClasificacionDx' => $diagnostico->IdClasificacionDx, 
+                'IdClasificacionDx' => $diagnostico->IdClasificacionDx,
                 'IdDiagnostico'     => $diagnostico->IdDiagnostico,
-                'IdSubclasificacionDx'=> $IdSubclasificacionDx, 
+                'IdSubclasificacionDx'=> $IdSubclasificacionDx,
             ]);
         }
     }

@@ -7,8 +7,10 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Establecimiento;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
+use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {

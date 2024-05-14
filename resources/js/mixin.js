@@ -1,9 +1,40 @@
-import { template } from "lodash"
-import Vue from "vue"
-
+import { map, template } from "lodash"
+import Vue, { computed } from "vue"
+import { mapState } from "vuex"
 const mixin = {
 
+    computed: {
+
+        ...mapState({
+            atencionCe: state => state.externa.atencion.atencion,
+            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+        }),
+
+        ateCeEditable() {
+            const atencion = this.atencionCe
+
+            // Validar si la fecha de atencion es la fecha actual
+            const esDiaAtencion = this.atencionFechaExacta? this.$moment().format('YYYY-MM-DD') == this.$moment(atencion.FechaHoraIngreso).format('YYYY-MM-DD'): true
+
+            // Validar si el usuario es el medico de la atencion
+            const esMedicoAtencion = this.$user().IdMedico == atencion.IdMedicoIngreso
+
+            // Validar que el fua sea editable (Abierto y Observado)
+            const fuaEditable = atencion.IdFua? [1, 5].includes(atencion.IdEstadoFua): true
+
+            // return {
+            //     esDiaAtencion,
+            //     esMedicoAtencion,
+            //     fuaEditable,
+            // }
+
+            return esDiaAtencion && esMedicoAtencion && fuaEditable
+        },
+    },
+
     methods: {
+
+        
 
         $showDoc(id) {
             window.open(`/firma/docs/${id}`, '_blank')

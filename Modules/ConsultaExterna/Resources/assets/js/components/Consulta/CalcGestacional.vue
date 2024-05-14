@@ -1,55 +1,70 @@
 <template>
-    <v-menu v-model="isOpen" :close-on-content-click="false" :nudge-width="100" offset-y>
+    <v-menu v-model="isOpen" :close-on-content-click="false" :close-on-press-espace="false" :close-on-click="false" :disabled="disabled"
+        :nudge-width="100" :max-width="400" offset-y>
         <template v-slot:activator="{ on, attrs }">
             <v-btn v-bind="attrs" v-on="on" icon small>
                 <v-icon color="primary" title="CALC FECHA PROBABLE PARTO">mdi-calculator</v-icon>
             </v-btn>
         </template>
         <v-card>
+            <v-card-subtitle>
+                <v-icon>mdi-calculator</v-icon>
+                CALCULAR DATOS GESTACIONALES
+            </v-card-subtitle>
             <v-card-text>
                 <v-row dense>
-                    <v-col cols="12" sm="4">
-                        <v-select :items="metodos" v-model="form.metodo" label="F.Probable Parto" hide-details="auto"
-                            dense readonly outlined @change="calcular()">
+                    <v-col cols="12" sm="12">
+                        <v-select :items="metodos" v-model="form.metodo" label="Metodo Cálculo" hide-details="auto"
+                            dense outlined @change="calcular()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="12">
                         <v-text-field v-model="form.fum" label="F. Ultima Regla" type="date" hide-details="auto" dense
                             :max="$moment().format('YYYY-MM-DD')" required outlined @change="calcular()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="4">
-                        <v-text-field v-model="form.edadGestacionalSemanas" label="F.Probable Parto" hide-details="auto"
-                            dense readonly outlined>
+                    <v-col cols="12" sm="12">
+                        <v-text-field v-model="form.fechaProbableParto" background-color="grey lighten-3"
+                            label="F.Probable Parto" hide-details="auto" type="date" dense readonly outlined>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-text-field v-model="form.edadGestacionalSemanas" label="Semanas Gestación" hide-details="auto"
-                            dense readonly outlined>
+                    <v-col cols="12" md="6">
+                        <v-text-field v-model="form.edadGestacionalSemanas" background-color="grey lighten-3"
+                            label="Semanas Gestación" hide-details="auto" dense readonly outlined>
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-text-field v-model="form.edadGestacionalDias" label="Dias Gestación" hide-details="auto" dense
-                            readonly outlined>
+                    <v-col cols="12" md="6">
+                        <v-text-field v-model="form.edadGestacionalDias" background-color="grey lighten-3"
+                            label="Dias Gestación" hide-details="auto" dense readonly outlined>
                         </v-text-field>
                     </v-col>
                 </v-row>
             </v-card-text>
+            <v-card-actions>
+                <v-btn color="error" @click="close()" text>Cerrar</v-btn>
+                <v-spacer></v-spacer>
+                <v-btn color="primary" @click="save()" text :disabled="!enableSave">
+                    <v-icon>mdi-content-save-outline</v-icon>
+                    Guardar
+                </v-btn>
+            </v-card-actions>
         </v-card>
     </v-menu>
 </template>
 
 <script>
 export default {
+    props: {
+        disabled: { type: Boolean, default: false },
+    },
     data: () => ({
         isOpen: false,
         form: new Form({
             fum: null,
-            metodo: 'WAHL',
+            metodo: 'PINARD',
             fechaProbableParto: null,
             edadGestacionalSemanas: 0,
             edadGestacionalDias: 0,
-
         }),
         metodos: [
             { text: 'Regla de Naegele', value: 'NAEGELE' },
@@ -58,24 +73,49 @@ export default {
         ],
     }),
     computed: {
-        _diffDias() {
-            return this.form.date ? this.$moment().diff(this.form.date, 'days') : 0
-        },
-        edadGestacionalSemanas() {
-            return Math.floor(this._diffDias / 7)
-        },
-        edadGestacionalDias() {
-            return this._diffDias % 7
-        },
+        enableSave() {
+            return this.form.fum && this.form.metodo;
+        }
     },
     methods: {
         clear() {
             this.form.reset();
             this.form.clear();
         },
+        close() {
+            this.clear();
+            this.isOpen = false;
+        },
+        save() {
+            this.$emit('submit', this.form.data());
+            this.close();
+        },
+        calcular() {
+            let fum = this.form.fum;
+            let metodo = this.form.metodo;
+            if (fum && metodo) {
+                let diff = this.$moment().diff(fum, 'days');
+                this.form.edadGestacionalSemanas = Math.floor(diff / 7);
+                this.form.edadGestacionalDias = diff % 7;
+                let fpp = null;
+                if (metodo == 'NAEGELE') {
+                    fpp = this.$moment(fum).add(9, 'months').add(7, 'days').format('YYYY-MM-DD');
+                } else if (metodo == 'PINARD') {
+                    fpp = this.$moment(fum).add(9, 'months').add(10, 'days').format('YYYY-MM-DD');
+                } else if (metodo == 'WAHL') {
+                    fpp = this.$moment(fum).add(9, 'months').add(10, 'days').format('YYYY-MM-DD');
+                }
+                this.form.fechaProbableParto = fpp;
+            }
+        }
     }
 
 }
 </script>
-
-<style></style>
+<style lang="css" scoped>
+.btn-close {
+    z-index: 10000;
+    top: 0px !important;
+    right: 0px !important;
+}
+</style>

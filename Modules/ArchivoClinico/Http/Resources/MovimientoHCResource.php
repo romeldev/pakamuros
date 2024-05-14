@@ -36,12 +36,24 @@ class MovimientoHCResource extends JsonResource
             'motivo'    => $this->motivo,
             'cita'      => $this->cita,
             "fecha_cita"        => $this->cita ? dateFormat($this->cita->Fecha->format('d-m-Y').' '.$this->cita->HoraInicio, 'd-m-Y H:i') : '',
-            "fecha_solicitud"        => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
+            "fecha_solicitud"   => $this->cita ? dateFormat($this->cita->FechaSolicitud->format('d-m-Y').' '.$this->cita->HoraSolicitud, 'd-m-Y H:i') : '',
             'atencion' => $this->atencion,
-            'empleadoTransporte' => $this->empleadoTransporte,
-            'empleadoRecepcion' => $this->empleadoRecepcion,
+            'empleadoTransporte' => [
+                                        [
+                                        'value' => $this->empleadoTransporte->IdEmpleado,
+                                        'text' => $this->empleadoTransporte->ApellidoPaterno . ' ' . $this->empleadoTransporte->ApellidoMaterno .' '.$this->empleadoTransporte->Nombres,
+                                        ]
+                                    ],
+            'empleadoRecepcion' => [
+                                        [
+                                        'value' => $this->empleadoRecepcion->IdEmpleado,
+                                        'text' => $this->empleadoRecepcion->ApellidoPaterno . ' ' . $this->empleadoRecepcion->ApellidoMaterno .' '.$this->empleadoRecepcion->Nombres,
+                                        ]
+                                    ],
             'empleadoArchivo' =>$this->empleadoArchivo,
             'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+
+            
 
         ];
     }
