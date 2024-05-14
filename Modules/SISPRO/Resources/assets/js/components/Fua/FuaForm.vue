@@ -152,6 +152,7 @@
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
+                RF: {{ form.IdResponsableFinal }}
 
                 <v-btn color="grey" dark
                     @click="onPrint()"
@@ -352,6 +353,7 @@ export default {
 
                 CodigoAutorizacion: null,
                 FuaVinculado: null,
+                IdResponsableFinal: null,
             }),
 
             meta: {
@@ -429,7 +431,7 @@ export default {
 
             if(action=='create'){
                 // console.error('manejar solo la primera atencion', item.IdAtenciones)
-                await this.buildItem(item.IdAtenciones)
+                await this.buildItem(item.IdAtenciones, payload.IdResponsableFinal)
             }else {
                 await this.getItem(item.IdFua)
             }
@@ -463,11 +465,12 @@ export default {
             }
         },
 
-        async buildItem(IdAtenciones){
+        async buildItem(IdAtenciones, IdResponsableFinal){
             try {
                 this.loading = true
                 const params = {
-                    IdAtenciones
+                    IdAtenciones,
+                    IdResponsableFinal,
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)

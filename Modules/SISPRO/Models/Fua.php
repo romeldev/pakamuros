@@ -26,7 +26,7 @@ class Fua extends ModelSISPRO {
 
     use FuaGenerateExcel, FuaBuilder, FuaSync;
 
-    protected $table = 'fuas';
+    protected $table = 'SIS_PRO.dbo.Fuas';
 
     protected $primaryKey =  'IdFua';
 
@@ -125,6 +125,8 @@ class Fua extends ModelSISPRO {
         'VincDisaFua',
         'VincLoteFua',
         'VincNroFua',
+
+        'IdResponsableFinal',
     ];
 
     protected $casts = [
@@ -172,6 +174,7 @@ class Fua extends ModelSISPRO {
         'FechaRegistro' => 'datetime',
         'IdDigitador' => 'integer',
         'Manual' => 'boolean',
+        'IdResponsableFinal' => 'integer',
     ];
 
     public function getTituloAttribute()
@@ -213,6 +216,11 @@ class Fua extends ModelSISPRO {
     public function getCodigoAttribute()
     {
         return $this->Anio . $this->Mes;
+    }
+
+    public function responsableFinal()
+    {
+        return $this->belongsTo(Empleado::class, 'IdResponsableFinal', 'IdEmpleado')->withDefault();
     }
 
     public function DestinoRefEstab()
@@ -670,6 +678,10 @@ class Fua extends ModelSISPRO {
         //     $this->VincLoteAuto = (int) $parts[1];
         //     $this->VincNroAuto = (int) $parts[2];
         // }
+
+
+        $this->IdResponsableFinal = $request->IdResponsableFinal;
+
 
         $this->save();
 

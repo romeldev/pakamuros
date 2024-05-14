@@ -1,0 +1,232 @@
+<template>
+    <v-card class="mt-3 mx-3" outlined>
+
+        <v-card-title>
+            <v-icon left>mdi-layers-triple</v-icon>
+            <span>{{ title }}</span>
+        </v-card-title>
+
+        <v-row class="ma-0">
+            <!-- Desde -->
+            <v-col cols="12" sm="3">
+                <v-text-field dense outlined
+                    type="date"
+                    label="Desde"
+                    v-model="filtro.Desde"
+                    hide-details="auto"
+                    :error="filtro.errors.has('Desde')"
+                    :error-messages="filtro.errors.get('Desde')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+            <!-- Hasta -->
+            <v-col cols="12" sm="3">
+                <v-text-field dense outlined
+                    type="date"
+                    label="Hasta"
+                    v-model="filtro.Hasta"
+                    hide-details="auto"
+                    :error="filtro.errors.has('Hasta')"
+                    :error-messages="filtro.errors.get('Hasta')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+            <!-- IdServicio -->
+            <v-col cols="12" sm="6">
+                <v-autocomplete dense outlined
+                    :items="serviciosCE"
+                    label="Servicio"
+                    v-model="filtro.IdServicio"
+                    hide-details="auto"
+                    :error="filtro.errors.has('IdServicio')"
+                    :error-messages="filtro.errors.get('IdServicio')"
+                    @change="getData()"
+                ></v-autocomplete>
+            </v-col>
+        </v-row>
+
+        <v-card tile flat>
+            <v-toolbar
+                color="#00609A"
+                dark
+                flat
+                dense
+            >
+                <v-tabs v-model="tab">
+                    <v-tabs-slider color="yellow"></v-tabs-slider>
+
+                    <v-tab>
+                        <v-icon left>mdi-inbox-full</v-icon>
+                        BUZÓN
+                    </v-tab>
+                    <v-tab>
+                        <v-icon left>mdi-text-box-check</v-icon>
+                        GENERADOS
+                    </v-tab>
+                </v-tabs>
+            </v-toolbar>
+        </v-card>
+
+                
+        <v-card-text class="pa-0">
+            <v-tabs-items v-model="tab">
+                <v-tab-item eager>
+                    <Pendientes
+                        ref="Pendientes"
+                        :loading="loading"
+                        :items="pendientes"
+                        @click:crud="openFuaForm"
+                    />
+                </v-tab-item>
+                <v-tab-item eager>
+                    <Generados
+                        ref="Generados"
+                        :loading="loading"
+                        :items="generados"
+                        @confirm:delete="handleConfirmDelete"
+                    />
+                </v-tab-item>
+            </v-tabs-items>
+        </v-card-text>
+
+        <FuaForm ref="FuaForm" @submited="handleFuaForm"/>
+        
+    </v-card>
+</template>
+
+<script>
+import { mapState } from 'vuex'
+import Pendientes from '../components/Masivo/Pendientes.vue'
+import Generados from '../components/Masivo/Generados.vue'
+import FuaForm from './../components/Fua/FuaForm.vue'
+
+export default {
+    components: {
+        Pendientes,
+        Generados,
+        FuaForm,
+    },
+
+    data () {
+        return {
+            title: 'FUA MASIVO',
+            tab: 0,
+            text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
+            filtro: new Form({
+                // Desde: this.$moment().format('YYYY-MM-DD'),
+                // Hasta: this.$moment().format('YYYY-MM-DD'),
+                Desde: '2024-01-01',
+                Hasta: '2024-04-30',
+                IdServicio: 160,
+            }),
+
+            pendientes: [],
+            generados: [],
+            loading: false,
+        }
+    },
+
+    computed: {
+        ...mapState({
+            servicios: state => state.repo.maestras.servicios.sort((a, b) => a.text.localeCompare(b.text)),
+        }),
+
+        serviciosCE() {
+            return this.servicios.filter(servicio => servicio.IdTipoServicio == 1)
+        },
+    },
+
+    mounted() {
+        this.getData()
+    },
+
+    methods: {
+        async handleConfirmDelete(item) {
+            item.IdFua = null
+            item.Responsable = null
+            this.pendientes.unshift(item)
+            const index = this.generados.findIndex(x => x.IdAtencion == item.IdAtencion)
+            this.generados.splice(index, 1)
+        },
+
+        openFuaForm(data) {
+            if(data.payload.AutoGenerate) {
+                this.autoGenerate(data)
+            }else {
+                this.$refs.FuaForm.open(data)
+            }
+        },
+
+        async handleFuaForm(data) {
+            const fua = data.item
+            const atencion = this.pendientes.find(x => x.IdAtencion == fua.IdAtencion)
+            atencion.IdFua = fua.IdFua
+            atencion.Responsable = fua.Responsable
+
+            this.generados.unshift(atencion)
+            const index = this.pendientes.findIndex(x => x.IdAtencion == atencion.IdAtencion)
+            this.pendientes.splice(index, 1)
+        },
+
+        async getItem(IdFua) {
+            try {
+                const params = { IdFua }
+                const {data} = await this.filtro.get('/sis/masivo/buzon/item', {params})
+                return data.data
+            } catch (error) {
+                return null
+            }
+        },
+
+        async getData() {
+
+            try {
+                this.loading = true
+                const params = {
+                    ...this.filtro.data(),
+                }
+                const {data} = await this.filtro.get('/sis/masivo/buzon', {params})
+                this.pendientes = data.Pendientes
+                this.generados = data.Generados
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al cargar el buzon de FUA pendientes')
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async autoGenerate(data) {
+            try {
+                this.generating = true
+
+                const params = {
+                    IdAtenciones: data.item.IdAtenciones,
+                    IdResponsableFinal: data.payload.IdResponsableFinal,
+                }
+
+                const res = await axios.get(`/sis/fuas/build/data`, {params})
+
+                const fuaData = res.data.data
+
+                const res2 = await axios.post('/sis/fuas', fuaData)
+                const fua = res2.data.data
+                console.log('fua', fua)
+
+                this.handleFuaForm({action:'create', item: fua})
+
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al generar el FUA')
+            } finally {
+                this.generating = false
+            }
+        }
+    }
+
+}
+</script>
+
+<style>
+
+</style>
