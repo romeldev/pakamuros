@@ -341,7 +341,6 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-
     public function movimientoHistoriaClinia()
     {
         return $this->hasOne(MovimientoHistoriaClinica::class, 'IdAtencion', 'IdAtencion')->withDefault();

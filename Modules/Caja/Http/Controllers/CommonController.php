@@ -302,7 +302,7 @@ class CommonController extends Controller
                 if ($type_str == 'dni') {
                     $srv_res = WsReniecMQ::basicToPerson($number);
                 } else {
-                    $srv_res = (object)ServicePersonData::service($type_str, $number);
+                    $srv_res = (object)ServicePersonData::ruc( $number);
                 }
                 if ($srv_res->success) {
                     $data = (object)$srv_res->data;

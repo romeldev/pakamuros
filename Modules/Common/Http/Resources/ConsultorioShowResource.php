@@ -45,14 +45,13 @@ class ConsultorioShowResource extends JsonResource
             'EsTopico' => $this->EsTopico,
             'TipoEmergencia' => $this->TipoEmergencia,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,
-            'CondicionMaterna' => $this->CondicionMaterna,
+            'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
             'UsaModuloOdontologico' =>$this->UsaModuloOdontologico,
 
             'Servicio' => $this->Servicio->Nombre,
             'TipoServicio' => $this->TipoServicio->Descripcion,
-            // 'CondicionMaterna' => $this->servicios->CondicionMaterna,
             'Codigo' => $this->servicios->Codigo,
-            
+
 
 
 

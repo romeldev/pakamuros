@@ -24,32 +24,37 @@ class ConsultorioRequest extends FormRequest
         $id = ($model = $this->route('consultorio'))? $model->IdConsultorio: 'NULL';
 
         $rules = [
-            'IdServicio' => 'required', 
-            'Nombre' => "required|unique:sigh.VConsultorios,Nombre,$id,IdConsultorio", 
-            'Codigo' => "required|max:6|unique:sigh.VConsultorios,Codigo,$id,IdConsultorio", 
+            'IdServicio' => 'required',
+            'Nombre' => "required|unique:sigh.VConsultorios,Nombre,$id,IdConsultorio",
+            'Codigo' => "required|max:6|unique:sigh.VConsultorios,Codigo,$id,IdConsultorio",
 
             'GeneraFua' => 'nullable|boolean',
             'Activo' => 'nullable|boolean',
             // 'IdProducto' => 'required',
             'EsPuntoCarga' => 'nullable|boolean',
-            
+
             'IdTipoSexo' => 'nullable|integer',
             'IdTipoEdad' => 'nullable|integer',
-            
+
             'GeneraFuaEnCita' => 'nullable|boolean',
             'CostoCeroCe' => 'nullable|boolean',
             'RequiereTriaje' => 'nullable|boolean',
             'UsaModuloNinoSano' => 'nullable|boolean',
             'UsaModuloMaterno' => 'nullable|boolean',
-            
+
             'EsTriajeEmer' => 'nullable|boolean',
             'EsTopicoEmer' => 'nullable|boolean',
             'EsObservacionEmer' => 'nullable|boolean',
-            
+
             'CodigoRenaes' => 'required|max:6',
             'TiempoPromedioAtencion' => 'required|integer|gte:5',
+<<<<<<< HEAD
             'CondicionMaterna' => 'CondicionMaterna|boolean',
             'UsaModuloOdontologico' => 'UsaModuloOdontologico|integer',
+=======
+            'RegistraCondicionMaterna' => 'nullable|boolean',
+            'UsaModuloOdontologico' => 'nullable|boolean',
+>>>>>>> efc99241408843ded46b7011babda6f0c7f93acf
         ];
 
         if($this->IdTipoEdad) {
