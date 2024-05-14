@@ -112,6 +112,12 @@ export default {
             clave:"Sistema",
         },
         {
+            icon: "mdi-account-arrow-right",
+            title: "Actualizar Paciente NN",
+            to: { name: "general.pacienteNN" },
+            clave:"Especialidades",
+        },
+        {
             icon: "mdi-folder-lock",
             title: "Cupos Ocupados",
             to: { name: "externa.cupos.ocupados" },

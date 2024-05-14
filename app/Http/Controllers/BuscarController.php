@@ -10,6 +10,7 @@ use App\Http\Resources\BuscarEstablecimientoResource;
 use App\Http\Resources\BuscarPacienteResource;
 use App\Http\Resources\BuscarUbigeoResource;
 use App\Http\Resources\ConsultaFiliacionSisResource;
+use App\Http\Resources\PacienteNNResource;
 use App\Services\ConsultaSis;
 use App\Services\ConsultaSis2;
 use App\Services\Identidad;
@@ -1101,5 +1102,20 @@ class BuscarController extends Controller
         }
         return $data;
   
+    }
+
+    public function buscarPacienteNN(Request $request){
+
+        $data = Atencion::where('IdCuentaAtencion',$request->IdCuentaAtencion)->first() ?? [];
+        return new PacienteNNResource($data);
+
+    }
+
+    public function buscarPacientePorHc(Request $request){
+
+        $data = Paciente::where('NroHistoriaClinica',$request->NroHistoriaClinica)->first();
+        return response()->json($data);
+        //return new PacienteNNResource($data);
+
     }
 }
