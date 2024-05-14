@@ -105765,7 +105765,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       if (formato === 'pdf') {
         this.$refs.PrintTicket.open(url);
       } else {
-        // window.open(url, '_blank');
+        window.open(url, '_blank');
       }
     },
     hiddeDelete: function hiddeDelete(item) {
@@ -226575,6 +226575,23 @@ var render = function render() {
         }, [_c("VueIcon", {
           attrs: {
             icon: "mdi-file-pdf-box",
+            left: ""
+          }
+        }), _vm._v("\n                        EXPORTAR\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            color: "success",
+            small: "",
+            outlined: "",
+            loading: _vm.form.busy
+          },
+          on: {
+            click: function click($event) {
+              return _vm.print("excel");
+            }
+          }
+        }, [_c("VueIcon", {
+          attrs: {
+            icon: "mdi-file-excel-outline",
             left: ""
           }
         }), _vm._v("\n                        EXPORTAR\n                    ")], 1)], 1)];
