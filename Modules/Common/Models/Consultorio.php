@@ -43,7 +43,7 @@ class Consultorio  extends ModelSIGH
         'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
-        'SincronizaLab'
+        'SincronizaLab',
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
     ];
