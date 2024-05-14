@@ -203,7 +203,8 @@ export default {
     methods: {
 
         handleProductoForm({ action, item }){
-            console.log('llego');
+
+            console.log('llego',item);
             if (action == 'select') {
                   console.log('seleciona producto');
                 }

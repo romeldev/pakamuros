@@ -47,6 +47,8 @@ class AtencionShowResource extends JsonResource
             'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
+            'IdRecetaV'=> $this->IdRecetaV,
+            'IdAtencionV'=>$this->IdAtencionV,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -94,6 +96,7 @@ class AtencionShowResource extends JsonResource
             'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'SincronizaLab'=>$this->ServicioIngreso->SincronizaLab,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,

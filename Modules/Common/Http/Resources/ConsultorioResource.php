@@ -49,9 +49,8 @@ class ConsultorioResource extends JsonResource
             'UsaModuloOdontologico' => $this->UsaModuloOdontologico,
 
             'Servicio' => $this->Servicio->Nombre,
-            'Codigo' => $this->servicios->Codigo,
-
-
+            'SincronizaLab'=>$this->SincronizaLab,
+         
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
                     'Codigo' => $row->IdServicio,

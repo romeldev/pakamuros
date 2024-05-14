@@ -322,6 +322,16 @@
                                                     :error-messages="form.errors.get('UsaModuloOdontologico')"
                                                 ></v-checkbox>
                                             </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Sincroniza resultados laboratorio"
+                                                    v-model="form.SincronizaLab"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('SincronizaLab')"
+                                                    :error-messages="form.errors.get('SincronizaLab')"                                                    
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -414,6 +424,8 @@ export default {
                 Color:null,
                 RegistraCondicionMaterna: null,
                 UsaModuloOdontologico: null,
+
+                SincronizaLab:null,
 
 
                 ServiciosSis: [],

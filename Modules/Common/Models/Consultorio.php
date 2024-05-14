@@ -4,7 +4,6 @@ namespace Modules\Common\Models;
 
 use App\Models\Servicio;
 use App\Models\ModelSIGH;
-use Modules\Common\Models\ServicioC;
 use Modules\Common\Models\ServicioV;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
@@ -44,6 +43,7 @@ class Consultorio  extends ModelSIGH
         'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
+        'SincronizaLab'
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
     ];
@@ -74,6 +74,7 @@ class Consultorio  extends ModelSIGH
         'EsObservacionEmer' => 'boolean',
 
         'TiempoPromedioAtencion' => 'integer',
+        'SincronizaLab'=>'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -135,8 +136,6 @@ class Consultorio  extends ModelSIGH
         $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
-        $this->RegistraCondicionMaterna = $request->RegistraCondicionMaterna;
-        $this->UsaModuloOdontologico =$request->UsaModuloOdontologico;
         $this->save();
 
         $this->saveServicios($request);

@@ -36,7 +36,7 @@ class AtencionController extends Controller
     {
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-
+    
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -151,6 +151,8 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
             'odontoEvaluaciones',
+
+            
         ]);
 
         return new AtencionShowResource($atencion);
@@ -316,5 +318,9 @@ class AtencionController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function saveSincronizaLab(Request $request){
+        dd($request->toArray());
     }
 }

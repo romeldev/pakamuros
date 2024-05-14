@@ -62,6 +62,7 @@ class Servicio extends ModelSIGH {
         'NoUsaMensajeTexto',
         'TipoEmergencia',
         'UsaGalenHos',
+        'SincronizaLab',
     ];
 
     protected $casts = [
