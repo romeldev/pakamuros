@@ -45,6 +45,9 @@ export default {
         odontoEvaluacion: {},
         odontoEvaluacionLoaded: false,
 
+        servicioIngreso:{},
+        servicioIngresoLoaded:false,
+
 
         canNavCe: true,
     },
