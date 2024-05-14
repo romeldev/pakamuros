@@ -11,7 +11,7 @@ use Modules\SISPRO\Models\Maestra\Servicio as ServicioSis;
 /*El Consultorio es un alias vinculado a la tabla servicios */
 class Consultorio  extends ModelSIGH
 {
-    protected $table = 'VConsultorios'; 
+    protected $table = 'VConsultorios';
 
     protected $primaryKey = 'IdConsultorio';
 
@@ -23,27 +23,29 @@ class Consultorio  extends ModelSIGH
         'GeneraFua',
         'Activo',
         'IdProducto',
-        
+
         'IdTipoSexo',
         'IdTipoEdad',
         'EdadMinima',
         'EdadMaxima',
-        
+
         'GeneraFuaEnCita',
         'CostoCeroCE',
         'RequiereTriaje',
-        
+
         'UsaModuloNinoSano',
         'UsaModuloMaterno',
-        
+
         'EsTriajeEmer',
         'EsTopicoEmer',
         'EsObservacionEmer',
-        
+
         'CodigoRenaes',
         'TiempoPromedioAtencion',
         'Color',
         'SincronizaLab'
+        'RegistraCondicionMaterna',
+        'UsaModuloOdontologico',
     ];
 
     protected $casts = [
@@ -52,23 +54,25 @@ class Consultorio  extends ModelSIGH
         'UsaFua' => 'boolean',
         'Activo' => 'boolean',
         'IdProducto' => 'integer',
-        
+
         'IdTipoSexo' => 'integer',
         'IdTipoEdad' => 'integer',
         'EdadMinima' => 'integer',
         'EdadMaxima' => 'integer',
-        
+
         'GeneraFuaEnCita' => 'boolean',
         // 'CostoCeroCE' => 'boolean',
         'RequiereTriaje' => 'boolean',
-        
+
         'UsaModuloNinoSano' => 'boolean',
         'UsaModuloMaterno' => 'boolean',
-        
+        'UsaModuloOdontologico' => 'boolean',
+        'RegistraCondicionMaterna' => 'boolean',
+
         'EsTriajeEmer' => 'boolean',
         'EsTopicoEmer' => 'boolean',
         'EsObservacionEmer' => 'boolean',
-        
+
         'TiempoPromedioAtencion' => 'integer',
         'SincronizaLab'=>'boolean',
     ];
@@ -103,7 +107,7 @@ class Consultorio  extends ModelSIGH
         return $this->belongsToMany(ServicioSis::class, 'SIGH.dbo.ServiciosCodPrestacional', 'idservicio', 'FuaCodigoPrestacion', 'IdConsultorio', 'IdServicio');
         // return $this->belongsToMany(CatalogoBien::class, 'RecetaDetalle',                    'idReceta',    'idItem',        'idReceta',            'IdProducto')
     }
-    
+
     public function saveData($request)
     {
         $this->IdServicio = $request->IdServicio;
@@ -113,27 +117,25 @@ class Consultorio  extends ModelSIGH
         $this->GeneraFua = $request->GeneraFua;
         $this->Activo = $request->Activo;
         $this->IdProducto = $request->IdProducto;
-        
+
         $this->IdTipoSexo = $request->IdTipoSexo;
         $this->IdTipoEdad = $request->IdTipoEdad;
         $this->EdadMinima = $request->IdTipoEdad? $request->EdadMinima: null;
         $this->EdadMaxima = $request->IdTipoEdad? $request->EdadMaxima: null;
-        
+
         $this->GeneraFuaEnCita = $request->GeneraFuaEnCita?? null;
         $this->CostoCeroCE = $request->CostoCeroCe? 'S': null;
         $this->RequiereTriaje = $request->RequiereTriaje?? null;
         $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
         $this->UsaModuloMaterno = $request->UsaModuloMaterno?? null;
-        
+
         $this->EsTriajeEmer = $request->EsTriajeEmer?? false;
         $this->EsTopicoEmer = $request->EsTopicoEmer?? false;
         $this->EsObservacionEmer = $request->EsObservacionEmer?? false;
-        
+
         $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
-        $this->SincronizaLab=$request->SincronizaLab;
-        
         $this->save();
 
         $this->saveServicios($request);
@@ -160,7 +162,7 @@ class Consultorio  extends ModelSIGH
     public function saveServicios($data)
     {
         // $servicios = new Servicio();
-        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['CondicionMaterna' =>  $data->CondicionMaterna]); //Actualizo con estado 1
+        $rpta = Servicio::where('IdServicio', $data->IdServicio)->update(['RegistraCondicionMaterna' =>  $data->RegistraCondicionMaterna]); //Actualizo con estado 1
 
     }
 
@@ -180,7 +182,7 @@ class Consultorio  extends ModelSIGH
             $this->load('PuntoCarga');
         }else {
             $this->PuntoCarga()->delete();
-        }  
+        }
     }
 
     public function deleteData()

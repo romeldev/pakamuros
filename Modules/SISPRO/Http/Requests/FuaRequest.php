@@ -96,6 +96,9 @@ class FuaRequest extends FormRequest
             // 'Smis.*.Resultado' => 'required',
 
             'Observacion' => 'nullable|string|max:250',
+
+            'CodigoAutorizacion' => 'nullable|regex:/^\d+-\d+-\d+$/',
+            'FuaVinculado' => 'nullable|regex:/^\d+-\d+-\d+$/',
         ];
 
         if(isset($this->Smis[0])){

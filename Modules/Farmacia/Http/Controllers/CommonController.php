@@ -640,11 +640,11 @@ class CommonController extends Controller
             $inventario->idEstadoInventario = $estado;
          //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
-            
+
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Inventario Cerrado',       
+                'message'=>'Inventario Cerrado',
             ],
             200);
         } catch (\Exception $e) {

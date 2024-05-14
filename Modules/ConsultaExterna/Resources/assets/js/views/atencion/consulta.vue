@@ -1,14 +1,11 @@
 <template>
     <div>
-        {{ atencion.FechaIngreso }}
-
         <Consulta
             :atencion="atencion"
             :consulta="consulta"
             :diagnosticos="diagnosticos"
-            :readonly="readonly"
+            :readonly="!ateCeEditable"
         />
-
     </div>
 </template>
 
@@ -27,20 +24,11 @@ export default {
         }
     },
 
-    mounted() {
-        // console.log({
-        //     'IdMedicoSession': this.$user().IdMedico,
-        //     'IdMedicoIngreso': this.atencion.IdMedicoIngreso,
-        //     'Permiso AtencionCE': this.$canItem('AtencionCE', 'Modificar'),
-        // })
-    },
-
     computed: {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             consulta: (state) => state.externa.atencion.consulta,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
-            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
         }),
 
         readonly() {

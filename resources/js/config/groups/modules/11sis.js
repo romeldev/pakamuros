@@ -39,5 +39,11 @@ export default {
             to: { name: "sis.sync-catalogo" },
             clave: "SyncCatalogos",
         },
+        {
+            icon: "mdi-inbox",
+            title: "Fua Masivo",
+            to: { name: "sis.masivo" },
+            clave: "Fuas",
+        },
     ],
 };

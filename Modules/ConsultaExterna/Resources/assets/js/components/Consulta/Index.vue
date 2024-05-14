@@ -10,7 +10,7 @@
             <v-col cols="12" class="col-border-top">
                 <ExamenFisico :form="form" :readonly="readonly" />
             </v-col>
-            <v-col cols="12" class="col-border-top" v-if="atencion.Paciente.IdTipoSexo == 2">
+            <v-col cols="12" class="col-border-top" v-if="atencion.Paciente.IdTipoSexo == 2 && atencion.RegistraCondicionMaterna">
                 <ExamenGestante :form="form" :readonly="readonly" />
             </v-col>
         </v-row>

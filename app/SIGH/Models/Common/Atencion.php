@@ -341,7 +341,6 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-
     public function movimientoHistoriaClinia()
     {
         return $this->hasOne(MovimientoHistoriaClinica::class, 'IdAtencion', 'IdAtencion')->withDefault();
@@ -593,6 +592,11 @@ class Atencion extends ModelSIGH
     public function sisFua()
     {
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
     }
 
     // Interconsultas
