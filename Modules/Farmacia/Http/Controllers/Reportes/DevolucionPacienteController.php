@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers\Reportes;
 
 use App\Classes\MPDFClass;
+use App\Exports\CommonExport;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -24,10 +25,16 @@ class DevolucionPacienteController extends Controller
         ini_set('memory_limit', '-1');
         $filtros = $request->all();
         $data = $this->getData($request, true)->get();
-        $mpdf = new MPDFClass(["margin_top" => 22, "format" => "A4"]);
-        $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-        $mpdf->loadView('farmacia::reports.devolucion.paciente', compact('data','filtros'));
-        return $mpdf->stream('Devoluciones paciente ' . Carbon::now() . '.pdf');
+        if ($formato === 'pdf') {
+            $mpdf = new MPDFClass(["margin_top" => 22, "format" => "A4"]);
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadView('farmacia::reports.devolucion.paciente', compact('data','filtros'));
+            return $mpdf->stream('Devoluciones paciente ' . Carbon::now() . '.pdf');
+        } else{
+            $resources['records'] = $data;
+            $resources['filters'] = $filtros;
+            return (new CommonExport())->resources($resources, 'farmacia::reports.devolucion.pacienteExcel')->download('Devolucion por Pacientes' . Carbon::now() . '.xlsx');
+        }
     }
 
     private function getData($request, $loadDetalles = false): \Illuminate\Database\Eloquent\Builder
