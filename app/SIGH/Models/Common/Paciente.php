@@ -96,6 +96,12 @@ class Paciente extends ModelSIGH {
 
         'Imagen',
         'Firma',
+        //Gestante
+        'EdadGestacionalSemanas',
+        'EdadGestacionalDias',
+        'IdCondicionMaterna',
+        'FechaUltimaMenstruacion',
+
     ];
 
     protected $casts = [
@@ -128,6 +134,7 @@ class Paciente extends ModelSIGH {
 
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
+        'FechaUltimaMenstruacion' => 'date',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -265,11 +272,11 @@ class Paciente extends ModelSIGH {
         $model->ApellidoMaterno = $data['apellido_materno'];
 
         $nombres = ConsultaReniec::decodeNombres($data['nombres']);
-        
+
         $model->PrimerNombre = $nombres['primer_nombre'];
         $model->SegundoNombre = $nombres['segundo_nombre'];
         $model->TercerNombre = $nombres['tercer_nombre'];
-        
+
         $model->FechaNacimiento = $data['fecha_naci']? Carbon::createFromFormat('d/m/Y', $data['fecha_naci']): null;
         $model->IdTipoSexo = $data['sexo'];
         $model->DireccionDomicilio = $data['direccion'];
@@ -337,7 +344,7 @@ class Paciente extends ModelSIGH {
             $this->TercerNombre,
         ]));
     }
-    
+
     public function getNombresAttribute()
     {
         return trim(implode(" ", [
@@ -396,12 +403,12 @@ class Paciente extends ModelSIGH {
         }
         return null;
     }
-    
+
     public function getEdadDescripcionAttribute(){
         $edad = Edad::find($this->IdTipoEdad);
         return $edad->Codigo.'-'.$edad->Descripcion;
     }
-    
+
 
     public function getIdTipoEdadAttribute()
     {

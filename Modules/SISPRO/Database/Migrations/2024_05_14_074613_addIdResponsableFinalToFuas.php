@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddRegistraCondicionMaternaToServicios extends Migration
+class AddIdResponsableFinalToFuas extends Migration
 {
     /**
      * Run the migrations.
@@ -13,11 +13,8 @@ class AddRegistraCondicionMaternaToServicios extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean('RegistraCondicionMaterna')->default(false);
-
-
-
+        Schema::connection('sispro')->table('fuas', function (Blueprint $table) {
+            $table->foreignId('IdResponsableFinal')->nullable();
         });
     }
 
@@ -28,8 +25,8 @@ class AddRegistraCondicionMaternaToServicios extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('RegistraCondicionMaterna');
+        Schema::connection('sispro')->table('fuas', function (Blueprint $table) {
+            $table->dropColumn('IdResponsableFinal');
         });
     }
 }

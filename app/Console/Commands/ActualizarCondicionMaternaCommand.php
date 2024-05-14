@@ -3,8 +3,7 @@
 namespace App\Console\Commands;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\CuentaAtencion;
-use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Common\Paciente;
 use Carbon\Carbon;
 use Illuminate\Console\Command;
 
@@ -42,42 +41,29 @@ class ActualizarCondicionMaternaCommand extends Command
     public function handle()
     {
         try {
-            $cuentas = [];
-            $tiempo = Parametro::where('Tipo', 'CE_ATENCION')
-                ->where('Codigo', 'TIEMPO_CIERRE')
-                ->first()->ValorTexto ?? 30;
-            $lote_size = 1000;
-            ini_set('memory_limit', '-1');
-            $records = CuentaAtencion::join('Atenciones', 'Atenciones.IdCuentaAtencion', '=', 'FacturacionCuentasAtencion.IdCuentaAtencion')
-                ->where('IdEstado', 1)
-                ->where('IdTipoServicio', 1)
-                ->where('idFuenteFinanciamiento', 3)
-                ->whereDate('FechaIngreso', '<=', Carbon::now()->subDays($tiempo)->format('Y-m-d'))
-                ->orderBy('Atenciones.IdCuentaAtencion', 'desc')
-                ->get();
+            $temps = [];
+            $records = Paciente::where('IdCondicionMaterna', 1)->get();
 
-            $cuentasIds = $records->pluck('IdCuentaAtencion')->toArray();
-            $cuentasIdsPorLote = array_chunk($cuentasIds, $lote_size);
-
-            foreach ($cuentasIdsPorLote as $cuentasIds) {
-                CuentaAtencion::whereIn('IdCuentaAtencion', $cuentasIds)
-                    ->update(['IdEstado' => 4]);
-                Atencion::whereIn('IdCuentaAtencion', $cuentasIds)
-                    ->update(['idEstadoAtencion' => 2]);
-                array_push($cuentas, ...$cuentasIds);
+            foreach ($records as $value) {
+                $fechaParto = $value->FechaUltimaMenstruacion;
+                $fechaParto->addDays(7);
+                $fechaParto->subMonths(3);
+                $fechaParto->addYears(1);
+                // dd($fechaParto->isFuture(), $fechaParto->format('Y-m-d H:i:s'));
+                if (!$fechaParto->isFuture()) {
+                    $value->IdCondicionMaterna = 0;
+                    $value->EdadGestacionalSemanas = null;
+                    $value->EdadGestacionalDias = null;
+                    $value->FechaUltimaMenstruacion = null;
+                    $value->EsGestante = false;
+                    $value->save();
+                    $temps[] = $value->IdPaciente;
+                }
             }
-
-            // foreach ($records as $record) {
-            //     $record->IdEstado = 4;
-            //     $record->save();
-            //     $record->atencion->idEstadoAtencion = 3;
-            //     $record->atencion->save();
-            //     $cuentas[] = $record->IdCuentaAtencion;
-            // }
-            if (count($cuentas) == 0) {
+            if (count($temps) == 0) {
                 $this->info('No se encontraron cuentas para cerrar');
             }else{
-                $this->info('Cuentas cerradas: ' . implode(', ', $cuentas));
+                $this->info('Se actualizaron las siguientes pacientes: '.implode(', ', $temps));
             }
         } catch (\Throwable $th) {
             $this->error($th->getMessage());
