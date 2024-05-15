@@ -134,4 +134,9 @@ Route::prefix('common')->group(function() {
     Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
         ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
 
+
+    Route::apiResource('/auditorias','AuditoriaController')
+        ->parameters(['auditorias' => 'auditoria'])
+        ->only(['index','show']);
+
 });
