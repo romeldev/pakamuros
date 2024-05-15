@@ -56,7 +56,6 @@ class AtencionShowResource extends JsonResource
         // ->get();
         // dd($ordenes->toArray());
         $recetasLab = $this->RecetasServ->where('IdPuntoCarga', 2);
-        // $recetasLab->load('OrdenLab.Examenes.Pruebas');
         $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
             $query->whereHas('Plantilla', function ($query) use ($codigos) {
                 $query->whereIn('codigo', $codigos->toArray());
