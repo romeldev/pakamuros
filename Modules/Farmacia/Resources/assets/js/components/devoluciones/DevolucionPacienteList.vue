@@ -10,6 +10,10 @@
                             <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                             EXPORTAR
                         </v-btn>
+                        <v-btn color="success" small outlined @click="print('excel')" :loading="form.busy">
+                            <VueIcon icon="mdi-file-excel-outline" left></VueIcon>
+                            EXPORTAR
+                        </v-btn>
                     </v-col>
                 </template>
                 <template #body.append>
@@ -160,7 +164,7 @@ export default {
             if (formato === 'pdf') {
                 this.$refs.PrintTicket.open(url);
             } else {
-                // window.open(url, '_blank');
+                window.open(url, '_blank');
             }
         },
         hiddeDelete(item) {
