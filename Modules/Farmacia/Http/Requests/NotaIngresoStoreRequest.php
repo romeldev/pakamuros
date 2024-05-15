@@ -92,7 +92,7 @@ class NotaIngresoStoreRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
-            $this->validateDocumentoNumero($validator);
+            // $this->validateDocumentoNumero($validator);
             $this->validateWithConcept($validator);
         });
     }
