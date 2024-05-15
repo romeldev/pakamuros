@@ -85,7 +85,7 @@
                             <!-- Filtro Desde -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    type="date"
+                                    type="datetime-local"
                                     label="Desde"
                                     v-model="filtro.FechaInicio"
                                     hide-details="auto"
@@ -97,7 +97,7 @@
                             <!-- Filtro Hasta -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    type="date"
+                                    type="datetime-local"
                                     label="Hasta"
                                     v-model="filtro.FechaFin"
                                     hide-details="auto"
@@ -230,8 +230,8 @@ export default {
             }),
 
             filtro: new Form({
-                FechaInicio: this.$moment().format('YYYY-MM-DD'),
-                FechaFin: this.$moment().format('YYYY-MM-DD'),
+                FechaInicio: this.$moment().startOf('day').format('YYYY-MM-DD\THH:mm'),
+                FechaFin: this.$moment().format('YYYY-MM-DD\THH:mm'),
             }),
 
             meta: {
