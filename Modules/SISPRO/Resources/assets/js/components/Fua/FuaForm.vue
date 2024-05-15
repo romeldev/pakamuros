@@ -43,6 +43,7 @@
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
                                     :loading="loadingCodigosPrestacionales"
+                                    :readonly="readonly"
                                 ></v-select>
                             </v-col>
 
@@ -54,6 +55,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
+                                    :readonly="readonly"
                                 >
                                     <template #prepend v-if="form.IdFua && form.IdEstado==5">
                                         <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
@@ -89,6 +91,7 @@
                                 <FuaCabecera ref="FuaCabecera"
                                     :form="form"
                                     :meta="meta"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <!-- <v-tab-item>
@@ -128,6 +131,7 @@
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Procedimientos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -135,11 +139,13 @@
                                     :items="form.Smis"
                                     :form="form"
                                     form-key="Smis"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaObservacion
                                     :form="form"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -152,7 +158,6 @@
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
-                RF: {{ form.IdResponsableFinal }}
 
                 <v-btn color="grey" dark
                     @click="onPrint()"
@@ -169,6 +174,8 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
+                RF: {{ form.IdResponsableFinal }}
+
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -188,6 +195,13 @@
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
+    
+                <v-chip label dark
+                    color="#00609A"
+                    v-if="action === 'preview'"
+                >
+                    Solo vista previa
+                </v-chip>
             </v-card-actions>
         </v-card>
 
@@ -212,11 +226,6 @@ import FuaObservaciones from './FuaObservaciones.vue'
 import FuaObservacion from './FuaObservacion.vue'
 
 export default {
-    props: {
-        readMode: { type: Boolean, default: false },
-        Diagnosticos: { type: Array, default: () => [] },
-    },
-
     components: {
         FuaCabecera,
         FuaDiagnosticos,
@@ -402,6 +411,10 @@ export default {
             }else {
                 return this.meta.mServicios
             }
+        },
+
+        readonly() {
+            return ['show', 'delete', 'preview'].includes(this.action)
         }
     },
 
@@ -429,7 +442,7 @@ export default {
 
             if(!this.loadedMeta) this.getMeta()
 
-            if(action=='create'){
+            if(action=='create' || action=='preview'){
                 // console.error('manejar solo la primera atencion', item.IdAtenciones)
                 await this.buildItem(item.IdAtenciones, payload.IdResponsableFinal)
             }else {

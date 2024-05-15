@@ -2,6 +2,7 @@
 
 namespace Modules\Common\Models;
 
+use App\Models\Authorization\RolItem;
 use App\Models\ModelSIGH;
 
 class ListBarItem extends ModelSIGH
@@ -75,7 +76,7 @@ class ListBarItem extends ModelSIGH
         return $item;
     }
 
-    public static function remove($key)
+    public static function removeOld($key)
     {
         $keys = explode('.', $key);
         $keyGrupo = $keys[0]?? null;
@@ -98,5 +99,45 @@ class ListBarItem extends ModelSIGH
         }
 
         $item->delete();
+    }
+
+
+    public static function generate($IdGrupo, $Clave, $Texto)
+    {
+        $lastItem = ListBarItem::orderBy('Indice', 'desc')
+            ->where('IdListGrupo', $IdGrupo)
+            ->first();
+    
+        ListBarItem::updateOrCreate(
+            [
+                'IdListGrupo' => $IdGrupo,
+                'Clave' => $Clave,
+            ],
+            [
+            'IdListGrupo' => $IdGrupo,
+            'Texto' => $Texto,
+            'Clave' => $Clave,
+            'Indice' => $lastItem? $lastItem->Indice + 1 : 1,
+            'KeyIcon' => '',
+        ]);
+    }
+
+    public static function remove($IdGrupo, $Clave)
+    {
+        // validar si esta enlazado a roles
+        $listBarItem = ListBarItem::where([
+            'IdListGrupo' => $IdGrupo,
+            'Clave' => $Clave,
+        ])->first();
+
+        if($listBarItem) {
+            RolItem::where([
+                'IdListItem' => $listBarItem->IdListItem,
+            ])->delete();
+        }
+        ListBarItem::where([
+            'IdListGrupo' => $IdGrupo,
+            'Clave' => $Clave,
+        ])->delete();
     }
 }

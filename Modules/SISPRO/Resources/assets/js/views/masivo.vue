@@ -2,8 +2,14 @@
     <v-card class="mt-3 mx-3" outlined>
 
         <v-card-title>
-            <v-icon left>mdi-layers-triple</v-icon>
+            <v-icon left>{{ icon }}</v-icon>
             <span>{{ title }}</span>
+
+            <v-spacer></v-spacer>
+            <v-chip color="error" label text-color="white" v-if="!$user().IdMedico">
+                <v-icon left>mdi-alert</v-icon>
+                Solo profesionales de la salud
+            </v-chip>
         </v-card-title>
 
         <v-row class="ma-0">
@@ -77,6 +83,7 @@
                         :items="pendientes"
                         @click:crud="openFuaForm"
                         :generating="generating"
+                        @click:masivo="openGenerarMasivo"
                     />
                 </v-tab-item>
                 <v-tab-item eager>
@@ -110,6 +117,7 @@ export default {
 
     data () {
         return {
+            icon: 'mdi-layers-triple',
             title: 'FUA MASIVO',
             tab: 0,
             text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
@@ -118,7 +126,8 @@ export default {
                 // Hasta: this.$moment().format('YYYY-MM-DD'),
                 Desde: '2024-01-01',
                 Hasta: '2024-04-30',
-                IdServicio: 160,
+                // IdServicio: 160,
+                IdServicio: 169,
             }),
 
             pendientes: [],
@@ -144,6 +153,17 @@ export default {
     },
 
     methods: {
+        async openGenerarMasivo(atenciones) {
+            const IdResponsableFinal = this.$user().IdEmpleado
+            for(const atencion of atenciones)
+            {
+                await this.autoGenerate(atencion.IdAtencion, IdResponsableFinal)
+            }
+
+            this.$refs.Pendientes.masivoCancelar()
+        },
+
+
         async handleConfirmDelete(item) {
             item.IdFua = null
             item.Responsable = null
@@ -154,7 +174,9 @@ export default {
 
         openFuaForm(data) {
             if(data.payload.AutoGenerate) {
-                this.autoGenerate(data)
+                const IdAtencion = data.item.IdAtenciones[0];
+                const IdResponsableFinal = data.payload.IdResponsableFinal
+                this.autoGenerate(IdAtencion, IdResponsableFinal)
             }else {
                 this.$refs.FuaForm.open(data)
             }
@@ -199,14 +221,13 @@ export default {
             }
         },
 
-        async autoGenerate(data) {
-            const IdAtencion = data.item.IdAtenciones[0];
+        async autoGenerate(IdAtencion, IdResponsableFinal) {
             try {
                 this.generating.push(IdAtencion)
 
                 const res = await axios.get(`/sis/fuas/build/data`, {params: {
-                    IdAtenciones: data.item.IdAtenciones,
-                    IdResponsableFinal: data.payload.IdResponsableFinal,
+                    IdAtenciones: [IdAtencion],
+                    IdResponsableFinal: IdResponsableFinal,
                 }})
                 const fuaData = res.data.data
 

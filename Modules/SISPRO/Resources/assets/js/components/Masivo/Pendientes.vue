@@ -6,6 +6,19 @@
             </span>
             <v-spacer></v-spacer>
 
+            <v-btn small color="blue" dark @click="masivoInicio()" v-if="modo=='single'">
+                <v-icon left>mdi-auto-fix</v-icon>
+                Masivo
+            </v-btn>
+            <v-btn small color="red lighten-2" dark @click="masivoCancelar()" v-if="modo=='massive'">
+                <v-icon left>mdi-delete</v-icon>
+                Cancelar
+            </v-btn>
+            <v-btn small color="#00609A" v-if="modo=='massive'" class="ml-2 white--text" :disabled="atenciones.length==0" @click="generarMasivo()">
+                <v-icon left>mdi-play</v-icon>
+                Generar ({{ atenciones.length }})
+            </v-btn>
+
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
@@ -18,6 +31,9 @@
                 disable-pagination
                 hide-default-footer
                 mobile-breakpoint="0"
+                v-model="atenciones"
+                item-key="IdAtencion"
+                :show-select="modo=='massive'"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm') }}
@@ -46,18 +62,30 @@
         
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn icon
+                        @click="clickCrud('preview', item.IdAtencion)"
+                        :disabled="!$user().IdMedico"
+                        title="Formulario FUA"
+                        :loading="generating.includes(item.IdAtencion)"
+                        v-if="modo=='massive'"
+                    >
+                        <v-icon>mdi-table-eye</v-icon>
+                    </v-btn>
+
+                    <v-btn icon
                         @click="clickCrud('create', item.IdAtencion)"
                         :disabled="!$user().IdMedico"
                         title="Formulario FUA"
+                        :loading="generating.includes(item.IdAtencion)"
+                        v-if="modo=='single'"
                     >
-                        <v-icon>mdi-table-headers-eye</v-icon>
+                        <v-icon>mdi-table-edit</v-icon>
                     </v-btn>
 
                     <v-btn icon color="#00609A"
                         @click="clickCrud('create', item.IdAtencion, true)"
-                        :disabled="!$user().IdMedico"
                         title="Generar FUA"
-                        :loading="generating.includes(item.IdAtencion)"
+                        :disabled="!$user().IdMedico || generating.includes(item.IdAtencion)"
+                        v-if="modo=='single'"
                     >
                         <v-icon>mdi-play</v-icon>
                     </v-btn>
@@ -74,9 +102,11 @@
             icon-color="error"
         >
             <template v-slot:default="{data}">
-                <pre class="preformatted text-left mb-0">
-                    {{ data?.errors }}
-                </pre>
+                <v-card outlined color="#f4f4f4">
+                    <v-card-text>
+                        <pre class="mb-0">{{ data?.errors }}</pre>
+                    </v-card-text>
+                </v-card>
             </template>
         </v-modal>
     </v-card>
@@ -106,17 +136,34 @@ export default {
                 { text: '', value: 'actions', align: 'center', width: '120px'},
             ],
 
+            atenciones: [],
+
+
+            modo: 'single',
         }
     },
 
     methods: {
+
+        masivoInicio() {
+            this.modo = 'massive'
+        },
+
+        masivoCancelar() {
+            this.modo = 'single'
+            this.atenciones = []
+        },
+
+        generarMasivo() {
+            this.$emit('click:masivo', this.atenciones)
+        },
 
         openModal(item) {
             this.$refs.modal.open(item)
         },
 
         clickCrud(action, id, AutoGenerate=false) {
-            if(action=='create'){
+            if(action=='create' || action=='preview'){
                 const item = {
                     IdAtenciones: [id],
                 }
