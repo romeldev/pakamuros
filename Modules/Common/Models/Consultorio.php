@@ -128,6 +128,8 @@ class Consultorio  extends ModelSIGH
         $this->RequiereTriaje = $request->RequiereTriaje?? null;
         $this->UsaModuloNinoSano = $request->UsaModuloNinoSano?? null;
         $this->UsaModuloMaterno = $request->UsaModuloMaterno?? null;
+        $this->UsaModuloOdontologico = $request->UsaModuloOdontologico?? null;
+        $this->RegistraCondicionMaterna = $request->RegistraCondicionMaterna;
 
         $this->EsTriajeEmer = $request->EsTriajeEmer?? false;
         $this->EsTopicoEmer = $request->EsTopicoEmer?? false;

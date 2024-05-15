@@ -63,6 +63,8 @@ class Servicio extends ModelSIGH {
         'TipoEmergencia',
         'UsaGalenHos',
         'SincronizaLab',
+        'RegistraCondicionMaterna',
+        'UsaModuloOdontologico',
     ];
 
     protected $casts = [
@@ -75,6 +77,7 @@ class Servicio extends ModelSIGH {
         'UsaGalenHos' => 'boolean',
         'UsaModuloMaterno' => 'boolean',
         'UsaModuloOdontologico' => 'boolean',
+        'RegistraCondicionMaterna' => 'boolean',
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',

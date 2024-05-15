@@ -216,7 +216,7 @@ export default {
     methods: {
 
         hanldeSelectDx(data) {
-            this.$refs.SelectDx.reset()
+            this.$refs.SelectDx?.reset()
 
             const item = this.form.Diagnosticos.find(x => x.IdDiagnostico==data.IdDiagnostico && x.Tipo==1)
 
