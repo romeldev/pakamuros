@@ -5,6 +5,7 @@
                 {{ title }}
             </span>
             <v-spacer></v-spacer>
+
         </v-card-subtitle>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
@@ -32,11 +33,15 @@
                 <template v-slot:[`item.Medico`]="{ item }" >
                     {{ item.Medico | capitalize }}
                 </template>
-
                 <template v-slot:[`item.Estado`]="{ item }" >
                     <v-chip x-small dark
                         :color="item.Estado.Color"
                     >{{item.Estado.Descripcion}}</v-chip>
+                </template>
+                <template v-slot:[`item.IdFua`]="{ item }" >
+                    <v-btn color="error" icon v-if="item.errors" @click="openModal(item)">
+                        <v-icon>mdi-message-alert</v-icon>
+                    </v-btn>
                 </template>
         
                 <template v-slot:[`item.actions`]="{ item }" >
@@ -52,13 +57,28 @@
                         @click="clickCrud('create', item.IdAtencion, true)"
                         :disabled="!$user().IdMedico"
                         title="Generar FUA"
+                        :loading="generating.includes(item.IdAtencion)"
                     >
                         <v-icon>mdi-play</v-icon>
                     </v-btn>
-                    
                 </template>
             </v-data-table>
         </v-card-text>
+
+
+        <v-modal
+            ref="modal"
+            title="Error - Generación de FUA"
+            icon="mdi-alert-octagon"
+            width="500"
+            icon-color="error"
+        >
+            <template v-slot:default="{data}">
+                <pre class="preformatted text-left mb-0">
+                    {{ data?.errors }}
+                </pre>
+            </template>
+        </v-modal>
     </v-card>
 </template>
 
@@ -67,6 +87,7 @@ export default {
     props: {
         loading: { type: Boolean, default: false },
         items: { type: Array, default: () => [] },
+        generating: { type: Array, default: () => [] },
     },
 
     data() {
@@ -84,10 +105,16 @@ export default {
                 { text: 'FUA', value: 'IdFua' },
                 { text: '', value: 'actions', align: 'center', width: '120px'},
             ],
+
         }
     },
 
     methods: {
+
+        openModal(item) {
+            this.$refs.modal.open(item)
+        },
+
         clickCrud(action, id, AutoGenerate=false) {
             if(action=='create'){
                 const item = {
@@ -111,6 +138,13 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
+.preformatted {
+  white-space: pre-wrap; /* Esto mantiene el formato de salto de línea */
+  font-family: 'Roboto Mono', monospace; /* Cambia la fuente a una de monoespaciado */
+  padding: 12px; /* Añade algo de espacio alrededor del texto */
+  background-color: #f4f4f4; /* Añade un fondo gris claro */
+  border-radius: 4px; /* Redondea los bordes */
+  border: 1px solid #ddd; /* Añade un borde gris claro */
+}
 </style>

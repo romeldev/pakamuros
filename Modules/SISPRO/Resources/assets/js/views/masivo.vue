@@ -57,7 +57,7 @@
 
                     <v-tab>
                         <v-icon left>mdi-inbox-full</v-icon>
-                        BUZÓN
+                        PENDIENTES
                     </v-tab>
                     <v-tab>
                         <v-icon left>mdi-text-box-check</v-icon>
@@ -76,6 +76,7 @@
                         :loading="loading"
                         :items="pendientes"
                         @click:crud="openFuaForm"
+                        :generating="generating"
                     />
                 </v-tab-item>
                 <v-tab-item eager>
@@ -123,6 +124,8 @@ export default {
             pendientes: [],
             generados: [],
             loading: false,
+
+            generating: [],
         }
     },
 
@@ -197,29 +200,30 @@ export default {
         },
 
         async autoGenerate(data) {
+            const IdAtencion = data.item.IdAtenciones[0];
             try {
-                this.generating = true
+                this.generating.push(IdAtencion)
 
-                const params = {
+                const res = await axios.get(`/sis/fuas/build/data`, {params: {
                     IdAtenciones: data.item.IdAtenciones,
                     IdResponsableFinal: data.payload.IdResponsableFinal,
-                }
-                
-                const res = await axios.get(`/sis/fuas/build/data`, {params})
-
+                }})
                 const fuaData = res.data.data
 
                 const res2 = await axios.post('/sis/fuas', fuaData)
                 const fua = res2.data.data
-                console.log('fua', fua)
-
                 this.handleFuaForm({action:'create', item: fua})
 
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrio un error al generar el FUA')
+                if(error.response.status == 422) {
+                    const errors = error.response.data.errors
+                    let item = this.pendientes.find(x => x.IdAtencion == IdAtencion)
+                    item.errors = errors
+                }else {
+                    this.$toast('error', 'Ocurrio un error al generar el FUA')
+                }
             } finally {
-                this.generating = false
+                this.generating = this.generating.filter(x => x != IdAtencion)
             }
         }
     }
