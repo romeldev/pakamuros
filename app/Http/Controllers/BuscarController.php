@@ -1103,19 +1103,4 @@ class BuscarController extends Controller
         return $data;
   
     }
-
-    public function buscarPacienteNN(Request $request){
-
-        $data = Atencion::where('IdCuentaAtencion',$request->IdCuentaAtencion)->first() ?? [];
-        return new PacienteNNResource($data);
-
-    }
-
-    public function buscarPacientePorHc(Request $request){
-
-        $data = Paciente::where('NroHistoriaClinica',$request->NroHistoriaClinica)->first();
-        return response()->json($data);
-        //return new PacienteNNResource($data);
-
-    }
 }

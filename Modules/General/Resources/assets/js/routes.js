@@ -60,9 +60,4 @@ export default [
         name: "general.transacciones",
         component: require('./views/TransaccionView').default,
     },
-    {
-        path: "/spa/general/paciente-nn",
-        name: "general.pacienteNN",
-        component: require('./components/PacienteNN/Index.vue').default,
-    },
 ];

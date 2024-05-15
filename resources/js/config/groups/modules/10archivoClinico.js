@@ -45,5 +45,11 @@ export default {
             to: { name: "archivo.informatizado" },
             clave: "KA.RI",
         },
+        {
+            icon: "mdi-account-arrow-right",
+            title: "Actualizar Paciente NN",
+            to: { name: "archivo.pacienteNN" },
+            clave:"Especialidades",
+        },
     ],
 };
