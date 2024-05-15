@@ -15,14 +15,17 @@ class AuditoriaController extends Controller
                 $query->whereDate('FechaHora', $value);
             })
             ->when($request->Tabla, function ($query, $value) {
-                $query->where('Tabla', $value);
-                // $query->where('Tabla', 'like', "%{$value}%");
+                // $query->where('Tabla', $value);
+                $query->where('Tabla', 'like', "%{$value}%");
             })
             ->when($request->IdRegistro, function ($query, $value) {
                 $query->where('IdRegistro', $value);
             })
             ->when($request->Accion, function ($query, $value) {
                 $query->where('Accion', $value);
+            })
+            ->when($request->IdEmpleado, function ($query, $value) {
+                $query->where('IdEmpleado', $value);
             })
             ->paginate($request->itemsPerPage?? 10);
 

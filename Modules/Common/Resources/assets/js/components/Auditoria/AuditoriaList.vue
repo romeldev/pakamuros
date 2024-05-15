@@ -149,7 +149,7 @@ export default {
             ],
 
             items: [],
-            itemsPerPage: 10,
+            itemsPerPage: 25,
             pageCount: 0,
             page: 1,
 
