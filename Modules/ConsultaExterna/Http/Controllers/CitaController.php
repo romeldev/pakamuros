@@ -166,18 +166,20 @@ class CitaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             // verificar si transferencia no se cruza con otras citas
-            if($this->verificarCruceCita($cupo, $cita)) {
+            if($this->verificarCruceCita($cupo, $cita)) 
                 return response()->json(['message' => 'Ya tiene cita que se cruza con este horario']);
-            }
+
+            // que no tenga mas de una cita en el mismo servicio
+            if($this->validarCitaUnicaEnElDia($cupo, $cita))
+                return response()->json(['message' => 'El paciente ya tiene una cita para el servicio en este día']); 
 
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
             Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
+            event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
 
             $citaActualizada = $citaActual->updateCitaTransferencia($cupo);
            
             (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
-
-            event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
             event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
 
             DB::connection('sigh')->commit();
@@ -194,6 +196,7 @@ class CitaController extends Controller
         $fechaCita = Carbon::parse($cupo['Fecha']);
         $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
             ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
             ->get();
 
         $fechaInicio = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraInicio']);
@@ -209,6 +212,21 @@ class CitaController extends Controller
             return true;
         }
             
+        return false;
+    }
+
+    public function validarCitaUnicaEnElDia($cupo, $cita)
+    {
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdServicio', $cupo['IdServicio'])
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
+
+        if($citas->count()>0) {
+            return true;
+        }
         return false;
     }
 
