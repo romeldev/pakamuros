@@ -49,7 +49,7 @@ export default {
             icon: "mdi-account-arrow-right",
             title: "Actualizar Paciente NN",
             to: { name: "archivo.pacienteNN" },
-            clave:"Especialidades",
+            clave:"MovimientoHistoria",
         },
     ],
 };

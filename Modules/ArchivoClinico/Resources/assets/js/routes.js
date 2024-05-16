@@ -69,6 +69,6 @@ export default [
     {
         path: "/spa/archivo/paciente-nn",
         name: "archivo.pacienteNN",
-        component: require('./components/PacienteNN/Index.vue').default,
+        component: require('./components/pacienteNN/Index.vue').default,
     },
 ];
