@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
+use Carbon\Carbon;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Http\Request;
@@ -223,9 +224,16 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
+
+        $desde = Carbon::create($request->FechaInicio)->format('Y-m-d H:i:s');
+        $hasta = Carbon::create($request->FechaFin)->format('Y-m-d H:i:s');
+
+
         $data = Fua::with(['Estado'])
-        ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
-        ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
+        ->whereRaw("FechaAtencion >= {ts'$desde'}")
+        ->whereRaw("FechaAtencion <= {ts'$hasta'}")
+        // ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
+        // ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
         ->where('IdEstado', EstadoFua::CERRADO)
         ->get();
 
