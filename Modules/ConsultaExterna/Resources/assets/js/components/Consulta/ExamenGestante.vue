@@ -15,7 +15,7 @@
                                 :error-messages="form.errors.get('Gestante.IdCondicionMaterna')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
-                        <v-col cols="12" v-if="form.Gestante.IdCondicionMaterna == 1">
+                        <v-col cols="12">
                             <v-text-field dense outlined label="Altura Uterina" :disabled="disabled"
                                 v-model="form.Gestante.AlturaUterina" hide-details="auto"
                                 :error-messages="form.errors.get('Gestante.AlturaUterina')" :readonly="readonly">
@@ -25,14 +25,22 @@
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-row>
-                        <v-col cols="12" v-if="form.Gestante.IdCondicionMaterna == 1">
+                        <v-col cols="6">
+                            <v-text-field dense outlined label="Fecha Ultima Menstruación"
+                                v-model="form.Gestante.FechaUltimaMenstruacion" hide-details="auto" type="date"
+                                :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaUltimaMenstruacion')"
+                                :readonly="readonly">
+                                <template #append>
+                                    <CalcGestacional ref="calcGestacional" @submit="saveCalcGestacional"
+                                        :disabled="disabled || readonly" />
+                                </template>
+                            </v-text-field>
+                        </v-col>
+                        <v-col cols="6">
                             <v-text-field dense outlined label="Fecha Probable Parto"
                                 v-model="form.Gestante.FechaProbableParto" hide-details="auto" type="date"
                                 :disabled="disabled" :error-messages="form.errors.get('Gestante.FechaProbableParto')"
                                 :readonly="readonly">
-                                <template #append>
-                                    <CalcGestacional ref="calcGestacional" @submit="saveCalcGestacional" :disabled="disabled || readonly"/>
-                                </template>
                             </v-text-field>
                         </v-col>
                         <v-col cols="12" v-if="form.Gestante.IdCondicionMaterna == 2">
@@ -42,7 +50,7 @@
                             </v-text-field>
                         </v-col>
 
-                        <v-col cols="12" v-if="form.Gestante.IdCondicionMaterna == 1">
+                        <v-col cols="12">
                             <v-row dense>
                                 <v-col cols="12" md="6">
                                     <v-text-field dense outlined label="Edad Gestancional Semanas" :readonly="readonly"
@@ -108,6 +116,7 @@ export default {
             this.form.Gestante.EdadGestacionalSemanas = values.edadGestacionalSemanas
             this.form.Gestante.EdadGestacionalDias = values.edadGestacionalDias
             this.form.Gestante.FechaProbableParto = values.fechaProbableParto
+            this.form.Gestante.FechaUltimaMenstruacion = values.fum
         }
     }
 }

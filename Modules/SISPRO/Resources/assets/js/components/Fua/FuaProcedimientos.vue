@@ -71,7 +71,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
-                        :readonly="false"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.CantidadPrescrita`]="{ item, index }" >
@@ -95,7 +95,7 @@
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
-                    <v-btn small icon>
+                    <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
                     </v-btn>
                 </template>

@@ -48,6 +48,8 @@ class ConsultorioRequest extends FormRequest
 
             'CodigoRenaes' => 'required|max:6',
             'TiempoPromedioAtencion' => 'required|integer|gte:5',
+            'CondicionMaterna' => 'CondicionMaterna|boolean',
+            'UsaModuloOdontologico' => 'UsaModuloOdontologico|integer',
             'RegistraCondicionMaterna' => 'nullable|boolean',
             'UsaModuloOdontologico' => 'nullable|boolean',
         ];

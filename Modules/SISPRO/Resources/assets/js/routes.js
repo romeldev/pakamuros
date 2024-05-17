@@ -29,15 +29,9 @@ export default [
         name: "sis.sync-catalogo",
         component: require('@moduleSIS/views/sync-catalogo').default,
     },
-
-    {
-        path: "/spa/sis/buzon",
-        name: "sis.buzon",
-        component: require('@moduleSIS/views/buzon').default,
-    },
     {
         path: "/spa/sis/masivo",
         name: "sis.masivo",
-        component: require('@moduleSIS/views/masivo').default,
+        component: require('./views/masivo.vue').default,
     },
 ];

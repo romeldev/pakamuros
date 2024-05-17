@@ -40,10 +40,10 @@ export default {
             clave: "SyncCatalogos",
         },
         {
-            icon: "mdi-inbox",
+            icon: "mdi-layers-triple",
             title: "Fua Masivo",
             to: { name: "sis.masivo" },
-            clave: "Fuas",
+            clave: "SisMasivo",
         },
     ],
 };

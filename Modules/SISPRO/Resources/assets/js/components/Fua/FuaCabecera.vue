@@ -16,6 +16,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IpressRenaes')"
                                 :error-messages="form.errors.get('IpressRenaes')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
 
@@ -32,6 +33,7 @@
                                         @change="() => {
                                             form.CodigoOfertaFlexible = null
                                         }"
+                                        :readonly="readonly"
                                     ></v-select>
                                 </v-col>
                                 <v-col cols="12" md="3" sm="4">
@@ -42,6 +44,7 @@
                                         :error="form.errors.has('CodigoOfertaFlexible')"
                                         :error-messages="form.errors.get('CodigoOfertaFlexible')"
                                         :disabled="form.PersonalAtiende!=4"
+                                        :readonly="readonly"
                                     ></v-text-field>
                                 </v-col>
 
@@ -58,10 +61,10 @@
                                             form.OrigenRef = null;
                                             form.OrigenRefRenaes = null;
                                         }"
-                                        :disabled="form.IdTipoAtencion!=2"
+                                        :disabled="form.IdTipoAtencion!=2 || readonly"
                                     >
                                         <template #append v-if="form.IdTipoAtencion==2">
-                                            <BuscadorIPRESS @click:row="handleBuscadorIPRESS"/>
+                                            <BuscadorIPRESS @click:row="handleBuscadorIPRESS" v-if="!readonly"/>
                                         </template>
                                     </v-text-field>
                                 </v-col>
@@ -73,6 +76,7 @@
                                         :error="form.errors.has('OrigenRefNumero')"
                                         :error-messages="form.errors.get('OrigenRefNumero')"
                                         :disabled="form.IdTipoAtencion!=2"
+                                        :readonly="readonly"
                                     ></v-text-field>
                                 </v-col>
                             </v-row>
@@ -87,7 +91,7 @@
                                         hide-details="auto"
                                         :error="form.errors.has('IdLugarAtencion')"
                                         :error-messages="form.errors.get('IdLugarAtencion')"
-                                        
+                                        :readonly="readonly"
                                     ></v-select>
                                 </v-col>
                                 <v-col cols="12">
@@ -103,6 +107,7 @@
                                             form.OrigenRefRenaes = null
                                             form.OrigenRefNumero = null
                                         }"
+                                        :readonly="readonly"
                                     ></v-select>
                                 </v-col>
                             </v-row>
@@ -128,6 +133,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdTipoDocumento')"
                                 :error-messages="form.errors.get('IdTipoDocumento')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -137,6 +143,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NumeroDocumento')"
                                 :error-messages="form.errors.get('NumeroDocumento')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -146,6 +153,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('NumeroHistoria')"
                                 :error-messages="form.errors.get('NumeroHistoria')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
 
@@ -178,6 +186,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdSexo')"
                                 :error-messages="form.errors.get('IdSexo')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -188,6 +197,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('IdEtnia')"
                                 :error-messages="form.errors.get('IdEtnia')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -203,6 +213,7 @@
                                         form.FechaParto = null
                                     }
                                 }"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
 
@@ -215,6 +226,7 @@
                                 :error="form.errors.has('FechaParto')"
                                 :error-messages="form.errors.get('FechaParto')"
                                 :disabled="![1, 2].includes(form.IdCondicionMaterna)"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -225,6 +237,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaNacimiento')"
                                 :error-messages="form.errors.get('FechaNacimiento')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12" sm="4">
@@ -235,6 +248,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaFallecimiento')"
                                 :error-messages="form.errors.get('FechaFallecimiento')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -272,6 +286,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaAtencion')"
                                 :error-messages="form.errors.get('FechaAtencion')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -282,6 +297,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoUps')"
                                 :error-messages="form.errors.get('CodigoUps')"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <!-- CodigoAutorizacion -->
@@ -293,6 +309,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoAutorizacion')"
                                 :error-messages="form.errors.get('CodigoAutorizacion')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <!-- FuaVinculado -->
@@ -304,6 +321,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FuaVinculado')"
                                 :error-messages="form.errors.get('FuaVinculado')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -331,6 +349,7 @@
                                     form.CpAutorizacion = null;
                                     form.CpMonto = null;
                                 }"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                         <v-col cols="12">
@@ -341,6 +360,7 @@
                                 :error="form.errors.has('CpAutorizacion')"
                                 :error-messages="form.errors.get('CpAutorizacion')"
                                 :disabled="![2,3,6].includes(form.IdModalidadAtencion)"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -351,6 +371,7 @@
                                 :error="form.errors.has('CpMonto')"
                                 :error-messages="form.errors.get('CpMonto')"
                                 :disabled="![2,3,6].includes(form.IdModalidadAtencion)"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                     </v-row>
@@ -373,6 +394,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaIngresoHos')"
                                 :error-messages="form.errors.get('FechaIngresoHos')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -383,6 +405,7 @@
                                 hide-details="auto"
                                 :error="form.errors.has('FechaAltaHos')"
                                 :error-messages="form.errors.get('FechaAltaHos')"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
@@ -394,14 +417,9 @@
                                 :error="form.errors.has('FechaCorteAdmin')"
                                 :error-messages="form.errors.get('FechaCorteAdmin')"
                                 :disabled="form.IdDestinoAsegurado!=9"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
-
-
-                        
-
-
-
                     </v-row>
                 </v-card-text>
             </v-card>
@@ -442,6 +460,7 @@
                                 :error="form.errors.has('DestinoRefNumero')"
                                 :error-messages="form.errors.get('DestinoRefNumero')"
                                 :disabled="![3,4,5,6].includes(form.IdDestinoAsegurado)"
+                                :readonly="readonly"
                             ></v-text-field>
                         </v-col>
 
@@ -461,6 +480,7 @@
                                     }
                                     this.form.FechaCorteAdmin = null
                                 }"
+                                :readonly="readonly"
                             ></v-select>
                         </v-col>
                     </v-row>
@@ -469,7 +489,11 @@
         </v-col>
 
         <v-col cols="12">
-            <FuaResponsable :form="form" :meta="meta" />
+            <FuaResponsable
+                :form="form"
+                :meta="meta"
+                :readonly="readonly"
+            />
         </v-col>
 
         <BuscarEstablecimiento ref="BuscarEstablecimiento" @click:select="handleBuscarEstablecimiento"/>
@@ -484,6 +508,7 @@ export default {
     props: {
         form: { type: Object },
         meta: { type: Object },
+        readonly: { type: Boolean, default: false },
     },
 
     components: {

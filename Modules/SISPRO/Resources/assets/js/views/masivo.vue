@@ -2,8 +2,14 @@
     <v-card class="mt-3 mx-3" outlined>
 
         <v-card-title>
-            <v-icon left>mdi-layers-triple</v-icon>
+            <v-icon left>{{ icon }}</v-icon>
             <span>{{ title }}</span>
+
+            <v-spacer></v-spacer>
+            <v-chip color="error" label text-color="white" v-if="!$user().IdMedico">
+                <v-icon left>mdi-alert</v-icon>
+                Solo profesionales de la salud
+            </v-chip>
         </v-card-title>
 
         <v-row class="ma-0">
@@ -57,7 +63,7 @@
 
                     <v-tab>
                         <v-icon left>mdi-inbox-full</v-icon>
-                        BUZÓN
+                        PENDIENTES
                     </v-tab>
                     <v-tab>
                         <v-icon left>mdi-text-box-check</v-icon>
@@ -76,6 +82,8 @@
                         :loading="loading"
                         :items="pendientes"
                         @click:crud="openFuaForm"
+                        :generating="generating"
+                        @click:masivo="openGenerarMasivo"
                     />
                 </v-tab-item>
                 <v-tab-item eager>
@@ -109,6 +117,7 @@ export default {
 
     data () {
         return {
+            icon: 'mdi-layers-triple',
             title: 'FUA MASIVO',
             tab: 0,
             text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
@@ -117,12 +126,15 @@ export default {
                 // Hasta: this.$moment().format('YYYY-MM-DD'),
                 Desde: '2024-01-01',
                 Hasta: '2024-04-30',
-                IdServicio: 160,
+                // IdServicio: 160,
+                IdServicio: 169,
             }),
 
             pendientes: [],
             generados: [],
             loading: false,
+
+            generating: [],
         }
     },
 
@@ -141,6 +153,17 @@ export default {
     },
 
     methods: {
+        async openGenerarMasivo(atenciones) {
+            const IdResponsableFinal = this.$user().IdEmpleado
+            for(const atencion of atenciones)
+            {
+                await this.autoGenerate(atencion.IdAtencion, IdResponsableFinal)
+            }
+
+            this.$refs.Pendientes.masivoCancelar()
+        },
+
+
         async handleConfirmDelete(item) {
             item.IdFua = null
             item.Responsable = null
@@ -151,7 +174,9 @@ export default {
 
         openFuaForm(data) {
             if(data.payload.AutoGenerate) {
-                this.autoGenerate(data)
+                const IdAtencion = data.item.IdAtenciones[0];
+                const IdResponsableFinal = data.payload.IdResponsableFinal
+                this.autoGenerate(IdAtencion, IdResponsableFinal)
             }else {
                 this.$refs.FuaForm.open(data)
             }
@@ -196,30 +221,30 @@ export default {
             }
         },
 
-        async autoGenerate(data) {
+        async autoGenerate(IdAtencion, IdResponsableFinal) {
             try {
-                this.generating = true
+                this.generating.push(IdAtencion)
 
-                const params = {
-                    IdAtenciones: data.item.IdAtenciones,
-                    IdResponsableFinal: data.payload.IdResponsableFinal,
-                }
-                
-                const res = await axios.get(`/sis/fuas/build/data`, {params})
-
+                const res = await axios.get(`/sis/fuas/build/data`, {params: {
+                    IdAtenciones: [IdAtencion],
+                    IdResponsableFinal: IdResponsableFinal,
+                }})
                 const fuaData = res.data.data
 
                 const res2 = await axios.post('/sis/fuas', fuaData)
                 const fua = res2.data.data
-                console.log('fua', fua)
-
                 this.handleFuaForm({action:'create', item: fua})
 
             } catch (error) {
-                console.error(error.message)
-                this.$toast('error', 'Ocurrio un error al generar el FUA')
+                if(error.response.status == 422) {
+                    const errors = error.response.data.errors
+                    let item = this.pendientes.find(x => x.IdAtencion == IdAtencion)
+                    item.errors = errors
+                }else {
+                    this.$toast('error', 'Ocurrio un error al generar el FUA')
+                }
             } finally {
-                this.generating = false
+                this.generating = this.generating.filter(x => x != IdAtencion)
             }
         }
     }
