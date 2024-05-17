@@ -236,7 +236,7 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->VersionTrama = '0230'; // Version 2.3
         $this->Resumen->CantATE = $fuas->count();
         $this->Resumen->CantSMI = 0;
-        $this->Resumen->CantSMI = $fuaes->pluck('FuaSmis')->flatten()->count();
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
         $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
