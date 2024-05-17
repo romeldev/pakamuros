@@ -99,7 +99,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-
                                     @foreach ($receta->Detalles as $key => $detalle)
                                         <tr class="text-center">
                                             <td>{{ $key+1 }}</td>

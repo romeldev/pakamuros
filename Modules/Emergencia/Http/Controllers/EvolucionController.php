@@ -137,7 +137,6 @@ class EvolucionController extends Controller
         DB::beginTransaction();
         try {
             $data = $evolucion->deleteData();
-            // return response()->json(['data' => $data]);
             DB::commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {

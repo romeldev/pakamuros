@@ -57,7 +57,7 @@ export default [
             },
             {
                 path: "evoluciones/:IdEvolucion",
-                component: require('@moduleEmer/views/evolucion/index').default,
+                component: require('./views/evolucion/index.vue').default,
                 children: [
                     {
                         path: "",

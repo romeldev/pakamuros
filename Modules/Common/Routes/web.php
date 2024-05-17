@@ -27,6 +27,7 @@ Route::prefix('common')->group(function() {
     Route::get('/receta-farms/{recetaFarm}/ticket', 'RecetaFarmController@ticket');
     Route::get('/receta-farms/{recetaFarm}/prescripcion', 'RecetaFarmController@prescripcion');
     Route::get('/receta-farms/{recetaFarm}/indicaciones', 'RecetaFarmController@indicaciones');
+    Route::get('/receta-farms/{recetaFarm}/receta', 'RecetaFarmController@receta');
 
 
     // INTERCONSULTAS
@@ -38,6 +39,7 @@ Route::prefix('common')->group(function() {
     Route::put('/interconsultas/{interconsulta}/respuesta', 'InterconsultaController@saveRespuesta');
     Route::get('/interconsultas/especialidades/programadas', 'InterconsultaController@especialidadesProgramadas');
     Route::get('/interconsultas/{interconsulta}/info', 'InterconsultaController@info');
+    Route::get('/interconsultas/{interconsulta}/formato', 'InterconsultaController@formato');
 
 
     Route::apiResource('solicitudes-procedimientos', 'SolicitudProcedimientoController')

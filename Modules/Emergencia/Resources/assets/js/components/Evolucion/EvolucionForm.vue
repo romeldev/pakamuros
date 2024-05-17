@@ -313,17 +313,21 @@ export default {
         },
 
         async onDelete() {
+            if(!this.validateDelete()) return
             try {
                 this.deleting = true
                 const method = 'DELETE'
                 const url = `/emergencia/evoluciones/${this.form.IdEvolucion}`
                 const { data } = await this.form.submit(method, url)
-                // return;
-                this.$toast('success', 'Evolucion eliminada!', { position: "toast-top-center" })
-                this.$store.commit('emergencia/atencion/DELETE_EVOLUCION', this.form.IdEvolucion)
-
-
-                this.seleccionarUltimaEvolucion()
+                const res = data.data
+                if(res.status) {
+                    // this.$toast('success', res.message)
+                    this.$toast('success', 'Evolucion eliminada!', { position: "toast-top-center" })
+                    this.$store.commit('emergencia/atencion/DELETE_EVOLUCION', this.form.IdEvolucion)
+                    this.seleccionarUltimaEvolucion()
+                }else {
+                    this.$toast('error', res.message)
+                }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
@@ -350,6 +354,49 @@ export default {
                     }
                 })
             }
+        },
+
+        validateDelete(){
+            const errors = []
+            const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.form.IdEvolucion)
+            console.log('evolucion', evolucion)
+            const nroRecetas = evolucion.RecetasFarm.length
+            const nroSolicitudes = evolucion.RecetasServ.length
+            const nroInterconsultas = evolucion.Interconsultas.length
+            const nroProcedimientos = evolucion.Procedimientos.length
+
+            // Validar si tiene recetas
+            if(nroRecetas){
+                errors.push(`${this.fc(nroRecetas)} Recetas`)
+            }
+
+            // Validar si tiene recetas
+            if(nroSolicitudes){
+                errors.push(`${this.fc(nroSolicitudes)} Solicitudes`)
+            }
+
+            // Validar si tiene interconsultas
+            if(nroInterconsultas){
+                errors.push(`${this.fc(nroInterconsultas)} Interconsultas`)
+            }
+
+            // Validar si tiene interconsultas
+            if(nroProcedimientos){
+                errors.push(`${this.fc(nroProcedimientos)} Interconsultas`)
+            }
+
+            if(errors.length){
+                const list = errors.map((error) => `<li>${error}</li>`).join('')
+                const message = `No se puede eliminar la evolución, tiene recursos asociados:\n <ul>${list}</ul>`
+                this.$toast('error', message)
+            }
+
+            return errors.length==0
+        },
+
+        // formatear cantidad a dos digitos
+        fc(value){
+            return String(value).padStart(2, '0')
         },
     }
 }

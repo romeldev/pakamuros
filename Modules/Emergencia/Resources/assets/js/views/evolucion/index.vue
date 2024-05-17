@@ -8,14 +8,14 @@
                     <v-spacer></v-spacer>
                     <v-btn rounded class="ml-3 info" x-small
                         @click="openNuevaEvolucion()"
-                        v-if="evoluciones.length"
+                        v-if="evoluciones.length && !ateEmTieneAlta"
                     >
                         <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
                     
                     <v-btn rounded class="emergencia" x-small
                         @click="openNuevaEvolucion()"
-                        v-else
+                        v-if="evoluciones.length==0 && !ateEmTieneAlta"
                     >
                         <v-icon small left>mdi-folder-open</v-icon> HISTORIA
                     </v-btn>
@@ -68,6 +68,7 @@
         <!-- actions and content -->
         <v-col cols="8">
             <v-row>
+                <!-- Menu Evolucion -->
                 <v-col cols="12">
                     <v-bottom-navigation dense
                         v-model="btnNav"
