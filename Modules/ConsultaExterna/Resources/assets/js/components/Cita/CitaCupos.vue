@@ -157,7 +157,11 @@ export default {
         },
 
         showBtnAdicional() {
+            //let now = this.$moment().format('HH:mm')
             return this.cupos.length > 0 && !this.citasInCupos.some(item => item.IdCita == null)
+            /*return this.cupos.length > 0 && !this.citasInCupos.some(item => {
+                return this.$moment(item.HoraInicio,'HH:mm').format('HH:mm') >= now && item.IdCita == null
+            })*/
         },
 
         citasInCupos() {
@@ -322,14 +326,23 @@ export default {
         },
         async lanzarEvento(item,action){
             try {
-                await axios.post(`/externa/admisiones/evento/message`,{
+                const data = await axios.post(`/externa/admisiones/evento/message`,{
                     formData: { ...item, 'action':action }
                 })
-                return true
+                if(data.data.message){
+                    return true
+                }else{
+                    this.$toast('info', 'Cupo Ocupado!!')
+                    return false
+                }
+                
             } catch (error) {
                 console.error(error)
-                this.$toast('info', 'Cupo Ocupado!!')
-                return false
+                this.$toast("error", error.message);
+                if (error.response && error.response.status == 419) {
+                    window.location.reload(true);
+                }           
+                //return false
             }
         },
 
