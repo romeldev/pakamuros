@@ -13,21 +13,42 @@
             </v-btn>
 
             <v-spacer></v-spacer>
+
+            <v-btn color="#107D42" dark small
+                @click="generarReporte()"
+                :loading="loadingReporte"
+            >
+                <v-icon left>mdi-microsoft-excel</v-icon>
+                Reporte
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text class="pa-0">
 
             <v-row class="pa-3">
-                <!-- Fecha -->
+                <!-- FechaInicio -->
                 <v-col cols="12" sm="6" md="3">
                     <v-text-field dense outlined
                         clearable
                         type="date"
-                        label="Fecha"
-                        v-model="form.Fecha"
+                        label="Desde"
+                        v-model="form.FechaInicio"
                         hide-details="auto"
-                        :error="form.errors.has('Fecha')"
-                        :error-message="form.errors.get('Fecha')"
+                        :error="form.errors.has('FechaInicio')"
+                        :error-message="form.errors.get('FechaInicio')"
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <!-- FechaFin -->
+                <v-col cols="12" sm="6" md="3">
+                    <v-text-field dense outlined
+                        clearable
+                        type="date"
+                        label="Hasta"
+                        v-model="form.FechaFin"
+                        hide-details="auto"
+                        :error="form.errors.has('FechaFin')"
+                        :error-message="form.errors.get('FechaFin')"
                         @keyup.enter="getData()"
                     ></v-text-field>
                 </v-col>
@@ -173,6 +194,7 @@ export default {
                 { text: 'Fecha', value: 'FechaProg' },
                 { text: 'Cuenta', value: 'IdCuenta' },
                 { text: 'Sala', value: 'Sala' },
+                { text: 'Tipo', value: 'TipoCirugia' },
                 { text: 'Orden', value: 'Orden' },
                 { text: 'Paciente', value: 'Paciente' },
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
@@ -191,7 +213,8 @@ export default {
             ],
 
             form: new Form({
-                Fecha: this.$moment().format('YYYY-MM-DD'),
+                FechaInicio: this.$moment().format('YYYY-MM-DD'),
+                FechaFin: this.$moment().format('YYYY-MM-DD'),
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 IdSala: null,
@@ -208,6 +231,8 @@ export default {
                 { text: 'N° Archivo', value: 'NumeroArchivo' },
                 { text: 'Apellidos', value: 'ApellidosNombres' },
             ],
+
+            loadingReporte: false,
         }
     },
     mounted() {
@@ -275,6 +300,19 @@ export default {
             }
         },
 
+        generarReporte() {
+            const params = [
+                `FechaInicio=${this.form.FechaInicio}`,
+                `FechaFin=${this.form.FechaFin}`,
+                `IdSala=${this.form.IdSala}`,
+                `BuscarPor=${this.form.BuscarPor}`,
+                `BuscarTexto=${this.form.BuscarTexto}`,
+            ]
+
+            const url = `${this.apiResource}/generar/reporte?${params.join('&')}`
+            window.open(url, '_blank')
+        
+        }
     }
 }
 </script>

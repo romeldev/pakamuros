@@ -102,6 +102,7 @@ use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
+use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -958,6 +959,14 @@ class CommonController extends Controller
                 'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
             ], 500);
         }
+    }
+
+
+    public function getMetaAuditoriaList($request)
+    {
+        $data['empleados'] = Empleado::displaySelect();
+
+        return response()->json(['data' => $data]);
     }
 
 }

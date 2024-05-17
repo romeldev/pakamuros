@@ -18,6 +18,10 @@ class HisColegio  extends ModelBase
         'CodigoRefcon',
     ];
 
+    protected $casts = [
+        'CodigoRefcon' => 'integer',
+    ];
+
     public function scopeDisplaySelect($builder)
     {
         return $builder->get()->transform(function ($item) {

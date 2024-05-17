@@ -132,11 +132,9 @@ class  ComprobanteStoreRequest extends FormRequest
             $item = $Items->where('IdProducto', $detalle['IdProducto'])->first();
             if (!$item) {
                 $validator->errors()->add('detalles.' . $key . '.Codigo', 'El item no existe en el sistema');
-            }
-            if (!$item->Precios->count()) {
+            } else if (!$item->Precios->count()) {
                 $validator->errors()->add('detalles. ' . $key . '.PrecioUnitario', 'El item no tiene precio registrado en el sistema');
-            }
-            if ($detalle['Precio'] - $item->Precios->first()->PrecioUnitario != 0) {
+            } else if ($detalle['Precio'] - $item->Precios->first()->PrecioUnitario != 0) {
                 $validator->errors()->add('detalles.' . $key . '.PrecioUnitario', 'El precio del item no coincide con el financiamiento de la cuenta');
             }
         }

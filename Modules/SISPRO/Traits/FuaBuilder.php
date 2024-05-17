@@ -117,6 +117,7 @@ trait FuaBuilder
         $this->FechaCorteAdmin = null;
         // Salida
         $this->IdDestinoAsegurado = $this->Atencion->calIdDestinoAsegurado();
+
         if(in_array($this->IdDestinoAsegurado, [3, 4, 5, 6])) {
             $this->DestinoRefRenaes = $this->Atencion->DatosAdicionales->EstablecimientoDestino->Codigo;
             $this->DestinoRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaDestino;

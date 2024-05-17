@@ -5,7 +5,7 @@ namespace Modules\Farmacia\Models;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
-use App\Traits\HasCompositePrimaryKey;
+use Illuminate\Support\Arr;
 use Awobaz\Compoships\Compoships;
 
 use App\Models\Facturacion\Proveedor;
@@ -109,6 +109,12 @@ class NotaIngreso extends ModelSIGH
             $request['IdPaciente'] = $cuenta->IdPaciente;
             $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
             $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
+            //valida si existe comprobante de pago
+            $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
+            $comprobante = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->first();
+            if (!empty($comprobante)) {
+                $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
+            }
         }
         if ($request['IdComprobantePago'] > 0) {
             $DocumentoNumero = strtoupper($request['Serie']) . '-' . cajaDocNumeroFormat($request['Correlativo']);

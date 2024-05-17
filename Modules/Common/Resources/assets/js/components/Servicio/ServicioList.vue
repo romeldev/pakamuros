@@ -109,6 +109,7 @@ export default {
             ],
 
             items: [],
+            departamentos: [],
             page: 1,
             pageCount: 0,
             itemsPerPage: 10,
@@ -123,6 +124,7 @@ export default {
     mounted() {
 
         this.getData();
+        this.getDataDepartamentos();
 
         if (!this.loadedMeta) this.getMeta();
     },
@@ -154,6 +156,23 @@ export default {
                 this.loading = false;
             }
         },
+        async getDataDepartamentos() {
+           
+            try {
+                this.loading = true;
+                const params = {};
+                const { data } = await this.form.get("/common/departamento", {
+                    params,
+                });
+                this.departamentos = data.data;                
+
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally {
+                this.loading = false;
+            }
+        },
+
         async getMeta() {
 
             try {

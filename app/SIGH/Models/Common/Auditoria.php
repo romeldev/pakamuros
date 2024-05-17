@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
+use Modules\Common\Models\Empleado;
 
 class Auditoria extends ModelSIGH {
 
@@ -33,6 +34,29 @@ class Auditoria extends ModelSIGH {
         'FechaHora' => 'datetime',
         'Payload' => 'array',
     ];
+
+    public function empleado()
+    {
+        return $this->belongsTo(Empleado::class, 'IdEmpleado', 'IdEmpleado')->withDefault();
+    }
+
+    public function getAccionTextAttribute()
+    {
+        switch ($this->Accion) {
+            case self::CONSULTAR:
+                return 'CONSULTAR';
+            case self::AGREGAR:
+                return 'AGREGAR';
+            case self::MODIFICAR:
+                return 'MODIFICAR';
+            case self::ELIMINAR:
+                return 'ELIMINAR';
+            case self::TRANSFERENCIA:
+                return 'TRANSFERENCIA';
+            default:
+                return 'DESCONOCIDO';
+        }
+    }
 
     public static function Agregar($IdEmpleado, $Accion, $IdRegistro, $Tabla, $NamePc=null, $Payload=null): ?Auditoria
     {

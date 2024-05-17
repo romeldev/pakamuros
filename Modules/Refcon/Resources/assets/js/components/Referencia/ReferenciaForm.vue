@@ -29,6 +29,15 @@
                             </v-text-field>
                         </div>
 
+                        
+                        <v-btn small icon class="ml-3" v-if="form.IdReferencia" @click="goReport()">
+                            <v-icon color="error">mdi-file-pdf-box</v-icon>
+                        </v-btn>
+
+                        <v-chip small label :color="form.Estado?.Color || ''" dark class="ml-3" v-if="form.IdReferencia">
+                            {{ form.Estado?.Descripcion }}
+                        </v-chip>
+
                         <v-spacer></v-spacer>
                         <v-btn @click="close()" icon>
                             <v-icon>mdi-close</v-icon>
@@ -108,21 +117,28 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
+                <v-btn color="primary"
                     v-if="action=='create'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
-                    Agregar
+                    Guardar
                 </v-btn>
-                <v-btn text color="success"
+                <v-btn color="primary"
+                    v-if="action=='create'"
+                    @click="onSubmit(true)"
+                    :loading="saving"
+                >
+                    Guardar y Enviar
+                </v-btn>
+                <v-btn color="success"
                     v-if="action=='edit'"
                     @click="onSubmit()"
                     :loading="saving"
                 >
                     Modificar
                 </v-btn>
-                <v-btn text color="error"
+                <v-btn color="error"
                     v-if="action=='delete'"
                     @click="onSubmit()"
                     :loading="saving"
@@ -236,6 +252,7 @@ export default {
                 IdServicioDestino: null,
                 IdEspecialidad: null,
                 IdMotivoReferencia: null,
+                DetalleMotivo: null,
                 IdCondicionPaciente: null,
                 Transportes: [],
 
@@ -284,6 +301,7 @@ export default {
                     IdEmpleado: null,
                 },
             
+                Estado: null,
             }),
 
             action: null,
@@ -386,6 +404,11 @@ export default {
         },
 
 
+        goReport() {
+            const url = `/refcon/referencias/${this.form.IdReferencia}/reporte`
+            window.open(url, '_blank')
+        },
+
 
         resetForm() {
             this.form.clear()
@@ -411,6 +434,7 @@ export default {
         async open({action, item=null}) {
             this.dialog = true
             this.action = action
+            this.tab = 'datos'
 
             if(!this.loadedMeta) await this.getMeta()
 
@@ -454,10 +478,12 @@ export default {
             }
         },
 
-        async onSubmit() {
+        async onSubmit(enviar=false) {
             try {
                 this.saving = true
                 this.form.clear()
+
+                this.form.Enviar = enviar
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdReferencia}`
@@ -465,13 +491,13 @@ export default {
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Referencia registrada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
                     this.$toast('success', 'Referencia actualizada!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
                     this.$toast('info', 'Referencia eliminada!')
-                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
+                    this.$emit('submited', { action: this.action, item: this.form.data() })
                 }
                 this.close()
             } catch (error) {

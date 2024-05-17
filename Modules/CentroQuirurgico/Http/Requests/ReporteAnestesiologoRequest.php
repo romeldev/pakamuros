@@ -24,20 +24,18 @@ class ReporteAnestesiologoRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            'IdSolicitudSop' => 'required|integer',
+            'IdProgramacion' => 'required|integer',
             
-            'FechaInicioAnestesia' => 'required|date',
-            'FechaFinAnestesia' => 'required|date',
-            'FechaInicioCirugia' => 'required|date',
-            'FechaFinCirugia' => 'required|date',
+            'InicioAnestesia' => 'required|date',
+            'FinAnestesia' => 'required|date|after:InicioAnestesia',
+            'InicioCirugia' => 'required|date|afterOrEqual:FinAnestesia',
+            'FinCirugia' => 'required|date|after:InicioCirugia',
 
             'UltimoAnestEnSala' => 'required|boolean',
             'IdUltimoAnestesiologo' => 'required|integer',
             'IdTipoAnestesiaAplicada' => 'required|integer',
-            // 'OtraAnestesiaAplicada' => 'required',
-            'Grafica' => 'nullable',
-            'Balance' => 'required',
-            'IdTipoRecuentoGasa' => 'required|integer',
+            'OtraAnestesiaAplicada' => 'nullable',
+            
             'Induccion' => 'required',
             'Mantenimiento' => 'required',
             'RecuperacionPostAnestesica' => 'required',
@@ -45,12 +43,8 @@ class ReporteAnestesiologoRequest extends FormRequest
             'Indicaciones' => 'required',
             'IdDestinoPaciente' => 'required|integer',
 
-            'DiagnosticosPostSop' => 'required|array|min:1',
-            'CirugiasRealizadas' => 'required|array|min:1',
-
-            'Drenajes' => 'required|array|min:1',
-            'Drenajes.*.IdTipoDrenaje' => 'required|integer',
-            'Drenajes.*.Cantidad' => 'required|integer|gt:0',
+            'Grafica' => 'nullable',
+            'Balance' => 'integer',
         ];
 
         if($this->IdTipoRecuentoGasa == 2) {

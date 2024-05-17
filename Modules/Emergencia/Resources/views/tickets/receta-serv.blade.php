@@ -8,6 +8,10 @@
         return str_pad($cant, 2, '0', STR_PAD_LEFT);
     };
 
+ 
+                   
+               
+
 @endphp
 @section('documento','SOLICITUD MÉDICA')
 @section('puntoCarga',strtoupper($receta->PuntoCarga->Descripcion))
@@ -39,19 +43,28 @@
                     <th>CPMS</th>
                     <th>DESCRIPCIÓN</th>
                     <th>CANT</th>
+                    <th>DX</th>
                 </tr>
             </thead>
             <tbody>
-                @foreach ($receta->Detalles as $detalle)
-                    <tr>
-                        <td>{{ $detalle->Item->Codigo }}</td>
-                        <td>
-                            {{ $detalle->Item->Nombre }}<br>
+                @foreach ($receta->Detalles as $detalle) 
+                    @php
+                        $descrip = $detalle->Item->Nombre;
+                        if(strlen($descrip)>100){
+                            // $descrip = substr($descrip, 0, 100).'...';
+                            $descrip = mb_substr($descrip, 0, 100, 'UTF-8');
+                        }
+                    @endphp                                      
+                    <tr>                   
+                        <td style="font-size: 14px">{{ $detalle->Item->Codigo }}</td>
+                        <td style="font-size: 14px">                            
+                            {{ $descrip }}<br>
                             {{ !empty($detalle->observaciones) ?  'OBS: '.$detalle->observaciones : ''}}
                         </td>
-                        <td class="text-right">{{ $formatCant($detalle->CantidadPedida) }}</td>
-                    </tr>
-                @endforeach
+                        <td style="font-size: 14px" class="text-center">{{ $formatCant($detalle->CantidadPedida) }}</td>                       
+                        <td style="font-size: 14px">{{$detalle->Diagnostico->Codigo}}</td>
+                    </tr>            
+                    @endforeach
             </tbody>
         </table>
     </div>

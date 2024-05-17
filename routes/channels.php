@@ -56,3 +56,8 @@ Broadcast::channel('cupo', function ($user) {
 Broadcast::channel('auth', function ($user) {
     return auth()->check();
 });
+
+
+Broadcast::channel('private-channel.{id}', function ($user, $id) {
+    return (int) $user->id === (int) $id;
+});

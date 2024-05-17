@@ -19,6 +19,8 @@ class CreateRefTiposSexoTable extends Migration
             $table->string('Codigo');
             $table->string('Descripcion');
         });
+
+        $this->seed();
     }
 
     /**
@@ -29,5 +31,20 @@ class CreateRefTiposSexoTable extends Migration
     public function down()
     {
         Schema::dropIfExists('RefTiposSexo');
+    }
+
+    public function seed()
+    {
+        DB::unprepared('SET IDENTITY_INSERT RefTiposSexo ON');
+        DB::table('RefTiposSexo')->insert($this->data());
+        DB::unprepared('SET IDENTITY_INSERT RefTiposSexo OFF');
+    }
+
+    public function data()
+    {
+        return [
+            [ 'IdTipoSexo' => 1, 'Codigo' => 'M', 'Descripcion' => 'MASCULINO' ],
+            [ 'IdTipoSexo' => 2, 'Codigo' => 'F', 'Descripcion' => 'FEMENINO' ],
+        ];
     }
 }

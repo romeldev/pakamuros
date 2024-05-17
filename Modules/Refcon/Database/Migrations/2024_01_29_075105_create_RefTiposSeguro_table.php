@@ -18,6 +18,8 @@ class CreateRefTiposSeguroTable extends Migration
             $table->string('Descripcion');
             $table->foreignId('IdFinanciador')->constrained('RefFinanciadores', 'IdFinanciador');
         });
+
+        $this->seed();
     }
 
     /**
@@ -28,5 +30,23 @@ class CreateRefTiposSeguroTable extends Migration
     public function down()
     {
         Schema::dropIfExists('RefTiposSeguro');
+    }
+
+    public function seed()
+    {
+        DB::unprepared('SET IDENTITY_INSERT RefTiposSeguro ON');
+        DB::table('RefTiposSeguro')->insert($this->data());
+        DB::unprepared('SET IDENTITY_INSERT RefTiposSeguro OFF');
+    }
+
+    public function data()
+    {
+        return [
+            [ 'IdTipoSeguro' => 1, 'Descripcion' => 'SIS GRATUITO', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 2, 'Descripcion' => 'SIS INDEPENDIENTE', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 3, 'Descripcion' => 'SIS MICROEMPRESAS', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 4, 'Descripcion' => 'SIS EMPRENDEDOR', 'IdFinanciador' => 2 ],
+            [ 'IdTipoSeguro' => 5, 'Descripcion' => 'SIS PARA TODOS', 'IdFinanciador' => 2 ],
+        ];
     }
 }

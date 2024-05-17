@@ -96,6 +96,16 @@ class AdmisionController extends Controller
         $data = $request->formData;
         try {
             if ($data['action']=='abrir') {
+                $existe = DB::connection('sigh')->table('CuposTemp')
+                                        ->where('IdProgramacion',$data['IdProgramacion'])
+                                        ->where('Fecha',$data['Fecha'])
+                                        ->where('HoraInicio',$data['HoraInicio'])
+                                        ->where('HoraFin',$data['HoraFin'])
+                                        ->first();
+                if ($existe) {
+                    return response(['message' => false]);
+                }
+
                 DB::connection('sigh')->table('CuposTemp')->insert([
                     'IdProgramacion'    => $data['IdProgramacion'],
                     'Fecha'             => $data['Fecha'],
@@ -106,11 +116,13 @@ class AdmisionController extends Controller
                     'FechaRegistro'    => now()->format('Y-m-d'),
                     'HoraRegistro'     => now()->format('H:i'),
                 ]);
+
             }else if($data['action']=='cerrar'){
                 $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
             }
             event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
             DB::connection('sigh')->commit();
+            return response(['message' => true]);
         }catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);

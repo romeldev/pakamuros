@@ -16,10 +16,11 @@ class CatalogoServicioController extends Controller
         $data = CatalogoServicio::query()
             ->with(['Precios', 'PuntosCarga', 'SubGrupo'])
             ->when($request->Codigo, function($q, $value){
-                $q->where("Codigo", "like", "%{$value}%");
+                $q->where("Codigo", "like", "%{$value}%");                  
             })
-            ->when($request->Descripcion, function($q, $value){
-                $q->where("Nombre", "like", "%{$value}%");
+            ->when($request->Nombre, function($q, $value){
+                $q->where("Nombre", "like", "%{$value}%")
+                ->orWhere("Codigo", "like", "%{$value}%");
             })
             ->when($request->IdTipoFinanciamiento, function($q, $value){
                 $q->whereHas('Precios', function($q) use ($value){

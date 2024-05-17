@@ -16,7 +16,7 @@ class DepartamentoHospitalResource extends JsonResource
     {
         return [
             'IdDepartamento'=> $this->IdDepartamento,
-            'Nombre'=> $this->Nombre,           
+            'Nombre'=> $this->Nombre,  
         ];
     }
 }
