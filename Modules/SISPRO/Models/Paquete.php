@@ -56,6 +56,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio',
         'RespuestaConsulta',
+        'Nota',
     ];
 
     protected $casts = [
@@ -159,6 +160,7 @@ class Paquete extends ModelSISPRO {
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
+        $this->Nota = $request->Nota;
         $this->save();
 
         if($request->PaqueteAuto){
@@ -294,9 +296,9 @@ class Paquete extends ModelSISPRO {
                 $tramas['Procedimientos'][] = $fuaProcedimiento->trama;
             }
 
-            // foreach($fua->FuaSmis as $fuaSmi){
-            //     $tramas['Smis'][] = $fuaSmi->trama;
-            // }
+            foreach($fua->FuaSmis as $fuaSmi){
+                $tramas['Smis'][] = $fuaSmi->trama;
+            }
         }
 
 
