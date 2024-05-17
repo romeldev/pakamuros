@@ -379,7 +379,7 @@ class CommonController extends Controller
     {
         $insumos = FactCatalogoBienesInsumos::query();
         if ($request->nombre) {
-            $insumos->where('Nombre', 'like', $request->nombre);
+            $insumos->where('Nombre', 'like',"%$request->nombre%");
         }
         if ($request->codigo) {
             $insumos->where('Codigo', '=', "$request->codigo");
@@ -909,11 +909,11 @@ class CommonController extends Controller
             $inventario->FechaCierre = $fecha_cierre;
             $inventario->FechaModificacion = $fecha_modificacion;
             $inventario->save();
-            
+
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Inventario Cerrado',       
+                'message'=>'Inventario Cerrado',
             ],
             200);
         } catch (\Exception $e) {
@@ -935,11 +935,11 @@ class CommonController extends Controller
             $inventario->idEstadoInventario = $estado;
          //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
-            
+
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Inventario Cerrado',       
+                'message'=>'Inventario Cerrado',
             ],
             200);
         } catch (\Exception $e) {
