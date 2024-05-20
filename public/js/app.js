@@ -172944,27 +172944,39 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "Paciente",
+      key: "FechaIngreso",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(item.FechaIngreso) + " " + _vm._s(item.HoraIngreso) + "\n            ")];
+      }
+    }, {
+      key: "FechaEgreso",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(item.FechaEgreso) + " " + _vm._s(item.HoraEgreso) + "\n            ")];
+      }
+    }, {
+      key: "Paciente",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
       }
     }, {
       key: "MedicoIngreso",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.MedicoIngreso)) + "\n            ")];
       }
     }, {
       key: "Especialidad",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Especialidad)) + "\n            ")];
       }
     }, {
       key: "actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-btn", {
           attrs: {
             fab: "",

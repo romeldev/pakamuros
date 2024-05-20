@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
+    @php
+        $logoHospital = logoHospital('base64'); 
+    @endphp
+<head>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,7 +20,10 @@
             <td width="20" rowspan="4">
             </td>
             <td rowspan="4">
-                <img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;">
+                @if ($logoHospital)
+                    <img src="{{ $logoHospital }}" alt="Logo" style="width: 90px; height:90px;">
+                @endif
+                <!--img src="{{ public_path('img/hosp-svg.jpg') }}" alt="" style="width: 200px; height: 80px;"-->
             </td>
             <td colspan="2" class="pl-2 f-15">
                 {{ strtoupper($data['servicio']) }}

@@ -44,6 +44,14 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch saveQuery :filters="form">
 
+                <template slot="FechaIngreso" slot-scope="{ item }">
+                    {{ item.FechaIngreso}} {{ item.HoraIngreso}}
+                </template>
+
+                <template slot="FechaEgreso" slot-scope="{ item }">
+                    {{ item.FechaEgreso}} {{ item.HoraEgreso}}
+                </template>
+
                 <template slot="Paciente" slot-scope="{ item }">
                     {{ item.Paciente | capitalize}}
                 </template>

@@ -1,60 +1,60 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.ticket.ticketGenerico')
+@php
 
-<body>
-    {{-- @if ($document->IdEstadoComprobante != 4)
-        <watermarktext content="{{ $resource->estadoComprobante_text }}" alpha="0.5" />
-    @endif --}}
-    @include('pdf.common.header_ticket')
-    <table width="100%">
-        <tr>
-            <td class="text-center">
-                <strong class="font-size-15">{{ $tipoComprobante->Descripcion }}<br>
-                    {{ $venta->movimiento->DocumentoNumero }}</strong> <br>
-            </td>
-        </tr>
-    </table>
-    <hr class="line" style="margin: 4px">
-    <div class="font-size-9" style="margin-bottom: 2px">
-        <span>Fecha Movimiento:</span>
-        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
-        <br>
-        <span>Almacén Origen:</span>
-        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
-        <br>
+@endphp
+@section('documento',$tipoComprobante->Descripcion)
+@section('infoDocumento')
+@endsection
+@section('cupo', $venta->movimiento->DocumentoNumero)
+
+@section('cuerpo')
+    <div class="cuerpo" style="margin-bottom: 2px">
+        <div>
+            Fecha Movimiento:
+            {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
+        </div>
+        <div>
+            Almacén Origen:
+            {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+        </div>
         @if ($venta->idPreVenta > 0)
-            <span>Preventa:</span>
-            {{ $venta->idPreVenta }}
-            <br>
+            <div>
+                Preventa:
+                {{ $venta->idPreVenta }}
+            </div>
         @endif
         @if ($venta->paciente)
-            <span>Paciente:</span>
-            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, ucwords(mb_convert_case($venta->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
-            <br>
+            <div>
+                Paciente:
+                {{ implode(' ', [$venta->paciente->NroHistoriaClinica, ucwords(mb_convert_case($venta->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
+            </div>
         @endif
         @if ($venta->diagnostico)
-            <span>Diagnóstico:</span>
-            {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
-            <br>
+            <div>
+                Diagnóstico:
+                {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
+            </div>
         @endif
-        <span>N° Movimiento:</span>
-        {{ $venta->movNumero }}
-        <br>
+        <div>
+            N° Movimiento:
+            {{ $venta->movNumero }}
+        </div>
         @if ($venta->atencion)
-            <span>N° Cuenta:</span>
+        <div>
+            N° Cuenta:
             {{ $venta->atencion->IdCuentaAtencion . ' - ' . $venta->atencion->InfoText }}
-            <br>
+        </div>
         @endif
 
     </div>
-    <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
+    <table width="100%" class="no-collapse">
         <thead>
             <tr>
                 <th class="text-left border-bottom border-top">PRODUCTO</th>
                 <th class="text-center border-bottom border-top" width="10%">UM</th>
                 <th class="text-center border-bottom border-top" width="13%">CANT</th>
                 <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
-                <th class="text-right border-bottom border-top" width="13%">TOTAL</th>
+                <th class="text-right border-bottom border-top" width="14%">TOTAL</th>
             </tr>
         </thead>
         <tbody>
@@ -79,34 +79,22 @@
             </tr>
         </tbody>
     </table>
-    <br>
-    <div class="font-size-9">Creado Por:
-        {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
-    <div class="font-size-9">
-        Impreso Por:
-        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
-
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
-</body>
+@endsection
+<!-- DATOS IMPRESION -->
+@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($venta->movimiento->empleado->FullName,MB_CASE_LOWER, "UTF-8")))
+@section('fechaCrea',$venta->movimiento->fechaCreacion->format('d/m/Y h:i A'))
+@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
+@section('fechaImpreso',now()->format('d/m/Y h:i A'))
+@section('css')
 <style>
-    .style-detalles {
-        font-size: 9px;
+   .style-detalles {
+        font-size: 13px;
     }
-
-    span {
-        font-size: 10px;
-    }
-
-    .font-size-9 {
-        font-size: 9px;
-    }
-
     th {
-        font-size: 8px;
+        font-size: 11px;
     }
 </style>
+@endsection
+
 
 </html>

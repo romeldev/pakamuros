@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -100,7 +101,7 @@ class NotaIngresoController extends Controller
     }
 
     public function export(NotaIngreso $ingreso, $formato = 'ticket')
-    {
+    {   
         $ingreso->load([
             "Movimiento.Detalles",
             "Movimiento.Origen",
@@ -110,7 +111,8 @@ class NotaIngresoController extends Controller
         ]);
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
-            return MPDFClass::makeTicket($html,  70);
+            //return MPDFClass::makeTicket($html,  70);
+            return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);

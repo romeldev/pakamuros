@@ -84,7 +84,8 @@ class AdmisionController extends Controller
             ->with('ServicioIngreso')
             ->where('idEstadoAtencion', '<>', EstadoAtencion::ANULADO)
             ->orderBy('FechaIngreso', 'desc')
-            ->orderBy('FechaEgreso', 'desc')
+            ->orderBy('HoraIngreso', 'desc')
+            //->orderBy('FechaEgreso', 'desc')
             ->get();
 
         return AdmisionHistorialResource::collection($data);
