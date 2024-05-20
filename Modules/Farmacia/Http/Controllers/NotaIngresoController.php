@@ -116,7 +116,7 @@ class NotaIngresoController extends Controller
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.notaIngreso.oficio', compact('ingreso'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");

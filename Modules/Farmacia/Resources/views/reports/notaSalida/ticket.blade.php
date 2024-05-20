@@ -18,7 +18,7 @@
 @section('cupo', 'N° '.$salida->MovNumero) <!-- NUMERO TICK -->
 
 @section('cuerpo')
-    <div style="margin-bottom: 2px">
+    <div style="margin-bottom: 4px">
         <div>
             N° Movimiento:
             {{ $salida->MovNumero }}

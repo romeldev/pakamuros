@@ -7,7 +7,7 @@
 @section('cupo', 'N° '.$ingreso->MovNumero)
     
 @section('cuerpo')
-    <div style="margin-bottom: 2px">
+    <div style="margin-bottom: 4px">
         <div>
             N° Movimiento:
             {{ $ingreso->MovNumero }}

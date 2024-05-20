@@ -61935,7 +61935,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       apiResource: '/archivoclinico/archivero-hc',
-      icon: "mdi-clipboard-check",
+      icon: "mdi-account-box",
       title: "Registro - Archivero",
       dialog: false,
       saving: false,
@@ -62384,7 +62384,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-account",
+      icon: "mdi-account-box",
       title: "Gestión Archivero",
       loading: false,
       form: new Form({
@@ -62539,7 +62539,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         9: true
       },
       apiResource: '/archivoclinico/movimiento-hc',
-      icon: "mdi-clipboard-check",
+      icon: "mdi-folder-move",
       title: "Registro - Movimiento Historia Clínica",
       dialog: false,
       saving: false,
@@ -63061,7 +63061,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-clipboard-account",
+      icon: "mdi-folder-move",
       title: "Movimiento - Historia Clínica",
       loading: false,
       form: new Form({
@@ -536645,14 +536645,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-text-box-check-outline",
+    icon: "mdi-folder-move",
     title: "Movimiento HC",
     to: {
       name: "archivo.movimientohc"
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-account",
+    icon: "mdi-account-box",
     title: "Archivero",
     to: {
       name: "archivo.archiverohc"

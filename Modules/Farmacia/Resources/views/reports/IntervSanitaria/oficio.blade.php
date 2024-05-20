@@ -11,7 +11,7 @@
 @section('documento', 'INTERVENCIÓN SANITARIA')
 @section('documentoSc', $documentoSc)
 @section('body')
-    <table width="100%">
+    <table width="100%" class="with-bg">
         <tr>
             <td width="70%">
                 <b>ALM.DESTINO: </b>

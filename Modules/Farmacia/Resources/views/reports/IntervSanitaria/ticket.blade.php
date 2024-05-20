@@ -1,57 +1,73 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.ticket.ticketGenerico')
+
+@section('css')
+    <style>
+        .style-detalles {
+            font-size: 13px;
+        }
+        th {
+            font-size: 11px;
+        }
+    </style>
+@endsection
+
 @php
     $programa = $salida->programa;
 @endphp
 
-<body>
-    @include('pdf.common.header_ticket')
-    <table width="100%">
-        <tr>
-            <td class="text-center">
-                <strong class="font-size-15">NOTA DE SALIDA<br>
-                    {{ $salida->tipoConcepto->Concepto }} <br>
-                    N° {{ $salida->MovNumero }}
-                </strong> <br>
-            </td>
-        </tr>
-    </table>
-    <hr class="line" style="margin: 4px">
-    <div class="font-size-9" style="margin-bottom: 2px">
-        <span>N° Movimiento:</span>
-        {{ $salida->MovNumero }}
-        <br>
-        <span>Fecha Movimiento:</span>
-        {{ $salida->fechaCreacion->format('d/m/Y h:i A') }}
-        <br>
-        <span>Almacén Origen:</span>
-        {{ '(' . $salida->origen->codigoSISMED . ') ' . capitalize($salida->origen->descripcion) }}
-        <br>
-        <span>Almacén Destino:</span>
-        {{ '(' . $salida->destino->codigoSISMED . ') ' . capitalize($salida->destino->descripcion) }}
-        <br>
-        <span>Prescriptor:</span>
-        {{ capitalize($programa->prescriptor->ApellidosNombres) }}
-        <br>
-        <span>F.H. PRESC::</span>
-        {{ $programa->FechaHoraPrescribe->format('d/m/Y  h:i A') }}
-        <br>
-        <span>Coordinador:</span>
-        {{ capitalize($programa->coordinador->ApellidosNombres) }}
-        <br>
-        <span>Paciente:</span>
-        {{ implode(' ', [$programa->paciente->NroHistoriaClinica, capitalize($programa->paciente->ApellidosNombres)]) }}
-        <br>
+@section('documento','NOTA DE SALIDA')
+@section('infoDocumento')
+    {{ $salida->tipoConcepto->Concepto }}
+@endsection
+@section('cupo', 'N° '.$salida->MovNumero)
+
+@section('cuerpo')
+    <div style="margin-bottom: 4px">
+        <div>
+            N° Movimiento:
+            {{ $salida->MovNumero }}
+        </div>
+        <div>
+            Fecha Movimiento:
+            {{ $salida->fechaCreacion->format('d/m/Y h:i A') }}
+        </div>
+        <div>
+            Almacén Origen:
+            {{ '(' . $salida->origen->codigoSISMED . ') ' . capitalize($salida->origen->descripcion) }}
+        </div>
+        <div>
+            Almacén Destino:
+            {{ '(' . $salida->destino->codigoSISMED . ') ' . capitalize($salida->destino->descripcion) }}
+        </div>
+        <div>
+            Prescriptor:
+            {{ capitalize($programa->prescriptor->ApellidosNombres) }}
+        </div>
+        <div>
+            F.H. PRESC:
+            {{ $programa->FechaHoraPrescribe->format('d/m/Y  h:i A') }}
+        </div>
+        <div>
+            Coordinador:
+            {{ capitalize($programa->coordinador->ApellidosNombres) }}
+        </div>
+        <div>
+            Paciente:
+            {{ implode(' ', [$programa->paciente->NroHistoriaClinica, capitalize($programa->paciente->ApellidosNombres)]) }}
+        </div>
         {{-- <span>Diagnostico:</span>
         {{ '(' . $programa->Diagnostico->CodigoCIE10 . ') ' . $programa->Diagnostico->Descripcion }}
         <br> --}}
         @if (trim($salida->Observaciones) > 0)
-            {{ $salida->Observaciones }}
-            <br>
+            <div>
+                {{ $salida->Observaciones }}
+            </div>
+
         @endif
 
     </div>
-    <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
+
+    <table width="100%"  class="no-collapse">
         <thead>
             <tr>
                 <th class="text-left border-bottom border-top">PRODUCTO</th>
@@ -83,34 +99,10 @@
             </tr>
         </tbody>
     </table>
-    <br>
-    <div class="font-size-9">Creado Por:
-        {{ ucwords(mb_convert_case($salida->empleado->FullName, MB_CASE_LOWER, 'UTF-8')) }}
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ $salida->fechaCreacion->format('d/m/Y h:i A') }}</div>
-    <div class="font-size-9">
-        Impreso Por:
-        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, 'UTF-8')) }}
+@endsection
 
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
-</body>
-<style>
-    .style-detalles {
-        font-size: 9px;
-    }
-
-    span {
-        font-size: 10px;
-    }
-
-    .font-size-9 {
-        font-size: 9px;
-    }
-
-    th {
-        font-size: 8px;
-    }
-</style>
-
-</html>
+<!-- DATOS IMPRESION -->
+@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($salida->empleado->FullName,MB_CASE_LOWER, "UTF-8")))
+@section('fechaCrea',$salida->fechaCreacion->format('d/m/Y h:i A'))
+@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
+@section('fechaImpreso', now()->format('d/m/Y h:i A') )

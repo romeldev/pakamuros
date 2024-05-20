@@ -8,7 +8,7 @@
 @section('cupo', $venta->movimiento->DocumentoNumero)
 
 @section('cuerpo')
-    <div class="cuerpo" style="margin-bottom: 2px">
+    <div style="margin-bottom: 4px">
         <div>
             Fecha Movimiento:
             {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
