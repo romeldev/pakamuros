@@ -374,7 +374,7 @@ export default {
                 const {data} = await this.form.post(`${this.apiResource}/${paquete.IdPaquete}/enviar`)
                 const res = data.data
 
-                if(res.envio.status==false){
+                if(res.envio.success==false){
                     this.$toast('error', res.envio.message )
                 }else {
                     this.$toast('success', res.envio.message )

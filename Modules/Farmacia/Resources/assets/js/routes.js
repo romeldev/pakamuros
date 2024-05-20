@@ -117,7 +117,7 @@ export default [
             {
                 path: "gestion/stock",
                 name: "farmacia.reporte.gestion_stock",
-                component: require('@moduleFarm/views/DevolucionPacienteView').default,
+                component: require('@moduleFarm/views/GestionStockView').default,
             },
         ],
     },

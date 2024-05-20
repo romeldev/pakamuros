@@ -94,7 +94,7 @@
         <v-card-actions>
 
             <!-- Genera Referencia -->
-            <div v-if="form.TieneEgreso && esSis && enableReferencia">
+            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia">
                 <v-btn small color="#339DBF" dark
                     @click="openReferenciaForm()"
                     v-if="!form.IdReferencia"
@@ -111,10 +111,10 @@
                     <v-icon left>mdi-eye</v-icon>
                     1. Referencia
                 </v-btn>
-            </div>
+            </div> -->
 
             <!-- Genera Fua -->
-            <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
+            <!-- <div v-if="form.TieneEgreso && esSis && enableReferencia" class="ml-3">
                 <v-btn small color="#005B8C" dark
                     @click="openFuaForm({action: 'create', item: {IdAtencion: Atencion.IdAtencion} })"
                     v-if="!Atencion.IdFua"
@@ -131,7 +131,7 @@
                     <v-icon left>mdi-eye</v-icon>
                     2. FUA
                 </v-btn>
-            </div>
+            </div> -->
 
             <v-spacer></v-spacer>
             <v-btn text small
