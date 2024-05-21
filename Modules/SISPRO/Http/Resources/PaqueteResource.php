@@ -50,6 +50,11 @@ class PaqueteResource extends JsonResource
             'SisTrama' => $this->SisTrama,
             'Nota' => $this->Nota,
 
+            'Trama' => $this->getTrama(),
         ];
+    }
+
+    public function getTrama() {
+        return request()->tramas->where('nombre', $this->Nombre)->first();
     }
 }
