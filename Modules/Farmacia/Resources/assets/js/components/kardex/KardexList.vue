@@ -19,28 +19,30 @@
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="Farmacia" :items="meta['almacenes']" v-model="form.almacenId"
-                            hide-details dense outlined clearable>
+                            hide-details="auto" dense outlined :error-messages="form.errors.get('almacenId')">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details dense
+                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details="auto" dense
                             v-mask="'################'" outlined clearable @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field dense hide-details outlined clearable append-icon="mdi-magnify"
+                        <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify"
                             @keydown.enter="getData()" @click:append="$refs.seleccionfarmref.openModal()"
-                            v-model="form.codigo" label="Codigo Insumo">
+                            :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
-                            outlined clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details="auto"
+                            dense :error-messages="form.errors.get('fechaInicio')" outlined @change="getData()"
+                            @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details="auto" dense
+                            outlined :error-messages="form.errors.get('fechaFin')" @change="getData()"
+                            @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-spacer></v-spacer>
@@ -48,14 +50,10 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
-                :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form">
 
                 <template slot="TipoConcepto" slot-scope="{ item }">
                     {{ item.TipoConcepto | capitalize }}
-                </template>
-                <template slot="Insumo" slot-scope="{ item }">
-                    ({{ item.Codigo }}) - {{ item.Insumo | capitalize }}
                 </template>
 
                 <template #FechaVencimiento="{ item }">
@@ -97,21 +95,17 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N° Movimiento', value: 'MovNumero' },
+            { text: 'Fecha', value: 'FechaCreacion' },
             { text: 'Tipo', value: 'MovTipo' },
+            { text: 'N°Mov', value: 'MovNumero' },
+            { text: 'Cant.', value: 'Cantidad' },
             { text: 'Origen', value: 'Origen' },
             { text: 'Destino', value: 'Destino' },
-            { text: 'N° Documento', value: 'DocumentoNumero' },
-            // { text: 'Estado', value: 'Estado' },
+            { text: 'N° Documento', value: 'NroDoc' },
             { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'TipoOperacion', value: 'TipoOperacion' },
-            { text: 'Insumo', value: 'Insumo' },
             { text: 'Lote', value: 'Lote' },
             { text: 'F.Venc.', value: 'FechaVencimiento' },
-            { text: 'PrecioUni', value: 'Precio' },
-            { text: 'Cantidad', value: 'Cantidad' },
-            { text: 'Total', value: 'Total' },
-            { text: 'Fecha', value: 'FechaCreacion' },
             { text: 'Estado', value: 'Estado' },
         ],
     }),
@@ -133,6 +127,7 @@ export default {
             this.getData();
         },
         getData(reset = true) {
+            if (!this.validateForm()) return;
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
@@ -160,6 +155,31 @@ export default {
         selectedInsumo(event) {
             this.form.codigo = event.Codigo;
         },
+        validateForm() {
+            let valid = true;
+            this.form.errors.clear();
+            if (this.isNull(this.form.almacenId, true)) {
+                this.form.errors.set('almacenId', 'Seleccione una farmacia');
+                valid = false;
+            }
+            if (this.isNull(this.form.codigo, true)) {
+                this.form.errors.set('codigo', 'Seleccione un insumo');
+                valid = false;
+            }
+            if (this.isNull(this.form.fechaInicio, true)) {
+                this.form.errors.set('fechaInicio', 'Seleccione una fecha de inicio');
+                valid = false;
+            }
+            if (this.isNull(this.form.fechaFin, true)) {
+                this.form.errors.set('fechaFin', 'Seleccione una fecha de fin');
+                valid = false;
+            }
+            if (this.form.fechaInicio > this.form.fechaFin) {
+                this.form.errors.set('fechaInicio', 'La fecha de inicio no puede ser mayor a la fecha de fin');
+                valid = false;
+            }
+            return valid;
+        }
     },
 };
 </script>
