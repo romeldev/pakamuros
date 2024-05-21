@@ -12,6 +12,8 @@
 @php
     $codigo = $filtros['codigo'];
     $saldos = $saldoIni;
+    $ingreso = $saldoIni;
+    $salida = 0;
 @endphp
 <table width="100%">
     <tr>
@@ -49,6 +51,7 @@
             <th>Numero</th>
             <th>Origen</th>
             <th>Destino</th>
+            <th>Paciente</th>
             <th>Prescriptor</th>
             <th>servicioIngreso</th>
             <th>Lote</th>
@@ -62,14 +65,16 @@
             <td colspan="2">{{ '<<SALDOS>>' }}</td>
             <td colspan="2">{{ $saldos }}</td>
             <td>{{ $saldos }}</td>
-            <td colspan="10"></td>
+            <td colspan="11"></td>
         </tr>
         @foreach ($resources['records'] as $record)
             @php
                 if ($record['MovTipo'] == 'E') {
                     $saldos += $record['Cantidad'];
+                    $ingreso += $record['Cantidad'];
                 } else {
                     $saldos -= $record['Cantidad'];
+                    $salida += $record['Cantidad'];
                 }
             @endphp
             <tr>
@@ -84,6 +89,7 @@
                 <td>{{ $record['NroDoc'] }}</td>
                 <td>{{ $record['Origen'] }}</td>
                 <td>{{ $record['Destino'] }}</td>
+                <td>{{ $record['Paciente'] }}</td>
                 <td>{{ $record['Prescriptor'] }}</td>
                 <td>{{ $record['ServicioIngreso'] }}</td>
                 <td>{{ $record['Lote'] }}</td>
@@ -91,7 +97,19 @@
                 <td>{{ $record['IdCuentaAtencion'] }}</td>
         @endforeach
         <tr>
-            <th colspan="16" style="font-weight: bold;text-align: center;">REPORTE GENERADO POR:
+            <th colspan="3">
+            </th>
+            <th style="font-weight: bold;">
+                {{ $ingreso }}
+            </th>
+            <th style="font-weight: bold;">
+                {{ $salida }}
+            </th>
+            <th colspan="12">
+            </th>
+        </tr>
+        <tr>
+            <th colspan="17" style="font-weight: bold;">REPORTE GENERADO POR:
                 {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
         </tr>
     </tbody>

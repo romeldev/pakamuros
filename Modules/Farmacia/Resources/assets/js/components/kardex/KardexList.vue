@@ -56,6 +56,10 @@
                     {{ item.TipoConcepto | capitalize }}
                 </template>
 
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize }}
+                </template>
+
                 <template #FechaVencimiento="{ item }">
                     {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
                 </template>
@@ -101,12 +105,13 @@ export default {
             { text: 'Cant.', value: 'Cantidad' },
             { text: 'Origen', value: 'Origen' },
             { text: 'Destino', value: 'Destino' },
+            { text: 'Paciente', value: 'Paciente' },
             { text: 'N° Documento', value: 'NroDoc' },
             { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'TipoOperacion', value: 'TipoOperacion' },
             { text: 'Lote', value: 'Lote' },
             { text: 'F.Venc.', value: 'FechaVencimiento' },
-            { text: 'Estado', value: 'Estado' },
+            // { text: 'Estado', value: 'Estado' },
         ],
     }),
     computed: {

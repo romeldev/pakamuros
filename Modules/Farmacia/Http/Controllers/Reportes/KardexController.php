@@ -44,7 +44,7 @@ class KardexController extends Controller
             $mpdf = new MPDFClass(['margin_top' => 22, 'format' => 'Legal', 'orientation' => 'L']);
             $resources['records'] = KardexResource::collection($data)->resolve();
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadViewHeavy('farmacia::reports.kardex.kardexPdf', compact('resources', 'filtros', 'saldoIni'));
+            $mpdf->loadView('farmacia::reports.kardex.kardexPdf', compact('resources', 'filtros', 'saldoIni'));
             return $mpdf->stream('Kardex de farmacia' . Carbon::now() . '.pdf');
         } else {
             $resources['records'] = KardexResource::collection($data)->resolve();
