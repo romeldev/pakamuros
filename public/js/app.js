@@ -72737,7 +72737,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         EsTriaje: null,
         EsTopico: null,
         TipoEmergencia: null,
-        TiempoPromedioAtencion: null
+        TiempoPromedioAtencion: null,
+        GeneraFuaMasivo: false
       }),
       action: null,
       meta: {
@@ -118962,7 +118963,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         RegistraCondicionMaterna: null,
         UsaModuloOdontologico: null,
         SincronizaLab: null,
-        ServiciosSis: []
+        ServiciosSis: [],
+        GeneraFuaEnBuzon: false
       }),
       meta: {
         servicios: [],
@@ -188305,6 +188307,27 @@ var render = function render() {
       },
       expression: "form.UsaModuloMaterno"
     }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-1",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "Fua se genera en el buzon",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("GeneraFuaEnBuzon"),
+      "error-messages": _vm.form.errors.get("GeneraFuaEnBuzon")
+    },
+    model: {
+      value: _vm.form.GeneraFuaEnBuzon,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "GeneraFuaEnBuzon", $$v);
+      },
+      expression: "form.GeneraFuaEnBuzon"
+    }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
     attrs: {
       text: "",
@@ -241791,6 +241814,27 @@ var render = function render() {
         _vm.$set(_vm.form, "TiempoPromedioAtencion", $$v);
       },
       expression: "form.TiempoPromedioAtencion"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      outlined: "",
+      label: "FUA se genera en el buzón",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("GeneraFuaEnBuzon"),
+      "error-messages": _vm.form.errors.get("GeneraFuaEnBuzon")
+    },
+    model: {
+      value: _vm.form.GeneraFuaEnBuzon,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "GeneraFuaEnBuzon", $$v);
+      },
+      expression: "form.GeneraFuaEnBuzon"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

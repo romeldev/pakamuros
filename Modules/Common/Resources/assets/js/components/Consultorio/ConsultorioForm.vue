@@ -238,6 +238,16 @@
                                     :error-messages="form.errors.get('UsaModuloMaterno')"
                                 ></v-checkbox>
                             </v-col>
+                            <!-- GeneraFuaEnBuzon -->
+                            <v-col cols="12" class="py-1">
+                                <v-checkbox dense outlined
+                                    label="Fua se genera en el buzon"
+                                    v-model="form.GeneraFuaEnBuzon"
+                                    hide-details="auto"
+                                    :error="form.errors.has('GeneraFuaEnBuzon')"
+                                    :error-messages="form.errors.get('GeneraFuaEnBuzon')"
+                                ></v-checkbox>
+                            </v-col>
                         </v-row>
                     </v-col>
                 </v-row>
@@ -311,6 +321,7 @@ export default {
                 EsTopico: null,
                 TipoEmergencia: null,
                 TiempoPromedioAtencion: null,
+                GeneraFuaMasivo: false,
             }),
 
             action: null,
