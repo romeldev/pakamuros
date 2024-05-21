@@ -444,7 +444,7 @@ export default {
 
             if(action=='create' || action=='preview'){
                 // console.error('manejar solo la primera atencion', item.IdAtenciones)
-                await this.buildItem(item.IdAtenciones, payload.IdResponsableFinal)
+                await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
                 await this.getItem(item.IdFua)
             }

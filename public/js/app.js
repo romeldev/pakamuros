@@ -86047,6 +86047,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     destinosAtencion: function destinosAtencion(state) {
       return state.repo.maestras.destinosAtencion;
+    },
+    servicios: function servicios(state) {
+      return state.repo.maestras.servicios;
     }
   })), {}, {
     destinosAtencionPorTipoServicio: function destinosAtencionPorTipoServicio() {
@@ -86129,59 +86132,71 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this3$form$pu = _context.sent;
               data = _yield$_this3$form$pu.data;
               _this3.$store.commit('externa/atencion/SET_EGRESO', data.data);
-              if (_this3.Atencion.IdFuenteFinanciamiento == 3) {
-                if (_this3.Atencion.IdFua == null) {
-                  _this3.$refs.FuaForm.open({
-                    action: 'create',
-                    item: {
-                      IdAtenciones: [_this3.Atencion.IdAtencion]
-                    }
-                  });
-                } else {
-                  _this3.$refs.FuaForm.open({
-                    action: 'edit',
-                    item: {
-                      IdFua: _this3.Atencion.IdFua
-                    }
-                  });
-                }
-              }
-              _context.next = 13;
+              _this3.$toast('success', 'Datos del egreso guardados!');
+
+              //servicio genera fua en el buzon
+              _this3.sugerirGenerarFua();
+              _context.next = 14;
               break;
-            case 10:
-              _context.prev = 10;
+            case 11:
+              _context.prev = 11;
               _context.t0 = _context["catch"](0);
               if (((_error$response = _context.t0.response) === null || _error$response === void 0 ? void 0 : _error$response.status) != 422) {
                 console.error(_context.t0.message);
                 _this3.$toast('error', 'Ocurrió un error al guardar datos del egreso');
               }
-            case 13:
-              _context.prev = 13;
+            case 14:
+              _context.prev = 14;
               _this3.saving = false;
-              return _context.finish(13);
-            case 16:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 10, 13, 16]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
-    onDelete: function onDelete() {
+    sugerirGenerarFua: function sugerirGenerarFua() {
       var _this4 = this;
+      var servicioActual = this.servicios.find(function (x) {
+        return x.IdServicio == _this4.Atencion.IdServicioIngreso;
+      });
+      var esSis = this.Atencion.IdFuenteFinanciamiento == 3;
+      var generaFuaEnBuzon = (servicioActual === null || servicioActual === void 0 ? void 0 : servicioActual.GeneraFuaEnBuzon) == true;
+      if (esSis && !generaFuaEnBuzon) {
+        if (this.Atencion.IdFua == null) {
+          this.$refs.FuaForm.open({
+            action: 'create',
+            item: {
+              IdAtenciones: [this.Atencion.IdAtencion]
+            }
+          });
+        } else {
+          this.$refs.FuaForm.open({
+            action: 'edit',
+            item: {
+              IdFua: this.Atencion.IdFua
+            }
+          });
+        }
+      }
+    },
+    onDelete: function onDelete() {
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _yield$_this4$form$de, data, _error$response2;
+        var _yield$_this5$form$de, data, _error$response2;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this4.deleting = true;
+              _this5.deleting = true;
               _context2.next = 4;
-              return _this4.form["delete"]("/externa/atenciones/".concat(_this4.Atencion.IdAtencion, "/egreso"));
+              return _this5.form["delete"]("/externa/atenciones/".concat(_this5.Atencion.IdAtencion, "/egreso"));
             case 4:
-              _yield$_this4$form$de = _context2.sent;
-              data = _yield$_this4$form$de.data;
-              _this4.$store.commit('externa/atencion/SET_EGRESO', data.data);
-              _this4.$toast('info', 'Egreso Revertido!');
+              _yield$_this5$form$de = _context2.sent;
+              data = _yield$_this5$form$de.data;
+              _this5.$store.commit('externa/atencion/SET_EGRESO', data.data);
+              _this5.$toast('info', 'Egreso Revertido!');
               _context2.next = 13;
               break;
             case 10:
@@ -86189,11 +86204,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _context2.t0 = _context2["catch"](0);
               if (((_error$response2 = _context2.t0.response) === null || _error$response2 === void 0 ? void 0 : _error$response2.status) != 422) {
                 console.error(_context2.t0.message);
-                _this4.$toast('error', 'Ocurrió un error al revertir el egreso');
+                _this5.$toast('error', 'Ocurrió un error al revertir el egreso');
               }
             case 13:
               _context2.prev = 13;
-              _this4.deleting = false;
+              _this5.deleting = false;
               return _context2.finish(13);
             case 16:
             case "end":
@@ -136914,7 +136929,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 break;
               }
               _context.next = 10;
-              return _this.buildItem(item.IdAtenciones, payload.IdResponsableFinal);
+              return _this.buildItem(item.IdAtenciones, payload === null || payload === void 0 ? void 0 : payload.IdResponsableFinal);
             case 10:
               _context.next = 14;
               break;

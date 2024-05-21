@@ -254,6 +254,7 @@ export default {
     computed: {
         ...mapState({
             destinosAtencion: (state) => state.repo.maestras.destinosAtencion,
+            servicios: (state) => state.repo.maestras.servicios,
         }),
 
         destinosAtencionPorTipoServicio() {
@@ -318,14 +319,12 @@ export default {
                 this.saving = true
                 const {data} = await this.form.put(`/externa/atenciones/${this.Atencion.IdAtencion}/egreso`)
                 this.$store.commit('externa/atencion/SET_EGRESO', data.data)
+                this.$toast('success', 'Datos del egreso guardados!')
 
-                if(this.Atencion.IdFuenteFinanciamiento==3) {
-                    if(this.Atencion.IdFua==null) {
-                        this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.Atencion.IdAtencion]}})
-                    }else {
-                        this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
-                    }
-                }
+
+                //servicio genera fua en el buzon
+                this.sugerirGenerarFua()
+                
             } catch (error) {
                 if(error.response?.status != 422){
                     console.error(error.message)
@@ -333,6 +332,20 @@ export default {
                 }
             } finally {
                 this.saving = false
+            }
+        },
+
+        sugerirGenerarFua() {
+            const servicioActual = this.servicios.find(x => x.IdServicio == this.Atencion.IdServicioIngreso)
+            const esSis = this.Atencion.IdFuenteFinanciamiento == 3
+            const generaFuaEnBuzon = servicioActual?.GeneraFuaEnBuzon==true
+
+            if(esSis && !generaFuaEnBuzon) {
+                if(this.Atencion.IdFua==null) {
+                    this.$refs.FuaForm.open({action: 'create', item: {IdAtenciones: [this.Atencion.IdAtencion]}})
+                }else {
+                    this.$refs.FuaForm.open({action: 'edit', item: {IdFua: this.Atencion.IdFua}})
+                }
             }
         },
 
