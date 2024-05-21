@@ -146,6 +146,8 @@
                                     :message="form.errors.get('Fuas')"
                                 ></error-message>
                             </v-col>
+
+                            
                         </v-row>
                     </v-col>
                     
@@ -160,6 +162,17 @@
                             :error-messages="form.errors.get('FuasManuales')"
                         ></v-textarea>
                      
+                    </v-col>
+
+                    <!-- Nota -->
+                    <v-col cols="12">
+                        <v-textarea dense outlined  rows="1"
+                            label="Nota"
+                            v-model="form.Nota"
+                            hide-details="auto"
+                            :error="form.errors.has('Nota')"
+                            :error-messages="form.errors.get('Nota')"
+                        ></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -227,6 +240,7 @@ export default {
 
                 FuasManuales: '',
                 PaqueteAuto: true,
+                Nota: null,
             }),
 
             filtro: new Form({

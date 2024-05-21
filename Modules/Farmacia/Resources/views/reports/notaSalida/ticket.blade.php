@@ -1,40 +1,39 @@
-<!DOCTYPE html>
-<html>
+@extends('layouts.ticket.ticketGenerico')
 
-<body>
-    @include('pdf.common.header_ticket')
-    <table width="100%">
-        <tr>
-            <td class="text-center">
-                <strong class="font-size-15">NOTA DE SALIDA<br>
-                    {{ $salida->tipoConcepto->Concepto }} <br>
-                    N° {{ $salida->MovNumero }}
-                </strong> <br>
-            </td>
-        </tr>
-    </table>
-    <hr class="line" style="margin: 4px">
-    <div class="font-size-9" style="margin-bottom: 2px">
-        <span>N° Movimiento:</span>
-        {{ $salida->MovNumero }}
-        <br>
-        <span>Fecha Movimiento:</span>
-        {{ $salida->fechaCreacion->format('d/m/Y h:i A')  }}
-        <br>
-        <span>Almacén Origen:</span>
-        {{ '(' . $salida->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
-        <br>
-        <span>Almacén Destino:</span>
-        {{ '(' . $salida->destino->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->destino->descripcion, MB_CASE_LOWER, "UTF-8")) }}
-        <br>
+@section('documento','NOTA DE SALIDA') <!-- TITULO TICK -->
+@section('infoDocumento') <!-- INFO EXTRA -->
+    {{ $salida->tipoConcepto->Concepto }}
+@endsection
+@section('cupo', 'N° '.$salida->MovNumero) <!-- NUMERO TICK -->
+
+@section('cuerpo')
+    <div style="margin-bottom: 4px">
+        <div>
+            N° Movimiento:
+            {{ $salida->MovNumero }}
+        </div>
+        <div>
+            Fecha Movimiento:
+            {{ $salida->fechaCreacion->format('d/m/Y h:i A')  }}
+        </div>
+        <div>
+            Almacén Origen:
+            {{ '(' . $salida->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+        </div>
+        <div>
+            Almacén Destino:
+            {{ '(' . $salida->destino->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->destino->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+        </div>
         @if ($salida->paciente)
-            <span>Paciente:</span>
-            {{ implode(' ', [$salida->paciente->NroHistoriaClinica, ucwords(mb_convert_case($salida->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
-            <br>
+            <div>
+                Paciente:
+                {{ implode(' ', [$salida->paciente->NroHistoriaClinica, ucwords(mb_convert_case($salida->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
+            </div>
         @endif
 
     </div>
-    <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse">
+
+    <table width="100%" class="no-collapse">
         <thead>
             <tr>
                 <th class="text-left border-bottom border-top">PRODUCTO</th>
@@ -66,34 +65,11 @@
             </tr>
         </tbody>
     </table>
-    <br>
-    <div class="font-size-9">Creado Por:
-        {{ ucwords(mb_convert_case($salida->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ $salida->fechaCreacion->format('d/m/Y h:i A') }}</div>
-    <div class="font-size-9">
-        Impreso Por:
-        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
+@endsection
 
-    </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
-</body>
-<style>
-    .style-detalles {
-        font-size: 9px;
-    }
-
-    span {
-        font-size: 10px;
-    }
-
-    .font-size-9 {
-        font-size: 9px;
-    }
-
-    th {
-        font-size: 8px;
-    }
-</style>
-
-</html>
+<!-- DATOS IMPRESION -->
+@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($salida->empleado->FullName,MB_CASE_LOWER, "UTF-8")))
+@section('fechaCrea',$salida->fechaCreacion->format('d/m/Y h:i A'))
+@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
+@section('fechaImpreso',now()->format('d/m/Y h:i A'))
+<!-- FIN IMPRESION -->

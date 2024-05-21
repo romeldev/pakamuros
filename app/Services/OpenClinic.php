@@ -63,8 +63,8 @@ class OpenClinic {
             $data = json_decode($body, true);
 
             if($httpCode==200){
-                $res['success'] = true;
-                $res['message'] = 'Consulta exitosa';
+                $res['success'] = $data['status'];
+                $res['message'] = $data['message'];
                 $res['data'] = $data;
             }else {
                 $res['message'] = "Error: código http {$httpCode}";

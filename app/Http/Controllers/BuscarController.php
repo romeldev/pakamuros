@@ -777,15 +777,14 @@ class BuscarController extends Controller
     }
 
     public function consultaReniecPdf(Request $request){
+
         $result = ServicesReniec::consulta($request->NroDocumento);
-        //dd($result);
         $data = $result['data'];
-        $mpdf = mpdfclass(["margin_top" => 10], false);
-        //$img_1 = 'img/logo/hospi.png';
-        //$mpdf->loadHeaderView('pdf.common.header_landscape_v2', compact('img_1'));
+        $mpdf = mpdfclass(["margin_top" => 28], false);
+        $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
         $mpdf->loadView('pdf.consulta_reniec.consulta', compact('data'));
         return $mpdf->stream();
-        //return view('pdf.consulta_reniec.consulta', compact('data'));
+
     }
 
 

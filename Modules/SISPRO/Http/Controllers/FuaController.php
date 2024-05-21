@@ -224,19 +224,15 @@ class FuaController extends Controller
 
     public function listadoPendientesEnvio(BuscarFuaPendienteEnvioRequest $request)
     {
-
         $desde = Carbon::create($request->FechaInicio)->format('Y-m-d H:i:s');
         $hasta = Carbon::create($request->FechaFin)->format('Y-m-d H:i:s');
-
 
         $data = Fua::with(['Estado'])
         ->whereRaw("FechaAtencion >= {ts'$desde'}")
         ->whereRaw("FechaAtencion <= {ts'$hasta'}")
-        // ->whereDate('FechaAtencion', '>=' , $request->FechaInicio)
-        // ->whereDate('FechaAtencion', '<=' , $request->FechaFin)
         ->where('IdEstado', EstadoFua::CERRADO)
-        ->get();
-
+        ->get()
+        ;
         return PaqueteFuaResource::collection($data);
     }
 

@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Modules\Farmacia\Models\Venta;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -100,7 +101,9 @@ class VentaController extends Controller
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
-        return MPDFClass::makeTicket($html,  $formato);
+        //return MPDFClass::makeTicket($html,  $formato);
+        return TicketGenerator::make($html, 80, 90);
+        
     }
 
 

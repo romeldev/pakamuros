@@ -2,7 +2,7 @@
     <v-row dense>
         <v-col cols="12">
             <v-data-table dense :headers="headerComputed" :items="records" :loading="loading" loading-text="Cargando..."
-                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0"
+                @click:row="$emit('click:row', $event)" @dblclick:row="dblclick" class="elevation-0" elevation="0"
                 mobile-breakpoint="0" :height="height ? height : 'auto'" disable-pagination :hide-default-footer="true"
                 :sort-by="sortBy" :show-expand="showExpand" :single-expand="singleExpand" :item-key="itemKey"
                 :sort-desc="sortDesc">
