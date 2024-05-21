@@ -135,6 +135,4 @@ class PaqueteController extends Controller
         $res['paquete'] = new PaqueteResource($paquete);
         return response()->json(['data' => $res]);
     }
-
-    
 }

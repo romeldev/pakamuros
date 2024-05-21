@@ -85,7 +85,7 @@
                             <!-- Filtro Desde -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    type="date"
+                                    type="datetime-local"
                                     label="Desde"
                                     v-model="filtro.FechaInicio"
                                     hide-details="auto"
@@ -97,7 +97,7 @@
                             <!-- Filtro Hasta -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
-                                    type="date"
+                                    type="datetime-local"
                                     label="Hasta"
                                     v-model="filtro.FechaFin"
                                     hide-details="auto"
@@ -146,6 +146,8 @@
                                     :message="form.errors.get('Fuas')"
                                 ></error-message>
                             </v-col>
+
+                            
                         </v-row>
                     </v-col>
                     
@@ -160,6 +162,17 @@
                             :error-messages="form.errors.get('FuasManuales')"
                         ></v-textarea>
                      
+                    </v-col>
+
+                    <!-- Nota -->
+                    <v-col cols="12">
+                        <v-textarea dense outlined  rows="1"
+                            label="Nota"
+                            v-model="form.Nota"
+                            hide-details="auto"
+                            :error="form.errors.has('Nota')"
+                            :error-messages="form.errors.get('Nota')"
+                        ></v-textarea>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -227,11 +240,12 @@ export default {
 
                 FuasManuales: '',
                 PaqueteAuto: true,
+                Nota: null,
             }),
 
             filtro: new Form({
-                FechaInicio: this.$moment().format('YYYY-MM-DD'),
-                FechaFin: this.$moment().format('YYYY-MM-DD'),
+                FechaInicio: this.$moment().startOf('day').format('YYYY-MM-DD\THH:mm'),
+                FechaFin: this.$moment().format('YYYY-MM-DD\THH:mm'),
             }),
 
             meta: {

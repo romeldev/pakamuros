@@ -92,7 +92,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-account",
+            icon: "mdi-account-box",
             title: "Gestión Archivero",
             loading: false,
             form: new Form({
