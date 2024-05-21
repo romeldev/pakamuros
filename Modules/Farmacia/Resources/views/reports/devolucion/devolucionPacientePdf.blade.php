@@ -17,7 +17,7 @@
             <tr>
                 <td class="text-center">
                     <strong><span class="font-size-10">MEDICAMENTOS INGRESADOS POR (DEVOLUCIÓNES DE PACIENTES)</span></strong> <br>
-                    <strong class="font-size-12">{{ $filtros['fechaInicio'] }} - {{ $filtros['fechaFin'] }}</strong>
+                    <strong class="font-size-12">Desde: {{ $filtros['fechaInicio'] }} - Hasta: {{ $filtros['fechaFin'] }}</strong>
                     <br>
                 </td>
             </tr>

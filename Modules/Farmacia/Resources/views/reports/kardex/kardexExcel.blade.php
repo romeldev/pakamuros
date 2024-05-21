@@ -7,17 +7,16 @@
     <meta http-equiv="Content-Type"
         content="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; charset=utf-8" />
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>KARDEX</title>
 </head>
 <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet">
 <table>
     <thead>
         <tr>
-            <th style="font-weight: bold;">N° Mov</th>
-            <th style="font-weight: bold;">Tipo Mov</th>
             <th style="font-weight: bold;">Fecha</th>
+            <th style="font-weight: bold;">Tipo</th>
+            <th style="font-weight: bold;">N°Mov</th>
             <th style="font-weight: bold;">Concepto</th>
-            <th style="font-weight: bold;">Tipo Operación</th>
+            <th style="font-weight: bold;">Operación</th>
             <th style="font-weight: bold;">Origen</th>
             <th style="font-weight: bold;">Destino</th>
             <th style="font-weight: bold;">Prescriptor</th>
@@ -35,9 +34,9 @@
     <tbody>
         @foreach ($resources['records'] as $record)
             <tr>
-                <td>{{ $record['MovNumero'] }}</td>
-                <td>{{ $record['MovTipo'] }}</td>
                 <td>{{ $record['FechaCreacion'] }}</td>
+                <td>{{ $record['MovTipo'] }}</td>
+                <td>{{ $record['MovNumero'] }}</td>
                 <td>{{ $record['TipoConcepto'] }}</td>
                 <td>{{ $record['TipoOperacion'] }}</td>
                 <td>{{ $record['Origen'] }}</td>

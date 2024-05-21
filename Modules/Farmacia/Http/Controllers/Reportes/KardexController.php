@@ -14,23 +14,41 @@ class KardexController extends Controller
 {
     public function index(Request $request)
     {
-        $records = $this->getData($request->all())->paginate($request->per_page ?? 10);
+        $query = $this->getData($request->all());
+        $query->orderBy('FM.fechaCreacion', 'DESC')
+            ->orderBy('FM.MovNumero', 'DESC')
+            ->orderBy('farmMovimientoDetalle.Item');
+        $records = $query->paginate($request->per_page ?? 10);
         return KardexResource::collection($records);
     }
 
     public function export(Request $request, $formato)
     {
         ini_set('memory_limit', '-1');
-        $data = $this->getData($request->all())->get();
+        $filtros = $request->all();
+        $query = $this->getData($filtros);
+        $query->orderBy('FM.fechaCreacion', 'ASC')
+            ->orderBy('FM.MovNumero', 'DESC')
+            ->orderBy('farmMovimientoDetalle.Item');
+        $data = $query->get();
+        //get previos
+        $prevFilter = $filtros;
+        $prevFilter['fechaFin'] = Carbon::parse($filtros['fechaInicio'])->subDay()->format('Y-m-d');
+        unset($prevFilter['fechaInicio']);
+        $prevData = $this->getDataSaldoPrev($prevFilter);
+        $saldoInp = $prevData->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevData = $this->getDataSaldoPrev($prevFilter);
+        $saldoOut = $prevData->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
+        $saldoIni =  $saldoInp - $saldoOut;
         if ($formato === 'pdf') {
-            $mpdf = new MPDFClass();
+            $mpdf = new MPDFClass(['margin_top' => 22, 'format' => 'Legal', 'orientation' => 'L']);
             $resources['records'] = KardexResource::collection($data)->resolve();
-            // $html = view('farmacia::reports.kardex.excel', compact('resources'))->render();
-            $mpdf->loadViewHeavy('farmacia::reports.kardex.excel', compact('resources'));
+            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadViewHeavy('farmacia::reports.kardex.kardexPdf', compact('resources', 'filtros', 'saldoIni'));
             return $mpdf->stream('Kardex de farmacia' . Carbon::now() . '.pdf');
         } else {
             $resources['records'] = KardexResource::collection($data)->resolve();
-            return (new CommonExport())->resources($resources, 'farmacia::reports.kardex.excel')->download('Kardex de farmacia' . Carbon::now() . '.xlsx');
+            return (new CommonExport())->resources($resources, 'farmacia::reports.kardex.kardexExcel')->download('Kardex de farmacia' . Carbon::now() . '.xlsx');
         }
     }
 
@@ -38,7 +56,6 @@ class KardexController extends Controller
     {
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
-        $codigo = isset($request['codigo']) ? explode(",", $request['codigo']) : null;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
             ->selectRaw("
               farmMovimientoDetalle.*
@@ -105,10 +122,7 @@ class KardexController extends Controller
                 $join->on('FM.MovTipo', '=', 'FMP.MovTipo');
             })
             ->leftJoin('Pacientes AS PMP', 'FMP.idPaciente', '=', 'PMP.IdPaciente')
-            ->orderBy('FM.fechaCreacion', 'DESC')
-            ->orderBy('FM.MovNumero', 'DESC')
-            ->orderBy('farmMovimientoDetalle.Item');
-        // ->whereRaw("FM.fechaCreacion BETWEEN {ts'$date_ini'} AND {ts'$date_end'}");
+            ->where('FM.idEstadoMovimiento', 1);
 
         isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
         isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
@@ -116,13 +130,43 @@ class KardexController extends Controller
             $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
             $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
         });
-        isset($request['codigo']) && $query->whereIn('INS.Codigo', $codigo);
-        isset($request['empleadosId']) && $query = $query->whereIn('IdEmpleadoArchivo', json_decode($request['empleadosId']));
+        isset($request['codigo']) && $query->where('INS.Codigo', $request['codigo']);
         isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
         isset($request['almacenId']) &&  $query->where(function ($q) use ($request) {
-            $q->where('FM.idAlmacenDestino', $request['almacenId']);
-            $q->orWhere('FM.idAlmacenOrigen', $request['almacenId']);
+            $q->where(function ($q) use ($request) {
+                $q->where('FM.idAlmacenDestino', $request['almacenId']);
+                $q->where('FM.MovTipo', 'E');
+            });
+            $q->orWhere(function ($q) use ($request) {
+                $q->where('FM.idAlmacenOrigen', $request['almacenId']);
+                $q->where('FM.MovTipo', 'S');
+            });
         });
+
+        return $query;
+    }
+
+    private function getDataSaldoPrev($request): \Illuminate\Database\Query\Builder
+    {
+        ini_set('memory_limit', '-1');
+        $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
+        $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
+            ->selectRaw("farmMovimientoDetalle.Cantidad")
+            ->leftJoin('FactCatalogoBienesInsumos as INS', 'farmMovimientoDetalle.idProducto', '=', 'INS.IdProducto')
+            ->leftJoin('farmMovimiento AS FM', function ($join) {
+                $join->on('farmMovimientoDetalle.MovNumero', '=', 'FM.MovNumero');
+                $join->on('farmMovimientoDetalle.MovTipo', '=', 'FM.MovTipo');
+            })
+            ->where('FM.idEstadoMovimiento', 1);
+
+        isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
+        isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
+        isset($request['atencionIds']) && $query->where(function ($q) use ($atencionNros) {
+            $q->whereIn('FMV.idCuentaAtencion', $atencionNros);
+            $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
+        });
+        isset($request['codigo']) && $query->where('INS.Codigo', $request['codigo']);
+        isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
 
         return $query;
     }
