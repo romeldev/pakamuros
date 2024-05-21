@@ -1,16 +1,5 @@
 @extends('layouts.ticket.ticketGenerico')
 
-@section('css')
-    <style>
-        .style-detalles {
-            font-size: 13px;
-        }
-        th {
-            font-size: 11px;
-        }
-    </style>
-@endsection
-
 @section('cuerpo')
     
     <div>
@@ -124,7 +113,8 @@
         <h4>RESUMEN DE CAJA</h4>
     </div>
     <div>
-        SUBTOTAL: <span style="float: right;">{{ $subtotal }}</span>
+        SUBTOTAL: 
+        <span style="float: right;">{{ $subtotal }}</span>
     </div>
     <div> 
         EXONERACIONES:

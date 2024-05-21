@@ -1,16 +1,5 @@
 @extends('layouts.ticket.ticketGenerico')
 
-@section('css')
-    <style>
-        .style-detalles {
-            font-size: 13px;
-        }
-        th {
-            font-size: 11px;
-        }
-    </style>
-@endsection
-
 @php
     $programa = $salida->programa;
 @endphp

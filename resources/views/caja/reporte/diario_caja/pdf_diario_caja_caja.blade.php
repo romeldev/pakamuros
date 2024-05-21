@@ -1,8 +1,5 @@
 <html>
 
-<head>
-</head>
-
 <body>
     @php
         /*$datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();

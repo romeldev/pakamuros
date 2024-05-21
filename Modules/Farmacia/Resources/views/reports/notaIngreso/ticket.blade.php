@@ -78,14 +78,5 @@
 @section('fechaCrea',$ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A'))
 @section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
 @section('fechaImpreso',now()->format('d/m/Y h:i A'))
-@section('css')
-<style>
-   .style-detalles {
-        font-size: 13px;
-    }
-    th {
-        font-size: 11px;
-    }
-</style>
-@endsection
+
     

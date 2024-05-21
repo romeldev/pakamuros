@@ -1,9 +1,5 @@
 <html>
 
-<head>
-</head>
-
-
 <body>
 
     <table class="full-width">

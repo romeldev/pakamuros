@@ -6,6 +6,14 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Ticket</title>
     <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
+    <style>
+        .style-detalles {
+            font-size: 13px;
+        }
+        th {
+            font-size: 12px;
+        }
+    </style>
     @yield('css')
 </head>
 <body>
