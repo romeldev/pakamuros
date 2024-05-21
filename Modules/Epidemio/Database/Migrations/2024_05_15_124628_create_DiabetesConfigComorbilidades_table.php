@@ -17,7 +17,7 @@ class CreateDiabetesConfigComorbilidadesTable extends Migration
         Schema::create('DiabetesConfigComorbilidades', function (Blueprint $table) {
             $table->id();
             $table->string('Parametro');
-            $table->array('Codigo');
+            $table->json('Codigo');
         });
 
         $seeder = new DiabetesConfigComorbilidadesTableSeeder();

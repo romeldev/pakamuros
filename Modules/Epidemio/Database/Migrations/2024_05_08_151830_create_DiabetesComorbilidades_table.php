@@ -18,7 +18,7 @@ class CreateDiabetesComorbilidadesTable extends Migration
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
             $table->boolean('HipertensionArt')->default(false);
             $table->boolean('Obesidad')->default(false);
-            $table->boolean('Displidemia')->default(false);
+            $table->boolean('Dislipidemia')->default(false);
             $table->boolean('Anemia')->default(false);
             $table->boolean('HigadoGraso')->default(false);
             $table->boolean('EnfTiroidea')->default(false);
