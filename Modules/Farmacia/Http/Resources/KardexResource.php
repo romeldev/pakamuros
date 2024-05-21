@@ -33,7 +33,7 @@ class KardexResource extends JsonResource
             'Precio'                    => (float)$this->Precio,
             'Total'                     => (float)$this->Total,
             'Codigo'                    => $this->Codigo,
-            'Insumo'                    => $this->insumo,
+            // 'Insumo'                    => $this->insumo,
             'IdEstadoMovimiento'        => $this->idEstadoMovimiento,
             'EstadoColor'               => $this->idEstadoMovimiento == 1 ? 'success' : 'error',
             'Estado'                    => $this->idEstadoMovimiento == 1 ? 'Activo' : 'Anulado',
