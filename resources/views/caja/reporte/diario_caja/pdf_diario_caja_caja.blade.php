@@ -5,13 +5,13 @@
 
 <body>
     @php
-        $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
+        /*$datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
         $getValue = function($codigo) use($datosGenerales) {
             return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
-        };
-        $nombre =  $getValue('NOMBRE');      
+        };*/
+        $nombre =  '';//$getValue('NOMBRE');  
     @endphp
-    <table class="full-width">
+    <!--table class="full-width">
         <tr>
             <td class="text-center">
                 <br>
@@ -23,7 +23,7 @@
                 <h5>REPORTE DE CAJA DIARIO</h5>
             </td>
         </tr>
-    </table>
+    </table-->
     <table class="full-width">
         <tr>
             <td width="" class="pt-3">

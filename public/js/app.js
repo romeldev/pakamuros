@@ -230704,7 +230704,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -230716,7 +230716,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -233569,7 +233569,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -233581,7 +233581,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file ")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -235104,7 +235104,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -235116,7 +235116,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -236154,7 +236154,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -236166,7 +236166,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -237204,7 +237204,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -237216,7 +237216,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)

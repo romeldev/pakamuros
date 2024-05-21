@@ -5,32 +5,7 @@
 
 
 <body>
-    @php
-        $datosGenerales = \Modules\Common\Models\Parametro::where('Tipo', 'DATOS_GENERALES')->get();
-        $getValue = function($codigo) use($datosGenerales) {
-            return $datosGenerales->firstWhere('Codigo', $codigo)->ValorTexto ?? '';
-        };
 
-        $nombre =  $getValue('NOMBRE');
-        $ruc =  $getValue('RUC_EESS');
-        $direccion =  $getValue('DIRECCION');
-        $telefono =  $getValue('TELEFONO');
-
-        $logoHospital = logoHospital('base64');
-    @endphp
-    <table class="full-width">
-        <tr>
-            <td class="text-center">
-                <br>
-                <h4>{{ $nombre }}</h4>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
-                <h5>REPORTE DE CAJA DIARIO</h5>
-            </td>
-        </tr>
-    </table>
     <table class="full-width">
         <tr>
             <td width="" class="pt-3">

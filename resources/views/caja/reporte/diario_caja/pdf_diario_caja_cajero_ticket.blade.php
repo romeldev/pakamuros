@@ -1,66 +1,38 @@
-<html>
+@extends('layouts.ticket.ticketGenerico')
 
-<head>
-</head>
+@section('css')
+    <style>
+        .style-detalles {
+            font-size: 13px;
+        }
+        th {
+            font-size: 11px;
+        }
+    </style>
+@endsection
 
-<body>
-    <table class="full-width">
-        <tr>
-            <td class="text-center">
-                <h4>HOSPITAL GENERAL DE JAÉN</h4>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
-                <h5>REPORTE DE CAJA DIARIO</h5>
-            </td>
-        </tr>
-    </table>
-    <table class="full-width">
-        <tr>
-            <td width="" class="pt-3">
-                <p class="desc">ID Caja:</p>
-            </td>
-            <td width="" class="pt-3">
-                <p class="desc">{{ $cabecera['IdGestionCaja'] }}</p>
-            </td>
-        </tr>
+@section('cuerpo')
+    
+    <div>
+        ID Caja:
+        {{ $cabecera['IdGestionCaja'] }}
+    </div>
+    <div>
+        F. Apertura:</p>
+        {{ $cabecera['FechaApertura'] }}
+    </div>
+    <div>
+        F. Cierre:
+        {{ $cabecera['FechaCierre'] }}
+    <div>
+        Cajero:
+        {{ $cabecera['NombreCajero'] }}
+    </div>
+    <div>
+        TURNO:
+        {{ $cabecera['Turno'] }}
+    </div>
 
-        <tr>
-            <td>
-                <p class="desc">F. Apertura:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['FechaApertura'] }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <td>
-                <p class="desc">F. Cierre:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['FechaCierre'] }}</p>
-            </td>
-        </tr>
-
-        <tr>
-            <td class="align-top">
-                <p class="desc">Cajero:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['NombreCajero'] }}</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <p class="desc">TURNO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $cabecera['Turno'] }}</p>
-            </td>
-        </tr>
-    </table>
     @php
         $subtotal = 0;
         $exoneraciones = 0;
@@ -68,21 +40,21 @@
         $devuelto = 0;
     @endphp
     @foreach ($collection as $keyO => $origen)
-        <div class="title">{{ $keyO }}</div>
+        <div style="margin-top: 5px"><strong>{{ $keyO }}</strong></div>
         <div>
             @foreach ($origen as $keyT => $tipo)
-                <div class="sub-title">{{ $keyT }}</div>
+                <div style="margin-bottom: 5px"><strong>{{ $keyT }}</strong></div>
                 <div>
                     @if ($keyT !== 'N.CREDITO')
-                        <table class="full-width mt-10 mb-10">
-                            <thead class="">
+                        <table class="no-collapse">
+                            <thead>
                                 <tr>
-                                    <th class="border-top-bottom desc-9 text-left">SERIE</th>
-                                    <th class="border-top-bottom desc-9 text-left">NUMERO</th>
-                                    <th class="border-top-bottom desc-9 text-left">SUBT.</th>
-                                    <th class="border-top-bottom desc-9 text-left">EXON.</th>
-                                    <th class="border-top-bottom desc-9 text-left">TOTAL</th>
-                                    <th class="border-top-bottom desc-9 text-left">ESTADO</th>
+                                    <th class="text-left border-bottom border-top">SERIE</th>
+                                    <th class="text-center border-bottom border-top">NUMERO</th>
+                                    <th class="text-center border-bottom border-top">SUBT.</th>
+                                    <th class="text-center border-bottom border-top">EXON.</th>
+                                    <th class="text-center border-bottom border-top">TOTAL</th>
+                                    <th class="text-center border-bottom border-top">ESTADO</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -93,31 +65,31 @@
                                         $total += $comprobante->Total;
                                     @endphp
                                     <tr>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
-                                        <th class="desc-9 text-left font-none">
+                                        <th class="style-detalles text-left">{{ $comprobante->NroSerie }}</th>
+                                        <th class="style-detalles text-left">{{ $comprobante->NroDocumento }}</th>
+                                        <th class="style-detalles text-left">
                                             {{ number_format($comprobante->SubTotal, 2) }}
                                         </th>
-                                        <th class="desc-9 text-left font-none">
+                                        <th class="style-detalles text-left">
                                             {{ number_format($comprobante->Exoneraciones, 2) }}</th>
-                                        <th class="desc-9 text-left font-none">
+                                        <th class="style-detalles text-left">
                                             {{ number_format($comprobante->Total, 2) }}
                                         </th>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->DescripcionEstado }}
+                                        <th class="style-detalles text-left">{{ $comprobante->DescripcionEstado }}
                                         </th>
                                     </tr>
                                 @endforeach
                             </tbody>
                         </table>
                     @else
-                        <table class="full-width mt-10 mb-10">
-                            <thead class="">
+                        <table class="no-collapse">
+                            <thead>
                                 <tr>
-                                    <th class="border-top-bottom desc-9 text-left">SERIE</th>
-                                    <th class="border-top-bottom desc-9 text-left">NUMERO</th>
-                                    <th colspan="2" class="border-top-bottom desc-9 text-left">DOC.AFEC.</th>
-                                    <th class="border-top-bottom desc-9 text-left">TOTAL</th>
-                                    <th class="border-top-bottom desc-9 text-left">TIP.NOTA</th>
+                                    <th class="text-left border-bottom border-top">SERIE</th>
+                                    <th class="text-center border-bottom border-top">NUMERO</th>
+                                    <th colspan="2" class="text-center border-bottom border-top">DOC.AFEC.</th>
+                                    <th class="text-center border-bottom border-top">TOTAL</th>
+                                    <th class="text-center border-bottom border-top">TIP.NOTA</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -129,15 +101,15 @@
                                         $devuelto += (-1)*$comprobante->Total;
                                     @endphp
                                     <tr>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroSerie }}</th>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->NroDocumento }}</th>
-                                        <th colspan="2" class="desc-9 text-left font-none">
+                                        <th class="style-detalles text-left">{{ $comprobante->NroSerie }}</th>
+                                        <th class="style-detalles text-left">{{ $comprobante->NroDocumento }}</th>
+                                        <th colspan="2" class="style-detalles text-left">
                                             {{ $comprobante->serie_afectado . '-' . $comprobante->correlativo_afectado }}
                                         </th>
-                                        <th class="desc-9 text-left font-none">
+                                        <th class="style-detalles text-left">
                                             {{ number_format($comprobante->Total, 2) }}
                                         </th>
-                                        <th class="desc-9 text-left font-none">{{ $comprobante->DescripcionEstado }}
+                                        <th class="style-detalles text-left">{{ $comprobante->DescripcionEstado }}
                                         </th>
                                     </tr>
                                 @endforeach
@@ -148,83 +120,42 @@
             @endforeach
         </div>
     @endforeach
-    <table class="full-width">
-        <tr>
-            <td class="text-left">
-                <h4>RESUMEN DE CAJA</h4>
-            </td>
-        </tr>¿
-    </table>
-    <table class="full-width mb-20">
-        <tr>
-            <td width="" class="pt-3">
-                <p class="desc">SUBTOTAL:</p>
-            </td>
-            <td width="" class="pt-3">
-                <p class="desc">{{ $subtotal }}</p>
-            </td>
-        </tr>
+    <div>
+        <h4>RESUMEN DE CAJA</h4>
+    </div>
+    <div>
+        SUBTOTAL: <span style="float: right;">{{ $subtotal }}</span>
+    </div>
+    <div> 
+        EXONERACIONES:
+        <span style="float: right;">{{ $exoneraciones }}</span>
+    </div>
+    <div> 
+        DEVUELTO:
+        <span style="float: right;">{{ $devuelto }}</span>
+    </div>
+    <div> 
+        TOTAL RECAUDADO:
+        <span style="float: right;">{{ $total }}</span>
+    </div>
 
-        <tr>
-            <td>
-                <p class="desc">EXONERACIONES:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $exoneraciones }}</p>
-            </td>
-        </tr>
-        <tr>
-            <td>
-                <p class="desc">DEVUELTO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $devuelto }}</p>
-            </td>
-        </tr>
+    <div> 
+        Observaciones:
+    </div>
+    
+    <div style="margin-top: 45px; text-align: center;">
+        .......................................
+    </div>
+    <div style="text-align: center;"> 
+        Firma Cajero
+    </div>
+    <div style="margin-top: 45px; text-align: center;">
+        .......................................
+    </div>
+    <div style="text-align: center;"> 
+        Firma Recepción<
+    </div>
 
-        <tr>
-            <td>
-                <p class="desc">TOTAL RECAUDADO:</p>
-            </td>
-            <td>
-                <p class="desc">{{ $total }}</p>
-            </td>
-        </tr>
+@endsection
 
-        <tr>
-            <td>
-                <p class="desc">Observaciones:</p>
-            </td>
-            <td>
-                <p class="desc"></p>
-            </td>
-        </tr>
-    </table>
-    <div class="mb-20 mt-20"></div>
-    <table class="full-width mt-20">
-        <tr>
-            <td width="" class="text-center pt-3">
-                <p class="desc">.......................................</p>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
-                <p class="desc">Firma Cajero</p>
-            </td>
-        </tr>
-    </table>
-    <table class="full-width mt-20">
-        <tr>
-            <td width="" class="text-center pt-3">
-                <p class="desc">.......................................</p>
-            </td>
-        </tr>
-        <tr>
-            <td class="text-center">
-                <p class="desc">Firma Recepción</p>
-            </td>
-        </tr>
-    </table>
-</body>
 
-</html>
