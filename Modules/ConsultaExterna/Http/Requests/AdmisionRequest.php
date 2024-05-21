@@ -4,8 +4,10 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -110,6 +112,8 @@ class AdmisionRequest extends FormRequest
             $validator->after(function ($validator) {
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
+
+                if(!$this->validarQuienAtiendeConsultorio($validator)) return;
 
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
@@ -269,5 +273,30 @@ class AdmisionRequest extends FormRequest
             return false;
         }
         return true;
+    }
+
+    public function validarQuienAtiendeConsultorio($validator){
+
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        $resp = true;
+        
+        // validamos sexo en el servicio
+        if ($servicio->soloTipoSexo == Sexo::MASCULINO || $servicio->soloTipoSexo == Sexo::FEMENINO) {
+            if($servicio->soloTipoSexo != $this->Paciente['IdTipoSexo']){
+                $message = "El Servicio no atiende a este Sexo";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                $resp = false;
+            }
+        }
+
+        // validamos el tipo de edad
+        if ($servicio->TipoEdad != $this->IdTipoEdad) {
+            $message = "El Servicio no atiende este tipo de edad";
+            $validator->errors()->add('Paciente.IdPaciente', $message);
+            $resp = false;
+        }
+
+        return $resp;
+
     }
 }
