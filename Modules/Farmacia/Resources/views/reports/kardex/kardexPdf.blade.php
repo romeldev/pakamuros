@@ -77,7 +77,7 @@
                     $salida += $record['Cantidad'];
                 }
             @endphp
-            <tr>
+            <tr class="{{$saldos < 0 ? 'error-row' : ''}}">
                 <td>{{ $record['FechaCreacion'] }}</td>
                 <td>{{ $record['MovTipo'] }}</td>
                 <td>{{ $record['MovNumero'] }}</td>
@@ -131,5 +131,9 @@
 
     tr:nth-child(even) {
         background-color: #f2f2f2;
+    }
+
+    tr.error-row {
+        background-color: #ffcccc;
     }
 </style>
