@@ -6,6 +6,7 @@ use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
@@ -15,8 +16,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-        dd('test....');
+        dd('test...');
     }
 
     function createPaquete()
