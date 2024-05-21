@@ -48,6 +48,7 @@ class PaqueteResource extends JsonResource
             // 'PasoEstado' => $this->PasoEstado,
 
             'SisTrama' => $this->SisTrama,
+            'Nota' => $this->Nota,
 
         ];
     }
