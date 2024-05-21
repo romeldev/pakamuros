@@ -143,7 +143,7 @@
         .......................................
     </div>
     <div style="text-align: center;"> 
-        Firma Recepción<
+        Firma Recepción
     </div>
 
 @endsection
