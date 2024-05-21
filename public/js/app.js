@@ -62655,7 +62655,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   data: function data() {
     return {
       apiResource: '/archivoclinico/archivero-hc',
-      icon: "mdi-clipboard-check",
+      icon: "mdi-account-box",
       title: "Registro - Archivero",
       dialog: false,
       saving: false,
@@ -63104,7 +63104,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-account",
+      icon: "mdi-account-box",
       title: "Gestión Archivero",
       loading: false,
       form: new Form({
@@ -63259,7 +63259,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         9: true
       },
       apiResource: '/archivoclinico/movimiento-hc',
-      icon: "mdi-clipboard-check",
+      icon: "mdi-folder-move",
       title: "Registro - Movimiento Historia Clínica",
       dialog: false,
       saving: false,
@@ -63781,7 +63781,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 /* harmony default export */ __webpack_exports__["default"] = ({
   data: function data() {
     return {
-      icon: "mdi-clipboard-account",
+      icon: "mdi-folder-move",
       title: "Movimiento - Historia Clínica",
       loading: false,
       form: new Form({
@@ -174622,27 +174622,39 @@ var render = function render() {
       filters: _vm.form
     },
     scopedSlots: _vm._u([{
-      key: "Paciente",
+      key: "FechaIngreso",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(item.FechaIngreso) + " " + _vm._s(item.HoraIngreso) + "\n            ")];
+      }
+    }, {
+      key: "FechaEgreso",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(item.FechaEgreso) + " " + _vm._s(item.HoraEgreso) + "\n            ")];
+      }
+    }, {
+      key: "Paciente",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Paciente)) + "\n            ")];
       }
     }, {
       key: "MedicoIngreso",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.MedicoIngreso)) + "\n            ")];
       }
     }, {
       key: "Especialidad",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref5) {
+        var item = _ref5.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Especialidad)) + "\n            ")];
       }
     }, {
       key: "actions",
-      fn: function fn(_ref4) {
-        var item = _ref4.item;
+      fn: function fn(_ref6) {
+        var item = _ref6.item;
         return [_c("v-btn", {
           attrs: {
             fab: "",
@@ -230692,7 +230704,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -230704,7 +230716,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -233557,7 +233569,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -233569,7 +233581,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file ")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -235092,7 +235104,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -235104,7 +235116,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -236142,7 +236154,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -236154,7 +236166,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -237192,7 +237204,7 @@ var render = function render() {
                     return _vm.formato(item);
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-invoice-text-outline ")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
+              }, [_c("v-icon", [_vm._v("mdi-file-document")])], 1) : _vm._e(), _vm._v(" "), _vm.$can(_vm.permissions, "C") ? _c("v-btn", {
                 attrs: {
                   fab: "",
                   "x-small": "",
@@ -237204,7 +237216,7 @@ var render = function render() {
                     return _vm.formato(item, "oficio");
                   }
                 }
-              }, [_c("v-icon", [_vm._v("mdi-file-document ")])], 1) : _vm._e()];
+              }, [_c("v-icon", [_vm._v("mdi-file")])], 1) : _vm._e()];
             },
             proxy: true
           }], null, true)
@@ -539579,14 +539591,14 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-text-box-check-outline",
+    icon: "mdi-folder-move",
     title: "Movimiento HC",
     to: {
       name: "archivo.movimientohc"
     },
     clave: "MovimientoHistoria"
   }, {
-    icon: "mdi-account",
+    icon: "mdi-account-box",
     title: "Archivero",
     to: {
       name: "archivo.archiverohc"

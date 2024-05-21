@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -85,11 +86,12 @@ class NotaSalidaAlmController extends Controller
         ]);
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaSalida.ticket', compact('salida'))->render();
-            return MPDFClass::makeTicket($html,  $formato);
+            //return MPDFClass::makeTicket($html,  $formato);
+            return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.notaSalida.oficio', compact('salida'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");

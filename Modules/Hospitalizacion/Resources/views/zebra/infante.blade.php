@@ -1,6 +1,9 @@
 <!DOCTYPE html>
 <html lang="en">
-
+    @php
+        $logoHospital = logoHospital('base64'); 
+    @endphp
+<head>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -84,8 +87,11 @@
                         </div>
                     </td>
                     <td>
-                        <img src="{{ public_path('img/hosp-svg.jpg') }}" alt=""
-                            style="width: 100px; height: 35px;">
+                        @if ($logoHospital)
+                            <img src="{{ $logoHospital }}" alt="Logo" style="width: 45px; height: 45px;">
+                        @endif
+                        <!--img src="{{ public_path('img/hosp-svg.jpg') }}" alt=""
+                            style="width: 100px; height: 35px;"-->
                     </td>
                     <td class="pl-10">
                         <img src={{ 'data:image/png;base64,' . DNS1D::getBarcodePNG($data['nroDoc'], 'C128') }}
