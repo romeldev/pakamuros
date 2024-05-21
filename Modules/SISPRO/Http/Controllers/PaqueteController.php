@@ -11,6 +11,7 @@ use Modules\SISPRO\Http\Resources\PaqueteResource;
 use Modules\SISPRO\Http\Resources\PaqueteShowResource;
 use Modules\SISPRO\Models\Paquete;
 use App\SIGH\Models\Common\Auditoria;
+use Illuminate\Support\Facades\Http;
 
 class PaqueteController extends Controller
 {
@@ -21,6 +22,9 @@ class PaqueteController extends Controller
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
+
+        $request->tramas = $this->consultarTramas( $data->pluck('Nombre')->toArray() );
+        // $this->consultarTramas( $data->pluck('Nombre')->toArray() );
 
         return PaqueteResource::collection($data);
     }
@@ -135,4 +139,49 @@ class PaqueteController extends Controller
         $res['paquete'] = new PaqueteResource($paquete);
         return response()->json(['data' => $res]);
     }
+
+    public function observacionesTrama(Paquete $paquete)
+    {
+        $data = [
+            'status' => false,
+            'message' => 'No se encontraron observaciones',
+            'data' => null,
+        ];
+        try {
+            $url = config('app.pkoc_url').'/api/tramas/'.$paquete->Nombre;
+            $res = Http::post($url);
+            if($res->status() == 200){
+                $trama = $res->json()['data'];
+                $data['status'] = true;
+                $data['message'] = 'Consulta existosa!';
+                $data['data'] = $trama;
+            }
+        } catch (\Exception $e) {
+            $data['message'] = $e->getMessage();
+        }
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function consultarTramas($paquetes=[])
+    {
+        $data = [];
+        if(count($paquetes)) {
+            try {
+                $url = config('app.pkoc_url').'/api/tramas/progreso';
+                $res = Http::post($url, [
+                    'paquetes' => $paquetes
+                ]);
+                if($res->status() == 200){
+                    $data = $res->json()['data'];
+                }
+            } catch (\Exception $e) {
+                dd($e->getMessage());
+            }
+        }
+
+        return collect($data);
+    }
 }
+
+

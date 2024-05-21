@@ -48,6 +48,8 @@ class KardexController extends Controller
             return $mpdf->stream('Kardex de farmacia' . Carbon::now() . '.pdf');
         } else {
             $resources['records'] = KardexResource::collection($data)->resolve();
+            $resources['filtros'] = $filtros;
+            $resources['saldoIni'] = $saldoIni;
             return (new CommonExport())->resources($resources, 'farmacia::reports.kardex.kardexExcel')->download('Kardex de farmacia' . Carbon::now() . '.xlsx');
         }
     }

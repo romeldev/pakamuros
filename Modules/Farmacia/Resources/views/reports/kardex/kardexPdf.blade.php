@@ -57,12 +57,18 @@
         </tr>
     </thead>
     <tbody>
+        <tr>
+            <td></td>
+            <td colspan="2">{{ '<<SALDOS>>' }}</td>
+            <td colspan="2">{{ $saldos }}</td>
+            <td>{{ $saldos }}</td>
+            <td colspan="10"></td>
+        </tr>
         @foreach ($resources['records'] as $record)
             @php
                 if ($record['MovTipo'] == 'E') {
                     $saldos += $record['Cantidad'];
                 } else {
-                    // dd($saldos, $saldos + $record['Cantidad'] );
                     $saldos -= $record['Cantidad'];
                 }
             @endphp
