@@ -16,9 +16,7 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Http::get(config('app.pkoc_url').'/api/tramas/0000421020240210087.zip');
-
-        dd($data->status(), $data->json());
+        dd('test...');
     }
 
     function createPaquete()
