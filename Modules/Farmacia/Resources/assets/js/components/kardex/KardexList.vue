@@ -50,7 +50,8 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form"
+                @dblclick:row="openTicket($event)">
 
                 <template slot="TipoConcepto" slot-scope="{ item }">
                     {{ item.TipoConcepto | capitalize }}
@@ -184,6 +185,15 @@ export default {
                 valid = false;
             }
             return valid;
+        },
+        openTicket(item) {
+            let url = null;
+            if (item.MovTipo == 'S') {
+                url = `/farmacia/nota/salida/${item.MovNumero}/ticket`
+            } else {
+                url = `/farmacia/nota/ingreso/${item.MovNumero}/ticket`
+            }
+            window.open(url, '_blank');
         }
     },
 };
