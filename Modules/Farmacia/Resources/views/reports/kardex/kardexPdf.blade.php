@@ -78,7 +78,7 @@
                     $saldos -= $record['Cantidad'];
                     $salida += $record['Cantidad'];
                 }
-                $class = $record['Saldo'] < 0 ? 'error-row red--text' : 'black--text';
+                $class = $saldos < 0 ? 'error-row red--text' : 'black--text';
             @endphp
             <tr class="{{ $class }}">
                 <td>{{ $record['FechaCreacion'] }}</td>
