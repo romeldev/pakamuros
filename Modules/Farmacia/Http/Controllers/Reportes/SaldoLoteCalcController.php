@@ -51,7 +51,7 @@ class SaldoLoteCalcController extends Controller
             ->orderBy('SaldoCalcView.Lote', 'ASC');
 
         isset($request['almacenId']) &&  $query->where('ALM.IdAlmacen', $request['almacenId']);
-        isset($request['negativos']) &&  $query->where('SaldoCalcView.Saldo', '<', 0);
+        isset($request['negativos']) && $request['negativos'] == 'true' &&  $query->where('SaldoCalcView.Saldo', '<', 0);
         isset($request['codigo']) &&  $query->where('INS.Codigo',  $request['codigo']);
 
 
