@@ -14,11 +14,13 @@
     $saldos = $saldoIni;
     $ingreso = $saldoIni;
     $salida = 0;
+    $farm = \App\SIGH\Models\Common\FarmAlmacen::find($filtros['almacenId']);
 @endphp
 <table width="100%">
     <tr>
         <td class="text-center">
             <strong><span class="font-size-10">KARDEX DE FARMACIA</span></strong> <br>
+            <span class="font-size-12">{{ capitalize($farm->descripcion) }}</span> <br>
             <span class="font-size-12">Desde: {{ $filtros['fechaInicio'] }} - Hasta: {{ $filtros['fechaFin'] }}</span>
             <br>
             @if (isset($filtros['codigo']))
@@ -27,11 +29,11 @@
                     $prods = \App\SIGH\Models\Facturacion\CatalogoBienInsumo::whereIn('Codigo', $codigos)->get();
                     $prods_text = $prods
                         ->map(function ($item) {
-                            return '(' . $item->Codigo . ')' . $item->Nombre;
+                            return '(' . $item->Codigo . ') ' . $item->Nombre;
                         })
                         ->implode(', ');
                 @endphp
-                <span class="font-size-12">Producto: {{ $prods_text }} </span>
+                <span class="font-size-12">Producto: {{ capitalize($prods_text) }} </span>
             @endif
             <br>
         </td>
@@ -77,21 +79,21 @@
                     $salida += $record['Cantidad'];
                 }
             @endphp
-            <tr class="{{$saldos < 0 ? 'error-row' : ''}}">
+            <tr class="{{ $saldos < 0 ? 'error-row' : '' }}">
                 <td>{{ $record['FechaCreacion'] }}</td>
                 <td>{{ $record['MovTipo'] }}</td>
                 <td>{{ $record['MovNumero'] }}</td>
                 <td>{{ $record['MovTipo'] == 'E' ? $record['Cantidad'] : null }}</td>
                 <td>{{ $record['MovTipo'] == 'S' ? $record['Cantidad'] : null }}</td>
                 <td>{{ $saldos }}</td>
-                <td>{{ $record['TipoConcepto'] }}</td>
-                <td>{{ $record['TipoOperacion'] }}</td>
+                <td>{{ capitalize($record['TipoConcepto']) }}</td>
+                <td>{{ capitalize($record['TipoOperacion']) }}</td>
                 <td>{{ $record['NroDoc'] }}</td>
-                <td>{{ $record['Origen'] }}</td>
-                <td>{{ $record['Destino'] }}</td>
-                <td>{{ $record['Paciente'] }}</td>
-                <td>{{ $record['Prescriptor'] }}</td>
-                <td>{{ $record['ServicioIngreso'] }}</td>
+                <td>{{ capitalize($record['Origen']) }}</td>
+                <td>{{ capitalize($record['Destino']) }}</td>
+                <td>{{ capitalize($record['Paciente']) }}</td>
+                <td>{{ capitalize($record['Prescriptor']) }}</td>
+                <td>{{ capitalize($record['ServicioIngreso']) }}</td>
                 <td>{{ $record['Lote'] }}</td>
                 <td>{{ $record['FechaVencimiento'] ? \Carbon\Carbon::parse($record['FechaVencimiento'])->format('d-m-Y') : null }}
                 <td>{{ $record['IdCuentaAtencion'] }}</td>
