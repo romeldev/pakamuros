@@ -78,8 +78,9 @@
                     $saldos -= $record['Cantidad'];
                     $salida += $record['Cantidad'];
                 }
+                $class = $record['Saldo'] < 0 ? 'error-row red--text' : 'black--text';
             @endphp
-            <tr class="{{ $saldos < 0 ? 'error-row' : '' }}">
+            <tr class="{{ $class }}">
                 <td>{{ $record['FechaCreacion'] }}</td>
                 <td>{{ $record['MovTipo'] }}</td>
                 <td>{{ $record['MovNumero'] }}</td>
