@@ -86,14 +86,14 @@
                 <td>{{ $record['MovTipo'] == 'E' ? $record['Cantidad'] : null }}</td>
                 <td>{{ $record['MovTipo'] == 'S' ? $record['Cantidad'] : null }}</td>
                 <td>{{ $saldos }}</td>
-                <td>{{ capitalize($record['TipoConcepto']) }}</td>
-                <td>{{ capitalize($record['TipoOperacion']) }}</td>
+                <td>{{ $record['TipoConcepto'] }}</td>
+                <td>{{ $record['TipoOperacion'] }}</td>
                 <td>{{ $record['NroDoc'] }}</td>
-                <td>{{ capitalize($record['Origen']) }}</td>
-                <td>{{ capitalize($record['Destino']) }}</td>
-                <td>{{ capitalize($record['Paciente']) }}</td>
-                <td>{{ capitalize($record['Prescriptor']) }}</td>
-                <td>{{ capitalize($record['ServicioIngreso']) }}</td>
+                <td>{{ $record['Origen'] }}</td>
+                <td>{{ $record['Destino'] }}</td>
+                <td>{{ $record['Paciente'] }}</td>
+                <td>{{ $record['Prescriptor'] }}</td>
+                <td>{{ $record['ServicioIngreso'] }}</td>
                 <td>{{ $record['Lote'] }}</td>
                 <td>{{ $record['FechaVencimiento'] ? \Carbon\Carbon::parse($record['FechaVencimiento'])->format('d-m-Y') : null }}
                 <td>{{ $record['IdCuentaAtencion'] }}</td>
