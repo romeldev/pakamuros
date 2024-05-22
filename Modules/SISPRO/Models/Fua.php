@@ -862,8 +862,8 @@ class Fua extends ModelSISPRO {
 
         // 41. Número de hoja de referencia
         // dd('OrigenRefNumeroFormat', $this->OrigenRefNumeroFormat);
-        // $trama->setValue(41, $this->OrigenRefNumeroFormat);
-        $trama->setValue(41, $this->OrigenRefNumero);
+        $trama->setValue(41, $this->OrigenRefNumeroFormat);
+        // $trama->setValue(41, $this->OrigenRefNumero);
 
         // 42. Prestación principal de la atención
         $trama->setValue(42, $this->CodigoPrestacion);
