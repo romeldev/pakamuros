@@ -205213,7 +205213,7 @@ var render = function render() {
             }
           }, [item.IdCita ? _c("span", [_c("span", {
             staticClass: "mr-3"
-          }, [_vm._v("H: " + _vm._s(item.NroHistoria))]), _vm._v(" "), _c("span", {
+          }, [_vm._v("N° Archivo: " + _vm._s(item.NroHistoria))]), _vm._v(" "), _c("span", {
             staticClass: "mr-3"
           }, [_vm._v("C: " + _vm._s(item.IdCuenta))]), _vm._v(" "), _c("span", {
             staticClass: "mr-3"
@@ -205354,13 +205354,11 @@ var render = function render() {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.ApellidosNombres))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
-    }, [_vm._v(_vm._s(cita.NroHistoria))]), _vm._v(" "), _c("td", {
-      staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.IdCuenta))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.TipoFinanciamiento))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
-    }, [_vm._v("\n            " + _vm._s(_vm.$moment(cita.FechaSolicitud).format("YYYY-MM-DD") + " " + cita.HoraSolicitud) + "\n        ")]), _vm._v(" "), _c("td", {
+    }, [_vm._v("\n            " + _vm._s(_vm.$moment(cita.FechaSolicitud).format("DD-MM-YYYY") + " " + cita.HoraSolicitud) + "\n        ")]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.UsuarioCrea))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom text-center"
@@ -205394,8 +205392,6 @@ var staticRenderFns = [function () {
   }, [_vm._v("HF")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
   }, [_vm._v("PACIENTE")]), _vm._v(" "), _c("th", {
-    staticClass: "border-bottom"
-  }, [_vm._v("N°ARCHIVO")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
   }, [_vm._v("N°CUENTA")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
@@ -211901,7 +211897,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.form.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
+  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.$moment(_vm.form.Fecha).format("DD-MM-YYYY")) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.programacion.Fecha ? _vm.$moment((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha).format("DD-MM-YYYY") : "") + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
     return x.IdMedico == _vm.programacion.IdMedico;
   })) === null || _vm$medicos$find === void 0 ? void 0 : _vm$medicos$find.ApellidosNombres) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Consultorio: ")]), _vm._v(_vm._s((_vm$servicios$find = _vm.servicios.find(function (x) {
     return x.IdServicio == _vm.programacion.IdServicio;
