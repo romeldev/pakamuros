@@ -83,7 +83,7 @@
         </tr>
         @foreach ($mov->detalles as $detalle)
             <tr>
-                <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
+                <td class="style-detalles text-left">{{ $detalle->bien->CodigoNombre }}</td>
                 <td class="style-detalles align-top text-center">
                     {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
                 </td>

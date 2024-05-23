@@ -208,6 +208,7 @@
 import { mapActions, mapState } from "vuex";
 import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
+import moment from "moment";
 export default {
     components: { BuscadorServMed, BuscarDiagnostico },
     data: () => ({
@@ -239,7 +240,7 @@ export default {
             IdPaciente: null,
             NroHistoriaClinica: null,
             Paciente: null,
-            FechaHoraPrescribe: null,
+            FechaHoraPrescribe: moment().format("YYYY-MM-DDTHH:mm"),
             IdPaquete: null,
             IdReceta: null,
             IAFANoCubre: false,
@@ -467,7 +468,7 @@ export default {
             if (this.form.IdCuenta != item.IdCuentaAtencion) {
                 this.form.IdCuenta = item.IdCuentaAtencion;
             }
-            this.form.IdTipoReceta = this.form.TipoVenta === 'D' ? 1 : 2;
+            this.form.IdTipoReceta = 1;
             this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
             this.form.IdPrescriptor = item.IdMedicoIngreso;
             this.form.IdCuenta = item.IdCuentaAtencion;
