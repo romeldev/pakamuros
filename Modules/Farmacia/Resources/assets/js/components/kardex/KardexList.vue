@@ -23,8 +23,8 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details="auto" dense
-                            v-mask="'################'" outlined clearable @keydown.enter="getData()">
+                        <v-text-field label="Lote" v-model="form.lote" hide-details="auto" dense outlined clearable
+                            @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -89,12 +89,8 @@ export default {
         permissions: "NS",
         form: new Form({
             almacenId: null,
-            conceptoId: null,
-            comprobante: null,
-            movNumero: null,
-            documentoNumero: null,
+            lote: null,
             codigo: null,
-            empleadosId: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
