@@ -16,7 +16,48 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('test...');
+        $password = '3567FuaE92662';
+        $path = public_path('example/0000421020240500037.zip');
+        $out = public_path('example/demo.zip');
+    
+        
+        // $data = $this->readZip($path, $password);
+
+        $this->generaZip($out, $password);
+
+        dd('ok');
+    }
+
+    public function generaZip($path, $password)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
+            $zip->setPassword($password);
+            $zip->addFromString('example.txt', 'contenido de ejemplo');
+            $zip->close();
+        }
+    }
+
+    function readZip($path, $password)
+    {
+        $files = [];
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::RDONLY) === TRUE) {
+            $zip->setPassword($password);
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                if($zip->getFromIndex($i)===false) {
+                    throw new \Exception('Error al abrir el archivo. Verifique la contraseña');
+                }
+
+                $filename = $zip->getNameIndex($i);
+                if (strtoupper(pathinfo($filename, PATHINFO_EXTENSION)) == 'TXT') {
+                    $files[$filename] = $zip->getFromIndex($i);
+                }
+            }
+            $zip->close();
+        }
+
+        return $files;
     }
 
     function createPaquete()
@@ -66,108 +107,6 @@ class TestController extends Controller
         }
     }
 
-
-    public function leerObservacionesPaquetes()
-    {
-        // limite de memoria ilimitado
-        ini_set('memory_limit', '-1');
-
-        $folderObservados = "C:\\Users\\romel\\Desktop\\procesados";
-
-        // leer todos los archivos tipo txt del folder
-        $files = glob($folderObservados."/*.txt");
-
-        $items = [];
-
-        $fuas = [];
-
-        // leer contenido de cada archivo
-        foreach($files as $file)
-        {
-            $contents = file_get_contents($file);
-            $lines = explode("\n", $contents);
-
-
-            foreach($lines as $line) {
-
-                if( trim($line) == '') continue;
-
-                // buscar aparicion de la tercera barra
-                $pos = $this->findThirdOccurrence($line, '|');
-                if($pos==-1) continue;
-
-                $codigoValue = trim(substr($line, 0, $pos));
-                $message = trim(substr($line, $pos+1));
-
-                $codigoParts = explode('|', $codigoValue);
-
-
-                $ipress = (int) $codigoParts[0];
-                $lote = (int) $codigoParts[1];
-                $numero = (int) $codigoParts[2];
-
-                $codigoParts = [
-                    $ipress,
-                    $lote,
-                    $numero,
-                ];
-
-                $codigo = implode('-', $codigoParts);
-
-                $fuas[$codigo]['ipress'] = $ipress;
-                $fuas[$codigo]['lote'] = $lote;
-                $fuas[$codigo]['numero'] = $numero;
-                $fuas[$codigo]['messages'][] = $message;
-            }
-
-
-            $lines = collect($lines)->filter(function($line){
-                return trim($line) != '';
-            })->toArray();
-
-            $items = array_merge($items, $lines);
-        }
-
-        $fuas = collect(array_values($fuas));
-
-
-        $fuasReferencia = $fuas->filter(function($fua){
-            $arrayMessages = $fua['messages'];
-            $search = "atencion:ate_nrohojareferencia";
-
-            // verificar si $search esta contenido dentro de algun mensaje
-            $exist = collect($arrayMessages)->filter(function($message) use ($search){
-                return strpos($message, $search) !== false;
-            })->count()>0;
-
-            return $exist;
-        });
-
-        $fuasContraref = $fuas->filter(function($fua){
-            $arrayMessages = $fua['messages'];
-            $search = "atencion:ate_numhojacontrarefiere";
-
-            // verificar si $search esta contenido dentro de algun mensaje
-            $exist = collect($arrayMessages)->filter(function($message) use ($search){
-                return strpos($message, $search) !== false;
-            })->count()>0;
-
-            return $exist;
-        });
-
-        dd([
-            'fuas' => $fuas->count(),
-            'fuasReferencia' => $fuasReferencia->count(),
-            'fuasContraRef' => $fuasContraref->count(),
-            'fuasContraRefData' => $fuasContraref,
-        ]);
-
-        dd( count($items), $fuas[0]);
-
-        dd($files);
-
-      
-    }
 
     function findThirdOccurrence($text, $character) {
         $count = 0;
