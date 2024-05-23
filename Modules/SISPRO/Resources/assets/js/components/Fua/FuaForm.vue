@@ -77,13 +77,36 @@
                             background-color="primary"
                             dark
                         >
-                            <v-tab>CABECERA</v-tab>
-                            <!-- <v-tab>HOJA REF/CONT</v-tab> -->
-                            <v-tab>DIAGNÓSTICOS</v-tab>
-                            <v-tab>FARMACIA</v-tab>
-                            <v-tab>PROCEDIMIENTOS</v-tab>
-                            <v-tab>PREVENTIVOS</v-tab>
-                            <v-tab>OBSERVACIÓN</v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="errorAtencion">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                CABECERA
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Diagnosticos')">mdi-alert-circle</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                DIAGNÓSTICOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Medicamentos') || hasErrorDetalles('Insumos')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                FARMACIA
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Procedimientos')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                PROCEDIMIENTOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Smis')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                PREVENTIVOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                OBSERVACIÓN
+                            </v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -108,6 +131,8 @@
                                 <FuaDiagnosticos
                                     :items="form.Diagnosticos"
                                     :form="form"
+                                    form-key="Diagnosticos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -116,13 +141,15 @@
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Medicamentos"
+                                    :readonly="readonly"
                                 />
 
-                                <FuaInsumos
+                                <FuaInsumos class="mt-3"
                                     :items="form.Insumos"
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Insumos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -397,6 +424,10 @@ export default {
     },
 
     computed: {
+        readonly() {
+            return ['show', 'delete'].includes(this.action)
+        },
+
         _nroFormatoDisa() {
             if(this.action!=='create'){
                 return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
@@ -416,9 +447,31 @@ export default {
         readonly() {
             return ['show', 'delete', 'preview'].includes(this.action)
         }
+
+        allErrors() {
+            return this.form.errors.all()
+        },
+
+        errorAtencion() {
+            return false
+        },
+
+        errorPreventivos() {
+            return false
+        },
+
+        errorObservacion() {
+            return false
+        },
+
     },
 
     methods: {
+        hasErrorDetalles(key) {
+            const regex = new RegExp(`^${key}`);
+            return Object.keys(this.allErrors).some( error => regex.test(error));
+        },
+
         goHistoria(){
             window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
         },

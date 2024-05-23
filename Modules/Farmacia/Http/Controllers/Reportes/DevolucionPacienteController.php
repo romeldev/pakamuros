@@ -28,12 +28,12 @@ class DevolucionPacienteController extends Controller
         if ($formato === 'pdf') {
             $mpdf = new MPDFClass(["margin_top" => 22, "format" => "A4"]);
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadView('farmacia::reports.devolucion.paciente', compact('data','filtros'));
+            $mpdf->loadView('farmacia::reports.devolucion.devolucionPacientePdf', compact('data','filtros'));
             return $mpdf->stream('Devoluciones paciente ' . Carbon::now() . '.pdf');
         } else{
             $resources['records'] = $data;
             $resources['filters'] = $filtros;
-            return (new CommonExport())->resources($resources, 'farmacia::reports.devolucion.pacienteExcel')->download('Devolucion por Pacientes' . Carbon::now() . '.xlsx');
+            return (new CommonExport())->resources($resources, 'farmacia::reports.devolucion.devolucionPacienteExcel')->download('Devolucion por Pacientes' . Carbon::now() . '.xlsx');
         }
     }
 

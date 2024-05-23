@@ -16282,7 +16282,7 @@ class Procedure
 	}
 
 	public static function ActualizaIdPacienteEnTodasLasTablasSegunNroCuenta($IdPacienteNew, $IdCuentaAtencion, $IdAtencion, $IdCama) {
-		$data = self::DB()->select("EXEC ActualizaIdPacienteEnTodasLasTablasSegunNroCuenta ?,?,?,?", [$IdPacienteNew, $IdCuentaAtencion, $IdAtencion, $IdCama]);
+		$data = self::DB()->statement("EXEC ActualizaIdPacienteEnTodasLasTablasSegunNroCuenta ?,?,?,?", [$IdPacienteNew, $IdCuentaAtencion, $IdAtencion, $IdCama]);
 		return $data;
 	}
 

@@ -133,6 +133,8 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.USUARIO', $request->Usuario);
         $this->updateValue('ARFSIS.CLAVE', $request->Clave);
         $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
+        $this->updateValue('ARFSIS.PKOC_ACTIVO', $request->PkocActivo);
+        $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
     }
 
     public function getLogosAttribute()
@@ -219,6 +221,8 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('ARFSIS.USUARIO'),
             'Clave' => $this->getValue('ARFSIS.CLAVE'),
             'Activo' => $this->getValue('ARFSIS.ACTIVO'),
+            'PkocActivo' => $this->getValue('ARFSIS.PKOC_ACTIVO'),
+            'PkocUrl' => $this->getValue('ARFSIS.PKOC_URL'),
         ];
     }
 

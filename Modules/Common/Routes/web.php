@@ -49,6 +49,7 @@ Route::prefix('common')->group(function() {
 
 
     Route::get('/select/establecimientos', 'SelectController@establecimientos');
+    Route::get('/select/departamentos', 'SelectController@departamentos');
     Route::get('/select/procedimientos', 'SelectController@procedimientos');
     Route::get('/search/{func}', 'SearchController@index');
     Route::post('/search/consultaSis', 'SearchController@consultaSis');
@@ -127,11 +128,19 @@ Route::prefix('common')->group(function() {
         Route::apiResource('/establecimientos','EstablecimientoController')
         ->parameters(['establecimientos' => 'establecimientos']);
 
+        Route::apiResource('/departamentos','DepartamentoHospitalController')
+        ->parameters(['departamentos' => 'departamentos']);
+
 
     Route::apiResource('/tipos-empleados','TipoEmpleadoController')
         ->parameters(['tipos-empleados' => 'tipoEmpleado']);
 
     Route::apiResource('/catalogo-especialidades','CatalogoEspecialidadController')
         ->parameters(['catalogo-especialidades' => 'catalogoEspecialidad']);
+
+
+    Route::apiResource('/auditorias','AuditoriaController')
+        ->parameters(['auditorias' => 'auditoria'])
+        ->only(['index','show']);
 
 });

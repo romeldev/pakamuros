@@ -320,7 +320,7 @@ export default {
         9 : true
       },
       apiResource: '/archivoclinico/movimiento-hc',
-      icon: "mdi-clipboard-check",
+      icon: "mdi-folder-move",
       title: "Registro - Movimiento Historia Clínica",
       dialog: false,
       saving: false,
