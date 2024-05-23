@@ -148,7 +148,11 @@ class MPDFClass
      */
     public function loadView($view, $data = [], $mergeData = [])
     {
-        return $this->loadHTML(View::make($view, $data, $mergeData)->render());
+        $html = View::make($view, $data, $mergeData)->render();
+        if (strlen($html) > ini_get('pcre.backtrack_limit')) {
+            ini_set('pcre.backtrack_limit', strlen($html) + 1000);
+        }
+        return $this->loadHTML($html);
     }
     /**
      * Load a View and convert to HTML
