@@ -6,6 +6,7 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
@@ -277,6 +278,7 @@ class AdmisionRequest extends FormRequest
 
     public function validarQuienAtiendeConsultorio($validator){
 
+        //dd($this->Paciente);
         $servicio = Servicio::find($this->IdServicioIngreso);
         $resp = true;
         
@@ -289,9 +291,15 @@ class AdmisionRequest extends FormRequest
             }
         }
 
-        // validamos el tipo de edad
-        if ($servicio->TipoEdad != $this->IdTipoEdad) {
-            $message = "El Servicio no atiende este tipo de edad";
+        // validamos dias de atencion en el servicio
+        $fechaNacimiento = Carbon::parse($this->Paciente['FechaNacimiento']);
+        $fechaIngreso    = Carbon::parse($this->FechaIngreso);
+        $edadPacienteDias = $fechaNacimiento->diffInDays($fechaIngreso)-1;
+
+        if ($edadPacienteDias >= $servicio->MinimaEdad && $edadPacienteDias <= $servicio->maximaEdad) {
+            $resp = true;
+        }else {
+            $message = "El Servicio atiende a pacientes con edad en días [". $servicio->MinimaEdad." - ". $servicio->maximaEdad."] el paciente tiene ".$edadPacienteDias.' días';
             $validator->errors()->add('Paciente.IdPaciente', $message);
             $resp = false;
         }

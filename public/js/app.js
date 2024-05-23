@@ -92342,6 +92342,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       programacionesByServicio: [],
       servicios: [],
       medicos: [],
+      medicoslist: [],
       loadingProgramaciones: false,
       loadingMedicos: false,
       citas: []
@@ -92406,29 +92407,37 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }
       return consultorios;
     },
-    medicosComp: function medicosComp() {
-      var _this3 = this;
-      var medicos = this.medicos;
-      if (this.form.IdEspecialidad) {
-        var especialidad = this.especialidades.find(function (x) {
-          return x.value == _this3.form.IdEspecialidad;
-        });
-        medicos = medicos.filter(function (medico) {
-          return especialidad.IdMedicos.includes(medico.IdMedico);
-        });
+    medicosComp: {
+      get: function get() {
+        var _this3 = this;
+        var medicos = this.medicos;
+        if (!this.form.IdServicio) {
+          medicos = this.medicoslist;
+        }
+        if (this.form.IdEspecialidad) {
+          var especialidad = this.especialidades.find(function (x) {
+            return x.value == _this3.form.IdEspecialidad;
+          });
+          medicos = medicos.filter(function (medico) {
+            return especialidad.IdMedicos.includes(medico.IdMedico);
+          });
+        }
+        if (this.form.Fecha && this.programacionesByServicio.length > 0) {
+          var idsFecha = this.programacionesByServicio.filter(function (x) {
+            return x.Fecha == _this3.form.Fecha;
+          }).map(function (x) {
+            return x.IdMedico;
+          });
+          idsFecha = _toConsumableArray(new Set(idsFecha));
+          return medicos.filter(function (medico) {
+            return idsFecha.includes(medico.IdMedico);
+          });
+        }
+        return medicos;
+      },
+      set: function set(newValue) {
+        this.medicos = newValue;
       }
-      if (this.form.Fecha && this.programacionesByServicio.length > 0) {
-        var idsFecha = this.programacionesByServicio.filter(function (x) {
-          return x.Fecha == _this3.form.Fecha;
-        }).map(function (x) {
-          return x.IdMedico;
-        });
-        idsFecha = _toConsumableArray(new Set(idsFecha));
-        return medicos.filter(function (medico) {
-          return idsFecha.includes(medico.IdMedico);
-        });
-      }
-      return medicos;
     },
     programacionesFiltradas: function programacionesFiltradas() {
       var _this4 = this;
@@ -92519,343 +92528,397 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
+              //this.medicos = this.medicoslist; // agregado
+              _this9.medicosComp = _this9.medicoslist; // agregado
+              console.log('medicos::' + JSON.stringify(_this9.medicosComp));
               _this9.form.IdMedico = null;
               _this9.programaciones = [];
               _this9.programacionesByServicio = [];
-              _context2.next = 5;
+              _context2.next = 7;
               return _this9.changeMedico();
-            case 5:
+            case 7:
               if (_this9.form.IdEspecialidad) {
-                _context2.next = 7;
+                _context2.next = 9;
                 break;
               }
               return _context2.abrupt("return");
-            case 7:
-              _context2.next = 9;
-              return _this9.getProgramaciones();
             case 9:
+              _context2.next = 11;
+              return _this9.getProgramaciones();
+            case 11:
               _this9.programacionesByServicio = _this9.programaciones;
-            case 10:
+            case 12:
             case "end":
               return _context2.stop();
           }
         }, _callee2);
       }))();
     },
-    changeMedico: function changeMedico() {
+    changeConsultorio2: function changeConsultorio2() {
       var _this10 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var uniqueIdMedicos;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _this10.form.IdServicio = null;
-              _context3.next = 3;
-              return _this10.changeConsultorio();
-            case 3:
-              if (!_this10.form.IdMedico && _this10.programacionesByServicio.length != 0) {
-                _this10.programaciones = _this10.programacionesByServicio;
+              //console.log('medicos::'+JSON.stringify(this.medicos));
+              //await this.changeMedico()
+              _this10.form.IdProgramacion = null;
+              _this10.form.Fecha = null;
+              _this10.$refs.CitaCupos.clear();
+              if (_this10.programacionesByServicio.length === 0) {
+                //await this.getProgramaciones()
+              } else {
+                _this10.programaciones = _this10.programacionesByServicio.filter(function (x) {
+                  return x.IdServicio == _this10.form.IdServicio;
+                });
+                uniqueIdMedicos = _toConsumableArray(new Set(_this10.programaciones.map(function (item) {
+                  return item.IdMedico;
+                })));
+                console.log('data medicos::' + JSON.stringify(uniqueIdMedicos));
+                _this10.medicos = _this10.medicoslist.filter(function (medico) {
+                  return uniqueIdMedicos.includes(medico.IdMedico);
+                });
+                if (!_this10.form.IdMedico) _this10.form.IdMedico = uniqueIdMedicos[0];
               }
-              if (_this10.form.IdMedico) {
-                _context3.next = 6;
-                break;
-              }
-              return _context3.abrupt("return");
-            case 6:
-              if (!(_this10.programacionesByServicio.length === 0)) {
-                _context3.next = 11;
-                break;
-              }
-              _context3.next = 9;
-              return _this10.getProgramaciones();
-            case 9:
-              _context3.next = 12;
-              break;
-            case 11:
-              _this10.programaciones = _this10.programacionesByServicio.filter(function (x) {
-                return x.IdMedico == _this10.form.IdMedico;
-              });
-            case 12:
+            case 4:
             case "end":
               return _context3.stop();
           }
         }, _callee3);
       }))();
     },
-    changeConsultorio: function changeConsultorio() {
+    changeMedico: function changeMedico() {
       var _this11 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _this11.form.IdProgramacion = null;
+              //this.form.IdServicio = null //comentado
+              if (!_this11.form.IdMedico) {
+                _this11.form.IdServicio = null;
+                _this11.form.IdProgramacion = null;
+                _this11.form.Fecha = null;
+              }
               _context4.next = 3;
-              return _this11.changeProgramacion();
+              return _this11.changeConsultorio();
             case 3:
-              if (_this11.form.IdServicio) {
-                _context4.next = 5;
+              if (!_this11.form.IdMedico && _this11.programacionesByServicio.length != 0) {
+                _this11.programaciones = _this11.programacionesByServicio;
+              }
+              if (_this11.form.IdMedico) {
+                _context4.next = 6;
                 break;
               }
               return _context4.abrupt("return");
-            case 5:
+            case 6:
+              if (!(_this11.programacionesByServicio.length === 0)) {
+                _context4.next = 11;
+                break;
+              }
+              _context4.next = 9;
+              return _this11.getProgramaciones();
+            case 9:
+              _context4.next = 12;
+              break;
+            case 11:
+              _this11.programaciones = _this11.programacionesByServicio.filter(function (x) {
+                return x.IdMedico == _this11.form.IdMedico;
+              });
+            case 12:
             case "end":
               return _context4.stop();
           }
         }, _callee4);
       }))();
     },
-    changeProgramacion: function changeProgramacion() {
+    changeConsultorio: function changeConsultorio() {
       var _this12 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              _this12.$refs.CitaCupos.clear();
-              if (_this12.form.IdProgramacion) {
-                _context5.next = 3;
+              console.log('cambio consultorio');
+              _this12.form.IdProgramacion = null;
+              _context5.next = 4;
+              return _this12.changeProgramacion();
+            case 4:
+              if (_this12.form.IdServicio) {
+                _context5.next = 6;
                 break;
               }
               return _context5.abrupt("return");
-            case 3:
-              _context5.next = 5;
-              return _this12.handleCita();
-            case 5:
+            case 6:
             case "end":
               return _context5.stop();
           }
         }, _callee5);
       }))();
     },
-    getMetaCita: function getMetaCita() {
+    changeProgramacion: function changeProgramacion() {
       var _this13 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var params, _yield$_this13$form$g, data;
+        var $progSeleccionada;
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
-              _context6.prev = 0;
-              params = {
-                service: 'getMetaCita',
-                periodo: _this13.form.Periodo
-              };
-              _context6.next = 4;
-              return _this13.form.get('/externa/common', {
-                params: params
-              });
-            case 4:
-              _yield$_this13$form$g = _context6.sent;
-              data = _yield$_this13$form$g.data;
-              _this13.medicos = data.data.medicos.sort(function (a, b) {
-                return a.ApellidosNombres.localeCompare(b.ApellidosNombres);
-              });
-              _this13.servicios = data.data.servicios;
-              _this13.especialidades = data.data.especialidades;
-              _context6.next = 15;
-              break;
-            case 11:
-              _context6.prev = 11;
-              _context6.t0 = _context6["catch"](0);
-              console.error(_context6.t0.message);
-              _this13.$toast('error', 'No se pudo cargar meta de citas');
-            case 15:
+              _this13.$refs.CitaCupos.clear();
+              if (_this13.form.IdProgramacion) {
+                _context6.next = 3;
+                break;
+              }
+              return _context6.abrupt("return");
+            case 3:
+              _context6.next = 5;
+              return _this13.handleCita();
+            case 5:
+              $progSeleccionada = _this13.programaciones.find(function (programacion) {
+                return programacion.IdProgramacion == _this13.form.IdProgramacion;
+              }); //this.form.medicos = this.medicoslist
+              _this13.form.IdMedico = $progSeleccionada.IdMedico;
+              _this13.form.IdServicio = $progSeleccionada.IdServicio;
+              //console.log('Prog::'+JSON.stringify(this.programaciones))
+              //console.log('Prog select::'+this.form.IdProgramacion);
+            case 8:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[0, 11]]);
+        }, _callee6);
       }))();
     },
-    getCitaByCuenta: function getCitaByCuenta() {
+    getMetaCita: function getMetaCita() {
       var _this14 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var cuenta, periodo, params, _yield$_this14$form$g, data;
+        var params, _yield$_this14$form$g, data;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
-              if (_this14.form.IdCuenta) {
-                _context7.next = 2;
-                break;
-              }
-              return _context7.abrupt("return");
-            case 2:
-              cuenta = _this14.form.IdCuenta;
-              periodo = _this14.form.Periodo;
-              _this14.form.reset();
-              _this14.form.clear();
-              _this14.$refs.CitaCupos.clear();
-              _this14.form.IdCuenta = cuenta;
-              _this14.form.Periodo = periodo;
-              _context7.prev = 9;
+              _context7.prev = 0;
               params = {
-                service: 'getCitaByCuenta',
-                idCuenta: _this14.form.IdCuenta,
+                service: 'getMetaCita',
                 periodo: _this14.form.Periodo
               };
-              _context7.next = 13;
+              _context7.next = 4;
               return _this14.form.get('/externa/common', {
                 params: params
               });
-            case 13:
+            case 4:
               _yield$_this14$form$g = _context7.sent;
               data = _yield$_this14$form$g.data;
-              _this14.form.Periodo = data.periodo || _this14.form.Periodo;
-              _this14.form.IdMedico = data.IdMedico;
-              _context7.next = 19;
-              return _this14.changeMedico();
-            case 19:
-              _this14.form.IdProgramacion = data.IdProgramacion;
-              _context7.next = 22;
-              return _this14.changeProgramacion();
-            case 22:
-              _this14.form.programacion = data.Programacion;
-              _context7.next = 29;
+              _this14.medicos = data.data.medicos.sort(function (a, b) {
+                return a.ApellidosNombres.localeCompare(b.ApellidosNombres);
+              });
+              _this14.medicoslist = _this14.medicos;
+              _this14.servicios = data.data.servicios;
+              _this14.especialidades = data.data.especialidades;
+              _context7.next = 16;
               break;
-            case 25:
-              _context7.prev = 25;
-              _context7.t0 = _context7["catch"](9);
+            case 12:
+              _context7.prev = 12;
+              _context7.t0 = _context7["catch"](0);
               console.error(_context7.t0.message);
               _this14.$toast('error', 'No se pudo cargar meta de citas');
-            case 29:
+            case 16:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[9, 25]]);
+        }, _callee7, null, [[0, 12]]);
       }))();
     },
-    getProgramaciones: function getProgramaciones() {
+    getCitaByCuenta: function getCitaByCuenta() {
       var _this15 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var params, _yield$_this15$form$g, data;
+        var cuenta, periodo, params, _yield$_this15$form$g, data;
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
-              if (!(!_this15.form.IdEspecialidad && !_this15.form.IdMedico)) {
+              if (_this15.form.IdCuenta) {
                 _context8.next = 2;
                 break;
               }
               return _context8.abrupt("return");
             case 2:
-              _context8.prev = 2;
-              // let value = this.form.IdMedico ? this.form.IdMedico : this.medicosComp.map(x => x.IdMedico);
+              cuenta = _this15.form.IdCuenta;
+              periodo = _this15.form.Periodo;
+              _this15.form.reset();
+              _this15.form.clear();
+              _this15.$refs.CitaCupos.clear();
+              _this15.form.IdCuenta = cuenta;
+              _this15.form.Periodo = periodo;
+              _context8.prev = 9;
               params = {
-                service: 'getProgramaciones',
-                IdMedico: _this15.form.IdMedico,
-                periodo: _this15.form.Periodo,
-                IdEspecialidad: _this15.form.IdEspecialidad
+                service: 'getCitaByCuenta',
+                idCuenta: _this15.form.IdCuenta,
+                periodo: _this15.form.Periodo
               };
-              _context8.next = 6;
+              _context8.next = 13;
               return _this15.form.get('/externa/common', {
                 params: params
               });
-            case 6:
+            case 13:
               _yield$_this15$form$g = _context8.sent;
               data = _yield$_this15$form$g.data;
-              _this15.programaciones = data.data.programaciones.map(function (item) {
-                item.Fecha = _this15.$moment(item.Fecha).format('YYYY-MM-DD');
-                return item;
-              });
-              _context8.next = 15;
+              _this15.form.Periodo = data.periodo || _this15.form.Periodo;
+              _this15.form.IdMedico = data.IdMedico;
+              _context8.next = 19;
+              return _this15.changeMedico();
+            case 19:
+              _this15.form.IdProgramacion = data.IdProgramacion;
+              _context8.next = 22;
+              return _this15.changeProgramacion();
+            case 22:
+              _this15.form.programacion = data.Programacion;
+              _context8.next = 29;
               break;
-            case 11:
-              _context8.prev = 11;
-              _context8.t0 = _context8["catch"](2);
+            case 25:
+              _context8.prev = 25;
+              _context8.t0 = _context8["catch"](9);
               console.error(_context8.t0.message);
-              _this15.$toast('error', 'No se pudo cargar las programaciones');
-            case 15:
+              _this15.$toast('error', 'No se pudo cargar meta de citas');
+            case 29:
             case "end":
               return _context8.stop();
           }
-        }, _callee8, null, [[2, 11]]);
+        }, _callee8, null, [[9, 25]]);
       }))();
     },
-    refreshProgramacion: function refreshProgramacion() {
+    getProgramaciones: function getProgramaciones() {
       var _this16 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
         var params, _yield$_this16$form$g, data;
         return _regeneratorRuntime().wrap(function _callee9$(_context9) {
           while (1) switch (_context9.prev = _context9.next) {
             case 0:
-              _context9.prev = 0;
+              if (!(!_this16.form.IdEspecialidad && !_this16.form.IdMedico)) {
+                _context9.next = 2;
+                break;
+              }
+              return _context9.abrupt("return");
+            case 2:
+              _context9.prev = 2;
+              // let value = this.form.IdMedico ? this.form.IdMedico : this.medicosComp.map(x => x.IdMedico);
               params = {
-                service: 'getProgramacion',
-                IdProgramacion: _this16.form.IdProgramacion
+                service: 'getProgramaciones',
+                IdMedico: _this16.form.IdMedico,
+                periodo: _this16.form.Periodo,
+                IdEspecialidad: _this16.form.IdEspecialidad
               };
-              _context9.next = 4;
+              _context9.next = 6;
               return _this16.form.get('/externa/common', {
                 params: params
               });
-            case 4:
+            case 6:
               _yield$_this16$form$g = _context9.sent;
               data = _yield$_this16$form$g.data;
-              _this16.programaciones = _this16.programaciones.map(function (item) {
-                if (item.IdProgramacion == data.data.programacion.IdProgramacion) {
-                  item = data.data.programacion;
-                  item.Fecha = _this16.$moment(item.Fecha).format('YYYY-MM-DD');
-                }
+              _this16.programaciones = data.data.programaciones.map(function (item) {
+                item.Fecha = _this16.$moment(item.Fecha).format('YYYY-MM-DD');
                 return item;
               });
-              _context9.next = 13;
+              //console.log('getProgramaciones::'+JSON.stringify(this.programaciones));
+              _context9.next = 15;
               break;
-            case 9:
-              _context9.prev = 9;
-              _context9.t0 = _context9["catch"](0);
+            case 11:
+              _context9.prev = 11;
+              _context9.t0 = _context9["catch"](2);
               console.error(_context9.t0.message);
               _this16.$toast('error', 'No se pudo cargar las programaciones');
-            case 13:
+            case 15:
             case "end":
               return _context9.stop();
           }
-        }, _callee9, null, [[0, 9]]);
+        }, _callee9, null, [[2, 11]]);
       }))();
     },
-    submitedCitas: function submitedCitas() {
+    refreshProgramacion: function refreshProgramacion() {
       var _this17 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
+        var params, _yield$_this17$form$g, data;
         return _regeneratorRuntime().wrap(function _callee10$(_context10) {
           while (1) switch (_context10.prev = _context10.next) {
             case 0:
-              _context10.next = 2;
-              return _this17.refreshProgramacion();
-            case 2:
-              _this17.$refs.CitaCupos.getCitas(_this17.form.IdProgramacion);
-            case 3:
+              _context10.prev = 0;
+              params = {
+                service: 'getProgramacion',
+                IdProgramacion: _this17.form.IdProgramacion
+              };
+              _context10.next = 4;
+              return _this17.form.get('/externa/common', {
+                params: params
+              });
+            case 4:
+              _yield$_this17$form$g = _context10.sent;
+              data = _yield$_this17$form$g.data;
+              _this17.programaciones = _this17.programaciones.map(function (item) {
+                if (item.IdProgramacion == data.data.programacion.IdProgramacion) {
+                  item = data.data.programacion;
+                  item.Fecha = _this17.$moment(item.Fecha).format('YYYY-MM-DD');
+                }
+                return item;
+              });
+              _context10.next = 13;
+              break;
+            case 9:
+              _context10.prev = 9;
+              _context10.t0 = _context10["catch"](0);
+              console.error(_context10.t0.message);
+              _this17.$toast('error', 'No se pudo cargar las programaciones');
+            case 13:
             case "end":
               return _context10.stop();
           }
-        }, _callee10);
+        }, _callee10, null, [[0, 9]]);
       }))();
     },
-    updateCupo: function updateCupo(cita, accion) {
+    submitedCitas: function submitedCitas() {
       var _this18 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
-        var indice;
         return _regeneratorRuntime().wrap(function _callee11$(_context11) {
           while (1) switch (_context11.prev = _context11.next) {
             case 0:
-              if (!cita['EsCitaAdicional']) {
-                _context11.next = 4;
-                break;
-              }
-              _context11.next = 3;
-              return _this18.submitedCitas();
+              _context11.next = 2;
+              return _this18.refreshProgramacion();
+            case 2:
+              _this18.$refs.CitaCupos.getCitas(_this18.form.IdProgramacion);
             case 3:
-              return _context11.abrupt("return", false);
-            case 4:
-              indice = _this18.programaciones.findIndex(function (prog) {
-                return prog.IdProgramacion == cita.IdProgramacion;
-              });
-              if (indice >= 0) {
-                if (accion == 'create') {
-                  _this18.programaciones[indice].CuposFreeCount = parseInt(_this18.programaciones[indice].CuposFreeCount) - 1;
-                  _this18.programaciones[indice].CitasCount = parseInt(_this18.programaciones[indice].CitasCount) + 1;
-                } else if (accion == 'delete') {
-                  _this18.programaciones[indice].CuposFreeCount = parseInt(_this18.programaciones[indice].CuposFreeCount) + 1;
-                  _this18.programaciones[indice].CitasCount = parseInt(_this18.programaciones[indice].CitasCount) - 1;
-                }
-              }
-            case 6:
             case "end":
               return _context11.stop();
           }
         }, _callee11);
+      }))();
+    },
+    updateCupo: function updateCupo(cita, accion) {
+      var _this19 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+        var indice;
+        return _regeneratorRuntime().wrap(function _callee12$(_context12) {
+          while (1) switch (_context12.prev = _context12.next) {
+            case 0:
+              if (!cita['EsCitaAdicional']) {
+                _context12.next = 4;
+                break;
+              }
+              _context12.next = 3;
+              return _this19.submitedCitas();
+            case 3:
+              return _context12.abrupt("return", false);
+            case 4:
+              indice = _this19.programaciones.findIndex(function (prog) {
+                return prog.IdProgramacion == cita.IdProgramacion;
+              });
+              if (indice >= 0) {
+                if (accion == 'create') {
+                  _this19.programaciones[indice].CuposFreeCount = parseInt(_this19.programaciones[indice].CuposFreeCount) - 1;
+                  _this19.programaciones[indice].CitasCount = parseInt(_this19.programaciones[indice].CitasCount) + 1;
+                } else if (accion == 'delete') {
+                  _this19.programaciones[indice].CuposFreeCount = parseInt(_this19.programaciones[indice].CuposFreeCount) + 1;
+                  _this19.programaciones[indice].CitasCount = parseInt(_this19.programaciones[indice].CitasCount) - 1;
+                }
+              }
+            case 6:
+            case "end":
+              return _context12.stop();
+          }
+        }, _callee12);
       }))();
     } // clearProgramaciones() {
     //     this.programaciones = []
@@ -204813,7 +204876,7 @@ var render = function render() {
             }
           }, [item.IdCita ? _c("span", [_c("span", {
             staticClass: "mr-3"
-          }, [_vm._v("H: " + _vm._s(item.NroHistoria))]), _vm._v(" "), _c("span", {
+          }, [_vm._v("N° Archivo: " + _vm._s(item.NroHistoria))]), _vm._v(" "), _c("span", {
             staticClass: "mr-3"
           }, [_vm._v("C: " + _vm._s(item.IdCuenta))]), _vm._v(" "), _c("span", {
             staticClass: "mr-3"
@@ -204954,13 +205017,11 @@ var render = function render() {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.ApellidosNombres))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
-    }, [_vm._v(_vm._s(cita.NroHistoria))]), _vm._v(" "), _c("td", {
-      staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.IdCuenta))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.TipoFinanciamiento))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
-    }, [_vm._v("\n            " + _vm._s(_vm.$moment(cita.FechaSolicitud).format("YYYY-MM-DD") + " " + cita.HoraSolicitud) + "\n        ")]), _vm._v(" "), _c("td", {
+    }, [_vm._v("\n            " + _vm._s(_vm.$moment(cita.FechaSolicitud).format("DD-MM-YYYY") + " " + cita.HoraSolicitud) + "\n        ")]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom"
     }, [_vm._v(_vm._s(cita.UsuarioCrea))]), _vm._v(" "), _c("td", {
       staticClass: "border-bottom text-center"
@@ -204994,8 +205055,6 @@ var staticRenderFns = [function () {
   }, [_vm._v("HF")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
   }, [_vm._v("PACIENTE")]), _vm._v(" "), _c("th", {
-    staticClass: "border-bottom"
-  }, [_vm._v("N°ARCHIVO")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
   }, [_vm._v("N°CUENTA")]), _vm._v(" "), _c("th", {
     staticClass: "border-bottom"
@@ -211437,6 +211496,11 @@ var render = function render() {
       clearable: "",
       "error-message": _vm.form.errors.get("IdServicio")
     },
+    on: {
+      change: function change($event) {
+        return _vm.changeConsultorio2();
+      }
+    },
     model: {
       value: _vm.form.IdServicio,
       callback: function callback($$v) {
@@ -211501,7 +211565,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.form.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
+  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.$moment(_vm.form.Fecha).format("DD-MM-YYYY")) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.programacion.Fecha ? _vm.$moment((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha).format("DD-MM-YYYY") : "") + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
     return x.IdMedico == _vm.programacion.IdMedico;
   })) === null || _vm$medicos$find === void 0 ? void 0 : _vm$medicos$find.ApellidosNombres) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Consultorio: ")]), _vm._v(_vm._s((_vm$servicios$find = _vm.servicios.find(function (x) {
     return x.IdServicio == _vm.programacion.IdServicio;
