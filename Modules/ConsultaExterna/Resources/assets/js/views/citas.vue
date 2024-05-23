@@ -257,9 +257,7 @@ export default {
             this.getMetaCita()
         },
         async changeEspecialidad() {
-            //this.medicos = this.medicoslist; // agregado
             this.medicosComp = this.medicoslist // agregado
-            console.log('medicos::'+JSON.stringify(this.medicosComp));
             this.form.IdMedico = null
             this.programaciones = []
             this.programacionesByServicio = []
@@ -270,17 +268,14 @@ export default {
         },
 
         async changeConsultorio2(){
-            //console.log('medicos::'+JSON.stringify(this.medicos));
-            //await this.changeMedico()
             this.form.IdProgramacion = null
             this.form.Fecha = null
             this.$refs.CitaCupos.clear()
             if (this.programacionesByServicio.length === 0) {
-                //await this.getProgramaciones()
+                await this.getProgramaciones()
             } else {
                 this.programaciones = this.programacionesByServicio.filter(x => x.IdServicio == this.form.IdServicio)
                 const uniqueIdMedicos = [...new Set(this.programaciones.map(item => item.IdMedico))];
-                console.log('data medicos::'+JSON.stringify(uniqueIdMedicos));
                 this.medicos = this.medicoslist.filter(medico => uniqueIdMedicos.includes(medico.IdMedico))
                 if(!this.form.IdMedico)
                     this.form.IdMedico = uniqueIdMedicos[0]
@@ -306,7 +301,6 @@ export default {
             }
         },
         async changeConsultorio() {
-            console.log('cambio consultorio');
             this.form.IdProgramacion = null
             await this.changeProgramacion();
             if (!this.form.IdServicio) return;
@@ -318,11 +312,8 @@ export default {
             await this.handleCita()
 
             const $progSeleccionada       = this.programaciones.find(programacion => programacion.IdProgramacion == this.form.IdProgramacion)
-            //this.form.medicos = this.medicoslist
             this.form.IdMedico      = $progSeleccionada.IdMedico
             this.form.IdServicio    = $progSeleccionada.IdServicio
-            //console.log('Prog::'+JSON.stringify(this.programaciones))
-            //console.log('Prog select::'+this.form.IdProgramacion);
         },
 
         async getMetaCita() {
@@ -385,7 +376,6 @@ export default {
                     item.Fecha = this.$moment(item.Fecha).format('YYYY-MM-DD')
                     return item
                 })
-                //console.log('getProgramaciones::'+JSON.stringify(this.programaciones));
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'No se pudo cargar las programaciones')
