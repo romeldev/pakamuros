@@ -446,7 +446,7 @@ export default {
 
         readonly() {
             return ['show', 'delete', 'preview'].includes(this.action)
-        }
+        },
 
         allErrors() {
             return this.form.errors.all()
