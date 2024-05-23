@@ -23,8 +23,8 @@
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Movimiento" v-model="form.movNumero" hide-details="auto" dense
-                            v-mask="'################'" outlined clearable @keydown.enter="getData()">
+                        <v-text-field label="Lote" v-model="form.lote" hide-details="auto" dense outlined clearable
+                            @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -50,10 +50,15 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form">
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" queryActions :filters="form"
+                @dblclick:row="openTicket($event)">
 
                 <template slot="TipoConcepto" slot-scope="{ item }">
                     {{ item.TipoConcepto | capitalize }}
+                </template>
+
+                <template slot="Paciente" slot-scope="{ item }">
+                    {{ item.Paciente | capitalize }}
                 </template>
 
                 <template #FechaVencimiento="{ item }">
@@ -84,12 +89,8 @@ export default {
         permissions: "NS",
         form: new Form({
             almacenId: null,
-            conceptoId: null,
-            comprobante: null,
-            movNumero: null,
-            documentoNumero: null,
+            lote: null,
             codigo: null,
-            empleadosId: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -101,12 +102,13 @@ export default {
             { text: 'Cant.', value: 'Cantidad' },
             { text: 'Origen', value: 'Origen' },
             { text: 'Destino', value: 'Destino' },
+            { text: 'Paciente', value: 'Paciente' },
             { text: 'N° Documento', value: 'NroDoc' },
             { text: 'Concepto', value: 'TipoConcepto' },
             { text: 'TipoOperacion', value: 'TipoOperacion' },
             { text: 'Lote', value: 'Lote' },
             { text: 'F.Venc.', value: 'FechaVencimiento' },
-            { text: 'Estado', value: 'Estado' },
+            // { text: 'Estado', value: 'Estado' },
         ],
     }),
     computed: {
@@ -179,6 +181,15 @@ export default {
                 valid = false;
             }
             return valid;
+        },
+        openTicket(item) {
+            let url = null;
+            if (item.MovTipo == 'S') {
+                url = `/farmacia/nota/salida/${item.MovNumero}/ticket`
+            } else {
+                url = `/farmacia/nota/ingreso/${item.MovNumero}/ticket`
+            }
+            window.open(url, '_blank');
         }
     },
 };

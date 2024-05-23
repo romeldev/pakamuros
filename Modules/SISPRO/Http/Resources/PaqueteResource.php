@@ -47,14 +47,16 @@ class PaqueteResource extends JsonResource
             // 'Paso' => $this->Paso,
             // 'PasoEstado' => $this->PasoEstado,
 
-            'SisTrama' => $this->SisTrama,
             'Nota' => $this->Nota,
-
             'Trama' => $this->getTrama(),
         ];
     }
 
     public function getTrama() {
-        return request()->tramas->where('nombre', $this->Nombre)->first();
+        if(request()->tramas && request()->tramas->count()){
+            return request()->tramas->where('nombre', $this->Nombre)->first();
+        }else {
+            return null;
+        }
     }
 }

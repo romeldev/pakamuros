@@ -18,13 +18,18 @@ class PaqueteController extends Controller
     public function index(Request $request)
     {
         $data = Paquete::query()
-            ->with(['Resumen', 'EstadoEnvio', 'SisTrama'])
+            ->with(['Resumen', 'EstadoEnvio'])
+            ->when($request->FechaRegistro, function($query, $value) {
+                $query->whereDate('FechaRegistro', $value);
+            })
+            ->when($request->NombrePaquete, function($query, $value) {
+                $query->where('Nombre', 'like', "%$value%");
+            })
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
 
         $request->tramas = $this->consultarTramas( $data->pluck('Nombre')->toArray() );
-        // $this->consultarTramas( $data->pluck('Nombre')->toArray() );
 
         return PaqueteResource::collection($data);
     }
@@ -86,6 +91,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $envio = $paquete->enviar();
+            // $request->tramas = $this->consultarTramas( [$paquete->nombre] );
             $data = [
                 'envio' => $envio,
                 'paquete' => new PaqueteResource($paquete)
@@ -147,17 +153,20 @@ class PaqueteController extends Controller
             'message' => 'No se encontraron observaciones',
             'data' => null,
         ];
-        try {
-            $url = config('app.pkoc_url').'/api/tramas/'.$paquete->Nombre;
-            $res = Http::post($url);
-            if($res->status() == 200){
-                $trama = $res->json()['data'];
-                $data['status'] = true;
-                $data['message'] = 'Consulta existosa!';
-                $data['data'] = $trama;
+
+        if( param('ARFSIS.PKOC_ACTIVO') && ($url=param('ARFSIS.PKOC_URL')) ) {
+            try {
+                $url = $url.'/api/tramas/'.$paquete->Nombre;
+                $res = Http::post($url);
+                if($res->status() == 200){
+                    $trama = $res->json()['data'];
+                    $data['status'] = true;
+                    $data['message'] = 'Consulta existosa!';
+                    $data['data'] = $trama;
+                }
+            } catch (\Exception $e) {
+                $data['message'] = $e->getMessage();
             }
-        } catch (\Exception $e) {
-            $data['message'] = $e->getMessage();
         }
 
         return response()->json(['data' => $data]);
@@ -166,17 +175,18 @@ class PaqueteController extends Controller
     public function consultarTramas($paquetes=[])
     {
         $data = [];
-        if(count($paquetes)) {
+
+        if(count($paquetes) && param('ARFSIS.PKOC_ACTIVO') && ($url=param('ARFSIS.PKOC_URL'))) {
             try {
-                $url = config('app.pkoc_url').'/api/tramas/progreso';
-                $res = Http::post($url, [
+                $url = $url.'/api/tramas/progreso';
+                $res = Http::timeout(10)->post($url, [
                     'paquetes' => $paquetes
                 ]);
                 if($res->status() == 200){
                     $data = $res->json()['data'];
                 }
             } catch (\Exception $e) {
-                dd($e->getMessage());
+                // dd($e->getMessage());
             }
         }
 

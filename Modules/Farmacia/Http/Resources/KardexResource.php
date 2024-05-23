@@ -19,9 +19,9 @@ class KardexResource extends JsonResource
         return [
             'MovNumero'                 => $this->MovNumero,
             'MovTipo'                   => $this->MovTipo,
-            'TipoConcepto'              => $this->tipoConcepto,
-            'Origen'                    => $this->origen,
-            'Destino'                   => $this->destino,
+            'TipoConcepto'              => capitalize($this->tipoConcepto),
+            'Origen'                    => capitalize($this->origen),
+            'Destino'                   => capitalize($this->destino),
             'IdProducto'                => $this->idProducto,
             'Lote'                      => $this->Lote,
             'FechaVencimiento'          => $this->FechaVencimiento,
@@ -38,11 +38,11 @@ class KardexResource extends JsonResource
             'EstadoColor'               => $this->idEstadoMovimiento == 1 ? 'success' : 'error',
             'Estado'                    => $this->idEstadoMovimiento == 1 ? 'Activo' : 'Anulado',
             'NroDoc'                    => $this->nroDoc,
-            'Paciente'                  => $this->paciente,
-            'TipoOperacion'             => $tipoOperacion,
+            'Paciente'                  => capitalize($this->paciente),
+            'TipoOperacion'             => capitalize($tipoOperacion),
             'IdCuentaAtencion'          => $this->idCuentaAtencion,
-            'ServicioIngreso'           => $this->servicioIngreso,
-            'Prescriptor'               => $this->prescriptor,
+            'ServicioIngreso'           => capitalize($this->servicioIngreso),
+            'Prescriptor'               => capitalize($this->prescriptor),
             'FechaCreacion'             => Carbon::parse($this->fechaCreacion)->format('d/m/Y H:i'),
         ];
     }

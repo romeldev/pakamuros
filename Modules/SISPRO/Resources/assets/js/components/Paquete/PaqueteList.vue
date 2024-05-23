@@ -3,16 +3,14 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <span class="font-weight-bold">{{ title }}</span>
-
-
-            <v-switch dense
+            <!-- <v-switch dense
                 class="ma-0 pl-5 custom-switch"
                 v-model="processSoasis"
                 inset
                 label="PSS"
                 hide-details
                 title="Procesamiento SOASIS"
-            ></v-switch>
+            ></v-switch> -->
 
             <v-switch dense
                 class="ma-0 pl-5 custom-switch"
@@ -30,6 +28,30 @@
                 Nuevo
             </v-btn>
         </v-card-title>
+
+        <v-row class="ma-0">
+            <v-col cols="12" sm="4">
+                <v-text-field dense outlined
+                    type="date"
+                    label="F.Registro"
+                    v-model="form.FechaRegistro"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaRegistro')"
+                    :error-messages="form.errors.get('FechaRegistro')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+            <v-col cols="12" sm="4">
+                <v-text-field dense outlined
+                    label="Paquete"
+                    v-model="form.NombrePaquete"
+                    hide-details="auto"
+                    :error="form.errors.has('NombrePaquete')"
+                    :error-messages="form.errors.get('NombrePaquete')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+        </v-row>
 
         <v-card-text class="px-0 py-0">
             <v-data-table dense
@@ -94,7 +116,7 @@
                 
                 <template v-slot:[`item.oc_completado`]="{ item }" >
                     <div v-if="item.Trama">
-                        <v-progress-linear v-if="item.Trama.progreso==100"
+                        <v-progress-linear
                             :color="item.Trama.progreso==100? '#BAF6AE': 'light-blue'"
                             height="20"
                             :value="item.Trama.progreso"
@@ -193,15 +215,16 @@ export default {
             apiResource: '/sis/paquetes',
 
             form: new Form({
-
+                FechaRegistro: this.$moment().format('YYYY-MM-DD'),
+                NombrePaquete: null,
             }),
 
             headers: [
-                { text: 'NRO', value: 'IdPaquete' },
-                { text: 'PERIODO', value: 'AnioMes' },
+                { text: 'NRO', value: 'IdPaquete', width: 60 },
+                { text: 'PERIODO', value: 'AnioMes', width: 100 },
                 { text: 'PAQUETE', value: 'Nombre' },
-                { text: 'N° ATENCIONES', value: 'CantATE' },
-                { text: 'OPCIONES', value: 'opciones', align: 'center'  },
+                { text: 'ATENCIONES', value: 'CantATE', align: 'center'},
+                { text: 'OPCIONES', value: 'opciones', align: 'center', width: 150 },
                 { text: 'ESTADO', value: 'Estado', align: 'center' },
                 { text: 'F.ENVIO', value: 'FechaEnvio' },
                 { text: 'F.CONSULTA', value: 'FechaConsulta' },
@@ -214,7 +237,7 @@ export default {
                 { text: 'F.REGISTRO', value: 'FechaRegistro' },
                 { text: 'INFO', value: 'Info', width: '100', align: 'center' },
 
-                { text: 'OC.Estado', value: 'oc_estado', align: 'right', width: '150' },
+                { text: 'OC.Estado', value: 'oc_estado', align: 'left', width: '150' },
                 { text: 'OC.Registros', value: 'oc_registros', align: 'center' },
                 { text: 'OC.Observados', value: 'oc_observados', align: 'right' },
                 { text: 'OC.Consolidados', value: 'oc_consolidados', align: 'center' },
@@ -246,11 +269,11 @@ export default {
 
             if(this.processOpenClinic===false) {
                 items = items.filter(x => ![
-                    'SisTrama.SIS_ESTADO',
-                    'SisTrama.SIS_CANTIDAD_ATE',
-                    'SisTrama.SIS_CANTIDAD_OBSERVADO',
-                    'SisTrama.SIS_CANTIDAD_EXITO',
-                    'SisTrama.COMPLETADO',
+                    'oc_estado',
+                    'oc_registros',
+                    'oc_observados',
+                    'oc_consolidados',
+                    'oc_completado',
                 ].includes(x.value))
             }
 
