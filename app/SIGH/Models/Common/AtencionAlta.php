@@ -6,6 +6,7 @@ use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Maestra\ClasificacionDx;
+use App\SIGH\Models\Maestra\EstadoCuenta;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 
 class AtencionAlta extends ModelSIGH
@@ -89,6 +90,10 @@ class AtencionAlta extends ModelSIGH
         $this->Atencion->AtencionDiagnosticosEgreso()->delete();
         $this->Atencion->AtencionDiagnosticosEgreso()->saveMany($diagnosticos);
 
+        // 5. Dar el alta medica a la cuenta
+        $this->Atencion->Cuenta->IdEstado = EstadoCuenta::ALTA_MEDICA;
+        $this->Atencion->Cuenta->save();
+
         return $this;
     }
 
@@ -135,6 +140,10 @@ class AtencionAlta extends ModelSIGH
             'idusuario' => auth()->id(),
             'fecha' => now(),
         ]);
+
+        // 5. Revertir alta medica a la cuenta
+        $this->Atencion->Cuenta->IdEstado = EstadoCuenta::ABIERTO;
+        $this->Atencion->Cuenta->save();
 
         return true;
     }
