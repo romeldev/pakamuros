@@ -33,8 +33,14 @@ class DocumentController extends Controller
 {
     public function store(ComprobanteStoreRequest $request)
     {
-        if ((float)$request->Total <= 0) {
-            throw new \Exception("No se puede registrar un comprobante con total menor o igual a 0");
+        $totalDetalles = array_sum(array_column($request->detalles, 'Total'));
+        $exoneracion_total = $request->Exoneraciones ?? 0;
+        $esExonerado = ($totalDetalles - $exoneracion_total) === 0;
+        if ((float)$request->Total == 0 && !$esExonerado) {
+            throw new \Exception("No se puede registrar un comprobante con total igual a 0");
+        }
+        if ((float)$request->Total < 0 ) {
+            throw new \Exception("No se puede registrar un comprobante con total menor a 0");
         }
         $serie = $request->NroSerie;
         $nrocomprobante = $request->NroComprobante;
