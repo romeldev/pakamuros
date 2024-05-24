@@ -233803,7 +233803,7 @@ var render = function render() {
                 attrs: {
                   dense: "",
                   "hide-details": "auto",
-                  "background-color": _vm.detailsColor,
+                  "background-color": _vm.disable.DetallesCant || _vm.readonly ? null : "blue lighten-5",
                   readonly: _vm.disable.DetallesCant || _vm.readonly
                 },
                 on: {
