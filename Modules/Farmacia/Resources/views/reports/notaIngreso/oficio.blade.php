@@ -57,7 +57,7 @@
     </table>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
         <tr>
-            <th class="text-left">PRODUCTO</th>
+            <th class="text-left" colspan="2">PRODUCTO</th>
             <th class="text-center" width="5%">UM</th>
             <th class="text-center" width="11%">LOTE</th>
             <th class="text-center" width="10%">F.VEN.</th>
@@ -68,7 +68,8 @@
         </tr>
         @foreach ($mov->detalles as $detalle)
             <tr>
-                <td class="style-detalles text-left">{{ $detalle->bien->CodigoNombre }}</td>
+                <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
+                <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
                 <td class="style-detalles align-top text-center">
                     {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
                 </td>
@@ -81,7 +82,7 @@
             </tr>
         @endforeach
         <tr>
-            <td class="style-detalles  align-top text-left">
+            <td class="style-detalles  align-top text-left" colspan="2">
                 TOTAL:
             </td>
             <td colspan="7" class="style-detalles  align-top text-right">
