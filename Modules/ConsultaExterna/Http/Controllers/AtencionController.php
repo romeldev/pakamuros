@@ -321,6 +321,7 @@ class AtencionController extends Controller
     }
 
     public function saveSincronizaLab(Request $request){
+        
         dd($request->toArray());
     }
 }

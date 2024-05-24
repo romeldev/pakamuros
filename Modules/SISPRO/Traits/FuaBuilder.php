@@ -293,7 +293,8 @@ trait FuaBuilder
 
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
-            $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            // $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            $fuaResponsable->NumeroDocumento = trim($empleado->NroDocumento);
             $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
             $fuaResponsable->IdEspecialidad = $IdEspecialidad;
             $fuaResponsable->EsEgresado = $esEgresado; // 0=Egresado, 1=No Egresado

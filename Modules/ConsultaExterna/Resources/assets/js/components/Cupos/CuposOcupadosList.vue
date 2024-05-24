@@ -162,7 +162,7 @@ export default {
             try {
                 const data= await this.form.get("/externa/cupo-ocupado-delete?id="+id);
                 if (data) {
-                    const index = this.items.findIndex(e => e.Id = id);
+                    const index = this.items.findIndex(e => e.Id == id);
                     if (index>=0) this.items.splice(index,1);
                 }
                 this.$toast("success", 'Registro eliminado!!');

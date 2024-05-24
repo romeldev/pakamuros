@@ -22,13 +22,13 @@ export default {
             clave: "MovimientoHistoria",
         },
         {
-            icon: "mdi-text-box-check-outline",
+            icon: "mdi-folder-move",
             title: "Movimiento HC",
             to: { name: "archivo.movimientohc" },
             clave: "MovimientoHistoria",
         },
         {
-            icon: "mdi-account",
+            icon: "mdi-account-box",
             title: "Archivero",
             to: { name: "archivo.archiverohc" },
             clave: "MovimientoHistoria",
@@ -44,6 +44,12 @@ export default {
             title: "Repositorio Informatizado",
             to: { name: "archivo.informatizado" },
             clave: "KA.RI",
+        },
+        {
+            icon: "mdi-account-arrow-right",
+            title: "Actualizar Paciente NN",
+            to: { name: "archivo.pacienteNN" },
+            clave:"MovimientoHistoria",
         },
     ],
 };

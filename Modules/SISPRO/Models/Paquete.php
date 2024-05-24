@@ -56,6 +56,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio',
         'RespuestaConsulta',
+        'Nota',
     ];
 
     protected $casts = [
@@ -159,6 +160,7 @@ class Paquete extends ModelSISPRO {
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
+        $this->Nota = $request->Nota;
         $this->save();
 
         if($request->PaqueteAuto){
@@ -233,8 +235,8 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->NombrePaquete = $this->Nombre;
         $this->Resumen->VersionTrama = '0230'; // Version 2.3
         $this->Resumen->CantATE = $fuas->count();
-        // $this->Resumen->CantSMI = $fuaes->pluck('FuaSmis')->flatten()->count();
-        $this->Resumen->CantSMI = 0;
+        // $this->Resumen->CantSMI = 0;
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
         $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
@@ -294,9 +296,9 @@ class Paquete extends ModelSISPRO {
                 $tramas['Procedimientos'][] = $fuaProcedimiento->trama;
             }
 
-            // foreach($fua->FuaSmis as $fuaSmi){
-            //     $tramas['Smis'][] = $fuaSmi->trama;
-            // }
+            foreach($fua->FuaSmis as $fuaSmi){
+                $tramas['Smis'][] = $fuaSmi->trama;
+            }
         }
 
 

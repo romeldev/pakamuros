@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi">
+            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi" v-if="!readonly">
                 Nueva
             </v-btn>
         </v-card-subtitle>
@@ -25,11 +25,11 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
-                        :readonly="false"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
-                    <v-btn small icon>
+                    <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
                     </v-btn>
                 </template>
@@ -41,6 +41,7 @@
 </template>
 
 <script>
+import { readonly } from 'vue'
 import BuscarSmi from './BuscarSmi.vue'
 
 export default {
@@ -52,6 +53,7 @@ export default {
         loading: { type: Boolean, default: false },
         form: { type: Object },
         formKey: { type: String },
+        readonly: { type: Boolean },
     },
 
     data() {

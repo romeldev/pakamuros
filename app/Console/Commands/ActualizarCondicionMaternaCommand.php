@@ -52,9 +52,8 @@ class ActualizarCondicionMaternaCommand extends Command
                 // dd($fechaParto->isFuture(), $fechaParto->format('Y-m-d H:i:s'));
                 if (!$fechaParto->isFuture()) {
                     $value->IdCondicionMaterna = 0;
-                    $value->EdadGestacionalSemanas = null;
-                    $value->EdadGestacionalDias = null;
                     $value->FechaUltimaMenstruacion = null;
+                    $value->FechaProbableParto = null;
                     $value->EsGestante = false;
                     $value->save();
                     $temps[] = $value->IdPaciente;

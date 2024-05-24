@@ -55,6 +55,9 @@ Route::group(['prefix' => 'farmacia'], function () {
         //DEVOLUCION-PACIENTES
         Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
         Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
+        //Saldos Calc
+        Route::get('saldos', 'SaldoLoteCalcController@index');
+        Route::get('saldos/export/{format}', 'SaldoLoteCalcController@export');
     });
 
     //MOVIMIENTOS DETALLADOS DE LOS PRODUCTOS DE FARMACIA

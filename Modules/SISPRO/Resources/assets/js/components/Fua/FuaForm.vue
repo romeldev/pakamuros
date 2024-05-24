@@ -43,6 +43,7 @@
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
                                     :loading="loadingCodigosPrestacionales"
+                                    :readonly="readonly"
                                 ></v-select>
                             </v-col>
 
@@ -54,6 +55,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
+                                    :readonly="readonly"
                                 >
                                     <template #prepend v-if="form.IdFua && form.IdEstado==5">
                                         <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
@@ -75,13 +77,36 @@
                             background-color="primary"
                             dark
                         >
-                            <v-tab>CABECERA</v-tab>
-                            <!-- <v-tab>HOJA REF/CONT</v-tab> -->
-                            <v-tab>DIAGNÓSTICOS</v-tab>
-                            <v-tab>FARMACIA</v-tab>
-                            <v-tab>PROCEDIMIENTOS</v-tab>
-                            <v-tab>PREVENTIVOS</v-tab>
-                            <v-tab>OBSERVACIÓN</v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="errorAtencion">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                CABECERA
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Diagnosticos')">mdi-alert-circle</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                DIAGNÓSTICOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Medicamentos') || hasErrorDetalles('Insumos')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                FARMACIA
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Procedimientos')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                PROCEDIMIENTOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="hasErrorDetalles('Smis')">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                PREVENTIVOS
+                            </v-tab>
+                            <v-tab>
+                                <v-icon left color="error" v-if="errorObservacion">mdi-file-document-remove</v-icon>
+                                <v-icon left v-else>mdi-file-outline</v-icon>
+                                OBSERVACIÓN
+                            </v-tab>
                         </v-tabs>
 
                         <v-tabs-items v-model="tab">
@@ -89,6 +114,7 @@
                                 <FuaCabecera ref="FuaCabecera"
                                     :form="form"
                                     :meta="meta"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <!-- <v-tab-item>
@@ -105,6 +131,8 @@
                                 <FuaDiagnosticos
                                     :items="form.Diagnosticos"
                                     :form="form"
+                                    form-key="Diagnosticos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -113,13 +141,15 @@
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Medicamentos"
+                                    :readonly="readonly"
                                 />
 
-                                <FuaInsumos
+                                <FuaInsumos class="mt-3"
                                     :items="form.Insumos"
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Insumos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -128,6 +158,7 @@
                                     :diagnosticos="form.Diagnosticos"
                                     :form="form"
                                     form-key="Procedimientos"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
@@ -135,11 +166,13 @@
                                     :items="form.Smis"
                                     :form="form"
                                     form-key="Smis"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <v-tab-item>
                                 <FuaObservacion
                                     :form="form"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -152,7 +185,6 @@
                     <v-icon left>mdi-file-document-edit-outline</v-icon>
                     Formato Manual
                 </v-chip>
-                RF: {{ form.IdResponsableFinal }}
 
                 <v-btn color="grey" dark
                     @click="onPrint()"
@@ -169,6 +201,8 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
+                RF: {{ form.IdResponsableFinal }}
+
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -188,6 +222,13 @@
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
+    
+                <v-chip label dark
+                    color="#00609A"
+                    v-if="action === 'preview'"
+                >
+                    Solo vista previa
+                </v-chip>
             </v-card-actions>
         </v-card>
 
@@ -212,11 +253,6 @@ import FuaObservaciones from './FuaObservaciones.vue'
 import FuaObservacion from './FuaObservacion.vue'
 
 export default {
-    props: {
-        readMode: { type: Boolean, default: false },
-        Diagnosticos: { type: Array, default: () => [] },
-    },
-
     components: {
         FuaCabecera,
         FuaDiagnosticos,
@@ -388,6 +424,10 @@ export default {
     },
 
     computed: {
+        readonly() {
+            return ['show', 'delete'].includes(this.action)
+        },
+
         _nroFormatoDisa() {
             if(this.action!=='create'){
                 return `${this.form.FuaDisa}-${this.form.Lote}-${this.form.Correlativo}`
@@ -402,10 +442,36 @@ export default {
             }else {
                 return this.meta.mServicios
             }
-        }
+        },
+
+        readonly() {
+            return ['show', 'delete', 'preview'].includes(this.action)
+        },
+
+        allErrors() {
+            return this.form.errors.all()
+        },
+
+        errorAtencion() {
+            return false
+        },
+
+        errorPreventivos() {
+            return false
+        },
+
+        errorObservacion() {
+            return false
+        },
+
     },
 
     methods: {
+        hasErrorDetalles(key) {
+            const regex = new RegExp(`^${key}`);
+            return Object.keys(this.allErrors).some( error => regex.test(error));
+        },
+
         goHistoria(){
             window.open(`/externa/reportes/${this.form.IdCuentas[0]}/formato`, '_blank')
         },
@@ -429,9 +495,9 @@ export default {
 
             if(!this.loadedMeta) this.getMeta()
 
-            if(action=='create'){
+            if(action=='create' || action=='preview'){
                 // console.error('manejar solo la primera atencion', item.IdAtenciones)
-                await this.buildItem(item.IdAtenciones, payload.IdResponsableFinal)
+                await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
                 await this.getItem(item.IdFua)
             }

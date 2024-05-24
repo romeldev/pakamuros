@@ -16,6 +16,7 @@
                         :error-messages="form.errors.get('Observacion')"
                         maxlength="250"
                         counter
+                        :readonly="readonly"
                     ></v-textarea>
                 </v-col>
             </v-row>
@@ -27,6 +28,7 @@
 export default {
     props: {
         form: { type: Object },
+        readonly: { type: Boolean, default: false },
     },
     
     data() {

@@ -228,7 +228,7 @@ export default {
             IdFuenteFinanciamiento: null,
             FuenteFinanciamiento: null,
             IdPrescriptor: null,
-            IdTipoReceta: null,
+            IdTipoReceta: 1,
             IdDiagnostico: null,
             Diagnostico: null,
             IdCuenta: null,
@@ -467,6 +467,8 @@ export default {
             if (this.form.IdCuenta != item.IdCuentaAtencion) {
                 this.form.IdCuenta = item.IdCuentaAtencion;
             }
+            this.form.IdTipoReceta = this.form.TipoVenta === 'D' ? 1 : 2;
+            this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
             this.form.IdPrescriptor = item.IdMedicoIngreso;
             this.form.IdCuenta = item.IdCuentaAtencion;
             this.form.EstadoCuentaColor = item.EstadoCuentaColor;

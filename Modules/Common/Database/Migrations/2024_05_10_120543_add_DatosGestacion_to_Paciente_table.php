@@ -16,9 +16,8 @@ class AddDatosGestacionToPacienteTable extends Migration
     {
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
             $table->unsignedTinyInteger('IdCondicionMaterna')->nullable();
-            $table->unsignedTinyInteger('EdadGestacionalSemanas')->nullable();
-            $table->unsignedTinyInteger('EdadGestacionalDias')->nullable();
             $table->date('FechaUltimaMenstruacion')->nullable();
+            $table->date('FechaProbableParto')->nullable();
         });
         $this->updateData();
     }
@@ -32,9 +31,8 @@ class AddDatosGestacionToPacienteTable extends Migration
     {
         Schema::connection('sigh')->table('Pacientes', function (Blueprint $table) {
             $table->dropColumn('IdCondicionMaterna');
-            $table->dropColumn('EdadGestacionalSemanas');
-            $table->dropColumn('EdadGestacionalDias');
             $table->dropColumn('FechaUltimaMenstruacion');
+            $table->dropColumn('FechaProbableParto');
         });
     }
 
@@ -50,13 +48,11 @@ class AddDatosGestacionToPacienteTable extends Migration
         foreach ($records as $value) {
             $paciente = $value->paciente;
             $paciente->IdCondicionMaterna = $value->idCondicionMaterna;
-            $paciente->EdadGestacionalSemanas = $value->EdadGestacionalSemanas;
-            $paciente->EdadGestacionalDias = $value->EdadGestacionalDias ?? 0;
             $paciente->EsGestante = $value->idCondicionMaterna == 1;
+            $paciente->FechaProbableParto = $value->FechaProbableParto;
             //remove 7 to day, add 3 to month, remove 1 to year
             $UltimRegla = $value->FechaProbableParto;
             $UltimRegla->subDays(7);
-            $UltimRegla->addDays($paciente->EdadGestacionalDias);
             $UltimRegla->addMonths(3);
             $UltimRegla->subYears(1);
             $paciente->FechaUltimaMenstruacion = $UltimRegla;
