@@ -44,11 +44,11 @@
                         <v-row>
                             <v-col cols="12">
                                 <template v-if="form.Fecha">
-                                    <span>FECHA: </span>{{ form.Fecha }} <br>
+                                    <span>FECHA: </span>{{ $moment(form.Fecha).format('DD-MM-YYYY') }} <br>
                                 </template>
                                 <template v-if="form.IdProgramacion">
                                     <template v-if="!form.Fecha">
-                                        <span>FECHA: </span>{{ programacion?.Fecha }} <br>
+                                        <span>FECHA: </span>{{ programacion.Fecha ? $moment(programacion?.Fecha).format('DD-MM-YYYY'): '' }} <br>
                                     </template>
                                     <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
                                     <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
@@ -248,7 +248,9 @@ export default {
             this.servicios = []
             this.medicos = []
             this.form.IdEspecialidad = null
-            this.changeEspecialidad()
+            this.programacionesByServicio = []
+            //this.changeEspecialidad()
+            this.changeMedico()
             this.getMetaCita()
         },
         async changeEspecialidad() {

@@ -92683,7 +92683,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       this.servicios = [];
       this.medicos = [];
       this.form.IdEspecialidad = null;
-      this.changeEspecialidad();
+      this.programacionesByServicio = [];
+      //this.changeEspecialidad()
+      this.changeMedico();
       this.getMetaCita();
     },
     changeEspecialidad: function changeEspecialidad() {
@@ -211914,7 +211916,7 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.form.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha) + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
+  }, [_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.$moment(_vm.form.Fecha).format("DD-MM-YYYY")) + " "), _c("br")] : _vm._e(), _vm._v(" "), _vm.form.IdProgramacion ? [!_vm.form.Fecha ? [_c("span", [_vm._v("FECHA: ")]), _vm._v(_vm._s(_vm.programacion.Fecha ? _vm.$moment((_vm$programacion = _vm.programacion) === null || _vm$programacion === void 0 ? void 0 : _vm$programacion.Fecha).format("DD-MM-YYYY") : "") + " "), _c("br")] : _vm._e(), _vm._v(" "), _c("span", [_vm._v("HORA INICIO: ")]), _vm._v(_vm._s((_vm$programacion2 = _vm.programacion) === null || _vm$programacion2 === void 0 ? void 0 : _vm$programacion2.HoraInicio) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("HORA FIN: ")]), _vm._v(_vm._s((_vm$programacion3 = _vm.programacion) === null || _vm$programacion3 === void 0 ? void 0 : _vm$programacion3.HoraFin) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Medico: ")]), _vm._v(_vm._s((_vm$medicos$find = _vm.medicos.find(function (x) {
     return x.IdMedico == _vm.programacion.IdMedico;
   })) === null || _vm$medicos$find === void 0 ? void 0 : _vm$medicos$find.ApellidosNombres) + " "), _c("br"), _vm._v(" "), _c("span", [_vm._v("Consultorio: ")]), _vm._v(_vm._s((_vm$servicios$find = _vm.servicios.find(function (x) {
     return x.IdServicio == _vm.programacion.IdServicio;
