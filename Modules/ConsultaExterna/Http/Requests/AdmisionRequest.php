@@ -6,9 +6,10 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
-use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -115,6 +116,8 @@ class AdmisionRequest extends FormRequest
                 if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
+
+                if(!$this->validarQuienAtiendeConsultorio($validator)) return;
 
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
@@ -275,35 +278,4 @@ class AdmisionRequest extends FormRequest
         }
         return true;
     }
-
-    public function validarCuentaVinculadaYOrden($validator)
-    {   
-        if (!empty($this->IdRecetaV) ) {
-
-            // validamos si orden pertenece al paciente
-            $receta = Receta::find($this->IdRecetaV);
-            
-            if ($receta) {
-                
-                $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
-
-                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
-                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
-                    return false;
-                }
-
-                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
-                    $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
-                    return false;
-                }
-                
-            }else{
-
-                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
-                return false;
-            }
-        }
-        return true;
-    }
-
 }

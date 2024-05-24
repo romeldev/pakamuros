@@ -5,7 +5,7 @@
     <div>{{ $ingreso->movimiento->tipoConcepto->Concepto }}</div>
 @endsection
 @section('cupo', 'N° '.$ingreso->MovNumero)
-    
+
 @section('cuerpo')
     <div style="margin-bottom: 4px">
         <div>
@@ -52,7 +52,7 @@
         <tbody>
             @foreach ($ingreso->movimiento->detalles as $detalle)
                 <tr>
-                    <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
+                    <td class="style-detalles text-left">{{ $detalle->bien->CodigoNombre }}</td>
                     <td class="style-detalles align-top text-center">
                         {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
                     </td>
@@ -79,4 +79,3 @@
 @section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
 @section('fechaImpreso',now()->format('d/m/Y h:i A'))
 
-    
