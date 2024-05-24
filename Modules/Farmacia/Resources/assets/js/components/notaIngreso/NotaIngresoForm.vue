@@ -250,10 +250,6 @@
                             </span><br>
                             <ErrorsMsg
                                 :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -286,7 +282,8 @@
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :background-color="(disable.DetallesCant || readonly) ? null : 'blue lighten-5'"
+                                v-model="item.Cantidad" @keyup="changeCantidad(item)"
                                 :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
