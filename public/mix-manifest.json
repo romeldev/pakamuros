@@ -1,33 +1,6 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "/js/app.js": "/js/app.js",
-    "/css/app.css": "/css/app.css",
-=======
-<<<<<<< HEAD
-    "/js/app.js": "/js/app.js?id=664c3a4e0485a47c3468",
-=======
-    "/js/app.js": "/js/app.js?id=ec9265b44af876627813",
->>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
+    "/js/app.js": "/js/app.js?id=bcc3beccdfa40017e6e6",
     "/css/app.css": "/css/app.css?id=9286f4d45bdb0fe2a8b6",
-=======
-    "/js/app.js": "/js/app.js?id=dfd5e027f17448216adf",
-=======
-    "/js/app.js": "/js/app.js?id=41e9e6f4fdff87d3276f",
->>>>>>> 8b61d8789552f45540923a8cd95e88b1248fa8e2
-    "/css/app.css": "/css/app.css?id=d6689f1c6f65f331a67e",
->>>>>>> e03b43b3de0b4b13bad78f17205f4faafc404d46
->>>>>>> 1fd7cd653cb174582e608dc71225ab81af0dfd69
-=======
-    "/js/app.js": "/js/app.js?id=492b3db47c8018ded101",
-=======
-    "/js/app.js": "/js/app.js?id=dbffcc3676560fff9fcf",
->>>>>>> da36314f0e89c9d1c33634d3380e254578636e18
-    "/css/app.css": "/css/app.css?id=9286f4d45bdb0fe2a8b6",
->>>>>>> c8199225e0482e7d7cbd71b06c3842152be23b46
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
     "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b"
 }
