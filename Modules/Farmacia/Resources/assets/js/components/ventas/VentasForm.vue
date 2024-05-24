@@ -409,6 +409,7 @@ export default {
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
             this.form.Diagnostico = item.Descripcion;
+            this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;
