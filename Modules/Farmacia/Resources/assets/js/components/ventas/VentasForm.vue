@@ -182,8 +182,8 @@
                         </template>
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.FechaVencimiento"
-                                :readonly="readonly" type="date">
+                                :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
+                                type="date">
                             </v-text-field>
                         </template>
                         <template #Cantidad="{ item }">
@@ -409,6 +409,7 @@ export default {
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
             this.form.Diagnostico = item.Descripcion;
+            this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;
@@ -424,6 +425,7 @@ export default {
                     Total: 0,
                     ...item,
                 });
+                this.$toast2('success', item.Nombre + ' agregado correctamente');
             }
         },
         handleSelectPack(item) {
@@ -440,6 +442,7 @@ export default {
                     Total: total,
                 });
             });
+            this.$toast2('success', 'Paquete agregado correctamente');
         },
         async handleAtencion(item) {
             if (item.IdEstadoCuenta !== 1) {

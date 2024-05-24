@@ -521,12 +521,12 @@ class CommonController extends Controller
     {
         $query = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)
             ->whereNotNull('DescripcionMINSA')
-            ->when($request->Descripcion, function ($q, $value) {
+            ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
-                return $q->where('Descripcion', 'like', "%$value%");
-            })->when($request->Codigo, function ($q, $value) {
-                $value = trim($value);
-                return $q->where('CodigoCIE10', 'like', "%$value%");
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "%$value%")
+                        ->orWhere('CodigoCIE10', 'like', "%$value%");
+                });
             });
 
         $query = $query->orderBy('Descripcion')
