@@ -6,6 +6,8 @@ use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
@@ -277,5 +279,67 @@ class AdmisionRequest extends FormRequest
             return false;
         }
         return true;
+    }
+
+    public function validarCuentaVinculadaYOrden($validator)
+    {   
+        if (!empty($this->IdRecetaV) ) {
+
+            // validamos si orden pertenece al paciente
+            $receta = Receta::find($this->IdRecetaV);
+            
+            if ($receta) {
+                
+                $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+
+                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
+                    return false;
+                }
+
+                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
+                    $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
+                    return false;
+                }
+                
+            }else{
+
+                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
+                return false;
+            }
+        }
+        return true;
+    }
+
+    public function validarQuienAtiendeConsultorio($validator){
+
+        //dd($this->Paciente);
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        $resp = true;
+        
+        // validamos sexo en el servicio
+        if ($servicio->soloTipoSexo == Sexo::MASCULINO || $servicio->soloTipoSexo == Sexo::FEMENINO) {
+            if($servicio->soloTipoSexo != $this->Paciente['IdTipoSexo']){
+                $message = "El Servicio no atiende a este Sexo";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                $resp = false;
+            }
+        }
+
+        // validamos dias de atencion en el servicio
+        $fechaNacimiento = Carbon::parse($this->Paciente['FechaNacimiento']);
+        $fechaIngreso    = Carbon::parse($this->FechaIngreso);
+        $edadPacienteDias = $fechaNacimiento->diffInDays($fechaIngreso)-1;
+
+        if ($edadPacienteDias >= $servicio->MinimaEdad && $edadPacienteDias <= $servicio->maximaEdad) {
+            $resp = true;
+        }else {
+            $message = "El Servicio atiende a pacientes con edad en días [". $servicio->MinimaEdad." - ". $servicio->maximaEdad."] el paciente tiene ".$edadPacienteDias.' días';
+            $validator->errors()->add('Paciente.IdPaciente', $message);
+            $resp = false;
+        }
+
+        return $resp;
+
     }
 }
