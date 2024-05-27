@@ -170,7 +170,7 @@ export default {
     getQueryParameters() {
       return QueryString.stringify({
         ...this.pagination,
-        ...this.filters,
+        ...this.filters.data(),
         service: this.metaService,
       });
     },

@@ -250,10 +250,6 @@
                             </span><br>
                             <ErrorsMsg
                                 :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}`) || form.errors.get('Detalles')" />
-                            <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
-                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
-                                v-model="item.Nombre">
-                            </v-text-field> -->
                         </template>
 
                         <template #TipoSalidaBienInsumo="{ item }">
@@ -286,7 +282,8 @@
 
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                :background-color="detailsColor" v-model="item.Cantidad" @keyup="changeCantidad(item)"
+                                :background-color="(disable.DetallesCant || readonly) ? null : 'blue lighten-5'"
+                                v-model="item.Cantidad" @keyup="changeCantidad(item)"
                                 :readonly="disable.DetallesCant || readonly">
                             </v-text-field>
                         </template>
@@ -305,6 +302,7 @@
                 <v-spacer></v-spacer>
                 <strong>TOTAL: {{ form.Total }}</strong>
             </v-card-actions>
+            <VentaDetallesPorCuenta ref="VentaDetallesPorCuenta" @click:select="handleVentaDetail" />
         </template>
     </CDataForm>
 </template>
@@ -312,9 +310,11 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento,
+        VentaDetallesPorCuenta
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
@@ -670,8 +670,14 @@ export default {
             this.disable.HC = true;
             if (this.form.IdTipoConcepto == 21) {
                 //DEVOLUCION PACIENTE
-                await this.findMovVentaDetallesPorCuenta();
+                // await this.findMovVentaDetallesPorCuenta();
+                this.$refs.VentaDetallesPorCuenta.open(item.IdCuenta);
             }
+        },
+        handleVentaDetail(detail) {
+            this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
+            this.form.Detalles.push(detail);
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;

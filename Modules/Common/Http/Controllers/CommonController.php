@@ -382,7 +382,7 @@ class CommonController extends Controller
     {
         $insumos = FactCatalogoBienesInsumos::query();
         if ($request->nombre) {
-            $insumos->where('Nombre', 'like',"%$request->nombre%");
+            $insumos->where('Nombre', 'like',"$request->nombre%");
         }
         if ($request->codigo) {
             $insumos->where('Codigo', '=', "$request->codigo");

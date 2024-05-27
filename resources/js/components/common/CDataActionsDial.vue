@@ -18,7 +18,7 @@
                     <v-icon>mdi-eye</v-icon>
                 </v-btn>
             </slot>
-            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="success"
+            <v-btn @click="$emit('click', 'edit')" v-if="!(hiddeEdit || !can('M'))" fab x-small color="warning"
                 title="EDITAR">
                 <v-icon>mdi-pencil</v-icon>
             </v-btn>

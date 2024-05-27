@@ -248,7 +248,9 @@ export default {
             this.servicios = []
             this.medicos = []
             this.form.IdEspecialidad = null
-            this.changeEspecialidad()
+            this.programacionesByServicio = []
+            //this.changeEspecialidad()
+            this.changeMedico()
             this.getMetaCita()
         },
         async changeEspecialidad() {
