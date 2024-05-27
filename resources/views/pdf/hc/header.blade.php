@@ -18,7 +18,7 @@
             <tr>
                 <td width="20%" rowspan="3">
                     @if ($logoHospital)
-                        <img src="{{ $logoHospital }}" alt="Logo" style="width: 120px; height: 80px;">
+                        <img src="{{ $logoHospital }}" alt="Logo" style="width: 65px; height: 60px;">
                     @endif
                     
                 </td>

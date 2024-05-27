@@ -39,6 +39,12 @@ export default [
         //props: { clave: "FacturacionCatalogoServicios" },
     },
     {
+        path: "/spa/general/departamentos",
+        name: "general.departamentos",
+        component: require('./views/departamentos.vue').default,
+        //props: { clave: "FacturacionCatalogoServicios" },
+    },
+    {
         path: "/spa/general/tareas-programadas",
         name: "general.tareas-programadas",
         component: require('./views/TareaProgramadaView.vue').default,

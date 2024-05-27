@@ -30,7 +30,7 @@
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
                     <v-btn small icon v-if="!readonly">
-                        <v-icon @click="removeItem(item)">mdi-delete-outline</v-icon>
+                        <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
@@ -41,6 +41,7 @@
 </template>
 
 <script>
+import { readonly } from 'vue'
 import BuscarSmi from './BuscarSmi.vue'
 
 export default {
@@ -52,7 +53,7 @@ export default {
         loading: { type: Boolean, default: false },
         form: { type: Object },
         formKey: { type: String },
-        readonly: { type: Boolean, default: false },
+        readonly: { type: Boolean },
     },
 
     data() {

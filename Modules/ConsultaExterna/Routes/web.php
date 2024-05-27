@@ -95,4 +95,8 @@ Route::group(['prefix' => 'externa'], function () {
     // transferencia cita
     Route::get('citas-periodo-servicio','CitaController@listarCitaPeriodoServicio');
     Route::post('transferir-cita','CitaController@transferirCita');
+
+    //fua71
+    Route::get('receta-vinculada','AdmisionController@listarRecetaVinculada');
+
 });

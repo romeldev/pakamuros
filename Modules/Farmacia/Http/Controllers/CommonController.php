@@ -191,12 +191,13 @@ class CommonController extends Controller
                 'movDetalles.bien.saldos',
                 'movDetalles.ventaDetalle.ordenBien',
                 'movDetalles.ventaDetalle.BienesFinanciados',
+                'movDetalles.ventaDetalle.devoluciones.detalles',
             ])
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
-            ->limit(2)
+            // ->limit(2)
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
@@ -521,12 +522,12 @@ class CommonController extends Controller
     {
         $query = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)
             ->whereNotNull('DescripcionMINSA')
-            ->when($request->Descripcion, function ($q, $value) {
+            ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
-                return $q->where('Descripcion', 'like', "%$value%");
-            })->when($request->Codigo, function ($q, $value) {
-                $value = trim($value);
-                return $q->where('CodigoCIE10', 'like', "%$value%");
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "%$value%")
+                        ->orWhere('CodigoCIE10', 'like', "%$value%");
+                });
             });
 
         $query = $query->orderBy('Descripcion')

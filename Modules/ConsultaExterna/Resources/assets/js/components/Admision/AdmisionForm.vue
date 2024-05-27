@@ -42,7 +42,7 @@
                     </v-col>
                     <!-- CITA -->
                     <v-col cols="12" sm="6">
-                        <row>
+                        <v-row>
                             <v-col cols="12">
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
@@ -186,23 +186,18 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>ATENCIÓN VINCULADA</b>
+                                        <v-btn color="info" x-small
+                                            @click="buscarReceta('ver')"
+                                            v-if="action !='create' && form.IdRecetaV"
+                                        >
+                                            <v-icon small>mdi-table-eye<!--mdi-magnify--></v-icon>
+                                        </v-btn>
 
                                         <v-spacer></v-spacer>
                                     </v-card-subtitle>
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <!--v-col cols="12" sm="6">
-                                                <v-text-field dense outlined
-                                                    label="Cuenta"
-                                                    v-model="form.IdCuentaVinculada"
-                                                    hide-details="auto"
-                                                    :error="form.errors.has('IdCuentaVinculada')"
-                                                    :error-messages="form.errors.get('IdCuentaVinculada')"
-                                                    
-                                                ></v-text-field>
-                                            </v-col-->
-                                            <!-- IdOrdenPago -->
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
                                                     label="N° Orden"
@@ -212,6 +207,7 @@
                                                     :error-messages="form.errors.get('IdRecetaV')"
                                                     type="number"
                                                     :disabled="action !='create'"
+                                                    @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>
@@ -219,7 +215,7 @@
                                     </v-card-text>
                                 </v-card>
                             </v-col>
-                        </row>
+                        </v-row>
                         
                     </v-col>
                     
@@ -497,6 +493,7 @@
         />
 
         <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+        <RecetaVinculada ref="RecetaVinculada"/>
     </v-dialog>
 </template>
 
@@ -508,6 +505,7 @@ import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 import AdmisionHistorial from './AdmisionHistorial.vue'
+import RecetaVinculada from './RecetaVinculada.vue'
 
 export default {
     components: {
@@ -517,6 +515,7 @@ export default {
         PrintTicket,
         FuaForm,
         AdmisionHistorial,
+        RecetaVinculada
     },
     data() {
         return {
@@ -1010,6 +1009,29 @@ export default {
                 this.saving = false
             }
         },
+
+        async buscarReceta(action){
+
+            try {
+                this.loading = true
+                const params = {
+                    IdRecetaV: this.form.IdRecetaV,
+                    IdPaciente: this.form.Paciente.IdPaciente,
+                    action: action
+                }
+                const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
+
+                this.$refs.RecetaVinculada.open(data)
+            } catch (error) {
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+                console.error(error.message)
+            } finally {
+                this.loading = false
+            }
+
+        }
     }
 }
 </script>

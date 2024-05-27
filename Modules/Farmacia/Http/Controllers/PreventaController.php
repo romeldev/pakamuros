@@ -5,13 +5,18 @@ namespace Modules\Farmacia\Http\Controllers;
 use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Farmacia\Http\Requests\VentaStoreRequest;
+use Modules\Farmacia\Http\Requests\PreVentaUpdateRequest;
 use Modules\Farmacia\Http\Resources\Venta\PreventaListResource;
 use Modules\Farmacia\Http\Resources\Venta\PreventaResource;
 use Modules\Farmacia\Models\FarmPreVenta;
 
 class PreventaController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('farm.input.request:venta,api', ['only' => ['update']]);
+    }
+
     public function index(Request $request)
     {
         $query = $this->getData($request);
@@ -36,6 +41,12 @@ class PreventaController extends Controller
             },
         ]);
 
+        return response()->json(new PreventaResource($preventa));
+    }
+
+    public function update(PreVentaUpdateRequest $request, FarmPreVenta $preventa)
+    {
+        $preventa->updatePreVenta($request);
         return response()->json(new PreventaResource($preventa));
     }
 
@@ -66,7 +77,6 @@ class PreventaController extends Controller
         ->OrderBy('idPreventa', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
-        // isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('FechaCreacion', '<=', $request->fechaFin);
         isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {

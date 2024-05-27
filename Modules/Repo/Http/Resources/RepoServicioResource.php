@@ -27,6 +27,7 @@ class RepoServicioResource extends JsonResource
             'TipoEmergencia' => $this->TipoEmergencia,
             'RegistraCondicionMaterna' => $this->RegistraCondicionMaterna,
             'UsaModuloMaterno' => $this->UsaModuloMaterno,
+            'GeneraFuaEnBuzon' => $this->GeneraFuaEnBuzon,
         ];
     }
 }

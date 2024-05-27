@@ -3,13 +3,16 @@ export default [
         path: "/spa/common/seguridad/empleados",
         name: "common.seguridad.empleados",
         component: require('./views/seguridad/empleados.vue').default,
-        props: { clave: "Empleado" },
     },
     {
         path: "/spa/common/seguridad/roles",
         name: "common.seguridad.roles",
         component: require('./views/seguridad/roles.vue').default,
-        props: { clave: "Roles" },
+    },    
+    {
+        path: "/spa/common/seguridad/auditoria",
+        name: "common.seguridad.auditoria",
+        component: require('./views/seguridad/auditoria.vue').default,
     },    
     {
         path: "/spa/common/ups",
@@ -48,5 +51,11 @@ export default [
         name: "common.establecimientos",
         component: require('./views/establecimientos.vue').default,
         props: { clave: "Establecimientos" },
+    },
+    {
+        path: "/spa/common/departamentos",
+        name: "common.departamentos",
+        component: require('./views/departamentos.vue').default,
+        props: { clave: "Departamentos" },
     },
 ];

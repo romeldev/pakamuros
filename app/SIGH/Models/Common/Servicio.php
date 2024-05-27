@@ -65,6 +65,7 @@ class Servicio extends ModelSIGH {
         'SincronizaLab',
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
+        'GeneraFuaEnBuzon',
     ];
 
     protected $casts = [
@@ -82,6 +83,7 @@ class Servicio extends ModelSIGH {
 
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
+        'GeneraFuaEnBuzon' => 'boolean',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -133,6 +135,11 @@ class Servicio extends ModelSIGH {
     public function tipoServicio()
     {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+    }
+
+    public function tipoEdadd()
+    {
+        return $this->belongsTo(Edad::class, 'TipoEdad', 'IdTipoEdad');
     }
 
     public function especialidad()

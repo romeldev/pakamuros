@@ -123,7 +123,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-clipboard-account",
+            icon: "mdi-folder-move",
             title: "Movimiento - Historia Clínica",
             loading: false,
             form: new Form({
