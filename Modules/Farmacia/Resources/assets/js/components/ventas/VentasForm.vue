@@ -540,6 +540,11 @@ export default {
                 this.form.IdReceta = null;
                 return
             }
+            if (!item.Vigente) {
+                this.$toast2('warning', `La receta no se encuentra vigente`)
+                this.form.IdReceta = null;
+                return
+            }
             if (this.form.IdReceta != item.IdReceta) {
                 this.form.IdReceta = item.IdReceta;
             }

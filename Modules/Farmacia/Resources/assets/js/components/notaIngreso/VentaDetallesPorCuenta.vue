@@ -1,19 +1,47 @@
 <template>
-    <v-data-table :headers="_headers" :items="records">
-
-    </v-data-table>
+    <v-dialog v-model="dialog" persistent>
+        <v-card elevation="0" outlined>
+            <v-card-title>
+                <v-btn elevation="0" x-small @click="close()" :disabled="busy" color="error" title="Cerrar" fab absolute
+                    right>
+                    <v-icon color="white">mdi-close</v-icon>
+                </v-btn>
+                <h6>DETALLES DE VENTA POR CUENTA</h6>
+            </v-card-title>
+            <v-card-text>
+                <v-data-table :headers="_headers" :items="records" :loading="busy" :footer-props="footerProps"
+                    :search="search" :items-per-page="-1">
+                    <template v-slot:top>
+                        <v-text-field v-model="search" label="NOMBRE DEL MEDICAMENTO" outlined dense hide-details></v-text-field>
+                    </template>
+                    <template v-slot:item.Nombre="{ item, index }">
+                        <span>
+                            <strong class="primary--text">({{ item.Item ?? index + 1 }})
+                            </strong> {{ item.Nombre }}
+                        </span>
+                    </template>
+                    <template v-slot:item.actions="{ item, index }">
+                        <v-btn color="primary" fab x-small dark @click="add(item, index)">
+                            <v-icon>mdi-plus</v-icon>
+                        </v-btn>
+                    </template>
+                </v-data-table>
+            </v-card-text>
+        </v-card>
+    </v-dialog>
 </template>
 
 <script>
+import { mapActions } from "vuex";
 export default {
-    props: {
-        action: { type: String, default: 'create' },
-        disableAdd: { type: Boolean, default: false },
-    },
     data: () => ({
+        dialog: false,
+        busy: false,
+        search: "",
         records: [],
         footerProps: {
             "disable-items-per-page": true,
+            "items-per-page-options": [-1],
         },
     }),
     computed: {
@@ -34,13 +62,70 @@ export default {
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
-            if (this.action !== 'create') {
-                return headers.filter(x => !['FechaDocumento', 'AlmacenOrigen', 'actions'].includes(x.value));
-            }
-            if (this.disableAdd) {
-                return headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
-            }
+            // if (this.disableAdd) {
+            //     return headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
+            // }
             return headers;
+        },
+    },
+    methods: {
+        ...mapActions({
+            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
+        }),
+        open(cuenta) {
+            this.dialog = true;
+            this.findMovVentaDetallesPorCuenta(cuenta);
+        },
+        close() {
+            this.search = "";
+            this.records = [];
+            this.dialog = false;
+        },
+        async findMovVentaDetallesPorCuenta(cuenta) {
+            try {
+                this.busy = true;
+                let params = { service: 'findMovVentaDetallesPorCuenta' }
+                params.params = { IdCuenta: cuenta };
+                let { data } = await this.fetchCommon(params);
+                console.log(data);
+                this.handleVentasWithDetails(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.busy = false;
+            }
+        },
+        handleVentasWithDetails(ventas) {
+            this.records = [];
+            for (let venta of ventas) {
+                for (let item of venta.Detalles) {
+                    let Cantidad = item.Cantidad - item.CantidadDevuelta;
+                    if (Cantidad <= 0) continue;
+                    let Total = Cantidad * item.Precio;
+                    Total = parseFloat(Total).toFixed(2);
+                    let CantidadMax = Cantidad;
+                    let DocumentoNumero = venta.DocumentoNumero;
+                    let FechaDocumento = venta.FechaDocumento;
+                    let AlmacenOrigen = venta.AlmacenOrigen;
+                    let IdAlmacenOrigen = venta.IdAlmacenOrigen;
+                    this.records.push({
+                        ...item,
+                        Cantidad,
+                        Total,
+                        CantidadMax,
+                        DocumentoNumero,
+                        FechaDocumento,
+                        AlmacenOrigen,
+                        IdAlmacenOrigen,
+                    });
+                }
+            }
+        },
+        add(item, index) {
+            //rm from records
+            this.records.splice(index, 1);
+            this.$emit("click:select", item);
+            this.$toast2("success", `Producto ${item.Nombre} agregado`);
         },
     }
 }

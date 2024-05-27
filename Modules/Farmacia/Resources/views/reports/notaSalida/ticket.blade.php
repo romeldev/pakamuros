@@ -1,36 +1,22 @@
 @extends('layouts.ticket.ticketGenerico')
 
-@section('documento','NOTA DE SALIDA') <!-- TITULO TICK -->
+@section('documento', 'NOTA DE SALIDA') <!-- TITULO TICK -->
 @section('infoDocumento') <!-- INFO EXTRA -->
     {{ $salida->tipoConcepto->Concepto }}
 @endsection
-@section('cupo', 'N° '.$salida->MovNumero) <!-- NUMERO TICK -->
+@section('cupo', 'N° ' . $salida->MovNumero) <!-- NUMERO TICK -->
 
 @section('cuerpo')
     <div style="margin-bottom: 4px">
-        <div>
-            N° Movimiento:
-            {{ $salida->MovNumero }}
-        </div>
-        <div>
-            Fecha Movimiento:
-            {{ $salida->fechaCreacion->format('d/m/Y h:i A')  }}
-        </div>
-        <div>
-            Almacén Origen:
-            {{ '(' . $salida->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
-        </div>
-        <div>
-            Almacén Destino:
-            {{ '(' . $salida->destino->codigoSISMED . ') ' . ucwords(mb_convert_case($salida->destino->descripcion, MB_CASE_LOWER, "UTF-8")) }}
-        </div>
+        N° Movimiento: {{ $salida->MovNumero }} <br>
+        Fecha Movimiento: {{ $salida->fechaCreacion->format('d/m/Y h:i A') }} <br>
+        Almacén Origen: {{ '(' . $salida->origen->codigoSISMED . ') ' . capitalize($salida->origen->descripcion) }} <br>
+        Almacén Destino: {{ '(' . $salida->destino->codigoSISMED . ') ' . capitalize($salida->destino->descripcion) }} <br>
         @if ($salida->paciente)
-            <div>
-                Paciente:
-                {{ implode(' ', [$salida->paciente->NroHistoriaClinica, ucwords(mb_convert_case($salida->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
-            </div>
+            Paciente: {{ implode(' ', [$salida->paciente->NroHistoriaClinica, capitalize($salida->paciente->FullName)]) }}
+            <br>
         @endif
-
+        {{ $salida->Observaciones }} <br>
     </div>
 
     <table width="100%" class="no-collapse">
@@ -69,8 +55,8 @@
 @endsection
 
 <!-- DATOS IMPRESION -->
-@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($salida->empleado->FullName,MB_CASE_LOWER, "UTF-8")))
-@section('fechaCrea',$salida->fechaCreacion->format('d/m/Y h:i A'))
-@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
-@section('fechaImpreso',now()->format('d/m/Y h:i A'))
+@section('creadoPor', 'Creado Por: ' . capitalize($salida->empleado->FullName))
+@section('fechaCrea', $salida->fechaCreacion->format('d/m/Y h:i A'))
+@section('impresoPor', 'Impreso Por: ' . capitalize(getUserAuth()->ApellidosNombres ?? 'Desconocido'))
+@section('fechaImpreso', now()->format('d/m/Y h:i A'))
 <!-- FIN IMPRESION -->
