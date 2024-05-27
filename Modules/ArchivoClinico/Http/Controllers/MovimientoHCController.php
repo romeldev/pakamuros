@@ -18,6 +18,7 @@ use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaMovimientoResource;
 use Modules\ArchivoClinico\Http\Resources\HistoriaSolicitadaResource;
+use Modules\Common\Models\Parametro;
 
 class MovimientoHCController extends Controller
 {
@@ -231,6 +232,7 @@ class MovimientoHCController extends Controller
             $grupoMovimiento = $this->parametroGrupoMovimiento();
             $cant = 0;
             $historiaSolicitada = null;
+            $parametro = Parametro::find(9);
             foreach ($request->input('elementos') as $data) {
                 if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($formData, $data);
                 $movimiento = MovimientoHistoria::create([
@@ -238,7 +240,7 @@ class MovimientoHCController extends Controller
                     'FechaMovimiento'=> Carbon::now(),
                     'IdMotivo'  => $formData['IdMotivo'],
                     'Observacion' => isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
-                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : 48, //si no tiene ultimo movimiento se asigna archivo
+                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo
                     'IdServicioDestino' => $data['servicio_id'],
                     'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],

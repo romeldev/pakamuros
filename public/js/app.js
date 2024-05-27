@@ -63118,6 +63118,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context2.next = 12;
                 break;
               }
+              // si se usó el check Todos
               data.forEach(function (element) {
                 _this3.archiveroServicios.push({
                   "IdServicio": element.IdServicio
@@ -63156,17 +63157,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     deleteServicio: function deleteServicio(IdArchivero, IdServicio) {
       var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var url, data, index, index2;
+        var url, index, index2;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _this4.form.deleteArchivero = false; // importante sino va a borrar todos los registros del archivero
+              _this4.form.deleteArchivero = false; // importante, sino va a borrar todos los registros del archivero
               _this4.form.IdArchivero = IdArchivero;
               url = "".concat(_this4.apiResource, "/").concat(IdArchivero);
               _context3.next = 5;
               return _this4.form.submit('DELETE', url);
             case 5:
-              data = _context3.sent;
               // eliminno de la lista de servicios
               index = _this4.items.findIndex(function (x) {
                 return x.IdArchivero == IdArchivero;
@@ -63179,24 +63179,24 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.archiveroServicios.splice(index2, 1);
               _this4.$toast('info', "Servicio eliminado!!");
               if (!(_this4.items.length == 0)) {
-                _context3.next = 18;
+                _context3.next = 17;
                 break;
               }
               if (!(_this4.pageCount != 1)) {
-                _context3.next = 15;
+                _context3.next = 14;
                 break;
               }
               // si tiene mas de una página, se vuelve a cargar la data
               _this4.getData();
               return _context3.abrupt("return", false);
-            case 15:
+            case 14:
               _this4.action = 'delete';
               _this4.$emit("submited", {
                 action: _this4.action,
                 item: _this4.form
               });
               _this4.closeForm();
-            case 18:
+            case 17:
             case "end":
               return _context3.stop();
           }
@@ -63269,6 +63269,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
               resetPage = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
+              // servicios paginado
               if (resetPage) _this7.page = 1;
               _context6.prev = 2;
               _this7.loading = true;
@@ -63319,7 +63320,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 'IdEmpleado': _this8.form.IdEmpleado
               };
               _context7.next = 5;
-              return _this8.form.get("/archivoclinico/servicios", {
+              return _this8.form.get("/archivoclinico/archivero-servicio-all", {
                 params: params
               });
             case 5:
