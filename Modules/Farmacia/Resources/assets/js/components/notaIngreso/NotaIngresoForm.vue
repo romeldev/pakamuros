@@ -302,6 +302,7 @@
                 <v-spacer></v-spacer>
                 <strong>TOTAL: {{ form.Total }}</strong>
             </v-card-actions>
+            <VentaDetallesPorCuenta ref="VentaDetallesPorCuenta" @click:select="handleVentaDetail" />
         </template>
     </CDataForm>
 </template>
@@ -309,9 +310,11 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento,
+        VentaDetallesPorCuenta
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO FARMACIA",
@@ -667,8 +670,14 @@ export default {
             this.disable.HC = true;
             if (this.form.IdTipoConcepto == 21) {
                 //DEVOLUCION PACIENTE
-                await this.findMovVentaDetallesPorCuenta();
+                // await this.findMovVentaDetallesPorCuenta();
+                this.$refs.VentaDetallesPorCuenta.open(item.IdCuenta);
             }
+        },
+        handleVentaDetail(detail) {
+            this.disable.Detalles = true;
+            this.disable.DetallesHeaderAdd = false;
+            this.form.Detalles.push(detail);
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;
