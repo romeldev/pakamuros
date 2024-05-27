@@ -309,6 +309,7 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VentaDetallesPorCuenta from "./VentaDetallesPorCuenta.vue";
 export default {
     components: {
         BuscarMedicamento

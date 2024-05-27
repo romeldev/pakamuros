@@ -196,7 +196,6 @@ class CommonController extends Controller
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
-            // ->limit(2)
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
@@ -276,9 +275,9 @@ class CommonController extends Controller
     public function medicamentos(Request $request)
     {
         $data = InventarioCabecera::query()
-        ->with(['catalogoBienInsumo'])
-        ->with(['inventarioCabeceraDetalle'])
-        ->paginate($request->itemsPerPage ?? 10);
+            ->with(['catalogoBienInsumo'])
+            ->with(['inventarioCabeceraDetalle'])
+            ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
     }
 
@@ -632,21 +631,23 @@ class CommonController extends Controller
     public function getRInventario($request)
     {
         try {
-          //  $fecha_cierre = $request->input('fecha_cierre');
+            //  $fecha_cierre = $request->input('fecha_cierre');
             $id_inventario = $request->input('id_inventario');
             $estado = 1; //Registrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
-         //   $inventario->FechaCierre = $fecha_cierre;
+            //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
 
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',
-            ],
-            200);
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
