@@ -168,7 +168,7 @@ export default {
             if (data.IdRecetaV) {
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",
-                    message: 'La Cita tiene una atencion vinvulada',
+                    message: 'La Cita tiene una atención vinculada',
                     callback: () => {
                         this.transferirCita(data);
                     },

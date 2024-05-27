@@ -186,6 +186,12 @@
                                 <v-card outlined>
                                     <v-card-subtitle class="d-flex py-2">
                                         <b>ATENCIÓN VINCULADA</b>
+                                        <v-btn color="info" x-small
+                                            @click="buscarReceta('ver')"
+                                            v-if="action !='create' && form.IdRecetaV"
+                                        >
+                                            <v-icon small>mdi-table-eye<!--mdi-magnify--></v-icon>
+                                        </v-btn>
 
                                         <v-spacer></v-spacer>
                                     </v-card-subtitle>
@@ -201,6 +207,7 @@
                                                     :error-messages="form.errors.get('IdRecetaV')"
                                                     type="number"
                                                     :disabled="action !='create'"
+                                                    @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
                                         </v-row>
@@ -486,6 +493,7 @@
         />
 
         <ConsultaReferencia ref="ConsultaReferencia" can-select @click:select="handleConsultaReferencia" />
+        <RecetaVinculada ref="RecetaVinculada"/>
     </v-dialog>
 </template>
 
@@ -497,6 +505,7 @@ import InfoFiliacion from './InfoFiliacion.vue'
 import PrintTicket from './PrintTicket.vue'
 import FuaForm from '@moduleSIS/components/Fua/FuaForm.vue'
 import AdmisionHistorial from './AdmisionHistorial.vue'
+import RecetaVinculada from './RecetaVinculada.vue'
 
 export default {
     components: {
@@ -506,6 +515,7 @@ export default {
         PrintTicket,
         FuaForm,
         AdmisionHistorial,
+        RecetaVinculada
     },
     data() {
         return {
@@ -999,6 +1009,29 @@ export default {
                 this.saving = false
             }
         },
+
+        async buscarReceta(action){
+
+            try {
+                this.loading = true
+                const params = {
+                    IdRecetaV: this.form.IdRecetaV,
+                    IdPaciente: this.form.Paciente.IdPaciente,
+                    action: action
+                }
+                const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
+
+                this.$refs.RecetaVinculada.open(data)
+            } catch (error) {
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+                console.error(error.message)
+            } finally {
+                this.loading = false
+            }
+
+        }
     }
 }
 </script>

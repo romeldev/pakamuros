@@ -4,6 +4,8 @@ namespace Modules\ConsultaExterna\Http\Controllers;
 
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -14,15 +16,18 @@ use Modules\ConsultaExterna\Events\CupoEvent;
 use Modules\ConsultaExterna\Http\Requests\AdmisionDestroyRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionResource;
 use Modules\ConsultaExterna\Http\Requests\AdmisionRequest;
+use Modules\ConsultaExterna\Http\Requests\RecetaVinculadaRequest;
 use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
+use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
 
 class AdmisionController extends Controller
-{
+{   
+
     public function store(AdmisionRequest $request)
     {   
-        //dd($request->all());
+
         DB::connection('sigh')->beginTransaction();
         try {
             $admision = (new Admision())->saveAdmision($request);
@@ -140,6 +145,18 @@ class AdmisionController extends Controller
                                     ->where('HoraFin',$horaFin)
                                     ->where('IdEmpleado',$idEmpleado)
                                     ->delete();
+    }
+
+    public function listarRecetaVinculada(RecetaVinculadaRequest $request){
+
+            $receta = Receta::find($request->IdRecetaV);
+            $paciente = Paciente::find($receta->Atencion->IdPaciente);
+            $data['Paciente'] = $paciente->NombreCompleto;
+            $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)->get();
+            $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
+            $data['Cuenta'] = $receta->idCuentaAtencion;
+
+        return $data;
     }
 
 }
