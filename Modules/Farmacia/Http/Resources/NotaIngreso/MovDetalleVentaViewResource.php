@@ -4,7 +4,7 @@ namespace Modules\Farmacia\Http\Resources\NotaIngreso;
 
 use Illuminate\Http\Resources\Json\JsonResource;
 
-class MovDetalleVentaLightResource extends JsonResource
+class MovDetalleVentaViewResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -14,7 +14,14 @@ class MovDetalleVentaLightResource extends JsonResource
      */
     public function toArray($request)
     {
-        $ventaDetalle = $this->ventaDetalle;
+        $devoluciones = $this->Devoluciones->where('idProducto', $this->idProducto);
+        $devoluciones = $devoluciones->map(function ($item) {
+            $item->Detalles = $item->Detalles->where('Lote', $this->Lote);
+            return $item;
+        });
+        $cantDevuelta = $devoluciones->sum(function ($item) {
+            return $item->Detalles->sum('Cantidad');
+        });
         return [
             'Item'          => $this->Item,
             'MovNumero'     => $this->MovNumero,
@@ -26,15 +33,20 @@ class MovDetalleVentaLightResource extends JsonResource
             'Total'             => $this->Total,
             'RegistroSanitario' => $this->RegistroSanitario,
             'DocumentoNumero'   => $this->DocumentoNumero,
+            'FechaDocumento'    => $this->fechaCreacion->format('Y-m-d H:i'),
             'IdProducto'        => $this->idProducto,
+            'AlmacenOrigen'     => $this->Origen->descripcion,
+            'IdAlmanceOrigen'   => $this->IdAlmanceOrigen,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
-            'TipoSalidaBienInsumo'      => $this->tipoSalida->tipo,
+            'TipoSalidaBienInsumo'      => $this->TipoSalida->tipo,
             //Relaciones
-            'Codigo'        => $this->bien->Codigo,
-            'Nombre'        => $this->bien->Nombre,
-            'SaldoFarm'     => $this->bien->saldos->sum('cantidad'),
-            // 'IdOrden'       => $ventaDetalle->ordenBien->idOrden ?? null,
-            // 'BienesFinanciados' => $ventaDetalle->BienesFinanciados,
+            'Codigo'        => $this->Codigo,
+            'Nombre'        => $this->Nombre,
+            'SaldoFarm'     => $this->Saldos->sum('cantidad'),
+            'IdOrden'       => $this->idOrden ?? null,
+            // 'BienesFinanciados' => $this->BienesFinanciados,
+            'CantidadDevuelta'  => $cantDevuelta,
+            'DevolucionDetalles' => $this->devolucionesDetalles($devoluciones),
         ];
     }
 
@@ -42,7 +54,7 @@ class MovDetalleVentaLightResource extends JsonResource
     {
         $items = [];
         foreach ($devoluciones as $key => $item) {
-            $values = MovDetalleValueResource::collection($item->detalles)->resolve();
+            $values = MovDetalleValueResource::collection($item->Detalles)->resolve();
             $items = array_merge($items, $values);
         }
         return $items;

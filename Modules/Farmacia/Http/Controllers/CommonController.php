@@ -33,7 +33,7 @@ use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
-use Modules\Farmacia\Models\FarmMovimientoDetalle;
+use Modules\Farmacia\Models\VentaDetalleView;
 
 class CommonController extends Controller
 {
@@ -176,31 +176,6 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    // public function findMovVentaDetallesPorCuenta($request)
-    // {
-    //     //VALIDATE REQUEST
-    //     $request->validate([
-    //         'IdCuenta' => 'required|integer',
-    //     ]);
-    //     $dinit = now();
-    //     $records = FarmMovimientoDetalle::with([
-    //         'TipoSalida',
-    //         'Bien.Saldos',
-    //         'Movimiento.Destino',
-    //         'Movimiento.Origen',
-    //         // 'VentaDetalle',
-    //     ])
-    //         ->whereHas('Venta', function ($q) use ($request) {
-    //             $q->where('idCuentaAtencion', $request->IdCuenta);
-    //         })
-    //         ->whereHas('Movimiento', function ($q) {
-    //             $q->where('idEstadoMovimiento', 1);
-    //         })
-    //         ->get();
-    //     dd($records->count(), now()->diffInSeconds($dinit));
-
-    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
-    // }
     public function findMovVentaDetallesPorCuenta($request)
     {
         //VALIDATE REQUEST
@@ -208,28 +183,53 @@ class CommonController extends Controller
             'IdCuenta' => 'required|integer',
         ]);
         $dinit = now();
-        $records = Venta::query()
-            ->with([
-                'ordenBien.comprobantePago',
-                'movimiento.destino',
-                'movimiento.origen',
-                'tipoFinanciamiento',
-                'movDetalles.devoluciones.detalles',
-                'movDetalles.tipoSalida',
-                'movDetalles.bien.saldos',
-                'movDetalles.ventaDetalle.ordenBien',
-                'movDetalles.ventaDetalle.BienesFinanciados',
-                'movDetalles.ventaDetalle.devoluciones.detalles',
-            ])
+        $records = VentaDetalleView::with([
+            'Saldos',
+            'Origen',
+            // 'Destino',
+            'TipoSalida',
+            // 'BienesFinanciados',
+            'Devoluciones.Detalles',
+        ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
-            ->whereHas('movimiento', function ($q) {
-                $q->where('idEstadoMovimiento', 1);
-            })
+            ->orderBy('MovNumero', 'asc')
+            ->orderBy('Item', 'asc')
+            // ->limit(1)
             ->get();
-            // dd($records->count(), now()->diffInSeconds($dinit));
 
-        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
+
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\MovDetalleVentaViewResource::collection($records));
     }
+
+    // public function findMovVentaDetallesPorCuenta($request)
+    // {
+    //     //VALIDATE REQUEST
+    //     $request->validate([
+    //         'IdCuenta' => 'required|integer',
+    //     ]);
+    //     $dinit = now();
+    //     $records = Venta::query()
+    //         ->with([
+    //             'ordenBien.comprobantePago',
+    //             'movimiento.destino',
+    //             'movimiento.origen',
+    //             'tipoFinanciamiento',
+    //             'movDetalles.devoluciones.detalles',
+    //             'movDetalles.tipoSalida',
+    //             'movDetalles.bien.saldos',
+    //             'movDetalles.ventaDetalle.ordenBien',
+    //             'movDetalles.ventaDetalle.BienesFinanciados',
+    //             'movDetalles.ventaDetalle.devoluciones.detalles',
+    //         ])
+    //         ->where('idCuentaAtencion', $request->IdCuenta)
+    //         ->whereHas('movimiento', function ($q) {
+    //             $q->where('idEstadoMovimiento', 1);
+    //         })
+    //         ->get();
+    //         // dd($records->count(), now()->diffInSeconds($dinit));
+
+    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
+    // }
 
     public function findMovVentaPorComprobante($request)
     {
