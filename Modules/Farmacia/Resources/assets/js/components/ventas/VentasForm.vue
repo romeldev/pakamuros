@@ -297,6 +297,7 @@ export default {
             return this.form.FuenteFinanciamiento
         },
         disabled() {
+
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
@@ -304,7 +305,10 @@ export default {
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
                 IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
-                Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                Detalles: this.form.TipoVenta == 'P' ?
+                    !(this.action == 'edit' || this.isCreate)
+                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
             }
         },
         atencionErrorMessages() {

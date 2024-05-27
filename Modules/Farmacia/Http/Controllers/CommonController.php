@@ -33,6 +33,7 @@ use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
+use Modules\Farmacia\Models\FarmMovimientoDetalle;
 
 class CommonController extends Controller
 {
@@ -175,12 +176,38 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
+    // public function findMovVentaDetallesPorCuenta($request)
+    // {
+    //     //VALIDATE REQUEST
+    //     $request->validate([
+    //         'IdCuenta' => 'required|integer',
+    //     ]);
+    //     $dinit = now();
+    //     $records = FarmMovimientoDetalle::with([
+    //         'TipoSalida',
+    //         'Bien.Saldos',
+    //         'Movimiento.Destino',
+    //         'Movimiento.Origen',
+    //         // 'VentaDetalle',
+    //     ])
+    //         ->whereHas('Venta', function ($q) use ($request) {
+    //             $q->where('idCuentaAtencion', $request->IdCuenta);
+    //         })
+    //         ->whereHas('Movimiento', function ($q) {
+    //             $q->where('idEstadoMovimiento', 1);
+    //         })
+    //         ->get();
+    //     dd($records->count(), now()->diffInSeconds($dinit));
+
+    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
+    // }
     public function findMovVentaDetallesPorCuenta($request)
     {
         //VALIDATE REQUEST
         $request->validate([
             'IdCuenta' => 'required|integer',
         ]);
+        $dinit = now();
         $records = Venta::query()
             ->with([
                 'ordenBien.comprobantePago',
@@ -188,6 +215,7 @@ class CommonController extends Controller
                 'movimiento.origen',
                 'tipoFinanciamiento',
                 'movDetalles.devoluciones.detalles',
+                'movDetalles.tipoSalida',
                 'movDetalles.bien.saldos',
                 'movDetalles.ventaDetalle.ordenBien',
                 'movDetalles.ventaDetalle.BienesFinanciados',
@@ -197,10 +225,10 @@ class CommonController extends Controller
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
-            // ->limit(2)
             ->get();
+            // dd($records->count(), now()->diffInSeconds($dinit));
 
-        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
     }
 
     public function findMovVentaPorComprobante($request)
@@ -277,9 +305,9 @@ class CommonController extends Controller
     public function medicamentos(Request $request)
     {
         $data = InventarioCabecera::query()
-        ->with(['catalogoBienInsumo'])
-        ->with(['inventarioCabeceraDetalle'])
-        ->paginate($request->itemsPerPage ?? 10);
+            ->with(['catalogoBienInsumo'])
+            ->with(['inventarioCabeceraDetalle'])
+            ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
     }
 
@@ -633,21 +661,23 @@ class CommonController extends Controller
     public function getRInventario($request)
     {
         try {
-          //  $fecha_cierre = $request->input('fecha_cierre');
+            //  $fecha_cierre = $request->input('fecha_cierre');
             $id_inventario = $request->input('id_inventario');
             $estado = 1; //Registrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
-         //   $inventario->FechaCierre = $fecha_cierre;
+            //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
 
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',
-            ],
-            200);
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
