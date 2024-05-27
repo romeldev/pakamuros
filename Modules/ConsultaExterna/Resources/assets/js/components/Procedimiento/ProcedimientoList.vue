@@ -163,7 +163,7 @@ export default {
             title: 'PROCEDIMIENTOS',
             loading: false,
             apiResource: '/externa/atencion-procedimientos',
-            apiSincroniza:'/externa/atenciones/sincroniza-lab',
+            apiSincroniza:'/externa/atenciones',
             form: new Form({
               
             }),
@@ -195,9 +195,11 @@ export default {
                  IdAtencionV:this.atencion.IdAtencionV,
                  IdRecetaV:this.atencion.IdRecetaV,
             };                        
-            const url = `${this.apiSincroniza}`;
+           const url = `${this.apiSincroniza}/${this.IdAtencion}/sincronizaLab`; 
             try {               
-                const response = await axios.put(url, parametros);
+                const {data} = await axios.put(url, parametros);
+                this.$toast('success', 'Sincronización realizada con exito!');               
+                this.$store.commit('externa/atencion/SET_PROCEDIMIENTOS',data.data);
             } catch (error) {                
                 console.error('Error al sincronizar con el procedimiento almacenado:', error);
             }            

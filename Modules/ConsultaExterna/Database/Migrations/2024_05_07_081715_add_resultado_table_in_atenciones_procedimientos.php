@@ -29,7 +29,7 @@ class AddResultadoTableInAtencionesProcedimientos extends Migration
     public function down()
     {
         Schema::table('atenciones_procedimientos', function (Blueprint $table) {
-            if(!Schema::hasColumn('atenciones_procedimientos','Resultado')){
+            if(Schema::hasColumn('atenciones_procedimientos','Resultado')){
                 $table->dropColumn('Resultado')->nullable();
             }
         });

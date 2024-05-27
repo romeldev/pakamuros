@@ -23,10 +23,12 @@ use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 use Modules\Facturacion\Models\OrdenServicioPago;
 
@@ -320,8 +322,63 @@ class AtencionController extends Controller
         }
     }
 
-    public function saveSincronizaLab(Request $request){
+    public function updateSincronizaLab(Request $request, Atencion $atencion){
+        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
+        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado, 
+        STUFF(( SELECT  ' / ' + p.Resultado
+                FROM sisjaen..Pruebas p inner join
+                     sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
+                WHERE p.IdExamen = e.IdExamen and cf.Estado=1
+                order by  cf.OrdenFua  asc
+                FOR XML PATH('')), 1, 3, '') AS Resultado 
+    
+    from 
+        SISJAEN..OrdenesLaboratorio ol inner join 
+        sisjaen..Examenes e on ol.IdOrdenLaboratorio=e.IdOrdenLaboratorio inner join 
+        sisjaen..ExamenPlantillas ep on ep.IdExamenPlantilla=e.clave_e inner join
+        sigh..FactCatalogoServicios s on s.Codigo  COLLATE Modern_Spanish_CI_AS =ep.codigo  COLLATE Modern_Spanish_CI_AS inner join
+        sisjaen..Pruebas p on p.IdExamen=e.IdExamen inner join
+        sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
         
-        dd($request->toArray());
+    where
+        ol.IdReceta=?
+    GROUP BY 
+        ol.IdOrdenLaboratorio,	ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
+        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion,  ep.codigo,s.idproducto,cf.MuestraResultado";
+
+        DB::beginTransaction();
+        try{
+            $resultados=DB::select($query,[$request->IdRecetaV]) ; 
+            foreach ($atencion->procedimientos as $procedimiento) {
+                $ejecuciones =0;
+                $ultima=-1;          
+                foreach($resultados as $resultado){
+                    $hayResultado=false;
+                       if($procedimiento->IdProducto==$resultado->IdProducto ){
+                          if($resultado->Resultado !==null){
+                              $ejecuciones++;                                  
+                              $hayResultado=true;
+                          } else{
+                            $hayResultado=false;
+                          }
+
+                          if($hayResultado && $resultado->IdExamen>$ultima){
+                            $ultima=$resultado->IdExamen;
+                            if($resultado->MuestraResultado !== null){
+                                $procedimiento->Resultado=$resultado->Resultado;
+                            }
+                          }                         
+                       }
+                }
+                $procedimiento->CantidadEjecutada=$ejecuciones;
+                $procedimiento->save();
+           }           
+          DB::commit();
+          return AtencionProcedimientoResource::collection($atencion->procedimientos);
+          
+        }catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

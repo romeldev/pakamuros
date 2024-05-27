@@ -54,9 +54,7 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
     Route::get('atenciones/{atencion}/ticket', 'AtencionController@ticket');
-    Route::put('atenciones/sincroniza-lab', 'AtencionController@saveSincronizaLab');
-
-
+   
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');
 
@@ -69,6 +67,8 @@ Route::group(['prefix' => 'externa'], function () {
 
     Route::apiResource('atencion-procedimientos', 'AtencionProcedimientoController')->only(['store', 'update', 'destroy'])
         ->parameters(['atencion-procedimientos' => 'atencionProcedimiento']);
+
+    Route::put('atenciones/{atencion}/sincronizaLab', 'AtencionController@updateSincronizaLab') ;
 
     Route::apiResource('citas', 'CitaController')->only(['store', 'show', 'update', 'destroy'])
         ->parameters(['citas' => 'cita']);
