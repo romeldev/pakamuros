@@ -13,7 +13,7 @@ class VentaInput
         $detalles = $inputs['Detalles'];
         $prodIds = array_column($detalles, 'IdProducto');
         $idTipoSalida = 1; //Venta
-        if ($method === 'POST') {
+        if ($method === 'POST' || $method === 'PUT') {
             $allSaldos = SaldoDetallado::WhereFarmPuedeDispensarVarios($inputs['IdAlmacen'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos

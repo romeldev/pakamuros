@@ -196,7 +196,7 @@ class CommonController extends Controller
             ->whereHas('movimiento', function ($q) {
                 $q->where('idEstadoMovimiento', 1);
             })
-            ->limit(2)
+            // ->limit(2)
             ->get();
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));

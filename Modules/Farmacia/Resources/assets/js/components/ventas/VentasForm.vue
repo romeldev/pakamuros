@@ -188,7 +188,7 @@
                         </template>
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" :background-color="detailsColor" v-model="item.Cantidad"
+                                append-icon="" :background-color="detailsCantColor" v-model="item.Cantidad"
                                 @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
@@ -198,6 +198,7 @@
                             </v-btn>
                         </template>
                     </CSlimDataTable>
+                    <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                 </v-col>
             </v-row>
         </template>
@@ -303,7 +304,7 @@ export default {
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
                 IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
-                Detalles: !this.isCreate || this.isNotNull(this.form.IdReceta),
+                Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
             }
         },
         atencionErrorMessages() {
@@ -313,6 +314,9 @@ export default {
         },
         detailsColor() {
             return this.action === 'create' ? 'blue lighten-5' : 'grey lighten-4';
+        },
+        detailsCantColor() {
+            return (this.readonly || this.disabled.Detalles) ? 'grey lighten-4' : 'blue lighten-5';
         },
         respHeaders() {
             let items = [
@@ -381,6 +385,10 @@ export default {
                     this.$emit("event:success", data);
                 } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    this.$emit("event:success", data);
+                } else if (this.action === 'edit') {
+                    console.log(this.action, this.form.data());
+                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
                     this.$emit("event:success", data);
                 }
                 this.$toast('success', "Operación realizada con éxito");
