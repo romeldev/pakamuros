@@ -182,8 +182,8 @@ class Paquete extends ModelSISPRO {
         }
 
         $this->saveResumen();
-        $this->generaZip();
-
+        $this->buildZip();
+        // $this->generaZip();
 
         return $this;
     }
