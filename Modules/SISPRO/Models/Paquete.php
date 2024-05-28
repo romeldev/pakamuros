@@ -79,7 +79,8 @@ class Paquete extends ModelSISPRO {
     {
         $folder = storage_path('app\\'.self::FOLDER_PAQUETES);
         if(!file_exists($folder)) mkdir($folder, 0777, true);
-        return $folder.'\\'.$this->Nombre;
+        // return $folder.'\\'.$this->Nombre;
+        return $folder.'\\example.zip';
     }
 
     public function sisTrama()
@@ -319,6 +320,8 @@ class Paquete extends ModelSISPRO {
             }
 
             $zip->close();
+        }else {
+            dd('Error al crear zip');
         }
 
         return $this->path;

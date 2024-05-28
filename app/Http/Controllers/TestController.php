@@ -19,8 +19,12 @@ class TestController extends Controller
     {
 
         $paquete = Paquete::find(315);
-        dd($paquete->toArray());
-        // dd($paquete->buildZip());
+
+        // dd($paquete->toArray());
+        $paquete->buildZip();
+
+        dd('paquete generado!');
+
         // dd($paquete->deleteZip());
     }
 
