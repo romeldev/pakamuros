@@ -1,54 +1,36 @@
 <template>
     <div>
-        <ReporteAnestesiologo ref="ReporteAnestesiologo" />
-
-        <v-text-field class="pa-5"
-            outlined
-            v-model="diagnostico"
-            dense
-            hide-details="auto"
-            placeholder="Seleccione diagnostico"
-        
-        >
-            <template v-slot:append-outer>
-                <BuscarDiagnosticoDialog ref="BuscarDiagnosticoDialog" @select="handleBuscarDiagnostico"/>
-            </template>
-        </v-text-field>
-
+        <v-btn @click="$refs.Firma.open()">FIRMAR</v-btn>
+        <Firma ref="Firma" />
     </div>
 </template>
 
 <script>
-import ReporteAnestesiologo from '@moduleCQX/components/ReporteAnestesiologo/ReporteAnestesiologo.vue'
+import AdmisionForm from '@moduleCE/components/Admision/AdmisionForm.vue'
 export default {
     components: {
-        ReporteAnestesiologo,
+        AdmisionForm
     },
 
     data() {
         return {
-            diagnostico: null,
+
         }
+    },
+
+    methods: {
+        
     },
 
     mounted() {
         this.$nextTick(() => {
-            // this.$refs.ReporteAnestesiologo.open({ action: 'create', item: {IdSolicitudSop: 11470} })
-            // return 
-
-            const item = {
-                IdSolicitudSop: 11470,
-                IdReporteAc: 3,
-            }
-
-            this.$refs.ReporteAnestesiologo.open({ action: 'edit', item })
+            this.$refs.AdmisionForm.open({
+                action: 'edit',
+                item: {
+                    IdAtencion: '631557'
+                }
+            })
         })
-    },
-
-    methods: {
-        handleBuscarDiagnostico(data) {
-            console.log(data)
-        }
     }
 }
 </script>

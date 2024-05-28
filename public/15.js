@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[15],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/ModalAtencionesRed.vue?vue&type=script&lang=js&":
@@ -441,3 +442,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[15],{mnRW:function(n,t,i){"use strict";i.r(t);var o={components:{AdmisionForm:i("M2UX").a},data:function(){return{}},methods:{},mounted:function(){var n=this;this.$nextTick((function(){n.$refs.AdmisionForm.open({action:"edit",item:{IdAtencion:"631557"}})}))}},e=i("KHd+"),r=Object(e.a)(o,(function(){var n=this,t=n._self._c;return t("div",[t("v-btn",{on:{click:function(t){return n.$refs.Firma.open()}}},[n._v("FIRMAR")]),n._v(" "),t("Firma",{ref:"Firma"})],1)}),[],!1,null,null,null);t.default=r.exports}}]);
+>>>>>>> 800f3e17703155dab4b6dcb247198c2806a25017

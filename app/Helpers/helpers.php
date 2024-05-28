@@ -17,6 +17,14 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Jenssegers\Agent\Agent;
 
+
+if (!function_exists('path')) {
+    function path(...$params)
+    {
+        return implode(DIRECTORY_SEPARATOR, $params);
+    }
+}
+
 function failedJob($job, $exception)
 {
     $data = [
@@ -479,7 +487,12 @@ function urlIp($value)
 function fill($value, $char = '0', $length = 6)
 {
     if (trim($value) === '') return $value;
+
+
     $value = str_pad($value, $length, "0", STR_PAD_LEFT);
+
+    return substr($value, -$length);
+
 
     return substr($value, 0, $length);
 }

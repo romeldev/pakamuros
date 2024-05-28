@@ -117,6 +117,7 @@ trait FuaBuilder
         $this->FechaCorteAdmin = null;
         // Salida
         $this->IdDestinoAsegurado = $this->Atencion->calIdDestinoAsegurado();
+
         if(in_array($this->IdDestinoAsegurado, [3, 4, 5, 6])) {
             $this->DestinoRefRenaes = $this->Atencion->DatosAdicionales->EstablecimientoDestino->Codigo;
             $this->DestinoRefNumero = $this->Atencion->DatosAdicionales->NroReferenciaDestino;
@@ -292,7 +293,8 @@ trait FuaBuilder
 
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
             $fuaResponsable->IdTipoDocumento = $empleado->TipoDocumento->CodigoSIS;
-            $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            // $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
+            $fuaResponsable->NumeroDocumento = trim($empleado->NroDocumento);
             $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
             $fuaResponsable->IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
             $fuaResponsable->EsEgresado = $esEgresado; // 0=Egresado, 1=No Egresado

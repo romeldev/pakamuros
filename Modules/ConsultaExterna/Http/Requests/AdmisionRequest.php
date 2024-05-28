@@ -4,8 +4,11 @@ namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\Services\ServicioRefcon;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
@@ -111,11 +114,16 @@ class AdmisionRequest extends FormRequest
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
 
+                if(!$this->validarQuienAtiendeConsultorio($validator)) return;
+
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
 
                 // validar el numero maximo de citas del paciente en el mes segun financiamiento
                 // if( !$this->validarMaxCitasEnMes($validator) ) return;
+
+                // validar que citas del paciente del mismo dia no se crucen
+                if( !$this->validarCitaPacienteDiaHora($validator) ) return;
 
                 // validar que el paciente no tenga mas de una cita en el dia para el mismo servicio
                 if( !$this->validarCitaUnicaEnElDia($validator) ) return;
@@ -194,6 +202,33 @@ class AdmisionRequest extends FormRequest
         return true;
     }
 
+    public function validarCitaPacienteDiaHora($validator)
+    {
+        $fechaIngreso = Carbon::parse($this->FechaIngreso);
+        $citas = Cita::whereDate('Fecha', $fechaIngreso->format('Y-m-d'))
+            ->where('IdPaciente', $this->Paciente['IdPaciente'])
+            ->when($this->admision && $this->admision->Cita->IdCita, function($query, $value) {
+                return $query->where('IdCita', '<>', $value);
+            })
+            ->get();
+
+        $fechaInicio = Carbon::parse($this->FechaIngreso.' '.$this->HoraInicio);
+        $fechaFin = Carbon::parse($this->FechaIngreso.' '.$this->HoraFin);
+
+        $citasCruce = $citas->filter(function($cita) use ($fechaInicio, $fechaFin) {
+            $fechaInicioCita = $cita->FechaInicio;
+            $fechaFinCita = $cita->FechaFin;
+            return $fechaInicio->between($fechaInicioCita, $fechaFinCita->addMinutes(-1)) || $fechaFin->between($fechaInicioCita->addMinutes(1), $fechaFinCita);
+        });
+        if($citasCruce->count()>0) {
+            $message = "Ya tiene cita que se cruza con este horario";
+            $validator->errors()->add('FechaIngreso', $message);
+            return false;
+        }
+            
+        return true;
+    }
+
     public function validarCitaUnicaEnElDia($validator)
     {
         $fechaIngreso = Carbon::parse($this->FechaIngreso);
@@ -239,5 +274,37 @@ class AdmisionRequest extends FormRequest
             return false;
         }
         return true;
+    }
+
+    public function validarQuienAtiendeConsultorio($validator){
+
+        //dd($this->Paciente);
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        $resp = true;
+        
+        // validamos sexo en el servicio
+        if ($servicio->soloTipoSexo == Sexo::MASCULINO || $servicio->soloTipoSexo == Sexo::FEMENINO) {
+            if($servicio->soloTipoSexo != $this->Paciente['IdTipoSexo']){
+                $message = "El Servicio no atiende a este Sexo";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                $resp = false;
+            }
+        }
+
+        // validamos dias de atencion en el servicio
+        $fechaNacimiento = Carbon::parse($this->Paciente['FechaNacimiento']);
+        $fechaIngreso    = Carbon::parse($this->FechaIngreso);
+        $edadPacienteDias = $fechaNacimiento->diffInDays($fechaIngreso)-1;
+
+        if ($edadPacienteDias >= $servicio->MinimaEdad && $edadPacienteDias <= $servicio->maximaEdad) {
+            $resp = true;
+        }else {
+            $message = "El Servicio atiende a pacientes con edad en días [". $servicio->MinimaEdad." - ". $servicio->maximaEdad."] el paciente tiene ".$edadPacienteDias.' días';
+            $validator->errors()->add('Paciente.IdPaciente', $message);
+            $resp = false;
+        }
+
+        return $resp;
+
     }
 }

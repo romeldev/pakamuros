@@ -15,15 +15,14 @@ class DevolucionHCResource extends JsonResource
      */
     public function toArray($request)
     {   
-        $destino  = [
+        $destino  = [ // destino devolucion , siempre Archivo Clinico
             'IdServicio' => 48,
             'Nombre' => 'ARCHIVO CLINICO'
         ];
-        $ultimo = [
+        $ultimoMovimiento = [ // origen de hc
             "IdMovimiento"=> $this->IdMovimiento,
             "IdPaciente" => $this->IdPaciente,
             "IdServicioDestino" => $this->destino->IdServicio,
-           //"FechaMovimiento": "2023-12-26T21:40:00.000000Z",
             "destino" => $this->destino
         ];
             
@@ -43,18 +42,15 @@ class DevolucionHCResource extends JsonResource
             'IdGrupoMovimiento'=> $this->IdGrupoMovimiento,
             'IdAtencion'=> $this->IdAtencion,
             'paciente'  => $this->paciente,
-            'hc'                => $this->paciente->NroHistoriaClinica,
+            'hc'        => $this->paciente->NroHistoriaClinica,
             'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
-            //'origen'    => $this->origen,
-            'ultimoMovimiento' => $ultimo,
+            'ultimoMovimiento' => $ultimoMovimiento,
             'servicio_id'       => $destino['IdServicio'],
-            //'destino'   => $destino,
-            'servicio'   => $destino, ///
+            'servicio'   => $destino,
             'motivo'    => $this->motivo,
             'empleadoTransporte' => $this->empleadoTransporte,
             'empleadoRecepcion' => $this->empleadoRecepcion,
             'empleadoArchivo' =>$this->empleadoArchivo,
-            //'ultimoMovimiento' => $this->ultimoMovimiento,
             'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
 
         ];

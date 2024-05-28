@@ -26,7 +26,7 @@ class ServicioResource extends JsonResource
             //relaciones
             'NombreTipoServicio'=> $this->TipoServicio->Descripcion,   
             'NombreServicio'=> $this->ServicioCatalogo->Denominacion,
-            'NombreUps'=> $this->Ups->Denominacion,
+            'NombreUps'=> $this->Ups->Denominacion,            
 
         ];
     }

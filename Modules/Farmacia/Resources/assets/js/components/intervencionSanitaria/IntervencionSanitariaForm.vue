@@ -154,6 +154,7 @@
 import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import { mapActions, mapState } from "vuex";
+import moment from "moment";
 export default {
     components: { BuscadorServMed, BuscarDiagnostico },
     data: () => ({
@@ -184,7 +185,7 @@ export default {
             Paciente: null,
             IdComponente: null,
             IdSubComponente: null,
-            FechaHoraPrescribe: null,
+            FechaHoraPrescribe: moment().format("YYYY-MM-DDTHH:mm"),
             Observaciones: null,
             IdMotivoAnulacion: null,
             /*DETALLES*/
@@ -361,6 +362,7 @@ export default {
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
             this.form.Diagnostico = item.Descripcion;
+            this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {
             this.form.IdDiagnostico = null;

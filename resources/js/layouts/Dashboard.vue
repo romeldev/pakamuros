@@ -54,7 +54,7 @@
                             <template v-slot:activator="{ on, attrs }">
                                 <v-list-item v-bind="attrs" v-on="on" link>
                                     <v-list-item-title>
-                                        <v-icon light :color="grupo.color">{{ grupo.icon }}</v-icon>
+                                        <VueIcon light :color="grupo.color" :icon="grupo.icon" />
                                         {{ grupo.title }}
                                     </v-list-item-title>
                                 </v-list-item>
@@ -63,7 +63,7 @@
                                 <v-list-item v-for="(item, j) in grupo.items" :key="j" :to="item.to" link
                                     @click="showReports = false" router exact v-if="canReportItem(item.clave)">
                                     <v-list-item-action>
-                                        <v-icon>{{ item.icon }}</v-icon>
+                                        <VueIcon light :icon="item.icon" />
                                     </v-list-item-action>
                                     <v-list-item-content>
                                         <v-list-item-title>
@@ -179,7 +179,7 @@ export default {
             miniVariant: false,
             right: true,
             rightDrawer: false,
-            title: "JOEL TORRES FARRO",
+            title: "PAKAMUROS SOFT",
             idUser: null,
             ReportGroups: [],
         };
@@ -196,7 +196,7 @@ export default {
         this.title = this.title.toUpperCase();
         this.VueEnv = this.$store.getters.GET_ENV_VUE;
         this.LaravelEnv = this.$store.getters.GET_ENV_LARAVEL;
-        this.ReportGroups = reportOptions;
+    this.ReportGroups = reportOptions;
 
         this.$store.commit('SET_ZOOM', this.zoom);
 

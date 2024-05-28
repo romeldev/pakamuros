@@ -2,6 +2,7 @@
 
 namespace Modules\CentroQuirurgico\Http\Controllers;
 
+use App\Exports\ExportExcel;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Maestra\EstadoAtencion;
 use Illuminate\Http\Request;
@@ -16,13 +17,13 @@ use Modules\CentroQuirurgico\Http\Resources\ProgramacionResource;
 use Modules\CentroQuirurgico\Http\Resources\ProgramacionShowResource;
 use Modules\CentroQuirurgico\Models\Programacion;
 use Modules\CentroQuirurgico\Models\SOPSolicitud;
-use Modules\Maestro\Models\TipoServicio;
 
 class ProgramacionController extends Controller
 {
-    public function index(Request $request)
+
+    public function queryData($request)
     {
-        $data = Programacion::query()
+        $query = Programacion::query()
             ->with([
                 'Atencion.Paciente',
                 'Sala',
@@ -32,38 +33,47 @@ class ProgramacionController extends Controller
                 'Anestesiologos',
                 'ProgramacionDiagnosticos.Diagnostico',
                 'ProgramacionProcedimientos.Procedimiento',
+                'SolicitudSop.Comorbilidades',
             ])
-            ->when($request->Fecha, function ($q, $value) {
-                return $q->whereDate('FechaProg', '>=', $value)
-                    ->whereDate('FechaProg', '<=', $value);
+            ->when(($request->FechaInicio && $request->FechaInicio!='null'), function ($q) use ($request) {
+                return $q->whereDate('FechaProg', '>=', $request->FechaInicio);
             })
-            ->when($request->IdSala, function ($q, $value) {
-                return $q->where('IdSala', $value);
+            ->when(($request->FechaFin && $request->FechaFin!='null'), function ($q) use ($request) {
+                return $q->whereDate('FechaProg', '<=', $request->FechaFin);
             })
-            ->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Atencion', function($q){
-                    $q->where('IdCuentaAtencion', request()->BuscarTexto);
+            ->when(($request->IdSala && $request->IdSala!='null'), function ($q) use ($request) {
+                return $q->where('IdSala', $request->IdSala);
+            })
+            ->when($request->BuscarPor=='NroCuenta' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
+                $q->whereHas('Atencion', function($q) use($request) {
+                    $q->where('IdCuentaAtencion', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroArchivo' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Atencion.Paciente', function($q){
-                    $q->where('NroHistoriaClinica', request()->BuscarTexto);
+            ->when($request->BuscarPor=='NumeroArchivo' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+                    $q->where('NroHistoriaClinica', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='NumeroHistoria' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Atencion.Paciente', function($q){
-                    $q->where('NroDocumento', request()->BuscarTexto);
+            ->when($request->BuscarPor=='NumeroHistoria' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+                    $q->where('NroDocumento', $request->BuscarTexto);
                 });
             })
-            ->when($request->BuscarPor=='ApellidosNombres' && $request->BuscarTexto, function ($q) {
-                $q->whereHas('Atencion.Paciente', function($q){
-                    $search = str_replace(" ", "", request()->BuscarTexto);
+            ->when($request->BuscarPor=='ApellidosNombres' && ($request->BuscarTexto && $request->BuscarTexto!='null'), function ($q) use ($request) {
+                $q->whereHas('Atencion.Paciente', function($q) use($request) {
+                    $search = str_replace(" ", "", $request->BuscarTexto);
                     $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$search%'");
                 });
             })
             ->orderBy('FechaProg', 'desc')
             ->orderBy('IdSala')
-            ->orderBy('Orden')
+            ->orderBy('Orden');
+        return $query;
+    }
+
+    public function index(Request $request)
+    {
+        $data = $this->queryData($request)
             ->paginate($request->itemsPerPage?? 10);
 
         return ProgramacionResource::collection($data);
@@ -224,5 +234,20 @@ class ProgramacionController extends Controller
             ->paginate($request->itemsPerPage?? 10);
 
         return ProgramacionBuscarSolicitudSopResource::collection($data);
+    }
+
+    public function generarReporte(Request $request)
+    {
+        $programaciones = $this->queryData($request)
+            ->get();
+
+        $view = view('centroquirurgico::excel.programaciones-cqx', compact('programaciones'));
+        if($request->format=='html'){
+            return $view;
+        }
+
+
+        return (new ExportExcel($view) )->download('PROG CENTRO QUIRÚRGICO.xlsx');
+
     }
 }

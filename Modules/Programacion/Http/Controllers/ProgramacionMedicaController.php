@@ -2,6 +2,7 @@
 
 namespace Modules\Programacion\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cita;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
@@ -38,6 +39,11 @@ class ProgramacionMedicaController extends Controller
         if ($request->has('IdEspecialidad')) {
             $query->where('IdEspecialidad', $request->IdEspecialidad);
         }
+
+        if ($request->has('IdMedico')) {
+            $query->where('IdMedico', $request->IdMedico);
+        }
+
         $records = $query->select('ProgramacionMedica.*')->get();   
         return ProgramacionMedicaResource::collection($records);
     }
@@ -67,9 +73,10 @@ class ProgramacionMedicaController extends Controller
             for ($i=0; $i<$count;$i++) {
                 $fecha = $fechas[$i];
                 $programacion = (new  ProgramacionMedica())->saveData($request, $fecha);
+                $a=Auditoria::Agregar(auth()->id(), Auditoria::AGREGAR, $programacion->IdProgramacion, $programacion->getTable(), deviceName(), '' );
             }
             //return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");
+            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
             DB::connection('sigh')->commit();
             return new ProgramacionMedicaResource($programacion);
 
@@ -114,7 +121,7 @@ class ProgramacionMedicaController extends Controller
                 $fechas = $request->Fechas;               
                 $fecha = $fechas[0];
                 $programacionMedica->saveData($request, $fecha); 
-           
+                $a=Auditoria::Agregar(auth()->id(), Auditoria::MODIFICAR, $programacionMedica->IdProgramacion, $programacionMedica->getTable(), deviceName(), '' );
                 // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
                 DB::connection('sigh')->commit();
                 return new ProgramacionMedicaResource($programacionMedica);                
@@ -185,6 +192,7 @@ class ProgramacionMedicaController extends Controller
         try {
 
             $deleted = $programacionMedica->deleteData();
+            $a=Auditoria::Agregar(auth()->id(), Auditoria::ELIMINAR, $programacionMedica->IdProgramacion, $programacionMedica->getTable(), deviceName(), '' );
             //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection('sigh')->commit();

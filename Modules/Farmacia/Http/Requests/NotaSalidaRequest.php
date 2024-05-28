@@ -39,19 +39,22 @@ class NotaSalidaRequest extends FormRequest
     public function withValidator($validator)
     {
         $validator->after(function ($validator) {
+            $this->validateNroDocumento($validator);
         });
     }
 
     public function validateNroDocumento($validator)
     {
-        $nroDocumento = (int)$this->DocumentoNumero;
-        $mov = MovSalida::query()
-            ->whereNroDocumento($nroDocumento)
-            ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
-            ->where('idTipoConcepto', $this->IdTipoConcepto)
-            ->first();
-        if ($mov) {
-            $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+        $nroDocumento = $this->DocumentoNumero;
+        if (trim($nroDocumento) != '') {
+            $mov = MovSalida::query()
+                ->whereNroDocumento($nroDocumento)
+                ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
+                ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->first();
+            if ($mov) {
+                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+            }
         }
     }
 }

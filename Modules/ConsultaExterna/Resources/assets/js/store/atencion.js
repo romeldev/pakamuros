@@ -50,7 +50,9 @@ export default {
     },
 
     getters: {
-        // GET_DEMO: (state) => state.someValue,
+        editable: (state) => {
+            return false
+        },
     },
 
     mutations: {

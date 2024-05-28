@@ -1,46 +1,40 @@
-insert into VConsultorios (
-IdServicio,
-IdTipoServicio,
-Nombre,
-Codigo,
-UsaFua,
-Activo,
-IdProducto,
-IdTipoSexo,
-IdTipoEdad,
-EdadMinima,
-EdadMaxima,
-CostoCeroCe,
-RequiereTriaje,
-UsaModuloNinoSano,
-UsaModuloMaterno,
-EsTriajeEmer,
-EsTopicoEmer,
-EsObservacionEmer,
-CodigoServicioRenaes,
-TiempoPromedioAtencion
-) values (39, 1, '10003', 'CE CIRUGIA 02', 1, 1, ?, 1, 1, 0, 150, 1, 1, 1, 1, 1, 1, 1, 'asdf', 15)
+Reenvio de paquete 0000421020240500011.zip por incluye smi (edad gestacional)
+
+select * from fuas where Lote = 24
+and Correlativo in (
+'00089704',
+'00089711',
+'00089723',
+'00089728',
+'00089751',
+'00089767',
+'00089770',
+'00089776',
+'00089819',
+'00089844',
+'00089885',
+'00089913',
+'00089952',
+'00089971',
+'00089985',
+'00090002',
+)
+
+49369
+49374
+49382
+49385
+49391
+49399
+49400
+49403
+49423
+49439
+49458
+49471
+49493
+49507
+49518
+49528
 
 
-INSERT INTO [VConsultorios] (
-IdServicio,
-IdTipoServicio,
-Nombre,
-Codigo,
-UsaFua,
-Activo,
-IdProducto,
-IdTipoSexo,
-IdTipoEdad,
-EdadMinima,
-EdadMaxima,
-CostoCeroCe,
-RequiereTriaje,
-UsaModuloNinoSano,
-UsaModuloMaterno,
-EsTriajeEmer,
-EsTopicoEmer,
-EsObservacionEmer,
-CodigoServicioRenaes,
-TiempoPromedioAtencion
-) VALUES (39, 1, 'CE CIRUGIA 02', '10003', '1', NULL, NULL, 3, 1, 0, 36500, NULL, '1', NULL, NULL, '0', '0', '0', '220100', 15);

@@ -45,9 +45,11 @@ class Person extends ModelBase
         if ($type_str == 'dni') {
             $resp = WsReniecMQ::basicToPerson($number);
         } else {
-            $resp = (object)ServicePersonData::service($type_str, $number);
+            $resp = (object)ServicePersonData::ruc( $number);
+            $resp->success = $resp->status;
+            $resp->message = "No se pudo obtener la información del RUC.";
         }
-        if (!$resp->success) throw new \Exception($resp->message);
+        if (!$resp || !$resp->success) throw new \Exception($resp->message);
         $data = (object)$resp->data;
         $person = new Person();
         $person->identity_document_type_id = $type;

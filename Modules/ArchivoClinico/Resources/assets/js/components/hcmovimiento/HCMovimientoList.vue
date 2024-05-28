@@ -123,7 +123,7 @@
 export default {
     data() {
         return {
-            icon: "mdi-clipboard-account",
+            icon: "mdi-folder-move",
             title: "Movimiento - Historia Clínica",
             loading: false,
             form: new Form({
@@ -189,15 +189,10 @@ export default {
         },
 
         updateItem({action, item}){
+            
         if(action=='edit'){
-            const data = this.items.find(x => x.IdMovimiento==item.IdMovimiento)
             const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
-            data.Observacion            = item.Observacion
-            data.empleadoTransporte     = item.empleadoTransporte
-            data.empleadoRecepcion      = item.empleadoRecepcion
-            data.IdEmpleadoTransporte   = item.empleadoTransporte.IdEmpleado,
-            data.IdEmpleadoRecepcion    = item.empleadoRecepcion.IdEmpleado,
-            this.items.splice(index, 1, data)                                
+            this.items.splice(index, 1, item)                             
         } else if(action=='delete'){
             const index = this.items.findIndex(x => x.IdMovimiento==item.IdMovimiento)
             this.items.splice(index, 1)

@@ -1,25 +1,27 @@
 <template>
     <table width="100%">
         <tr>
+            <th class="border-bottom border-right">N°</th>
             <th class="border-bottom">HI</th>
             <th class="border-bottom">HF</th>
             <th class="border-bottom">PACIENTE</th>
-            <th class="border-bottom">N°ARCHIVO</th>
+            <!--th class="border-bottom">N°ARCHIVO</th-->
             <th class="border-bottom">N°CUENTA</th>
             <th class="border-bottom">FF</th>
             <th class="border-bottom">F.SOLICITUD</th>
             <th class="border-bottom">USUARIO</th>
             <th class="border-bottom text-center" title="Hoja de filiación">FIL</th>
         </tr>
-        <tr v-for="cita in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
+        <tr v-for="(cita, index) in citas" v-if="cita.IdCita" :key="cita.IdCita" :class="{'matched': cita.IdCuenta == Cuenta}">
+            <td class="border-bottom border-right">{{ index + 1 }}</td>
             <td class="border-bottom">{{ cita.HoraInicio }}</td>
             <td class="border-bottom">{{ cita.HoraFin }}</td>
             <td class="border-bottom">{{ cita.ApellidosNombres }}</td>
-            <td class="border-bottom">{{ cita.NroHistoria }}</td>
+            <!--td class="border-bottom">{{ cita.NroHistoria }}</td-->
             <td class="border-bottom">{{ cita.IdCuenta }}</td>
             <td class="border-bottom">{{ cita.TipoFinanciamiento }}</td>
             <td class="border-bottom">
-                {{ $moment(cita.FechaSolicitud).format('YYYY-MM-DD') + ' ' + cita.HoraSolicitud }}
+                {{ $moment(cita.FechaSolicitud).format('DD-MM-YYYY') + ' ' + cita.HoraSolicitud }}
             </td>
             <td class="border-bottom">{{ cita.UsuarioCrea }}</td>
             <td class="border-bottom text-center">
@@ -46,7 +48,21 @@ export default {
 
 }
 </script>
-<style>
+<style scoped>
+
+th {
+    background-color: #f2f2f2;
+    position: sticky;
+    top: 0;
+}
+
+tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+tr:hover {
+    background-color: #d1d1d1;
+}
 
 tr .matched {
     background-color: #90CAF9!important;

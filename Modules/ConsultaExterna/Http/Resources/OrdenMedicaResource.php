@@ -27,6 +27,11 @@ class OrdenMedicaResource extends JsonResource
             $text = $key . ' (' . $total . ')';
             $recetasText[] = $text;
         }
+        $solicitudesProcedimientos = $this->SolicitudesProcedimientos;
+        if (count($solicitudesProcedimientos) > 0) {
+            $recetasText[] = 'Procedimientos (' . $solicitudesProcedimientos->count() . ')';
+        }
+
         return [
             'IdAtencion'                => $this->IdAtencion,
             'IdCuentaAtencion'          => $this->IdCuentaAtencion,

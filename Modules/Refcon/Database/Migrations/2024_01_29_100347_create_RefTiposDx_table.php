@@ -18,6 +18,8 @@ class CreateRefTiposDxTable extends Migration
             $table->string('Codigo');
             $table->string('Descripcion');
         });
+
+        $this->seed();
     }
 
     /**
@@ -28,5 +30,21 @@ class CreateRefTiposDxTable extends Migration
     public function down()
     {
         Schema::dropIfExists('RefTiposDx');
+    }
+
+    public function seed()
+    {
+        DB::unprepared('SET IDENTITY_INSERT RefTiposDx ON');
+        DB::table('RefTiposDx')->insert($this->data());
+        DB::unprepared('SET IDENTITY_INSERT RefTiposDx OFF');
+    }
+
+    public function data()
+    {
+        return [
+            [ 'IdTipoDx' => 1, 'Codigo' => 'D', 'Descripcion' => 'DEFINITIVO' ],
+            [ 'IdTipoDx' => 2, 'Codigo' => 'P', 'Descripcion' => 'PRESUNTIVO' ],
+            [ 'IdTipoDx' => 3, 'Codigo' => 'R', 'Descripcion' => 'REPETITIVO' ],
+        ];
     }
 }

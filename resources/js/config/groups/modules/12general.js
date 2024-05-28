@@ -75,6 +75,12 @@ export default {
             clave: "Especialidades", //???
         },
         {
+            icon: "img-farmacia",
+            title: "Departamentos",
+            to: { name: "general.departamentos" },
+            clave: "Especialidades", //???
+        },
+        {
             icon: "mdi-monitor",
             title: "Sistema",
             to: { name: "general.sistema" },
@@ -110,6 +116,12 @@ export default {
             title: "Transacciones DB",
             to: { name: "general.transacciones" },
             clave:"Sistema",
+        },
+        {
+            icon: "mdi-folder-lock",
+            title: "Cupos Ocupados",
+            to: { name: "externa.cupos.ocupados" },
+            clave: "Especialidades",
         },
         {
             icon: "mdi-clipboard-account",

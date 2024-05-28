@@ -11,7 +11,7 @@
             </v-row>
         </v-col>
         <v-col cols="12" sm="6">
-            <FiliacionProgramacion :atencion="atencion"/>
+            <FiliacionProgramacion :programacion="programacion"/>
         </v-col>
     </v-row>
 </template>
@@ -32,7 +32,8 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: state => state.cqx.atencion.data
+            atencion: state => state.cqx.atencion.data,
+            programacion: state => state.cqx.atencion.programacion,
         })
     }
 }

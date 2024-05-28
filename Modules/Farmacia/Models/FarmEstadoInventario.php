@@ -1,6 +1,6 @@
 <?php
 
-namespace Modules\Common\Models;
+namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
 
@@ -11,17 +11,17 @@ class FarmEstadoInventario  extends ModelSIGH
     protected $table = 'farmEstadosInventario';
 
     protected $primaryKey = 'idEstadoInventario';
-    
+
     protected $fillable = [
         'Estado',
 
-     
-        
+
+
     ];
     protected $casts = [
         'idEstadoInventario' => 'integer',
-       // 'Descripcion'=>'string',        
-    
+       // 'Descripcion'=>'string',
+
     ];
 
     public function scopeDisplaySelect($builder)
@@ -30,20 +30,20 @@ class FarmEstadoInventario  extends ModelSIGH
             return [
                 'value' => $item->idEstadoInventario,
                 'text'  => $item->Estado,
-            
-                
+
+
             ];
         });
     }
 
-    public function saveData($request){                  
-             
-        $this->Estado=$request->Estado;                  
-        $this->save();   
+    public function saveData($request){
+
+        $this->Estado=$request->Estado;
+        $this->save();
         return $this;
-    } 
+    }
     public function deleteData(){
         return $this->delete();
-    } 
+    }
 
 }

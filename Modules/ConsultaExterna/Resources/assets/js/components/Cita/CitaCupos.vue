@@ -36,7 +36,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <span v-if="item.IdCita">
-                                        <span class="mr-3">H: {{ item.NroHistoria }}</span>
+                                        <span class="mr-3">N° Archivo: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
                                         <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
                                         <v-chip small color="orange"
@@ -326,14 +326,23 @@ export default {
         },
         async lanzarEvento(item,action){
             try {
-                await axios.post(`/externa/admisiones/evento/message`,{
+                const data = await axios.post(`/externa/admisiones/evento/message`,{
                     formData: { ...item, 'action':action }
                 })
-                return true
+                if(data.data.message){
+                    return true
+                }else{
+                    this.$toast('info', 'Cupo Ocupado!!')
+                    return false
+                }
+                
             } catch (error) {
                 console.error(error)
-                this.$toast('info', 'Cupo Ocupado!!')
-                return false
+                this.$toast("error", error.message);
+                if (error.response && error.response.status == 419) {
+                    window.location.reload(true);
+                }           
+                //return false
             }
         },
 

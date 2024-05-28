@@ -1,5 +1,5 @@
 <template>
-        <ReporteCirujano />
+    <ReporteCirujano/>
 </template>
 
 <script>

@@ -80,7 +80,7 @@ class CitaController extends Controller
         return BuscarCitaResource::collection($data);
     }
 
-    public function buscarCuposOcupados(Request $request){
+    public function buscarCuposOcupados(Request $request){ // cargar en la vista de citacupos
         $data = DB::connection('sigh')
                     ->table('CuposTemp')
                     ->where('IdProgramacion',$request->IdProgramacion)
@@ -88,7 +88,7 @@ class CitaController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function listarCuposOcupados(Request $request){
+    public function listarCuposOcupados(Request $request){ // reporte de cupos ocupados
         $data = DB::connection('sigh')
                     ->table('CuposTemp as c')
                     ->join('ProgramacionMedica as pm','pm.IdProgramacion','=','c.IdProgramacion')
@@ -115,12 +115,12 @@ class CitaController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function cupoOcupadoDelete(Request $request){
+    public function cupoOcupadoDelete(Request $request){ // eliminar cupo ocupado del reporte
         $result = DB::connection('sigh')->table('CuposTemp')
                                         ->where('id',$request->id)->first();
         if ($result) {
             $data = $result;
-            $data->action='cerrar';
+            $data->action='cerrar'; // agregamos accion para pasarle al fronted
             DB::connection('sigh')->beginTransaction();
             try {
                 $deleted = DB::connection('sigh')->table('CuposTemp')
@@ -157,60 +157,78 @@ class CitaController extends Controller
         
         $cita = $request->cita;
         $cupo = $request->cupo;
+        
         if (!$cita['EstadoFecha'] || !$cita['EstadoEspecialidad'] || !$cita['EstadoCodigoServicioRenaes']  
                                     || !$cita['EstadoTiempoPromedioAtencion']  || $cita['FechaEgreso'] || $cita['Triaje']) {
-            return response()->json(['data' => null]);
+            return response()->json(['message' => 'Cita no cumple con requisitos de Reprogramación']);
         }
 
         DB::connection('sigh')->beginTransaction();
         try {
+            // verificar si transferencia no se cruza con otras citas
+            if($this->verificarCruceCita($cupo, $cita)) 
+                return response()->json(['message' => 'Ya tiene cita que se cruza con este horario']);
+
+            // que no tenga mas de una cita en el mismo servicio
+            if($this->validarCitaUnicaEnElDia($cupo, $cita))
+                return response()->json(['message' => 'El paciente ya tiene una cita para el servicio en este día']); 
+
             $citaActual = Cita::with(['atencion'])->find($cita['IdCita']);
-            $auditoria = $citaActual->toArray();
-
-            $this->updateCita($citaActual, $cupo);
-
-            $atencion= Atencion::find($cita['IdAtencion']);
-
-            $this->updateAtencion($atencion, $cupo);
-
-            (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
-
-            $citaActualizada =  Cita::find($cita['IdCita']);
-
+            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $citaActual->toArray());
             event(new CitaEvent(new BuscarCitaResource($citaActual), 'delete'));
+
+            $citaActualizada = $citaActual->updateCitaTransferencia($cupo);
+           
+            (new AdmisionController())->deleteCupoOcupado($cupo['IdProgramacion'], $cupo['Fecha'], $cupo['HoraInicio'], $cupo['HoraFin'],$request->user()->id);
             event(new CitaEvent(new BuscarCitaResource( $citaActualizada)));
 
-            Auditoria::Agregar( auth()->id(), Auditoria::TRANSFERENCIA, $citaActual->IdCita, 'Citas', deviceName(), $auditoria);
-
             DB::connection('sigh')->commit();
-            return response()->json(['data' => $cita]);
+            return response()->json(['message' => '']);
+
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function updateCita($cita, $cupo){
-        Cita::find($cita->IdCita)->update([
-            'IdProgramacion'=> $cupo['IdProgramacion'],
-            'Fecha'         => $cupo['Fecha'],
-            'HoraInicio'    => $cupo['HoraInicio'],
-            'HoraFin'       => $cupo['HoraFin'],
-            'IdMedico'      => $cupo['IdMedico'],
-            'IdEspecialidad'=> $cupo['IdEspecialidad'],
-            'IdServicio'    => $cupo['IdServicio'],
-            'EsCitaAdicional' => 0
-        ]);
+    public function verificarCruceCita($cupo, $cita){
+
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
+
+        $fechaInicio = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraInicio']);
+        $fechaFin = Carbon::parse($cupo['Fecha'].' '.$cupo['HoraFin']);
+
+        $citasCruce = $citas->filter(function($cita) use ($fechaInicio, $fechaFin) {
+            $fechaInicioCita = $cita->FechaInicio;
+            $fechaFinCita = $cita->FechaFin;
+            return $fechaInicio->between($fechaInicioCita, $fechaFinCita->addMinutes(-1)) || $fechaFin->between($fechaInicioCita->addMinutes(1), $fechaFinCita);
+        });
+
+        if($citasCruce->count()>0) {
+            return true;
+        }
+            
+        return false;
     }
 
-    public function updateAtencion($atencion, $cupo){
-        Atencion::find($atencion->IdAtencion)->update([
-            'FechaIngreso'      => $cupo['Fecha'],
-            'HoraIngreso'       => $cupo['HoraInicio'],
-            'IdMedicoIngreso'   => $cupo['IdMedico'],
-            'IdEspecialidad'    => $cupo['IdEspecialidad'],
-            'IdServicioIngreso' => $cupo['IdServicio'],
+    public function validarCitaUnicaEnElDia($cupo, $cita)
+    {
+        $fechaCita = Carbon::parse($cupo['Fecha']);
+        $citas = Cita::whereDate('Fecha', $fechaCita->format('Y-m-d'))
+            ->where('IdServicio', $cupo['IdServicio'])
+            ->where('IdPaciente', $cita['IdPaciente'])
+            ->where('IdCita','<>',$cita['IdCita'])
+            ->get();
 
-        ]);
+        if($citas->count()>0) {
+            return true;
+        }
+        return false;
     }
+
+    
 }

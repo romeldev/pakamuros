@@ -3,11 +3,12 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\DonacionDeleteRequest;
-use Modules\Farmacia\Http\Requests\DonacionRequest;
+use Modules\Farmacia\Http\Requests\DonacionStoreRequest;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionResource;
 use Modules\Farmacia\Http\Resources\Donacion\DonacionShowResource;
 use Modules\Farmacia\Models\Donacion;
@@ -46,7 +47,7 @@ class DonacionController extends Controller
         return response()->json(DonacionShowResource::make($salida));
     }
 
-    public function store(DonacionRequest $request)
+    public function store(DonacionStoreRequest $request)
     {
         DB::connection('sigh')->beginTransaction();
         try {
@@ -89,11 +90,12 @@ class DonacionController extends Controller
         ]);
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
-            return MPDFClass::makeTicket($html,  70);
+            //return MPDFClass::makeTicket($html,  70);
+            return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.donacion.oficio', compact('salida'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
@@ -106,6 +108,7 @@ class DonacionController extends Controller
     {
         $query = NotaSalida::query()
             ->where('idTipoConcepto', 27)
+            ->whereHas('donacion')
             ->with([
                 'estado',
                 'tipoConcepto',

@@ -124,6 +124,11 @@ class Servicio extends ModelSIGH {
         return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
     }
 
+    public function tipoEdadd()
+    {
+        return $this->belongsTo(Edad::class, 'TipoEdad', 'IdTipoEdad');
+    }
+
     public function especialidad()
     {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad', 'IdEspecialidad');

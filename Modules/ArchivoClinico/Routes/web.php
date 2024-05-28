@@ -49,4 +49,8 @@ Route::prefix('archivoclinico')->group(function () {
 
     Route::get('pacientes/{paciente}/hoja-filiacion','PacienteController@hojaFiliacion');
 
+    Route::get('pacienteNN', 'PacienteNNController@buscarPacienteNN');
+    Route::get('paciente-asignado', 'PacienteNNController@buscarPacientePorHc');
+    Route::post('asignar-cuenta', 'PacienteNNController@asignarCuenta');
+
 });

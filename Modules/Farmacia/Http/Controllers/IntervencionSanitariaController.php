@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Http\Controllers;
 
 use App\Classes\MPDFClass;
+use App\Services\TicketGenerator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -83,11 +84,12 @@ class IntervencionSanitariaController extends Controller
         ]);
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.IntervSanitaria.ticket', compact('salida'))->render();
-            return MPDFClass::makeTicket($html,  70);
+            //return MPDFClass::makeTicket($html,  70);
+            return TicketGenerator::make($html, 80, 90);
         } else {
             $usuarioImprime = getUserAuth()->ApellidosNombres ?? null;
             $mpdf = new MPDFClass(['margin_top' => 22]);
-            $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
+            $mpdf->loadHeaderView('pdf.common.header_landscape'); //farmacia::layouts.oficio.header
             $mpdf->loadView('farmacia::reports.IntervSanitaria.oficio', compact('salida'));
             if ($usuarioImprime) {
                 $mpdf->getMpdf()->SetFooter("| $usuarioImprime |");
@@ -103,6 +105,7 @@ class IntervencionSanitariaController extends Controller
                 $q->where('idTipoLocales', 'F');
             })
             ->where('idTipoConcepto', 16)
+            ->whereHas('programa')
             ->with([
                 'estado',
                 'tipoConcepto',

@@ -205,11 +205,12 @@ export default {
                     cita: cita,
                     cupo: this.item
                 })
-                if (data.data) {
-                    this.estadoModal = true
-                    this.close()
+                if (data.message != '') {
+                    this.$toast('info', data.message)
+                    
                 }else {
-                    this.$toast('info', 'Cita no cumple con requisitos de Reprogramación')
+                    this.estadoModal = true // para que al momento del close() no llame a await this.lanzarEvento(this.item,'cerrar')
+                    this.close()
                 }
                 
             } catch (error) {

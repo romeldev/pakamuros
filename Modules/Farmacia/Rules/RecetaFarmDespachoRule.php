@@ -51,6 +51,6 @@ class RecetaFarmDespachoRule implements Rule
      */
     public function message()
     {
-        return $this->message ?? 'Stock insuficiente';
+        return $this->message;
     }
 }

@@ -56,6 +56,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio',
         'RespuestaConsulta',
+        'Nota',
     ];
 
     protected $casts = [
@@ -128,7 +129,6 @@ class Paquete extends ModelSISPRO {
     public static function generaNombre($anio, $mes, $correlativo=null)
     {
         if($correlativo==null){
-
             $paquete = Periodo::query()
             ->where('Anio', $anio)
             ->where('Mes', $mes)
@@ -160,23 +160,44 @@ class Paquete extends ModelSISPRO {
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
+        $this->Nota = $request->Nota;
         $this->save();
-        // dd('Paquete', $this->toArray());
 
-        $this->savePaqueteFuas($request->Fuas);
+        if($request->PaqueteAuto){
+            $IdsFuas = collect($request->Fuas)->pluck('IdFua')->toArray();
+            $this->savePaqueteFuas($IdsFuas);
+        }else {
+            $IdsFuas = $this->generaArrayFuas($request->FuasManuales);
+            // dd($IdsFuas);
+            $this->savePaqueteFuas($IdsFuas);
+        }
 
         $this->saveResumen();
-
         $this->generaZip();
+
 
         return $this;
     }
 
-    public function savePaqueteFuas($data)
+    public function generaArrayFuas($text)
+    {
+        $lines = collect(explode("\n", $text))->filter(function($line) {
+            $value = trim($line);
+            return $value !== '' && ctype_digit($value);
+        })->unique()->toArray();
+
+        $fuas = Fua::whereIn('IdFua', $lines)->get();
+
+        $IdFuas = $fuas->pluck('IdFua')->toArray();
+
+        return $IdFuas;
+    }
+
+    public function savePaqueteFuas($IdsFuas)
     {
         // Asociar fuas al paquete y cambiar estado de fua a empaquetado
-        $IdsFuas = collect($data)->pluck('IdFua')->toArray();
         $this->fuas()->sync($IdsFuas);
+
         Fua::whereIn('IdFua', $IdsFuas)->update([
             'IdEstado' => EstadoFua::EMPAQUETADO
         ]);
@@ -214,8 +235,8 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->NombrePaquete = $this->Nombre;
         $this->Resumen->VersionTrama = '0230'; // Version 2.3
         $this->Resumen->CantATE = $fuas->count();
-        // $this->Resumen->CantSMI = $fuaes->pluck('FuaSmis')->flatten()->count();
-        $this->Resumen->CantSMI = 0;
+        // $this->Resumen->CantSMI = 0;
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
         $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
@@ -242,6 +263,7 @@ class Paquete extends ModelSISPRO {
             'FuaSmis',
         ]);
 
+
         $tramas = [
             'Atenciones' => [],
             'Diagnosticos' => [],
@@ -255,6 +277,7 @@ class Paquete extends ModelSISPRO {
         ];
 
         foreach($fuas as $fua){
+
             $tramas['Atenciones'][] = $fua->getTrama($this->Periodo->Anio, $this->Periodo->Mes);
 
             foreach($fua->FuaDiagnosticos as $fuaDiagnostico){
@@ -273,10 +296,12 @@ class Paquete extends ModelSISPRO {
                 $tramas['Procedimientos'][] = $fuaProcedimiento->trama;
             }
 
-            // foreach($fua->FuaSmis as $fuaSmi){
-            //     $tramas['Smis'][] = $fuaSmi->trama;
-            // }
+            foreach($fua->FuaSmis as $fuaSmi){
+                $tramas['Smis'][] = $fuaSmi->trama;
+            }
         }
+
+
         $tramas['Resumen'][] = $this->Resumen->Trama;
 
         $textAtenciones = implode("\n", $tramas['Atenciones']);
@@ -288,6 +313,7 @@ class Paquete extends ModelSISPRO {
         $textRns = implode("\n", $tramas['Rns']);
         $textServicios = implode("\n", $tramas['Servicios']);
         $textResumen = implode("\n", $tramas['Resumen']);
+
 
         // dd([
         //     $textAtenciones,
