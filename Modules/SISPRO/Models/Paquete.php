@@ -318,7 +318,7 @@ class Paquete extends ModelSISPRO {
                 'RESUMEN.TXT' => implode("\n", $tramas['Resumen'])
             ];
 
-            dd($path, $password, $files);
+            // dd($path, $password, $files);
 
             foreach ($files as $filename => $content) {
                 $zip->addFromString($filename, $content);
