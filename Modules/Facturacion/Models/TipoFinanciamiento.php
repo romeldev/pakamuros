@@ -12,7 +12,8 @@ class TipoFinanciamiento extends ModelSIGH {
 
     protected $primaryKey = 'IdTipoFinanciamiento';
 
-    const SIS = 2;
+    CONST SIS = 2;
+    CONST PARTICULAR = 1;
     CONST TIPOVENTA = [
         ['value' => "D", 'text'=>'Venta Directa (con IAFA)'],
         ['value' => "N", 'text'=>'Venta Directa (sin IAFA)'],

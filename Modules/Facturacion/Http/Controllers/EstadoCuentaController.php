@@ -2,7 +2,6 @@
 
 namespace Modules\Facturacion\Http\Controllers;
 
-use App\Models\Configuracion\TiposFinanciamiento;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
@@ -10,7 +9,6 @@ use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Facturacion\Http\Resources\DatosCabeceraResource;
 use Modules\Facturacion\Http\Resources\DatosFarmaciaResource;
 use Modules\Facturacion\Http\Resources\DatosServiciosResource;
@@ -21,10 +19,7 @@ use Modules\Farmacia\Models\FarmMovimientoVentaDetalle;
 
 class EstadoCuentaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index(Request $request)
     {   
         $tipoServicio   = $request->tipoServicio;
@@ -98,7 +93,7 @@ class EstadoCuentaController extends Controller
     }
 
     public function servicioList($cuenta, $tipoFinanciamiento){
-        $financiamiento     = TiposFinanciamiento::find($tipoFinanciamiento);
+        $financiamiento     = TipoFinanciamiento::find($tipoFinanciamiento);
         $data = ServicioDespacho::with([
                                 'servicioDevoluciones',
                                 'ordenServicio.tipoFinanciamiento',
@@ -109,7 +104,7 @@ class EstadoCuentaController extends Controller
                                 'ordenServicio.ordenServicioPago.comprobante:IdComprobantePago,NroDocumento,NroSerie',
                                 'servicioFinanciamiento',
                                 'catalogoServicioHosp'=> function($q) use($tipoFinanciamiento){
-                                    $q->where('IdTipoFinanciamiento',$tipoFinanciamiento);
+                                    $q->whereIn('IdTipoFinanciamiento',[$tipoFinanciamiento, TipoFinanciamiento::PARTICULAR]);
                                 }
                 ])
                 ->whereHas('ordenServicio', function($q) use($cuenta){

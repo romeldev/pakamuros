@@ -85,8 +85,6 @@ class DatosFarmaciaResource extends JsonResource
             'TotalPag'          => isset($this->ordenBien->idOrden) ? ($this->ordenBien->idComprobantePago ? '0.00' : $total ) : '0.00',
             'EsConvenio'        => $esConvenio,
             //'Devolucion'        => $this->devoluciones,
-
-            //'BienesFinanciados' => $this->financiado,
         ];
     }
 }

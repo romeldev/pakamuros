@@ -194844,43 +194844,6 @@ var render = function render() {
       },
       expression: "formFiltro.cuenta"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "pb-0",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      label: "Nro Orden Pago Serv",
-      "hide-details": "auto",
-      dense: "",
-      outlined: ""
-    },
-    model: {
-      value: _vm.formFiltro.orden,
-      callback: function callback($$v) {
-        _vm.$set(_vm.formFiltro, "orden", $$v);
-      },
-      expression: "formFiltro.orden"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-text-field", {
-    attrs: {
-      label: "Nro Doc.Exo.Farm ",
-      "hide-details": "auto",
-      dense: "",
-      outlined: ""
-    },
-    model: {
-      value: _vm.formFiltro.exo,
-      callback: function callback($$v) {
-        _vm.$set(_vm.formFiltro, "exo", $$v);
-      },
-      expression: "formFiltro.exo"
-    }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pl-0",
     attrs: {

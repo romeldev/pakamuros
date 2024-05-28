@@ -38,7 +38,7 @@
                       >
                       </v-text-field>
                 </v-col>
-                <v-col cols="12" class="pb-0"> 
+                <!--v-col cols="12" class="pb-0"> 
                   <v-text-field
                     v-model="formFiltro.orden"
                     label="Nro Orden Pago Serv"
@@ -57,7 +57,7 @@
                     outlined 
                   >
                   </v-text-field>
-                </v-col>
+                </v-col-->
               </v-card-text>
             </v-card>
           </v-col>

@@ -6,6 +6,7 @@ use App\Models\Parametros;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Common\Parametro;
+use App\SIGH\Models\Facturacion\PuntoCarga;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -92,7 +93,7 @@ class UtilAltaAdministrativa extends Controller
                     $total += $data->TotalFinanciado;
                 }                   
             }
-            $puntoCarga[5] = $total;
+            $puntoCarga[PuntoCarga::FARMACIA] = $total;
         }else{
             foreach ($data as  $data) {
 

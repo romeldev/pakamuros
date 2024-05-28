@@ -3,12 +3,15 @@
 namespace Modules\Facturacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Facturacion\Models\PuntoCarga;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class DatosServiciosResource extends JsonResource
 {   
 
     public function toArray($request)
     {   
+        
         $cantidadSoat   = 0;
         $precioSoat     = 0;
         $importeSoat    = 0;
@@ -24,7 +27,17 @@ class DatosServiciosResource extends JsonResource
         $esConvenio     = 'No';
 
         $ordenServicioPago  = $this->ordenServicio->ordenServicioPago;
-        $catalagoServicio   = $this->catalogoServicioHosp->first();
+
+        // precio de producto por su financiamineto
+        $catalagoServicio   = $this->catalogoServicioHosp->filter(function ($item) {
+                                                            return $item->IdTipoFinanciamiento == $this->tipoFinanciamiento->IdTipoFinanciamiento;
+                                                        })->first();
+        
+        // precio de producto particular
+        $catalagoParticular   = $this->catalogoServicioHosp->filter(function ($item) {
+            return $item->IdTipoFinanciamiento == TipoFinanciamiento::PARTICULAR;
+        })->first();
+
         $generaPago         = $this->tipoFinanciamiento->GeneraPago;
 
         if($generaPago != 1){
@@ -50,26 +63,29 @@ class DatosServiciosResource extends JsonResource
 
         $cantidadDevolver   = $this->servicioDevoluciones->CantidadAdevolver ?? 0;
         $cantidad           = $this->Cantidad -$cantidadDevolver;
-        $total              = number_format($cantidad * $this->Precio ,2,'.',''); //$cantidadDevolver ? ($cantidad * $this->Precio ) : $this->Total;
+        $precio             = $catalagoParticular->PrecioUnitario ?? $this->Precio;
+        if ($this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
+            $precio = $precio / 24;
+        }
+        $total              = number_format($cantidad * $precio/*$this->Precio*/ ,2,'.','');
 
         return [
             'IdOrden'           => $this->idOrden,
             'IdProducto'        => $this->IdProducto,
             'Cantidad'          => $cantidad,
-            'Precio'            => $this->Precio,
-            'PrecioSoat'        => $precioSoat,
+            'Precio'            => number_format($precio,4,'.',''),//$this->Precio,
+            'PrecioSoat'        => number_format($precioSoat,2,'.',''),
             'CantidadSoat'      => $cantidadSoat,
-            'ImporteSoat'       => $importeSoat,
-            'PrecioSis'         => $precioSis,
+            'ImporteSoat'       => number_format($importeSoat,2,'.',''),
+            'PrecioSis'         => number_format($precioSis,2,'.',''),
             'CantidadSis'       => $cantidadSis,
-            'ImporteSis'        => $importeSis,
-            'PrecioConv'        => $precioConv,
+            'ImporteSis'        => number_format($importeSis,2,'.',''),
+            'PrecioConv'        => number_format($precioConv,2,'.',''),
             'CantidadConv'      => $cantidadConv,
-            'ImporteConv'       => $importeConv,
+            'ImporteConv'       => number_format($importeConv,2,'.',''),
             'Total'             => $total,
             'Financiamiento'    => $this->ordenServicio->tipoFinanciamiento,
             'PuntoCarga'        => $this->ordenServicio->puntoCarga,
-            //'OrdenServicio'   => $this->ordenServicio,
             'Producto'          => $this->producto,
             'Estado'            => $this->ordenServicio->estado,
             'Servicio'          => $this->ordenServicio->servicioPaciente,
@@ -83,11 +99,9 @@ class DatosServiciosResource extends JsonResource
 
             'CantPag'           => $this->Cantidad,
             'TotalPag'          => isset($ordenServicioPago->idOrdenPago) ? ($ordenServicioPago->idComprobantePago ? '0.00' : $this->Total ) : '0.00',
-            //'ServicioFinanciamiento' => $this->servicioFinanciamiento->first(),
             'tipofinanciamiento'    => $this->tipoFinanciamiento,
             //'Devoluciones'      => $this->servicioDevoluciones,
             'EsConvenio'    => $esConvenio,
-            //'ordenServicio' => $this->ordenServicio,
         ];
     }
 }
