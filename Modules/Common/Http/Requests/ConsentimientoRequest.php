@@ -21,6 +21,8 @@ class ConsentimientoRequest extends FormRequest
             'empleado_id' => 'nullable|integer',
             'testigo_id' => 'nullable|string',
             'idCuentaAtencion' => 'nullable|integer',
+            'NombresAcompanante' => 'nullable|string',
+            'IdTipoAcompanante' => 'nullable|integer'
         ];
     }
 

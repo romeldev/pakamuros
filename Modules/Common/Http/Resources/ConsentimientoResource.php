@@ -45,6 +45,8 @@ class ConsentimientoResource extends JsonResource
             'paciente_id' => $this->paciente_id,
             'empleado_id' => $this->empleado_id,
             'testigo_id' => $datatestigos,
+            'NombresAcompanante'=>$this->NombresAcompanante,
+            'IdTipoAcompanante'=>$this->IdTipoAcompanante,
             'idCuentaAtencion' => $this->idCuentaAtencion,
 
             'idCuentaAtencion' => $this->atencion->IdAtencion ?? null,

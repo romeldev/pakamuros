@@ -50,7 +50,8 @@ class ConsentimientoController extends Controller
     {
         DB::beginTransaction();
         try {
-            $consentimiento = Consentimiento::store($request);
+          //  dd($request->all());
+          $consentimiento = Consentimiento::store($request);
             DB::commit();
         } catch (\Throwable $th) {
             DB::rollBack();

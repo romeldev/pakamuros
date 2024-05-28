@@ -49,6 +49,62 @@
                                     </div>
                                 </div>
                             </v-card> -->
+                            <!-- <v-col cols="16" sm="12">
+                                <v-text-field dense outlined
+                                type="tel"
+                                :label="`¿El paciente es menor de edad?`"
+                                v-model="form.observaciones"
+                                hide-details="auto"
+                            ></v-text-field>
+                        </v-col> -->
+                        <div>
+                            <v-icon left>mdi-account</v-icon>
+                            ¿El Paciente es menor de edad?
+                        </div>
+                           <br>
+                           <v-row class="d-flex align-center">
+                            <v-col cols="auto">
+                              <v-checkbox
+                                v-model="form.esMenorDeEdad"
+                                label="Sí"
+                                value="sí"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                            <v-col cols="auto">
+                              <v-checkbox
+                                v-model="form.esMenorDeEdad"
+                                label="No"
+                                value="no"
+                                hide-details
+                              ></v-checkbox>
+                            </v-col>
+                          </v-row>
+                            <br>
+                            <v-text-field
+                            v-if="form.esMenorDeEdad === 'sí'"
+                            dense
+                            outlined
+                            type="text"
+                            label="Nombres Completos Acompañante"
+                            v-model="form.NombresAcompanante"
+                            hide-details="auto"
+                            :error="form.errors.has('NombresAcompanante')"
+                            :error-messages="form.errors.get('NombresAcompanante')"
+                          ></v-text-field>
+                          <v-col cols="12" sm="6">
+                           <v-select 
+                                v-if="form.esMenorDeEdad === 'sí'"
+                                dense
+                                :items="meta.acompañantes"
+                                label="Tipo Acompañante"
+                                v-model="form.IdTipoAcompanante"
+                                hide-details="auto"
+                                :error="form.errors.has('IdTipoAcompanante')"
+                                :error-messages="form.errors.get('IdTipoAcompanante')"
+                           ></v-select>
+                        </v-col>
+                          <v-divider></v-divider>
                             <v-text-field dense outlined
                                 type="tel"
                                 :label="`observaciones`"
@@ -58,6 +114,7 @@
                                 :error-messages="form.errors.get('observaciones')"
                             ></v-text-field>
                             <br>
+                      
                             <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
                              type="date" v-model="form.fecha_registro" :loading="form.busy"
                             :error-messages="form.errors.get('fecha_registro')" :disabled="disabledForm">
@@ -224,6 +281,8 @@ export default {
                 img_huellaPaciente: null,
                 img_huellaTestigo: null,
                 img_huellaEmpleado: null,
+                NombresAcompanante: null,
+                IdTipoAcompanante: null,
              //   fecha_registro: null,
                 fecha_registro: Moment().format('YYYY-MM-DD'),
                 paciente_id: null,
@@ -246,6 +305,10 @@ export default {
              
                 
             }),
+            meta: {
+                valoresNormales: [],
+                acompañantes: [],
+            },
             formCompleted: false,
             headers: [
                 { text: "Nombres.", value: "nombre", sortable: false, "width": "5rem" },
@@ -253,9 +316,7 @@ export default {
                 { text: "", value: "actions", width: 60, aligh: "right" }
             ],
 
-            meta: {
-                valoresNormales: [],
-            },
+         
             loadingMeta: false,
             loadedMeta: false,
 
@@ -279,16 +340,22 @@ export default {
 
             loadingFiliacion: false,
         }
+    },
+    mounted() {
+        this.getMeta()
 
-        
     },
 
     computed: {  
+
+
         ...mapState({
             valoresNormales: state => state.repo.maestras.triajeValoresNormales,
+
         }),
-         
-            mostrarHuellas(valor) {
+            
+
+        mostrarHuellas(valor) {
             this.mostrarHuellasCard = valor;
         },
         
@@ -496,6 +563,8 @@ export default {
                     this.form.fecha_registro = data.data.fecha_registro
                     this.form.ApellidoMaterno = data.data.ApellidoMaterno
                     this.form.ApellidoPaterno = data.data.ApellidoPaterno
+                    this.form.NombresAcompanante = data.data.NombresAcompanante
+                    this.IdTipoAcompanante = data.data.IdTipoAcompanante
                     this.form.DNI = data.data.DNI
                     this.form.Nombres = data.data.Nombres
 
@@ -578,13 +647,27 @@ export default {
             }
         },
 
+        // async getMeta() {
+        //     try {
+        //         this.loadingMeta = true
+        //         const params = {
+        //             service: 'getMetaSignosVitalesForm',
+        //         }
+        //         const {data} = await this.form.get('/emergencia/common', {params})
+        //         this.meta = data
+        //         this.loadedMeta = true
+        //     } catch (error) {
+        //         this.$toast('error', error.message)
+        //     } finally {
+        //         this.loadingMeta = false
+        //     }
+        // },
         async getMeta() {
             try {
                 this.loadingMeta = true
-                const params = {
-                    service: 'getMetaSignosVitalesForm',
-                }
-                const {data} = await this.form.get('/emergencia/common', {params})
+                const params = { service: 'getMetaConsentimientoForm' }
+                const {data} = await this.form.get('/common', {params})
+                console.log('datos',data)
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {
@@ -593,7 +676,6 @@ export default {
                 this.loadingMeta = false
             }
         },
-
 
         async buscarFiliacion(numero) {
             try {

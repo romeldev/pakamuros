@@ -21,6 +21,9 @@ class Testigo  extends ModelBase
 
 
     ];
+    public $timestamps = false;  
+
+
 
     protected $casts = [
 
@@ -36,6 +39,7 @@ class Testigo  extends ModelBase
         $this->ApellidoMaterno = $request->ApellidoMaterno;
         $this->Nombres = $request->Nombres?? null;
         $this->DNI = $request->DNI?? null;
+
 
 
         $this->save();

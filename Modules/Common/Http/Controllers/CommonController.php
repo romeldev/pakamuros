@@ -101,6 +101,7 @@ use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
 use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use Modules\Common\Models\Acompañante;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
@@ -117,7 +118,13 @@ class CommonController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
-
+    public function getMetaConsentimientoForm($request)
+    {
+       
+        $data['acompañantes'] = Acompañante::displaySelect();
+       
+        return response()->json($data);
+    }
     private function getMetaCatalogoEspecialidadForm(Request $request)
     {
         $data['especialidadesSis'] = EspecialidadSis::orderBy('Descripcion')->displaySelect();

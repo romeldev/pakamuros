@@ -9,6 +9,7 @@ use App\Models\ModelSISJAEN;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Models\Testigo;
+use Modules\Common\Models\Acompañante;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Paciente;
@@ -20,6 +21,7 @@ class Consentimiento extends ModelBase
     protected $table        = "sm_Consentimientos";
     protected $primaryKey   = "id";
     public $incrementing    = false;
+    public $timestamps = false;  
 
     protected $fillable = [
         'id',
@@ -32,7 +34,9 @@ class Consentimiento extends ModelBase
         'paciente_id',
         'empleado_id',
         'testigo_id',
-        'idCuentaAtencion'
+        'idCuentaAtencion',
+        'NombresAcompanante',
+        'IdTipoAcompanante'
     ];
 
     protected $casts = [
@@ -42,6 +46,7 @@ class Consentimiento extends ModelBase
         'empleado_id' => 'integer',
         'testigo_id' => 'string',
         'idCuentaAtencion' => 'integer',
+        'IdTipoAcompanante' => 'integer'
 
     ];
 
@@ -56,6 +61,10 @@ class Consentimiento extends ModelBase
     public function empleado()
     {
         return $this->belongsTo(Empleado::class, 'empleado_id', 'IdEmpleado');
+    }
+    public function acompañante()
+    {
+        return $this->belongsTo(Acompañante::class, 'IdTipoAcompanante', 'IdTipoAcompanante');
     }
 
     public static function store($request)
@@ -85,34 +94,21 @@ class Consentimiento extends ModelBase
             $idTestigosArray[] = $idtestigo;
         }
         //Registramos consentimiento
-
         $consentimiento = new Consentimiento();
-        // Asignar valores de $request a las propiedades del consentimiento
         $consentimiento->observaciones = $request->observaciones;
         $consentimiento->estado = $request->estado;
         $consentimiento->img_huellaPaciente = $request->img_huellaPaciente;
         $consentimiento->img_huellaEmpleado = $request->img_huellaEmpleado;
         $consentimiento->img_huellaTestigo = $request->img_huellaTestigo;
-     //   $consentimiento->fecha_registro = $request->fecha_registro;
-     $consentimiento->fecha_registro = $request->fecha_registro = Carbon::now()->format('Y-m-d H:i:s');
-
-
-        // Asignar el id del paciente
+        $consentimiento->NombresAcompanante = $request->NombresAcompanante;
+        $consentimiento->fecha_registro =  Carbon::now()->format('Y-m-d H:i:s');
         $consentimiento->paciente_id = $request->paciente_id;
-
-           // Asignar el id de la cuenta
-           $consentimiento->idCuentaAtencion = $request->IdAtencion;
-
-        // Asignar el id del testigo al consentimiento
+        $consentimiento->IdTipoAcompanante = $request->IdTipoAcompanante;
+        $consentimiento->idCuentaAtencion = $request->IdAtencion;
         $consentimiento->testigo_id = json_encode($idTestigosArray);
-
-        // Obtener los datos del usuario logueado
         $consentimiento->empleado_id = auth()->id();
-
-        // Guardar el consentimiento en la base de datos
         $consentimiento->save();
 
-        // Devolver el consentimiento creado
         return $consentimiento;
     }
 
@@ -157,7 +153,8 @@ class Consentimiento extends ModelBase
             'img_huellaPaciente' => $request->img_huellaPaciente ?? null,
             'img_huellaEmpleado' => $request->img_huellaEmpleado ?? null,
             'img_huellaTestigo' => $request->img_huellaTestigo ?? null,
-            'fecha_registro' => $request->fecha_registro = Carbon::now()->format('Y-m-d H:i:s'),
+            'NombresAcompanante' =>$request-> NombresAcompanante,
+            'fecha_registro' => $request->fecha_registro = Carbon::now(),
             'testigo_id' => json_encode($idTestigosArray)
         ]);
 

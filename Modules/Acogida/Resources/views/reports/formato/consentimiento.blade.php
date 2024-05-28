@@ -77,7 +77,7 @@
                     <tr>
                         <td class="text-center" style="text-align: justify;">
                     <span class="font-size-14">
-                        Yo, <strong class="font-size-13">{{$apellidosPaciente}}</strong>, de <strong class="font-size-13">{{$edad}}</strong> años de edad, en calidad de padre/madre/tutor y/o usuario: __________________, con domicilio en: <strong class="font-size-13">{{$direccion}}</strong>, identificado(a) con DNI: <strong class="font-size-13">{{$dni}}</strong>, declaro voluntariamente mi consentimiento para recibir atención especializada e integral por los profesionales del Hospital Regional de Jaen, luego de haber sido informado por MC/Lic: <strong class="font-size-13">{{$apellidosEmpleado}}</strong> de forma comprensible acerca del sistema de atención (médico, enfermera, psicóloga, trabajo social, rehabilitación psicosocial), contestando mis dudas sobre la información recibida; por lo que me comprometo a cumplir puntualmente a todas las citas que se me programen, dando fe de lo antes mencionado firma en conformidad.
+                        Yo, <strong class="font-size-13">{{$apellidosPaciente}}</strong>, de <strong class="font-size-13">{{$edad}}</strong> años de edad, en calidad de padre/madre/tutor y/o usuario:__________________, con domicilio en: <strong class="font-size-13">{{$direccion}}</strong>, identificado(a) con DNI: <strong class="font-size-13">{{$dni}}</strong>, declaro voluntariamente mi consentimiento para recibir atención especializada e integral por los profesionales del Hospital Regional de Jaen, luego de haber sido informado por MC/Lic: <strong class="font-size-13">{{$apellidosEmpleado}}</strong> de forma comprensible acerca del sistema de atención (médico, enfermera, psicóloga, trabajo social, rehabilitación psicosocial), contestando mis dudas sobre la información recibida; por lo que me comprometo a cumplir puntualmente a todas las citas que se me programen, dando fe de lo antes mencionado firma en conformidad.
                     </span>
                     <br>
                     <br>
@@ -155,9 +155,6 @@
                 </tr>
             </tbody>   
 
-   
-      
-
     </table>
     <br>
     <br>
@@ -180,7 +177,6 @@
             </div>
         </body>
 
-        
     </body>
 
  
