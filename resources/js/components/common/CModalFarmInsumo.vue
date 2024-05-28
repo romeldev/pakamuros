@@ -109,7 +109,7 @@ export default {
       total: 0,
       last_page: 0,
     }),
-    pageSizes: [6, 9, 15],
+    pageSizes: [6, 9, 15, 30, 50, 100],
     items: [],
     headers: [],
     footerProps: [],
