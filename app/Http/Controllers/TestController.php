@@ -18,9 +18,8 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        dd('test....');
-        
-        // $paquete = Paquete::find(315);
+        $paquete = Paquete::find(315);
+        dd($paquete->toArray());
         // dd($paquete->buildZip());
         // dd($paquete->deleteZip());
     }
