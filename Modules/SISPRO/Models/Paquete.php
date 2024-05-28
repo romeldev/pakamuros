@@ -77,10 +77,10 @@ class Paquete extends ModelSISPRO {
 
     public function getPathAttribute()
     {
-        $folder = storage_path('app\\'.self::FOLDER_PAQUETES);
+        $folder = storage_path('app/'.self::FOLDER_PAQUETES);
         if(!file_exists($folder)) mkdir($folder, 0777, true);
         // return $folder.'\\'.$this->Nombre;
-        return $folder.'\\example.zip';
+        return $folder.'/example.zip';
     }
 
     public function sisTrama()
