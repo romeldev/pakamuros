@@ -298,8 +298,12 @@ class Paquete extends ModelSISPRO {
 
         $password = param('SOASIS.PASSWORD_ZIP', 'PilotoFUAE123');
 
+        $path = $this->path;
+
+        // dd($password, $path);
+
         $zip = new \ZipArchive;
-        if ($zip->open($this->path, \ZipArchive::CREATE) === TRUE) {
+        if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
             $zip->setPassword($password);
 
             $files = [
@@ -313,6 +317,8 @@ class Paquete extends ModelSISPRO {
                 'ATENCIONSER.TXT' => implode("\n", $tramas['Servicios']),
                 'RESUMEN.TXT' => implode("\n", $tramas['Resumen'])
             ];
+
+            dd($path, $password, $files);
 
             foreach ($files as $filename => $content) {
                 $zip->addFromString($filename, $content);
