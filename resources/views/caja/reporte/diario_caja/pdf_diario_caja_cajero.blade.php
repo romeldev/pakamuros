@@ -185,8 +185,10 @@
                     @foreach ($contenido as $contenidoFila)
                         @php
                             $subTotalFila = $contenidoFila->Cantidad * $contenidoFila->PrecioUnitario;
-                            // $subTotalFila -= $contenidoFila->Exoneraciones;
                             $exoneracionGrupal_a += $contenidoFila->Exoneraciones;
+                            if($contenidoFila->Exoneraciones > 0){
+                                $subTotalFila = 0;
+                            }
                             $subTotalGrupal += $subTotalFila;
                         @endphp
                         <tr>

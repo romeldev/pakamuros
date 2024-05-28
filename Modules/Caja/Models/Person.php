@@ -46,6 +46,8 @@ class Person extends ModelBase
             $resp = WsReniecMQ::basicToPerson($number);
         } else {
             $resp = (object)ServicePersonData::ruc( $number);
+            $resp->success = $resp->status;
+            $resp->message = "No se pudo obtener la información del RUC.";
         }
         if (!$resp || !$resp->success) throw new \Exception($resp->message);
         $data = (object)$resp->data;
