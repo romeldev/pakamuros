@@ -20,7 +20,7 @@ class TriajeCe extends AtencionCe {
         if($this->Atencion) {
             $this->NroHistoriaClinica = $this->Atencion->Paciente->NroHistoria;
             $this->TriajeEdad = $this->Atencion->EdadAnios;
-            $this->CondicionMaterna = $this->Atencion->CondicionMaterna;
+         //   $this->CondicionMaterna = $this->Atencion->CondicionMaterna;
         }
 
         if(!$this->TriajaFechaRegistro) {
@@ -39,6 +39,7 @@ class TriajeCe extends AtencionCe {
         $this->TriajeFrecRespiratoria = $request->FrecRespiratoria;
         $this->TriajeFrecCardiaca = $request->FrecCardiaca;
         $this->TriajeSaturacion = $request->SatO2;
+        $this->CondicionMaterna = $request->CondicionMaterna;
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
         // dd('TriajeCe', $this->toArray());
@@ -59,6 +60,7 @@ class TriajeCe extends AtencionCe {
         $this->TriajeSaturacion = null;
         $this->TriajeIdUsuario = null;
         $this->TriajeFechaRegistro = null;
+        $this->CondicionMaterna = null;
         $this->save();
         return true;
 
