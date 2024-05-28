@@ -18,6 +18,7 @@ use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 
 class AdmisionRequest extends FormRequest
@@ -288,6 +289,11 @@ class AdmisionRequest extends FormRequest
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
             if ($receta) {
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
                 
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
                 

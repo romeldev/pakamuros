@@ -86007,7 +86007,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   data: function data() {
     return {
       icon: 'mdi-magnify',
-      title: 'PROCEDIMIENTOS DE ATENCION VINCULADA',
+      title: 'PROCEDIMIENTOS DE ATENCIÓN VINCULADA',
       apiResource: '/externa/receta-vinculada',
       dialog: false,
       form: new Form({
