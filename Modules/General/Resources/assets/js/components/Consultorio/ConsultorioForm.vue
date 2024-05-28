@@ -463,8 +463,7 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item));
-                console.log('->',itemTmp);
+                const itemTmp = JSON.parse(JSON.stringify(item));                
                 this.form.fill(itemTmp)
             }
         },
