@@ -182,8 +182,8 @@ class Paquete extends ModelSISPRO {
         }
 
         $this->saveResumen();
-        $this->buildZip();
-        // $this->generaZip();
+        // $this->buildZip();
+        $this->generaZip();
 
         return $this;
     }
@@ -489,17 +489,17 @@ class Paquete extends ModelSISPRO {
 
     public function deleteZip()
     {
-        // if(file_exists($this->filepath)){
-        //     unlink($this->filepath);
-        // }
-
-        // if(file_exists($this->filepathGenerados)){
-        //     unlink($this->filepathGenerados);
-        // }
-
-        if(file_exists($this->path)){
-            unlink($this->path);
+        if(file_exists($this->filepath)){
+            unlink($this->filepath);
         }
+
+        if(file_exists($this->filepathGenerados)){
+            unlink($this->filepathGenerados);
+        }
+
+        // if(file_exists($this->path)){
+        //     unlink($this->path);
+        // }
 
         return true;
     }
