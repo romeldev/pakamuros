@@ -22,7 +22,7 @@
                                     :loading="generando"
                                     @click="onGenerarte()"
                                     title="Construir paquete zip"
-                                    class="ml-2"
+                                    class="mr-2"
                                     v-if="form.IdPaquete"
                                 >
                                     <v-icon small>mdi-wrench</v-icon>
@@ -206,7 +206,7 @@ export default {
             ],
 
 
-            generarPaquete: false,
+            generando: false,
         }
     },
 

@@ -273,6 +273,16 @@ class Paquete extends ModelSISPRO {
             'FuaSmis',
         ]);
 
+        // Actualiza el resumen
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
+        $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
+        $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
+        $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
+        $this->Resumen->CantPRO = $fuas->pluck('FuaProcedimientos')->flatten()->count();
+        $this->Resumen->CantSER = 0;
+        $this->Resumen->CantNRN = 0;
+        $this->Resumen->save();
+
         $tramas = [
             'Atenciones' => [],
             'Diagnosticos' => [],

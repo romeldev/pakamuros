@@ -17,17 +17,12 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        dd('test controller');
+
+        dd('test...');
+        $paquete = Paquete::find(403);
 
 
-        $paquete = Paquete::find(315);
-
-        // dd($paquete->toArray());
-        $paquete->buildZip();
-
-        dd('paquete generado!');
-
-        // dd($paquete->deleteZip());
+        dd($paquete->toArray());
     }
 
     public function testPdfWriteText()
