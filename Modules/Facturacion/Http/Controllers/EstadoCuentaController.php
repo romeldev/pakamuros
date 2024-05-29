@@ -147,7 +147,8 @@ class EstadoCuentaController extends Controller
                                         'venta.tipoFinanciamiento:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                         'bien:IdProducto,Codigo,Nombre,Denominacion,Concentracion,Presentacion',
                                         'catalogoBienInsumoHosp'=> function($q) use($tipoFinanciamiento){
-                                            $q->where('IdTipoFinanciamiento',$tipoFinanciamiento);
+                                            //$q->where('IdTipoFinanciamiento',$tipoFinanciamiento);
+                                            $q->whereIn('IdTipoFinanciamiento',[$tipoFinanciamiento, TipoFinanciamiento::PARTICULAR]);
                                         }
                                     ])
                                     ->whereHas('venta', function($q) use($cuenta){

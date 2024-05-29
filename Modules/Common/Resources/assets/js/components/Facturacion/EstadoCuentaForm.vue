@@ -161,7 +161,7 @@
                     </v-text-field>
                   </v-col>
                   <v-col cols="12" sm="4" class="pb-0">
-                    <v-text-field v-model="form.FechaAlta"
+                    <v-text-field v-model="form.FechaEgreso"
                       value-format="yyyy-MM-dd" 
                       format="dd/MM/yyyy" 
                       label="Fecha Alta Med." 
@@ -184,7 +184,7 @@
                   </v-col>
                   
                   <v-col cols="12" sm="4" class="pb-0">
-                    <v-text-field v-model="form.FechaEgreso"
+                    <v-text-field v-model="form.FechaEgresoAdministrativo"
                       value-format="yyyy-MM-dd" 
                       format="dd/MM/yyyy" 
                       label="Fecha Egreso Adm." 

@@ -39,9 +39,11 @@ class DatosCabeceraResource extends JsonResource
             'DxEgreso'                  => $dxEgresoNombre ? ($codigoEgresoCIE10.' '.$dxEgresoNombre) 
                                                             : ( $dxNombre ? 'Dx INGRESO: ('.$codigoCIE10.') '.$dxNombre : '' ),
             'FechaIngreso'              => $this->FechaIngreso ? Carbon::parse($this->FechaIngreso)->format('d/m/Y').' '.$this->HoraIngreso : '',
+            'FechaEgresoAdministrativo' => $this->FechaEgresoAdministrativo ? Carbon::parse($this->FechaEgresoAdministrativo)->format('d/m/Y').' '.$this->HoraEgresoAdministrativo : '',
             'FechaEgreso'               => $this->FechaEgreso ? Carbon::parse($this->FechaEgreso)->format('d/m/Y').' '.$this->HoraEgreso : '',
             'Domicilio'                 => $this->paciente->DireccionDomicilio,
-            'FechaAperturaCuenta'       => $this->cuenta->FechaApertura ? Carbon::parse($this->cuenta->FechaApertura)->format('d/m/Y').' '.$this->cuenta->HoraApertura : '',
+            'FechaAperturaCuenta'       => $this->cuenta->FechaCreacion ? Carbon::parse($this->cuenta->FechaCreacion)->format('d/m/Y H:i') : '',
+            //'FechaAperturaCuenta'       => $this->cuenta->FechaApertura ? Carbon::parse($this->cuenta->FechaApertura)->format('d/m/Y').' '.$this->cuenta->HoraApertura : '',
             'GeneraPago'                => $this->tipoFinanciamiento->GeneraPago,
 
         ];

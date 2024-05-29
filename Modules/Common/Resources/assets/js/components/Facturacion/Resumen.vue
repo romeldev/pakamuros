@@ -226,38 +226,52 @@ export default {
 
     methods: {
         async accionCuenta(tipo){
-            if (confirm(this.messageAlert[tipo])) {
-                try {
-                    this.form.opcion = tipo
-                    this.form.cuenta = this.cuenta;
-                    const params = {
-                        ...this.form.data(),
-                    };
-                    const {data} = await this.form.post('/facturacion/alta-administrativa', { params})
-                    //console.log(JSON.stringify(data));
-                    this.$toast("success", this.messageRsp[tipo]);
-                    this.$emit('closeModal')
-                } catch (error) {
-                    this.$toast("error", error.message);
-                }
+
+            const message = this.messageAlert[tipo]
+            this.$store.dispatch("SHOW_CONFIRM", {
+                title: "",
+                message: message,
+                callback: () => {
+                    this.altaAdministrativa();
+                },
+            });
+
+        },
+
+        async altaAdministrativa(tipo){
+
+            try {
+                this.form.opcion = tipo
+                this.form.cuenta = this.cuenta;
+                const params = {
+                    ...this.form.data(),
+                };
+                const {data} = await this.form.post('/facturacion/alta-administrativa', { params})
+                //console.log(JSON.stringify(data));
+                this.$toast("success", this.messageRsp[tipo]);
+                this.$emit('closeModal')
+            } catch (error) {
+                this.$toast("error", error.message);
             }
+
         },
 
         async cambiaFuente(){
-            console.log('cambiooo');
+
             try {
-                    //this.form.opcion = tipo
-                    this.form.cuenta = this.cuenta;
-                    const params = {
-                        ...this.form.data(),
-                    };
-                    const {data} = await this.form.post('/facturacion/cambio-financiamiento', { params})
-                    console.log(JSON.stringify(data));
-                    //this.$toast("success", 'Registro con  éxito!!');
+                //this.form.opcion = tipo
+                this.form.cuenta = this.cuenta;
+                const params = {
+                    ...this.form.data(),
+                };
+                const {data} = await this.form.post('/facturacion/cambio-financiamiento', { params})
+                console.log(JSON.stringify(data));
+                //this.$toast("success", 'Registro con  éxito!!');
                 } catch (error) {
                     this.$toast("error", error.message);
                 }
-        }
+        },
+        
     }
 }
 </script>

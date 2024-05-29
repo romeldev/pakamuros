@@ -11,7 +11,7 @@ class DatosServiciosResource extends JsonResource
 
     public function toArray($request)
     {   
-        
+
         $cantidadSoat   = 0;
         $precioSoat     = 0;
         $importeSoat    = 0;

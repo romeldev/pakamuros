@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Facturacion\Models\TipoFinanciamiento;
 
 class DatosFarmaciaResource extends JsonResource
 {   
@@ -22,7 +23,16 @@ class DatosFarmaciaResource extends JsonResource
 
         $esConvenio     = 'No';
 
-        $catalagoBien       = is_object($this->catalogoBienInsumoHosp) ? $this->catalogoBienInsumoHosp->first() : null;
+        //$catalagoBien       = is_object($this->catalogoBienInsumoHosp) ? $this->catalogoBienInsumoHosp->first() : null;
+        $catalagoBien       = $this->catalogoBienInsumoHosp->filter(function ($item) {
+                                    return $item->IdTipoFinanciamiento == $this->tipoFinanciamiento->IdTipoFinanciamiento;
+                                })->first();
+        
+        // precio de producto particular
+        $catalagoParticular   = $this->catalogoBienInsumoHosp->filter(function ($item) {
+                                    return $item->IdTipoFinanciamiento == TipoFinanciamiento::PARTICULAR;
+                                })->first();
+
         $generaPago         = $this->tipoFinanciamiento->GeneraPago;
 
         if($generaPago != 1){
@@ -48,23 +58,24 @@ class DatosFarmaciaResource extends JsonResource
 
         $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;
         $cantidad           = $this->cantidad - $cantidadDevolver;
-        $total              =  number_format($cantidad * $this->precio ,2,'.',''); //$cantidadDevolver ? ($cantidad * $this->precio ) : $this->total;
+        $precio             = $catalagoParticular->PrecioUnitario ?? $this->precio;
+        $total              =  number_format($cantidad * $precio/*$this->precio*/ ,2,'.','');
 
         return [
             'MovNumero'         => $this->MovNumero,
             'MovTipo'           => $this->MovTipo,
             'IdProducto'        => $this->idProducto,
             'Cantidad'          => $cantidad,
-            'Precio'            => number_format($this->precio,2,'.',''),
+            'Precio'            => number_format($precio/*$this->precio*/,4,'.',''),
             'PrecioSoat'        => $precioSoat,
             'CantidadSoat'      => $cantidadSoat,
-            'ImporteSoat'       => $importeSoat,
+            'ImporteSoat'       => number_format($importeSoat,2,'.',''), 
             'PrecioSis'         => $precioSis, 
             'CantidadSis'       => $cantidadSis, 
-            'ImporteSis'        => $importeSis, 
+            'ImporteSis'        => number_format($importeSis,2,'.',''), 
             'PrecioConv'        => $precioConv, 
             'CantidadConv'      => $cantidadConv,             
-            'ImporteConv'       => $importeConv,
+            'ImporteConv'       => number_format($importeConv,2,'.',''),
             'Total'             => $total,
             'Financiamiento'    => $this->venta->tipoFinanciamiento,
             'PuntoCarga'        => 'Farmacia',
