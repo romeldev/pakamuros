@@ -61,8 +61,8 @@
             @foreach ($venta->detalles as $detalle)
                 <tr>
                     <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
-                    <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
-                    <td class="style-detalles align-top text-center">
+                    <td class="name text-left">{{ $detalle->bien->Nombre }}</td>
+                    <td class="name align-top text-center">
                         {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
                     </td>
                     <td class="style-detalles align-top text-center">{{ $detalle->cantidad }}</td>
