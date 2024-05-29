@@ -112744,12 +112744,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: "Tipo Salida",
         value: "TipoSalidaBienInsumo",
         sortable: false,
-        "width": "10rem"
+        "width": "5rem"
       }, {
         text: "Lote",
         value: "Lote",
         sortable: false,
-        "width": "10rem"
+        "width": "5rem"
       }, {
         text: "Fecha Vencimiento",
         value: "FechaVencimiento",
@@ -112759,7 +112759,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: "Registro Sanitario",
         value: "RegistroSanitario",
         sortable: false,
-        "width": "10rem"
+        "width": "5rem"
       }, {
         text: "Saldo",
         value: "SaldoFarm",
