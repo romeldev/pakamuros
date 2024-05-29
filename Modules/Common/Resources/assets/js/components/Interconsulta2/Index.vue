@@ -14,7 +14,7 @@
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
             :diagnosticos="diagnosticos" />
 
-        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)" :readonly="false"
+        <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.openForm($event)" :readonly="readonly"
             :IdEvolucion="IdEvolucion" :IdAtencion="IdAtencion" :IdPaciente="IdPaciente" :IdServicio="IdServicio"
             :IdMedicoSolicitante="IdMedicoSolicitante" :IdEspecialidadSolicitante="IdEspecialidadSolicitante"
             :items="items" :loading="loading" />
@@ -58,7 +58,7 @@ export default {
             return this.servicios.find(srv => srv.UsaModuloMaterno)?.IdEspecialidad
         },
         showGestanteAlert() {
-            return this.pacienteEsGestante && this.idEspecialidadMaterna != this.IdEspecialidadSolicitante && !readonly
+            return this.pacienteEsGestante && this.idEspecialidadMaterna != this.IdEspecialidadSolicitante && !this.readonly
             // return this.pacienteEsGestante
         },
     },

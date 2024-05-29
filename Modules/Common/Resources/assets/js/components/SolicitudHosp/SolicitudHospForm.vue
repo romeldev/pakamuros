@@ -249,6 +249,12 @@ export default {
             this.paciente.clear();
             this.paciente.reset();
         },
+        async setCuentaAndSearch(cuenta) {
+            this.$nextTick(() => {
+                this.$refs.nroCuentaRef.nroCuenta = cuenta;
+                this.$refs.nroCuentaRef.buscarInterfaz();
+            });
+        },
     },
 };
 </script>
