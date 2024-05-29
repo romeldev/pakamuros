@@ -550,6 +550,9 @@ class CommonController extends Controller
     {
         $query = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)
             ->whereNotNull('DescripcionMINSA')
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('CodigoCIE10',  $value);
+            })
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
