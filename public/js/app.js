@@ -76114,7 +76114,8 @@ __webpack_require__.r(__webpack_exports__);
           'Fecha': s.FechaCreacion,
           'NroDocumento': s.NroComprobante,
           'NombreServicio': s.Servicio.Nombre,
-          'Importe': _this.cabecera.IdTipoFinanciamiento == 2 ? s.Total : s.TotalPag,
+          'Importe': _this.devolverImporte(s),
+          //this.cabecera.IdTipoFinanciamiento == 2 ? s.Total : s.TotalPag,
           'Receta': ''
         });
       });
@@ -76124,7 +76125,7 @@ __webpack_require__.r(__webpack_exports__);
           result[key] = {
             MovNumero: current.MovNumero,
             MovTipo: current.MovTipo,
-            TotalPrecio: 0,
+            Total: 0,
             Fecha: current.Fecha,
             PuntoCarga: current.PuntoCarga,
             NroDocumento: current.NroComprobante,
@@ -76134,15 +76135,19 @@ __webpack_require__.r(__webpack_exports__);
         }
         if (_this.cabecera.GeneraPago == 2) {
           //SIS
-          result[key].TotalPrecio += parseFloat(current.ImporteSis);
+          result[key].Total += parseFloat(current.ImporteSis);
         }
         if (_this.cabecera.GeneraPago == 3) {
           // SOAT
-          result[key].TotalPrecio += parseFloat(current.ImporteSoat);
+          result[key].Total += parseFloat(current.ImporteSoat);
+        }
+        if (_this.cabecera.GeneraPago == 4) {
+          // SOAT
+          result[key].Total += parseFloat(current.ImporteConv);
         }
         if (_this.cabecera.GeneraPago == 1) {
           // PARTICULAR
-          result[key].TotalPrecio += parseFloat(current.Total);
+          result[key].Total += parseFloat(current.Total);
         }
         return result;
       }, {});
@@ -76156,7 +76161,7 @@ __webpack_require__.r(__webpack_exports__);
           'Fecha': f.Fecha,
           'NroDocumento': f.NroDocumento,
           'NombreServicio': f.NombreServicio,
-          'Importe': f.TotalPrecio,
+          'Importe': f.Total,
           'Receta': f.Recceta
         });
       });
@@ -76182,6 +76187,26 @@ __webpack_require__.r(__webpack_exports__);
         truncatedText += '...';
       }
       return truncatedText;
+    },
+    devolverImporte: function devolverImporte(data) {
+      var total = 0;
+      switch (this.cabecera.GeneraPago) {
+        case 1:
+          total += parseFloat(data.TotalPag);
+          break;
+        case 2:
+          total += parseFloat(data.ImporteSis);
+          break;
+        case 3:
+          total += parseFloat(data.ImporteSoat);
+          break;
+        case 4:
+          total += parseFloat(data.ImporteConv);
+          break;
+        default:
+          break;
+      }
+      return total;
     }
   }
 });

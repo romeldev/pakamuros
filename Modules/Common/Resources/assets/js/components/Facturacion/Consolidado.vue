@@ -68,12 +68,11 @@ export default {
                     'Fecha'         : s.FechaCreacion,
                     'NroDocumento'  : s.NroComprobante,
                     'NombreServicio': s.Servicio.Nombre,
-                    'Importe'       : this.cabecera.IdTipoFinanciamiento == 2 ? s.Total : s.TotalPag,
+                    'Importe'       : this.devolverImporte(s),//this.cabecera.IdTipoFinanciamiento == 2 ? s.Total : s.TotalPag,
                     'Receta'        : '',
 
                 });
-            })
-
+            });
 
             const venta = this.farmacia.reduce((result , current)=>{
                 const key = current.MovNumero + '-' + current.MovTipo;
@@ -81,7 +80,7 @@ export default {
                     result[key] = { 
                         MovNumero: current.MovNumero, 
                         MovTipo: current.MovTipo, 
-                        TotalPrecio: 0,
+                        Total: 0,
                         Fecha: current.Fecha,
                         PuntoCarga: current.PuntoCarga,
                         NroDocumento: current.NroComprobante,
@@ -91,13 +90,16 @@ export default {
                     };
                 }
                 if (this.cabecera.GeneraPago == 2) { //SIS
-                    result[key].TotalPrecio += parseFloat(current.ImporteSis)
+                    result[key].Total += parseFloat(current.ImporteSis)
                 }
                 if(this.cabecera.GeneraPago == 3){ // SOAT
-                    result[key].TotalPrecio += parseFloat(current.ImporteSoat)
+                    result[key].Total += parseFloat(current.ImporteSoat)
+                }
+                if(this.cabecera.GeneraPago == 4){ // SOAT
+                    result[key].Total += parseFloat(current.ImporteConv)
                 }
                 if (this.cabecera.GeneraPago == 1) { // PARTICULAR
-                    result[key].TotalPrecio += parseFloat(current.Total)
+                    result[key].Total += parseFloat(current.Total)
                 }
                 
                 return result;
@@ -114,7 +116,7 @@ export default {
                     'Fecha'         : f.Fecha,
                     'NroDocumento'  : f.NroDocumento,
                     'NombreServicio': f.NombreServicio,
-                    'Importe'       : f.TotalPrecio,
+                    'Importe'       : f.Total,
                     'Receta'        : f.Recceta,
 
                 });
@@ -141,13 +143,39 @@ export default {
 
     methods: {
         truncateByWords(text, limit) {
-        let words = text.split(' ');
-        let truncatedText = words.slice(0, limit).join(' ');
-        if (words.length > limit) {
-            truncatedText += '...';
+            let words = text.split(' ');
+            let truncatedText = words.slice(0, limit).join(' ');
+            if (words.length > limit) {
+                truncatedText += '...';
+            }
+            return truncatedText;
+        },
+
+        devolverImporte(data){
+
+            let total = 0
+            switch (this.cabecera.GeneraPago) {
+                case 1:
+                    total+= parseFloat(data.TotalPag)
+                    break;
+                case 2:
+                    total+= parseFloat(data.ImporteSis)    
+                    break;
+
+                case 3:
+                    total+= parseFloat(data.ImporteSoat)
+                    break;
+
+                case 4:
+                    total+= parseFloat(data.ImporteConv)
+                    break;
+            
+                default:
+                    break;
+            }
+            return total;
+
         }
-        return truncatedText;
-    }
     }
 }
 </script>
