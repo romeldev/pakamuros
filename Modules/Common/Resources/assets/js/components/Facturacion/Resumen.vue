@@ -232,7 +232,7 @@ export default {
                 title: "",
                 message: message,
                 callback: () => {
-                    this.altaAdministrativa();
+                    this.altaAdministrativa(tipo);
                 },
             });
 
@@ -242,14 +242,14 @@ export default {
 
             try {
                 this.form.opcion = tipo
-                this.form.cuenta = this.cuenta;
+                this.form.cuenta = this.cuenta
                 const params = {
                     ...this.form.data(),
                 };
                 const {data} = await this.form.post('/facturacion/alta-administrativa', { params})
-                //console.log(JSON.stringify(data));
-                this.$toast("success", this.messageRsp[tipo]);
+                this.$toast("success", this.messageRsp[tipo])
                 this.$emit('closeModal')
+
             } catch (error) {
                 this.$toast("error", error.message);
             }
@@ -270,8 +270,9 @@ export default {
                 } catch (error) {
                     this.$toast("error", error.message);
                 }
+                
         },
-        
+
     }
 }
 </script>

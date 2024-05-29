@@ -5,7 +5,9 @@ namespace Modules\Facturacion\Http\Controllers;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
+use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -56,6 +58,7 @@ class EstadoCuentaController extends Controller
     public function byAtencion(Request $request){
         
         $cabecera  = $this->cabeceraList($request->cuenta);
+        //dd($cabecera[0]->IdPaciente);
         if (isset($cabecera[0])) {
             $data['cabecera'] = $cabecera;
             $tipoFinanciamiento = $cabecera[0]->IdTipoFinanciamiento;
@@ -72,6 +75,8 @@ class EstadoCuentaController extends Controller
             $data['servicio'] = $this->servicioList($request->cuenta, $tipoFinanciamiento);
             
             $data['farmacia'] = $this->farmaciaList($request->cuenta, $tipoFinanciamiento);
+
+            $data['atenciones'] = $this->atencionesPaciente($cabecera[0]->IdPaciente);
     
             return response()->json($data);
         }
@@ -90,6 +95,23 @@ class EstadoCuentaController extends Controller
                     ->where('IdCuentaAtencion',$cuenta)
                     ->get();
         return  DatosCabeceraResource::collection($data);
+    }
+
+    public function atencionesPaciente($IdPaciente){
+        $data = Atencion::with(['TipoServicio'])
+                            ->where('IdPaciente',$IdPaciente)
+                            //->where('idEstadoAtencion','<>',EstadoAtencion::ANULADO)
+                            ->orderBy('FechaIngreso','desc')
+                            ->get()
+                            ->transform(function($item){
+                                return [
+                                    'value' => $item->IdCuentaAtencion,
+                                    'text'  => $item->IdCuentaAtencion.' - '.$item->FechaHoraIngreso2.' - '.$item->TipoServicio->Descripcion,
+                                ];
+                            });
+        
+        return $data;
+
     }
 
     public function servicioList($cuenta, $tipoFinanciamiento){
@@ -158,15 +180,15 @@ class EstadoCuentaController extends Controller
                                         $q->where('idEstadoMovimiento',1);
                                     })->get();
 
-    $data = $data->map(function ($data) use ($financiamiento, $bienesFinanciados ) {
-        $data->tipoFinanciamiento = $financiamiento;
-        $data->financiado = $bienesFinanciados->first(function($bien) use ($data){
-            return $bien->MovNumero == $data->MovNumero &&
-                    $bien->MovTipo  == $data->MovTipo &&
-                    $bien->IdProducto == $data->idProducto;
+        $data = $data->map(function ($data) use ($financiamiento, $bienesFinanciados ) {
+            $data->tipoFinanciamiento = $financiamiento;
+            $data->financiado = $bienesFinanciados->first(function($bien) use ($data){
+                return $bien->MovNumero == $data->MovNumero &&
+                        $bien->MovTipo  == $data->MovTipo &&
+                        $bien->IdProducto == $data->idProducto;
+            });
+            return $data;
         });
-        return $data;
-    });
         return DatosFarmaciaResource::collection($data);
     }
 

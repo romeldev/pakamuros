@@ -22,6 +22,7 @@ class DatosCabeceraResource extends JsonResource
 
         return [
             'IdAtencion'                => $this->IdAtencion,
+            'IdPaciente'                => $this->IdPaciente,
             'Cuenta'                    => $this->IdCuentaAtencion,
             'IdTipoFinanciamiento'      => $this->IdFormaPago,
             'IdFuenteFinanciamiento'    => $this->idFuenteFinanciamiento,

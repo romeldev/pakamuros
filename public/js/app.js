@@ -76250,10 +76250,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       saving: false,
       loading: false,
+      cuentaAtencion: null,
       formFiltro: new Form({
-        cuenta: null,
-        orden: null,
-        exo: null
+        Cuenta: null,
+        Orden: null,
+        Exo: null
       }),
       form: new Form({
         Paciente: null,
@@ -76266,12 +76267,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         FechaAlta: null,
         DxEgreso: null,
         FechaEgreso: null,
+        FechaEgresoAdministrativo: null,
         Domicilio: null
       }),
       cabecera: null,
       data: {
         servicio: [],
         farmacia: [],
+        atenciones: [],
         diagnostico: null
       },
       meta: {
@@ -76296,7 +76299,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.form.reset();
               _this.getMeta();
               if (action == 'view') {
-                _this.formFiltro.cuenta = item.IdCuentaAtencion;
+                _this.formFiltro.Cuenta = item.IdCuentaAtencion;
                 _this.getData();
               }
               _this.dialog = true;
@@ -76308,15 +76311,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee);
       }))();
     },
-    close: function close() {
+    limpiarData: function limpiarData() {
       this.form.clear();
       this.form.reset();
-      this.formFiltro.clear();
-      this.formFiltro.reset();
       this.cabecera = null;
       this.data.servicio = [];
       this.data.farmacia = [];
+      this.data.atenciones = [];
       this.data.diagnostico = null;
+    },
+    close: function close() {
+      this.formFiltro.clear();
+      this.formFiltro.reset();
+      this.limpiarData();
       this.dialog = false;
     },
     getMeta: function getMeta() {
@@ -76363,14 +76370,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 0:
               _context3.prev = 0;
               _this3.loading = true;
-              _context3.next = 4;
-              return _this3.form.get("/facturacion/estado-cuenta/cuenta?cuenta=".concat(_this3.formFiltro.cuenta));
-            case 4:
+              _this3.limpiarData();
+              _context3.next = 5;
+              return _this3.form.get("/facturacion/estado-cuenta/cuenta?cuenta=".concat(_this3.formFiltro.Cuenta));
+            case 5:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
               if (data.cabecera) {
                 _this3.cabecera = data.cabecera[0];
                 _this3.form.fill(_this3.cabecera);
+                _this3.cuentaAtencion = _this3.cabecera.Cuenta;
                 if (_this3.cabecera.IdTipoServicio == 1) {
                   _this3.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004 + ' ' + ((_data$diagnostico = data.diagnostico) === null || _data$diagnostico === void 0 ? void 0 : _data$diagnostico.diagnostico.Descripcion) : '';
                 }
@@ -76378,21 +76387,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               } else {
                 _this3.$toast("info", 'Sin resultado!!');
               }
-              _context3.next = 12;
+              _context3.next = 13;
               break;
-            case 9:
-              _context3.prev = 9;
+            case 10:
+              _context3.prev = 10;
               _context3.t0 = _context3["catch"](0);
               _this3.$toast("error", _context3.t0.message);
-            case 12:
-              _context3.prev = 12;
+            case 13:
+              _context3.prev = 13;
               _this3.loading = false;
-              return _context3.finish(12);
-            case 15:
+              return _context3.finish(13);
+            case 16:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 9, 12, 15]]);
+        }, _callee3, null, [[0, 10, 13, 16]]);
+      }))();
+    },
+    selectAtencion: function selectAtencion() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _this4.limpiarData();
+              _this4.formFiltro.Cuenta = _this4.cuentaAtencion;
+              _context4.next = 4;
+              return _this4.getData();
+            case 4:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4);
       }))();
     }
   }
@@ -76878,7 +76904,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 title: "",
                 message: message,
                 callback: function callback() {
-                  _this2.altaAdministrativa();
+                  _this2.altaAdministrativa(tipo);
                 }
               });
             case 2:
@@ -76906,7 +76932,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 6:
               _yield$_this3$form$po = _context2.sent;
               data = _yield$_this3$form$po.data;
-              //console.log(JSON.stringify(data));
               _this3.$toast("success", _this3.messageRsp[tipo]);
               _this3.$emit('closeModal');
               _context2.next = 15;
@@ -194903,11 +194928,11 @@ var render = function render() {
       }
     },
     model: {
-      value: _vm.formFiltro.cuenta,
+      value: _vm.formFiltro.Cuenta,
       callback: function callback($$v) {
-        _vm.$set(_vm.formFiltro, "cuenta", $$v);
+        _vm.$set(_vm.formFiltro, "Cuenta", $$v);
       },
-      expression: "formFiltro.cuenta"
+      expression: "formFiltro.Cuenta"
     }
   })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pl-0",
@@ -194920,8 +194945,26 @@ var render = function render() {
       outlined: ""
     }
   }, [_c("v-card-subtitle", {
-    staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v("Datos del Paciente")])]), _vm._v(" "), _c("v-divider", {
+    staticClass: "d-flex align-center py-2"
+  }, [_c("b", [_vm._v("Datos del Paciente")]), _vm._v(" "), _c("v-select", {
+    attrs: {
+      "hide-details": "",
+      dense: "",
+      outlined: "",
+      label: "Atenciones",
+      items: _vm.data.atenciones
+    },
+    on: {
+      change: _vm.selectAtencion
+    },
+    model: {
+      value: _vm.cuentaAtencion,
+      callback: function callback($$v) {
+        _vm.cuentaAtencion = $$v;
+      },
+      expression: "cuentaAtencion"
+    }
+  })], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "mb-3 mt-0"
   }), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"

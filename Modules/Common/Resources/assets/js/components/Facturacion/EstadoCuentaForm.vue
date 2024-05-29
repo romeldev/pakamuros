@@ -29,7 +29,7 @@
               <v-card-text class="pa-0">
                 <v-col cols="12" class="pb-0"> 
                       <v-text-field
-                        v-model="formFiltro.cuenta"
+                        v-model="formFiltro.Cuenta"
                         label="Nro Cuenta"
                         hide-details="auto"
                         dense
@@ -40,7 +40,7 @@
                 </v-col>
                 <!--v-col cols="12" class="pb-0"> 
                   <v-text-field
-                    v-model="formFiltro.orden"
+                    v-model="formFiltro.Orden"
                     label="Nro Orden Pago Serv"
                     hide-details="auto"
                     dense
@@ -50,7 +50,7 @@
                 </v-col>
                 <v-col cols="12"> 
                   <v-text-field
-                    v-model="formFiltro.exo"
+                    v-model="formFiltro.Exo"
                     label="Nro Doc.Exo.Farm "
                     hide-details="auto"
                     dense
@@ -66,8 +66,14 @@
 
           <v-col cols="12" md="9" class="pl-0">
             <v-card outlined>
-              <v-card-subtitle class="d-flex py-2">
+              <v-card-subtitle class="d-flex align-center py-2">
                   <b>Datos del Paciente</b>
+                    <v-select hide-details dense outlined
+                        label="Atenciones"
+                        :items="data.atenciones"
+                        v-model="cuentaAtencion"
+                        @change="selectAtencion"
+                    ></v-select>
                   <!--v-spacer></v-spacer-->
               </v-card-subtitle>
               <v-divider class="mb-3 mt-0"></v-divider>
@@ -84,16 +90,6 @@
                       >
                       </v-text-field>
                   </v-col>
-                  <!--v-col cols="12" sm="3" class="pb-0">
-                    <v-text-field v-model="form.fechaDesde" type="date" clearable
-                      value-format="yyyy-MM-dd" 
-                      format="dd/MM/yyyy" 
-                      label="Fecha Apertura Cta" 
-                      hide-details dense
-                      outlined
-                      >
-                    </v-text-field>
-                  </v-col-->
                   <v-col cols="12" sm="2" class="pr-0 pb-0">
                     <v-text-field
                         v-model="form.Archivo"
@@ -284,11 +280,12 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
+      cuentaAtencion: null,
 
       formFiltro: new Form({
-        cuenta: null,
-        orden: null,
-        exo: null
+        Cuenta: null,
+        Orden: null,
+        Exo: null
    
       }),
       form: new Form({
@@ -302,6 +299,7 @@ export default {
         FechaAlta: null,
         DxEgreso: null,
         FechaEgreso: null,
+        FechaEgresoAdministrativo: null,
         Domicilio: null
 
    
@@ -310,6 +308,7 @@ export default {
       data: {
         servicio: [],
         farmacia: [],
+        atenciones: [],
         diagnostico: null
       },
 
@@ -332,7 +331,7 @@ export default {
       this.getMeta();
       
       if (action == 'view') {
-        this.formFiltro.cuenta = item.IdCuentaAtencion
+        this.formFiltro.Cuenta = item.IdCuentaAtencion
         this.getData()
       }
       
@@ -340,15 +339,20 @@ export default {
       this.action = action;
     },
 
-    close() {
-      this.form.clear();
-      this.form.reset();
-      this.formFiltro.clear();
-      this.formFiltro.reset();
-      this.cabecera = null;
-      this.data.servicio = [];
-      this.data.farmacia = [];
+    limpiarData(){
+      this.form.clear()
+      this.form.reset()
+      this.cabecera = null
+      this.data.servicio = []
+      this.data.farmacia = []
+      this.data.atenciones = []
       this.data.diagnostico = null
+    },
+
+    close() {
+      this.formFiltro.clear()
+      this.formFiltro.reset()
+      this.limpiarData()
       this.dialog = false;
       
     }, 
@@ -368,25 +372,33 @@ export default {
 
     async getData() {
      try {
-        this.loading = true;
-        const { data } = await this.form.get(`/facturacion/estado-cuenta/cuenta?cuenta=${this.formFiltro.cuenta}`);
+        this.loading = true
+        this.limpiarData()
+        const { data } = await this.form.get(`/facturacion/estado-cuenta/cuenta?cuenta=${this.formFiltro.Cuenta}`)
         if(data.cabecera){
           this.cabecera = data.cabecera[0]
           this.form.fill(this.cabecera)
+          this.cuentaAtencion = this.cabecera.Cuenta
           if(this.cabecera.IdTipoServicio == 1){
             this.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004+' '+data.diagnostico?.diagnostico.Descripcion : ''
           }
           this.data = data
         }else{
-          this.$toast("info", 'Sin resultado!!');
+          this.$toast("info", 'Sin resultado!!')
         }
         
       } catch (error) {
-        this.$toast("error", error.message);
+        this.$toast("error", error.message)
       } finally {
-        this.loading = false;
+        this.loading = false
       }
     },
+
+    async selectAtencion(){
+      this.limpiarData()
+      this.formFiltro.Cuenta = this.cuentaAtencion
+      await this.getData()
+    }
 
   },
   
