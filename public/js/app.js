@@ -141804,7 +141804,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         BuscarPor: 'NroCuenta',
         BuscarTexto: null,
         // BuscarPor: 'IdFua',
-        // BuscarTexto: 35350,
+        // BuscarTexto: 64823,
         FechaInicio: null,
         FechaFin: this.$moment().format('YYYY-MM-DD'),
         Estado: null,
@@ -143472,7 +143472,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'MENSAJE',
         value: 'mensaje'
-      }]
+      }],
+      generando: false
     };
   },
   methods: {
@@ -143569,6 +143570,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               return _context3.stop();
           }
         }, _callee3, null, [[0, 9, 13, 16]]);
+      }))();
+    },
+    onGenerarte: function onGenerarte() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var _yield$axios$post, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              _this4.generando = true;
+              _context4.next = 4;
+              return axios.post("/sis/paquetes/".concat(_this4.form.IdPaquete, "/generate-zip"));
+            case 4:
+              _yield$axios$post = _context4.sent;
+              data = _yield$axios$post.data;
+              _context4.next = 12;
+              break;
+            case 8:
+              _context4.prev = 8;
+              _context4.t0 = _context4["catch"](0);
+              console.error(_context4.t0.message);
+              _this4.$toast('error', 'Error al generar el paquete');
+            case 12:
+              _context4.prev = 12;
+              _this4.generando = false;
+              return _context4.finish(12);
+            case 15:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 8, 12, 15]]);
       }))();
     }
   }
@@ -275630,7 +275663,37 @@ var render = function render() {
       fn: function fn(_ref) {
         var item = _ref.item,
           index = _ref.index;
-        return [_c("input", {
+        return [item.Codigo == "407" ? _c("select", {
+          directives: [{
+            name: "model",
+            rawName: "v-model",
+            value: item.Resultado,
+            expression: "item.Resultado"
+          }],
+          "class": {
+            "input-cell": true,
+            "input-invalid": _vm.form.errors.has("".concat(_vm.formKey, ".").concat(index, ".Resultado"))
+          },
+          on: {
+            change: function change($event) {
+              var $$selectedVal = Array.prototype.filter.call($event.target.options, function (o) {
+                return o.selected;
+              }).map(function (o) {
+                var val = "_value" in o ? o._value : o.value;
+                return val;
+              });
+              _vm.$set(item, "Resultado", $event.target.multiple ? $$selectedVal : $$selectedVal[0]);
+            }
+          }
+        }, [_c("option", {
+          attrs: {
+            value: "0"
+          }
+        }, [_vm._v("NORMAL")]), _vm._v(" "), _c("option", {
+          attrs: {
+            value: "1"
+          }
+        }, [_vm._v("PATOLOGICO")])]) : _c("input", {
           directives: [{
             name: "model",
             rawName: "v-model",
@@ -276911,7 +276974,24 @@ var render = function render() {
     }
   }, [_c("v-card-subtitle", {
     staticClass: "d-flex py-2"
-  }, [_c("b", [_vm._v(_vm._s(_vm.form.Nombre))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.form.Estado ? _c("v-chip", {
+  }, [_c("b", [_vm._v(_vm._s(_vm.form.Nombre))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.form.IdPaquete ? _c("v-btn", {
+    staticClass: "mr-2",
+    attrs: {
+      icon: "",
+      "x-small": "",
+      loading: _vm.generando,
+      title: "Construir paquete zip"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onGenerarte();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      small: ""
+    }
+  }, [_vm._v("mdi-wrench")])], 1) : _vm._e(), _vm._v(" "), _vm.form.Estado ? _c("v-chip", {
     attrs: {
       "x-small": "",
       color: "#".concat(_vm.form.Estado.Color),

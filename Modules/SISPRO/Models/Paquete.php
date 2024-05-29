@@ -79,8 +79,8 @@ class Paquete extends ModelSISPRO {
     {
         $folder = storage_path('app/'.self::FOLDER_PAQUETES);
         if(!file_exists($folder)) mkdir($folder, 0777, true);
-        // return $folder.'\\'.$this->Nombre;
-        return $folder.'/example.zip';
+        // return $folder.'/example.zip';
+        return $folder.'/'.$this->Nombre;
     }
 
     public function sisTrama()
@@ -273,6 +273,16 @@ class Paquete extends ModelSISPRO {
             'FuaSmis',
         ]);
 
+        // Actualiza el resumen
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
+        $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
+        $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
+        $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
+        $this->Resumen->CantPRO = $fuas->pluck('FuaProcedimientos')->flatten()->count();
+        $this->Resumen->CantSER = 0;
+        $this->Resumen->CantNRN = 0;
+        $this->Resumen->save();
+
         $tramas = [
             'Atenciones' => [],
             'Diagnosticos' => [],
@@ -300,8 +310,6 @@ class Paquete extends ModelSISPRO {
 
         $path = $this->path;
 
-        // dd($password, $path);
-
         $zip = new \ZipArchive;
         if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
             $zip->setPassword($password);
@@ -317,8 +325,6 @@ class Paquete extends ModelSISPRO {
                 'ATENCIONSER.TXT' => implode("\n", $tramas['Servicios']),
                 'RESUMEN.TXT' => implode("\n", $tramas['Resumen'])
             ];
-
-            // dd($path, $password, $files);
 
             foreach ($files as $filename => $content) {
                 $zip->addFromString($filename, $content);
