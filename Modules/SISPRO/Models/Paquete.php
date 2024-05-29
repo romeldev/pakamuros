@@ -79,8 +79,8 @@ class Paquete extends ModelSISPRO {
     {
         $folder = storage_path('app/'.self::FOLDER_PAQUETES);
         if(!file_exists($folder)) mkdir($folder, 0777, true);
-        // return $folder.'\\'.$this->Nombre;
-        return $folder.'/example.zip';
+        // return $folder.'/example.zip';
+        return $folder.'/'.$this->Nombre;
     }
 
     public function sisTrama()
@@ -300,8 +300,6 @@ class Paquete extends ModelSISPRO {
 
         $path = $this->path;
 
-        // dd($password, $path);
-
         $zip = new \ZipArchive;
         if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
             $zip->setPassword($password);
@@ -317,8 +315,6 @@ class Paquete extends ModelSISPRO {
                 'ATENCIONSER.TXT' => implode("\n", $tramas['Servicios']),
                 'RESUMEN.TXT' => implode("\n", $tramas['Resumen'])
             ];
-
-            // dd($path, $password, $files);
 
             foreach ($files as $filename => $content) {
                 $zip->addFromString($filename, $content);

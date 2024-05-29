@@ -20,7 +20,19 @@
                 height="300px"
             >
                 <template v-slot:[`item.Resultado`]="{ item, index }" >
-                    <input v-model="item.Resultado"
+                    <select v-if="item.Codigo=='407'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                        <option value="0">NORMAL</option>
+                        <option value="1">PATOLOGICO</option>
+                    </select> 
+
+                    <input v-else
+                        v-model="item.Resultado"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)

@@ -17,6 +17,8 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
+        dd('test controller');
+
 
         $paquete = Paquete::find(315);
 
