@@ -123,6 +123,12 @@ class PaqueteController extends Controller
         }
     }
 
+    public function generateZip(Paquete $paquete)
+    {
+        $x = $paquete->buildZip();
+        return response()->json(['data' => 'Paquete generado!']);
+    }
+
     public function downloadZip(Paquete $paquete)
     {
         // $filepath = $paquete->Filepath;
