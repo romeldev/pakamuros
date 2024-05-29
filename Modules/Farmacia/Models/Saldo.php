@@ -3,6 +3,7 @@
 namespace Modules\Farmacia\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Awobaz\Compoships\Compoships;
 use Illuminate\Support\Facades\DB;
 
@@ -36,6 +37,11 @@ class Saldo extends ModelSIGH
     public function detallado()
     {
         return $this->hasMany(SaldoDetallado::class, ['idAlmacen', 'idProducto'], ['idAlmacen', 'idProducto']);
+    }
+
+    public function producto()
+    {
+        return $this->belongsTo(CatalogoBienInsumo::class, 'idProducto', 'IdProducto');
     }
 
     /**

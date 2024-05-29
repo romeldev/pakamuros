@@ -7,14 +7,18 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Receta;
+use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
+use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Establecimiento;
+use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 
 class AdmisionRequest extends FormRequest
@@ -115,6 +119,8 @@ class AdmisionRequest extends FormRequest
                 if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
+
+                if(!$this->validarQuienAtiendeConsultorio($validator)) return;
 
                 // validar si se puede modificar debido al estado de facturacion
                 if( !$this->validarActualizarFacturacion($validator) ) return;
@@ -282,10 +288,19 @@ class AdmisionRequest extends FormRequest
 
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
-            
             if ($receta) {
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
                 
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+                
+                if(!$cuenta){
+                    $validator->errors()->add('IdRecetaV', 'Cuenta de orden no existe'); 
+                    return false;
+                }
 
                 if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
                     $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
@@ -306,4 +321,35 @@ class AdmisionRequest extends FormRequest
         return true;
     }
 
+    public function validarQuienAtiendeConsultorio($validator){
+
+        //dd($this->Paciente);
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        $resp = true;
+        
+        // validamos sexo en el servicio
+        if ($servicio->soloTipoSexo == Sexo::MASCULINO || $servicio->soloTipoSexo == Sexo::FEMENINO) {
+            if($servicio->soloTipoSexo != $this->Paciente['IdTipoSexo']){
+                $message = "El Servicio no atiende a este Sexo";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                $resp = false;
+            }
+        }
+
+        // validamos dias de atencion en el servicio
+        $fechaNacimiento = Carbon::parse($this->Paciente['FechaNacimiento']);
+        $fechaIngreso    = Carbon::parse($this->FechaIngreso);
+        $edadPacienteDias = $fechaNacimiento->diffInDays($fechaIngreso)-1;
+
+        if ($edadPacienteDias >= $servicio->MinimaEdad && $edadPacienteDias <= $servicio->maximaEdad) {
+            $resp = true;
+        }else {
+            $message = "El Servicio atiende a pacientes con edad en días [". $servicio->MinimaEdad." - ". $servicio->maximaEdad."] el paciente tiene ".$edadPacienteDias.' días';
+            $validator->errors()->add('Paciente.IdPaciente', $message);
+            $resp = false;
+        }
+
+        return $resp;
+
+    }
 }

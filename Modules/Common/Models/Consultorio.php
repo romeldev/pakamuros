@@ -46,6 +46,7 @@ class Consultorio  extends ModelSIGH
         'SincronizaLab',
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
+        'GeneraFuaEnBuzon',
     ];
 
     protected $casts = [
@@ -75,6 +76,7 @@ class Consultorio  extends ModelSIGH
 
         'TiempoPromedioAtencion' => 'integer',
         'SincronizaLab'=>'boolean',
+        'GeneraFuaEnBuzon'=>'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -138,12 +140,15 @@ class Consultorio  extends ModelSIGH
         $this->CodigoRenaes = $request->CodigoRenaes;
         $this->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
         $this->Color = $request->Color;
+        $this->GeneraFuaEnBuzon = $request->GeneraFuaEnBuzon;
+        $this->SincronizaLab=$request->SincronizaLab;
+
         $this->save();
 
         $this->saveServicios($request);
         $this->savePuntoCarga($request);
         $this->saveServiciosSis($request->ServiciosSis);
-        // dd('consultorio', $this->load(['PuntoCarga', 'ServiciosSis'])->toArray());
+      
         return $this;
     }
 

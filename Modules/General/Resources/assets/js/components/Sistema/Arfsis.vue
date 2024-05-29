@@ -10,7 +10,7 @@
                 <!-- Url -->
                 <v-col cols="12">
                     <v-text-field dense outlined
-                        label="Url"
+                        label="URL"
                         v-model="form.Url"
                         hide-details="auto"
                         :error="form.errors.has('Url')"
@@ -37,6 +37,30 @@
                         hide-details="auto"
                         :error="form.errors.has('Clave')"
                         :error-messages="form.errors.get('Clave')"
+                        :readonly="readonly"
+                    ></v-text-field>
+                </v-col>
+                <!-- Pkoc -->
+                <v-col cols="12" sm="6">
+                    <v-switch dense
+                        class="ma-0 pl-5 custom-switch"
+                        color="success"
+                        v-model="form.PkocActivo"
+                        inset
+                        label="Habilitar plugin PKOC"
+                        hide-details
+                        true-value="1"
+                        false-value="0"
+                    ></v-switch>
+                </v-col>
+                <!-- Clave -->
+                <v-col cols="12" sm="6">
+                    <v-text-field dense outlined
+                        label="PKOC URL"
+                        v-model="form.PkocUrl"
+                        hide-details="auto"
+                        :error="form.errors.has('PkocUrl')"
+                        :error-messages="form.errors.get('PkocUrl')"
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
@@ -81,6 +105,9 @@ export default {
                 Usuario: null,
                 Clave: null,
                 Activo: null,
+
+                PkocActivo: null,
+                PkocUrl: null,
             })
         }
     },

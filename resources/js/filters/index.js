@@ -37,5 +37,5 @@ Vue.filter('capitalize', function(value) {
           }).join(' ');
     }else return '';
 
-    
+
 })

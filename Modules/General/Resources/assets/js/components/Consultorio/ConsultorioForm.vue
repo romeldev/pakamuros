@@ -125,6 +125,17 @@
                                                     :error-messages="form.errors.get('TiempoPromedioAtencion')"
                                                 ></v-text-field>
                                             </v-col>
+                                            <!-- GeneraFuaEnBuzon -->
+                                            <v-col cols="12">
+                                                <v-checkbox dense outlined
+                                                    class="custom-checkbox"
+                                                    label="FUA se genera en el buzón"
+                                                    v-model="form.GeneraFuaEnBuzon"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFuaEnBuzon')"
+                                                    :error-messages="form.errors.get('GeneraFuaEnBuzon')"
+                                                ></v-checkbox>
+                                            </v-col>
                                         </v-row>
                                     </v-card-text>
                                 </v-card>
@@ -429,6 +440,7 @@ export default {
 
 
                 ServiciosSis: [],
+                GeneraFuaEnBuzon: false,
             }),
 
             meta: {
@@ -451,8 +463,7 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item));
-                console.log('->',itemTmp);
+                const itemTmp = JSON.parse(JSON.stringify(item));                
                 this.form.fill(itemTmp)
             }
         },

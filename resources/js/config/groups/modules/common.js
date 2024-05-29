@@ -15,5 +15,11 @@ export default {
             to: { name: "common.seguridad.roles" },
             clave: "Roles",
         },
+        {
+            icon: "mdi-database-eye",
+            title: "Auditoria",
+            to: { name: "common.seguridad.auditoria" },
+            clave: "AuditoriaSistema",
+        },
     ],
 };

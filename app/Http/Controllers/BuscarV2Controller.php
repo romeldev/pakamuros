@@ -116,7 +116,7 @@ class BuscarV2Controller extends Controller
             if(is_numeric($search)){
                 return $query->where('Codigo', $search);
             }else {
-                return $query->where('Nombre', 'like', "%{$search}%");
+                return $query->where('Nombre', 'like', "{$search}%");
             }
         })
         ->when($buscarSinStock===false, function($q) use($IdFarmacia, $IdFarmacias, $SaldoComparador) {
@@ -245,7 +245,7 @@ class BuscarV2Controller extends Controller
 
 
         $data = CatalogoServicio::query()
-        
+
         ->when($request->IdPuntoCarga=='-2', function($query) {
             $query->whereHas('puntos', function($query) {
                 return $query->where('idPuntoCarga', '<>', PuntoCarga::FARMACIA);

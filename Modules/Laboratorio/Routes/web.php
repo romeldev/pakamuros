@@ -62,6 +62,10 @@ Route::group(['prefix' => 'laboratorio', 'middleware' => 'auth'], function () {
         Route::get('interfaz/fecth_resultados/{examen}', "InterfazadoController@fecth_resultados");
 
     });
+
+    Route::apiResource('cargafuas','CargaFuaController');
+    Route::get('carga-fuas',"CargaFuaController@index");
+    Route::get('listar-examenes-plantillas',"CargaFuaController@getExamenesPlantillas");
 });
 
 

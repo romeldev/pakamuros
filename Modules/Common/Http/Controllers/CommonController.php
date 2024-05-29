@@ -104,6 +104,7 @@ use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
+use Modules\Common\Models\Empleado;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
@@ -381,7 +382,7 @@ class CommonController extends Controller
     {
         $insumos = FactCatalogoBienesInsumos::query();
         if ($request->nombre) {
-            $insumos->where('Nombre', 'like', $request->nombre);
+            $insumos->where('Nombre', 'like',"$request->nombre%");
         }
         if ($request->codigo) {
             $insumos->where('Codigo', '=', "$request->codigo");
@@ -873,6 +874,16 @@ class CommonController extends Controller
         $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
+    public function getMetaSelectFormDepartamentos($request)
+    {
+        // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
+        $data['nombreHospital'] = DepartamentoHospital::displaySelect();
+        // $data['distritos'] = Distritos::displaySelect();
+        // $data['provincias'] = Provincias::displaySelect();
+        // $data['departamentos'] = Departamentos::displaySelect();
+        return response()->json($data);
+    }
+
 
 
     public function getIdProvincia(Request $request)
@@ -911,11 +922,11 @@ class CommonController extends Controller
             $inventario->FechaCierre = $fecha_cierre;
             $inventario->FechaModificacion = $fecha_modificacion;
             $inventario->save();
-            
+
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Inventario Cerrado',       
+                'message'=>'Inventario Cerrado',
             ],
             200);
         } catch (\Exception $e) {
@@ -937,11 +948,11 @@ class CommonController extends Controller
             $inventario->idEstadoInventario = $estado;
          //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
-            
+
             return response()->json([
                 'success' => true,
                 'status'  => 200,
-                'message'=>'Inventario Cerrado',       
+                'message'=>'Inventario Cerrado',
             ],
             200);
         } catch (\Exception $e) {
@@ -951,6 +962,14 @@ class CommonController extends Controller
                 'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
             ], 500);
         }
+    }
+
+
+    public function getMetaAuditoriaList($request)
+    {
+        $data['empleados'] = Empleado::displaySelect();
+
+        return response()->json(['data' => $data]);
     }
 
 }
