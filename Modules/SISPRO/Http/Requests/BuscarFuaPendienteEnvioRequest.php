@@ -23,7 +23,7 @@ class BuscarFuaPendienteEnvioRequest extends FormRequest
     {
         $rules = [
             'FechaInicio' => 'required|date',
-            'FechaFin' => 'required|date',
+            'FechaFin' => 'required|date|after_or_equal:FechaInicio',
         ];
         return $rules;
     }

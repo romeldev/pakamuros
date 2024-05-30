@@ -20,26 +20,14 @@
                         <v-row class="pt-3">
                             <v-col cols="12">
                                 <v-row>
-                                    <!-- Codigo -->
-                                    <v-col cols="12" sm="5">
+                                    <v-col cols="12" sm="10">
                                         <v-text-field dense outlined
                                             type="search"
-                                            label="Codigo"
-                                            v-model="form.Codigo"
+                                            label="CODIGO | DESCRIPCIÓN"
+                                            v-model="form.Parametro"
                                             hide-details="auto"
-                                            :error="form.errors.has('Codigo')"
-                                            :error-messages="form.errors.get('Codigo')"
-                                            @search="onSearch()"
-                                        ></v-text-field>
-                                    </v-col>
-                                    <v-col cols="12" sm="5">
-                                        <v-text-field dense outlined
-                                            type="search"
-                                            label="Descripcion"
-                                            v-model="form.Descripcion"
-                                            hide-details="auto"
-                                            :error="form.errors.has('Descripcion')"
-                                            :error-messages="form.errors.get('Descripcion')"
+                                            :error="form.errors.has('Parametro')"
+                                            :error-messages="form.errors.get('Parametro')"
                                             @search="onSearch()"
                                             ref="descripcion"
                                         ></v-text-field>
@@ -99,12 +87,12 @@ export default {
     data() {
         return {
             icon: 'mdi-cube',
-            title: 'Buscar Dianostico',
+            title: 'Buscar Diagnostico',
             loading: false,
             dialog: false,
             form: new Form({
+                Parametro: null,
                 Codigo: null,
-                Descripcion: null,
             }),
 
             headers: [
@@ -179,15 +167,19 @@ export default {
                     service: 'searchDiagnosticos'
                 }
                 const {data} = await this.form.get('/farmacia/common', {params})
-                console.log(data)
                 this.items = data.data
                 this.totalItems = data.total
+                if (this.items.length == 1) {
+                    this.selectItem(this.items[0])
+                    this.closeForm()
+                }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }
-        }
+        },
+
     }
 }
 </script>

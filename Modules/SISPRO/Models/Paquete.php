@@ -26,6 +26,8 @@ class Paquete extends ModelSISPRO {
     const ESTADO_FINALIZADO = 3;
     const ESTADO_ERROR = 4;
 
+    const FOLDER_PAQUETES = 'paquetes_generados';
+
     protected $fillable = [
         'Anio',
         'Mes',
@@ -56,6 +58,7 @@ class Paquete extends ModelSISPRO {
 
         'RespuestaEnvio',
         'RespuestaConsulta',
+        'Nota',
     ];
 
     protected $casts = [
@@ -71,6 +74,14 @@ class Paquete extends ModelSISPRO {
         'RespuestaEnvio' => 'array',
         'RespuestaConsulta' => 'array',
     ];
+
+    public function getPathAttribute()
+    {
+        $folder = storage_path('app/'.self::FOLDER_PAQUETES);
+        if(!file_exists($folder)) mkdir($folder, 0777, true);
+        // return $folder.'/example.zip';
+        return $folder.'/'.$this->Nombre;
+    }
 
     public function sisTrama()
     {
@@ -128,7 +139,6 @@ class Paquete extends ModelSISPRO {
     public static function generaNombre($anio, $mes, $correlativo=null)
     {
         if($correlativo==null){
-
             $paquete = Periodo::query()
             ->where('Anio', $anio)
             ->where('Mes', $mes)
@@ -160,23 +170,44 @@ class Paquete extends ModelSISPRO {
         // $this->IdEstadoEnvio = EstadoEnvio::PENDIENTE;
         $this->FechaRegistro = now();
         $this->IdDigitador = auth()->id();
+        $this->Nota = $request->Nota;
         $this->save();
-        // dd('Paquete', $this->toArray());
 
-        $this->savePaqueteFuas($request->Fuas);
+        if($request->PaqueteAuto){
+            $IdsFuas = collect($request->Fuas)->pluck('IdFua')->toArray();
+            $this->savePaqueteFuas($IdsFuas);
+        }else {
+            $IdsFuas = $this->generaArrayFuas($request->FuasManuales);
+            // dd($IdsFuas);
+            $this->savePaqueteFuas($IdsFuas);
+        }
 
         $this->saveResumen();
-
+        // $this->buildZip();
         $this->generaZip();
 
         return $this;
     }
 
-    public function savePaqueteFuas($data)
+    public function generaArrayFuas($text)
+    {
+        $lines = collect(explode("\n", $text))->filter(function($line) {
+            $value = trim($line);
+            return $value !== '' && ctype_digit($value);
+        })->unique()->toArray();
+
+        $fuas = Fua::whereIn('IdFua', $lines)->get();
+
+        $IdFuas = $fuas->pluck('IdFua')->toArray();
+
+        return $IdFuas;
+    }
+
+    public function savePaqueteFuas($IdsFuas)
     {
         // Asociar fuas al paquete y cambiar estado de fua a empaquetado
-        $IdsFuas = collect($data)->pluck('IdFua')->toArray();
         $this->fuas()->sync($IdsFuas);
+
         Fua::whereIn('IdFua', $IdsFuas)->update([
             'IdEstado' => EstadoFua::EMPAQUETADO
         ]);
@@ -214,8 +245,8 @@ class Paquete extends ModelSISPRO {
         $this->Resumen->NombrePaquete = $this->Nombre;
         $this->Resumen->VersionTrama = '0230'; // Version 2.3
         $this->Resumen->CantATE = $fuas->count();
-        // $this->Resumen->CantSMI = $fuaes->pluck('FuaSmis')->flatten()->count();
-        $this->Resumen->CantSMI = 0;
+        // $this->Resumen->CantSMI = 0;
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
         $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
         $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
@@ -232,6 +263,82 @@ class Paquete extends ModelSISPRO {
         return $this->Resumen;
     }
 
+    public function buildZip()
+    {
+        $fuas = $this->Fuas->load([
+            'FuaDiagnosticos',
+            'FuaProcedimientos',
+            'FuaMedicamentos',
+            'FuaInsumos',
+            'FuaSmis',
+        ]);
+
+        // Actualiza el resumen
+        $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
+        $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
+        $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();
+        $this->Resumen->CantINS = $fuas->pluck('FuaInsumos')->flatten()->count();
+        $this->Resumen->CantPRO = $fuas->pluck('FuaProcedimientos')->flatten()->count();
+        $this->Resumen->CantSER = 0;
+        $this->Resumen->CantNRN = 0;
+        $this->Resumen->save();
+
+        $tramas = [
+            'Atenciones' => [],
+            'Diagnosticos' => [],
+            'Insumos' => [],
+            'Medicamentos' => [],
+            'Procedimientos' => [],
+            'Smis' => [],
+            'Rns' => [],
+            'Servicios' => [],
+            'Resumen' => [],
+        ];
+
+        foreach($fuas as $fua){
+            $tramas['Atenciones'][] = $fua->getTrama($this->Periodo->Anio, $this->Periodo->Mes);
+            foreach($fua->FuaDiagnosticos as $fuaDiagnostico) $tramas['Diagnosticos'][] = $fuaDiagnostico->getTrama();
+            foreach($fua->FuaMedicamentos as $fuaMedicamento) $tramas['Medicamentos'][] = $fuaMedicamento->getTrama();
+            foreach($fua->FuaInsumos as $fuaInsumo) $tramas['Insumos'][] = $fuaInsumo->getTrama();
+            foreach($fua->FuaProcedimientos as $fuaProcedimiento) $tramas['Procedimientos'][] = $fuaProcedimiento->getTrama();
+            foreach($fua->FuaSmis as $fuaSmi) $tramas['Smis'][] = $fuaSmi->getTrama();
+        }
+
+        $tramas['Resumen'][] = $this->Resumen->getTrama();
+
+        $password = param('SOASIS.PASSWORD_ZIP', 'PilotoFUAE123');
+
+        $path = $this->path;
+
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
+            $zip->setPassword($password);
+
+            $files = [
+                'ATENCION.TXT' => implode("\n", $tramas['Atenciones']),
+                'ATENCIONDIA.TXT' => implode("\n", $tramas['Diagnosticos']),
+                'ATENCIONINS.TXT' => implode("\n", $tramas['Insumos']),
+                'ATENCIONMED.TXT' => implode("\n", $tramas['Medicamentos']),
+                'ATENCIONPRO.TXT' => implode("\n", $tramas['Procedimientos']),
+                'ATENCIONSMI.TXT' => implode("\n", $tramas['Smis']),
+                'ATENCIONRN.TXT' => implode("\n", $tramas['Rns']),
+                'ATENCIONSER.TXT' => implode("\n", $tramas['Servicios']),
+                'RESUMEN.TXT' => implode("\n", $tramas['Resumen'])
+            ];
+
+            foreach ($files as $filename => $content) {
+                $zip->addFromString($filename, $content);
+                $zip->setEncryptionName($filename, \ZipArchive::EM_AES_256, $password);
+            }
+
+            $zip->close();
+        }else {
+            dd('Error al crear zip');
+        }
+
+        return $this->path;
+    }
+
     public function generaZip()
     {
         $fuas = $this->Fuas->load([
@@ -241,6 +348,7 @@ class Paquete extends ModelSISPRO {
             'FuaInsumos',
             'FuaSmis',
         ]);
+
 
         $tramas = [
             'Atenciones' => [],
@@ -255,6 +363,7 @@ class Paquete extends ModelSISPRO {
         ];
 
         foreach($fuas as $fua){
+
             $tramas['Atenciones'][] = $fua->getTrama($this->Periodo->Anio, $this->Periodo->Mes);
 
             foreach($fua->FuaDiagnosticos as $fuaDiagnostico){
@@ -273,10 +382,12 @@ class Paquete extends ModelSISPRO {
                 $tramas['Procedimientos'][] = $fuaProcedimiento->trama;
             }
 
-            // foreach($fua->FuaSmis as $fuaSmi){
-            //     $tramas['Smis'][] = $fuaSmi->trama;
-            // }
+            foreach($fua->FuaSmis as $fuaSmi){
+                $tramas['Smis'][] = $fuaSmi->trama;
+            }
         }
+
+
         $tramas['Resumen'][] = $this->Resumen->Trama;
 
         $textAtenciones = implode("\n", $tramas['Atenciones']);
@@ -288,6 +399,7 @@ class Paquete extends ModelSISPRO {
         $textRns = implode("\n", $tramas['Rns']);
         $textServicios = implode("\n", $tramas['Servicios']);
         $textResumen = implode("\n", $tramas['Resumen']);
+
 
         // dd([
         //     $textAtenciones,
@@ -399,6 +511,10 @@ class Paquete extends ModelSISPRO {
         if(file_exists($this->filepathGenerados)){
             unlink($this->filepathGenerados);
         }
+
+        // if(file_exists($this->path)){
+        //     unlink($this->path);
+        // }
 
         return true;
     }

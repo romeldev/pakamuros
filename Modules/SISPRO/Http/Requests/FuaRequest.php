@@ -5,6 +5,7 @@ namespace Modules\SISPRO\Http\Requests;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\SISPRO\Models\Maestra\OrigenPersonal;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Rules\UnicoCodigoDetalleFua;
 
 class FuaRequest extends FormRequest
 {
@@ -121,7 +122,7 @@ class FuaRequest extends FormRequest
             $rules['Responsable.EsEgresado'] = 'required';
 
             if(!$this->Manual){
-                $rules['Diagnosticos'] = 'required|array|min:1';
+                $rules['Diagnosticos'] = ['required', 'array', 'min:1',  new UnicoCodigoDetalleFua('CodigoDx')];
                 $rules['Diagnosticos.*.CodigoDx'] = 'required|exists:sispro.m_diagnosticos,Codigo';
                 $rules['Diagnosticos.*.TipoDPR'] = 'required';
                 $rules['Diagnosticos.*.TipoIE'] = 'required';
@@ -165,7 +166,7 @@ class FuaRequest extends FormRequest
     
             // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
             if(isset($this->Medicamentos[0])){
-                $rules['Medicamentos'] = 'required|array|min:1';
+                $rules['Medicamentos'] = ['required', 'array', 'min:1',  new UnicoCodigoDetalleFua()];
                 $rules['Medicamentos.*.Codigo'] = 'required|exists:sispro.m_medicamentos,Codigo';
                 $rules['Medicamentos.*.CodigoDx'] = "required|in:{$codigosDx}";
                 $rules['Medicamentos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
@@ -174,8 +175,8 @@ class FuaRequest extends FormRequest
     
             // Los insumos son opcionales
             if(isset($this->Insumos[0])){
-                $rules['Insumos'] = 'required|array|min:1';
-                $rules['Insumos.*.Codigo'] = 'required|exists:sispro.m_insumos,Codigo';
+                $rules['Insumos'] = ['required', 'array', 'min:1',  new UnicoCodigoDetalleFua()];
+                $rules['Insumos.*.Codigo'] = "required|exists:sispro.m_insumos,Codigo";
                 $rules['Insumos.*.CodigoDx'] = "required|in:{$codigosDx}";
                 $rules['Insumos.*.CantidadPrescrita'] = 'required|numeric|gt:0';
                 $rules['Insumos.*.CantidadEntregada'] = 'required|numeric|gte:0|lte:Insumos.*.CantidadPrescrita';
@@ -183,8 +184,8 @@ class FuaRequest extends FormRequest
     
             // TODO: validar que la atencion tenga medicamentos o  procedimientos o ambos
             if(isset($this->Procedimientos[0])){
-                $rules['Procedimientos'] = 'required|array|min:1';
-                $rules['Procedimientos.*.Codigo'] = 'required|exists:sispro.m_cpts,Codigo';
+                $rules['Procedimientos'] = ['required', 'array', 'min:1',  new UnicoCodigoDetalleFua()];
+                $rules['Procedimientos.*.Codigo'] = "required|exists:sispro.m_cpts,Codigo";
                 $rules['Procedimientos.*.CodigoCPMS'] = 'required|exists:sispro.m_cpms,Codigo';
                 $rules['Procedimientos.*.CodigoDx'] = "required|in:{$codigosDx}";
                 $rules['Procedimientos.*.CantidadPrescrita'] = 'required|numeric|gt:0';

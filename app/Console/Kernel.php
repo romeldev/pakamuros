@@ -14,6 +14,8 @@ class Kernel extends ConsoleKernel
      */
     protected $commands = [
         \Modules\SISPRO\Console\ConsultarPaquetes::class,
+        \Modules\SISPRO\Console\UpdateMedicamentos::class,
+        \Modules\SISPRO\Console\UpdateInsumos::class,
         \Modules\SISPRO\Console\TCPServer::class,
     ];
 

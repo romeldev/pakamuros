@@ -20,6 +20,7 @@ DB::listen(function($e){
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
 
 Route::get('/test', 'TestController@index');
+Route::get('/dev', 'TestController@index');
 
 Route::view('fua', 'consultaexterna::fua');
 
@@ -144,6 +145,7 @@ Route::group(['prefix' => 'buscar'], function () {
 
 
     Route::get('dx', 'BuscarController@buscarDx');
+    Route::get('empleado', 'BuscarController@buscarEmpleado');
 });
 
 Route::group(['prefix' => 'buscarV2'], function () {
@@ -169,9 +171,9 @@ Route::group(['prefix' => 'api/sis', 'namespace' => 'SSis'], function () {
 
 // Route::get('common','CommonController@index'); // se movio al modulo Common
 
-Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
-Route::get('interconsultas/{interconsulta}/info', '\Modules\Emergencia\Http\Controllers\InterconsultaController@info');
-Route::put('interconsultas/{interconsulta}/respuesta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@updateRespuesta');
+// Route::get('solicitudes-interconsulta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@solicitudes');
+// Route::get('interconsultas/{interconsulta}/info', '\Modules\Emergencia\Http\Controllers\InterconsultaController@info');
+// Route::put('interconsultas/{interconsulta}/respuesta', '\Modules\Emergencia\Http\Controllers\InterconsultaController@updateRespuesta');
 
 Route::group(['prefix' => 'supervisor'], function () {
     Route::get('tokens', 'Auth\TokenController@tokens');

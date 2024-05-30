@@ -80,4 +80,20 @@ class FuaDiagnostico extends ModelSISPRO {
 
         return implode('|', $parts);
     }
+
+    public function getTrama()
+    {
+        // 1. Id de la atención a la que pertenece
+        $parts[] =$this->IdFua;
+        // 2. Código del diagnóstico
+        $parts[] = $this->CodigoDx;
+        // 3. Número correlativo del diagnóstico
+        $parts[] = $this->NumeroDx;
+        // 4. Tipo según el movimiento
+        $parts[] = $this->TipoIE;
+        // 5. Tipo de diagnóstico
+        $parts[] = $this->CodigoDPR;
+
+        return implode('|', $parts);
+    }
 }

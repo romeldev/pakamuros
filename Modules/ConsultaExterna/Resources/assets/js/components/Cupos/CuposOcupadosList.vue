@@ -40,7 +40,7 @@
                 <v-col cols="12" sm="3">
                     <v-autocomplete outlined dense 
                         :items="meta.especialidades" 
-                        label="Servicio" 
+                        label="Especialidad" 
                         v-model="form.EspecialidadId"
                         @change="getData()"
                         hide-details="auto" clearable ></v-autocomplete>
@@ -120,10 +120,12 @@ export default {
 
             headers: [
                 { text: "Fecha", value: "Fecha" },
-                { text: "Médico", value: "medico" },
+                { text: "Médico", value: "Medico" },
+                { text: "Servicio", value: "Especialidad" },
+                { text: "Consultorio", value: "Servicio" },
                 { text: "Hora Inicio", value: "HoraInicio" },
                 { text: "Hora Fin", value: "HoraFin" },
-                { text: "Ocupado Por", value: "empleado" },
+                { text: "Ocupado Por", value: "Empleado" },
                 { text: "Fecha Registro", value: "FechaRegistro" },
                 { text: "Operación", value: "action", width: 100, align: "center" },
             ],
@@ -160,7 +162,7 @@ export default {
             try {
                 const data= await this.form.get("/externa/cupo-ocupado-delete?id="+id);
                 if (data) {
-                    const index = this.items.findIndex(e => e.Id = id);
+                    const index = this.items.findIndex(e => e.Id == id);
                     if (index>=0) this.items.splice(index,1);
                 }
                 this.$toast("success", 'Registro eliminado!!');

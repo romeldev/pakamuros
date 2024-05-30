@@ -1,20 +1,158 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
+use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
+use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
 
+        dd('test...');
+        $paquete = Paquete::find(403);
+
+
+        dd($paquete->toArray());
+    }
+
+    public function testPdfWriteText()
+    {
+        $x = JPKTool::exec('pdf:write-text', [
+            'input' => base_path("example\\FIRMA_GRC_SERVICIO.pdf"),
+            'text' => 'Este documento esta firmado digitalmente, para verficiar su autenticidad ingrese a la siguiente direccion: https://www.gob.pe/autoridad-nacional-de-certificacion-digital',
+            'fontSize' => '6',
+            'posY' => '-10',
+        ]);
+        dd($x);
+    }
+
+    public function generaZip($path, $password)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
+            $zip->setPassword($password);
+
+            $files = [
+                'ATENCION.TXT' => 'atencion...',
+                'ATENCIONDIA.TXT' => 'diagnostico...',
+                'ATENCIONINS.TXT' => 'insumos...',
+                'ATENCIONMED.TXT' => 'medicamentos...',
+                'ATENCIONPRO.TXT' => 'procedimientos...',
+                'ATENCIONRN.TXT' => 'recien nacido...',
+                'ATENCIONSER.TXT' => 'servicios...',
+                'ATENCIONSMI.TXT' => 'materno infantil...',
+                'RESUMEN.TXT' => 'resumen...'
+            ];
+
+            foreach ($files as $filename => $content) {
+                $zip->addFromString($filename, $content);
+                // Cifrar el archivo con la contraseña
+                $zip->setEncryptionName($filename, \ZipArchive::EM_AES_256, $password);
+            }
+
+            $zip->close();
+        }
+
+        dd('ok');
+    }
+
+    function readZip($path, $password)
+    {
+        $files = [];
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::RDONLY) === TRUE) {
+            $zip->setPassword($password);
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                if($zip->getFromIndex($i)===false) {
+                    throw new \Exception('Error al abrir el archivo. Verifique la contraseña');
+                }
+
+                $filename = $zip->getNameIndex($i);
+                if (strtoupper(pathinfo($filename, PATHINFO_EXTENSION)) == 'TXT') {
+                    $files[$filename] = $zip->getFromIndex($i);
+                }
+            }
+            $zip->close();
+        }
+
+        return $files;
+    }
+
+    function createPaquete()
+    {
+        $fuas = DB::connection('sispro')->table('vw_fuas_observados_solo_refingreso')->get();
+
+        // agrugar cada 400 fuas
+        $grupos = $fuas->chunk(400);
+
+        foreach($grupos as $grupo)
+        {
+            $fuas = $grupo->map(function($item){
+                return [
+                    'IdFua' => $item->IdFua,
+                ];
+            })->toArray();
+
+
+            $data = (object)[
+                'IdPeriodo' => 5,
+                'Anio' => "2024",
+                'Mes' => "03",
+                'Correlativo' => null,
+                'Fuas' => $fuas,
+            ];
+
+            $this->storePaquete($data);
+        }
+
+        dd('paquetes generados');
+    }
+
+
+    function storePaquete($request)
+    {
+        DB::connection('sispro')->beginTransaction();
+        try {
+            $paquete = (new Paquete())->saveData($request);
+            // $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $paquete->IdPaquete, $paquete->getTable(), deviceName(), '' );
+            // dd('generado!');
+            DB::connection('sispro')->commit();
+            // dd('generado!');
+            return true;
+        } catch (\Exception $e) {
+            DB::connection('sispro')->rollBack();
+            dd('exeption', $e->getMessage());
+        }
+    }
+
+
+    function findThirdOccurrence($text, $character) {
+        $count = 0;
+        $position = -1;
         
+        // Iterar sobre el texto
+        for ($i = 0; $i < strlen($text); $i++) {
+            // Si encontramos el carácter
+            if ($text[$i] == $character) {
+                $count++; // Incrementamos el contador
+                // Si es la tercera aparición, almacenamos la posición y salimos del bucle
+                if ($count == 3) {
+                    $position = $i;
+                    break;
+                }
+            }
+        }
+        return $position;
     }
 
     public function seed()
