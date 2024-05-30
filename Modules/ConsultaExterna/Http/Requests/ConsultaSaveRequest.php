@@ -17,7 +17,7 @@ class ConsultaSaveRequest extends FormRequest
         //get params FROM URL
         $atencion = $this->route('atencion');
         $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
-        $EsGestante = $this->Gestante->IdCondicionMaterna == 1;
+        $EsGestante = $this->input('Gestante.IdCondicionMaterna') == 1;
         $rule = ($RegistraCondMat || $EsGestante) ? 'required' : 'nullable';
         $rule_altura = $RegistraCondMat ? 'required' : 'nullable';
         return [
@@ -27,7 +27,7 @@ class ConsultaSaveRequest extends FormRequest
             'Gestante.FechaProbableParto' => $rule . '|date:Y-m-d',
             'Gestante.FechaParto' => 'nullable|date:Y-m-d',
             'Gestante.EdadGestacionalSemanas' => $rule . '|integer|gte:0',
-            'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0|lte:6',
+            'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0',
         ];
     }
 
