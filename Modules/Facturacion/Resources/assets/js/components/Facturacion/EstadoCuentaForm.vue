@@ -318,25 +318,25 @@ export default {
 
       loadingMeta: false,
       loadedMeta: false,
-      action: null,
+
     };
   },
   computed: {
   },
 
   methods: {
-    async open({ action = "new", item = null}) {
-      this.form.clear();
-      this.form.reset();
-      this.getMeta();
+    async open({cuenta}) {
+      this.form.clear()
+      this.form.reset()
+      this.getMeta()
       
-      if (action == 'view') {
-        this.formFiltro.Cuenta = item.IdCuentaAtencion
+      if (cuenta) {
+        this.formFiltro.Cuenta = cuenta
         this.getData()
       }
       
-      this.dialog = true;
-      this.action = action;
+      this.dialog = true
+
     },
 
     limpiarData(){
@@ -371,11 +371,13 @@ export default {
     },
 
     async getData() {
+
      try {
         this.loading = true
         this.limpiarData()
         const { data } = await this.form.get(`/facturacion/estado-cuenta/cuenta?cuenta=${this.formFiltro.Cuenta}`)
         if(data.cabecera){
+          
           this.cabecera = data.cabecera[0]
           this.form.fill(this.cabecera)
           this.cuentaAtencion = this.cabecera.Cuenta
@@ -392,12 +394,15 @@ export default {
       } finally {
         this.loading = false
       }
+
     },
 
     async selectAtencion(){
+
       this.limpiarData()
       this.formFiltro.Cuenta = this.cuentaAtencion
       await this.getData()
+
     }
 
   },

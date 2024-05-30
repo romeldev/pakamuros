@@ -58,7 +58,7 @@ class DatosFarmaciaResource extends JsonResource
 
         $cantidadDevolver   = $this->devoluciones[0]->CantidadAdevolver ?? 0;
         $cantidad           = $this->cantidad - $cantidadDevolver;
-        $precio             = $catalagoParticular->PrecioUnitario ?? $this->precio;
+        $precio             = $generaPago == 1 ?  $this->precio : $catalagoParticular->PrecioUnitario ?? $this->precio;
         $total              =  number_format($cantidad * $precio/*$this->precio*/ ,2,'.','');
 
         return [

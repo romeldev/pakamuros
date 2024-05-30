@@ -11,7 +11,7 @@
                             mdi-magnify
                         </v-icon>
                     </v-btn>
-                    <v-btn color="primary" small rounded @click="clickCrud()">
+                    <v-btn color="primary" small rounded @click="clickView()">
                         <!--v-icon left>mdi-plus</v-icon-->
                         Por Paciente
                     </v-btn>
@@ -71,7 +71,7 @@
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
                 <template v-slot:[`item.actions`]="{ item }">
                     <template>
-                            <v-btn icon small @click="clickCrud('view', item)">
+                            <v-btn icon small @click="clickView(item.IdCuentaAtencion)">
                                 <!--v-icon small>mdi-cog</v-icon-->
                                 <v-icon small>mdi-file-table-box</v-icon>
                             </v-btn>
@@ -149,66 +149,40 @@ export default {
         };
     },
     mounted() {
-    this.getData();
-    //this.getMeta();
-  },
+        this.getData()
+    },
   methods: {
     selected(pacienteId){
         this.form.pacienteId = pacienteId
     },
-    clickCrud(action='create', item=null, meta=this.meta) {
-        this.$emit('click:crud', {action, item, meta})
+    clickView(cuenta=null) {
+        this.$emit('click:view', {cuenta})
     },
 
     async getData(resetPage=true) {
         if(resetPage) this.page = 1
-     try {
-        this.loading = true;
-        const params = {
-          ...this.form.data(),
-          page: this.page,
-          itemsPerPage: this.itemsPerPage,
-        };
-        const { data } = await this.form.get("/facturacion/estado-cuenta", {
-          params,
-        });
-        this.items = data.data;
-        this.totalItems = data.meta.total;        
-        this.pageCount = data.meta.last_page;
-        
-      } catch (error) {
-        this.$toast("error", error.message);
-      } finally {
-        this.loading = false;
-      }
-    },
-    /*
-    updateItem({action, item}){
-        if(action=='edit'){
-            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
-            this.items.splice(index, 1, item)                                
-        } else if(action=='delete'){
-            const index = this.items.findIndex(x => x.IdFuenteFinanciamiento==item.IdFuenteFinanciamiento)
-            this.items.splice(index, 1)
-        }else{
-            this.getData()
-        }
-    },*/
-    /*
-    async getMeta() {
         try {
-            this.loadingMeta = true;
-            const params = {service: "getMetaFuenteFinanciamientoList"};
-            const { data } = await this.form.get("/common", { params });
-            this.meta = data;
-            this.loadedMeta = true;
+
+            this.loading = true;
+            const params = {
+            ...this.form.data(),
+            page: this.page,
+            itemsPerPage: this.itemsPerPage,
+            };
+            const { data } = await this.form.get("/facturacion/estado-cuenta", {
+            params,
+            });
+            this.items = data.data;
+            this.totalItems = data.meta.total;        
+            this.pageCount = data.meta.last_page;
+        
         } catch (error) {
             this.$toast("error", error.message);
         } finally {
-            this.loadingMeta = false;
+            this.loading = false;
         }
-    },*/
-   
+    },
+
   },
 }
 

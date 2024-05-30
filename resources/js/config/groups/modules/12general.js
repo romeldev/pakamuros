@@ -123,11 +123,5 @@ export default {
             to: { name: "externa.cupos.ocupados" },
             clave: "Especialidades",
         },
-        {
-            icon: "mdi-clipboard-account",
-            title: "Estado Cuenta",
-            to: { name: "general.estado.cuenta" },
-            clave:"Sistema",
-        },
     ],
 };

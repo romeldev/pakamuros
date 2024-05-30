@@ -1,13 +1,12 @@
 <template>
     <div class="pa-3">
-      <ResourceForm
+        <ResourceForm
               ref="ResourceForm"
-              @submited="$refs.ResourceList.updateItem($event)"
-          />
+        />
   
       <ResourceList
               ref="ResourceList"
-              @click:crud="$refs.ResourceForm.open($event)"         
+              @click:view="$refs.ResourceForm.open($event)"         
           />
     </div>
   </template>

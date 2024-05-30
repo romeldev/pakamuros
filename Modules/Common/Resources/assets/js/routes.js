@@ -58,9 +58,4 @@ export default [
         component: require('./views/departamentos.vue').default,
         props: { clave: "Departamentos" },
     },
-    {
-        path: "/spa/common/estado-cuenta",
-        name: "general.estado.cuenta",
-        component: require('./views/EstadoCuenta.vue').default,
-    },
 ];

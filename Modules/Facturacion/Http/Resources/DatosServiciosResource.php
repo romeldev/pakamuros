@@ -63,8 +63,9 @@ class DatosServiciosResource extends JsonResource
 
         $cantidadDevolver   = $this->servicioDevoluciones->CantidadAdevolver ?? 0;
         $cantidad           = $this->Cantidad -$cantidadDevolver;
-        $precio             = $catalagoParticular->PrecioUnitario ?? $this->Precio;
-        if ($this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
+        $precio             = $generaPago == 1 ? $this->Precio : $catalagoParticular->PrecioUnitario ?? $this->Precio;
+        
+        if ($generaPago != 1 && $this->ordenServicio->puntoCarga->IdPuntoCarga == PuntoCarga::ADMISION_HOSP) {
             $precio = $precio / 24;
         }
         $total              = number_format($cantidad * $precio/*$this->Precio*/ ,2,'.','');

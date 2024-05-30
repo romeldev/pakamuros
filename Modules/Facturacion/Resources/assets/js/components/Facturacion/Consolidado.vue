@@ -59,20 +59,44 @@ export default {
     computed:{
         consolidado(){
             let items = []
+            let itemsMap = {};
             this.servicio.forEach(s => {
+
+                let nroDocumento = s.NroComprobante;
+                if (itemsMap[nroDocumento]) {
+                    itemsMap[nroDocumento].Importe += this.devolverImporte(s);
+                } else {
+                    itemsMap[nroDocumento] = {
+                        'Tipo': 'S',
+                        'IdOrden': s.IdOrden,
+                        'PuntoCarga': s.PuntoCarga.Descripcion,
+                        'Fecha': s.FechaCreacion,
+                        'NroDocumento': nroDocumento,
+                        'NombreServicio': s.Servicio.Nombre,
+                        'Importe': this.devolverImporte(s),
+                        'Receta': ''
+                    };
+                }
+
+            });
+            const servicio = Object.values(itemsMap);
+
+            servicio.forEach(s => {
                 items.push({
                     'Tipo'          : 'S',
                     'IdOrden'       : s.IdOrden,
-                    //'IdPuntoCarga'  : s.PuntoCarga.IdPuntoCarga,
-                    'PuntoCarga'    : s.PuntoCarga.Descripcion,
-                    'Fecha'         : s.FechaCreacion,
-                    'NroDocumento'  : s.NroComprobante,
-                    'NombreServicio': s.Servicio.Nombre,
-                    'Importe'       : this.devolverImporte(s),//this.cabecera.IdTipoFinanciamiento == 2 ? s.Total : s.TotalPag,
+                    'PuntoCarga'    : s.PuntoCarga,
+                    'Fecha'         : s.Fecha,
+                    'NroDocumento'  : s.NroDocumento,
+                    'NombreServicio': s.NombreServicio,
+                    'Importe'       : s.Importe,
                     'Receta'        : '',
 
                 });
             });
+
+
+            // farmacia
 
             const venta = this.farmacia.reduce((result , current)=>{
                 const key = current.MovNumero + '-' + current.MovTipo;
