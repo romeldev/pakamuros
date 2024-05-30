@@ -45,20 +45,47 @@
                   
                         <br>
                  
-                                <label class="grey--text">¿Es gestante?</label>
-                                <v-radio-group  v-model="form.CondicionMaterna" row>
+                                <!-- <label class="grey--text">¿Es gestante?</label>
+                                <v-radio-group  v-model="form.CondicionMaterna" row @change="handleChange">
                                     <v-radio
                                         label="Sí"
                                         :value="1"
-                                        :checked="form.CondicionMaterna === 1"
+                                  :checked="form.CondicionMaterna === 1"
                                     ></v-radio>
                                     <v-radio
                                         label="No"
                                         :value="0"
                                         :checked="form.CondicionMaterna !== 1"
                                     ></v-radio>
-                                </v-radio-group>
-                           
+                                </v-radio-group> -->
+                                <label class="grey--text">¿Es gestante? </label>
+                                <!-- <v-radio-group v-model="form.CondicionMaterna" row>
+                                  <v-radio
+                                    label="Si"
+                                    :value="1"
+                                  ></v-radio>
+
+                                  <v-radio
+                                    label="No"
+                                    :value="0"
+                                  ></v-radio>
+                                </v-radio-group> -->
+
+
+                                <div class="form-check">
+                                    <input class="form-check-input" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                      Si
+                                    </label>
+                                  </div>
+                                  <div class="form-check">
+                                    <input class="form-check-input" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                      No
+                                    </label>
+                                  </div>
+                                  
+
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -206,6 +233,9 @@ import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
 
+
+
+
 import { mapState } from 'vuex'
 
 export default {
@@ -235,7 +265,7 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                CondicionMaterna: null,
+                CondicionMaterna: 0,
 
                 Fecha: '01/05/2024',
             }),
@@ -258,6 +288,7 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
+           
 
             paciente: {},
             atencion: {},
@@ -332,6 +363,11 @@ export default {
                 && this.atencion?.CostoCeroCe===false
         }
     },
+    mounted() {
+    if (this.registro) {
+      this.cargarRegistro();
+    }
+  },
 
     methods: {
         clearForm() {
@@ -340,7 +376,9 @@ export default {
             this.paciente = {}
             this.atencion = {}
         },
-        
+        handleChange(value) {
+      console.log("Nuevo valor:", value);
+    },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -410,8 +448,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
-                    this.form.CondicionMaterna = item.Atencion.CondicionMaterna
-
+             
+             
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -419,8 +457,12 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
+                    this.form.CondicionMaterna = item.CondicionMaterna
+ 
+                 
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
+                  
                     this.paciente = item.Paciente
 
                     if(this.esAtencionSis){
@@ -428,7 +470,7 @@ export default {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
-
+        
                     console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
@@ -438,6 +480,13 @@ export default {
                 }
             }
         },
+        cargarRegistro() {
+      if (this.registro.CondicionMaterna !== undefined) {
+        this.form.CondicionMaterna = this.registro.CondicionMaterna;
+      }
+    },
+
+  
 
         closeForm(){
             if(this.esAtencionSis){
