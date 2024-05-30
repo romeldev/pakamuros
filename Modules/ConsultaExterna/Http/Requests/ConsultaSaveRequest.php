@@ -17,15 +17,17 @@ class ConsultaSaveRequest extends FormRequest
         //get params FROM URL
         $atencion = $this->route('atencion');
         $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
-        $rule = $RegistraCondMat ? 'required' : 'nullable';
+        $EsGestante = $this->Gestante->IdCondicionMaterna == 1;
+        $rule = ($RegistraCondMat || $EsGestante) ? 'required' : 'nullable';
+        $rule_altura = $RegistraCondMat ? 'required' : 'nullable';
         return [
-            'Gestante.AlturaUterina' => $rule.'|regex:/^\d+(\.\d{1,2})?$/',
-            'Gestante.IdCondicionMaterna' => $rule.'|integer',
-            'Gestante.FechaUltimaMenstruacion' => $rule.'|date:Y-m-d',
-            'Gestante.FechaProbableParto' => $rule.'|date:Y-m-d',
+            'Gestante.AlturaUterina' => $rule_altura . '|regex:/^\d+(\.\d{1,2})?$/',
+            'Gestante.IdCondicionMaterna' => $rule . '|integer',
+            'Gestante.FechaUltimaMenstruacion' => $rule . '|date:Y-m-d',
+            'Gestante.FechaProbableParto' => $rule . '|date:Y-m-d',
             'Gestante.FechaParto' => 'nullable|date:Y-m-d',
-            'Gestante.EdadGestacionalSemanas' => $rule.'|integer|gte:0',
-            'Gestante.EdadGestacionalDias' => $rule.'|integer|gte:0|lte:6',
+            'Gestante.EdadGestacionalSemanas' => $rule . '|integer|gte:0',
+            'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0|lte:6',
         ];
     }
 
