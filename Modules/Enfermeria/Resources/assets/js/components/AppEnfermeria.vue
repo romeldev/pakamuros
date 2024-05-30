@@ -13,21 +13,17 @@
                 <v-icon>mdi-apps</v-icon>
             </v-app-bar-nav-icon>
 
-            <v-toolbar-title>ENFERMERIA</v-toolbar-title>
+            <!-- <v-toolbar-title>ENFERMERIA</v-toolbar-title> -->
+
+            <v-chip small label color="#A37082" class="font-weight-bold">{{ atencion.IdCuenta }}</v-chip>
+
+            <span class="ml-3 font-weight-bold">{{ descripcionPaciente }}</span>
 
             <v-spacer></v-spacer>
 
             <!-- <v-btn icon>
                 <v-icon>mdi-magnify</v-icon>
-            </v-btn>
-
-            <v-btn icon>
-                <v-icon>mdi-filter</v-icon>
             </v-btn> -->
-
-            <v-btn icon>
-                <v-icon>mdi-dots-vertical</v-icon>
-            </v-btn>
         </v-app-bar>
 
         <v-navigation-drawer
@@ -60,35 +56,67 @@
         </v-navigation-drawer>
 
         <v-card-text class="pa-0">
-            <!-- The navigation drawer will appear from the bottom on smaller size screens. -->
             <router-view />
         </v-card-text>
     </v-card>
 </template>
 
 <script>
-    export default {
-        data: () => ({
-            drawer: false,
-            group: null,
+import { mapState, mapGetters } from 'vuex'
+export default {
+    data: () => ({
+        drawer: false,
+        group: null,
 
-            menus: [
-                { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
-                { text: 'EVOLUCION', path: 'enfermeria.atencion.evoluciones', icon: 'mdi-chart-line-variant' },
-                // { text: 'BALANCE HIDRICO', path: 'externa.atencion.solicitudes', icon: 'mdi-water' },
-                { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
-                { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },
-                // { text: 'OTROS1', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
-                // { text: 'OTROS2', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
-            ],
+        menus: [
+            { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
+            { text: 'NOTAS', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
+            // { text: 'BALANCE HIDRICO', path: 'externa.atencion.solicitudes', icon: 'mdi-water' },
+            // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
+            // { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },
+            // { text: 'OTROS1', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
+            // { text: 'OTROS2', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },
+        ],
+    }),
+
+    watch: {
+        group () {
+            this.drawer = false
+        },
+    },
+
+    computed: {
+        ...mapState({
+            atencion: (state) => state.enfermeria.atencion.atencion,
+            paciente: (state) => state.enfermeria.atencion.paciente,
         }),
 
-        watch: {
-            group () {
-                this.drawer = false
-            },
+        ...mapGetters({
+            estancia: 'enfermeria/atencion/GET_ESTANCIA_ACTUAL',
+        }),
+
+        descripcionPaciente() {
+            let descripcion = '';
+            if (this.paciente.ApellidosNombres) descripcion += this.paciente.ApellidosNombres;
+            if (this.paciente.FechaNacimiento) descripcion += ` (${this.edadEnAnios(this.paciente.FechaNacimiento)})`;
+
+            if(this.estancia.Secuencia>=0) descripcion += ` - ${this.estancia.Servicio}`
+
+            return descripcion
         },
-    }
+
+
+    },
+
+    methods: {
+        edadEnAnios(fecha) {
+            let nacimiento = this.$moment(fecha);
+            let hoy = this.$moment();
+            let edad = hoy.diff(nacimiento, 'years');
+            return edad + ' años';
+        }
+    },
+}
 </script>
 
 <style>

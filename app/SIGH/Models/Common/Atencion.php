@@ -627,7 +627,7 @@ class Atencion extends ModelSIGH
 
     public function estanciaActual()
     {
-        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia')->withDefault();
     }
 
     public function atencionMaterna()
