@@ -140,7 +140,7 @@ export default {
                             Otros: value.EF?.Otros || '',
                         },
                         Gestante: {
-                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna || null,
+                            IdCondicionMaterna: value.Gestante?.IdCondicionMaterna,
                             FechaUltimaMenstruacion: value.Gestante?.FechaUltimaMenstruacion || null,
                             FechaProbableParto: value.Gestante?.FechaProbableParto || null,
                             FechaParto: value.Gestante?.FechaParto || null,

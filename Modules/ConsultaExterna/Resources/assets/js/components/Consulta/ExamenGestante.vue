@@ -11,7 +11,7 @@
                     <v-row>
                         <v-col cols="12">
                             <v-autocomplete dense outlined label="Condición Materna" :items="meta.condicionMaterna"
-                                v-model="form.Gestante.IdCondicionMaterna" hide-details="auto"
+                                v-model="form.Gestante.IdCondicionMaterna" hide-details="auto" @change="onChangeCondicionMaterna"
                                 :error-messages="form.errors.get('Gestante.IdCondicionMaterna')" :readonly="readonly">
                             </v-autocomplete>
                         </v-col>
@@ -117,6 +117,16 @@ export default {
             this.form.Gestante.EdadGestacionalDias = values.edadGestacionalDias
             this.form.Gestante.FechaProbableParto = values.fechaProbableParto
             this.form.Gestante.FechaUltimaMenstruacion = values.fum
+        },
+        onChangeCondicionMaterna(){
+            if(this.form.Gestante.IdCondicionMaterna == 0){
+                this.form.Gestante.AlturaUterina = null
+                this.form.Gestante.FechaUltimaMenstruacion = null
+                this.form.Gestante.FechaProbableParto = null
+                this.form.Gestante.FechaParto = null
+                this.form.Gestante.EdadGestacionalSemanas = null
+                this.form.Gestante.EdadGestacionalDias = null
+            }
         }
     }
 }
