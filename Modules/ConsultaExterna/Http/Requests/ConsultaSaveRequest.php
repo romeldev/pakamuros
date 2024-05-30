@@ -14,14 +14,18 @@ class ConsultaSaveRequest extends FormRequest
      */
     public function rules()
     {
+        //get params FROM URL
+        $atencion = $this->route('atencion');
+        $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
+        $rule = $RegistraCondMat ? 'required' : 'nullable';
         return [
-            'Gestante.AlturaUterina' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
-            'Gestante.IdCondicionMaterna' => 'nullable|integer',
-            'Gestante.FechaUltimaMenstruacion' => 'nullable|date:Y-m-d',
-            'Gestante.FechaProbableParto' => 'nullable|date:Y-m-d',
-            'Gestante.FechaParto' => 'nullable|date:Y-m-d',
-            'Gestante.EdadGestacionalSemanas' => 'nullable|integer|gt:0',
-            'Gestante.EdadGestacionalDias' => 'nullable|integer|gt:0',
+            'Gestante.AlturaUterina' => $rule.'|regex:/^\d+(\.\d{1,2})?$/',
+            'Gestante.IdCondicionMaterna' => $rule.'|integer',
+            'Gestante.FechaUltimaMenstruacion' => $rule.'|date:Y-m-d',
+            'Gestante.FechaProbableParto' => $rule.'|date:Y-m-d',
+            'Gestante.FechaParto' => $rule.'|date:Y-m-d',
+            'Gestante.EdadGestacionalSemanas' => $rule.'|integer|gte:0',
+            'Gestante.EdadGestacionalDias' => $rule.'|integer|gte:0|lte:6',
         ];
     }
 
