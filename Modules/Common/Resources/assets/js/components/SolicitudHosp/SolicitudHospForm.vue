@@ -1,6 +1,7 @@
 <template>
     <c-resource-form :icon="icon" :title="title" :dialogWidth="dialogWidth" :loading="loading" :saving="form.busy"
-        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit"  :fullscreen="$vuetify.breakpoint.smAndDown">
+        :dialog="dialog" :action="action" @click-close="closeForm()" @click-submit="submit"
+        :fullscreen="$vuetify.breakpoint.smAndDown">
         <template v-slot:titleappend> </template>
         <template v-slot:body>
             <div class="row">
@@ -35,8 +36,8 @@
                 </div>
 
                 <div class="col-5">
-                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Destino" v-model="form.serv_dest_id"
-                        :items="serv_dest" :error="form.errors.has('serv_dest_id')"
+                    <v-autocomplete dense outlined hide-details="auto" label="Servicio Destino"
+                        v-model="form.serv_dest_id" :items="serv_dest" :error="form.errors.has('serv_dest_id')"
                         :error-messages="form.errors.get('serv_dest_id')"></v-autocomplete>
                 </div>
                 <div class="col-sm-4">
@@ -78,18 +79,24 @@
             </div>
         </template>
         <template #actionsprependspacer>
-            <v-btn color="primary" @click="print" :disabled="!form.id">
+            <v-btn color="primary" @click="print" :disabled="!form.id" text>
                 <v-icon>mdi-printer</v-icon>
                 <span>IMPRIMIR</span>
             </v-btn>
+            <v-btn color="warning" @click="openSSOP" :disabled="!(form.id && !isNull(form.fecha_estimada_qx))" text>
+                <img :src="$imgIcon('img-sala-de-operaciones')" width="16" height="16" />
+                <span>SOLICITUD SOP</span>
+            </v-btn>
+            <SSOPForm @submited="submitedSSOP" ref="ssopFormRef" />
         </template>
     </c-resource-form>
 </template>
 <script>
 import { mapActions, mapState } from "vuex";
-//import FormItemExamenesPreDonacion from './FormItemExamenLab.vue';
+import SSOPForm from "@moduleCQX/components/SSOP/SSOPForm.vue"
 export default {
     props: { apiResource: { type: String } },
+    components: { SSOPForm },
     data: () => ({
         icon: "mdi-clipboard-list",
         title: "SOLICITUD DE HOSPITALIZACIÓN",
@@ -255,6 +262,15 @@ export default {
                 this.$refs.nroCuentaRef.buscarInterfaz();
             });
         },
+        async openSSOP(){
+            let tmp = Object.assign({}, this.form.data());
+            tmp.solicitud_hosp_id = tmp.id;
+            delete tmp.id;
+            this.$refs.ssopFormRef.openForm({ hosp: tmp });
+        },
+        submitedSSOP(){
+
+        }
     },
 };
 </script>
