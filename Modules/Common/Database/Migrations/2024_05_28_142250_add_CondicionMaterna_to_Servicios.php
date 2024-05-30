@@ -13,7 +13,10 @@ class AddCondicionMaternaToServicios extends Migration
      */
     public function up()
     {
-        Schema::table('', function (Blueprint $table) {
+        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+            $table->boolean('CondicionMaterna')->default(false);
+
+
 
         });
     }
@@ -25,8 +28,8 @@ class AddCondicionMaternaToServicios extends Migration
      */
     public function down()
     {
-        Schema::table('', function (Blueprint $table) {
-
+        Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
+            $table->dropColumn('CondicionMaterna');
         });
     }
 }
