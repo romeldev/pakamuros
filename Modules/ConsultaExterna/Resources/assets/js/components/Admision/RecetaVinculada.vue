@@ -56,7 +56,7 @@ export default {
     data() {
         return {
             icon: 'mdi-magnify',
-            title: 'PROCEDIMIENTOS DE ATENCION VINCULADA',
+            title: 'PROCEDIMIENTOS DE ATENCIÓN VINCULADA',
             apiResource: '/externa/receta-vinculada',
             dialog: false,
 

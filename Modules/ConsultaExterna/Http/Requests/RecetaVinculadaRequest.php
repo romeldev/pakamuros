@@ -6,6 +6,7 @@ use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Receta;
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class RecetaVinculadaRequest extends FormRequest
 {
@@ -36,7 +37,7 @@ class RecetaVinculadaRequest extends FormRequest
     public function messages()
     {
         return [
-            'IdRecetaV.required' => 'N° de orden es obligatorio.',
+            'IdRecetaV.required' => 'Ingrese N° de orden.',
             'IdRecetaV.exists' => 'N° de orden no existe.',
         ];
     }
@@ -48,6 +49,12 @@ class RecetaVinculadaRequest extends FormRequest
 
                 if($this->action =='ver') return;
                 $receta = Receta::find($this->IdRecetaV);
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
+                
                 if(!$receta->Atencion->IdAtencion){
                     $validator->errors()->add('IdRecetaV', 'Orden sin IdAtencion');
                     return;
