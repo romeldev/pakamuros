@@ -23,7 +23,7 @@ class ConsultaSaveRequest extends FormRequest
             'Gestante.IdCondicionMaterna' => $rule.'|integer',
             'Gestante.FechaUltimaMenstruacion' => $rule.'|date:Y-m-d',
             'Gestante.FechaProbableParto' => $rule.'|date:Y-m-d',
-            'Gestante.FechaParto' => $rule.'|date:Y-m-d',
+            'Gestante.FechaParto' => 'nullable|date:Y-m-d',
             'Gestante.EdadGestacionalSemanas' => $rule.'|integer|gte:0',
             'Gestante.EdadGestacionalDias' => $rule.'|integer|gte:0|lte:6',
         ];
