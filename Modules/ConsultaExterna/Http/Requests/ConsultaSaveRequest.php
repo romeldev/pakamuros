@@ -18,8 +18,8 @@ class ConsultaSaveRequest extends FormRequest
         $atencion = $this->route('atencion');
         $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
         $EsGestante = $this->input('Gestante.IdCondicionMaterna') == 1;
-        $rule = ($RegistraCondMat || $EsGestante) ? 'required' : 'nullable';
-        $rule_altura = $RegistraCondMat ? 'required' : 'nullable';
+        $rule = $EsGestante ? 'required' : 'nullable';
+        $rule_altura = $EsGestante && $RegistraCondMat ? 'required' : 'nullable';
         return [
             'Gestante.AlturaUterina' => $rule_altura . '|regex:/^\d+(\.\d{1,2})?$/',
             'Gestante.IdCondicionMaterna' => $rule . '|integer',
