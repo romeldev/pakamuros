@@ -116,7 +116,7 @@
                 
                 <template v-slot:[`item.oc_completado`]="{ item }" >
                     <div v-if="item.Trama">
-                        <v-progress-linear v-if="item.Trama.progreso==100"
+                        <v-progress-linear
                             :color="item.Trama.progreso==100? '#BAF6AE': 'light-blue'"
                             height="20"
                             :value="item.Trama.progreso"

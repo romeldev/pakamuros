@@ -194,6 +194,7 @@ class RecetaFarm extends Receta
                 ]);
             }
         }
+        $this->detallesItem()->delete();
         $this->detallesItem()->saveMany($many);
         return $this;
     }

@@ -89,6 +89,10 @@ class FarmMovimientoDetalle extends ModelSIGH
         return $this->hasMany(SaldoDetalladoView::class, ['idProducto',  'IdTipoSalidaBienInsumo', 'LoteTrim'], ['idProducto',  'IdTipoSalidaBienInsumo', 'Lote']);
     }
 
+    public function venta(){
+        return $this->belongsTo(Venta::class, ['MovNumero', 'MovTipo'], ['movNumero', 'movTipo'])->withDefault();
+    }
+
     public function getLoteAttribute($value)
     {
         return trim($value);

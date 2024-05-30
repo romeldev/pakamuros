@@ -94,12 +94,13 @@
                         :readonly="readonly"
                     />
                 </template>
-                <template v-slot:[`item.Actions`]="{ item }" >
-                    <v-btn small icon>
-                        <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
+                <template v-slot:[`item.Actions`]="{ item, index }" >
+                    <v-btn small icon v-if="!readonly">
+                        <v-icon @click="removeItem(item, index)" small>mdi-delete-outline</v-icon>
                     </v-btn>
                 </template>
             </v-data-table>
+            <error-message :message="form.errors.get(`${formKey}`)" />
         </v-card-text>
     </v-card>
 </template>
@@ -141,8 +142,8 @@ export default {
     },
 
     methods: {
-        removeItem(item) {
-            const index = this.items.findIndex(x => x.Codigo == item.Codigo)
+        removeItem(item, index) {
+            // const index = this.items.findIndex(x => x.Codigo == item.Codigo)
             this.items.splice(index, 1)
         },
 

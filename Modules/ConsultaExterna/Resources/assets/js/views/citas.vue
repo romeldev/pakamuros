@@ -44,11 +44,11 @@
                         <v-row>
                             <v-col cols="12">
                                 <template v-if="form.Fecha">
-                                    <span>FECHA: </span>{{ form.Fecha }} <br>
+                                    <span>FECHA: </span>{{ $moment(form.Fecha).format('DD-MM-YYYY') }} <br>
                                 </template>
                                 <template v-if="form.IdProgramacion">
                                     <template v-if="!form.Fecha">
-                                        <span>FECHA: </span>{{ programacion?.Fecha }} <br>
+                                        <span>FECHA: </span>{{ programacion.Fecha ? $moment(programacion?.Fecha).format('DD-MM-YYYY'): '' }} <br>
                                     </template>
                                     <span>HORA INICIO: </span>{{ programacion?.HoraInicio }} <br>
                                     <span>HORA FIN: </span>{{ programacion?.HoraFin }} <br>
@@ -177,11 +177,20 @@ export default {
                 let especialidad = this.especialidades.find(x => x.value == this.form.IdEspecialidad)
                 medicos = medicos.filter(medico => especialidad.IdMedicos.includes(medico.IdMedico))
             }
-            if (this.form.Fecha && this.programacionesByServicio.length > 0) {
-                let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
-                idsFecha = [...new Set(idsFecha)];
-                return medicos.filter(medico => idsFecha.includes(medico.IdMedico));
+            if ((this.form.IdServicio || this.form.Fecha ) && this.programacionesByServicio.length > 0) {
+                if(this.form.IdServicio){
+                    let programaciones = this.programacionesByServicio.filter(x => x.IdServicio == this.form.IdServicio)
+                    const idMedicos = [...new Set(programaciones.map(item => item.IdMedico))];
+                    medicos = medicos.filter(medico => idMedicos.includes(medico.IdMedico))
+                }
+                if(this.form.Fecha) {
+                    let idsFecha = this.programacionesByServicio.filter(x => x.Fecha == this.form.Fecha).map(x => x.IdMedico)
+                    idsFecha = [...new Set(idsFecha)];
+                    medicos =  medicos.filter(medico => idsFecha.includes(medico.IdMedico));
+                }
+                
             }
+
             return medicos
         },
 
@@ -239,7 +248,9 @@ export default {
             this.servicios = []
             this.medicos = []
             this.form.IdEspecialidad = null
-            this.changeEspecialidad()
+            this.programacionesByServicio = []
+            //this.changeEspecialidad()
+            this.changeMedico()
             this.getMetaCita()
         },
         async changeEspecialidad() {
@@ -252,7 +263,11 @@ export default {
             this.programacionesByServicio = this.programaciones
         },
         async changeMedico() {
-            this.form.IdServicio = null
+            //this.form.IdServicio = null
+            if (!this.form.IdMedico){
+                this.form.IdServicio = null
+                this.form.IdProgramacion = null
+            }
             await this.changeConsultorio()
             if (!this.form.IdMedico && this.programacionesByServicio.length != 0) {
                 this.programaciones = this.programacionesByServicio;

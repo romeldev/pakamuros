@@ -91,6 +91,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $envio = $paquete->enviar();
+            // $request->tramas = $this->consultarTramas( [$paquete->nombre] );
             $data = [
                 'envio' => $envio,
                 'paquete' => new PaqueteResource($paquete)
@@ -120,6 +121,12 @@ class PaqueteController extends Controller
             DB::connection('sispro')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function generateZip(Paquete $paquete)
+    {
+        $x = $paquete->buildZip();
+        return response()->json(['data' => 'Paquete generado!']);
     }
 
     public function downloadZip(Paquete $paquete)

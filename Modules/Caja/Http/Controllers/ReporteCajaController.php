@@ -239,44 +239,6 @@ class ReporteCajaController extends Controller
             return $item->groupBy('DescripcionTipo');
         });
 
-       /* 
-        $width = 78;
-        $margin_right = 4;
-        $margin_left = 4;
-        $path_css = asset('css/style_pdf_print.css');
-        $stylesheet = file_get_contents($path_css);
-        if ($format_pdf === 'a4') {
-            $margin_right = 10;
-            $margin_left = 10;
-            $pdf = new Mpdf([
-                'mode' => 'utf-8',
-                //'format' => [$width, 110],
-                'margin_top' => 7,
-                'margin_right' => $margin_right,
-                'margin_bottom' => 20,
-                'margin_left' => $margin_left
-            ]);
-
-            $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
-            $pdf->SetFooter('{DATE d-m-Y h:i A}|' . $usuarioGenera . '|{PAGENO}/{nbpg}');
-            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
-        } else {
-            $pdf = new Mpdf([
-                'mode' => 'utf-8',
-                'format' => [$width, 110],
-                'margin_top' => 0,
-                'margin_right' => $margin_right,
-                'margin_bottom' => 0,
-                'margin_left' => $margin_left
-            ]);
-            $vista = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'));
-        }
-
-        $html = $vista->render();
-        $pdf->WriteHTML($stylesheet, HTMLParserMode::HEADER_CSS);
-        $pdf->WriteHTML($html, HTMLParserMode::HTML_BODY);
-        $pdf->output('', 'I');*/
-
         if ($format_pdf === 'a4') {
             $usuarioGenera = "Generado por: " . Auth::user()->Nombres . ' ' . Auth::user()->ApellidoPaterno . ' ' . Auth::user()->ApellidoMaterno;
             $mpdf = mpdfclass(["margin_top" => 22]);
@@ -284,7 +246,7 @@ class ReporteCajaController extends Controller
             $mpdf->getMpdf()->SetFooter("| $usuarioGenera |");
             $mpdf->loadView('caja.reporte.diario_caja.pdf_diario_caja_cajero', compact('cabecera', 'collection', 'productosColeccion'));
             return $mpdf->stream();
-                
+
         }else {
             $view = view('caja.reporte.diario_caja.pdf_diario_caja_cajero_ticket', compact('cabecera', 'collection'))->render();
             return TicketGenerator::make($view, 80, 90);

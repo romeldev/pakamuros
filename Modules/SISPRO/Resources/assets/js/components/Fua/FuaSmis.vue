@@ -20,7 +20,19 @@
                 height="300px"
             >
                 <template v-slot:[`item.Resultado`]="{ item, index }" >
-                    <input v-model="item.Resultado"
+                    <select v-if="item.Codigo=='407'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                        <option value="0">NORMAL</option>
+                        <option value="1">PATOLOGICO</option>
+                    </select> 
+
+                    <input v-else
+                        v-model="item.Resultado"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
@@ -29,7 +41,7 @@
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
-                    <v-btn small icon>
+                    <v-btn small icon v-if="!readonly">
                         <v-icon @click="removeItem(item)" small>mdi-delete-outline</v-icon>
                     </v-btn>
                 </template>
@@ -41,6 +53,7 @@
 </template>
 
 <script>
+import { readonly } from 'vue'
 import BuscarSmi from './BuscarSmi.vue'
 
 export default {
@@ -52,6 +65,7 @@ export default {
         loading: { type: Boolean, default: false },
         form: { type: Object },
         formKey: { type: String },
+        readonly: { type: Boolean },
     },
 
     data() {

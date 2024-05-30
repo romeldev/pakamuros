@@ -25,6 +25,7 @@ class KardexController extends Controller
     public function export(Request $request, $formato)
     {
         ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
         $filtros = $request->all();
         $query = $this->getData($filtros);
         $query->orderBy('FM.fechaCreacion', 'ASC')
@@ -133,6 +134,7 @@ class KardexController extends Controller
             $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
         });
         isset($request['codigo']) && $query->where('INS.Codigo', $request['codigo']);
+        isset($request['lote']) && $query->where('farmMovimientoDetalle.Lote', $request['lote']);
         isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
         isset($request['almacenId']) &&  $query->where(function ($q) use ($request) {
             $q->where(function ($q) use ($request) {
@@ -168,6 +170,7 @@ class KardexController extends Controller
             $q->whereIn('FMNI.idCuentaAtencion', $atencionNros, 'or');
         });
         isset($request['codigo']) && $query->where('INS.Codigo', $request['codigo']);
+        isset($request['lote']) && $query->where('farmMovimientoDetalle.Lote', $request['lote']);
         isset($request['DocumentoNumero']) && $query->where('FM.DocumentoNumero', '=', $request['DocumentoNumero']);
 
         return $query;

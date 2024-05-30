@@ -5,7 +5,7 @@
     <div>{{ $ingreso->movimiento->tipoConcepto->Concepto }}</div>
 @endsection
 @section('cupo', 'N° '.$ingreso->MovNumero)
-    
+
 @section('cuerpo')
     <div style="margin-bottom: 4px">
         <div>
@@ -42,7 +42,7 @@
     <table width="100%" class="no-collapse">
         <thead>
             <tr>
-                <th class="text-left border-bottom border-top">PRODUCTO</th>
+                <th class="text-left border-bottom border-top" colspan="2">PRODUCTO</th>
                 <th class="text-center border-bottom border-top" width="10%">UM</th>
                 <th class="text-center border-bottom border-top" width="13%">CANT</th>
                 <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
@@ -52,6 +52,7 @@
         <tbody>
             @foreach ($ingreso->movimiento->detalles as $detalle)
                 <tr>
+                    <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                     <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
                     <td class="style-detalles align-top text-center">
                         {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
@@ -62,7 +63,7 @@
                 </tr>
             @endforeach
             <tr>
-                <td class="style-detalles  align-top text-left border-top">
+                <td class="style-detalles  align-top text-left border-top" colspan="2">
                     TOTAL:
                 </td>
                 <td colspan="4" class="style-detalles  align-top text-right border-top">
@@ -79,4 +80,3 @@
 @section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
 @section('fechaImpreso',now()->format('d/m/Y h:i A'))
 
-    

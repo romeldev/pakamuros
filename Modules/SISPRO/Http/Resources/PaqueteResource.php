@@ -53,6 +53,10 @@ class PaqueteResource extends JsonResource
     }
 
     public function getTrama() {
-        return request()->tramas->where('nombre', $this->Nombre)->first();
+        if(request()->tramas && request()->tramas->count()){
+            return request()->tramas->where('nombre', $this->Nombre)->first();
+        }else {
+            return null;
+        }
     }
 }
