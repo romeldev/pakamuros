@@ -21,12 +21,13 @@ use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
 use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
+use Modules\Laboratorio\Models\v1\Orden;
 
 class AdmisionController extends Controller
-{   
+{
 
     public function store(AdmisionRequest $request)
-    {   
+    {
 
         DB::connection('sigh')->beginTransaction();
         try {
@@ -40,6 +41,9 @@ class AdmisionController extends Controller
             $this->deleteCupoOcupado($admision->Cita->IdProgramacion, $admision->Cita->Fecha, $admision->Cita->HoraInicio, $admision->Cita->HoraFin, $request->user()->id); // elimino el cupoOcupado
             event(new CitaEvent(new BuscarCitaResource($admision->Cita)));
             DB::connection('sigh')->commit();
+            if ($admision->servicioIngreso->SincronizaLab) {
+                Orden::storeInCita($admision->IdCuentaAtencion, $admision->IdRecetaV, $cita->IdEmpleadoPrueba, $cita->EsPrograma);
+            }
             return new AdmisionResource($admision);
         } catch (\Exception $e) {
             DB::connection('sigh')->rollBack();
@@ -134,7 +138,7 @@ class AdmisionController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
-       
+
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){
