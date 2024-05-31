@@ -645,7 +645,7 @@ class OrdenLaboratorioController extends Controller
             event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
         }
     }
-    private  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    public  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
     {
         if ($examen_old['child']) {
             $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);

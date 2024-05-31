@@ -3,6 +3,7 @@
 namespace Modules\Laboratorio\Models\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
+use App\Http\Controllers\Laboratorio\OrdenLaboratorioController;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
@@ -10,7 +11,10 @@ use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Modules\Laboratorio\Models\InterLabCabecera;
+use Modules\Laboratorio\Models\InterLabDetalle;
 
 use function PHPUnit\Framework\returnSelf;
 
@@ -106,6 +110,14 @@ class Orden extends ModelBase
         return $this->belongsTo(RecetaServ::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
+    public function examenesAutomaticos()
+    {
+        $exams = $this->examenes()->whereHas('plantilla', function ($q) {
+            $q->where('automatico', 1);
+        })->with('plantilla')->without(['pruebas', 'empleadoVerifico', 'empleadoValido'])->get();
+        return  $exams;
+    }
+
     public function tipoServicio()
     {
         return $this->hasOneThrough(
@@ -186,6 +198,142 @@ class Orden extends ModelBase
                     ->where('idItem', $detalle->idItem)
                     ->update(['idEstadoDetalle' => 1]);
             });
+        }
+    }
+
+    public function insertInInterfazado()
+    {
+
+        $examenes = $this->examenesAutomaticos();
+        if (count($examenes)) {
+            $interCab = InterLabCabecera::where('num_orden', $this->IdOrdenLaboratorio)->first();
+            if (!$interCab) {
+                $interCab = $this->insertInterLabCabecera();
+            }
+            $current_exams = $interCab->detalles()->pluck('cptCodigo')->toArray();
+            $examenes = $examenes->filter(function ($item) use ($current_exams) {
+                return !in_array($item->plantilla->codigo, $current_exams);
+            });
+            $detalles = $examenes->map(function ($item) {
+                $plant = $item->plantilla;
+                $interDet = new InterLabDetalle();
+                $interDet->cptCodigo = $plant->codigo;
+                $interDet->cpt = $item->Descripcion;
+                $interDet->DNI = '00000000';
+                $interDet->item = $item->Descripcion;
+                $interDet->idEstado = 1;
+                $interDet->und = "S/N";
+                return $interDet;
+            });
+
+            $interCab->detalles()->saveMany($detalles);
+            return $interCab;
+        }
+        return null;
+    }
+
+    public function insertInterLabCabecera()
+    {
+        $paciente = $this->paciente;
+        $medico = $this->medico;
+        $servicio = $this->servicio;
+        $userMedico = $medico->empleado ?? null;
+
+        $interCab = new InterLabCabecera;
+        $interCab->num_orden = $this->IdOrdenLaboratorio;
+        if ($paciente) {
+            $interCab->aPaterno = $paciente->ApellidoPaterno;
+            $interCab->aMaterno = $paciente->ApellidoMaterno;
+            $interCab->primerNombre = $paciente->PrimerNombre;
+            $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
+            $interCab->segundoNombre = trim($sNombre);
+            $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
+            $interCab->Historia = $paciente->NroHistoriaClinica;
+        } else {
+            $interCab->Historia = $this->NroHistoriaClinica;
+            $partes = explode(' ', $this->ApellidosNombres);
+            $interCab->aPaterno = $partes[0];
+            $interCab->aMaterno = $partes[1];
+            $interCab->primerNombre = $partes[2];
+            $sNombre = '';
+            if (count($partes) > 3) {
+                $sNombre = implode(" ", array_slice($partes, 3));
+            }
+            $interCab->segundoNombre = $sNombre;
+            $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
+        }
+        $paciente = needle($paciente);
+        $interCab->PacienteEmail = $paciente->Email ?? "S/N";
+        $interCab->PacienteId = $paciente->IdPaciente ?? "00";
+        $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
+        $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
+        $interCab->fnacimiento = $paciente->FechaNacimiento ?? Carbon::now()->format('Y-m-d');
+
+
+        $interCab->PacienteFiliacion = '00';
+        $interCab->cama = "00";
+        $interCab->dxCodigo = "00";
+        $interCab->dx = "S/N";
+        $interCab->medicoDNI = optional($userMedico)->DNI ? substr($userMedico->DNI, 0, 8) : 'S/N';
+        $interCab->medicoDocIdent = $userMedico->DNI ?? 'S/N';
+        $interCab->medico = $userMedico->FullName ?? 'S/N';
+        $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
+        $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';
+        $interCab->servicio = $servicio->Nombre ?? 'S/N';
+        $interCab->isEstado = true;
+        $interCab->fechaHoraMuestra = Carbon::now()->format('Y-m-d H:i:s');
+        $interCab->save();
+        return $interCab;
+    }
+
+    public static function storeInCita($IdCuenta, $IdOrden, $IdTomaMuestra, $EsPrograma){
+        try {
+            DB::beginTransaction();
+            $cuenta = Atencion::where('IdCuentaAtencion', $IdCuenta)->first();
+            $ordenMed = RecetaServ::where('IdReceta', $IdOrden)->with(['Detalles.Item'])->first();
+            $paciente = $cuenta->paciente;
+            $orden = new Orden();
+            $orden->TipoReferencia = 'N° Orden';
+            $orden->CodigoReferencia = $IdOrden;
+            $orden->IdPaciente = $paciente->IdPaciente;
+            $orden->NroHistoriaClinica = $paciente->NroHistoriaClinica;
+            $orden->NroDocumento = $paciente->NroDocumento;
+            $orden->ApellidosNombres = $paciente->ApellidosNombres;
+            $orden->DireccionDomicilio = $paciente->DireccionDomicilio;
+            $orden->Sexo = $paciente->Sexo->Descripcion;
+            $orden->Edad = $paciente->EdadText;
+            $orden->IdMedicoTratante = $ordenMed->idMedicoReceta;
+            $orden->DescripcionMedicoTratante = $ordenMed->medico->empleado->ApellidosNombres;
+            $orden->IdTomaMuestra = $IdTomaMuestra;
+            $orden->IdTipoSeguro = $cuenta->idFuenteFinanciamiento;
+            $orden->TipoSeguro = $cuenta->fuenteFinanciamiento->Descripcion;
+            $orden->IdServicio = $ordenMed->idServicioReceta;
+            $orden->DescripcionServicio = $ordenMed->servicio->Nombre;
+            $orden->IdProcedencia = $cuenta->servicioIngreso->IdTipoServicio;
+            $orden->DescripcionProcedencia = $cuenta->servicioIngreso->Nombre;
+            $orden->TriajeCOVID = false;
+            $orden->Estado = 'Ingresado';
+            $orden->EsPrograma = $EsPrograma;
+            $orden->id_atencion = $IdCuenta;
+            $orden->empleado_id = auth()->id();
+            $orden->IdReceta = $IdOrden;
+            $orden->EstadoImpresion = 'No Impreso';
+            $orden->save();
+            //despachar receta
+            $orden->despacharReceta();
+            //save examenes
+            $examenes = ExamenPlantilla::whereIn('codigo', $ordenMed->Detalles->pluck('Item.Codigo')->toArray())->get();
+            foreach ($examenes as  $value) {
+                $controller = new OrdenLaboratorioController();
+                $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id);
+            }
+            \App\Models\Auditoria::Registrar($orden->empleado_id, 'OrdenesLaboratorio', 'Registrar',  $orden->IdOrdenLaboratorio);
+            $orden->insertInInterfazado();
+            DB::commit();
+            event(new OrdenEvent($orden->IdOrdenLaboratorio, "Registrar", $orden->empleado_id));
+        } catch (\Throwable $th) {
+            DB::rollback();
+            throw new \Exception($th->getMessage());
         }
     }
 }

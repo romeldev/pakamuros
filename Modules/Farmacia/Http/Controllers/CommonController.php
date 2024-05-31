@@ -314,6 +314,7 @@ class CommonController extends Controller
     public function medicamentosNsFarm(Request $request)
     {
         $data = \Modules\Farmacia\Models\SaldoDetallado::query()
+            ->select('farmSaldoDetallado.*','FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
             ->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)
