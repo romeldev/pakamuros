@@ -682,7 +682,7 @@ class Paciente extends ModelSIGH
 
     public function getEdadGestacionalSemanasAttribute()
     {
-        if (!$this->lastAtencionGestante->exists()) return null;
+        if (!$this->lastAtencionGestante->IdAtencion) return null;
         $fechaAtencion = $this->lastAtencionGestante->FechaIngreso;
         $semanas = $this->lastAtencionGestante->EdadGestacionalSemanas;
         $dias = $this->lastAtencionGestante->EdadGestacionalDias;
@@ -694,7 +694,7 @@ class Paciente extends ModelSIGH
 
     public function getEdadGestacionalDiasAttribute()
     {
-        if (!$this->lastAtencionGestante->exists()) return null;
+        if (!$this->lastAtencionGestante->IdAtencion) return null;
         $fechaAtencion = $this->lastAtencionGestante->FechaIngreso;
         $semanas = $this->lastAtencionGestante->EdadGestacionalSemanas;
         $dias = $this->lastAtencionGestante->EdadGestacionalDias;
