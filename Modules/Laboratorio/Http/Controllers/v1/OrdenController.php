@@ -2,11 +2,13 @@
 
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
+use App\Events\Laboratorio\OrdenEvent;
 use App\SIGH\Models\Common\Atencion;
 use Hamcrest\Type\IsNumeric;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
+use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\Laboratorio\Models\v1\Orden;
 
@@ -18,6 +20,35 @@ class OrdenController extends Controller
         $data = $query->paginate($request->per_page);
 
         return OrdenListResources::collection($data);
+    }
+
+    public function asociarPago(Request $request)
+    {
+        $request->validate([
+            'IdOrden' => 'required|integer',
+            'Serie' => 'required',
+            'Numero' => 'required'
+        ]);
+        $serie = $request->Serie;
+        $numero = cajaDocNumeroFormat($request->Numero);
+        $comprobante = CajaComprobantePago::where('NroSerie', $serie)
+            ->where('NroDocumento', $numero)
+            ->first();
+        if (!$comprobante) {
+            throw new \Exception('Comprobante no encontrado');
+        }
+        $exits = Orden::where('CodigoReferencia',$comprobante->ComprobanteFMT)->where('TipoReferencia', 'N° Boleta')->first();
+        if (!$exits) {
+            throw new \Exception('Comprobante registrado en otra orden de laboratorio');
+        }
+        $orden = Orden::find($request->IdOrden);
+        $orden->CodigoReferencia = $comprobante->ComprobanteFMT;
+        $orden->TipoReferencia = 'N° Boleta';
+        $orden->save();
+        event(new OrdenEvent($orden->IdOrdenLaboratorio, "ActualizoImpresion", auth()->id()));
+        return response()->json([
+            'message' => 'Pago asociado correctamente'
+        ]);
     }
 
     public function test(Request $request)
