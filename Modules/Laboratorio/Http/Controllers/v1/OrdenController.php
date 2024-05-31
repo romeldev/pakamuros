@@ -44,6 +44,7 @@ class OrdenController extends Controller
         $orden = Orden::find($request->IdOrden);
         $orden->CodigoReferencia = $comprobante->ComprobanteFMT;
         $orden->TipoReferencia = 'N° Boleta';
+        $orden->Estado = 'Ingresado';
         $orden->save();
         event(new OrdenEvent($orden->IdOrdenLaboratorio, "ActualizoImpresion", auth()->id()));
         return response()->json([
