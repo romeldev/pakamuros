@@ -144,7 +144,9 @@
                             <v-row dense>
                                 <v-col cols="12">
                                     <v-text-field label="Diagnostico" hide-details="auto" dense outlined
-                                        v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
+                                        v-model="form.Diagnostico" :loading="form.busy"
+                                        :readonly="readonly || !isNull(form.IdDiagnostico)"
+                                        @keydown.enter="buscarDiagnostico"
                                         :error-messages="form.errors.get('IdDiagnostico')">
                                         <template #append>
                                             <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
@@ -188,7 +190,7 @@
                         </template>
                         <template #Cantidad="{ item }">
                             <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" :background-color="detailsColor" v-model="item.Cantidad"
+                                append-icon="" :background-color="detailsCantColor" v-model="item.Cantidad"
                                 @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
@@ -198,6 +200,7 @@
                             </v-btn>
                         </template>
                     </CSlimDataTable>
+                    <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                 </v-col>
             </v-row>
         </template>
@@ -296,6 +299,7 @@ export default {
             return this.form.FuenteFinanciamiento
         },
         disabled() {
+
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
@@ -303,7 +307,10 @@ export default {
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
                 IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
-                Detalles: !this.isCreate || this.isNotNull(this.form.IdReceta),
+                // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                Detalles: this.form.TipoVenta == 'P' ?
+                    !(this.action == 'edit' || this.isCreate)
+                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
             }
         },
         atencionErrorMessages() {
@@ -313,6 +320,9 @@ export default {
         },
         detailsColor() {
             return this.action === 'create' ? 'blue lighten-5' : 'grey lighten-4';
+        },
+        detailsCantColor() {
+            return (this.readonly || this.disabled.Detalles) ? 'grey lighten-4' : 'blue lighten-5';
         },
         respHeaders() {
             let items = [
@@ -382,6 +392,10 @@ export default {
                 } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
                     this.$emit("event:success", data);
+                } else if (this.action === 'edit') {
+                    console.log(this.action, this.form.data());
+                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
+                    this.$emit("event:success", data);
                 }
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
@@ -406,9 +420,13 @@ export default {
             this.form.busy = false;
             this.form.fillMatch(data);
         },
+        async buscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
+            await this.$refs.BuscarDiagnostico.getData();
+        },
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
-            this.form.Diagnostico = item.Descripcion;
+            this.form.Diagnostico = '(' + item.CodigoCIE10 + ')' + item.Descripcion;
             this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {
@@ -529,6 +547,11 @@ export default {
             this.clearReceta();
             if (item.IdEstado !== 1) {
                 this.$toast2('warning', `La receta tiene estado ${item.Estado}`)
+                this.form.IdReceta = null;
+                return
+            }
+            if (!item.Vigente) {
+                this.$toast2('warning', `La receta no se encuentra vigente`)
                 this.form.IdReceta = null;
                 return
             }

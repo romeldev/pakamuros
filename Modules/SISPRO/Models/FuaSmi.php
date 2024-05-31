@@ -43,6 +43,18 @@ class FuaSmi extends ModelSISPRO {
         return implode('|', $parts);
     }
 
+    public function getTrama()
+    {
+        // 1. Id de la atención a la que pertenece
+        $parts[] = $this->IdFua;
+        // 2. Código de la actividad preventiva
+        $parts[] = $this->Codigo;
+        // 3. Resultado del SMI
+        $parts[] = $this->Resultado;
+        
+        return implode('|', $parts);
+    }
+
     public function preventivo()
     {
         return $this->belongsTo(Preventivo::class, 'Codigo', 'Codigo')->withDefault();
