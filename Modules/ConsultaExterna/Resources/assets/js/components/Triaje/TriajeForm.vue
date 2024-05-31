@@ -73,13 +73,13 @@
 
 
                                 <div class="form-check">
-                                    <input class="form-check-input" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
                                     <label class="form-check-label" for="flexRadioDefault1">
                                       Si
                                     </label>
                                   </div>
                                   <div class="form-check">
-                                    <input class="form-check-input" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
                                     <label class="form-check-label" for="flexRadioDefault2">
                                       No
                                     </label>
@@ -252,6 +252,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            isdisabled: false,
 
             form: new Form({
                 IdCuenta: null,
@@ -265,7 +266,7 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
-                CondicionMaterna: 0,
+                CondicionMaterna: null,
 
                 Fecha: '01/05/2024',
             }),
@@ -417,6 +418,22 @@ export default {
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
+            console.log('busco paciente--->',paciente)
+            
+            let esgestante = paciente.EsGestante; //0 , 1 , null
+
+
+            if(esgestante == 1){
+                this.isdisabled = true; //deshabilita
+                this.form.CondicionMaterna = 1;
+            }else if(esgestante == 0){
+                this.isdisabled = false; //true
+                this.form.CondicionMaterna = 0;
+            }else{
+                this.isdisabled = false; //true
+                this.form.CondicionMaterna = null;
+            }
+
 
             if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento)
@@ -462,6 +479,21 @@ export default {
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
+
+                    let esgestante = item.Paciente.EsGestante; //0 , 1 , null
+
+                    if(esgestante == 1){
+                        this.isdisabled = true; //deshabilita
+                        this.form.CondicionMaterna = 1;
+                    }else if(esgestante == 0){
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = 0;
+                    }else{
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = null;
+                    }
+
+                    console.log('paciente--->',item.Paciente.EsGestante)
                   
                     this.paciente = item.Paciente
 

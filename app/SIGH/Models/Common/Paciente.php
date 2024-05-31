@@ -74,6 +74,7 @@ class Paciente extends ModelSIGH {
         'NroOrdenHijo',
         'Sector',
         'Sectorista',
+        'EsGestante',
 
         'madreDocumento',
         'madreApellidoPaterno',
