@@ -26,16 +26,18 @@
     $alturaUterina = $resultadoActividad('010');
     $tamizajeSaludMental = $resultadoActividad('407');
 
-    $consejeriaNutricional = $resultadoActividad('307');
+    if(trim($tamizajeSaludMental)!=='') {
+        $tamizajeSaludMental = $tamizajeSaludMental==0? 'NOR': 'PAT';
+    }
+
+    $consejeriaNutricional = trim($resultadoActividad('307'))!==''? 'X': '';
+
     $pab=$resultadoActividad('015');
 
     $imc = null;
     if( $peso && $talla){
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
     }
-
-    $pab = "";
-
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
@@ -84,8 +86,10 @@
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">CRED N°</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">PAB (cm)</td>
-        <td colspan="1" class="bbr wx">{{$pab}}</td>
+        <td colspan="1" class="bbr bold dark"></td>
+        <td colspan="1" class="bbr wx"></td>
+        {{-- <td colspan="1" class="bbr bold dark">PAB (cm)</td>
+        <td colspan="1" class="bbr wx">{{$pab}}</td> --}}
         <td colspan="1" class="bbr bold dark">EVALUACION INTEGRAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>

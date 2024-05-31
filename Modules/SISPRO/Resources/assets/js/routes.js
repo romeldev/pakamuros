@@ -34,4 +34,9 @@ export default [
         name: "sis.masivo",
         component: require('./views/masivo.vue').default,
     },
+    {
+        path: "/spa/sis/maestros",
+        name: "sis.maestros",
+        component: require('./views/maestros.vue').default,
+    },
 ];

@@ -67,5 +67,7 @@ Route::prefix('sis')->group(function() {
     Route::get('masivo/buzon', 'MasivoController@buzon');
     
     Route::get('masivo/buzon/item', 'MasivoController@item');
+
+    Route::get('maestros', 'MaestroController@index');
     
 });
