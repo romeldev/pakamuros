@@ -98,15 +98,18 @@ class Orden extends ModelBase
         return $this->hasMany(Examen::class, 'IdOrdenLaboratorio', 'IdOrdenLaboratorio');
     }
 
-    public function atencion(){
-        return $this->belongsTo(Atencion::class, 'id_atencion','IdCuentaAtencion');
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'id_atencion', 'IdCuentaAtencion');
     }
 
-    public function interLabCabecera(){
+    public function interLabCabecera()
+    {
         return $this->hasOne(InterLabCabecera::class, 'num_orden', 'IdOrdenLaboratorio')->withDefault();
     }
 
-    public function receta(){
+    public function receta()
+    {
         return $this->belongsTo(RecetaServ::class, 'IdReceta', 'idReceta')->withDefault();
     }
 
@@ -130,7 +133,8 @@ class Orden extends ModelBase
         );
     }
 
-    public function getEstadoColorTextAttribute(){
+    public function getEstadoColorTextAttribute()
+    {
         $data = [
             'Procesando' => 'warning',
             'Completado' => 'success',
@@ -139,17 +143,18 @@ class Orden extends ModelBase
         return $this->Estado ? $data[$this->Estado] : 'error';
     }
 
-    public function updateEstado(){
+    public function updateEstado()
+    {
         $estado = 'Completado';
         $examenes = $this->examenes()->get();
-        $examenes->each(function($examen) use(&$estado){
+        $examenes->each(function ($examen) use (&$estado) {
             if (!$examen->child) {
-                $examen->Childs->each(function($child) use(&$estado){
+                $examen->Childs->each(function ($child) use (&$estado) {
                     if (!$child->IdEmpleadoValido) {
                         $estado = 'Procesando';
                     }
                 });
-            }else{
+            } else {
                 if (!$examen->IdEmpleadoValido) {
                     $estado = 'Procesando';
                 }
@@ -162,7 +167,8 @@ class Orden extends ModelBase
         }
     }
 
-    public function despacharReceta(){
+    public function despacharReceta()
+    {
         if ($this->TipoReferencia != 'N° Orden') return;
         $receta = $this->receta;
         if (!$receta->idReceta) return;
@@ -173,7 +179,7 @@ class Orden extends ModelBase
         $this->load('examenes.servicioByCodigoSis');
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) {
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function ($detalle) {
                 RecetaDetalle::where('idReceta', $detalle->idReceta)
                     ->where('idItem', $detalle->idItem)
                     ->update(['idEstadoDetalle' => 2]);
@@ -181,7 +187,8 @@ class Orden extends ModelBase
         }
     }
 
-    public function revertirReceta(){
+    public function revertirReceta()
+    {
         if ($this->TipoReferencia != 'N° Orden') return;
         $receta =  $this->receta;
         if (!$receta->idReceta) return;
@@ -193,7 +200,7 @@ class Orden extends ModelBase
         $items = [];
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use (&$items) {
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function ($detalle) use (&$items) {
                 RecetaDetalle::where('idReceta', $detalle->idReceta)
                     ->where('idItem', $detalle->idItem)
                     ->update(['idEstadoDetalle' => 1]);
@@ -286,13 +293,15 @@ class Orden extends ModelBase
         return $interCab;
     }
 
-    public static function storeInCita($IdCuenta, $IdOrden, $IdTomaMuestra, $EsPrograma){
+    public static function storeInCita($IdCuenta, $IdOrden, $IdTomaMuestra, $EsPrograma)
+    {
         try {
             DB::beginTransaction();
             $cuenta = Atencion::where('IdCuentaAtencion', $IdCuenta)->first();
             $ordenMed = RecetaServ::where('IdReceta', $IdOrden)->with(['Detalles.Item'])->first();
             $paciente = $cuenta->paciente;
             $orden = new Orden();
+            $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
             $orden->TipoReferencia = 'N° Orden';
             $orden->CodigoReferencia = $IdOrden;
             $orden->IdPaciente = $paciente->IdPaciente;
@@ -302,30 +311,36 @@ class Orden extends ModelBase
             $orden->DireccionDomicilio = $paciente->DireccionDomicilio;
             $orden->Sexo = $paciente->Sexo->Descripcion;
             $orden->Edad = $paciente->EdadText;
-            $orden->IdMedicoTratante = $ordenMed->idMedicoReceta;
-            $orden->DescripcionMedicoTratante = $ordenMed->medico->empleado->ApellidosNombres;
+            $orden->IdMedicoTratante = $ordenMed ? $ordenMed->idMedicoReceta : null;
+            $orden->DescripcionMedicoTratante = $ordenMed ? $ordenMed->medico->empleado->ApellidosNombres : null;
             $orden->IdTomaMuestra = $IdTomaMuestra;
             $orden->IdTipoSeguro = $cuenta->idFuenteFinanciamiento;
             $orden->TipoSeguro = $cuenta->fuenteFinanciamiento->Descripcion;
-            $orden->IdServicio = $ordenMed->idServicioReceta;
-            $orden->DescripcionServicio = $ordenMed->servicio->Nombre;
-            $orden->IdProcedencia = $cuenta->servicioIngreso->IdTipoServicio;
-            $orden->DescripcionProcedencia = $cuenta->servicioIngreso->Nombre;
+            $orden->IdServicio = $servicio->IdServicio;
+            $orden->DescripcionServicio = $servicio->Nombre;
+            $orden->IdProcedencia = $servicio->IdTipoServicio;
+            $orden->DescripcionProcedencia = $servicio->tipoServicio->Descripcion;
             $orden->TriajeCOVID = false;
             $orden->Estado = 'Ingresado';
             $orden->EsPrograma = $EsPrograma;
             $orden->id_atencion = $IdCuenta;
             $orden->empleado_id = auth()->id();
-            $orden->IdReceta = $IdOrden;
+            $orden->IdReceta = $ordenMed ? $IdOrden : null;
             $orden->EstadoImpresion = 'No Impreso';
             $orden->save();
             //despachar receta
             $orden->despacharReceta();
             //save examenes
-            $examenes = ExamenPlantilla::whereIn('codigo', $ordenMed->Detalles->pluck('Item.Codigo')->toArray())->get();
-            foreach ($examenes as  $value) {
-                $controller = new OrdenLaboratorioController();
-                $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id);
+            if ($ordenMed) {
+                $detalles = $ordenMed->Detalles;
+                $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+                foreach ($examenes as  $value) {
+                    $controller = new OrdenLaboratorioController();
+                    $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
+                    for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                        $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                    }
+                }
             }
             \App\Models\Auditoria::Registrar($orden->empleado_id, 'OrdenesLaboratorio', 'Registrar',  $orden->IdOrdenLaboratorio);
             $orden->insertInInterfazado();
