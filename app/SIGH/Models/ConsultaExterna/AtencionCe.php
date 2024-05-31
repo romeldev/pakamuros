@@ -53,6 +53,7 @@ class AtencionCe extends ModelEXT {
 
     protected $casts = [
         'idAtencion' => 'integer',
+        'CondicionMaterna' => 'integer',
         'CitaFecha' => 'datetime',
         'CitaFechaAtencion' => 'datetime',
         'TriajeFecha' => 'datetime',
