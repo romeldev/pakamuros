@@ -128,6 +128,8 @@ class CommonController extends Controller
                     'productos' => $productos,
                 ];
             });
+        
+        $data['empleados'] = Empleado::DisplaySelect();
 
         return response()->json(['data' => $data]);
     }

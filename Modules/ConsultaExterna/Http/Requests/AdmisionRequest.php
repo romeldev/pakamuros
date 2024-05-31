@@ -16,6 +16,7 @@ use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\PuntoCarga;
@@ -98,7 +99,12 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
 
-        
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        if($servicio->SincronizaLab == 1){
+            $rules['IdRecetaV'] = 'required';
+            $rules['IdEmpleadoPrueba'] = 'required';
+            //$rules['EsPrograma'] = 'required';
+        }
 
         return $rules;
     }
