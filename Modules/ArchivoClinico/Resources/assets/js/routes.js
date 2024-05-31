@@ -71,4 +71,9 @@ export default [
         name: "archivo.pacienteNN",
         component: require('./components/pacienteNN/Index.vue').default,
     },
+    {
+        path: "/spa/archivo/seguimiento",
+        name: "archivo.seguimiento",
+        component: require('./views/Seguimiento.vue').default,
+    },
 ];
