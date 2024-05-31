@@ -5,35 +5,36 @@
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
             </span>
-            <AtencionField ref="atencionFieldRef" apiUrl="/epidemio/atencion/diabetes" clearable disabledSearched v-model="form.IdCuentaAtencion"
-                @handleItem="handleAtencion " :readonly="readonly" :disableSelectFunction="(x) => x.IdEstadoCuenta != 1"
-                :loading="form.busy" @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
+            <AtencionField ref="atencionFieldRef" apiUrl="/epidemio/atencion/diabetes" clearable disabledSearched
+                v-model="form.IdCuentaAtencion" @handleItem="handleAtencion" :readonly="readonly"
+                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
+                @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
             </AtencionField>
         </template>
 
         <template v-slot:body>
             <v-tabs centered v-model="tab">
-                <v-tab href="#tab-1">
+                <v-tab href="#tab-1" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     I.-PACIENTE
                 </v-tab>
-                <v-tab href="#tab-2">
+                <v-tab href="#tab-2" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     II.-CAPTACIÓN
                 </v-tab>
-                <v-tab href="#tab-3">
+                <v-tab href="#tab-3" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     III.-LABORATORIO
                 </v-tab>
-                <v-tab href="#tab-4">
+                <v-tab href="#tab-4" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     IV.-COMORBILIDADES
                 </v-tab>
-                <v-tab href="#tab-5">
+                <v-tab href="#tab-5" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     V.-COMPLICACIONES
                 </v-tab>
-                <v-tab href="#tab-6">
+                <v-tab href="#tab-6" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
                     VI.-TRATAMIENTO
                 </v-tab>
@@ -174,7 +175,7 @@ export default {
                 Otros: 0,
                 OtraComorbilidad: null,
             },
-            Complicacion:{
+            Complicacion: {
                 Evaluado: 2,
                 Neuropatia: 0,
                 NoProliferativa: 0,
@@ -290,7 +291,9 @@ export default {
         async searchCuenta() {
             if (this.isNull(this.form.IdCuentaAtencion) || this.$refs.atencionFieldRef.searched) return;
             this.clearCuenta();
+            this.form.busy = true;
             await this.$refs.atencionFieldRef.search()
+            this.form.busy = false;
         },
         clearCuenta() {
             this.form.atencion = new Object();
