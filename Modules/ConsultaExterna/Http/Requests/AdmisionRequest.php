@@ -103,7 +103,7 @@ class AdmisionRequest extends FormRequest
         if($servicio->SincronizaLab == 1){
             $rules['IdRecetaV'] = 'required';
             $rules['IdEmpleadoPrueba'] = 'required';
-            //$rules['EsPrograma'] = 'required';
+            $rules['EsPrograma'] = 'required';
         }
 
         return $rules;
@@ -298,6 +298,11 @@ class AdmisionRequest extends FormRequest
 
                 if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
                     $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
+
+                if($receta->IdPuntoCarga == 2){ // punto carga patologia clinica
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
                     return false;
                 }
                 

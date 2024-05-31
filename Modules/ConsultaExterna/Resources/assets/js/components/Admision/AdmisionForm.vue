@@ -212,6 +212,7 @@
                                             </v-col>
                                             <v-col cols="12">
                                                 <v-autocomplete  dense outlined
+                                                    :disabled="action !='create'"
                                                     :items="meta.empleados"
                                                     label="Usuario Toma Prueba"
                                                     v-model="form.IdEmpleadoPrueba"
@@ -619,7 +620,7 @@ export default {
                 //IdCuentaVinculada:null,
                 IdRecetaV:null,
                 IdEmpleadoPrueba: null,
-                EsPrograma: null,
+                EsPrograma: 0,
 
 
             }),

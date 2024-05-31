@@ -84922,7 +84922,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", null), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", 0), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -205664,6 +205664,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      disabled: _vm.action != "create",
       items: _vm.meta.empleados,
       label: "Usuario Toma Prueba",
       "hide-details": "auto",
