@@ -2,6 +2,7 @@
 
 namespace Modules\ArchivoClinico\Http\Controllers;
 
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -23,7 +24,15 @@ class SeguimientoController extends Controller
                                 })
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
-        dd($paciente);
+        $data['Paciente'] = $paciente;
+        $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionDiagnosticos','atencionCe'])
+                                ->where('IdPaciente',$paciente->IdPaciente)
+                                ->orderBy('FechaIngreso')
+                                ->orderBy('HoraIngreso')
+                                ->get();
+        $data['Atenciones'] = $atenciones;
+        //dd($paciente);
+        return response()->json($data);
         
     }
 
