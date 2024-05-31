@@ -198,13 +198,18 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <v-col cols="12" class="pb-0">
+                                            <v-col cols="12" class="pb-0" v-if="form.IdEspecialidad == 60">
                                                 <!--v-checkbox
                                                     v-model="form.OrdenExterna"
                                                     label="Con Orden externa"
                                                 ></v-checkbox-->
                                                 <label>
-                                                    <input type="checkbox" id="ordeExterna" value="1" v-model="form.OrdenExterna"  /> 
+                                                    <input type="checkbox" 
+                                                    
+                                                    id="ordeExterna" 
+                                                    value="1"
+                                                    :disabled="action !='create'" 
+                                                    v-model="form.OrdenExterna"  /> 
                                                     Con orden externa
                                                 </label>
                                             </v-col>
@@ -220,8 +225,9 @@
                                                     @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="form.IdEspecialidad == 60">
                                                 <v-autocomplete  dense outlined
+                                                    
                                                     :disabled="action !='create'"
                                                     :items="meta.empleados"
                                                     label="Usuario Toma Prueba"
@@ -231,10 +237,11 @@
                                                     :error-messages="form.errors.get('IdEmpleadoPrueba')"
                                                 ></v-autocomplete >
                                             </v-col>
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="form.IdEspecialidad == 60">
                                                 <label class="grey--text">Es programa </label>
                                                 <v-radio-group
-                                                    
+                                                    :disabled="action !='create'" 
+                                                    class="mt-0"
                                                     v-model="form.EsPrograma"
                                                     row
                                                     >
@@ -1092,6 +1099,5 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
 </style>
