@@ -301,9 +301,12 @@ class AdmisionRequest extends FormRequest
                     return false;
                 }
 
-                if($receta->IdPuntoCarga == 2){ // punto carga patologia clinica
-                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
-                    return false;
+                $servicio = Servicio::find($this->IdServicioIngreso);
+                if($servicio->SincronizaLab == 1){
+                    if($receta->IdPuntoCarga == 2){ // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                        return false;
+                    }
                 }
                 
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
