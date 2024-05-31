@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Models\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Laboratorio\OrdenLaboratorioController;
+use App\Models\FuenteFinanciamiento;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
@@ -86,6 +87,10 @@ class Orden extends ModelBase
             'IdOrdenLaboratorio', // Local key on ordeneslabortario table...
             'IdAreaLaboratorio' // Local key on examenes table...
         );
+    }
+
+    public function fuenteFinanciamiento(){
+        return $this->belongsTo(FuenteFinanciamiento::class, 'IdTipoSeguro', 'IdFuenteFinanciamiento')->withDefault();
     }
 
     public function customViews()
@@ -304,7 +309,7 @@ class Orden extends ModelBase
             $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
             $estado = $cuenta->tipoFinanciamiento->GeneraPago ? 'Pendiente Pago' : 'Ingresado';
             $orden->TipoReferencia = $cuenta->tipoFinanciamiento->GeneraPago ? 'N° Boleta' : 'N° Orden';
-            $orden->CodigoReferencia = $IdOrden;
+            $orden->CodigoReferencia = $cuenta->tipoFinanciamiento->GeneraPago ? null : $IdOrden;
             $orden->IdPaciente = $paciente->IdPaciente;
             $orden->NroHistoriaClinica = $paciente->NroHistoriaClinica;
             $orden->NroDocumento = $paciente->NroDocumento;

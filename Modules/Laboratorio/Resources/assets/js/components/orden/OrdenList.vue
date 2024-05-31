@@ -105,7 +105,7 @@
                                     <v-icon color="success" left> mdi-file-document </v-icon>
                                     Visualizar Reporte</v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.Estado == 'Pendiente Pago'" @click="addPay(item)">
+                            <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)" @click="addPay(item)">
                                 <v-list-item-title class="warning--text">
                                     <v-icon color="warning" left> mdi-currency-usd </v-icon>
                                     Asociar Pago</v-list-item-title>
@@ -262,7 +262,7 @@ export default {
             });
         },
         ingresarResultados(item) {
-            if (item.Estado == 'Pendiente Pago') {
+            if (item.TipoReferencia == 'N° Boleta' && this.isNull(item.CodigoReferencia)) {
                 this.$refs.asociarPago.openModal(item);
                 return;
             }
