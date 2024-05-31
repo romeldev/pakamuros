@@ -13,22 +13,10 @@ class Seguimiento extends ModelBase
     protected $fillable     = [
         'IdPaciente',
         'Edad',
+        'TelefonoAcompanante',
         'IdGradoInstruccion',
         'Asegurado',
         'IdTipoSeguro',
         'OtroSeguro',
-        'FechaCaptacion',
-        'IdTipoCaso',
-        'TiempoEnfAnios',
-        'TiempoEnfMeses',
-        'IdTipoDiabetes',
-        'OtroTipoDiabetes',
-        'Peso',
-        'Talla',
-        'IMC',
-        'PerimetroCintura',
-        'Presion',
-        'NroConsultas',
-        'NroHospi',
     ];
 }

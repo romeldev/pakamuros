@@ -22,6 +22,7 @@ class AddEpidemioRol extends Migration
      */
     public function down()
     {
-        ListBarItem::where('Clave', 'Diabetes')->delete();
+        $item = ListBarItem::where('Clave', 'Diabetes')->first();
+        ListBarItem::remove($item->IdListGrupo, $item->Clave);
     }
 }

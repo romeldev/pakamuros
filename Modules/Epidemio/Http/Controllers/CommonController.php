@@ -14,6 +14,7 @@ use Modules\Epidemio\Models\Diabetes\TipoDiabetes;
 use Modules\Epidemio\Models\Diabetes\TipoSeguro;
 use App\SIGH\Models\Maestra\Pais;
 use Modules\Common\Models\Parametro;
+use Modules\Maestro\Models\TipoSexo;
 
 class CommonController extends Controller
 {
@@ -32,6 +33,7 @@ class CommonController extends Controller
 
     public function diabetesMeta(){
         $meta['EESS'] = Parametro::findKey('DATOS_GENERALES.CODIGO');
+        $meta['Sexos'] = TipoSexo::DisplaySelect();
         $meta['Paises'] = Pais::DisplaySelect();
         $meta['Departamentos'] = Departamento::DisplaySelect();
         $meta['EstadosCasos'] = EstadoCaso::DisplaySelect();

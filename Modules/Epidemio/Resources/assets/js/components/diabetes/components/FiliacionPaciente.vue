@@ -26,8 +26,8 @@
                                 :error-messages="errors.get('ApellidosNombres')" readonly dense outlined />
                         </v-col>
                         <v-col cols="4">
-                            <v-text-field label="Sexo" hide-details="auto" v-model="data.Sexo"
-                                :error-messages="errors.get('Sexo')" readonly dense outlined />
+                            <v-select label="Sexo" hide-details="auto" v-model="data.IdSexo" :items="sexos"
+                                :error-messages="errors.get('IdSexo')" dense outlined />
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="FechaNacimiento" hide-details="auto" type="date"
@@ -148,6 +148,7 @@ export default {
             tiposSeguros: state => state.epidemio.diabetes.meta.TiposSeguros || [],
             paises: state => state.epidemio.diabetes.meta.Paises || [],
             departamentos: state => state.epidemio.diabetes.meta.Departamentos || [],
+            sexos: state => state.epidemio.diabetes.meta.Sexos || [],
         }),
         fechaNacimiento() {
             return this.data.FechaNacimiento ? this.$moment(this.data.FechaNacimiento).format('YYYY-MM-DD') : null;
@@ -207,6 +208,19 @@ export default {
                 this.busy = false;
             }
         },
+        async onSave() {
+            try {
+                this.saving = true
+                const { data } = await this.form.put(`/externa/atenciones/${this.atencion.IdAtencion}/consulta`)
+                this.$store.commit('externa/atencion/SET_CONSULTA', data.data)
+                this.$toast('success', 'Datos de consulta guardados!')
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrió un error al guardar datos de la consulta')
+            } finally {
+                this.saving = false
+            }
+        }
     }
 }
 </script>

@@ -16,7 +16,7 @@
             <v-tabs centered v-model="tab">
                 <v-tab href="#tab-1" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    I.-PACIENTE
+                    I.-RESUMEN
                 </v-tab>
                 <v-tab href="#tab-2" :disabled="form.busy">
                     <v-icon>mdi-checkbox-blank-outline</v-icon>
@@ -105,6 +105,7 @@ export default {
         meta: [],
         metaLoaded: false,
         tab: 'tab-1',
+        dataOriginal: null,
         form: new Form({
             IdCuentaAtencion: null,
             Paciente: {
@@ -228,6 +229,9 @@ export default {
         icon() {
             return this.action === 'create' ? 'mdi-file-plus' : 'mdi-pencil';
         },
+        changed() {
+            return JSON.stringify(this.form.data()) !== this.dataOriginal;
+        },
     },
     created() {
     },
@@ -308,7 +312,7 @@ export default {
             this.form.Paciente.Nombres = data.Paciente.Nombres;
             this.form.Paciente.ApellidosNombres = data.Paciente.ApellidosNombres;
             this.form.Paciente.Sexo = data.Paciente.Sexo;
-            this.form.Paciente.IdSexo = data.Paciente.IdSexo;
+            this.form.Paciente.IdSexo = data.Paciente.IdTipoSexo;
             this.form.Paciente.IdPais = data.Paciente.IdPaisDomicilio;
             this.form.Paciente.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
             this.form.Paciente.IdProvincia = data.Paciente.IdProvinciaDomicilio;

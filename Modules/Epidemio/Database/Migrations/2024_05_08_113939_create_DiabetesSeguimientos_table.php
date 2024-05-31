@@ -17,24 +17,11 @@ class CreateDiabetesSeguimientosTable extends Migration
             $table->unsignedBigInteger('IdSeguimiento')->primary();
             $table->unsignedBigInteger('IdPaciente');
             $table->unsignedMediumInteger('Edad');
+            $table->string('TelefonoAcompanante')->nullable();
             $table->unsignedTinyInteger('IdGradoInstruccion');
             $table->unsignedTinyInteger('Asegurado');
             $table->unsignedSmallInteger('IdTipoSeguro')->nullable();
             $table->string('OtroSeguro')->nullable();
-            $table->date('FechaCaptacion');
-            $table->string('IdTipoCaso', 2)->constrained('DiabetesTiposCasos', 'IdTipoCaso');
-            $table->unsignedTinyInteger('TiempoEnfAnios')->default(0);
-            $table->unsignedTinyInteger('TiempoEnfMeses')->default(0);
-            $table->string('IdTipoDiabetes',2 )->constrained('DiabetesTipos', 'IdTipoDiabetes');
-            $table->string('OtroTipoDiabetes')->nullable();
-            $table->unsignedDouble('Peso');
-            $table->unsignedDouble('Talla');
-            $table->unsignedDouble('IMC');
-            $table->unsignedDouble('PerimetroCintura')->nullable();
-            $table->string('Presion');
-            $table->unsignedTinyInteger('NroConsultas')->default(0);
-            $table->unsignedTinyInteger('NroHospi')->default(0);
-
             $table->timestamps();
         });
     }
