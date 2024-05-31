@@ -17,6 +17,17 @@
                             <v-card-subtitle class="d-flex py-2">
                                 <b>{{ form.Nombre }}</b>
                                 <v-spacer></v-spacer>
+
+                                <v-btn icon x-small
+                                    :loading="generando"
+                                    @click="onGenerarte()"
+                                    title="Construir paquete zip"
+                                    class="mr-2"
+                                    v-if="form.IdPaquete"
+                                >
+                                    <v-icon small>mdi-wrench</v-icon>
+                                </v-btn>
+
                                 <v-chip x-small :color="`#${form.Estado.Color}`" dark v-if="form.Estado">
                                     {{ form.Estado.Descripcion }}
                                 </v-chip>
@@ -193,6 +204,9 @@ export default {
                 { text: 'FUA', value: 'fua' },
                 { text: 'MENSAJE', value: 'mensaje' },
             ],
+
+
+            generando: false,
         }
     },
 
@@ -240,6 +254,19 @@ export default {
                 this.loading = false
             }
         },
+
+        async onGenerarte()
+        {
+            try {
+                this.generando = true
+                const {data} = await axios.post(`/sis/paquetes/${this.form.IdPaquete}/generate-zip`)
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al generar el paquete')
+            } finally {
+                this.generando = false
+            }
+        }
     }
 }
 </script>
