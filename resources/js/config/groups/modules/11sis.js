@@ -43,7 +43,7 @@ export default {
             icon: "mdi-database",
             title: "Configuración FUA",
             to: { name: "sis.config-fua" },
-            clave: "SyncCatalogos",
+            clave: "ConfigFua",
         },
     ],
 };
