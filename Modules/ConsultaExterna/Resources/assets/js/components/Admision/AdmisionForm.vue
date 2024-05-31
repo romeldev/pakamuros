@@ -198,6 +198,16 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
+                                            <v-col cols="12" class="pb-0">
+                                                <!--v-checkbox
+                                                    v-model="form.OrdenExterna"
+                                                    label="Con Orden externa"
+                                                ></v-checkbox-->
+                                                <label>
+                                                    <input type="checkbox" id="ordeExterna" value="1" v-model="form.OrdenExterna"  /> 
+                                                    Con orden externa
+                                                </label>
+                                            </v-col>
                                             <v-col cols="12">
                                                 <v-text-field dense outlined
                                                     label="N° Orden"
@@ -223,18 +233,33 @@
                                             </v-col>
                                             <v-col cols="12">
                                                 <label class="grey--text">Es programa </label>
-                                                <div class="form-check">
+                                                <v-radio-group
+                                                    
+                                                    v-model="form.EsPrograma"
+                                                    row
+                                                    >
+                                                    <v-radio
+                                                        label="Si"
+                                                        value="1"
+                                                        >
+                                                    </v-radio>
+                                                    <v-radio
+                                                        label="No"
+                                                        value="0"
+                                                    ></v-radio>
+                                                </v-radio-group>
+                                                <!--div class="form-check">
                                                     <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault1" value="1">
                                                     <label class="form-check-label" for="flexRadioDefault1">
                                                     Si
                                                     </label>
                                                 </div>
                                                 <div class="form-check">
-                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault2" value="0" checked>
+                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault2" value="0">
                                                     <label class="form-check-label" for="flexRadioDefault2">
                                                     No
                                                     </label>
-                                                </div>
+                                                </div-->
                                             </v-col>
                                         </v-row>
 
@@ -620,7 +645,8 @@ export default {
                 //IdCuentaVinculada:null,
                 IdRecetaV:null,
                 IdEmpleadoPrueba: null,
-                EsPrograma: 0,
+                EsPrograma: '0',
+                OrdenExterna: null,
 
 
             }),

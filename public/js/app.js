@@ -84922,7 +84922,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", 0), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", '0'), _defineProperty(_Form, "OrdenExterna", null), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -205629,6 +205629,44 @@ var render = function render() {
   }, [_vm._v("mdi-table-eye")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("label", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.OrdenExterna,
+      expression: "form.OrdenExterna"
+    }],
+    attrs: {
+      type: "checkbox",
+      id: "ordeExterna",
+      value: "1"
+    },
+    domProps: {
+      checked: Array.isArray(_vm.form.OrdenExterna) ? _vm._i(_vm.form.OrdenExterna, "1") > -1 : _vm.form.OrdenExterna
+    },
+    on: {
+      change: function change($event) {
+        var $$a = _vm.form.OrdenExterna,
+          $$el = $event.target,
+          $$c = $$el.checked ? true : false;
+        if (Array.isArray($$a)) {
+          var $$v = "1",
+            $$i = _vm._i($$a, $$v);
+          if ($$el.checked) {
+            $$i < 0 && _vm.$set(_vm.form, "OrdenExterna", $$a.concat([$$v]));
+          } else {
+            $$i > -1 && _vm.$set(_vm.form, "OrdenExterna", $$a.slice(0, $$i).concat($$a.slice($$i + 1)));
+          }
+        } else {
+          _vm.$set(_vm.form, "OrdenExterna", $$c);
+        }
+      }
+    }
+  }), _vm._v(" \n                                                Con orden externa\n                                            ")])]), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -205684,64 +205722,28 @@ var render = function render() {
     }
   }, [_c("label", {
     staticClass: "grey--text"
-  }, [_vm._v("Es programa ")]), _vm._v(" "), _c("div", {
-    staticClass: "form-check"
-  }, [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.EsPrograma,
-      expression: "form.EsPrograma"
-    }],
-    staticClass: "form-check-input",
+  }, [_vm._v("Es programa ")]), _vm._v(" "), _c("v-radio-group", {
     attrs: {
-      type: "radio",
-      id: "flexRadioDefault1",
+      row: ""
+    },
+    model: {
+      value: _vm.form.EsPrograma,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "EsPrograma", $$v);
+      },
+      expression: "form.EsPrograma"
+    }
+  }, [_c("v-radio", {
+    attrs: {
+      label: "Si",
       value: "1"
-    },
-    domProps: {
-      checked: _vm._q(_vm.form.EsPrograma, "1")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.$set(_vm.form, "EsPrograma", "1");
-      }
     }
-  }), _vm._v(" "), _c("label", {
-    staticClass: "form-check-label",
+  }), _vm._v(" "), _c("v-radio", {
     attrs: {
-      "for": "flexRadioDefault1"
+      label: "No",
+      value: "0"
     }
-  }, [_vm._v("\n                                                Si\n                                                ")])]), _vm._v(" "), _c("div", {
-    staticClass: "form-check"
-  }, [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.EsPrograma,
-      expression: "form.EsPrograma"
-    }],
-    staticClass: "form-check-input",
-    attrs: {
-      type: "radio",
-      id: "flexRadioDefault2",
-      value: "0",
-      checked: ""
-    },
-    domProps: {
-      checked: _vm._q(_vm.form.EsPrograma, "0")
-    },
-    on: {
-      change: function change($event) {
-        return _vm.$set(_vm.form, "EsPrograma", "0");
-      }
-    }
-  }), _vm._v(" "), _c("label", {
-    staticClass: "form-check-label",
-    attrs: {
-      "for": "flexRadioDefault2"
-    }
-  }, [_vm._v("\n                                                No\n                                                ")])])])], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1)], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"

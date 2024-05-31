@@ -101,7 +101,10 @@ class AdmisionRequest extends FormRequest
 
         $servicio = Servicio::find($this->IdServicioIngreso);
         if($servicio->SincronizaLab == 1){
-            $rules['IdRecetaV'] = 'required';
+            if ($this->OrdenExterna != '1') {
+                $rules['IdRecetaV'] = 'required';
+            }
+            //$rules['IdRecetaV'] = 'required';
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
