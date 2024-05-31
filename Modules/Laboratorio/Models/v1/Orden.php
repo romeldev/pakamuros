@@ -302,7 +302,7 @@ class Orden extends ModelBase
             $paciente = $cuenta->paciente;
             $orden = new Orden();
             $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
-            $estado = $cuenta->tipoFinanciamiento->GeneraPago ? 'Ingresado' : 'Pendiente Pago';
+            $estado = $cuenta->tipoFinanciamiento->GeneraPago ? 'Pendiente Pago' : 'Ingresado';
             $orden->TipoReferencia = $cuenta->tipoFinanciamiento->GeneraPago ? 'N° Boleta' : 'N° Orden';
             $orden->CodigoReferencia = $IdOrden;
             $orden->IdPaciente = $paciente->IdPaciente;
