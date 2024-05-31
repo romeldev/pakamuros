@@ -15,7 +15,7 @@ class CreateEnfNotasPlanesTable extends Migration
     {
         Schema::create('EnfNotasPlanes', function (Blueprint $table) {
             $table->id('IdNotaPlan');
-            $table->foreignId('IdNota')->constrained('EnfNotas')->onDelete('cascade');
+            $table->foreignId('IdNota')->constrained('EnfNotas', 'IdNota')->onDelete('cascade');
             $table->datetime('FechaRegistro');
             $table->text('Descripcion');
         });

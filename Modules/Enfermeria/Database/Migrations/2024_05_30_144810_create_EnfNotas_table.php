@@ -24,6 +24,8 @@ class CreateEnfNotasTable extends Migration
             $table->text('DatosSubjetivos')->nullable();
             $table->text('DatosObjetivos')->nullable();
             $table->text('Observacion')->nullable();
+            $table->foreignId('IdSignoVital')->nullable()->constrained('enf_signos_vitales', 'IdSignoVital');
+
         });
     }
 

@@ -15,7 +15,7 @@ class CreateEnfNotasIntervencionesTable extends Migration
     {
         Schema::create('EnfNotasIntervenciones', function (Blueprint $table) {
             $table->id('IdNotaIntervencion');
-            $table->foreignId('IdNota')->constrained('EnfNotas')->onDelete('cascade');
+            $table->foreignId('IdNota')->constrained('EnfNotas', 'IdNota')->onDelete('cascade');
             $table->datetime('FechaRegistro');
             $table->text('Descripcion');
         });
