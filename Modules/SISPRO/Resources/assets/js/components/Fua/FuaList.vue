@@ -229,7 +229,7 @@ export default {
                 BuscarPor: 'NroCuenta',
                 BuscarTexto: null,
                 // BuscarPor: 'IdFua',
-                // BuscarTexto: 35350,
+                // BuscarTexto: 64823,
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,

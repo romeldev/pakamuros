@@ -22,46 +22,44 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $records = Orden::with('receta')
-        ->where('TipoReferencia', 'N° Orden')
-        ->whereHas('receta', function ($q) {
-            $q->where('idEstado', 1);
-        })
-        ->whereNotNull('IdReceta')
-        ->orderBy('IdOrdenLaboratorio', 'desc')
-        ->get();
-        $errors = collect();
-        foreach ($records as $key => $row) {
-
-            $row->despacharReceta();
-            // if (ctype_digit($row->CodigoReferencia)) {
-            //     $row->IdReceta = $row->CodigoReferencia;
-            //     $row->save();
-            // }else{
-            //     $errors->push($row);
-            // }
-        }
+        $test = Orden::storeInCita(749468, 174150, 738, false);
         return response()->json([
             'message' => 'Registros actualizados',
-            'errors' => $errors->toArray()
+            'errors' => 'test'
         ]);
     }
 
+    // public function test(Request $request)
+    // {
+    //     $records = Orden::with('receta')
+    //     ->where('TipoReferencia', 'N° Orden')
+    //     ->whereHas('receta', function ($q) {
+    //         $q->where('idEstado', 1);
+    //     })
+    //     ->whereNotNull('IdReceta')
+    //     ->orderBy('IdOrdenLaboratorio', 'desc')
+    //     ->get();
+    //     $errors = collect();
+    //     foreach ($records as $key => $row) {
+
+    //         $row->despacharReceta();
+    //         // if (ctype_digit($row->CodigoReferencia)) {
+    //         //     $row->IdReceta = $row->CodigoReferencia;
+    //         //     $row->save();
+    //         // }else{
+    //         //     $errors->push($row);
+    //         // }
+    //     }
+    //     return response()->json([
+    //         'message' => 'Registros actualizados',
+    //         'errors' => $errors->toArray()
+    //     ]);
+    // }
+
     public function fix()
     {
-        // $records = Orden::where('Estado', 'Procesando')
-        //     ->limit(100)
-        //     ->orderBy('IdOrdenLaboratorio', 'desc')
-        //     ->get();
-
-        // foreach ($records as $record) {
-        //     $record->updateEstado();
-        // }
-
-        // return response()->json([
-        //     'message' => 'Estados actualizados'
-        // ]);
         $updated = 0;
+        dd('pass');
         $records = Orden::whereHas('atencion', function ($q) {
             $q->where('Atenciones.IdPaciente', '!=', DB::raw('OrdenesLaboratorio.IdPaciente'));
         })

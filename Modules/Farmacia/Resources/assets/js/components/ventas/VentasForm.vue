@@ -144,7 +144,9 @@
                             <v-row dense>
                                 <v-col cols="12">
                                     <v-text-field label="Diagnostico" hide-details="auto" dense outlined
-                                        v-model="form.Diagnostico" :loading="form.busy" :readonly="readonly"
+                                        v-model="form.Diagnostico" :loading="form.busy"
+                                        :readonly="readonly || !isNull(form.IdDiagnostico)"
+                                        @keydown.enter="buscarDiagnostico"
                                         :error-messages="form.errors.get('IdDiagnostico')">
                                         <template #append>
                                             <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
@@ -297,6 +299,7 @@ export default {
             return this.form.FuenteFinanciamiento
         },
         disabled() {
+
             return {
                 IdTipoFinanciamiento: this.form.TipoVenta === 'D',
                 Observaciones: false,
@@ -304,7 +307,10 @@ export default {
                 IAFANoCubre: this.form.TipoVenta !== 'D',
                 IdReceta: (this.form.TipoVenta !== 'D' && this.isNull(this.form.IdCuenta)) || this.isNull(this.form.IdAlmacen) || !this.isCreate,
                 IdPaciente: !this.isCreate || !(this.form.TipoVenta === 'N' && [6, 10].includes(this.form.IdTipoFinanciamiento)),
-                Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                // Detalles: this.form.TipoVenta == 'P' ? !(this.form.TipoVenta == 'P' && this.action == 'edit') : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
+                Detalles: this.form.TipoVenta == 'P' ?
+                    !(this.action == 'edit' || this.isCreate)
+                    : (!this.isCreate || this.isNotNull(this.form.IdReceta)),
             }
         },
         atencionErrorMessages() {
@@ -414,9 +420,13 @@ export default {
             this.form.busy = false;
             this.form.fillMatch(data);
         },
+        async buscarDiagnostico() {
+            this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
+            await this.$refs.BuscarDiagnostico.getData();
+        },
         handleBuscarDiagnostico(item) {
             this.form.IdDiagnostico = item.IdDiagnostico;
-            this.form.Diagnostico = item.Descripcion;
+            this.form.Diagnostico = '(' + item.CodigoCIE10 + ')' + item.Descripcion;
             this.$toast2('success', item.Descripcion + ' agregado correctamente');
         },
         clearDiagnostico() {

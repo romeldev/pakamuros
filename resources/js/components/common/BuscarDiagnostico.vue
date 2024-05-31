@@ -99,7 +99,7 @@ export default {
     data() {
         return {
             icon: 'mdi-cube',
-            title: 'Buscar Dianostico',
+            title: 'Buscar Diagnostico',
             loading: false,
             dialog: false,
             form: new Form({

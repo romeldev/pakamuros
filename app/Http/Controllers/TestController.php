@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
@@ -18,11 +19,83 @@ class TestController extends Controller
     public function index(Request $request)
     {
 <<<<<<< HEAD
+<<<<<<< HEAD
 
         dd('test....');
 =======
         dd('test...');
 >>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
+=======
+
+        dd('test...');
+        $paquete = Paquete::find(403);
+
+
+        dd($paquete->toArray());
+    }
+
+    public function testPdfWriteText()
+    {
+        $x = JPKTool::exec('pdf:write-text', [
+            'input' => base_path("example\\FIRMA_GRC_SERVICIO.pdf"),
+            'text' => 'Este documento esta firmado digitalmente, para verficiar su autenticidad ingrese a la siguiente direccion: https://www.gob.pe/autoridad-nacional-de-certificacion-digital',
+            'fontSize' => '6',
+            'posY' => '-10',
+        ]);
+        dd($x);
+    }
+
+    public function generaZip($path, $password)
+    {
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::CREATE) === TRUE) {
+            $zip->setPassword($password);
+
+            $files = [
+                'ATENCION.TXT' => 'atencion...',
+                'ATENCIONDIA.TXT' => 'diagnostico...',
+                'ATENCIONINS.TXT' => 'insumos...',
+                'ATENCIONMED.TXT' => 'medicamentos...',
+                'ATENCIONPRO.TXT' => 'procedimientos...',
+                'ATENCIONRN.TXT' => 'recien nacido...',
+                'ATENCIONSER.TXT' => 'servicios...',
+                'ATENCIONSMI.TXT' => 'materno infantil...',
+                'RESUMEN.TXT' => 'resumen...'
+            ];
+
+            foreach ($files as $filename => $content) {
+                $zip->addFromString($filename, $content);
+                // Cifrar el archivo con la contraseña
+                $zip->setEncryptionName($filename, \ZipArchive::EM_AES_256, $password);
+            }
+
+            $zip->close();
+        }
+
+        dd('ok');
+    }
+
+    function readZip($path, $password)
+    {
+        $files = [];
+        $zip = new \ZipArchive;
+        if ($zip->open($path, \ZipArchive::RDONLY) === TRUE) {
+            $zip->setPassword($password);
+            for ($i = 0; $i < $zip->numFiles; $i++) {
+                if($zip->getFromIndex($i)===false) {
+                    throw new \Exception('Error al abrir el archivo. Verifique la contraseña');
+                }
+
+                $filename = $zip->getNameIndex($i);
+                if (strtoupper(pathinfo($filename, PATHINFO_EXTENSION)) == 'TXT') {
+                    $files[$filename] = $zip->getFromIndex($i);
+                }
+            }
+            $zip->close();
+        }
+
+        return $files;
+>>>>>>> b688ac5e34bf8bfbf368ca8850f0dcd2d58d3f10
     }
 
     function createPaquete()
@@ -72,108 +145,6 @@ class TestController extends Controller
         }
     }
 
-
-    public function leerObservacionesPaquetes()
-    {
-        // limite de memoria ilimitado
-        ini_set('memory_limit', '-1');
-
-        $folderObservados = "C:\\Users\\romel\\Desktop\\procesados";
-
-        // leer todos los archivos tipo txt del folder
-        $files = glob($folderObservados."/*.txt");
-
-        $items = [];
-
-        $fuas = [];
-
-        // leer contenido de cada archivo
-        foreach($files as $file)
-        {
-            $contents = file_get_contents($file);
-            $lines = explode("\n", $contents);
-
-
-            foreach($lines as $line) {
-
-                if( trim($line) == '') continue;
-
-                // buscar aparicion de la tercera barra
-                $pos = $this->findThirdOccurrence($line, '|');
-                if($pos==-1) continue;
-
-                $codigoValue = trim(substr($line, 0, $pos));
-                $message = trim(substr($line, $pos+1));
-
-                $codigoParts = explode('|', $codigoValue);
-
-
-                $ipress = (int) $codigoParts[0];
-                $lote = (int) $codigoParts[1];
-                $numero = (int) $codigoParts[2];
-
-                $codigoParts = [
-                    $ipress,
-                    $lote,
-                    $numero,
-                ];
-
-                $codigo = implode('-', $codigoParts);
-
-                $fuas[$codigo]['ipress'] = $ipress;
-                $fuas[$codigo]['lote'] = $lote;
-                $fuas[$codigo]['numero'] = $numero;
-                $fuas[$codigo]['messages'][] = $message;
-            }
-
-
-            $lines = collect($lines)->filter(function($line){
-                return trim($line) != '';
-            })->toArray();
-
-            $items = array_merge($items, $lines);
-        }
-
-        $fuas = collect(array_values($fuas));
-
-
-        $fuasReferencia = $fuas->filter(function($fua){
-            $arrayMessages = $fua['messages'];
-            $search = "atencion:ate_nrohojareferencia";
-
-            // verificar si $search esta contenido dentro de algun mensaje
-            $exist = collect($arrayMessages)->filter(function($message) use ($search){
-                return strpos($message, $search) !== false;
-            })->count()>0;
-
-            return $exist;
-        });
-
-        $fuasContraref = $fuas->filter(function($fua){
-            $arrayMessages = $fua['messages'];
-            $search = "atencion:ate_numhojacontrarefiere";
-
-            // verificar si $search esta contenido dentro de algun mensaje
-            $exist = collect($arrayMessages)->filter(function($message) use ($search){
-                return strpos($message, $search) !== false;
-            })->count()>0;
-
-            return $exist;
-        });
-
-        dd([
-            'fuas' => $fuas->count(),
-            'fuasReferencia' => $fuasReferencia->count(),
-            'fuasContraRef' => $fuasContraref->count(),
-            'fuasContraRefData' => $fuasContraref,
-        ]);
-
-        dd( count($items), $fuas[0]);
-
-        dd($files);
-
-      
-    }
 
     function findThirdOccurrence($text, $character) {
         $count = 0;

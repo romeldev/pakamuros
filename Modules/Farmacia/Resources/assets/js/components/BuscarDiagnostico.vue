@@ -87,11 +87,12 @@ export default {
     data() {
         return {
             icon: 'mdi-cube',
-            title: 'Buscar Dianostico',
+            title: 'Buscar Diagnostico',
             loading: false,
             dialog: false,
             form: new Form({
                 Parametro: null,
+                Codigo: null,
             }),
 
             headers: [
@@ -168,12 +169,17 @@ export default {
                 const {data} = await this.form.get('/farmacia/common', {params})
                 this.items = data.data
                 this.totalItems = data.total
+                if (this.items.length == 1) {
+                    this.selectItem(this.items[0])
+                    this.closeForm()
+                }
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.loading = false
             }
-        }
+        },
+
     }
 }
 </script>
