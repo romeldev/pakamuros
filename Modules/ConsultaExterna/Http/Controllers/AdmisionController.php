@@ -36,8 +36,6 @@ class AdmisionController extends Controller
             $cita = $admision->Cita->load('Atencion.Cuenta');
             CitaAsignadaJob::dispatch($cita->IdCita);
             $a = Auditoria::Agregar( auth()->id(), Auditoria::AGREGAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
-
-            // return new AdmisionResource($admision);
             $this->deleteCupoOcupado($admision->Cita->IdProgramacion, $admision->Cita->Fecha, $admision->Cita->HoraInicio, $admision->Cita->HoraFin, $request->user()->id); // elimino el cupoOcupado
             event(new CitaEvent(new BuscarCitaResource($admision->Cita)));
             DB::connection('sigh')->commit();

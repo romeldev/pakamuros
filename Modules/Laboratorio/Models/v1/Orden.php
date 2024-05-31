@@ -322,10 +322,14 @@ class Orden extends ModelBase
             //despachar receta
             $orden->despacharReceta();
             //save examenes
-            $examenes = ExamenPlantilla::whereIn('codigo', $ordenMed->Detalles->pluck('Item.Codigo')->toArray())->get();
+            $detalles = $ordenMed->Detalles;
+            $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
             foreach ($examenes as  $value) {
                 $controller = new OrdenLaboratorioController();
-                $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id);
+                $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
+                for ($i=0; $i < $detalle->CantidadPedida; $i++) {
+                    $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i+1);
+                }
             }
             \App\Models\Auditoria::Registrar($orden->empleado_id, 'OrdenesLaboratorio', 'Registrar',  $orden->IdOrdenLaboratorio);
             $orden->insertInInterfazado();
