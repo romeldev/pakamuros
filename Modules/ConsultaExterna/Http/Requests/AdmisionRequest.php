@@ -303,7 +303,7 @@ class AdmisionRequest extends FormRequest
 
                 $servicio = Servicio::find($this->IdServicioIngreso);
                 if($servicio->SincronizaLab == 1){
-                    if($receta->IdPuntoCarga == 2){ // punto carga patologia clinica
+                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
                         $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
                         return false;
                     }
