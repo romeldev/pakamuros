@@ -38,7 +38,7 @@ class OrdenController extends Controller
             throw new \Exception('Comprobante no encontrado');
         }
         $exits = Orden::where('CodigoReferencia',$comprobante->ComprobanteFMT)->where('TipoReferencia', 'N° Boleta')->first();
-        if (!$exits) {
+        if ($exits) {
             throw new \Exception('Comprobante registrado en otra orden de laboratorio');
         }
         $orden = Orden::find($request->IdOrden);
