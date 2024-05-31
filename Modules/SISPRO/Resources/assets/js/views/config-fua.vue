@@ -98,7 +98,7 @@
             </v-row>
         </v-card-text>
 
-        <v-card-actions>
+        <v-card-actions v-if="$canItem('SisConfigFua', 'Modificar')">
             <v-spacer></v-spacer>
             <v-btn class="primary" @click="onSubmit()" :loading="saving">Guardar</v-btn>
         </v-card-actions>
