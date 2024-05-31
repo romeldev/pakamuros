@@ -31,14 +31,6 @@
                 {{ $mov->fechaCreacion->format('d/m/Y h:i A') }}
             </td>
         </tr>
-        {{-- @if ($mov->DocumentoIdtipo != 22)
-            <tr>
-                <td colspan="2">
-                    <b>{{ $mov->TipoDocumento->Nombre }}:</b>
-                    {{ $mov->DocumentoNumero }}
-                </td>
-            </tr>
-        @endif --}}
         @if ($salida->paciente)
             <tr>
                 <td colspan="2">
@@ -47,13 +39,11 @@
                 </td>
             </tr>
         @endif
-        @if (trim($salida->Observaciones) > 0)
-            <tr>
-                <td colspan="2">
-                    {{ $salida->Observaciones }}
-                </td>
-            </tr>
-        @endif
+        <tr>
+            <td colspan="2">
+                {{ $salida->Observaciones }}
+            </td>
+        </tr>
     </table>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
         <tr>
