@@ -16,8 +16,10 @@ use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 
 class AdmisionRequest extends FormRequest
@@ -97,7 +99,12 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
 
-        
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        if($servicio->SincronizaLab == 1){
+            $rules['IdRecetaV'] = 'required';
+            $rules['IdEmpleadoPrueba'] = 'required';
+            $rules['EsPrograma'] = 'required';
+        }
 
         return $rules;
     }
@@ -288,6 +295,19 @@ class AdmisionRequest extends FormRequest
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
             if ($receta) {
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
+
+                $servicio = Servicio::find($this->IdServicioIngreso);
+                if($servicio->SincronizaLab == 1){
+                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                        return false;
+                    }
+                }
                 
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
                 

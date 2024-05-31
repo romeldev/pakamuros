@@ -380,13 +380,14 @@ class CommonController extends Controller
 
     private function getFarmInsumos(Request $request)
     {
-        $insumos = FactCatalogoBienesInsumos::query();
-        if ($request->nombre) {
-            $insumos->where('Nombre', 'like',"$request->nombre%");
-        }
-        if ($request->codigo) {
-            $insumos->where('Codigo', '=', "$request->codigo");
-        }
+        $insumos = FactCatalogoBienesInsumos::query()
+            ->when($request->Parametro, function ($q, $value) {
+                $value = trim($value);
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Nombre', 'like', "%$value%")
+                        ->orWhere('Codigo', 'like', "%$value%");
+                });
+            });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
 
@@ -859,7 +860,8 @@ class CommonController extends Controller
         return \Modules\Common\Http\Resources\RecetaSrvGlobResource::collection($meta);
     }
 
-    private function getAtencionFilesMetaCRUD(){
+    private function getAtencionFilesMetaCRUD()
+    {
         $meta['Grupos'] = \Modules\Common\Models\GrupoFile::DisplaySelect();
         $meta['PuntosCarga'] = \App\SIGH\Models\Facturacion\PuntoCarga::DisplaySelect();
 
@@ -889,24 +891,22 @@ class CommonController extends Controller
     public function getIdProvincia(Request $request)
     {
 
-       $departamentoId = $request->input('departamentoId');
+        $departamentoId = $request->input('departamentoId');
 
-       $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
+        $provincias = Provincias::where('IdDepartamento', $departamentoId)->get();
 
-       return response()->json($provincias);
-
+        return response()->json($provincias);
     }
 
     public function getIdDistrito(Request $request)
     {
 
-       $provinciaid = $request->input('provinciaId');
+        $provinciaid = $request->input('provinciaId');
 
-       //select * from Distritos where IdProvincia = 103;
-       $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
+        //select * from Distritos where IdProvincia = 103;
+        $distritos = Distritos::where('IdProvincia', $provinciaid)->get();
 
-       return response()->json($distritos);
-
+        return response()->json($distritos);
     }
 
     public function getCierreInventario($request)
@@ -923,12 +923,14 @@ class CommonController extends Controller
             $inventario->FechaModificacion = $fecha_modificacion;
             $inventario->save();
 
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',
-            ],
-            200);
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -940,21 +942,23 @@ class CommonController extends Controller
     public function getRegistrarInventario($request)
     {
         try {
-          //  $fecha_cierre = $request->input('fecha_cierre');
+            //  $fecha_cierre = $request->input('fecha_cierre');
             $id_inventario = $request->input('id_inventario');
             $estado = 1; //Registrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
-         //   $inventario->FechaCierre = $fecha_cierre;
+            //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
 
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',
-            ],
-            200);
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,
@@ -971,5 +975,4 @@ class CommonController extends Controller
 
         return response()->json(['data' => $data]);
     }
-
 }

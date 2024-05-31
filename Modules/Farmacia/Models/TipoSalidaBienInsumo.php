@@ -2,12 +2,11 @@
 
 namespace Modules\Farmacia\Models;
 
-use Illuminate\Database\Eloquent\Model;
+use App\Models\ModelSIGH;
 
-class TipoSalidaBienInsumo extends Model
+class TipoSalidaBienInsumo extends ModelSIGH
 {
     protected $primaryKey   = "idTipoSalidaBienInsumo";
-    protected $connection   = "sqlsrv_sigh";
     protected $table = 'farmTipoSalidaBienInsumo';
     public $incrementing = false;
 

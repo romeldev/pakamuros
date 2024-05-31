@@ -136,7 +136,7 @@ class CommonController extends Controller
 
     public function getMetaSelectCargaFuaForm($request)
     {
-        $data['pruebaOptions'] = VPruebas::displaySelect();  
+        $data['pruebaOptions'] = VPruebas::displaySelect();
         return response()->json($data);
     }
 

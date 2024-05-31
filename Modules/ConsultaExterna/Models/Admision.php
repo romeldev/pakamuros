@@ -442,6 +442,7 @@ class Admision extends Atencion
     public function saveAtencionVinculada($request){
 
         if (!empty($request->IdRecetaV)) {
+            //dd($request->EsPrograma);
 
             $medico = Medico::find($request->IdMedicoIngreso);
             $receta = Receta::find($request->IdRecetaV);
@@ -470,6 +471,10 @@ class Admision extends Atencion
                 $this->IdAtencionV  = $atencion->IdAtencion;
                 $this->IdRecetaV    = $request->IdRecetaV;
                 $this->save();
+
+                $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
+                $this->Cita->EsPrograma = $request->EsPrograma;
+                $this->Cita->save();
 
                 // receta a estado despachado
                 $receta->idEstado = 2;
