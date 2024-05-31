@@ -210,6 +210,31 @@
                                                     @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
+                                            <v-col cols="12">
+                                                <v-autocomplete  dense outlined
+                                                    :items="meta.empleados"
+                                                    label="Usuario Toma Prueba"
+                                                    v-model="form.IdEmpleadoPrueba"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('IdEmpleadoPrueba')"
+                                                    :error-messages="form.errors.get('IdEmpleadoPrueba')"
+                                                ></v-autocomplete >
+                                            </v-col>
+                                            <v-col cols="12">
+                                                <label class="grey--text">Es programa </label>
+                                                <div class="form-check">
+                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault1" value="1">
+                                                    <label class="form-check-label" for="flexRadioDefault1">
+                                                    Si
+                                                    </label>
+                                                </div>
+                                                <div class="form-check">
+                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault2" value="0" checked>
+                                                    <label class="form-check-label" for="flexRadioDefault2">
+                                                    No
+                                                    </label>
+                                                </div>
+                                            </v-col>
                                         </v-row>
 
                                     </v-card-text>
@@ -592,7 +617,10 @@ export default {
                 EsCitaAdicional: false,
 
                 //IdCuentaVinculada:null,
-                IdRecetaV:null
+                IdRecetaV:null,
+                IdEmpleadoPrueba: null,
+                EsPrograma: null,
+
 
             }),
 
@@ -608,6 +636,7 @@ export default {
                 tiposReferencia: [],
                 tiposEdad: [],
                 servicios: [],
+                empleados: [],
             },
             loadingMeta: false,
             loadedMeta: false,

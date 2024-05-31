@@ -84904,7 +84904,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", null), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -84915,7 +84915,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         tiposFinanciamiento: [],
         tiposReferencia: [],
         tiposEdad: [],
-        servicios: []
+        servicios: [],
+        empleados: []
       },
       loadingMeta: false,
       loadedMeta: false,
@@ -205591,7 +205592,91 @@ var render = function render() {
       },
       expression: "form.IdRecetaV"
     }
-  })], 1)], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.meta.empleados,
+      label: "Usuario Toma Prueba",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdEmpleadoPrueba"),
+      "error-messages": _vm.form.errors.get("IdEmpleadoPrueba")
+    },
+    model: {
+      value: _vm.form.IdEmpleadoPrueba,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdEmpleadoPrueba", $$v);
+      },
+      expression: "form.IdEmpleadoPrueba"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("label", {
+    staticClass: "grey--text"
+  }, [_vm._v("Es programa ")]), _vm._v(" "), _c("div", {
+    staticClass: "form-check"
+  }, [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.EsPrograma,
+      expression: "form.EsPrograma"
+    }],
+    staticClass: "form-check-input",
+    attrs: {
+      type: "radio",
+      id: "flexRadioDefault1",
+      value: "1"
+    },
+    domProps: {
+      checked: _vm._q(_vm.form.EsPrograma, "1")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.$set(_vm.form, "EsPrograma", "1");
+      }
+    }
+  }), _vm._v(" "), _c("label", {
+    staticClass: "form-check-label",
+    attrs: {
+      "for": "flexRadioDefault1"
+    }
+  }, [_vm._v("\n                                                Si\n                                                ")])]), _vm._v(" "), _c("div", {
+    staticClass: "form-check"
+  }, [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.EsPrograma,
+      expression: "form.EsPrograma"
+    }],
+    staticClass: "form-check-input",
+    attrs: {
+      type: "radio",
+      id: "flexRadioDefault2",
+      value: "0",
+      checked: ""
+    },
+    domProps: {
+      checked: _vm._q(_vm.form.EsPrograma, "0")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.$set(_vm.form, "EsPrograma", "0");
+      }
+    }
+  }), _vm._v(" "), _c("label", {
+    staticClass: "form-check-label",
+    attrs: {
+      "for": "flexRadioDefault2"
+    }
+  }, [_vm._v("\n                                                No\n                                                ")])])])], 1)], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
