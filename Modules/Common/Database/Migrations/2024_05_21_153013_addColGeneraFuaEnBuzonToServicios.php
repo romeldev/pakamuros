@@ -15,7 +15,7 @@ class AddColGeneraFuaEnBuzonToServicios extends Migration
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
             if (!Schema::connection('sigh')->hasColumn('Servicios', 'GeneraFuaEnBuzon')) {
-                $table->boolean('GeneraFuaEnBuzon')->nullable(false);
+                $table->boolean('GeneraFuaEnBuzon')->nullable();
             }
         });
 
