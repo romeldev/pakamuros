@@ -41,7 +41,7 @@ class FixVConsultoriosView extends Migration
                 UsaModuloOdontologico,
                 GeneraFuaEnBuzon,
                 SincronizaLab,
-                CondicionMaterna,
+                CondicionMaterna
             FROM
                 dbo.Servicios'
             );
