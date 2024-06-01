@@ -55,7 +55,7 @@ class AlterVConsultoriosView2 extends Migration
                 UsaModuloOdontologico, 
                 GeneraFuaEnBuzon, 
                 SincronizaLab,
-                CondicionMaterna,
+                CondicionMaterna
             FROM     
                 dbo.Servicios'
             );
