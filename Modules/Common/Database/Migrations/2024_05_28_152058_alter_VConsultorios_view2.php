@@ -5,7 +5,7 @@ use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;
 
-class AlterVConsultoriosView extends Migration
+class AlterVConsultoriosView2 extends Migration
 {
     /**
      * Run the migrations.
