@@ -54,7 +54,7 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $test = Orden::storeInCita(749491, null, 738, false);
+        $test = Orden::storeInCita(749499, 174153, 738, false);
         return response()->json([
             'message' => 'Registros actualizados',
             'errors' => 'test'
