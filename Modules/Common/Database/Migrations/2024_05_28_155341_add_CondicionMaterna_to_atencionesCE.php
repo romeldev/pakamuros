@@ -13,7 +13,7 @@ class AddCondicionMaternaToAtencionesCE extends Migration
      */
     public function up()
     {
-        Schema::connection('SIGH_EXTERNA')->table('atencionesCE', function (Blueprint $table) {
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
             $table->boolean('CondicionMaterna')->default(false);
 
 
@@ -28,7 +28,7 @@ class AddCondicionMaternaToAtencionesCE extends Migration
      */
     public function down()
     {
-        Schema::connection('SIGH_EXTERNA')->table('atencionesCE', function (Blueprint $table) {
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
             $table->dropColumn('CondicionMaterna');
         });
     }
