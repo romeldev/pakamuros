@@ -50,11 +50,6 @@ class RecetaVinculadaRequest extends FormRequest
                 if($this->action =='ver') return;
                 $receta = Receta::find($this->IdRecetaV);
 
-                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
-                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
-                    return false;
-                }
-                
                 if(!$receta->Atencion->IdAtencion){
                     $validator->errors()->add('IdRecetaV', 'Orden sin IdAtencion');
                     return;
@@ -65,6 +60,12 @@ class RecetaVinculadaRequest extends FormRequest
                     $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente');
                     return;
                 }
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
+
                 if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
                     $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
                     return;
