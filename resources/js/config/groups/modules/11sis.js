@@ -45,5 +45,11 @@ export default {
             to: { name: "sis.masivo" },
             clave: "SisMasivo",
         },
+        {
+            icon: "mdi-database",
+            title: "Configuración FUA",
+            to: { name: "sis.config-fua" },
+            clave: "SisConfigFua",
+        },
     ],
 };

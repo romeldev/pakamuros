@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Models\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Laboratorio\OrdenLaboratorioController;
+use App\Models\FuenteFinanciamiento;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
@@ -86,6 +87,10 @@ class Orden extends ModelBase
             'IdOrdenLaboratorio', // Local key on ordeneslabortario table...
             'IdAreaLaboratorio' // Local key on examenes table...
         );
+    }
+
+    public function fuenteFinanciamiento(){
+        return $this->belongsTo(FuenteFinanciamiento::class, 'IdTipoSeguro', 'IdFuenteFinanciamiento')->withDefault();
     }
 
     public function customViews()
@@ -302,8 +307,10 @@ class Orden extends ModelBase
             $paciente = $cuenta->paciente;
             $orden = new Orden();
             $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
-            $orden->TipoReferencia = 'N° Orden';
-            $orden->CodigoReferencia = $IdOrden;
+            $generaPago = $cuenta->tipoFinanciamiento->GeneraReciboPago;
+            $estado = $generaPago ? 'Pendiente Pago' : 'Ingresado';
+            $orden->TipoReferencia = $generaPago ? 'N° Boleta' : 'N° Orden';
+            $orden->CodigoReferencia = $generaPago ? null : $IdOrden;
             $orden->IdPaciente = $paciente->IdPaciente;
             $orden->NroHistoriaClinica = $paciente->NroHistoriaClinica;
             $orden->NroDocumento = $paciente->NroDocumento;
@@ -321,7 +328,7 @@ class Orden extends ModelBase
             $orden->IdProcedencia = $servicio->IdTipoServicio;
             $orden->DescripcionProcedencia = $servicio->tipoServicio->Descripcion;
             $orden->TriajeCOVID = false;
-            $orden->Estado = 'Ingresado';
+            $orden->Estado = $estado;
             $orden->EsPrograma = $EsPrograma;
             $orden->id_atencion = $IdCuenta;
             $orden->empleado_id = auth()->id();
