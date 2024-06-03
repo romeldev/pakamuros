@@ -31,6 +31,8 @@ class AdmisionResource extends JsonResource
             'HoraFin' => $this->Cita->HoraFin,
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,
+            'IdRecetaV' => $this->IdRecetaV,
+            
 
             // Financiamiento:
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -60,6 +62,8 @@ class AdmisionResource extends JsonResource
             'IdEstadoCita' => $this->Cita->IdEstadoCita,
             'IdProductoCita' => $this->Cita->IdProducto,
             'IdCita' => $this->Cita->IdCita,
+            'IdEmpleadoPrueba' => $this->Cita->IdEmpleadoPrueba,
+            'EsPrograma' => $this->Cita->EsPrograma,
 
             'IdFua' => $this->Fua->IdFua,
         ];

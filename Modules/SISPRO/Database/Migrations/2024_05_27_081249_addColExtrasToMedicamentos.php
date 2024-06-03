@@ -14,11 +14,11 @@ class AddColExtrasToMedicamentos extends Migration
     public function up()
     {
         Schema::connection('sispro')->table('m_medicamentos', function (Blueprint $table) {
-            $table->string('Petitorio')->nullable();
-            $table->string('Unidad')->nullable();
-            $table->datetime('FechaBaja')->nullable();
-            $table->datetime('FechaActualiza')->nullable();
-            $table->boolean('Actualizado')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_medicamentos', 'Petitorio')) $table->string('Petitorio')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_medicamentos', 'Unidad')) $table->string('Unidad')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_medicamentos', 'FechaBaja')) $table->datetime('FechaBaja')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_medicamentos', 'FechaActualiza')) $table->datetime('FechaActualiza')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_medicamentos', 'Actualizado')) $table->boolean('Actualizado')->nullable();
         });
     }
 

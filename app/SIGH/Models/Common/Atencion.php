@@ -108,6 +108,7 @@ class Atencion extends ModelSIGH
         'AlturaUterina',
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
+        'CondicionMaterna',
 
         // (new)
         'IdFua',
@@ -116,6 +117,7 @@ class Atencion extends ModelSIGH
     protected $casts = [
         'FechaIngreso' => 'date',
         'FechaEgreso' => 'date',
+        'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
         'FechaParto' => 'date',
         'FechaEgresoAdministrativo' => 'date',
@@ -154,6 +156,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas' => 'integer',
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
+        'CondicionMaterna' => 'integer',
     ];
 
     protected $appends = [
@@ -339,7 +342,6 @@ class Atencion extends ModelSIGH
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
-
 
     public function movimientoHistoriaClinia()
     {
@@ -597,6 +599,11 @@ class Atencion extends ModelSIGH
     public function sisFua()
     {
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
     }
 
     // Interconsultas
@@ -1036,7 +1043,12 @@ class Atencion extends ModelSIGH
         $this->EdadGestacionalDias = $request['Gestante.EdadGestacionalDias'] ?? null;
         $this->FechaParto = $request['Gestante.FechaParto'] ? Carbon::parse($request['Gestante.FechaParto'])->format('d-m-Y') : null;
         $this->FechaProbableParto = $request['Gestante.FechaProbableParto'] ? Carbon::parse($request['Gestante.FechaProbableParto'])->format('d-m-Y') : null;
+        $this->FechaUltimaMenstruacion = $request['Gestante.FechaUltimaMenstruacion'] ? Carbon::parse($request['Gestante.FechaUltimaMenstruacion'])->format('d-m-Y') : null;
         $this->save();
+        $this->Paciente->IdCondicionMaterna = $this->idCondicionMaterna;
+        $this->Paciente->FechaUltimaMenstruacion = optional($this->FechaUltimaMenstruacion)->format('d-m-Y');
+        $this->Paciente->FechaProbableParto = optional($this->FechaProbableParto)->format('d-m-Y');
+        $this->Paciente->save();
 
         // GUARDAR ANTECEDENTES
         $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros'] ?? null;

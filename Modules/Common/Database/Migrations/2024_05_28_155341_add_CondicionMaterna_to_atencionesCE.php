@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddTipoToEstablecimientosTable extends Migration
+class AddCondicionMaternaToAtencionesCE extends Migration
 {
     /**
      * Run the migrations.
@@ -13,9 +13,9 @@ class AddTipoToEstablecimientosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
-            $table->string('Tipo')->nullable();
-          
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
+            $table->boolean('CondicionMaterna')->default(false);
+
 
 
         });
@@ -28,9 +28,8 @@ class AddTipoToEstablecimientosTable extends Migration
      */
     public function down()
     {
-        Schema::connection('sigh')->table('Establecimientos', function (Blueprint $table) {
-            $table->dropColumn('Tipo');
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
+            $table->dropColumn('CondicionMaterna');
         });
     }
-   
 }

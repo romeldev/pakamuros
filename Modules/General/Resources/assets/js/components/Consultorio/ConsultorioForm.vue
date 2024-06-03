@@ -92,7 +92,7 @@
                                                     :error="form.errors.has('EsPuntoCarga')"
                                                     :error-messages="form.errors.get('EsPuntoCarga')"
                                                 ></v-checkbox>
-                                            </v-col>                                            
+                                            </v-col>
                                             <!-- Color -->
                                             <v-col cols="12" sm="6">
                                                 <v-text-field dense outlined
@@ -124,6 +124,17 @@
                                                     :error="form.errors.has('TiempoPromedioAtencion')"
                                                     :error-messages="form.errors.get('TiempoPromedioAtencion')"
                                                 ></v-text-field>
+                                            </v-col>
+                                            <!-- GeneraFuaEnBuzon -->
+                                            <v-col cols="12">
+                                                <v-checkbox dense outlined
+                                                    class="custom-checkbox"
+                                                    label="FUA se genera en el buzón"
+                                                    v-model="form.GeneraFuaEnBuzon"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('GeneraFuaEnBuzon')"
+                                                    :error-messages="form.errors.get('GeneraFuaEnBuzon')"
+                                                ></v-checkbox>
                                             </v-col>
                                         </v-row>
                                     </v-card-text>
@@ -225,7 +236,7 @@
                                             </v-col>
                                             <!-- EdadMaxima -->
                                             <v-col cols="12" sm="6">
-                                                <v-text-field dense outlined                                                     
+                                                <v-text-field dense outlined
                                                     label="Edad máxima"
                                                     v-model="form.EdadMaxima"
                                                     hide-details="auto"
@@ -299,7 +310,37 @@
                                                     v-model="form.GeneraFuaEnCita"
                                                     hide-details="auto"
                                                     :error="form.errors.has('GeneraFuaEnCita')"
-                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"                                                    
+                                                    :error-messages="form.errors.get('GeneraFuaEnCita')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Registra Condición Materna"
+                                                    v-model="form.RegistraCondicionMaterna"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('RegistraCondicionMaterna')"
+                                                    :error-messages="form.errors.get('RegistraCondicionMaterna')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Usa Módulo Odontológico"
+                                                    v-model="form.UsaModuloOdontologico"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('UsaModuloOdontologico')"
+                                                    :error-messages="form.errors.get('UsaModuloOdontologico')"
+                                                ></v-checkbox>
+                                            </v-col>
+                                            <v-col cols="12" class="py-0">
+                                                <v-checkbox dense
+                                                    class="custom-checkbox"
+                                                    label="Sincroniza resultados laboratorio"
+                                                    v-model="form.SincronizaLab"
+                                                    hide-details="auto"
+                                                    :error="form.errors.has('SincronizaLab')"
+                                                    :error-messages="form.errors.get('SincronizaLab')"                                                    
                                                 ></v-checkbox>
                                             </v-col>
                                         </v-row>
@@ -373,28 +414,33 @@ export default {
                 Activo: null,
                 IdProducto: null,
                 EsPuntoCarga: null,
-                
+
                 IdTipoSexo: null,
                 IdTipoEdad: null,
                 EdadMinima: null,
                 EdadMaxima: null,
-                
+
                 GeneraFuaEnCita: null,
                 CostoCeroCe: null,
                 RequiereTriaje: null,
                 UsaModuloNinoSano: null,
                 UsaModuloMaterno: null,
-                
+
                 EsTriajeEmer: null,
                 EsTopicoEmer: null,
                 EsObservacionEmer: null,
-                
+
                 CodigoRenaes: null,
                 TiempoPromedioAtencion: null,
                 Color:null,
+                RegistraCondicionMaterna: null,
+                UsaModuloOdontologico: null,
+
+                SincronizaLab:null,
 
 
                 ServiciosSis: [],
+                GeneraFuaEnBuzon: false,
             }),
 
             meta: {
@@ -417,7 +463,7 @@ export default {
             if(!this.loadedMeta) await this.getMeta()
 
             if(action!=='create'){
-                const itemTmp = JSON.parse(JSON.stringify(item));
+                const itemTmp = JSON.parse(JSON.stringify(item));                
                 this.form.fill(itemTmp)
             }
         },
@@ -465,7 +511,7 @@ export default {
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
                 const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdConsultorio}`
-                const {data} = await this.form.submit(method, url)                
+                const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
                     this.$toast('success', 'Consultorio registrado!')

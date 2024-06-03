@@ -9,27 +9,25 @@ use Illuminate\Foundation\Http\FormRequest;
 class ConsultaSaveRequest extends FormRequest
 {
     /**
-     * Determina si el usuario tiene autorización
-     * @return bool
-     */
-    public function authorize()
-    {
-        return true;
-    }
-
-    /**
      *  Reglas de validación que se aplicaran al request
      * @return array
      */
     public function rules()
     {
+        //get params FROM URL
+        $atencion = $this->route('atencion');
+        $RegistraCondMat = $atencion->ServicioIngreso->RegistraCondicionMaterna;
+        $EsGestante = $this->input('Gestante.IdCondicionMaterna') == 1;
+        $rule = $EsGestante ? 'required' : 'nullable';
+        $rule_altura = $EsGestante && $RegistraCondMat ? 'required' : 'nullable';
         return [
-            'Gestante.AlturaUterina' => 'nullable|regex:/^\d+(\.\d{1,2})?$/',
-            'Gestante.IdCondicionMaterna' => 'nullable|integer',
+            'Gestante.AlturaUterina' => $rule_altura . '|regex:/^\d+(\.\d{1,2})?$/',
+            'Gestante.IdCondicionMaterna' => $rule . '|integer',
+            'Gestante.FechaUltimaMenstruacion' => $rule . '|date:Y-m-d',
+            'Gestante.FechaProbableParto' => $rule . '|date:Y-m-d',
             'Gestante.FechaParto' => 'nullable|date:Y-m-d',
-            'Gestante.FechaProbableParto' => 'nullable|date:Y-m-d',
-            'Gestante.EdadGestacionalSemanas' => 'nullable|integer|gt:0',
-            'Gestante.EdadGestacionalDias' => 'nullable|integer|gt:0',
+            'Gestante.EdadGestacionalSemanas' => $rule . '|integer|gte:0',
+            'Gestante.EdadGestacionalDias' => $rule . '|integer|gte:0',
         ];
     }
 

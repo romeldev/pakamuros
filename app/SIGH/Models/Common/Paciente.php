@@ -75,6 +75,7 @@ class Paciente extends ModelSIGH
         'NroOrdenHijo',
         'Sector',
         'Sectorista',
+        'EsGestante',
 
         'madreDocumento',
         'madreApellidoPaterno',
@@ -97,6 +98,11 @@ class Paciente extends ModelSIGH
 
         'Imagen',
         'Firma',
+        //Gestante
+        'IdCondicionMaterna',
+        'FechaUltimaMenstruacion',
+        'FechaProbableParto',
+
     ];
 
     protected $casts = [
@@ -129,6 +135,9 @@ class Paciente extends ModelSIGH
 
         'madreTipoDocumento' => 'integer',
         'padreTipoDocumento' => 'integer',
+        'IdCondicionMaterna' => 'integer',
+        'FechaUltimaMenstruacion' => 'date',
+        'FechaProbableParto' => 'date',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -587,6 +596,20 @@ class Paciente extends ModelSIGH
         return $this->belongsTo(GradoInstruccion::class, 'IdGradoInstruccion', 'IdGradoInstruccion')->withDefault();
     }
 
+    public function lastAtencionGestante()
+    {
+        return $this->hasOne(Atencion::class, 'IdPaciente', 'IdPaciente')
+            ->where('idCondicionMaterna', 1)
+            ->where(function ($query) {
+                $query->where('EdadGestacionalSemanas', '>', 0)
+                    ->orWhere('EdadGestacionalDias', '>', 0);
+            })
+            ->whereHas('Cuenta', function ($query) {
+                $query->whereNotIn('IdEstado', [5, 9]);
+            })
+            ->latest('FechaIngreso')->withDefault();
+    }
+
     public function verificarRepetidos()
     {
         $otroPaciente = Paciente::where([
@@ -656,4 +679,29 @@ class Paciente extends ModelSIGH
             'NombreEdad' => "Horas"
         ];
     }
+
+    public function getEdadGestacionalSemanasAttribute()
+    {
+        if (!$this->lastAtencionGestante->IdAtencion) return null;
+        $fechaAtencion = $this->lastAtencionGestante->FechaIngreso;
+        $semanas = $this->lastAtencionGestante->EdadGestacionalSemanas;
+        $dias = $this->lastAtencionGestante->EdadGestacionalDias;
+        $dias = $dias + ($semanas * 7);
+        $diff = $fechaAtencion->diffInDays(now());
+        $dias = $dias + $diff;
+        return (int)floor($dias / 7);
+    }
+
+    public function getEdadGestacionalDiasAttribute()
+    {
+        if (!$this->lastAtencionGestante->IdAtencion) return null;
+        $fechaAtencion = $this->lastAtencionGestante->FechaIngreso;
+        $semanas = $this->lastAtencionGestante->EdadGestacionalSemanas;
+        $dias = $this->lastAtencionGestante->EdadGestacionalDias;
+        $dias = $dias + ($semanas * 7);
+        $diff = $fechaAtencion->diffInDays(now());
+        $dias = $dias + $diff;
+        return $dias % 7;
+    }
+
 }

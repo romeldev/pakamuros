@@ -11,12 +11,21 @@ use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
+use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+<<<<<<< HEAD
+<<<<<<< HEAD
+
+        dd('test....');
+=======
+        dd('test...');
+>>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
+=======
 
         dd('test...');
         $paquete = Paquete::find(403);
@@ -86,6 +95,7 @@ class TestController extends Controller
         }
 
         return $files;
+>>>>>>> b688ac5e34bf8bfbf368ca8850f0dcd2d58d3f10
     }
 
     function createPaquete()
@@ -153,6 +163,11 @@ class TestController extends Controller
             }
         }
         return $position;
+<<<<<<< HEAD
+        $fua = Fua::where('IdAtencion', 723590)->first();
+        dd($fua->getTrama('2024', '05'));
+=======
+>>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
     }
 
     public function seed()

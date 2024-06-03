@@ -39,5 +39,17 @@ export default {
             to: { name: "sis.sync-catalogo" },
             clave: "SyncCatalogos",
         },
+        {
+            icon: "mdi-layers-triple",
+            title: "Fua Masivo",
+            to: { name: "sis.masivo" },
+            clave: "SisMasivo",
+        },
+        {
+            icon: "mdi-database",
+            title: "Configuración FUA",
+            to: { name: "sis.config-fua" },
+            clave: "SisConfigFua",
+        },
     ],
 };
