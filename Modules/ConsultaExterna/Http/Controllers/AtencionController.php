@@ -381,4 +381,28 @@ class AtencionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $atencion->load([
+            'Diagnosticos',
+        ]);
+
+        // dd($atencion->toArray());
+
+        $view = view('consultaexterna::reports.historia', compact('atencion'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+
+    }
 }
