@@ -66,6 +66,7 @@ class Servicio extends ModelSIGH {
         'RegistraCondicionMaterna',
         'UsaModuloOdontologico',
         'GeneraFuaEnBuzon',
+        'GeneraOrden',
     ];
 
     protected $casts = [
@@ -84,6 +85,7 @@ class Servicio extends ModelSIGH {
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
         'GeneraFuaEnBuzon' => 'boolean',
+        'GeneraOrden' => 'boolean',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
