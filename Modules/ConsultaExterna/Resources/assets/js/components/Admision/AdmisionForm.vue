@@ -198,7 +198,7 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <v-col cols="12" class="pb-0" v-if="form.SincronizaLab == '1'">
+                                            <v-col cols="12" class="pb-0" v-if="form.GeneraOrden">
                                                 <label>
                                                     <input type="checkbox" 
                                                     
@@ -639,6 +639,7 @@ export default {
                 EsPrograma: '0',
                 OrdenExterna: null,
                 SincronizaLab: null,
+                GeneraOrden:false
 
 
             }),
@@ -871,6 +872,7 @@ export default {
                 this.form.IdEspecialidad = programacion.IdEspecialidad
                 this.form.IdServicioIngreso = programacion.IdServicio
                 this.form.SincronizaLab = programacion.SincronizaLab
+                this.form.GeneraOrden = programacion.GeneraOrden
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraInicio = item.HoraInicio

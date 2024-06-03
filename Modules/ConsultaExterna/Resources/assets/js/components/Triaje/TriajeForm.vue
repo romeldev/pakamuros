@@ -486,8 +486,11 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
-                    this.form.CondicionMaterna = item.CondicionMaterna
+                    //this.form.CondicionMaterna = item.CondicionMaterna
                     this.form.Pab = item.TriajePab
+
+                    console.log('obtengodatosform------>',this.form);
+                    console.log('obtengodatosCondicionMaterna------>',item.CondicionMaterna);
  
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
@@ -497,13 +500,13 @@ export default {
 
                     if(esgestante == 1){
                         this.isdisabled = true; //deshabilita
-                        this.form.CondicionMaterna = 1;
+                        this.form.CondicionMaterna = item.CondicionMaterna;
                     }else if(esgestante == 0){
                         this.isdisabled = false; //true
-                        this.form.CondicionMaterna = 0;
+                        this.form.CondicionMaterna = item.CondicionMaterna;
                     }else{
                         this.isdisabled = false; //true
-                        this.form.CondicionMaterna = null;
+                        this.form.CondicionMaterna = item.CondicionMaterna;
                     }
 
                     console.log('paciente--->',item.Paciente.EsGestante)
