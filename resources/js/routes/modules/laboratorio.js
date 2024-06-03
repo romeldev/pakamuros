@@ -61,6 +61,7 @@ let temp = [
         name: "lb.reportes.atencion.diaria",
         component: require('@moduleLab/views/reports/AtencionDiaria.vue').default
     },
+   
 ];
 
 export default [

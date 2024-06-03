@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi">
+            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi" v-if="!readonly">
                 Nueva
             </v-btn>
         </v-card-subtitle>
@@ -20,12 +20,35 @@
                 height="300px"
             >
                 <template v-slot:[`item.Resultado`]="{ item, index }" >
-                    <input v-model="item.Resultado"
+                    <select v-if="item.Codigo=='407'"
+                        v-model="item.Resultado"
                         :class="{
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
-                        :readonly="false"
+                    >
+                        <option value="0">NORMAL</option>
+                        <option value="1">PATOLOGICO</option>
+                    </select>
+
+                    <!-- Consejeria nutricional -->
+                    <select v-else-if="item.Codigo=='307'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                        <option value="1">SI</option>
+                    </select> 
+
+                    <input v-else
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >

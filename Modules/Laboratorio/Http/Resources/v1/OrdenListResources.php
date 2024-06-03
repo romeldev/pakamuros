@@ -17,6 +17,8 @@ class OrdenListResources extends JsonResource
     {
         return [
             'IdOrdenLaboratorio'    => $this->IdOrdenLaboratorio,
+            'TipoReferencia'        => $this->TipoReferencia,
+            'CodigoReferencia'      => $this->CodigoReferencia,
             'IdCuenta'              => $this->id_atencion,
             'IdReceta'              => $this->IdReceta,
             'ApellidosNombres'      => $this->ApellidosNombres,
@@ -25,16 +27,17 @@ class OrdenListResources extends JsonResource
             'Sexo'                  => $this->Sexo,
             'Edad'                  => $this->Edad,
             'Estado'                => $this->Estado,
-            'EstadoColor'           => $this->Estado == 'Ingresado' ? 'primary' : ($this->Estado == 'Procesando' ? 'warning' : "success"),
+            'EstadoColor'           => $this->Estado == 'Completado' ? 'success' : ($this->Estado == 'Ingresado' ? 'primary' : ($this->Estado == 'Procesando' ? 'warning' : "error")),
+            // 'RequierePago'          => optional($this->FuenteFinanciamiento->TipoFinanciamiento)->GeneraPago ?? false,
             'EstadoImpresion'       => $this->EstadoImpresion,
             'NumeroImpresion'       => $this->NumeroImpresion == 0 ? null : $this->NumeroImpresion . ' Impreso',
             'EstadoColorImpresion'  => $this->EstadoImpresion == 'Impreso' ? 'error' : '',
             'FechaCreacion'         => $this->FechaCreacion,
             'DescripcionServicio'   => $this->DescripcionServicio,
-            'DescripcionProcedencia'=> $this->DescripcionProcedencia,
+            'DescripcionProcedencia' => $this->DescripcionProcedencia,
             'TipoServicio'          => $this->TipoServicio,
             'CustomViews'           => $this->CustomViews,
-            'Areas'                 => $this->Areas->map(function($area){
+            'Areas'                 => $this->Areas->map(function ($area) {
                 return [
                     'IdAreaLaboratorio' => $area->IdAreaLaboratorio,
                     'Nombre'            => $area->Nombre,

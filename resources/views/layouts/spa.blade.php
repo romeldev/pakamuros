@@ -1,9 +1,10 @@
 @php
     use Modules\Common\Models\Parametro;
     use Illuminate\Support\Facades\Storage;
-    $pathLogoApp = Parametro::findKey('IMAGEN.APP');
+    $pathLogoApp = Parametro::findKey('IMAGEN.APP');       
     //$urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
     $urlLogo="/storage/".$pathLogoApp;
+    
 @endphp
 
 <!doctype html>

@@ -39,7 +39,7 @@ class FuaRequest extends FormRequest
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => 'required',
-            'NumeroDocumento' => 'required',
+            'NumeroDocumento' => 'required|string|max:10',
             'NumeroHistoria' => 'required',
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
@@ -97,6 +97,9 @@ class FuaRequest extends FormRequest
             // 'Smis.*.Resultado' => 'required',
 
             'Observacion' => 'nullable|string|max:250',
+
+            'CodigoAutorizacion' => 'nullable|regex:/^\d+-\d+-\d+$/',
+            'FuaVinculado' => 'nullable|regex:/^\d+-\d+-\d+$/',
         ];
 
         if(isset($this->Smis[0])){

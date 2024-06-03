@@ -31,6 +31,7 @@ Route::prefix('sis')->group(function() {
     Route::post('paquetes/{paquete}/enviar', 'PaqueteController@enviar');
     Route::post('paquetes/{paquete}/consultar', 'PaqueteController@consultar');
     Route::post('paquetes/{paquete}/download-zip', 'PaqueteController@downloadZip');
+    Route::post('paquetes/{paquete}/generate-zip', 'PaqueteController@generateZip');
 
     Route::get('paquetes/{paquete}/consultar-observaciones-oc', 'PaqueteController@consultarObservacionesOc');
     Route::get('paquetes/{paquete}/observaciones-trama', 'PaqueteController@observacionesTrama');
@@ -61,6 +62,12 @@ Route::prefix('sis')->group(function() {
 
     Route::get('sync-catalogo', 'SyncCatalogoController@index');
     Route::put('sync-catalogo/{syncCatalogo}/sync', 'SyncCatalogoController@sync');
-    
-    
+
+
+    Route::get('masivo/buzon', 'MasivoController@buzon');
+
+    Route::get('masivo/buzon/item', 'MasivoController@item');
+
+    Route::get('config-fua', 'SisController@configFua');
+    Route::post('config-fua', 'SisController@saveConfigFua');
 });

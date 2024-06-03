@@ -3,6 +3,8 @@
 namespace Modules\Laboratorio\Models\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
+use App\Http\Controllers\Laboratorio\OrdenLaboratorioController;
+use App\Models\FuenteFinanciamiento;
 use App\User;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
@@ -10,7 +12,10 @@ use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\RecetaServ;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
 use Modules\Laboratorio\Models\InterLabCabecera;
+use Modules\Laboratorio\Models\InterLabDetalle;
 
 use function PHPUnit\Framework\returnSelf;
 
@@ -84,6 +89,10 @@ class Orden extends ModelBase
         );
     }
 
+    public function fuenteFinanciamiento(){
+        return $this->belongsTo(FuenteFinanciamiento::class, 'IdTipoSeguro', 'IdFuenteFinanciamiento')->withDefault();
+    }
+
     public function customViews()
     {
         return $this->hasMany(Examen::class, 'IdOrdenLaboratorio', 'IdOrdenLaboratorio')->whereNotNull("custom_view");
@@ -94,16 +103,27 @@ class Orden extends ModelBase
         return $this->hasMany(Examen::class, 'IdOrdenLaboratorio', 'IdOrdenLaboratorio');
     }
 
-    public function atencion(){
-        return $this->belongsTo(Atencion::class, 'id_atencion','IdCuentaAtencion');
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'id_atencion', 'IdCuentaAtencion');
     }
 
-    public function interLabCabecera(){
+    public function interLabCabecera()
+    {
         return $this->hasOne(InterLabCabecera::class, 'num_orden', 'IdOrdenLaboratorio')->withDefault();
     }
 
-    public function receta(){
+    public function receta()
+    {
         return $this->belongsTo(RecetaServ::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
+    public function examenesAutomaticos()
+    {
+        $exams = $this->examenes()->whereHas('plantilla', function ($q) {
+            $q->where('automatico', 1);
+        })->with('plantilla')->without(['pruebas', 'empleadoVerifico', 'empleadoValido'])->get();
+        return  $exams;
     }
 
     public function tipoServicio()
@@ -118,7 +138,8 @@ class Orden extends ModelBase
         );
     }
 
-    public function getEstadoColorTextAttribute(){
+    public function getEstadoColorTextAttribute()
+    {
         $data = [
             'Procesando' => 'warning',
             'Completado' => 'success',
@@ -127,17 +148,18 @@ class Orden extends ModelBase
         return $this->Estado ? $data[$this->Estado] : 'error';
     }
 
-    public function updateEstado(){
+    public function updateEstado()
+    {
         $estado = 'Completado';
         $examenes = $this->examenes()->get();
-        $examenes->each(function($examen) use(&$estado){
+        $examenes->each(function ($examen) use (&$estado) {
             if (!$examen->child) {
-                $examen->Childs->each(function($child) use(&$estado){
+                $examen->Childs->each(function ($child) use (&$estado) {
                     if (!$child->IdEmpleadoValido) {
                         $estado = 'Procesando';
                     }
                 });
-            }else{
+            } else {
                 if (!$examen->IdEmpleadoValido) {
                     $estado = 'Procesando';
                 }
@@ -150,7 +172,8 @@ class Orden extends ModelBase
         }
     }
 
-    public function despacharReceta(){
+    public function despacharReceta()
+    {
         if ($this->TipoReferencia != 'N° Orden') return;
         $receta = $this->receta;
         if (!$receta->idReceta) return;
@@ -161,7 +184,7 @@ class Orden extends ModelBase
         $this->load('examenes.servicioByCodigoSis');
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) {
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function ($detalle) {
                 RecetaDetalle::where('idReceta', $detalle->idReceta)
                     ->where('idItem', $detalle->idItem)
                     ->update(['idEstadoDetalle' => 2]);
@@ -169,7 +192,8 @@ class Orden extends ModelBase
         }
     }
 
-    public function revertirReceta(){
+    public function revertirReceta()
+    {
         if ($this->TipoReferencia != 'N° Orden') return;
         $receta =  $this->receta;
         if (!$receta->idReceta) return;
@@ -181,11 +205,157 @@ class Orden extends ModelBase
         $items = [];
         foreach ($this->examenes as $key => $examen) {
             if (!$examen->servicioByCodigoSis) continue;
-            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function($detalle) use (&$items) {
+            $recetaDetalle->where('idItem', $examen->servicioByCodigoSis->IdProducto)->each(function ($detalle) use (&$items) {
                 RecetaDetalle::where('idReceta', $detalle->idReceta)
                     ->where('idItem', $detalle->idItem)
                     ->update(['idEstadoDetalle' => 1]);
             });
+        }
+    }
+
+    public function insertInInterfazado()
+    {
+
+        $examenes = $this->examenesAutomaticos();
+        if (count($examenes)) {
+            $interCab = InterLabCabecera::where('num_orden', $this->IdOrdenLaboratorio)->first();
+            if (!$interCab) {
+                $interCab = $this->insertInterLabCabecera();
+            }
+            $current_exams = $interCab->detalles()->pluck('cptCodigo')->toArray();
+            $examenes = $examenes->filter(function ($item) use ($current_exams) {
+                return !in_array($item->plantilla->codigo, $current_exams);
+            });
+            $detalles = $examenes->map(function ($item) {
+                $plant = $item->plantilla;
+                $interDet = new InterLabDetalle();
+                $interDet->cptCodigo = $plant->codigo;
+                $interDet->cpt = $item->Descripcion;
+                $interDet->DNI = '00000000';
+                $interDet->item = $item->Descripcion;
+                $interDet->idEstado = 1;
+                $interDet->und = "S/N";
+                return $interDet;
+            });
+
+            $interCab->detalles()->saveMany($detalles);
+            return $interCab;
+        }
+        return null;
+    }
+
+    public function insertInterLabCabecera()
+    {
+        $paciente = $this->paciente;
+        $medico = $this->medico;
+        $servicio = $this->servicio;
+        $userMedico = $medico->empleado ?? null;
+
+        $interCab = new InterLabCabecera;
+        $interCab->num_orden = $this->IdOrdenLaboratorio;
+        if ($paciente) {
+            $interCab->aPaterno = $paciente->ApellidoPaterno;
+            $interCab->aMaterno = $paciente->ApellidoMaterno;
+            $interCab->primerNombre = $paciente->PrimerNombre;
+            $sNombre = $paciente->SegundoNombre . ' ' . $paciente->TercerNombre;
+            $interCab->segundoNombre = trim($sNombre);
+            $interCab->sexo = $paciente->IdTipoSexo == 1 ? 'M' : 'F';
+            $interCab->Historia = $paciente->NroHistoriaClinica;
+        } else {
+            $interCab->Historia = $this->NroHistoriaClinica;
+            $partes = explode(' ', $this->ApellidosNombres);
+            $interCab->aPaterno = $partes[0];
+            $interCab->aMaterno = $partes[1];
+            $interCab->primerNombre = $partes[2];
+            $sNombre = '';
+            if (count($partes) > 3) {
+                $sNombre = implode(" ", array_slice($partes, 3));
+            }
+            $interCab->segundoNombre = $sNombre;
+            $interCab->sexo = str_contains(strtoupper($this->PacienteNombre), 'FEMENINO') ? 'F' : 'M';
+        }
+        $paciente = needle($paciente);
+        $interCab->PacienteEmail = $paciente->Email ?? "S/N";
+        $interCab->PacienteId = $paciente->IdPaciente ?? "00";
+        $interCab->PacienteTipoDocumento = $paciente->IdDocIdentidad ?? 1;
+        $interCab->PacienteDocumento = $paciente->NroDocumento ?? $this->NroDocumento;
+        $interCab->fnacimiento = $paciente->FechaNacimiento ?? Carbon::now()->format('Y-m-d');
+
+
+        $interCab->PacienteFiliacion = '00';
+        $interCab->cama = "00";
+        $interCab->dxCodigo = "00";
+        $interCab->dx = "S/N";
+        $interCab->medicoDNI = optional($userMedico)->DNI ? substr($userMedico->DNI, 0, 8) : 'S/N';
+        $interCab->medicoDocIdent = $userMedico->DNI ?? 'S/N';
+        $interCab->medico = $userMedico->FullName ?? 'S/N';
+        $interCab->medicoColegiatura = $medico->Colegiatura ?? 'S/N';
+        $interCab->servicioCodigo = $servicio->Codigo ?? 'S/N';
+        $interCab->servicio = $servicio->Nombre ?? 'S/N';
+        $interCab->isEstado = true;
+        $interCab->fechaHoraMuestra = Carbon::now()->format('Y-m-d H:i:s');
+        $interCab->save();
+        return $interCab;
+    }
+
+    public static function storeInCita($IdCuenta, $IdOrden, $IdTomaMuestra, $EsPrograma)
+    {
+        try {
+            DB::beginTransaction();
+            $cuenta = Atencion::where('IdCuentaAtencion', $IdCuenta)->first();
+            $ordenMed = RecetaServ::where('IdReceta', $IdOrden)->with(['Detalles.Item'])->first();
+            $paciente = $cuenta->paciente;
+            $orden = new Orden();
+            $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
+            $generaPago = $cuenta->tipoFinanciamiento->GeneraReciboPago;
+            $estado = $generaPago ? 'Pendiente Pago' : 'Ingresado';
+            $orden->TipoReferencia = $generaPago ? 'N° Boleta' : 'N° Orden';
+            $orden->CodigoReferencia = $generaPago ? null : $IdOrden;
+            $orden->IdPaciente = $paciente->IdPaciente;
+            $orden->NroHistoriaClinica = $paciente->NroHistoriaClinica;
+            $orden->NroDocumento = $paciente->NroDocumento;
+            $orden->ApellidosNombres = $paciente->ApellidosNombres;
+            $orden->DireccionDomicilio = $paciente->DireccionDomicilio;
+            $orden->Sexo = $paciente->Sexo->Descripcion;
+            $orden->Edad = $paciente->EdadText;
+            $orden->IdMedicoTratante = $ordenMed ? $ordenMed->idMedicoReceta : null;
+            $orden->DescripcionMedicoTratante = $ordenMed ? $ordenMed->medico->empleado->ApellidosNombres : null;
+            $orden->IdTomaMuestra = $IdTomaMuestra;
+            $orden->IdTipoSeguro = $cuenta->idFuenteFinanciamiento;
+            $orden->TipoSeguro = $cuenta->fuenteFinanciamiento->Descripcion;
+            $orden->IdServicio = $servicio->IdServicio;
+            $orden->DescripcionServicio = $servicio->Nombre;
+            $orden->IdProcedencia = $servicio->IdTipoServicio;
+            $orden->DescripcionProcedencia = $servicio->tipoServicio->Descripcion;
+            $orden->TriajeCOVID = false;
+            $orden->Estado = $estado;
+            $orden->EsPrograma = $EsPrograma;
+            $orden->id_atencion = $IdCuenta;
+            $orden->empleado_id = auth()->id();
+            $orden->IdReceta = $ordenMed ? $IdOrden : null;
+            $orden->EstadoImpresion = 'No Impreso';
+            $orden->save();
+            //despachar receta
+            $orden->despacharReceta();
+            //save examenes
+            if ($ordenMed) {
+                $detalles = $ordenMed->Detalles;
+                $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+                foreach ($examenes as  $value) {
+                    $controller = new OrdenLaboratorioController();
+                    $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
+                    for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                        $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                    }
+                }
+            }
+            \App\Models\Auditoria::Registrar($orden->empleado_id, 'OrdenesLaboratorio', 'Registrar',  $orden->IdOrdenLaboratorio);
+            $orden->insertInInterfazado();
+            DB::commit();
+            event(new OrdenEvent($orden->IdOrdenLaboratorio, "Registrar", $orden->empleado_id));
+        } catch (\Throwable $th) {
+            DB::rollback();
+            throw new \Exception($th->getMessage());
         }
     }
 }
