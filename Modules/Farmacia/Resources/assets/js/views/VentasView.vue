@@ -19,7 +19,7 @@ export default {
             this.$refs.listRef.getData(false)
             this.$refs.listRef.ticket(item)
             await this.$nextTick();
-            this.$refs.listRef.onPrint('direct')
+            // this.$refs.listRef.onPrint('direct')
 
         }
     }
