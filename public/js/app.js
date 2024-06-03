@@ -547764,7 +547764,6 @@ var map = {
 	"./emergencia.js": "./resources/js/config/reports/modules/emergencia.js",
 	"./estadistica.js": "./resources/js/config/reports/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/config/reports/modules/farmacia.js",
-	"./his.js": "./resources/js/config/reports/modules/his.js",
 	"./hospitalizacion.js": "./resources/js/config/reports/modules/hospitalizacion.js",
 	"./laboratorio.js": "./resources/js/config/reports/modules/laboratorio.js"
 };
@@ -548065,49 +548064,6 @@ __webpack_require__.r(__webpack_exports__);
     },
     clave: "id_saldos",
     color: "error"
-  }]
-});
-
-/***/ }),
-
-/***/ "./resources/js/config/reports/modules/his.js":
-/*!****************************************************!*\
-  !*** ./resources/js/config/reports/modules/his.js ***!
-  \****************************************************/
-/*! exports provided: default */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony default export */ __webpack_exports__["default"] = ({
-  icon: "mdi-file-document",
-  clave: "CONSULTA EXTERNA",
-  title: "His",
-  color: "",
-  items: [{
-    icon: "mdi-file-document-multiple",
-    title: "Hisear Atenciones",
-    to: {
-      name: "externa.reportes.hisConfig"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }, {
-    icon: "mdi-file-document",
-    title: "Imprime Formato HIS",
-    to: {
-      name: "externa.reportes.his2"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
-  }, {
-    icon: "mdi-file-document",
-    title: "Imprime Formato HIS",
-    to: {
-      name: "externa.reportes.his2"
-    },
-    clave: "ID_ImprimeFormatoHIS",
-    color: ""
   }]
 });
 
