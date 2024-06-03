@@ -25,14 +25,23 @@
         </v-col>
         <!-- SolicitudesProcedimientos -->
         <v-col cols="12">
-            <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+            <v-card outlined>
+                <v-card-subtitle class="warning--text py-2">
+                    <v-icon color="warning" class="mr-2">mdi-alert</v-icon>
+                    <b>SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)</b>
+                </v-card-subtitle>
+                <v-card-text class="warning--text pb-0">
+                    Esta opción ya no se encuentra disponible. Usar la opcion de "SOLICITUDES - APOYO DX Y PROCEDIMIENTOS"
+                </v-card-text>
+            </v-card>
+            <!-- <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
                 :readonly="readonly"
                 :IdCuenta="atencion.IdCuenta"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="solicitudesProcedimientos"
-            />
+            /> -->
         </v-col>
         <!-- OrdenTerapias -->
         <v-col cols="12">
