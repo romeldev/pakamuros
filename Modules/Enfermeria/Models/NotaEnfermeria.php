@@ -29,6 +29,7 @@ class NotaEnfermeria extends ModelBase {
         'DatosObjetivos',
         'Observacion',
         'IdSignoVital',
+        'Estado',
       
     ];
 
@@ -54,7 +55,10 @@ class NotaEnfermeria extends ModelBase {
         );
     }
 
-
+    // public function usuario()
+    // {
+    //     return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
+    // }
     public function responsable()
     {
         return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
@@ -96,23 +100,44 @@ class NotaEnfermeria extends ModelBase {
     }
 
     // Obtener los datos de IdServicio y Secuencia de AtencionesEstanciaHospitalaria
-    $atencion = Estancia::where('IdAtencion', $request->IdAtencion)->first();
+  //  $atencion = Estancia::where('IdAtencion', $request->IdAtencion)->first();
+     // Obtener el último registro de Estancia para el IdAtencion dado
+     $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
+     ->orderBy('Secuencia', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+     ->first();
+
+        if (!$atencion) {
+        return response()->json(['message' => 'No se encontró el registro de estancia para la atención proporcionada'], 404);
+}
     $idServicio = $atencion->IdServicio;
     $secuencia = $atencion->Secuencia;
+  //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
+     $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
+     ->orderBy('IdSignoVital', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+     ->first();
+
+    if (!$signoVital) {
+        return response()->json(['message' => 'No se encontró el registro de signos vitales para la atención proporcionada'], 404);
+    }
+
+    $idSignoVital = $signoVital->IdSignoVital;
 
     // Crear una nueva instancia de EnfNotas y asignar los valores
     $nota = new NotaEnfermeria();
     $nota->IdAtencion = $request->IdAtencion;
     $nota->IdServicio = $idServicio;
     $nota->SecEstancia = $secuencia; 
+    $nota->IdSignoVital = $idSignoVital; 
     $nota->IdResponsable = auth()->id(); 
     // $this->IdResponsable = auth()->id();
     $nota->FechaApertura = now();
     $this->FechaCierre = now();
+   // $nota->IdSignoVital = $request->IdSignoVital;
     $this->DatosSubjetivos = $request->DatosSubjetivos;
     $this->DatosObjetivos = $request->DatosObjetivos;
     $this->Observacion = $request->Observacion;
-    $this->IdSignoVital = $request->IdSignoVital;
+  //  $this->IdSignoVital = $request->IdSignoVital;
+    $nota->Estado = 0;
     // Asignar otros campos de la nota aquí
 
     // Guardar la nueva nota en la base de datos

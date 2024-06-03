@@ -27,6 +27,9 @@ class NotaEnfermeriaResource extends JsonResource
             'DatosObjetivos' => $this->DatosObjetivos,
             'Observacion' => $this->Observacion,
             'IdSignoVital' => $this->IdSignoVital,
+           // 'Estado' => $this->Estado,
+           'Estado' => $this->Estado == 0 ? 'Abierto' : 'Cerrado',
+       //    'Usuario' => $this->Usuario->ApellidosNombres,
           //  'Servicio' => $this->EstanciaActual->Servicio->Nombre,
 
             // // Relations

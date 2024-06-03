@@ -35,7 +35,7 @@
 
                             <v-card class="pa-3" style="background-color: #FFB6C1;"  >
                                 <v-card-text>
-                                    ¿Desea abrir una nueva nota de enfermería para el paciente {{ form.IdResponsable }}?
+                                    ¿Desea abrir una nueva nota de enfermería para el paciente {{ form.ApellidosNombres }}?
                                 </v-card-text>
                             </v-card>
                         </v-col>
