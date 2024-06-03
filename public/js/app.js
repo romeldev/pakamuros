@@ -85206,7 +85206,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", '0'), _defineProperty(_Form, "OrdenExterna", null), _defineProperty(_Form, "SincronizaLab", null), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", '0'), _defineProperty(_Form, "OrdenExterna", null), _defineProperty(_Form, "SincronizaLab", null), _defineProperty(_Form, "GeneraOrden", false), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -85449,7 +85449,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this6.getMeta();
             case 10:
               if (!(action === 'create')) {
-                _context2.next = 32;
+                _context2.next = 33;
                 break;
               }
               _context2.next = 13;
@@ -85461,6 +85461,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.form.IdEspecialidad = programacion.IdEspecialidad;
               _this6.form.IdServicioIngreso = programacion.IdServicio;
               _this6.form.SincronizaLab = programacion.SincronizaLab;
+              _this6.form.GeneraOrden = programacion.GeneraOrden;
               _this6.form.IdMedicoIngreso = programacion.IdMedico;
               _this6.form.FechaIngreso = _this6.$moment(programacion.Fecha).format('YYYY-MM-DD');
               _this6.form.HoraInicio = item.HoraInicio;
@@ -85474,18 +85475,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this6._tiposConsulta.length > 0) {
                 _this6.form.IdProductoCita = _this6._tiposConsulta[0].value;
               }
-              _context2.next = 39;
+              _context2.next = 40;
               break;
-            case 32:
-              _context2.next = 34;
+            case 33:
+              _context2.next = 35;
               return _this6.getAdmision(item.IdAtencion);
-            case 34:
+            case 35:
               admision = _context2.sent;
               admision.FechaIngreso = admision.FechaIngreso ? _this6.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null;
               admision.FechaReferencia = admision.FechaReferencia ? _this6.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null;
               _this6.form.fill(admision);
               _this6.getHistorial(_this6.form.Paciente.IdPaciente);
-            case 39:
+            case 40:
             case "end":
               return _context2.stop();
           }
@@ -87872,6 +87873,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         HoraFin: fechaInicio.add(duracion, 'minutes').format('HH:mm'),
         IdMedico: this.programacion.IdMedico,
         IdServicio: this.programacion.IdServicio,
+        SincronizaLab: this.programacion.SincronizaLab,
         IdEspecialidad: this.programacion.IdEspecialidad
       });
     }
@@ -122843,7 +122845,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         UsaModuloOdontologico: null,
         SincronizaLab: null,
         ServiciosSis: [],
-        GeneraFuaEnBuzon: false
+        GeneraFuaEnBuzon: false,
+        GeneraOrden: false
       }),
       meta: {
         servicios: [],
@@ -206289,7 +206292,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-table-eye")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
-  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_vm.form.SincronizaLab == "1" ? _c("v-col", {
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_vm.form.GeneraOrden ? _c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
@@ -249606,6 +249609,27 @@ var render = function render() {
         _vm.$set(_vm.form, "SincronizaLab", $$v);
       },
       expression: "form.SincronizaLab"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Genera Orden",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("GeneraOrden"),
+      "error-messages": _vm.form.errors.get("GeneraOrden")
+    },
+    model: {
+      value: _vm.form.GeneraOrden,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "GeneraOrden", $$v);
+      },
+      expression: "form.GeneraOrden"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {
