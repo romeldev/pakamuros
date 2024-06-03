@@ -21,5 +21,23 @@ export default {
             to: { name: "cqx.programaciones" },
             clave: "ProgramacionCqx",
         },
+        {
+            icon: "mdi-account-heart-outline",
+            title: "RQ Cardiológico",
+            to: { name: "cqx.rq.cardio" },
+            clave: "ProgramacionCqx",
+        },
+        {
+            icon: "mdi-alarm-plus",
+            title: "RQ Anestesiológico",
+            to: { name: "cqx.rq.anestesio" },
+            clave: "ProgramacionCqx",
+        },
+        {
+            icon: "mdi-medication-outline",
+            title: "RQ Otros",
+            to: { name: "cqx.rq.otros" },
+            clave: "ProgramacionCqx",
+        },
     ],
 };

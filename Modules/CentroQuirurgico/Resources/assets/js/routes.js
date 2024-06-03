@@ -55,4 +55,24 @@ export default [
             },
         ],
     },
+
+    // RQ
+
+    {
+        path: "/spa/cqx/rq/cardio",
+        name: "cqx.rq.cardio",
+        component: require('./views/RQCardioView').default,
+    },
+
+    {
+        path: "/spa/cqx/rq/anestesio",
+        name: "cqx.rq.anestesio",
+        component: require('./views/programaciones').default,
+    },
+
+    {
+        path: "/spa/cqx/rq/otros",
+        name: "cqx.rq.otros",
+        component: require('./views/programaciones').default,
+    },
 ];
