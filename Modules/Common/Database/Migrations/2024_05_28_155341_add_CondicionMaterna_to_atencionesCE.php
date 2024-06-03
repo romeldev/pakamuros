@@ -4,7 +4,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
 
-class AddCondicionMaternaToServicios extends Migration
+class AddCondicionMaternaToAtencionesCE extends Migration
 {
     /**
      * Run the migrations.
@@ -13,7 +13,7 @@ class AddCondicionMaternaToServicios extends Migration
      */
     public function up()
     {
-        Schema::connection('SIGH_EXTERNA')->table('atencionesCE', function (Blueprint $table) {
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
             $table->boolean('CondicionMaterna')->default(false);
 
 
@@ -28,7 +28,7 @@ class AddCondicionMaternaToServicios extends Migration
      */
     public function down()
     {
-        Schema::connection('SIGH_EXTERNA')->table('atencionesCE', function (Blueprint $table) {
+        Schema::connection('sqlsrv_sigh_externa')->table('atencionesCE', function (Blueprint $table) {
             $table->dropColumn('CondicionMaterna');
         });
     }
