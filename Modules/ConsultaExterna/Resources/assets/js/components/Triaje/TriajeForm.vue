@@ -183,8 +183,19 @@
                                     suffix="cm"
                                 ></v-text-field>
                             </v-col>
+                            <!-- Pab -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense outlined
+                                    label="PAB"
+                                    v-model="form.Pab"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Pab')"
+                                    :error-messages="form.errors.get('Pab')"
+                                    suffix="cm"
+                                ></v-text-field>
+                            </v-col>
                             <!-- Fecha -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-text-field dense outlined
                                     disabled
                                     type="date"
@@ -267,6 +278,7 @@ export default {
                 Talla: null,
                 SatO2: null,
                 CondicionMaterna: null,
+                Pab: null,
 
                 Fecha: '01/05/2024',
             }),
@@ -475,6 +487,7 @@ export default {
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
                     this.form.CondicionMaterna = item.CondicionMaterna
+                    this.form.Pab = item.TriajePab
  
                  
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null

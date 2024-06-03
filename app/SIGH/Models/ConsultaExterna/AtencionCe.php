@@ -48,7 +48,8 @@ class AtencionCe extends ModelEXT {
         'TriajeCanal',
         'TriajeSaturacion',
         'TriajeFechaRegistro',
-        'CondicionMaterna'
+        'CondicionMaterna',
+        'TriajePab',
     ];
 
     protected $casts = [
@@ -124,7 +125,6 @@ class AtencionCe extends ModelEXT {
         $this->CondicionMaterna = $request->CondicionMaterna;
         // $this->TriajePerimCefalico = $request->TriajePerimCefalico;
         // $this->TriajeOrigen = $request->TriajeOrigen;
-        // $this->TriajePerimAbdominal = $request->TriajePerimAbdominal;
 
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
