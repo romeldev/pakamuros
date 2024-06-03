@@ -23,10 +23,10 @@
                 <td class="nb" width="25px">&nbsp;</td>
                 <td class="nb" width="25px">&nbsp;</td>
                 <td class="nb" width="15px">&nbsp;</td>
-                <td class="nb" width="40px">&nbsp;</td>
-                <td class="nb" width="40px">&nbsp;</td><!---->
+                <td class="nb" width="45px">&nbsp;</td>
+                <td class="nb" width="45px">&nbsp;</td><!---->
                 <td class="nb" width="50px">&nbsp;</td><!-- peso -->
-                <td class="nb" width="40px">&nbsp;</td><!---->
+                <td class="nb" width="50px">&nbsp;</td><!---->
                 <td class="nb" width="40px">&nbsp;</td><!-- ESTABLECIMIENTO-->
                 <td class="nb" width="30px">&nbsp;</td><!-- SERVICIO-->
                 <td class="nb" width="100px">&nbsp;</td>

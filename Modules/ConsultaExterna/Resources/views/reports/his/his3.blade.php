@@ -102,7 +102,7 @@
         }
 
 
-        $descripLimit = 50;
+        $descripLimit = 130;//50;
 
 
     @endphp
