@@ -92782,7 +92782,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
               // if(!this.loadedMeta) this.getMeta()
               if (!(action != 'create')) {
-                _context.next = 42;
+                _context.next = 43;
                 break;
               }
               _context.prev = 7;
@@ -92802,20 +92802,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.form.Talla = item.TriajeTalla;
               _this2.form.SatO2 = item.TriajeSaturacion;
               _this2.form.Presion = item.TriajePresion;
-              _this2.form.CondicionMaterna = item.CondicionMaterna;
+              //this.form.CondicionMaterna = item.CondicionMaterna
               _this2.form.Pab = item.TriajePab;
+              console.log('obtengodatosform------>', _this2.form);
+              console.log('obtengodatosCondicionMaterna------>', item.CondicionMaterna);
               _this2.form.Fecha = item.TriajeFecha ? _this2.$moment(item.TriajeFecha).format('YYYY-MM-DD') : null;
               _this2.atencion = item.Atencion;
               esgestante = item.Paciente.EsGestante; //0 , 1 , null
               if (esgestante == 1) {
                 _this2.isdisabled = true; //deshabilita
-                _this2.form.CondicionMaterna = 1;
+                _this2.form.CondicionMaterna = item.CondicionMaterna;
               } else if (esgestante == 0) {
                 _this2.isdisabled = false; //true
-                _this2.form.CondicionMaterna = 0;
+                _this2.form.CondicionMaterna = item.CondicionMaterna;
               } else {
                 _this2.isdisabled = false; //true
-                _this2.form.CondicionMaterna = null;
+                _this2.form.CondicionMaterna = item.CondicionMaterna;
               }
               console.log('paciente--->', item.Paciente.EsGestante);
               _this2.paciente = item.Paciente;
@@ -92825,22 +92827,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               }
               console.log('this.form--->', _this2.form);
-              _context.next = 39;
+              _context.next = 40;
               break;
-            case 35:
-              _context.prev = 35;
+            case 36:
+              _context.prev = 36;
               _context.t0 = _context["catch"](7);
               console.error(_context.t0.message);
               _this2.toast('error', 'No se pudo recuperar la informacion del triaje CE.');
-            case 39:
-              _context.prev = 39;
+            case 40:
+              _context.prev = 40;
               _this2.loading = false;
-              return _context.finish(39);
-            case 42:
+              return _context.finish(40);
+            case 43:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[7, 35, 39, 42]]);
+        }, _callee, null, [[7, 36, 40, 43]]);
       }))();
     },
     cargarRegistro: function cargarRegistro() {

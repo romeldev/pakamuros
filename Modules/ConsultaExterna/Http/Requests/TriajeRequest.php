@@ -52,7 +52,7 @@ class TriajeRequest extends FormRequest
             'CondicionMaterna' => ['required', 'integer' ],
            // 'CondicionMaterna' => 'required|integer',
 
-            // 'Fecha' =>'required|date|date_equals:'.$now,
+            'Fecha' =>'required|date|date_equals:'.$now,
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
 
