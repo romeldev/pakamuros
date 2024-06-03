@@ -36,6 +36,7 @@ class TriajeShowResource extends JsonResource
             'TriajePerimAbdominal' => $this->TriajePerimAbdominal,
             'TriajeSaturacion' => $this->TriajeSaturacion,
             'CondicionMaterna' => $this->CondicionMaterna,
+            'TriajePab' => $this->TriajePab,
 
             // RELACIONES
             'NombrePaciente' => $this->Paciente->ApellidosNombres,
