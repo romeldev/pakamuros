@@ -66,7 +66,7 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
         if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica){
             $rsTmp1 = Procedure::HistoriasClinicasSeleccionarPorId($NroHistoriaClinica);
             if(count($rsTmp1)) {
-               
+             
                 $rsTmp1 = Procedure::HistoriasClinicasUltimoGenerado();
                 $NroHistoriaClinica = $rsTmp1[0]->NroHistoriaClinica + 1;
                 Procedure::generadorNroHistoriaClinicaActualizaNroHistoria($NroHistoriaClinica);

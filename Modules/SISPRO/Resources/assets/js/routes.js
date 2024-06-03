@@ -30,6 +30,9 @@ export default [
         component: require('@moduleSIS/views/sync-catalogo').default,
     },
     {
+        path: "/spa/sis/masivo",
+        name: "sis.masivo",
+        component: require('./views/masivo.vue').default,
         path: "/spa/sis/config-fua",
         name: "sis.config-fua",
         component: require('@moduleSIS/views/config-fua').default,

@@ -12,6 +12,7 @@ class PuntoCarga extends ModelSIGH {
 
     CONST ADMISION_CE = 6;
     CONST ADMISION_EMER = 10;
+    CONST FARMACIA = 5;
 
     protected $fillable = [
         'Descripcion',

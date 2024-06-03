@@ -42,6 +42,7 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia',
         'UsaModuloNinoSano',
         'UsaModuloMaterno',
+        'UsaModuloOdontologico',
         'UsaGalenHos',
         'TipoEdad',
         'UsaFUA',
@@ -61,6 +62,10 @@ class Servicio extends ModelSIGH {
         'NoUsaMensajeTexto',
         'TipoEmergencia',
         'UsaGalenHos',
+        'SincronizaLab',
+        'RegistraCondicionMaterna',
+        'UsaModuloOdontologico',
+        'GeneraFuaEnBuzon',
     ];
 
     protected $casts = [
@@ -71,10 +76,14 @@ class Servicio extends ModelSIGH {
         'EsObservacionEmergencia' => 'boolean',
         'UsaFUA' => 'boolean',
         'UsaGalenHos' => 'boolean',
+        'UsaModuloMaterno' => 'boolean',
+        'UsaModuloOdontologico' => 'boolean',
+        'RegistraCondicionMaterna' => 'boolean',
         'Triaje' => 'boolean',
 
         'EsTriaje' => 'boolean',
         'TipoEmergencia' => 'integer',
+        'GeneraFuaEnBuzon' => 'boolean',
     ];
 
     public static function serviciosQueSonPuntosCarga($IdTipoServicio)
@@ -106,6 +115,10 @@ class Servicio extends ModelSIGH {
     }
 
 
+    public function codigosPrestacionales()
+    {
+        return $this->hasMany(ServicioCodPrestacional::class, 'idservicio', 'IdServicio');
+    }
 
 
     public function codigoPrestacional()

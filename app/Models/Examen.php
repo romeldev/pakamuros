@@ -42,7 +42,8 @@ class Examen extends Model
         'prioridad',
         'custom_view',
         'clave_e',
-        'empleado_id'
+        'empleado_id',
+        'NroExamen'
     ];
 
     /**

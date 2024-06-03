@@ -45,6 +45,7 @@ class BuscarCitaTransferResource extends JsonResource
             'EstadoTiempoPromedioAtencion'  => $this->servicio->TiempoPromedioAtencion == $tiempoPromedioAtencion ? true : false,
 
             'IdCuenta'                  => $this->Atencion->IdCuenta,
+            'IdRecetaV'                  => $this->Atencion->IdRecetaV,
             'Especialidad'              => $this->Especialidad->Nombre,
             'FechaEgreso'               => $this->Atencion->FechaEgreso ? true : false,
             'Triaje'                    => isset($this->atencionCe->TriajeFecha) ? true : false,

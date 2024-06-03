@@ -32,7 +32,13 @@ class FuaController extends Controller
 
         
         $data = Fua::query()
-        ->with(['Digitador', 'Servicio', 'Estado', 'Atenciones'])
+        ->with([
+            'Digitador',
+            'Servicio',
+            'Estado',
+            'Atenciones',
+            'FuaResponsable.Empleado',
+        ])
         ->when($request->Estado, function($query, $value){
             $query->whereIn('IdEstado', $value);
         })
@@ -216,7 +222,11 @@ class FuaController extends Controller
 
     public function buildData(Request $request)
     {
-        $fua = new Fua(['IdAtencion' => $request->IdAtenciones[0]]);
+
+        $fua = new Fua([
+            'IdAtencion' => $request->IdAtenciones[0],
+            'IdResponsableFinal' => $request->IdResponsableFinal,
+        ]);
         $fua->build();
 
         return new FuaShowResource($fua);
