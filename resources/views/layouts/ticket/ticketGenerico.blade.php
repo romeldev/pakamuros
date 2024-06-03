@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="{{ asset('/css/ticket.css') }}">
     <style>
         .style-detalles {
-            font-size: 13px;
+            font-size: 16px;
         }
         th {
             font-size: 12px;

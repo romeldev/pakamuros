@@ -27,6 +27,7 @@ class ProgramacionMedicaResource extends JsonResource
             'IdEspecialidad' => $this->IdEspecialidad,
             'Color' => $this->Color,
             'IdServicio' => $this->IdServicio,
+            'SincronizaLab' => $this->Servicio->SincronizaLab,
             'IdTipoServicio' => $this->IdTipoServicio,
             'FechaReg' => $this->FechaReg,
             'TiempoPromedioAtencion' => $this->TiempoPromedioAtencion,

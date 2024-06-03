@@ -85137,7 +85137,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdEstadoCita: null,
         IdProductoCita: null,
         IdCita: null
-      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", '0'), _defineProperty(_Form, "OrdenExterna", null), _Form)),
+      }, _defineProperty(_Form, "EsCitaAdicional", false), _defineProperty(_Form, "IdRecetaV", null), _defineProperty(_Form, "IdEmpleadoPrueba", null), _defineProperty(_Form, "EsPrograma", '0'), _defineProperty(_Form, "OrdenExterna", null), _defineProperty(_Form, "SincronizaLab", null), _Form)),
       action: null,
       meta: {
         tiposServicios: [],
@@ -85380,7 +85380,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this6.getMeta();
             case 10:
               if (!(action === 'create')) {
-                _context2.next = 31;
+                _context2.next = 32;
                 break;
               }
               _context2.next = 13;
@@ -85391,6 +85391,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.form.IdTipoServicio = programacion.IdTipoServicio;
               _this6.form.IdEspecialidad = programacion.IdEspecialidad;
               _this6.form.IdServicioIngreso = programacion.IdServicio;
+              _this6.form.SincronizaLab = programacion.SincronizaLab;
               _this6.form.IdMedicoIngreso = programacion.IdMedico;
               _this6.form.FechaIngreso = _this6.$moment(programacion.Fecha).format('YYYY-MM-DD');
               _this6.form.HoraInicio = item.HoraInicio;
@@ -85404,18 +85405,18 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this6._tiposConsulta.length > 0) {
                 _this6.form.IdProductoCita = _this6._tiposConsulta[0].value;
               }
-              _context2.next = 38;
+              _context2.next = 39;
               break;
-            case 31:
-              _context2.next = 33;
+            case 32:
+              _context2.next = 34;
               return _this6.getAdmision(item.IdAtencion);
-            case 33:
+            case 34:
               admision = _context2.sent;
               admision.FechaIngreso = admision.FechaIngreso ? _this6.$moment(admision.FechaIngreso).format('YYYY-MM-DD') : null;
               admision.FechaReferencia = admision.FechaReferencia ? _this6.$moment(admision.FechaReferencia).format('YYYY-MM-DD') : null;
               _this6.form.fill(admision);
               _this6.getHistorial(_this6.form.Paciente.IdPaciente);
-            case 38:
+            case 39:
             case "end":
               return _context2.stop();
           }
@@ -206101,7 +206102,7 @@ var render = function render() {
     }
   }, [_vm._v("mdi-table-eye")])], 1) : _vm._e(), _vm._v(" "), _c("v-spacer")], 1), _vm._v(" "), _c("v-divider", {
     staticClass: "my-0"
-  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_vm.form.IdEspecialidad == 60 ? _c("v-col", {
+  }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_vm.form.SincronizaLab == "1" ? _c("v-col", {
     staticClass: "pb-0",
     attrs: {
       cols: "12"
@@ -206168,7 +206169,7 @@ var render = function render() {
       },
       expression: "form.IdRecetaV"
     }
-  })], 1), _vm._v(" "), _vm.form.IdEspecialidad == 60 ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.form.SincronizaLab == "1" ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -206190,7 +206191,7 @@ var render = function render() {
       },
       expression: "form.IdEmpleadoPrueba"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.form.IdEspecialidad == 60 ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.form.SincronizaLab == "1" ? _c("v-col", {
     attrs: {
       cols: "12"
     }
