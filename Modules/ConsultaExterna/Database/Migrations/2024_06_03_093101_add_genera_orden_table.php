@@ -14,7 +14,10 @@ class AddGeneraOrdenTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->boolean("GeneraOrden")->default(0);
+            if (!Schema::connection('sigh')->hasColumn('Servicios', 'GeneraOrden')) {
+                $table->boolean("GeneraOrden")->default(0);
+            }
+            
         });
     }
 
@@ -26,7 +29,9 @@ class AddGeneraOrdenTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('Servicios', function (Blueprint $table) {
-            $table->dropColumn('GeneraOrden');
+            if (Schema::connection('sigh')->hasColumn('Servicios', 'GeneraOrden')) {
+                $table->dropColumn('GeneraOrden');
+            }
         });
     }
 }
