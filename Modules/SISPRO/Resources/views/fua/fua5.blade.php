@@ -39,6 +39,10 @@
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
     }
 
+    $hbGlicolisada = $resultadoActividad('414');
+    $dosajeAlbuminaOrina = $resultadoActividad('415');
+    $depuracionCreatina = $resultadoActividad('416');
+
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
 <table>
@@ -147,10 +151,10 @@
     <tr>
         <td colspan="3" class="bbr">&nbsp</td>
         <td colspan="2" class="bbr dark">HB.GLICOSILADA (mg/dL)</td>
-        <td colspan="1" class="bbr">&nbsp</td>
+        <td colspan="1" class="bbr">{!! $hbGlicolisada?? '&nbsp' !!}</td>
         <td colspan="2" class="bbr dark" style="width: 60px">DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
-        <td colspan="1" class="bbr">&nbsp</td>
+        <td colspan="1" class="bbr">{!! $dosajeAlbuminaOrina?? '&nbsp' !!}</td>
         <td colspan="1" class="bbr dark" style="width: 64px">DEPURACION DE CREATININA (mL/min)</td>
-        <td colspan="2" class="bbr">&nbsp</td>
+        <td colspan="2" class="bbr">{!! $depuracionCreatina?? '&nbsp' !!}</td>
     </tr>
 </table>
