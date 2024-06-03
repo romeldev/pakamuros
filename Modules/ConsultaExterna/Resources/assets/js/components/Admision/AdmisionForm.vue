@@ -199,10 +199,6 @@
                                     <v-card-text>
                                         <v-row>
                                             <v-col cols="12" class="pb-0" v-if="form.SincronizaLab == '1'">
-                                                <!--v-checkbox
-                                                    v-model="form.OrdenExterna"
-                                                    label="Con Orden externa"
-                                                ></v-checkbox-->
                                                 <label>
                                                     <input type="checkbox" 
                                                     
@@ -255,18 +251,6 @@
                                                         value="0"
                                                     ></v-radio>
                                                 </v-radio-group>
-                                                <!--div class="form-check">
-                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault1" value="1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                    Si
-                                                    </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault2" value="0">
-                                                    <label class="form-check-label" for="flexRadioDefault2">
-                                                    No
-                                                    </label>
-                                                </div-->
                                             </v-col>
                                         </v-row>
 

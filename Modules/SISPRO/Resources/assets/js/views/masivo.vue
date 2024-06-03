@@ -122,12 +122,12 @@ export default {
             tab: 0,
             text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.',
             filtro: new Form({
-                // Desde: this.$moment().format('YYYY-MM-DD'),
-                // Hasta: this.$moment().format('YYYY-MM-DD'),
-                Desde: '2024-01-01',
-                Hasta: '2024-04-30',
-                // IdServicio: 160,
-                IdServicio: 169,
+                Desde: this.$moment().format('YYYY-MM-DD'),
+                Hasta: this.$moment().format('YYYY-MM-DD'),
+                IdServicio: null,
+                // Desde: '2024-01-01',
+                // Hasta: '2024-04-30',
+                // IdServicio: 169,
             }),
 
             pendientes: [],
@@ -149,7 +149,7 @@ export default {
     },
 
     mounted() {
-        this.getData()
+        // this.getData()
     },
 
     methods: {

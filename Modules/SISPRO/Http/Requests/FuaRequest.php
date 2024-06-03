@@ -39,7 +39,7 @@ class FuaRequest extends FormRequest
 
             // Datos del asegurado/Usuario
             'IdTipoDocumento' => 'required',
-            'NumeroDocumento' => 'required',
+            'NumeroDocumento' => 'required|string|max:10',
             'NumeroHistoria' => 'required',
             'ApellidoPaterno' => 'required',
             'ApellidoMaterno' => 'required',
