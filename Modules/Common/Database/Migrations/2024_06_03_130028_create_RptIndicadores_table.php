@@ -27,6 +27,10 @@ class CreateRptIndicadoresTable extends Migration
             $table->longText('html');
             $table->timestamps();
         });
+        \Modules\Common\Models\RptIndicador::insert([
+            'IdTipoIndicador' => 1,
+            'Descripcion' => 'Productividad hora Médico',
+            'html' => '<iframe title="CON_ATENCI_ATENDI" width="600" height="373.5" src="https://app.powerbi.com/view?r=eyJrIjoiMDc1NTc2MmYtODBjNy00MjQxLTlmYzktOGVjNGUzMjI3Y2UwIiwidCI6ImQ1NjU3MDA4LTBlYzItNDA3MS04YjZmLTNjYjg0MDUzYjAwMiJ9" frameborder="0" allowFullScreen="true"></iframe>']);
     }
 
     /**

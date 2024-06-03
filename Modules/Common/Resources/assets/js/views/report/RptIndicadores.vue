@@ -10,8 +10,11 @@
             </v-row>
         </v-card-title>
         <v-card-text>
-            <!-- //embeded html -->
-            <div v-if="_itemSelected" v-html="_itemSelected.html"></div>
+            <v-row dense>
+                <v-col cols="12" class="text-center">
+                    <div v-if="_itemSelected" v-html="_itemSelected.html"></div>
+                </v-col>
+            </v-row>
         </v-card-text>
     </v-card>
 </template>
@@ -56,8 +59,8 @@ export default {
 }
 </script>
 <style scoped>
-.iframe {
-    width: 100rem !important;
+iframe {
+    width: calc(100vw - 80px) !important;
     height: calc(100vh - 80px) !important;
     border: none !important;
 }
