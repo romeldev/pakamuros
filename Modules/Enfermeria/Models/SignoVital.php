@@ -4,6 +4,7 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
 
 class SignoVital extends ModelBase {
@@ -47,6 +48,11 @@ class SignoVital extends ModelBase {
     public function evolucion()
     {
         return $this->hasOne(Evolucion::class, 'IdSignoVital', 'IdSignoVital');
+    }
+    public function estancia()
+    {
+        return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
+   
     }
 
     public function getPresionSistolicaAttribute()

@@ -1,16 +1,16 @@
 <template>
     <div>
-        crud de notas de enfermeria
+        <NotaaEnfermeria :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
     </div>
 </template>
 
 <script>
-import SingosVitales from '../../components/SignoVital/Index.vue'
+import NotaaEnfermeria from '../../components/NotaEnfermeria/Index.vue'
 import {mapState} from 'vuex'
 
 export default {
     components: {
-        SingosVitales,
+        NotaaEnfermeria,
     },
 
     computed: {
@@ -24,3 +24,20 @@ export default {
 <style>
 
 </style>
+<!-- <template>
+    <Notas class="pa-3" />
+</template>
+
+<script>
+import Notas from '../../components/NotaEnfermeria/Index.vue'
+
+export default {
+    components: {
+        Notas,
+    },
+}
+</script>
+
+<style>
+
+</style> -->

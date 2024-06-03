@@ -13,6 +13,9 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
+    Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
+        'notas-enfermeria' => 'notaEnfermeria'
+    ]);
 
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
