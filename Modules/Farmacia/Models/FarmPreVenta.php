@@ -144,7 +144,7 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
-    public static function storePreVenta($request)
+    public static function storePreVenta($request) : FarmPreVenta
     {
         $detalles = $request->Detalles;
         /*graba tabla PreVentas*/

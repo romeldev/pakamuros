@@ -1,7 +1,7 @@
 <template>
     <div>
         <VentasList @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
-        <VentasForm ref="formRef" @event:success="$refs.listRef?.getData(false)" />
+        <VentasForm ref="formRef" @event:success="(item, action) => success(item, action)" />
     </div>
 </template>
 
@@ -13,6 +13,16 @@ export default {
         VentasList,
         VentasForm
     },
+    methods: {
+        async success(item, action) {
+            if (action === "delete") return;
+            this.$refs.listRef.getData(false)
+            this.$refs.listRef.ticket(item)
+            await this.$nextTick();
+            this.$refs.listRef.onPrint('direct')
+
+        }
+    }
 }
 </script>
 
