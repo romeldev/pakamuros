@@ -198,7 +198,7 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <v-col cols="12" class="pb-0" v-if="form.IdEspecialidad == 60">
+                                            <v-col cols="12" class="pb-0" v-if="form.SincronizaLab == '1'">
                                                 <!--v-checkbox
                                                     v-model="form.OrdenExterna"
                                                     label="Con Orden externa"
@@ -225,7 +225,7 @@
                                                     @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
-                                            <v-col cols="12" v-if="form.IdEspecialidad == 60">
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
                                                 <v-autocomplete  dense outlined
                                                     
                                                     :disabled="action !='create'"
@@ -237,7 +237,7 @@
                                                     :error-messages="form.errors.get('IdEmpleadoPrueba')"
                                                 ></v-autocomplete >
                                             </v-col>
-                                            <v-col cols="12" v-if="form.IdEspecialidad == 60">
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
                                                 <label class="grey--text">Es programa </label>
                                                 <v-radio-group
                                                     :disabled="action !='create'" 
@@ -654,6 +654,7 @@ export default {
                 IdEmpleadoPrueba: null,
                 EsPrograma: '0',
                 OrdenExterna: null,
+                SincronizaLab: null,
 
 
             }),
@@ -885,6 +886,7 @@ export default {
                 this.form.IdTipoServicio = programacion.IdTipoServicio
                 this.form.IdEspecialidad = programacion.IdEspecialidad
                 this.form.IdServicioIngreso = programacion.IdServicio
+                this.form.SincronizaLab = programacion.SincronizaLab
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraInicio = item.HoraInicio
