@@ -42,6 +42,50 @@
                             v-if="form.errors.has('Filiacion.FechaCaducidad')"
                             v-html="form.errors.get('Filiacion.FechaCaducidad')"
                         ></span>
+                  
+                        <br>
+                 
+                                <!-- <label class="grey--text">¿Es gestante?</label>
+                                <v-radio-group  v-model="form.CondicionMaterna" row @change="handleChange">
+                                    <v-radio
+                                        label="Sí"
+                                        :value="1"
+                                  :checked="form.CondicionMaterna === 1"
+                                    ></v-radio>
+                                    <v-radio
+                                        label="No"
+                                        :value="0"
+                                        :checked="form.CondicionMaterna !== 1"
+                                    ></v-radio>
+                                </v-radio-group> -->
+                                <label class="grey--text">¿Es gestante? </label>
+                                <!-- <v-radio-group v-model="form.CondicionMaterna" row>
+                                  <v-radio
+                                    label="Si"
+                                    :value="1"
+                                  ></v-radio>
+
+                                  <v-radio
+                                    label="No"
+                                    :value="0"
+                                  ></v-radio>
+                                </v-radio-group> -->
+
+
+                                <div class="form-check">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault1" value="1">
+                                    <label class="form-check-label" for="flexRadioDefault1">
+                                      Si
+                                    </label>
+                                  </div>
+                                  <div class="form-check">
+                                    <input class="form-check-input" :disabled="isdisabled" type="radio" v-model="form.CondicionMaterna" id="flexRadioDefault2" value="0" checked>
+                                    <label class="form-check-label" for="flexRadioDefault2">
+                                      No
+                                    </label>
+                                  </div>
+                                  
+
                     </v-col>
 
                     <v-col cols="12" sm="7">
@@ -189,6 +233,9 @@ import BuscarCuenta from './BuscarCuenta.vue'
 import InfoPaciente from './InfoPaciente.vue'
 import InfoAtencion from './InfoAtencion.vue'
 
+
+
+
 import { mapState } from 'vuex'
 
 export default {
@@ -205,6 +252,7 @@ export default {
             dialog: false,
             saving: false,
             loading: false,
+            isdisabled: false,
 
             form: new Form({
                 IdCuenta: null,
@@ -218,8 +266,9 @@ export default {
                 Peso: null,
                 Talla: null,
                 SatO2: null,
+                CondicionMaterna: null,
 
-                Fecha: null,
+                Fecha: '01/05/2024',
             }),
 
             meta: {
@@ -240,6 +289,7 @@ export default {
             FR: 8,
             PULSO: 9,
             SAT: 10,
+           
 
             paciente: {},
             atencion: {},
@@ -314,6 +364,11 @@ export default {
                 && this.atencion?.CostoCeroCe===false
         }
     },
+    mounted() {
+    if (this.registro) {
+      this.cargarRegistro();
+    }
+  },
 
     methods: {
         clearForm() {
@@ -322,7 +377,9 @@ export default {
             this.paciente = {}
             this.atencion = {}
         },
-        
+        handleChange(value) {
+      console.log("Nuevo valor:", value);
+    },
         rangeStr(vn, dev=false) {
             let range = this.rangeArr(vn)
 
@@ -361,6 +418,22 @@ export default {
             this.form.NroHistoria = paciente.NroHistoria
             this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD')
 
+            console.log('busco paciente--->',paciente)
+            
+            let esgestante = paciente.EsGestante; //0 , 1 , null
+
+
+            if(esgestante == 1){
+                this.isdisabled = true; //deshabilita
+                this.form.CondicionMaterna = 1;
+            }else if(esgestante == 0){
+                this.isdisabled = false; //true
+                this.form.CondicionMaterna = 0;
+            }else{
+                this.isdisabled = false; //true
+                this.form.CondicionMaterna = null;
+            }
+
 
             if(this.esAtencionSis){
                 this.buscarFiliacion(paciente.NroDocumento)
@@ -392,6 +465,8 @@ export default {
                     this.form.IdAtencion = item.IdAtencion,
                     this.form.Pulso = item.TriajePulso
                     this.form.Temperatura = item.TriajeTemperatura
+             
+             
 
                     this.form.FrecCardiaca = item.TriajeFrecCardiaca
                     this.form.FrecRespiratoria = item.TriajeFrecRespiratoria
@@ -399,8 +474,27 @@ export default {
                     this.form.Talla = item.TriajeTalla
                     this.form.SatO2 = item.TriajeSaturacion
                     this.form.Presion = item.TriajePresion
+                    this.form.CondicionMaterna = item.CondicionMaterna
+ 
+                 
                     this.form.Fecha = item.TriajeFecha? this.$moment(item.TriajeFecha).format('YYYY-MM-DD'): null
                     this.atencion = item.Atencion
+
+                    let esgestante = item.Paciente.EsGestante; //0 , 1 , null
+
+                    if(esgestante == 1){
+                        this.isdisabled = true; //deshabilita
+                        this.form.CondicionMaterna = 1;
+                    }else if(esgestante == 0){
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = 0;
+                    }else{
+                        this.isdisabled = false; //true
+                        this.form.CondicionMaterna = null;
+                    }
+
+                    console.log('paciente--->',item.Paciente.EsGestante)
+                  
                     this.paciente = item.Paciente
 
                     if(this.esAtencionSis){
@@ -408,6 +502,8 @@ export default {
                             this.$refs.InfoFiliacion.fillData(this.atencion.Filiacion)
                         })
                     }
+        
+                    console.log('this.form--->',this.form)
                 } catch (error) {
                     console.error(error.message)
                     this.toast('error', 'No se pudo recuperar la informacion del triaje CE.')
@@ -416,6 +512,13 @@ export default {
                 }
             }
         },
+        cargarRegistro() {
+      if (this.registro.CondicionMaterna !== undefined) {
+        this.form.CondicionMaterna = this.registro.CondicionMaterna;
+      }
+    },
+
+  
 
         closeForm(){
             if(this.esAtencionSis){

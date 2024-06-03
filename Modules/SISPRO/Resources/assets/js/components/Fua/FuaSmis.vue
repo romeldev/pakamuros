@@ -3,7 +3,7 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi">
+            <v-btn x-small rounded class="primary ml-3" depressed @click="openBuscarSmi" v-if="!readonly">
                 Nueva
             </v-btn>
         </v-card-subtitle>
@@ -29,6 +29,17 @@
                     >
                         <option value="0">NORMAL</option>
                         <option value="1">PATOLOGICO</option>
+                    </select>
+
+                    <!-- Consejeria nutricional -->
+                    <select v-else-if="item.Codigo=='307'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                        <option value="1">SI</option>
                     </select> 
 
                     <input v-else
@@ -37,7 +48,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
-                        :readonly="false"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >

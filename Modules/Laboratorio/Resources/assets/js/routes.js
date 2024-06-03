@@ -10,4 +10,9 @@ export default [
         component: require('@moduleLab/components/resultados/ResultadoForm.vue').default,
         props: true
     },
+    {
+        path: "/spa/laboratorio/cargafua",
+        name: "laboratorio.cargafua",
+        component: require('./views/CargaFua/IndexView.vue').default,
+    },
 ];

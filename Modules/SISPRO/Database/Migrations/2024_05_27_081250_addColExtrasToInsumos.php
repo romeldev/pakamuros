@@ -14,9 +14,9 @@ class AddColExtrasToInsumos extends Migration
     public function up()
     {
         Schema::connection('sispro')->table('m_insumos', function (Blueprint $table) {
-            $table->datetime('FechaBaja')->nullable();
-            $table->datetime('FechaActualiza')->nullable();
-            $table->boolean('Actualizado')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_insumos', 'FechaBaja')) $table->datetime('FechaBaja')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_insumos', 'FechaActualiza')) $table->datetime('FechaActualiza')->nullable();
+            if (!Schema::connection('sispro')->hasColumn('m_insumos', 'Actualizado')) $table->boolean('Actualizado')->nullable();
         });
     }
 

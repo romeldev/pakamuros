@@ -274,6 +274,7 @@ class Paquete extends ModelSISPRO {
         ]);
 
         // Actualiza el resumen
+        $this->Resumen->CantATE = $fuas->count();
         $this->Resumen->CantSMI = $fuas->pluck('FuaSmis')->flatten()->count();
         $this->Resumen->CantDIA = $fuas->pluck('FuaDiagnosticos')->flatten()->count();
         $this->Resumen->CantMED = $fuas->pluck('FuaMedicamentos')->flatten()->count();

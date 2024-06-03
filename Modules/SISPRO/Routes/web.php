@@ -62,6 +62,12 @@ Route::prefix('sis')->group(function() {
 
     Route::get('sync-catalogo', 'SyncCatalogoController@index');
     Route::put('sync-catalogo/{syncCatalogo}/sync', 'SyncCatalogoController@sync');
-    
-    
+
+
+    Route::get('masivo/buzon', 'MasivoController@buzon');
+
+    Route::get('masivo/buzon/item', 'MasivoController@item');
+
+    Route::get('config-fua', 'SisController@configFua');
+    Route::post('config-fua', 'SisController@saveConfigFua');
 });

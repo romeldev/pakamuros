@@ -5,6 +5,7 @@ namespace Modules\Common\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Models\Atencion;
 use App\Models\Paciente;
+// use App\Models\Servicio;
 use App\Models\TipoSexo;
 use App\Models\Auditoria;
 use App\Models\Diagnostico;
@@ -48,8 +49,8 @@ use App\Http\Resources\CAtencionResource;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\TipoEmpleado;
 
+use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Maestra\TipoDestacado;
@@ -82,6 +83,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use Modules\Common\Http\Resources\AtencionShowResource;
@@ -109,6 +111,7 @@ use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamient
 
 class CommonController extends Controller
 {
+    
     public function index(Request $request)
     {
         $func = $request->service;
