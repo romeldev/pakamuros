@@ -101,7 +101,10 @@ class AdmisionRequest extends FormRequest
 
         $servicio = Servicio::find($this->IdServicioIngreso);
         if($servicio->SincronizaLab == 1){
-            $rules['IdRecetaV'] = 'required';
+            if ($this->OrdenExterna != '1') {
+                $rules['IdRecetaV'] = 'required';
+            }
+            //$rules['IdRecetaV'] = 'required';
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
@@ -296,10 +299,6 @@ class AdmisionRequest extends FormRequest
             $receta = Receta::find($this->IdRecetaV);
             if ($receta) {
 
-                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
-                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
-                    return false;
-                }
 
                 $servicio = Servicio::find($this->IdServicioIngreso);
                 if($servicio->SincronizaLab == 1){
@@ -323,6 +322,11 @@ class AdmisionRequest extends FormRequest
 
                 if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
                     $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
+                    return false;
+                }
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
                     return false;
                 }
                 

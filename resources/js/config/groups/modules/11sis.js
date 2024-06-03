@@ -47,6 +47,12 @@ export default {
         },
         {
             icon: "mdi-database",
+            title: "Configuración FUA",
+            to: { name: "sis.config-fua" },
+            clave: "SisConfigFua",
+        },
+        {
+            icon: "mdi-database",
             title: "Maestros",
             to: { name: "sis.maestros" },
             clave: "SisConfigFua",

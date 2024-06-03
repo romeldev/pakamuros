@@ -484,6 +484,12 @@ class Admision extends Atencion
 
         }
 
+        if(empty($request->IdRecetaV) && $request->OrdenExterna == '1'){
+            $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
+            $this->Cita->EsPrograma = $request->EsPrograma;
+            $this->Cita->save();
+        }
+
     }
 
     public function saveDiagnosticos($diagnosticos,$receta){
