@@ -30,36 +30,17 @@ class DiabetesController extends Controller
         //
     }
 
-    public function atencion(Request $request)
+    public function atencion(Atencion $cuenta)
     {
-        $hideFutures = $request->hideFutures;
-        $query = Atencion::with([
+        $cuenta->load([
             'AtencionCe',
             'EpiPaciente.CePorDiabetes12Meses',
             'EpiPaciente.HospPorDiabetes12Meses',
 
             'medicoIngreso.empleado',
             'RecetasServ',
-        ])
-            ->orderBy('FechaIngreso', 'desc')
-            ->orderBy('HoraIngreso', 'desc');
+        ]);
 
-        isset($hideFutures) && $hideFutures && $query->whereDate('FechaIngreso', '<=', date('Y-m-d'));
-        isset($request->medicoId) && $query->where('IdMedicoIngreso', $request->medicoId);
-        isset($request->servicioId) && $query->where('IdServicioIngreso', $request->servicioId);
-        isset($request->IdCuentaAtencion) && $query->where('IdCuentaAtencion', $request->IdCuentaAtencion);
-        isset($request->hc) && $query->whereHas('paciente', function ($q) use ($request) {
-            $q->where('NroHistoriaClinica', $request->hc);
-        });
-        isset($request->doc) && $query->whereHas('paciente', function ($q) use ($request) {
-            $q->where('NroDocumento', $request->doc);
-        });
-        isset($request->apellidos) && $query->whereHas('paciente', function ($q) use ($request) {
-            $condition = "UPPER(CONCAT(ApellidoPaterno,' ',ApellidoMaterno, ' ', PrimerNombre, ' ', SegundoNombre, ' ', TercerNombre))";
-            $q->whereRaw("$condition like '%$request->apellidos%'");
-        });
-
-        $meta = isset($request->per_page) ? $query->paginate($request->per_page) : $query->get();
-        return AtencionShowResource::collection($meta);
+        return response()->json(AtencionShowResource::make($cuenta));
     }
 }

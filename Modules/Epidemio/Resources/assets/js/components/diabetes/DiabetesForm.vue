@@ -1,80 +1,79 @@
 <template>
-    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
-        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
-        <template #title.prepend>
-            <span class="headline">
-                <v-icon left> {{ icon }} </v-icon> {{ title }}
-            </span>
-            <AtencionField ref="atencionFieldRef" apiUrl="/epidemio/atencion/diabetes" clearable disabledSearched
-                v-model="form.IdCuentaAtencion" @handleItem="handleAtencion" :readonly="readonly"
-                :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
-                @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
-            </AtencionField>
-        </template>
-
-        <template v-slot:body>
-            <v-tabs centered v-model="tab">
-                <v-tab href="#tab-1" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    I.-RESUMEN
-                </v-tab>
-                <v-tab href="#tab-2" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    II.-CAPTACIÓN
-                </v-tab>
-                <v-tab href="#tab-3" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    III.-LABORATORIO
-                </v-tab>
-                <v-tab href="#tab-4" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    IV.-COMORBILIDADES
-                </v-tab>
-                <v-tab href="#tab-5" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    V.-COMPLICACIONES
-                </v-tab>
-                <v-tab href="#tab-6" :disabled="form.busy">
-                    <v-icon>mdi-checkbox-blank-outline</v-icon>
-                    VI.-TRATAMIENTO
-                </v-tab>
-            </v-tabs>
-            <v-tabs-items v-model="tab">
-                <v-tab-item value="tab-1">
-                    <FiliacionPaciente :data="form.Paciente" ref="pacienteRef" />
-                </v-tab-item>
-                <v-tab-item value="tab-2">
-                    <Captacion :data="form.Captacion" ref="captacionRef" />
-                </v-tab-item>
-                <v-tab-item value="tab-3">
-                    <Laboratorio :data="form.Laboratorio" ref="LaboratorioRef" />
-                </v-tab-item>
-                <v-tab-item value="tab-4">
-                    <Comorbilidad :data="form.Comorbilidad" ref="comorbilidadRef" />
-                </v-tab-item>
-                <v-tab-item value="tab-5">
-                    <Complicacion :data="form.Complicacion" ref="complicacionRef" />
-                </v-tab-item>
-                <v-tab-item value="tab-6">
-                    <Tratamiento :data="form.Tratamiento" ref="tratamientoRef" />
-                </v-tab-item>
-            </v-tabs-items>
-            <!-- <v-row dense>
-                <v-col cols="12">
-                    <FiliacionPaciente :data="form.Paciente" />
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <Captacion :data="form.Captacion" />
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <Laboratorio :data="form.Laboratorio" />
-                </v-col>
-                <v-col cols="12" sm="6">
-                    <Comorbilidad :data="form.Comorbilidad" />
-                </v-col>
-            </v-row> -->
-        </template>
-    </CDataForm>
+    <v-dialog v-model="dialog" scrollable persistent max-width="80rem" :fullscreen="$vuetify.breakpoint.smAndDown">
+        <v-card :loading="form.busy">
+            <v-card-title>
+                <span class="headline">
+                    <v-icon left> {{ icon }} </v-icon> {{ title }}
+                </span>
+                <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
+                    @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly"
+                    :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
+                    @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
+                </AtencionField>
+                <v-spacer></v-spacer>
+                <v-btn elevation="0" x-small @click="closeForm()" :disabled="form.busy" color="error" title="Cerrar" fab
+                    absolute right>
+                    <v-icon color="white">mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
+            <hr class="my-0" />
+            <v-card-text>
+                <v-row dense>
+                    <v-col cols="12">
+                        <v-tabs centered v-model="tab">
+                            <v-tab href="#tab-1" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                I.-RESUMEN
+                            </v-tab>
+                            <v-tab href="#tab-2" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                II.-CAPTACIÓN
+                            </v-tab>
+                            <v-tab href="#tab-3" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                III.-LABORATORIO
+                            </v-tab>
+                            <v-tab href="#tab-4" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                IV.-COMORBILIDADES
+                            </v-tab>
+                            <v-tab href="#tab-5" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                V.-COMPLICACIONES
+                            </v-tab>
+                            <v-tab href="#tab-6" :disabled="form.busy">
+                                <v-icon>mdi-checkbox-blank-outline</v-icon>
+                                VI.-TRATAMIENTO
+                            </v-tab>
+                        </v-tabs>
+                        <v-tabs-items v-model="tab">
+                            <v-tab-item value="tab-1">
+                                <FiliacionPaciente :data="form.Paciente" ref="pacienteRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-2">
+                                <Captacion :data="form.Captacion" ref="captacionRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-3">
+                                <Laboratorio :data="form.Laboratorio" ref="LaboratorioRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-4">
+                                <Comorbilidad :data="form.Comorbilidad" ref="comorbilidadRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-5">
+                                <Complicacion :data="form.Complicacion" ref="complicacionRef" />
+                            </v-tab-item>
+                            <v-tab-item value="tab-6">
+                                <Tratamiento :data="form.Tratamiento" ref="tratamientoRef" />
+                            </v-tab-item>
+                        </v-tabs-items>
+                    </v-col>
+                    <v-col cols="12">
+                        <small>*Campos requeridos</small>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
+    </v-dialog>
 </template>
 
 <script>
@@ -266,6 +265,18 @@ export default {
                 this.form.IdAlmacenOrigen = data.IdAlmacenOrigen;
                 await this.getAlmacenesByConcept();
                 this.form.fillMatch(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async loadByCuenta(IdAtencion) {
+            await this.$nextTick();
+            try {
+                this.form.busy = true;
+                let { data } = await axios.get(`/epidemio/atencion/diabetes/${IdAtencion}`);
+                this.handleAtencion(data);
             } catch (error) {
                 this.$toast2('error', error);
             } finally {

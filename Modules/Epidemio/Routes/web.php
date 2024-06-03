@@ -16,5 +16,5 @@ use Illuminate\Support\Facades\Route;
 Route::prefix('epidemio')->group(function() {
     Route::get('/common', 'CommonController@index');
     Route::apiResource('diabetes', 'DiabetesController');
-    Route::get('/atencion/diabetes', 'DiabetesController@atencion');
+    Route::get('/atencion/diabetes/{cuenta}', 'DiabetesController@atencion');
 });

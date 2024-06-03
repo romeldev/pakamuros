@@ -109,6 +109,12 @@
             </v-row>
 
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly">
+                Guardar
+            </v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -210,7 +216,7 @@ export default {
         },
         async onSave() {
             try {
-                this.saving = true
+                this.busy = true
                 const { data } = await this.form.put(`/externa/atenciones/${this.atencion.IdAtencion}/consulta`)
                 this.$store.commit('externa/atencion/SET_CONSULTA', data.data)
                 this.$toast('success', 'Datos de consulta guardados!')
@@ -218,7 +224,7 @@ export default {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al guardar datos de la consulta')
             } finally {
-                this.saving = false
+                this.busy = false
             }
         }
     }

@@ -19,4 +19,24 @@ class Seguimiento extends ModelBase
         'IdTipoSeguro',
         'OtroSeguro',
     ];
+
+    public function captacion(){
+        return $this->hasOne(Captacion::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function laboratorio(){
+        return $this->hasOne(Laboratorio::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function comorbilidad(){
+        return $this->hasOne(Comorbilidad::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function complicacion(){
+        return $this->hasOne(Complicacion::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function tratamiento(){
+        return $this->hasOne(Tratamiento::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
 }
