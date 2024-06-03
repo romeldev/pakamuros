@@ -24,7 +24,7 @@
     <td class="nb text-right" colspan="4">PAGINA</td>
     <td class="" colspan="3"></td>
     {{-- <td class="nb" colspan="16">06</td> --}}
-    <td class="" colspan="7" style="font-size: 3.5pt">Firma y sello responsable HIS</td>
+    <td class="" colspan="7" style="font-size: 8.5pt">Firma y sello responsable HIS</td>
 </tr>
 <tr>
     <td class="nb" colspan="4"></td>
@@ -47,7 +47,7 @@
 <tr>
     <td class="nb text-right" colspan="4">DNI DIGITADOR</td>
     <td class="" colspan="3"></td>
-    <td class="nb bold" colspan="14" style="font-size: 5.5pt">Registro Diario de Atención y Otras Actividades de Salud</td>
+    <td class="nb bold" colspan="14" style="font-size: 10.5pt">Registro Diario de Atención y Otras Actividades de Salud</td>
     <td class="" colspan="1">1</td>
     <td class="dark" colspan="6">TURNO</td>
 </tr>

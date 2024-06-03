@@ -139,6 +139,7 @@
                 '_CondicionE' => $CondicionE,
                 '_detalles' => $_detalles->values(),
                 'breakPage' => $blockCounter==13,
+                //'_atencion'  => $atencionx, 
             ])
         @else
             @include('consultaexterna::reports.his.block', [
