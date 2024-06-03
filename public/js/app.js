@@ -145799,7 +145799,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   mounted: function mounted() {
-    this.getData();
+    // this.getData()
   },
   methods: {
     openGenerarMasivo: function openGenerarMasivo(atenciones) {
@@ -551727,6 +551727,7 @@ var allGuards = {
   customs: _customs__WEBPACK_IMPORTED_MODULE_2__["default"]
 };
 function guardPermissions(to, from, next) {
+  // console.log(to.name)
   if (to.name == null || to.name == 'home.logs' || to.name == 'homeNoFound' || to.name == 'noFound' || to.name == 'unauthorized') {
     next();
   } else {
@@ -551741,6 +551742,10 @@ function guardPermissions(to, from, next) {
     });
     var guardType = guardMod ? 'CAN' : guardRep ? 'REPORT' : guardCustom ? guardCustom.guard : 'CAN';
     var guard = guardMod || guardRep || guardCustom;
+
+    // console.log(guard)
+    // console.log('permiso', (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C')))
+
     if (!guard || guard.clave && !PERMISSIONS[guardType](guard.clave, 'C')) {
       next({
         name: 'unauthorized'
