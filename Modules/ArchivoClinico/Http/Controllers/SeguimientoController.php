@@ -6,6 +6,8 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\ArchivoClinico\Http\Resources\SeguimientoAtencionResource;
+use Modules\ArchivoClinico\Http\Resources\SeguimientoPacienteResource;
 
 class SeguimientoController extends Controller
 {   
@@ -24,29 +26,16 @@ class SeguimientoController extends Controller
                                 })
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
-        $data['Paciente'] = $paciente;
-        $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionDiagnosticos','atencionCe'])
+        $data['Paciente'] = SeguimientoPacienteResource::make($paciente);
+
+        $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
                                 ->where('IdPaciente',$paciente->IdPaciente)
-                                ->orderBy('FechaIngreso')
-                                ->orderBy('HoraIngreso')
+                                ->orderBy('FechaIngreso','desc')
+                                ->orderBy('HoraIngreso','desc')
                                 ->get();
-        $data['Atenciones'] = $atenciones;
-        //dd($paciente);
+        $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
         return response()->json($data);
         
     }
-
-    /*public function buscarPacienteNN(Request $request){
-
-        $data = Atencion::where('IdCuentaAtencion',$request->IdCuentaAtencion)->first();
-        return PacienteNNResource::make($data);
-    }
-
-    public function buscarPacientePorHc(Request $request){
-
-        $data = Paciente::where('NroDocumento',$request->NroHistoriaClinica)->first();
-        return response()->json($data);
-
-    }*/
     
 }

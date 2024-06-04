@@ -28,14 +28,23 @@ Vue.filter('breakline', function(value) {
 })
 
 Vue.filter('capitalize', function(value) {
-    /*return value.toLowerCase().replace(/\b\w/g, function(char) {
-        return char.toUpperCase();
-    });*/
+
     if (value) {
         return value.toLowerCase().split(' ').map(word => {
             return word.charAt(0).toUpperCase() + word.slice(1);
           }).join(' ');
     }else return '';
 
+})
 
+Vue.filter('truncateByWords', function(text, limit) {
+
+    if( text == null || text.length== 0) return '';
+    let words = text.split(' ');
+    let truncatedText = words.slice(0, limit).join(' ');
+    if (words.length > limit) {
+        truncatedText += '...';
+    }
+    return truncatedText;
+    
 })
