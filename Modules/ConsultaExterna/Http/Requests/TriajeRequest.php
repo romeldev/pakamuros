@@ -69,7 +69,7 @@ class TriajeRequest extends FormRequest
         }
 
         if($atencion->Edad >= 12) {
-            $rules['Pab'] = 'required|integer|gte:30';
+            $rules['Pab'] = 'nullable|integer|gte:30';
         }else {
             $rules['Pab'] = 'nullable|integer|gte:30';
         }
