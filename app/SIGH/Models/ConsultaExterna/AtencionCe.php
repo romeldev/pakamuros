@@ -48,7 +48,8 @@ class AtencionCe extends ModelEXT {
         'TriajeCanal',
         'TriajeSaturacion',
         'TriajeFechaRegistro',
-        'CondicionMaterna'
+        'CondicionMaterna',
+        'TriajePab',
     ];
 
     protected $casts = [
@@ -124,7 +125,6 @@ class AtencionCe extends ModelEXT {
         $this->CondicionMaterna = $request->CondicionMaterna;
         // $this->TriajePerimCefalico = $request->TriajePerimCefalico;
         // $this->TriajeOrigen = $request->TriajeOrigen;
-        // $this->TriajePerimAbdominal = $request->TriajePerimAbdominal;
 
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
@@ -164,5 +164,21 @@ class AtencionCe extends ModelEXT {
             }
         }
         return trim($value);
+    }
+
+
+    public function getSignosVitalesDescripcionAttribute()
+    {
+        $parts = [
+            'PA: '.$this->TriajePresion.' mmHg',
+            'FC: '.$this->TriajeFrecCardiaca.' mmHg',
+            'FR: '.$this->TriajeFrecRespiratoria.' l.p.m',
+            'SpO₂: '.$this->TriajeSaturacion.' %',
+            'T°: '.$this->TriajeTemperatura.' °C',
+            'P: '.$this->TriajePeso.' kg',
+            'T: '.$this->TriajeTalla.' cm',
+        ];
+
+        return implode(' | ', $parts);
     }
 }

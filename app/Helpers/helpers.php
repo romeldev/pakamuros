@@ -563,3 +563,9 @@ if (!function_exists('capitalize')) {
         return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
     }
 }
+
+
+function writeHtml($value)
+{
+    return nl2br($value ?? '');
+}

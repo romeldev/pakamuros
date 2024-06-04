@@ -194,6 +194,7 @@ export default {
 
                     IdMedico: this.programacion.IdMedico,
                     IdServicio: this.programacion.IdServicio,
+                    SincronizaLab: this.programacion.SincronizaLab,
                     IdEspecialidad: this.programacion.IdEspecialidad,
                 })
             }

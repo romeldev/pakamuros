@@ -24,6 +24,7 @@
             @generaPrescripcion="$refs.ResourceList.generaPrescripcion($event)"
 
             :IdFarmacia="IdFarmacia"
+            :enablePrescriptor="enablePrescriptor"
         />
     </div>
 </template>
@@ -48,6 +49,7 @@ export default {
         loading: { type: Boolean, default: false },
 
         IdFarmacia: { type: Number },
+        enablePrescriptor: { type: Boolean, default: false },
     },
 
     components: {
