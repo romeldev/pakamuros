@@ -385,9 +385,20 @@ class AtencionController extends Controller
 
     public function historia(Request $request, Atencion $atencion)
     {
+        // return view('reports.common.header-oficio')->render();
+
         $atencion->load([
             'Diagnosticos.SubClasificacionDx',
             'Diagnosticos.Diagnostico',
+
+            'Procedimientos.Producto',
+
+            'RecetasServ.Detalles.Item',
+            'RecetasFarm.Detalles.Item',
+
+            'AtencionInterconsultas.EspecialidadSolicitada',
+            'AtencionInterconsultas.MotivoInterconsulta',
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
         ]);
 
         // dd($atencion->toArray());
@@ -397,11 +408,11 @@ class AtencionController extends Controller
 
         $pdf = \App::make('snappy.pdf.wrapper');
         $pdf->setOption('margin-top', '30mm');
-        $pdf->setOption('margin-left', '15mm');
-        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $atencion->MedicoIngreso->Empleado->ApellidosNombres);
-        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->setOption('header-html', view('reports.common.header-oficio')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
 
