@@ -14,13 +14,14 @@ class CreateCqxRQSeguimientosTable extends Migration
     public function up()
     {
         Schema::create('CqxRQSeguimientos', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdRiesgo')->primary();
+            $table->unsignedBigInteger('IdSeguimiento')->primary();
             $table->foreignId('IdTipo')->constrained('CqxRQTipos','IdTipo');
             $table->unsignedBigInteger('IdCuenta');
             $table->unsignedBigInteger('IdPaciente');
             $table->unsignedBigInteger('IdEspecialidad');
             $table->unsignedBigInteger('IdDiagnostico');
             $table->unsignedBigInteger('IdProcedimiento');
+            $table->longText('DescripcionEKG')->nullable();
             $table->timestamps();
         });
     }

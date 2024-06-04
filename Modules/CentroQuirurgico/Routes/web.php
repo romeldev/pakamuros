@@ -42,13 +42,13 @@ Route::prefix('cqx')->group(function () {
         'reportes-anestesiologicos' => 'reporteAnestesiologo'
     ]);
 
-    Route::get('reportes-anestesiologicos/calc/report', [ ReporteAnestesiologoController::class, 'calcReport' ]);
-    Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ ReporteAnestesiologoController::class, 'report' ]);
+    Route::get('reportes-anestesiologicos/calc/report', [ReporteAnestesiologoController::class, 'calcReport']);
+    Route::get('reportes-anestesiologicos/{reporteAnestesiologo}/reporte', [ReporteAnestesiologoController::class, 'report']);
 
 
-    Route::get('/programaciones/buscar/cuentas', [ ProgramacionController::class, 'buscarCuentas' ]);
-    Route::get('/programaciones/buscar/solicitudes-sop', [ ProgramacionController::class, 'buscarSolicitudesSop' ]);
-    Route::get('/programaciones/generar/reporte', [ ProgramacionController::class, 'generarReporte' ]);
+    Route::get('/programaciones/buscar/cuentas', [ProgramacionController::class, 'buscarCuentas']);
+    Route::get('/programaciones/buscar/solicitudes-sop', [ProgramacionController::class, 'buscarSolicitudesSop']);
+    Route::get('/programaciones/generar/reporte', [ProgramacionController::class, 'generarReporte']);
 
 
     Route::apiResource('programaciones', 'ProgramacionController')->parameters([
@@ -71,15 +71,16 @@ Route::prefix('cqx')->group(function () {
     Route::get('reporte-anestesiologo/{reporteAnestesiologo}/report', 'ReporteAnestesiologoController@report');
 
 
-    Route::get('/atenciones/{atencion}', [ AtencionController::class, 'show' ]);
+    Route::get('/atenciones/{atencion}', [AtencionController::class, 'show']);
 
 
     Route::apiResource('/reportes-chequeos-pre-sop', 'ReporteChequeoPreSopController')->parameters([
         'reportes-chequeos-pre-sop' => 'reporteChequeoPreSop'
     ]);
 
-    Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ ReporteChequeoPreSopController::class, 'reporte' ]);
+    Route::get('/reportes-chequeos-pre-sop/{reporteChequeoPreSop}/reporte', [ReporteChequeoPreSopController::class, 'reporte']);
 
-
-
+    Route::prefix('rq')->group(function () {
+        Route::apiResource('cardiologico', 'RQCardioController')->parameters(['cardiologico' => 'seguimiento']);
+    });
 });

@@ -15,7 +15,7 @@ class CreateCqxRQTiposTable extends Migration
     public function up()
     {
         Schema::create('CqxRQTipos', function (Blueprint $table) {
-            $table->unsignedInteger('IdTipo')->primary();
+            $table->id('IdTipo');
             $table->string('Descripcion');
         });
         RQTipo::insert([
