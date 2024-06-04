@@ -386,7 +386,8 @@ class AtencionController extends Controller
     public function historia(Request $request, Atencion $atencion)
     {
         $atencion->load([
-            'Diagnosticos',
+            'Diagnosticos.SubClasificacionDx',
+            'Diagnosticos.Diagnostico',
         ]);
 
         // dd($atencion->toArray());
@@ -399,7 +400,7 @@ class AtencionController extends Controller
         $pdf->setOption('margin-left', '15mm');
         $pdf->setOption('margin-right', '15mm');
         $pdf->setOption('margin-bottom', '30mm');
-        $pdf->setOption('footer-left', $evolucion->Medico->Empleado->ApellidosNombres);
+        $pdf->setOption('footer-left', $atencion->MedicoIngreso->Empleado->ApellidosNombres);
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();

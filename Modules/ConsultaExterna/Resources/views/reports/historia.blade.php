@@ -23,13 +23,15 @@
 
 
         // dd($pacienteAd->toArray());
+
+   
         
 
     @endphp
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>HISTORIA - CONSULTA EXTERNA</h2>
+        {{-- <h2>HISTORIA - CONSULTA EXTERNA</h2> --}}
     </div>
 
     <br>
@@ -174,114 +176,49 @@
     </div>
 
     <br>
-    <!-- DIAGNÓSTICOS -->
-    {{-- <div>
-        <div class="text-bold mb-1">DIAGNÓSTICOS</div>
-        <ul class="list">
-            @foreach ($diagnosticos as $item)
-            <li>{{ "{$item->Diagnostico->Codigo} - {$item->Diagnostico->Descripcion} ({$item->SubClasificacionDx->Descripcion})" }}</li>
-            @endforeach
-        </ul>
-    </div> --}}
-
-    <br>
-    {{-- 1. ANAMNESIS --}}
-    {{-- <div>
-        <div class="text-bold mb-1">1. ANAMNESIS</div>
-        <div class="text-justify">Subjetivo: {{ $evolucion->Subjetivo }}</div>
-    </div> --}}
-
-    <br>
-    {{-- 2. EXAMEN FÍSICO --}}
-    {{-- <div>
-        <div class="text-bold mb-1">2. EXAMEN FÍSICO</div>
-        <ul class="list">
-            @if ($ef['General'])
-                <li><b>General</b>: {{ $ef['General'] }}</li>
-            @endif
-            @if ($ef['Respiratorio'])
-                <li><b>Respiratorio</b>: {{ $ef['Respiratorio'] }}</li>
-            @endif
-            @if ($ef['Cardiovascular'])
-                <li><b>Cardiovascular</b>: {{ $ef['Cardiovascular'] }}</li>
-            @endif
-            @if ($ef['Abdomen'])
-                <li><b>Abdomen</b>: {{ $ef['Abdomen'] }}</li>
-            @endif
-            @if ($ef['Neurologico'])
-                <li><b>Neurológico</b>: {{ $ef['Neurologico'] }}</li>
-            @endif
-            @if ($ef['Genitourinario'])
-                <li><b>Genitourinario</b>: {{ $ef['Genitourinario'] }}</li>
-            @endif
-            @if ($ef['Locomotor'])
-                <li><b>Locomotor</b>: {{ $ef['Locomotor'] }}</li>
-            @endif
-            @if ($ef['Otros'])
-                <li><b>Otros</b>: {{ $ef['Otros'] }}</li>
-            @endif
-        </ul>
-    </div> --}}
-
-    <br>
-    {{-- 3. ANAMNESIS --}}
-    {{-- <div>
-        <div class="text-bold mb-1">3. APRECIACIÓN</div>
-        <div class="text-justify">{{ $evolucion->Apreciacion }}</div>
-    </div> --}}
-
-    <br>
-    {{-- 4. PLAN --}}
+    <!-- IV. DIAGNÓSTICOS -->
     <div>
-        <div class="text-bold mb-1">4. PLAN</div>
-        {{-- Indicaciones --}}
-        {{-- <div>
-            <div class="text-bold">Indicaciones:</div>
-            <ul class="list">
-                @foreach ($prescripciones as $item)
-                <li>{{ $item }}</li>
-                @endforeach
-            </ul>
-        </div> --}}
-        {{-- Medicamentos --}}
-        {{-- <div>
-            <div class="text-bold">Medicamentos:</div>
-            <ul class="list">
-                @foreach ($medicamentos as $item)
-                    @if ($item->Item->TipoProducto=='0')
-                        <li>{{ $item->Indicacion }}</li>
-                    @endif
-                @endforeach
-            </ul>
-        </div> --}}
-        {{-- Examenes auxiliares --}}
-        {{-- <div>
-            <div class="text-bold">Examenes auxiliares:</div>
-            <ul class="list">
-                @foreach ($examenes as $item)
-                <li>{{ "{$item->Item->Codigo} - {$item->Item->Nombre} x{$item->CantidadPedida} ({$item->RecetaServ->PuntoCarga->Descripcion} )" }}</li>
-                @endforeach
-            </ul>
-        </div> --}}
-        {{-- Interconsultas --}}
-        {{-- <div>
-            <div class="text-bold">Interconsultas:</div>
-            <ul class="list">
-                @foreach ($interconsultas as $item)
-                <li>{{ "{$item->EspecialidadSolicitada->Nombre} - Motivo: {$item->MotivoInterconsulta->Descripcion}" }}</li>
-                @endforeach
-            </ul>
-        </div> --}}
-        {{-- Procedimientos --}}
-        {{-- <div>
-            <div class="text-bold">Procedimientos:</div>
-            <ul class="list">
-                @foreach ($procedimientos as $item)
-                <li>{{ "{$item->Producto->Codigo} - {$item->Producto->Nombre} (DX: {$item->Diagnostico->codigo})" }}</li>
-                @endforeach
-            </ul>
-        </div> --}}
+        <div class="text-bold mb-1">IV. DIAGNÓSTICOS</div>
+        <div style="margin-left: 10px">
+            <table class="table table-condensed">
+                @for($i=0; $i < $atencion->Diagnosticos->count(); $i+=2)
+    
+                    @php
+                        $dx1 = $atencion->Diagnosticos->get($i);
+                        $dx2 = $atencion->Diagnosticos->get($i+1);
+                    @endphp
+                    <tr>
+                        <td width="50%">{{ $dx1->Diagnostico->Codigo.' - '.$dx1->Diagnostico->Descripcion.' ('.$dx1->SubClasificacionDx->Descripcion.')' }}</td>
+                        <td >{{ $dx2? $dx2->Diagnostico->Codigo.' - '.$dx1->Diagnostico->Descripcion.' ('.$dx1->SubClasificacionDx->Descripcion.')': '' }}</td>
+                    </tr>
+                @endfor
+            </table>
+        </div>
+    </div>
 
+    <br>
+    <!-- V. PLAN DE TRABAJO -->
+    <div>
+        <div class="text-bold mb-1">V. PLAN DE TRABAJO</div>
+        <div style="margin-left: 10px">
+
+            @if ($atencion->DestinoAtencion->Codigo=='R')
+                <div>
+                    <span class="text-bold">Referencia:</span> {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
+                </div>
+            @endif
+            @if ($atencion->DestinoAtencion->Codigo=='C')
+                <div>
+                    <span class="text-bold">Contrareferencia:</span> {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
+                </div>
+            @endif
+
+
+            <div>
+                <span class="text-bold">Observación:</span> {!! nl2br($atencionCe->CitaObservaciones?? '')  !!}
+            </div>
+        </div>
+    </div>
     </div>
 </body>
 </html>
