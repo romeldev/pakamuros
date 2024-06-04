@@ -41,6 +41,7 @@ class TriajeCe extends AtencionCe {
         $this->TriajeSaturacion = $request->SatO2;
         $this->CondicionMaterna = $request->CondicionMaterna;
         $this->TriajeIdUsuario = auth()->id();
+        $this->TriajePab = $request->Pab;
         $this->save();
         // dd('TriajeCe', $this->toArray());
         return $this;

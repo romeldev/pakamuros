@@ -13,6 +13,7 @@ let allGuards = {
 
 
 export function guardPermissions(to, from, next) {
+    // console.log(to.name)
     if (to.name == null || to.name == 'home.logs' || to.name == 'homeNoFound' || to.name == 'noFound' || to.name == 'unauthorized') {
         next();
     } else {
@@ -21,6 +22,10 @@ export function guardPermissions(to, from, next) {
         let guardCustom = allGuards.customs.find((m) => to.name.likeCondition(m.to.name));
         let guardType = (guardMod) ? 'CAN' : (guardRep) ? 'REPORT' : (guardCustom) ? guardCustom.guard : 'CAN';
         let guard = guardMod || guardRep || guardCustom;
+
+        // console.log(guard)
+        // console.log('permiso', (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C')))
+
         if (!guard || (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C'))) {
             next({ name: 'unauthorized' });
         }

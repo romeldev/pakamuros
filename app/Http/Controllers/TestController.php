@@ -6,6 +6,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
@@ -18,20 +19,21 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-        dd('test....');
-=======
-        dd('test...');
->>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
-=======
-
-        dd('test...');
-        $paquete = Paquete::find(403);
+        // $atencion = Atencion::query()
+        //     ->where('IdTipoServicio', 1)
+        //     ->has('Diagnosticos', '>', 3)
+        //     ->has('RecetasFarm', '>', 1)
+        //     ->has('AtencionInterconsultas', '>', 1)
+        //     ->first();
 
 
-        dd($paquete->toArray());
+        // dd($atencion->toArray());
+
+        for ($i=0; $i < 3 ; $i+=2) { 
+            echo "linea $i <br>";
+        }
+
+        
     }
 
     public function testPdfWriteText()
@@ -95,7 +97,6 @@ class TestController extends Controller
         }
 
         return $files;
->>>>>>> b688ac5e34bf8bfbf368ca8850f0dcd2d58d3f10
     }
 
     function createPaquete()
@@ -146,29 +147,6 @@ class TestController extends Controller
     }
 
 
-    function findThirdOccurrence($text, $character) {
-        $count = 0;
-        $position = -1;
-        
-        // Iterar sobre el texto
-        for ($i = 0; $i < strlen($text); $i++) {
-            // Si encontramos el carácter
-            if ($text[$i] == $character) {
-                $count++; // Incrementamos el contador
-                // Si es la tercera aparición, almacenamos la posición y salimos del bucle
-                if ($count == 3) {
-                    $position = $i;
-                    break;
-                }
-            }
-        }
-        return $position;
-<<<<<<< HEAD
-        $fua = Fua::where('IdAtencion', 723590)->first();
-        dd($fua->getTrama('2024', '05'));
-=======
->>>>>>> 41b0e7569adf31469ad45b39e12aa1bbe509c90e
-    }
 
     public function seed()
     {

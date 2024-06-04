@@ -198,13 +198,14 @@
                                     <v-divider class="my-0"></v-divider>
                                     <v-card-text>
                                         <v-row>
-                                            <v-col cols="12" class="pb-0">
-                                                <!--v-checkbox
-                                                    v-model="form.OrdenExterna"
-                                                    label="Con Orden externa"
-                                                ></v-checkbox-->
+                                            <v-col cols="12" class="pb-0" v-if="form.GeneraOrden">
                                                 <label>
-                                                    <input type="checkbox" id="ordeExterna" value="1" v-model="form.OrdenExterna"  /> 
+                                                    <input type="checkbox" 
+                                                    
+                                                    id="ordeExterna" 
+                                                    value="1"
+                                                    :disabled="action !='create'" 
+                                                    v-model="form.OrdenExterna"  /> 
                                                     Con orden externa
                                                 </label>
                                             </v-col>
@@ -220,8 +221,9 @@
                                                     @keyup.enter="buscarReceta('validar')"
                                                 ></v-text-field>
                                             </v-col>
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
                                                 <v-autocomplete  dense outlined
+                                                    
                                                     :disabled="action !='create'"
                                                     :items="meta.empleados"
                                                     label="Usuario Toma Prueba"
@@ -231,10 +233,11 @@
                                                     :error-messages="form.errors.get('IdEmpleadoPrueba')"
                                                 ></v-autocomplete >
                                             </v-col>
-                                            <v-col cols="12">
+                                            <v-col cols="12" v-if="form.SincronizaLab == '1'">
                                                 <label class="grey--text">Es programa </label>
                                                 <v-radio-group
-                                                    
+                                                    :disabled="action !='create'" 
+                                                    class="mt-0"
                                                     v-model="form.EsPrograma"
                                                     row
                                                     >
@@ -248,18 +251,6 @@
                                                         value="0"
                                                     ></v-radio>
                                                 </v-radio-group>
-                                                <!--div class="form-check">
-                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault1" value="1">
-                                                    <label class="form-check-label" for="flexRadioDefault1">
-                                                    Si
-                                                    </label>
-                                                </div>
-                                                <div class="form-check">
-                                                    <input class="form-check-input"  type="radio" v-model="form.EsPrograma" id="flexRadioDefault2" value="0">
-                                                    <label class="form-check-label" for="flexRadioDefault2">
-                                                    No
-                                                    </label>
-                                                </div-->
                                             </v-col>
                                         </v-row>
 
@@ -647,6 +638,8 @@ export default {
                 IdEmpleadoPrueba: null,
                 EsPrograma: '0',
                 OrdenExterna: null,
+                SincronizaLab: null,
+                GeneraOrden:false
 
 
             }),
@@ -878,6 +871,8 @@ export default {
                 this.form.IdTipoServicio = programacion.IdTipoServicio
                 this.form.IdEspecialidad = programacion.IdEspecialidad
                 this.form.IdServicioIngreso = programacion.IdServicio
+                this.form.SincronizaLab = programacion.SincronizaLab
+                this.form.GeneraOrden = programacion.GeneraOrden
                 this.form.IdMedicoIngreso = programacion.IdMedico
                 this.form.FechaIngreso =  this.$moment(programacion.Fecha).format('YYYY-MM-DD')
                 this.form.HoraInicio = item.HoraInicio
@@ -1092,6 +1087,5 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
 </style>

@@ -29,6 +29,17 @@
                     >
                         <option value="0">NORMAL</option>
                         <option value="1">PATOLOGICO</option>
+                    </select>
+
+                    <!-- Consejeria nutricional -->
+                    <select v-else-if="item.Codigo=='307'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                        <option value="1">SI</option>
                     </select> 
 
                     <input v-else

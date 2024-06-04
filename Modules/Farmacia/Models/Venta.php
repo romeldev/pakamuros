@@ -201,7 +201,7 @@ class Venta extends ModelSIGH
         $this->FactBienesFinanciamientos()->saveMany($many);
     }
 
-    public static function storeVentaDirecta($request): MovSalida
+    public static function storeVentaDirecta($request): Venta
     {
         //HGJ-PENDIENTE POR IMPLEMENTAR
         // $validation = (new ConsistenciaSISRule($request->IdCuenta,$param302, $param326, $request->Detalles))->passes("ConsistenciaSIS",$request->IdCuenta);
@@ -287,7 +287,7 @@ class Venta extends ModelSIGH
             */
         }
 
-        return $farmMov;
+        return $farmMovVta;
     }
 
     public static function anularVenta($request)
