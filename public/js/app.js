@@ -65298,6 +65298,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     //this.getData();
   },
   methods: {
+    inputNroHistoria: function inputNroHistoria() {
+      this.form.NroArchivo = null;
+      this.form.PacienteId = null;
+      this.$refs.buscadorPaciente.limpiarRegistro();
+    },
+    inputNroArchivo: function inputNroArchivo() {
+      this.form.NroHistoria = null;
+      this.$refs.buscadorPaciente.limpiarRegistro();
+    },
+    handleInput: function handleInput(value) {
+      this.form.NroArchivo = null;
+      this.form.PacienteId = null;
+    },
     truncateByWords: function truncateByWords(text, limit) {
       if (text == null || text.length == 0) return '';
       var words = text.split(' ');
@@ -65327,20 +65340,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 4:
               _yield$_this$form$get = _context.sent;
               data = _yield$_this$form$get.data;
-              _this.form.Paciente = data.Paciente;
-              _this.Paciente = [data.Paciente];
-              _this.atenciones = data.Atenciones;
-              _context.next = 14;
+              console.log('pacieente::' + data.Paciente);
+              if (data.Paciente) {
+                _this.form.Paciente = data.Paciente;
+                _this.Paciente = [data.Paciente];
+                _this.atenciones = data.Atenciones;
+              } else _this.$toast('info', "Sin resultados");
+              _context.next = 13;
               break;
-            case 11:
-              _context.prev = 11;
+            case 10:
+              _context.prev = 10;
               _context.t0 = _context["catch"](0);
               _this.$toast('error', _context.t0);
-            case 14:
+            case 13:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 11]]);
+        }, _callee, null, [[0, 10]]);
       }))();
     }
   }
@@ -152355,47 +152371,56 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     return {
       pacientes: [],
       pacienteId: null,
-      loading: false
+      loading: false,
+      temporizador: null
     };
   },
   methods: {
     buscarPaciente: function buscarPaciente(event) {
       var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var dato, _yield$axios$post, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var dato;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
+              _this.$emit('input', event);
               dato = event.target.value;
-              if (!(dato.length >= 3)) {
-                _context.next = 17;
-                break;
-              }
-              _this.loading = true;
-              _context.prev = 3;
-              _context.next = 6;
-              return axios.post('/emergencia/buscar-paciente', {
-                data: event.target.value
-              });
-            case 6:
-              _yield$axios$post = _context.sent;
-              data = _yield$axios$post.data;
-              _this.pacientes = data;
-              _context.next = 14;
-              break;
-            case 11:
-              _context.prev = 11;
-              _context.t0 = _context["catch"](3);
-              _this.$toast("error", _context.t0.message);
-            case 14:
-              _context.prev = 14;
-              _this.loading = false;
-              return _context.finish(14);
-            case 17:
+              clearTimeout(_this.temporizador);
+              _this.temporizador = setTimeout( /*#__PURE__*/_asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+                var _yield$axios$post, data;
+                return _regeneratorRuntime().wrap(function _callee$(_context) {
+                  while (1) switch (_context.prev = _context.next) {
+                    case 0:
+                      _context.prev = 0;
+                      _context.next = 3;
+                      return axios.post('/emergencia/buscar-paciente', {
+                        data: event.target.value
+                      });
+                    case 3:
+                      _yield$axios$post = _context.sent;
+                      data = _yield$axios$post.data;
+                      _this.pacientes = data;
+                      _context.next = 11;
+                      break;
+                    case 8:
+                      _context.prev = 8;
+                      _context.t0 = _context["catch"](0);
+                      _this.$toast("error", _context.t0.message);
+                    case 11:
+                      _context.prev = 11;
+                      _this.loading = false;
+                      return _context.finish(11);
+                    case 14:
+                    case "end":
+                      return _context.stop();
+                  }
+                }, _callee, null, [[0, 8, 11, 14]]);
+              })), 300);
+            case 4:
             case "end":
-              return _context.stop();
+              return _context2.stop();
           }
-        }, _callee, null, [[3, 11, 14, 17]]);
+        }, _callee2);
       }))();
     },
     pacienteChange: function pacienteChange() {
@@ -152403,7 +152428,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.pacientes = [];
       }
       this.$emit('selected', this.pacienteId);
+    },
+    limpiarRegistro: function limpiarRegistro() {
+      this.pacienteId = null;
     }
+    /*onInput(event) {
+        console.log('event:::'+event);
+        this.$emit('input', event);
+    }*/
   }
 });
 
@@ -179505,6 +179537,9 @@ var render = function render() {
       label: "N° Historia",
       "hide-details": "auto"
     },
+    on: {
+      input: _vm.inputNroHistoria
+    },
     model: {
       value: _vm.form.NroHistoria,
       callback: function callback($$v) {
@@ -179523,6 +179558,9 @@ var render = function render() {
       outlined: "",
       label: "N° Archivo",
       "hide-details": "auto"
+    },
+    on: {
+      input: _vm.inputNroArchivo
     },
     model: {
       value: _vm.form.NroArchivo,
@@ -179551,8 +179589,10 @@ var render = function render() {
       cols: "12"
     }
   }, [_c("CBuscadorPaciente", {
+    ref: "buscadorPaciente",
     on: {
-      selected: _vm.selected
+      selected: _vm.selected,
+      input: _vm.handleInput
     }
   })], 1)], 1), _vm._v(" "), _c("v-row", {
     staticClass: "mt-3"
@@ -286821,6 +286861,9 @@ var render = function render() {
       },
       keyup: function keyup($event) {
         return _vm.buscarPaciente($event);
+      },
+      input: function input($event) {
+        return _vm.onInput($event);
       }
     },
     model: {

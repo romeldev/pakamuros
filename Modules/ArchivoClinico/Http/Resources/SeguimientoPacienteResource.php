@@ -30,11 +30,11 @@ class SeguimientoPacienteResource extends JsonResource
             'FactorRh'          => $this->FactorRh,
             'GrupoSanguineo'    => $this->GrupoSanguineo,
             'Alergias'          => $this->Alergias,
-            'Padres'            => $this->NombrePadre.' / '.$this->NombreMadre,
+            'Padres'            => 'Pad: '.$this->NombrePadre.' Mad: '.$this->NombreMadre,
             'TipoNumeracion'    => $this->TipoNumeracion->Descripcion,
             'IdDocIdentidad'    => $this->IdDocIdentidad,
             'NroArchivo'        => $this->NroHistoriaClinica,
-
+            'Edad'              => $this->EdadText,
 
         ];
     }

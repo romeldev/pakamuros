@@ -10,6 +10,7 @@
             class="input-prepend"
             @change="pacienteChange()"
             @keyup="buscarPaciente($event)"
+            @input="onInput($event)"
             prepend-inner-icon="mdi-account-search"
         >
         </v-autocomplete>
@@ -25,15 +26,17 @@ export default {
             pacienteId: null,
 
             loading: false,
+            temporizador: null,
         }
     },
 
     methods: {
 
         async buscarPaciente(event){
+            this.$emit('input', event);
             const dato = event.target.value
-            if (dato.length >= 3) {
-                this.loading = true
+            clearTimeout(this.temporizador);
+            this.temporizador = setTimeout(async() => {
                 try {
                     const {data} = await axios.post('/emergencia/buscar-paciente',{
                         data : event.target.value
@@ -44,7 +47,7 @@ export default {
                 } finally {
                     this.loading = false
                 }
-            }
+            }, 300); 
   
         },
 
@@ -55,6 +58,16 @@ export default {
             this.$emit('selected',this.pacienteId)
             
         },
+
+        limpiarRegistro(){
+            this.pacienteId = null
+        },
+
+        /*onInput(event) {
+            console.log('event:::'+event);
+            this.$emit('input', event);
+        }*/
+
 
     }
 }

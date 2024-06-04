@@ -26,14 +26,18 @@ class SeguimientoController extends Controller
                                 })
                                 ->whereIn('IdTipoNumeracion',[1,2,3])
                                 ->first();
-        $data['Paciente'] = SeguimientoPacienteResource::make($paciente);
-
-        $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
+        $data['Paciente'] = $paciente ? SeguimientoPacienteResource::make($paciente) : null;
+        
+        if($paciente){
+            $atenciones = Atencion::with(['tipoServicio','servicioIngreso','atencionCe'])
                                 ->where('IdPaciente',$paciente->IdPaciente)
                                 ->orderBy('FechaIngreso','desc')
                                 ->orderBy('HoraIngreso','desc')
                                 ->get();
-        $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
+            $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
+        }
+        
+        //$data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
         return response()->json($data);
         
     }

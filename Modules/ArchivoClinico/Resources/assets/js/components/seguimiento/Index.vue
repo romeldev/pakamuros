@@ -30,6 +30,7 @@
                                             v-model="form.NroHistoria"
                                             label="N° Historia"
                                             hide-details="auto"
+                                            @input="inputNroHistoria"
                                         />
                                     </v-col>
                                     <v-col cols="5" class="pb-0 pr-0">
@@ -37,6 +38,7 @@
                                             v-model="form.NroArchivo"
                                             label="N° Archivo"
                                             hide-details="auto"
+                                            @input="inputNroArchivo"
                                         />
                                     </v-col>
                                     <v-col cols="2" class="pb-0">
@@ -49,7 +51,7 @@
                                         </v-btn>
                                     </v-col>
                                     <v-col cols="12">
-                                        <CBuscadorPaciente @selected="selected" />
+                                        <CBuscadorPaciente @selected="selected" @input="handleInput" ref="buscadorPaciente" />
                                     </v-col>
                                 </v-row>
                                 <v-row class="mt-3">
@@ -253,6 +255,23 @@ export default {
   },
 
   methods: {
+
+    inputNroHistoria(){
+        this.form.NroArchivo = null
+        this.form.PacienteId = null
+        this.$refs.buscadorPaciente.limpiarRegistro()
+    },
+
+    inputNroArchivo(){
+        this.form.NroHistoria = null
+        this.$refs.buscadorPaciente.limpiarRegistro()
+    },
+
+    handleInput(value) {
+        this.form.NroArchivo = null
+        this.form.PacienteId = null
+    },
+
     truncateByWords(text, limit){
         if( text == null || text.length== 0) return '';
         let words = text.split(' ');
@@ -275,9 +294,13 @@ export default {
                 ...this.form.data(),
             };
             const {data} = await this.form.get('/archivoclinico/seguimiento',{ params })
-            this.form.Paciente = data.Paciente
-            this.Paciente = [data.Paciente]
-            this.atenciones = data.Atenciones
+            console.log('pacieente::'+data.Paciente);
+            if(data.Paciente){
+                this.form.Paciente = data.Paciente
+                this.Paciente = [data.Paciente]
+                this.atenciones = data.Atenciones
+            }else this.$toast('info',`Sin resultados`);
+            
             
         } catch (error) {
             this.$toast('error',error)
