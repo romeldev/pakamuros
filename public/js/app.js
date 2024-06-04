@@ -253129,7 +253129,7 @@ var render = function render() {
     }
   }, [_vm.label ? _c("v-card-subtitle", {
     staticClass: "d-flex py-1"
-  }, [_vm._v("\n        " + _vm._s(_vm.label) + "\n\n        "), _c("v-spacer"), _vm._v(" "), _c("v-icon", {
+  }, [_vm._v("\n        " + _vm._s(_vm.label) + "\n        "), _c("v-spacer"), _vm._v(" "), _c("v-icon", {
     attrs: {
       small: ""
     },
@@ -253184,25 +253184,10 @@ var render = function render() {
   }), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12",
-      sm: "4"
+      sm: "6"
     }
   }, [_c("InputImage", {
-    attrs: {
-      label: "App"
-    },
-    model: {
-      value: _vm.form.App,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "App", $$v);
-      },
-      expression: "form.App"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "4"
-    }
-  }, [_c("InputImage", {
+    staticClass: "mx-auto",
     attrs: {
       label: "Hospital"
     },
@@ -253216,9 +253201,10 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "4"
+      sm: "6"
     }
   }, [_c("InputImage", {
+    staticClass: "mx-auto",
     attrs: {
       label: "Region"
     },

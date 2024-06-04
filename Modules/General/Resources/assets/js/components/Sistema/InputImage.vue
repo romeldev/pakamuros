@@ -1,9 +1,7 @@
 <template>
     <v-card :width="width" outlined style="position: relative;">
-
         <v-card-subtitle v-if="label" class="d-flex py-1">
             {{ label }}
-
             <v-spacer></v-spacer>
             <v-icon small @click="openImageSelect">mdi-camera</v-icon>
         </v-card-subtitle>
