@@ -9,7 +9,7 @@
                 <v-row dense>
                     <v-col cols="12" class="text-center">
                         <h1><strong>{{ nroPreventa }}</strong></h1>
-                        <h5><strong>{{ total }}</strong></h5>
+                        <h2><strong>S/.{{ total }}</strong></h2>
                     </v-col>
                 </v-row>
             </v-card-text>
