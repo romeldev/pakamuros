@@ -14,6 +14,16 @@
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
         $atencionCe = $atencion->AtencionCe;
 
+        $pacienteAd = $atencion->paciente->DatosAdicionales;
+
+        $citaMotivo = $atencionCe->CitaMotivoJson;
+        $examenFisico = $atencionCe->CitaExamenClinicoJson;
+
+        // dd($examenFisico);
+
+
+        // dd($pacienteAd->toArray());
+        
 
     @endphp
 
@@ -89,87 +99,78 @@
     <div>
         <div class="text-bold mb-1">II. ANAMNESISS</div>
         <div style="margin-left: 10px">
-            <table border="0" width="100%">
-                <tr>
-                    <td width="50%">
-                        <table class="table table-condensed table-border">
-                            <tr>
-                                <td class="text-bold" width="80px;">Cuenta</td>
-                                <td colspan="3">{{ $atencion->IdCuenta }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Servicio:</td>
-                                <td colspan="3">{{ $atencion->ServicioIngreso->Nombre }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Fecha:</td>
-                                <td>{{ $atencion->FechaIngreso->format('d/m/Y') }}</td>
-                                <td class="text-bold">Hora:</td>
-                                <td>{{ $atencion->FechaHoraIngreso->format('H:i') }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Financ.</td>
-                                <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
-                                <td class="text-bold">Filiación:</td>
-                                <td>{{ $filiacion->CodigoAsegurado }}</td>
-                            </tr>
-                        </table>
-                    </td>
-                    <td width="50%">
-                        <table class="table table-condensed table-border">
-                            <tr>
-                                <td class="text-bold" width="100px;">Paciente:</td>
-                                <td colspan="3">{{ $paciente->ApellidosNombres }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold" width="100px;">N° Historia:</td>
-                                <td>{{ $paciente->NumeroHistoria }}</td>
-                                <td class="text-bold">N° Archivo:</td>
-                                <td>{{ $paciente->NumeroArchivo }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Sexo:</td>
-                                <td>{{ $paciente->Sexo->Descripcion }}</td>
-                                <td class="text-bold">Edad:</td>
-                                <td>{{ $paciente->EdadText }}</td>
-                            </tr>
-                            <tr>
-                                <td class="text-bold">Peso:</td>
-                                <td>2</td>
-                                <td class="text-bold">Talla:</td>
-                                <td>4</td>
-                            </tr>
-                        </table>
-                    </td>
-                </tr>
-            </table>
+            <div class="text-bold">ENFERMEDAD ACTUAL</div>
+            <div style="margin-left: 10px">
+                <div>
+                    <span class="text-bold">Tiempo de enfermedad:</span> {!!  nl2br($citaMotivo->MotivoConsulta?? '')  !!}
+                </div>
+                <div>
+                    <span class="text-bold">Motivo de consulta:</span> {!! nl2br($citaMotivo->MotivoConsulta?? '') !!}
+                </div>
+                <div>
+                    <span class="text-bold">Sintomas y signos principales: <br> </span> {!! nl2br($citaMotivo->Relato?? '') !!}
+                </div>
+            </div>
+            <div class="text-bold">ANTECEDENTES</div>
+            <div style="margin-left: 10px">
+                <div>
+                    <span class="text-bold">Quirúrgicos:</span> {!! $pacienteAd->antecedQuirurgico ?? '' !!}
+                </div>
+                <div>
+                    <span class="text-bold">Patológicos:</span> {!! $pacienteAd->antecedPatologico ?? '' !!}
+                </div>
+                <div>
+                    <span class="text-bold">Alérgicos:</span> {!! $pacienteAd->antecedAlergico ?? '' !!}
+                </div>
+                <div>
+                    <span class="text-bold">Obstétrico:</span> {!! $pacienteAd->antecedObstetrico ?? '' !!}
+                </div>
+                <div>
+                    <span class="text-bold">Familiares:</span> {!! $pacienteAd->antecedFamiliar ?? '' !!}
+                </div>
+                <div>
+                    <span class="text-bold">Otros:</span> {!! $pacienteAd->antecedentes ?? '' !!}
+                </div>
+            </div>
         </div>
     </div>
 
     <br>
-    {{-- SIGNOS VITALES --}}
+    {{-- III. EXÁMEN FISICO --}}
     <div>
-        <div class="text-bold mb-1">SIGNOS VITALES</div>
-        <table class="table table-condensed table-border">
-            <tr>
-                <td class="text-center text-bold">PA</td>
-                <td class="text-center text-bold">FC</td>
-                <td class="text-center text-bold">FR</td>
-                <td class="text-center text-bold">SAT02</td>
-                <td class="text-center text-bold">TEMP</td>
-                <td class="text-center text-bold">PESO</td>
-                <td class="text-center text-bold">TALLA</td>
-            </tr>
-            <tr>
-                <td class="text-center">{{ $atencionCe->TriajePresion? $atencionCe->TriajePresion.' mmHg': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajeFrecCardiaca? $atencionCe->TriajeFrecCardiaca.' r.p.m': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajeFrecRespiratoria? $atencionCe->TriajeFrecRespiratoria.' l.p.m': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajeSaturacion? $atencionCe->TriajeSaturacion.' %': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajeTemperatura? $atencionCe->TriajeTemperatura.' °C': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajePeso? $atencionCe->TriajePeso.' kg': '' }}</td>
-                <td class="text-center">{{ $atencionCe->TriajeTalla? $atencionCe->TriajeTalla.' cm': '' }}</td>
-            </tr>
-        </table>
+        <div class="text-bold mb-1">III. EXÁMEN FISICO</div>
+        <div style="margin-left: 10px">
+            <div>
+                <span class="text-bold">Funciones vitales:</span> {{ $atencionCe->SignosVitalesDescripcion }}
+            </div>
+            <div>
+                <span class="text-bold">Examen general:</span> <br> {!! nl2br($examenFisico->General?? '') !!}
+            </div>
+            <div>
+                <span class="text-bold">Examen regional: </span> <br>
+                @if (trim($examenFisico->Respiratorio?? '')!=='')
+                    <div>Respiratorio: {{ $examenFisico->Respiratorio }}</div>
+                @endif
+                @if (trim($examenFisico->Cardiovascular?? '')!=='')
+                    <div>Cardiovascular: {{ $examenFisico->Cardiovascular }}</div>
+                @endif
+                @if (trim($examenFisico->Abdomen?? '')!=='')
+                    <div>Abdomen: {{ $examenFisico->Abdomen }}</div>
+                @endif
+                @if (trim($examenFisico->Neurologico?? '')!=='')
+                    <div>Neurologico: {{ $examenFisico->Neurologico }}</div>
+                @endif
+                @if (trim($examenFisico->Genitourinario?? '')!=='')
+                    <div>Genitourinario: {{ $examenFisico->Genitourinario }}</div>
+                @endif
+                @if (trim($examenFisico->Locomotor?? '')!=='')
+                    <div>Locomotor: {{ $examenFisico->Locomotor }}</div>
+                @endif
+                @if (trim($examenFisico->Otros?? '')!=='')
+                    <div>Otros: {{ $examenFisico->Otros }}</div>
+                @endif
+            </div>
+        </div>
     </div>
 
     <br>
