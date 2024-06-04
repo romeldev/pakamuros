@@ -6,23 +6,34 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
+use App\SIGH\Models\Common\Atencion;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
+use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
 {
     public function index(Request $request)
     {
+        // $atencion = Atencion::query()
+        //     ->where('IdTipoServicio', 1)
+        //     ->has('Diagnosticos', '>', 3)
+        //     ->has('RecetasFarm', '>', 1)
+        //     ->has('AtencionInterconsultas', '>', 1)
+        //     ->first();
 
-        dd('test...');
-        $paquete = Paquete::find(403);
 
+        // dd($atencion->toArray());
 
-        dd($paquete->toArray());
+        for ($i=0; $i < 3 ; $i+=2) { 
+            echo "linea $i <br>";
+        }
+
+        
     }
 
     public function testPdfWriteText()
@@ -136,24 +147,6 @@ class TestController extends Controller
     }
 
 
-    function findThirdOccurrence($text, $character) {
-        $count = 0;
-        $position = -1;
-        
-        // Iterar sobre el texto
-        for ($i = 0; $i < strlen($text); $i++) {
-            // Si encontramos el carácter
-            if ($text[$i] == $character) {
-                $count++; // Incrementamos el contador
-                // Si es la tercera aparición, almacenamos la posición y salimos del bucle
-                if ($count == 3) {
-                    $position = $i;
-                    break;
-                }
-            }
-        }
-        return $position;
-    }
 
     public function seed()
     {

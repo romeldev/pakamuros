@@ -1,0 +1,50 @@
+body {
+    background-color: white;
+    color: black;
+
+    font-size: 12px;
+
+    font-family: "Verdana"  ;
+}
+
+.h3 {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+td {
+    vertical-align: top;
+}
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+.text-bold { font-weight: bold; }
+.text-cursive { font-style: italic;  }
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+.table tr, .table td {
+    padding: 5px;
+}
+
+
+.table-condensed tr, .table-condensed td {
+    padding: 0px !important;
+}
+
+
+.table-border td, .table-border th {
+    border: 1px solid #b7b7b7;
+}
+
+.list {
+    /* list-style-type: none; */
+    margin: 0;
+    padding-left: 20px;
+}

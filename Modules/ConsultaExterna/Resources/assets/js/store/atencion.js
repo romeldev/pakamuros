@@ -45,6 +45,9 @@ export default {
         odontoEvaluacion: {},
         odontoEvaluacionLoaded: false,
 
+        servicioIngreso:{},
+        servicioIngresoLoaded:false,
+
 
         canNavCe: true,
     },
@@ -102,7 +105,7 @@ export default {
 
         SET_PROCEDIMIENTOS: (state, value) => {
             state.procedimientos = value
-            state.procedimientosLoaded = true
+            state.procedimientosLoaded = true          
         },
 
         SET_CONSULTA: (state, value) => {

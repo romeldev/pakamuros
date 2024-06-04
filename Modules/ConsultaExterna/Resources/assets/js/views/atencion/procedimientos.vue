@@ -7,6 +7,7 @@
             :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
             :IdPuntoCarga="atencion.IdPuntoCargaSI"
             :items="procedimientos"
+            :atencion="atencion"            
         />
     </div>
 </template>
@@ -23,9 +24,13 @@ export default {
 
     computed: {
         ...mapState({
-            atencion: (state) => state.externa.atencion.atencion,
+            atencion: (state) => state.externa.atencion.atencion,           
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             procedimientos: (state) => state.externa.atencion.procedimientos,
+            atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+
+
+            
         }),
     },
 }

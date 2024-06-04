@@ -10,19 +10,19 @@
 @section('cuerpo')
     <div style="margin-bottom: 4px">
         <div>
-            Fecha Movimiento:
+            Fecha:
             {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
         </div>
         <div>
-            Almacén Origen:
-            {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+            Origen:
+            {{ /*'(' . $venta->movimiento->origen->codigoSISMED . ') ' .*/ ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
         </div>
-        @if ($venta->idPreVenta > 0)
+        {{-- @if ($venta->idPreVenta > 0)
             <div>
                 Preventa:
                 {{ $venta->idPreVenta }}
             </div>
-        @endif
+        @endif --}}
         @if ($venta->paciente)
             <div>
                 Paciente:
@@ -31,14 +31,14 @@
         @endif
         @if ($venta->diagnostico)
             <div>
-                Diagnóstico:
+                Dx:
                 {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
             </div>
         @endif
-        <div>
+        {{-- <div>
             N° Movimiento:
             {{ $venta->movNumero }}
-        </div>
+        </div> --}}
         @if ($venta->atencion)
         <div>
             N° Cuenta:

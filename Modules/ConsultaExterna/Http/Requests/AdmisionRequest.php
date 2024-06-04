@@ -3,7 +3,10 @@
 namespace Modules\ConsultaExterna\Http\Requests;
 
 use App\Services\ServicioRefcon;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
 use App\SIGH\Models\Maestra\Edad;
@@ -13,8 +16,10 @@ use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
+use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
 
 class AdmisionRequest extends FormRequest
@@ -94,7 +99,19 @@ class AdmisionRequest extends FormRequest
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:FechaIngreso';
         }
 
-        
+        $servicio = Servicio::find($this->IdServicioIngreso);
+        if($servicio->GeneraOrden){
+            
+            $rules['IdRecetaV'] = 'required';
+            if ($this->OrdenExterna == '1') {
+                $rules['IdRecetaV'] = 'nullable';
+            }
+        }
+        if($servicio->SincronizaLab == 1){
+            
+            $rules['IdEmpleadoPrueba'] = 'required';
+            $rules['EsPrograma'] = 'required';
+        }
 
         return $rules;
     }
@@ -111,6 +128,8 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
                 // if( !$this->validarReferenciaRefcon($validator) ) return;
 
@@ -272,6 +291,54 @@ class AdmisionRequest extends FormRequest
             $message = "La hora de inicio y/o fin se cruza con ({$nroCitas}) citas";
             $validator->errors()->add('FechaIngreso', $message);
             return false;
+        }
+        return true;
+    }
+
+    public function validarCuentaVinculadaYOrden($validator)
+    {   
+        if (!empty($this->IdRecetaV) ) {
+
+            // validamos si orden pertenece al paciente
+            $receta = Receta::find($this->IdRecetaV);
+            if ($receta) {
+
+
+                $servicio = Servicio::find($this->IdServicioIngreso);
+                if($servicio->SincronizaLab == 1){
+                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                        return false;
+                    }
+                }
+                
+                $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
+                
+                if(!$cuenta){
+                    $validator->errors()->add('IdRecetaV', 'Cuenta de orden no existe'); 
+                    return false;
+                }
+
+                if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
+                    $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
+                    return false;
+                }
+
+                if(Atencion::where('IdRecetaV',$this->IdRecetaV)->first()){
+                    $validator->errors()->add('IdRecetaV', 'Orden ya fue vinculada');
+                    return false;
+                }
+
+                if ($receta->IdPuntoCarga == PuntoCarga::FARMACIA ) {
+                    $validator->errors()->add('IdRecetaV', 'Orden pertence a farmacia'); 
+                    return false;
+                }
+                
+            }else{
+
+                $validator->errors()->add('IdRecetaV', 'No se encontró orden'); 
+                return false;
+            }
         }
         return true;
     }
