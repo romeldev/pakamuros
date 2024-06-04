@@ -19,15 +19,19 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $atencion = Atencion::query()
-            ->where('IdTipoServicio', 1)
-            ->has('Diagnosticos', '>', 3)
-            ->has('RecetasFarm', '>', 1)
-            ->has('AtencionInterconsultas', '>', 1)
-            ->first();
+        // $atencion = Atencion::query()
+        //     ->where('IdTipoServicio', 1)
+        //     ->has('Diagnosticos', '>', 3)
+        //     ->has('RecetasFarm', '>', 1)
+        //     ->has('AtencionInterconsultas', '>', 1)
+        //     ->first();
 
 
-        dd($atencion->toArray());
+        // dd($atencion->toArray());
+
+        for ($i=0; $i < 3 ; $i+=2) { 
+            echo "linea $i <br>";
+        }
 
         
     }

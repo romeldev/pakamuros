@@ -10,6 +10,7 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasFarm"
                 :IdFarmacia="8"
+                :enablePrescriptor="enablePrescriptor"
             />
         </v-col>
         <!-- ApoyoDx -->
@@ -89,10 +90,16 @@ export default {
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+            servicios: (state) => state.repo.maestras.servicios,
         }),
 
         readonly() {
             return !this.ateCeEditable
+        },
+
+        enablePrescriptor() {
+            const servicio = this.servicios.find(x => x.IdServicio == this.atencion.IdServicioIngreso)
+            return servicio?.GeneraFuaEnBuzon===true
         },
     },
 }
