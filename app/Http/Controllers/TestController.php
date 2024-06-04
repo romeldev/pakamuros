@@ -19,8 +19,6 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-
-
         $atencion = Atencion::query()
             ->where('IdTipoServicio', 1)
             ->has('Diagnosticos', '>', 3)
