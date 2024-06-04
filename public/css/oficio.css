@@ -21,7 +21,7 @@ td {
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 .text-bold { font-weight: bold; }
-
+.text-cursive { font-style: italic;  }
 
 .table {
     width: 100%;
