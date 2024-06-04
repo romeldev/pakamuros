@@ -9,6 +9,7 @@
                 <v-row dense>
                     <v-col cols="12" class="text-center">
                         <h1><strong>{{ nroPreventa }}</strong></h1>
+                        <h5><strong>{{ total }}</strong></h5>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -22,18 +23,21 @@ export default {
         dialog: false,
         resolve: null,
         nroPreventa: null,
+        total: 0,
     }),
     methods: {
-        async open(preventa) {
+        async open({PreventaNumero, Total}) {
             this.dialog = true;
-            this.nroPreventa = preventa;
+            this.nroPreventa = PreventaNumero;
+            this.total = Total;
             return new Promise((resolve) => {
                 this.resolve = resolve;
             });
         },
         close() {
             this.dialog = false;
-            this.preventa = null;
+            this.nroPreventa = null;
+            this.total = null;
             this.resolve("Valor de retorno");
         },
     },
