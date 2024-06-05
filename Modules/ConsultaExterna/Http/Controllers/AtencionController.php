@@ -382,20 +382,16 @@ class AtencionController extends Controller
         }
     }
 
-
     public function historia(Request $request, Atencion $atencion)
     {
-        // return view('reports.common.header-oficio')->render();
+        $viewHeader = view('reports.common.header-oficio')->render();
 
         $atencion->load([
             'Diagnosticos.SubClasificacionDx',
             'Diagnosticos.Diagnostico',
-
             'Procedimientos.Producto',
-
             'RecetasServ.Detalles.Item',
             'RecetasFarm.Detalles.Item',
-
             'AtencionInterconsultas.EspecialidadSolicitada',
             'AtencionInterconsultas.MotivoInterconsulta',
             'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
@@ -412,7 +408,7 @@ class AtencionController extends Controller
         $pdf->setOption('margin-right', '10mm');
         $pdf->setOption('margin-bottom', '30mm');
         $pdf->setOption('footer-left', $atencion->MedicoIngreso->Empleado->ApellidosNombres);
-        $pdf->setOption('header-html', view('reports.common.header-oficio')->render());
+        $pdf->setOption('header-html', $viewHeader);
         $pdf->loadHTML($view);
         return $pdf->inline();
 
