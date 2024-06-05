@@ -1,5 +1,5 @@
 <template>
-    <div>
+    <div class="ma-3">
         <KardexList @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
     </div>
 </template>
@@ -12,5 +12,3 @@ export default {
     },
 }
 </script>
-
-<style></style>

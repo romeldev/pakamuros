@@ -1,12 +1,3 @@
-@php
-    use Modules\Common\Models\Parametro;
-    use Illuminate\Support\Facades\Storage;
-    $pathLogoApp = Parametro::findKey('IMAGEN.APP');       
-    //$urlLogo = Storage::disk('public')->exists($pathLogoApp)? Storage::disk('public')->url($pathLogoApp): null;
-    $urlLogo="/storage/".$pathLogoApp;
-    
-@endphp
-
 <!doctype html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
@@ -21,9 +12,7 @@
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    @if ($urlLogo)
-        <link rel="shortcut icon" href="{{$urlLogo}}" />
-    @endif
+    <link rel="shortcut icon" href="/logo/app-32.png" />
 
     <script src="{{ mix('/js/app.js') }}" defer></script>
 
