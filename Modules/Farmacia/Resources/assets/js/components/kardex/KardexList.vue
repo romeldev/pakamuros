@@ -5,11 +5,11 @@
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
 
-            <v-btn color="#107D42" dark small @click="print('pdf')" :loading="form.busy">
+            <v-btn color="#107D42" dark small @click="print('pdf')" :loading="form.busy" :disabled="items.length == 0">
                 <v-icon left>mdi-microsoft-excel</v-icon>
                 EXPORTAR EXCEL
             </v-btn>
-            <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy">
+            <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy"  :disabled="items.length == 0">
                 <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                 EXPORTAR PDF
             </v-btn>
@@ -143,13 +143,10 @@ export default {
             }
         },
         print(formato) {
+            if (!this.validateForm()) return;
             let params = QueryString.stringify(this.form.data());
             let url = `${this.apiUrl}/export/${formato}?${params}`;
-            if (formato === 'pdf') {
-                this.$refs.PrintTicket.open(url);
-            } else {
-                window.open(url, '_blank');
-            }
+            window.open(url, '_blank');
         },
         selectedInsumo(event) {
             this.form.codigo = event.Codigo;
