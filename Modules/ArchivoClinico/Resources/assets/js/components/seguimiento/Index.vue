@@ -31,6 +31,7 @@
                                             label="N° Historia"
                                             hide-details="auto"
                                             @input="inputNroHistoria"
+                                            @keyup.enter="getData()"
                                         />
                                     </v-col>
                                     <v-col cols="5" class="pb-0 pr-0">
@@ -39,6 +40,7 @@
                                             label="N° Archivo"
                                             hide-details="auto"
                                             @input="inputNroArchivo"
+                                            @keyup.enter="getData()"
                                         />
                                     </v-col>
                                     <v-col cols="2" class="pb-0">
@@ -55,10 +57,10 @@
                                     </v-col>
                                 </v-row>
                                 <v-row class="mt-3">
-                                    <v-data-table :headers="headers" :items="Paciente" 
+                                    <v-data-table :headers="headers" :items="Paciente2" 
                                                     disable-sort disable-filtering
                                                     hide-default-footer
-                                                    :loading="loading" mobile-breakpoint="0" density="compact">
+                                                    mobile-breakpoint="0" density="compact">
 
                                     </v-data-table>
                                 </v-row>
@@ -66,7 +68,7 @@
                         </v-card>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-card outlined>
+                        <v-card outlined :loading="loading">
                             <v-card-subtitle class="d-flex py-2">
                                 <b>DATOS DEL PACIENTE</b>
                                 <v-spacer></v-spacer>
@@ -79,7 +81,7 @@
                                         <v-text-field dense outlined
                                                     label="Paciente"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.ApellidosNombre"
+                                                    v-model="Paciente.ApellidosNombre"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -87,7 +89,7 @@
                                     <v-col cols="2" class="pb-0">
                                         <v-text-field dense outlined
                                                     label="Edad"
-                                                    v-model="form.Paciente.Edad"
+                                                    v-model="Paciente.Edad"
                                                     :readonly="true"
                                                     hide-details="auto"
                                         />
@@ -96,7 +98,7 @@
                                         <v-text-field dense outlined
                                                     label="Domicilio"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.Domicilio"
+                                                    v-model="Paciente.Domicilio"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -104,7 +106,7 @@
                                         <v-text-field dense outlined
                                                     label="Sexo"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.Sexo"
+                                                    v-model="Paciente.Sexo"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -113,7 +115,7 @@
                                         <v-text-field dense outlined
                                                     label="N Padres"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.Padres"
+                                                    v-model="Paciente.Padres"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -122,7 +124,7 @@
                                         <v-text-field dense outlined
                                                     label="Telefono"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.Telefono"
+                                                    v-model="Paciente.Telefono"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -131,7 +133,7 @@
                                         <v-text-field dense outlined
                                                     label="Factor RH"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.FactorRh"
+                                                    v-model="Paciente.FactorRh"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -139,7 +141,7 @@
                                         <v-text-field dense outlined
                                                     label="Grupo Sanguíneo"
                                                     :readonly="true"
-                                                    v-model="form.Paciente.GrupoSanguineo"
+                                                    v-model="Paciente.GrupoSanguineo"
                                                     hide-details="auto"
                                         />
                                     </v-col>
@@ -149,7 +151,7 @@
                                             solo
                                             rows="2"
                                             name="input-7-4"
-                                            v-model="form.Paciente.Alergias"
+                                            v-model="Paciente.Alergias"
                                             label="Alergias"
                                             hide-details="auto"
                                         ></v-textarea>
@@ -162,7 +164,7 @@
             </v-row>
             <!--v-row-->
                 <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
-                    :loading="loading" mobile-breakpoint="0" :items-per-page="5" density="compact">
+                    mobile-breakpoint="0" :items-per-page="5" density="compact">
                     <template v-slot:[`item.CitaMotivo`]="{ item }">
                         <v-tooltip top >
                             <template v-slot:activator="{ on, attrs }">
@@ -204,19 +206,30 @@ export default {
                 PacienteId: null,
                 NroHistoria: null,
                 NroArchivo: null,
-                Paciente: {
-                    ApellidosNombre: null,
-                    Domicilio: null,
-                    Sexo: null,
-                    Edad: null,
-                    Telefono: null,
-                    FactorRh: null,
-                    GrupoSanguineo: null,
-                    Alergias: null,
-                    Padres: null
-                }
             }),
-            Paciente: [],
+            Paciente: {
+                ApellidosNombre: null,
+                Domicilio: null,
+                Sexo: null,
+                Edad: null,
+                Telefono: null,
+                FactorRh: null,
+                GrupoSanguineo: null,
+                Alergias: null,
+                Padres: null,
+
+                ApellidoPaterno: null,
+                ApellidoMaterno: null,
+                Nombres: null,
+                NroArchivo: null,
+                FechaNacimiento: null,
+                TipoNumeracion: null,
+                NroDocumento: null,
+                IdDocIdentidad: null,
+
+            },
+ 
+            Paciente2: [],
 
             headers: [
                 
@@ -272,6 +285,12 @@ export default {
         this.form.PacienteId = null
     },
 
+    limpiarPaciente(){
+        Object.keys(this.Paciente).forEach(attr => {
+            this.Paciente[attr] = ""; 
+        });
+    },
+
     truncateByWords(text, limit){
         if( text == null || text.length== 0) return '';
         let words = text.split(' ');
@@ -284,26 +303,39 @@ export default {
     
     selected(pacienteId){
         this.form.PacienteId = pacienteId
-        //this.getData();
+        this.getData();
+    },
+
+    clear(){
+        this.limpiarPaciente()
+        this.Paciente2 = []
+        this.atenciones = []
     },
 
     async getData(){
 
         try {
+            this.clear()
+            this.loading = true
             const params = {
-                ...this.form.data(),
+                ...this.form.data()
             };
             const {data} = await this.form.get('/archivoclinico/seguimiento',{ params })
             console.log('pacieente::'+data.Paciente);
             if(data.Paciente){
-                this.form.Paciente = data.Paciente
-                this.Paciente = [data.Paciente]
+                this.Paciente = data.Paciente
+                this.Paciente2 = [data.Paciente]
                 this.atenciones = data.Atenciones
-            }else this.$toast('info',`Sin resultados`);
+            }else{
+                this.$toast('info',`Sin resultados`)
+                //this.clear()
+            } 
             
             
         } catch (error) {
             this.$toast('error',error)
+        } finally{
+            this.loading = false;
         }
     }
    

@@ -37,7 +37,6 @@ class SeguimientoController extends Controller
             $data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
         }
         
-        //$data['Atenciones'] = SeguimientoAtencionResource::collection($atenciones);
         return response()->json($data);
         
     }

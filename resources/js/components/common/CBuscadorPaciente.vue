@@ -10,7 +10,6 @@
             class="input-prepend"
             @change="pacienteChange()"
             @keyup="buscarPaciente($event)"
-            @input="onInput($event)"
             prepend-inner-icon="mdi-account-search"
         >
         </v-autocomplete>
@@ -33,6 +32,7 @@ export default {
     methods: {
 
         async buscarPaciente(event){
+
             this.$emit('input', event);
             const dato = event.target.value
             clearTimeout(this.temporizador);
@@ -62,12 +62,6 @@ export default {
         limpiarRegistro(){
             this.pacienteId = null
         },
-
-        /*onInput(event) {
-            console.log('event:::'+event);
-            this.$emit('input', event);
-        }*/
-
 
     }
 }
