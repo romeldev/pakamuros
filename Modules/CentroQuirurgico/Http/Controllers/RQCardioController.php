@@ -5,6 +5,8 @@ namespace Modules\CentroQuirurgico\Http\Controllers;
 use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\CentroQuirurgico\Http\Resources\RQCardiologicoListResource;
+use Modules\CentroQuirurgico\Models\RQCardiologico;
 
 class RQCardioController extends Controller
 {
@@ -12,9 +14,12 @@ class RQCardioController extends Controller
      * Display a listing of the resource.
      * @return Renderable
      */
-    public function index()
+    public function index(Request $request)
     {
-        return view('centroquirurgico::index');
+        $query = $this->getData($request);
+        $perPage = $request->per_page ?? 10;
+
+        return RQCardiologicoListResource::collection($query->paginate($perPage));
     }
 
     public function store(Request $request)
@@ -35,5 +40,10 @@ class RQCardioController extends Controller
     public function destroy($id)
     {
         //
+    }
+
+    private function getData($request){
+        $query = RQCardiologico::query();
+        return $query;
     }
 }

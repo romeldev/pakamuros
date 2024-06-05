@@ -4,10 +4,6 @@
             <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
                 clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col md="2">
-                        <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
-                            outlined clearable></v-autocomplete>
-                    </v-col>
                     <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
@@ -15,10 +11,6 @@
                     <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                         v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -30,22 +22,12 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2" v-if="!form.preventa">
-                        <v-select label="Tipo Financiamiento" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
-                            item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
-                        </v-select>
-                    </v-col>
-                    <v-col cols="12" md="2">
-                        <v-checkbox v-model="form.preventa" label="PreVenta" class="fix-check-lbl"
-                            @change="getData()"></v-checkbox>
-                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form" @dblclick:row="ticket">
 
                 <template slot="Paciente" slot-scope="{ item }">
@@ -90,14 +72,11 @@ export default {
         title: "RIESGOS CARDIOLÓGICOS",
         icon: "mdi-account-heart-outline",
         permissions: "Ventas",
+        apiUrl: "/cqx/rq/cardiologico",
         form: new Form({
-            SeeMore: false,
+            SeeMore: true,
             hc: null,
-            preventa: false,
-            almacenId: null,
             idCuenta: null,
-            docNumero: null,
-            idFuenteFinanciamiento: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -121,23 +100,6 @@ export default {
             almacenes: state => state.farmacia.maestras.meta.almacenes || [],
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
         }),
-        headersComp() {
-            let headers = this.headers;
-            if (this.form.almacenId) {
-                headers = headers.filter(x => x.value != 'FarmaciaOrigen');
-            }
-            if (this.form.idFuenteFinanciamiento) {
-                headers = headers.filter(x => x.value != 'TipoFinanciamiento');
-            }
-            if (this.form.preventa) {
-                headers = headers.filter(x => x.value != 'DocumentoNumero');
-                headers.unshift({ text: 'N°PreVenta', value: 'PreventaNumero' });
-            }
-            return headers;
-        },
-        apiUrl() {
-            return this.form.preventa ? '/farmacia/preventa' : '/farmacia/venta';
-        },
     },
     created() {
         this.getMaestras();

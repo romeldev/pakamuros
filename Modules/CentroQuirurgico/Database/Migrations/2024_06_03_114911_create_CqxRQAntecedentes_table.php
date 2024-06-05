@@ -14,7 +14,8 @@ class CreateCqxRQAntecedentesTable extends Migration
     public function up()
     {
         Schema::create('CqxRQAntecedentes', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdAntecedente')->primary();
+            $table->id('IdAntecedente');
+            $table->foreignId('IdSeguimiento')->constrained('CqxRQSeguimientos','IdSeguimiento');
             $table->longText('Quirugicos')->nullable();
             $table->longText('Alergicos')->nullable();
             $table->longText('Patologicos')->nullable();

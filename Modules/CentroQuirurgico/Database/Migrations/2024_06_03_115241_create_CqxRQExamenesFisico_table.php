@@ -15,6 +15,7 @@ class CreateCqxRQExamenesFisicoTable extends Migration
     {
         Schema::create('CqxRQExamenesFisico', function (Blueprint $table) {
             $table->id('IdExamenFisico');
+            $table->foreignId('IdSeguimiento')->constrained('CqxRQSeguimientos','IdSeguimiento');
             $table->longText('CitaExamenClinico')->nullable();
             $table->string('TriajeEdad')->nullable();
             $table->string('TriajePresion')->nullable();
