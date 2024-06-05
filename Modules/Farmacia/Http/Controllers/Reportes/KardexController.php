@@ -14,12 +14,44 @@ class KardexController extends Controller
 {
     public function index(Request $request)
     {
-        $query = $this->getData($request->all());
-        $query->orderBy('FM.fechaCreacion', 'DESC')
-            ->orderBy('FM.MovNumero', 'DESC')
-            ->orderBy('farmMovimientoDetalle.Item');
-        $records = $query->paginate($request->per_page ?? 10);
-        return KardexResource::collection($records);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $filtros = $request->all();
+        $query = $this->getData($filtros);
+        $data = $query->get();
+        //get previos
+        $prevFilter = $filtros;
+        $prevFilter['fechaFin'] = Carbon::parse($filtros['fechaInicio'])->subDay()->format('Y-m-d');
+        unset($prevFilter['fechaInicio']);
+        $prevData = $this->getDataSaldoPrev($prevFilter);
+        $saldoInp = $prevData->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevData = $this->getDataSaldoPrev($prevFilter);
+        $saldoOut = $prevData->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
+        $saldoIni =  $saldoInp - $saldoOut;
+        $items = KardexResource::collection($data)->resolve();
+        $ingresos = 0;
+        $salidas = 0;
+        foreach ($items as &$item) {
+            if ($item['MovTipo'] === 'E') {
+                $saldoIni += $item['Cantidad'];
+                $ingresos += $item['Cantidad'];
+                $item['Ingreso'] = $item['Cantidad'];
+                $item['Saldo'] = $saldoIni;
+            }else {
+                $saldoIni -= $item['Cantidad'];
+                $salidas += $item['Cantidad'];
+                $item['Salida'] = $item['Cantidad'];
+                $item['Saldo'] = $saldoIni;
+            }
+        }
+        $resources = [
+            'records' => $items,
+            'ingresos' => $ingresos,
+            'salidas' => $salidas,
+            'saldoIni' => $saldoInp - $saldoOut,
+        ];
+
+        return response()->json($resources);
     }
 
     public function export(Request $request, $formato)
@@ -28,9 +60,6 @@ class KardexController extends Controller
         ini_set('max_execution_time', 0);
         $filtros = $request->all();
         $query = $this->getData($filtros);
-        $query->orderBy('FM.fechaCreacion', 'ASC')
-            ->orderBy('FM.MovNumero', 'DESC')
-            ->orderBy('farmMovimientoDetalle.Item');
         $data = $query->get();
         //get previos
         $prevFilter = $filtros;
@@ -125,7 +154,10 @@ class KardexController extends Controller
                 $join->on('FM.MovTipo', '=', 'FMP.MovTipo');
             })
             ->leftJoin('Pacientes AS PMP', 'FMP.idPaciente', '=', 'PMP.IdPaciente')
-            ->where('FM.idEstadoMovimiento', 1);
+            ->where('FM.idEstadoMovimiento', 1)
+            ->orderBy('FM.fechaCreacion', 'ASC')
+            ->orderBy('FM.MovNumero', 'DESC')
+            ->orderBy('farmMovimientoDetalle.Item');
 
         isset($request['fechaInicio']) && $query->whereDate('FM.fechaCreacion', '>=', $request['fechaInicio']);
         isset($request['fechaFin']) && $query->whereDate('FM.fechaCreacion', '<=', $request['fechaFin']);
