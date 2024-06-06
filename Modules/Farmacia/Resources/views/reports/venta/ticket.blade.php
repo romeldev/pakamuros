@@ -21,33 +21,38 @@
         <br>
         {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . capitalize($venta->movimiento->origen->descripcion) }}
         <br>
+        <span>N°Mov:</span>
+        {{ $venta->movNumero }}
+        <br>
         @if ($venta->idPreVenta > 0)
             <span>Preventa:</span>
             {{ $venta->idPreVenta }}
             <br>
         @endif
         @if ($venta->paciente)
+            <hr class="line" style="margin: 4px">
+            <strong>
+                <span>N°Arhivo:</span>
+                {{ $venta->paciente->NroHistoriaClinica }}
+            </strong>
+            <br>
             <span>Paciente:</span>
             {{ capitalize($venta->paciente->FullName) }}
             <br>
-            <span>N°Arhivo:</span>
-            {{ $venta->paciente->NroHistoriaClinica }}
-            <br>
-            <span>N°HC:</span>
+            <span>N°Historia:</span>
             {{ $venta->paciente->NroDocumento }}
+            <br>
+        @endif
+        @if ($venta->atencion)
+            <span>N°Cuenta:</span>
+            {{ $venta->atencion->IdCuentaAtencion }}
+            <br>
+            {{ $venta->atencion->InfoText }}
             <br>
         @endif
         @if ($venta->diagnostico)
             <span>Dx:</span>
             {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
-            <br>
-        @endif
-        <span>N° Movimiento:</span>
-        {{ $venta->movNumero }}
-        <br>
-        @if ($venta->atencion)
-            <span>N° Cuenta:</span>
-            {{ $venta->atencion->IdCuentaAtencion . ' - ' . $venta->atencion->InfoText }}
             <br>
         @endif
 
