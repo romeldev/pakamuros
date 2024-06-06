@@ -17,10 +17,10 @@
     <hr class="line" style="margin: 4px">
     <div class="font-size-12" style="margin-bottom: 2px">
         <span>Fecha Movimiento:</span>
-        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
+        {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
         <br>
         <span>Almacén Origen:</span>
-        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($venta->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+        {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . capitalize($venta->movimiento->origen->descripcion) }}
         <br>
         @if ($venta->idPreVenta > 0)
             <span>Preventa:</span>
@@ -29,7 +29,7 @@
         @endif
         @if ($venta->paciente)
             <span>Paciente:</span>
-            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, ucwords(mb_convert_case($venta->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
+            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, capitalize($venta->paciente->FullName)]) }}
             <br>
         @endif
         @if ($venta->diagnostico)
@@ -51,20 +51,16 @@
         <thead>
             <tr>
                 <th class="text-left border-bottom border-top" colspan="2">PRODUCTO</th>
-                <th class="text-center border-bottom border-top" width="10%">UM</th>
-                <th class="text-center border-bottom border-top" width="13%">CANT</th>
-                <th class="text-center border-bottom border-top" width="13%">P.UNIT</th>
-                <th class="text-right border-bottom border-top" width="14%">TOTAL</th>
+                <th class="text-center border-bottom border-top" width="12%">CANT</th>
+                <th class="text-center border-bottom border-top" width="15%">P.UNIT</th>
+                <th class="text-right border-bottom border-top" width="15%">TOTAL</th>
             </tr>
         </thead>
         <tbody>
             @foreach ($venta->detalles as $detalle)
                 <tr>
-                    <td class="style-detalles text-left">{{ $detalle->bien->Codigo }}</td>
+                    <td class="style-detalles align-top text-left">({{ $detalle->bien->Codigo }})</td>
                     <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
-                    <td class="style-detalles align-top text-center">
-                        {{ substr($detalle->bien->FormaFarmaceutica, 0, 3) }}
-                    </td>
                     <td class="style-detalles align-top text-center">{{ $detalle->cantidad }}</td>
                     <td class="style-detalles align-top text-center">{{ formatMoney($detalle->precio) }}</td>
                     <td class="style-detalles  align-top text-right">{{ formatMoney($detalle->total) }}</td>
@@ -74,7 +70,7 @@
                 <td class="style-detalles  align-top text-left border-top" colspan="2">
                     TOTAL:
                 </td>
-                <td colspan="4" class="style-detalles  align-top text-right border-top">
+                <td colspan="3" class="style-detalles  align-top text-right border-top">
                     {{ formatMoney($venta->detalles->sum('total')) }}
                 </td>
             </tr>
@@ -82,12 +78,13 @@
     </table>
     <br>
     <div class="font-size-12">Creado Por:
-        {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
+        {{ capitalize($venta->movimiento->empleado->FullName) }}
     </div>
-    <div class="font-size-12" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
+    <div class="font-size-12" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
+    </div>
     <div class="font-size-12">
         Impreso Por:
-        {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
+        {{ capitalize(getUserAuth()->ApellidosNombres ?? '') }}
 
     </div>
     <div class="font-size-12" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
