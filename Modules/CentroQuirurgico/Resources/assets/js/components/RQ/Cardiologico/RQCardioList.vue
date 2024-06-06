@@ -101,13 +101,7 @@ export default {
             financiamientos: state => state.farmacia.maestras.meta.financiamientos || [],
         }),
     },
-    created() {
-        this.getMaestras();
-    },
     methods: {
-        ...mapActions({
-            getMaestras: "farmacia/maestras/FETCH_MAESTRAS",
-        }),
         clearPaciente() {
             this.form.hc = null;
         },

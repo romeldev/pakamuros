@@ -4,23 +4,8 @@
         :fullscreen="$vuetify.breakpoint.smAndDown">
         <template v-slot:body>
             <v-row dense>
-                <v-col cols="12" md="4">
-                    <v-autocomplete dense outlined rows="1" label="ESPECIALIDAD QUIRÚRGICA"
-                        v-model="form.IdEspecialidad" hide-details="auto" :error="form.errors.has('IdEspecialidad')"
-                        :error-messages="form.errors.get('IdEspecialidad')" :readonly="readonly">
-                    </v-autocomplete>
-                </v-col>
-                <v-col cols="12" md="4">
-                    <v-autocomplete dense outlined rows="1" label="DIAGNOSTICO PRE SOP" v-model="form.IdDiagnostico"
-                        hide-details="auto" :error="form.errors.has('IdDiagnostico')"
-                        :error-messages="form.errors.get('IdDiagnostico')" :readonly="readonly">
-                    </v-autocomplete>
-                </v-col>
-                <v-col cols="12" md="4">
-                    <v-autocomplete dense outlined rows="1" label="CIRUGÍA PROPUESTA" v-model="form.IdProcedimiento"
-                        hide-details="auto" :error="form.errors.has('IdProcedimiento')"
-                        :error-messages="form.errors.get('IdProcedimiento')" :readonly="readonly">
-                    </v-autocomplete>
+                <v-col cols="12">
+                    <DatosGenerales :form="form" :readonly="readonly" />
                 </v-col>
                 <v-col cols="12" md="6">
                     <Antecedentes :form="form" :readonly="readonly" />
@@ -42,6 +27,7 @@
 <script>
 import Antecedentes from '../Antecedentes.vue'
 import ExamenFisico from '../ExamenFisico.vue'
+import DatosGenerales from '../DatosGenerales.vue'
 import ExamenLaboratorio from '../ExamenLaboratorio.vue'
 import DescripcionEKG from './DescripcionEKG.vue'
 import { mapActions, mapState } from "vuex";
@@ -52,6 +38,7 @@ export default {
         ExamenFisico,
         DescripcionEKG,
         ExamenLaboratorio,
+        DatosGenerales,
     },
     data: () => ({
         tab: 'tab-1',
@@ -120,6 +107,7 @@ export default {
         },
     },
     mounted() {
+        this.getMeta();
     },
     methods: {
         clear() {
@@ -167,6 +155,15 @@ export default {
                 this.$toast2('error', error);
             }
         },
+        async getMeta() {
+            try {
+                let params = { service: 'metaRQCardio' }
+                let { data } = await axios.get('/cqx/common', { params });
+                console.log(data);
+            } catch (error) {
+                this.$toast2('error', error);
+            }
+        }
     },
 }
 </script>

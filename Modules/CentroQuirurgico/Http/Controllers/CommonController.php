@@ -208,8 +208,7 @@ class CommonController extends Controller
                 ->when($request->IdProgramacion, function($q, $value){
                     return $q->where('IdProgramacion', '<>', $value);
                 })
-                ->get()
-                ;
+                ->get();
 
             $maxOrden = 10;
             for ($i = 1; $i <= $maxOrden; $i++) {
@@ -223,5 +222,12 @@ class CommonController extends Controller
         }
 
         return response()->json(['data' => $data]);
+    }
+
+    public function metaRQCardio(){
+        $data['procedimientos'] = \App\SIGH\Models\Facturacion\CatalogoServicio::where('idEstado', 1)->get();
+        $data['diagnosticos'] = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)->get();
+
+        return response()->json($data);
     }
 }
