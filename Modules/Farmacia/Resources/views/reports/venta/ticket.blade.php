@@ -16,10 +16,9 @@
     </table>
     <hr class="line" style="margin: 4px">
     <div class="font-size-12" style="margin-bottom: 2px">
-        <span>Fecha Movimiento:</span>
+        <span>Fecha:</span>
         {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
         <br>
-        <span>Almacén Origen:</span>
         {{ '(' . $venta->movimiento->origen->codigoSISMED . ') ' . capitalize($venta->movimiento->origen->descripcion) }}
         <br>
         @if ($venta->idPreVenta > 0)
@@ -29,11 +28,17 @@
         @endif
         @if ($venta->paciente)
             <span>Paciente:</span>
-            {{ implode(' ', [$venta->paciente->NroHistoriaClinica, capitalize($venta->paciente->FullName)]) }}
+            {{ capitalize($venta->paciente->FullName) }}
+            <br>
+            <span>N°Arhivo:</span>
+            {{ $venta->paciente->NroHistoriaClinica }}
+            <br>
+            <span>N°HC:</span>
+            {{ $venta->paciente->NroDocumento }}
             <br>
         @endif
         @if ($venta->diagnostico)
-            <span>Diagnóstico:</span>
+            <span>Dx:</span>
             {{ implode(' ', ['(' . $venta->diagnostico->CodigoCIE10 . ')', $venta->diagnostico->Descripcion]) }}
             <br>
         @endif
