@@ -388,6 +388,9 @@ class CommonController extends Controller
                     $q->where('Nombre', 'like', "%$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('Codigo', trim($value));
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
@@ -977,7 +980,8 @@ class CommonController extends Controller
         return response()->json(['data' => $data]);
     }
 
-    public function metaIndicadores($request){
+    public function metaIndicadores($request)
+    {
         $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
 
         return response()->json($data);
