@@ -95,7 +95,7 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(Venta $venta, $formato = '70')
+    public function ticket(Venta $venta, $formato = '80')
     {
         $venta->load([
             "atencion",
@@ -106,8 +106,8 @@ class VentaController extends Controller
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
-        //return MPDFClass::makeTicket($html,  $formato);
-        return TicketGenerator::make($html, 80, 90);
+        return MPDFClass::makeTicket($html,  $formato);
+        // return TicketGenerator::make($html, 80, 90);
 
     }
 
