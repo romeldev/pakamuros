@@ -15,7 +15,7 @@
         </tr>
     </table>
     <hr class="line" style="margin: 4px">
-    <div class="font-size-9" style="margin-bottom: 2px">
+    <div class="font-size-12" style="margin-bottom: 2px">
         <span>Fecha Movimiento:</span>
         {{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
         <br>
@@ -81,32 +81,32 @@
         </tbody>
     </table>
     <br>
-    <div class="font-size-9">Creado Por:
+    <div class="font-size-12">Creado Por:
         {{ ucwords(mb_convert_case($venta->movimiento->empleado->FullName, MB_CASE_LOWER, "UTF-8")) }}
     </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
-    <div class="font-size-9">
+    <div class="font-size-12" style="margin-left: 54px">{{ $venta->movimiento->fechaCreacion->format('d/m/Y h:i A') }}</div>
+    <div class="font-size-12">
         Impreso Por:
         {{ ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? '', MB_CASE_LOWER, "UTF-8")) }}
 
     </div>
-    <div class="font-size-9" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
+    <div class="font-size-12" style="margin-left: 54px">{{ now()->format('d/m/Y h:i A') }}</div>
 </body>
 <style>
     .style-detalles {
-        font-size: 9px;
+        font-size: 11px;
     }
 
     span {
         font-size: 10px;
     }
 
-    .font-size-9 {
-        font-size: 9px;
+    .font-size-12 {
+        font-size: 12px;
     }
 
     th {
-        font-size: 8px;
+        font-size: 9px;
     }
 </style>
 
