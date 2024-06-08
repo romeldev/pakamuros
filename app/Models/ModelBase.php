@@ -23,7 +23,7 @@ class ModelBase extends Model {
         return with(new static)->getTable();
     }
 
-    public function id(){
+    public function idValue(){
         $primaryKey = $this->getKeyName();
         return $this->$primaryKey;
     }
