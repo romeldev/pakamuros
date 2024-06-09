@@ -107,6 +107,11 @@ class Admision extends Atencion
             Receta::find($this->IdRecetaV)->update(['idEstado'=>1]);
         }
 
+        if($this->OrdenExterna){ // si tiene orden externa
+            $this->procedimientos()->delete();
+            $this->atencionDiagnosticos()->delete();
+        }
+
         // 9. eliminar atencion
         $this->delete();
 
@@ -146,6 +151,9 @@ class Admision extends Atencion
 
         // guarda dx y procedimientos de atencion vinculada
         $this->saveAtencionVinculada($request);
+
+        // con orden externa
+        $this->saveProcedimientosAdmision($request);
 
         return $this;
     }
@@ -441,7 +449,7 @@ class Admision extends Atencion
 
     public function saveAtencionVinculada($request){
 
-        if (!empty($request->IdRecetaV)) {
+        if (!empty($request->IdRecetaV) && !$request->OrdenExterna) {
             //dd($request->EsPrograma);
 
             $medico = Medico::find($request->IdMedicoIngreso);
@@ -484,11 +492,11 @@ class Admision extends Atencion
 
         }
 
-        if(empty($request->IdRecetaV) && $request->OrdenExterna == '1'){
+        /*if(empty($request->IdRecetaV) && $request->OrdenExterna){
             $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
             $this->Cita->EsPrograma = $request->EsPrograma;
             $this->Cita->save();
-        }
+        }*/
 
     }
 
@@ -539,6 +547,48 @@ class Admision extends Atencion
                 'IdResponsable' => $medico->IdEmpleado,
                 'FechaRegistro' => now(),
             ]);
+        }
+    }
+
+    public function saveProcedimientosAdmision($request){
+
+        if(empty($request->IdRecetaV) && $request->OrdenExterna){
+
+            $idDiagnosticos = array_column($request->Procedimientos, 'IdDiagnostico');
+            $idDiagnosticos = array_unique($idDiagnosticos);
+
+            $diagnosticosFiltrados = array_filter($request->Diagnosticos, function($diagnostico) use ($idDiagnosticos) {
+                return in_array($diagnostico['IdDiagnostico'], $idDiagnosticos);
+            });
+
+            foreach ($diagnosticosFiltrados as $diagnostico) {
+                AtencionDiagnostico::create([
+                    'IdAtencion'        =>$this->IdAtencion,
+                    'IdClasificacionDx' => $diagnostico['IdClasificacionDx'],
+                    'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
+                    'IdSubclasificacionDx'=> $diagnostico['IdSubClasificacionDx'],
+                ]);
+            }
+
+            foreach ($request->Procedimientos as $procedimiento) {
+
+                AtencionProcedimiento::create([
+                    'IdAtencion'    => $this->IdAtencion,
+                    'IdProducto'    => $procedimiento['IdProducto'],
+                    'IdDiagnostico' => $procedimiento['IdDiagnostico'],
+                    'CantidadSolicitada'=> $procedimiento['Cantidad'],
+                    'CantidadEjecutada' => 0,
+                    'FechaRegistro' => now(),
+                ]);
+            }
+
+            $this->Cita->IdEmpleadoPrueba = $request->IdEmpleadoPrueba;
+            $this->Cita->EsPrograma = $request->EsPrograma;
+            $this->Cita->save();
+
+            $this->OrdenExterna = true;
+            $this->save();
+
         }
     }
 }

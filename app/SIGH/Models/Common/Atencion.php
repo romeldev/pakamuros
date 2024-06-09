@@ -108,6 +108,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
         'CondicionMaterna',
+        'OrdenExterna',
 
         // (new)
         'IdFua',
@@ -156,6 +157,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
+        'OrdenExterna' => 'boolean',
     ];
 
     protected $appends = [

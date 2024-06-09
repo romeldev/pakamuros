@@ -9,14 +9,11 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\TipoFinanciamiento;
-use App\SIGH\Models\Maestra\Edad;
-use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\Sexo;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
-use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\ConsultaExterna\Models\Cita;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\PuntoCarga;
@@ -104,11 +101,22 @@ class AdmisionRequest extends FormRequest
             
             $rules['IdRecetaV'] = 'required';
             if ($this->OrdenExterna == '1') {
+
                 $rules['IdRecetaV'] = 'nullable';
+                $rules = array_merge($rules,[
+                    'Diagnosticos' => 'required|array',
+                    'Diagnosticos.*.IdDiagnostico' => 'required',
+                    'Diagnosticos.*.IdSubClasificacionDx' => 'required',
+    
+                    'Procedimientos' => 'required|array',
+                    'Procedimientos.*.IdProducto' => 'required',
+                    'Procedimientos.*.IdDiagnostico' => 'required',
+                    'Procedimientos.*.Cantidad' => 'required',
+                ]);
             }
         }
         if($servicio->SincronizaLab == 1){
-            
+
             $rules['IdEmpleadoPrueba'] = 'required';
             $rules['EsPrograma'] = 'required';
         }
@@ -302,16 +310,7 @@ class AdmisionRequest extends FormRequest
             // validamos si orden pertenece al paciente
             $receta = Receta::find($this->IdRecetaV);
             if ($receta) {
-
-
-                $servicio = Servicio::find($this->IdServicioIngreso);
-                if($servicio->SincronizaLab == 1){
-                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
-                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
-                        return false;
-                    }
-                }
-                
+                                              
                 $cuenta = CuentaAtencion::find($receta->idCuentaAtencion);
                 
                 if(!$cuenta){
@@ -322,6 +321,14 @@ class AdmisionRequest extends FormRequest
                 if($cuenta->IdPaciente != $this->Paciente['IdPaciente']){
                     $validator->errors()->add('IdRecetaV', 'Orden no pertenece al paciente'); 
                     return false;
+                }
+
+                $servicio = Servicio::find($this->IdServicioIngreso);
+                if($servicio->SincronizaLab == 1){
+                    if($receta->IdPuntoCarga != 2){ // punto carga patologia clinica
+                        $validator->errors()->add('IdRecetaV', 'Orden no pertenece a Laboratorio'); 
+                        return false;
+                    }
                 }
 
                 if(Atencion::where('IdRecetaV',$this->IdRecetaV)->where('FechaEgreso','<>', null)->first()){

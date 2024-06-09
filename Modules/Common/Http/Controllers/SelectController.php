@@ -11,6 +11,7 @@ use Illuminate\Routing\Controller;
 use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class SelectController extends Controller
 {
@@ -53,17 +54,21 @@ class SelectController extends Controller
 
     public function procedimientos(Request $request)
     {
-
+        $IdPuntoCarga = $request->IdPuntoCarga;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
         }
 
+        if($request->IdServicioIngreso){ // viene de Admisión (cita)
+            $puntoCarga = PuntoCarga::where('idServicio',$request->IdServicioIngreso)->first();
+            $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
+        }
 
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
-            ->whereHas('Puntos', function ($q) use ($request) {
-                return $q->where('IdPuntoCarga', $request->IdPuntoCarga);
+            ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {
+                return $q->where('IdPuntoCarga', $IdPuntoCarga);
             })
             ->whereHas('Precios', function ($q) use ($request) {
                 return $q->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
