@@ -281573,6 +281573,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "number",
       label: "Inicial",
       "hide-details": "auto",
       error: _vm.form.errors.has("CorreWeb.Inicial"),
@@ -281594,6 +281595,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "number",
       label: "Final",
       "hide-details": "auto",
       error: _vm.form.errors.has("CorreWeb.Final"),
@@ -281615,6 +281617,7 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
+      type: "number",
       label: "Actual",
       "hide-details": "auto",
       error: _vm.form.errors.has("CorreWeb.Actual"),
