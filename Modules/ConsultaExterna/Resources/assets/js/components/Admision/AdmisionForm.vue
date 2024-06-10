@@ -375,6 +375,7 @@
                     </v-col>                    
                 </v-row>
                 <v-row>
+                    <!-- ATENCIÓN VINCULADA -->
                     <v-col cols="12" v-if="form.GeneraOrden">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
@@ -383,7 +384,7 @@
                                     @click="buscarReceta('ver')"
                                     v-if="action !='create' && form.IdRecetaV"
                                 >
-                                    <v-icon small>mdi-table-eye<!--mdi-magnify--></v-icon>
+                                    <v-icon small>mdi-table-eye</v-icon>
                                 </v-btn>
 
                                 <v-spacer></v-spacer>
@@ -458,7 +459,7 @@
                                     <v-tab-item>
 
                                         <v-row class="mt-1">
-                                            <!-- DX -->
+                                            <!-- DIAGNOSTICOS -->
                                             <v-col cols="12" sm="12">
                                                 <SelectDx
                                                     ref="SelectDx"
@@ -511,7 +512,7 @@
 
                                     <v-tab-item>
                                         <v-row class="mt-1">
-                                            <!-- PROCEDIMIENTO -->
+                                            <!-- PROCEDIMIENTOS -->
                                             <v-col cols="12" sm="12">
                                                 <SelectProcedimiento label="Procedimiento"
                                                 v-if="form.IdTipoFinanciamiento && form.IdServicioIngreso"
