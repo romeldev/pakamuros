@@ -73,7 +73,7 @@ class AdmisionController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $cita = $admision->Cita->load('Atencion.Cuenta');
+            $cita = $admision->Cita->load('Atencion.Cuenta','Atencion.AdmisionDiagnosticos','Atencion.AdmisionProcedimientos');
             $data['success'] = $admision->deleteAdmision($request);
 
             $a = Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $cita->IdCita, $cita->getTable(), deviceName(), $cita->toArray() );
