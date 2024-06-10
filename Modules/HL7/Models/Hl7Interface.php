@@ -1,15 +1,15 @@
 <?php
 
-namespace Modules\Common\Models;
+namespace Modules\HL7\Models;
 
+use App\Models\ModelBase;
 use App\Models\OrdenLaboratorio;
-use Illuminate\Database\Eloquent\Model;
 use Aranyasen\HL7\Message;
 use Aranyasen\HL7\Segment;
 use Illuminate\Support\Facades\Http;
 use phpDocumentor\Reflection\Types\Self_;
 
-class Hl7Interface extends Model
+class Hl7Interface extends ModelBase
 {
     public $table = 'hl7_interface';
 

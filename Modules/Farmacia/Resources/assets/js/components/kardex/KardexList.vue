@@ -5,11 +5,13 @@
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
 
-            <v-btn color="#107D42" dark small @click="print('pdf')" :loading="form.busy" :disabled="items.length == 0">
+            <v-btn color="#107D42" dark small @click="print('excel')" :loading="form.busy"
+                :disabled="items.length == 0">
                 <v-icon left>mdi-microsoft-excel</v-icon>
                 EXPORTAR EXCEL
             </v-btn>
-            <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy"  :disabled="items.length == 0">
+            <v-btn color="error" small outlined @click="print('pdf')" :loading="form.busy"
+                :disabled="items.length == 0">
                 <VueIcon icon="mdi-file-pdf-box" left></VueIcon>
                 EXPORTAR PDF
             </v-btn>
@@ -19,29 +21,31 @@
             <v-row dense class="pa-3">
                 <v-col md="2">
                     <v-autocomplete label="Farmacia" :items="meta['almacenes']" v-model="form.almacenId"
-                        hide-details="auto" dense outlined :error-messages="form.errors.get('almacenId')">
+                        :loading="form.busy" hide-details="auto" dense outlined
+                        :error-messages="form.errors.get('almacenId')">
                     </v-autocomplete>
                 </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field label="Lote" v-model="form.lote" hide-details="auto" dense outlined clearable
-                        @keydown.enter="getData()">
+                        :loading="form.busy" @keydown.enter="getData()">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="2">
-                    <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify"
-                        @keydown.enter="getData()" @click:append="$refs.seleccionfarmref.openModal()"
-                        :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
+                    <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify" :hint="form.Insumo"
+                        persistent-hint :loading="form.busy" @keydown.enter="findCodigo()"
+                        @click:append="$refs.seleccionfarmref.openModal()" :error-messages="form.errors.get('codigo')"
+                        v-model="form.codigo" label="Codigo Insumo">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details="auto" dense
-                        :error-messages="form.errors.get('fechaInicio')" outlined @change="getData()"
-                        @keydown.enter="getData()">
+                        :loading="form.busy" :error-messages="form.errors.get('fechaInicio')" outlined
+                        @change="getData()" @keydown.enter="getData()">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field label="Fecha Fin" type="date" v-model="form.fechaFin" hide-details="auto" dense
-                        outlined :error-messages="form.errors.get('fechaFin')" @change="getData()"
+                        :loading="form.busy" outlined :error-messages="form.errors.get('fechaFin')" @change="getData()"
                         @keydown.enter="getData()">
                     </v-text-field>
                 </v-col>
@@ -73,6 +77,7 @@ export default {
             almacenId: null,
             lote: null,
             codigo: null,
+            Insumo: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -81,7 +86,7 @@ export default {
             { text: 'Fecha', value: 'FechaCreacion' },
             { text: 'Tipo', value: 'MovTipo' },
             { text: 'N°Mov', value: 'MovNumero' },
-            { text: 'Salida', value: 'Ingreso' },
+            { text: 'Ingreso', value: 'Ingreso' },
             { text: 'Salida', value: 'Salida' },
             { text: 'Saldo', value: 'Saldo' },
             { text: 'Origen', value: 'Origen' },
@@ -148,8 +153,9 @@ export default {
             let url = `${this.apiUrl}/export/${formato}?${params}`;
             window.open(url, '_blank');
         },
-        selectedInsumo(event) {
-            this.form.codigo = event.Codigo;
+        selectedInsumo(item) {
+            this.form.codigo = item.Codigo;
+            this.form.Insumo = item.Nombre;
         },
         validateForm() {
             let valid = true;
@@ -178,13 +184,23 @@ export default {
         },
         openTicket(target, { item }) {
             let url = null;
+            if (!item.MovNumero) return;
             if (item.MovTipo == 'S') {
                 url = `/farmacia/nota/salida/${item.MovNumero}/ticket`
             } else {
                 url = `/farmacia/nota/ingreso/${item.MovNumero}/ticket`
             }
             window.open(url, '_blank');
-        }
+        },
+
+        async findCodigo() {
+            this.form.Insumo = null;
+            let codigo = this.form.codigo;
+            if (!codigo) return;
+            this.$refs.seleccionfarmref.filters.Codigo = codigo;
+            await this.$refs.seleccionfarmref.getRecordsByFilter(true);
+            await this.getData();
+        },
     },
 };
 </script>

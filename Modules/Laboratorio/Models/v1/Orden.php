@@ -5,8 +5,10 @@ namespace Modules\Laboratorio\Models\v1;
 use App\Events\Laboratorio\OrdenEvent;
 use App\Http\Controllers\Laboratorio\OrdenLaboratorioController;
 use App\Models\FuenteFinanciamiento;
+use App\Models\Medico;
 use App\User;
 use App\Models\ModelBase;
+use App\Models\Paciente;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Common\RecetaServ;
@@ -116,6 +118,21 @@ class Orden extends ModelBase
     public function receta()
     {
         return $this->belongsTo(RecetaServ::class, 'IdReceta', 'idReceta')->withDefault();
+    }
+
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente');
+    }
+
+    public function medico()
+    {
+        return $this->belongsTo(Medico::class, 'IdMedicoTratante', 'IdMedico')->with('empleado');
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
     }
 
     public function examenesAutomaticos()

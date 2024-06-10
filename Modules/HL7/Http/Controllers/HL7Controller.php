@@ -1,15 +1,21 @@
 <?php
 
-namespace Modules\Common\Http\Controllers;
-
-use Illuminate\Http\Request;
-use Illuminate\Routing\Controller;
+namespace Modules\HL7\Http\Controllers;
 use Illuminate\Support\Facades\Validator;
 use Aranyasen\HL7\Message;
-use Modules\Common\Models\Hl7Interface;
+use Modules\HL7\Models\ADT;
+use Modules\HL7\Models\Hl7Interface;
+use Illuminate\Http\Request;
+use Illuminate\Routing\Controller;
 
 class HL7Controller extends Controller
 {
+    public function index(Request $request)
+    {
+        $data = ['MsgType' => 'A01', 'IdPaciente' => 101410];
+        $msg = ADT::build($data);
+        return $msg->toString();
+    }
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -29,15 +35,6 @@ class HL7Controller extends Controller
         ]);
         $msgType = $hl7->Type;
         $respType = "ACK^$msgType[1]";
-        // dd($hl7->generateACKOk(), $msg);
-        // $hl7->device = $request->device;
-        // $hl7->facility = $request->facility;
-        // $hl7->message = $request->message;
-        // $hl7->save();
-
-        // return "MSH|^~\&|RAPP|RFCT|SAPP|SFCT|20231130152044||ACK|0D23ACC3-17CD-4FF4-BE66-AD4A6572079E|P|2.4|||||||||\n\rMSA|AR|0D23ACC3-17CD-4FF4-BE66-AD4A6572079E|Unsupported message type PEPAPIG|||200|";
-        // return "MSH|^~\&|||Manufacturer|Model|20231130161211||ACK^R01|2|P|2.3.1||||0||ASCII|||\n\rMSA|AA|2|Message accepted|||0|";
-        // return $hl7->generateAckReject()->toString();
         return $hl7->generateACKOk($respType)->toString();
     }
 
