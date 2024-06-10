@@ -21,6 +21,7 @@ use Modules\ConsultaExterna\Http\Resources\AdmisionHistorialResource;
 use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
 use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\Laboratorio\Models\v1\Orden;
 
 class AdmisionController extends Controller
@@ -151,12 +152,22 @@ class AdmisionController extends Controller
 
     public function listarRecetaVinculada(RecetaVinculadaRequest $request){
 
-            $receta = Receta::find($request->IdRecetaV);
-            $paciente = Paciente::find($receta->Atencion->IdPaciente);
-            $data['Paciente'] = $paciente->NombreCompleto;
+        $receta = Receta::find($request->IdRecetaV);
+        $paciente = Paciente::find($receta->Atencion->IdPaciente);
+        $data['Paciente'] = $paciente->NombreCompleto;
+        $data['Cuenta'] = $receta->idCuentaAtencion;
+
+        if($request->action =='ver'){
+
+            $detalle = AdmisionProcedimiento::where('IdAtencion',$request->IdAtencion)->get();
+            $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
+
+        }else {
+
             $detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)->get();
             $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
-            $data['Cuenta'] = $receta->idCuentaAtencion;
+           
+        }
 
         return $data;
     }

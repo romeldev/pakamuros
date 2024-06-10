@@ -9,10 +9,6 @@
             <v-card-title>
                 <v-icon left>{{icon}}</v-icon>
                 {{ title }}
-
-
-
-
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()" tabindex="-1">
                     <v-icon>mdi-close</v-icon>
@@ -1047,9 +1043,7 @@ export default {
                     this.form.IdProductoCita = this._tiposConsulta[0].value
                 }
             }else {
-                console.log('item::'+JSON.stringify(item))
                 const admision = await this.getAdmision(item.IdAtencion)
-                console.log('admision::'+JSON.stringify(admision))
                 admision.FechaIngreso = admision.FechaIngreso? this.$moment(admision.FechaIngreso).format('YYYY-MM-DD'): null
                 admision.FechaReferencia = admision.FechaReferencia? this.$moment(admision.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(admision)
@@ -1251,6 +1245,7 @@ export default {
                 const params = {
                     IdRecetaV: this.form.IdRecetaV,
                     IdPaciente: this.form.Paciente.IdPaciente,
+                    IdAtencion: this.form.IdAtencion,
                     action: action
                 }
                 const {data} = await this.form.get(`/externa/receta-vinculada`, {params})
@@ -1338,7 +1333,6 @@ export default {
         },
 
         OrdenExterna(){
-            console.log('orden externa ::'+this.form.OrdenExterna)
             if(this.form.OrdenExterna) this.form.IdRecetaV = ''
         }
     }

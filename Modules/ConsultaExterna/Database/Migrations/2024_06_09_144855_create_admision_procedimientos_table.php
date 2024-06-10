@@ -13,9 +13,14 @@ class CreateAdmisionProcedimientosTable extends Migration
      */
     public function up()
     {
-        Schema::create('admision_procedimientos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('AdmisionProcedimientos', function (Blueprint $table) {
+            $table->increments('Id');
+            $table->unsignedBigInteger('IdAtencion');
+            $table->unsignedBigInteger('IdProducto');
+            $table->integer('IdDiagnostico');
+            $table->integer('CantidadSolicitada');
+
+            $table->index('IdAtencion');
         });
     }
 
@@ -26,6 +31,6 @@ class CreateAdmisionProcedimientosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('admision_procedimientos');
+        Schema::dropIfExists('AdmisionProcedimientos');
     }
 }

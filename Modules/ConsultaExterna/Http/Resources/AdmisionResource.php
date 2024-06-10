@@ -68,8 +68,8 @@ class AdmisionResource extends JsonResource
 
             'IdFua' => $this->Fua->IdFua,
 
-            'Diagnosticos' => $this->OrdenExterna ? AdmisionDiagnosticoResource::collection($this->AtencionDiagnosticos) : [],
-            'Procedimientos' => $this->OrdenExterna ? AdmisionProcedimientoResource::collection($this->Procedimientos) : [],
+            'Diagnosticos' => $this->OrdenExterna ? AdmisionDiagnosticoResource::collection($this->AdmisionDiagnosticos) : [],
+            'Procedimientos' => $this->OrdenExterna ? AdmisionProcedimientoResource::collection($this->AdmisionProcedimientos) : [],
             'OrdenExterna' => $this->OrdenExterna,
         ];
     }

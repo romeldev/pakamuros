@@ -13,9 +13,15 @@ class CreateAdmisionDiagnosticosTable extends Migration
      */
     public function up()
     {
-        Schema::create('admision_diagnosticos', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
+        Schema::create('AdmisionDiagnosticos', function (Blueprint $table) {
+            $table->increments('Id');
+            $table->unsignedBigInteger('IdAtencion');
+            $table->integer('IdDiagnostico');
+            $table->integer('IdClasificacionDx');
+            $table->integer('IdSubclasificacionDx');
+            //$table->string('Tipo',5);
+
+            $table->index('IdAtencion');
         });
     }
 
@@ -26,6 +32,6 @@ class CreateAdmisionDiagnosticosTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('admision_diagnosticos');
+        Schema::dropIfExists('AdmisionDiagnosticos');
     }
 }
