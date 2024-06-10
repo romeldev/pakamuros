@@ -1,29 +1,34 @@
-@php
-    $datosGenerales = parametroClass()::where('Tipo', 'DATOS_GENERALES')->get();
-    $nombre = $datosGenerales->firstWhere('Codigo', 'NOMBRE')->ValorTexto;
-    $direccion = $datosGenerales->firstWhere('Codigo', 'DIRECCION')->ValorTexto;
-    $telefono = $datosGenerales->firstWhere('Codigo', 'TELEFONO')->ValorTexto;
-    $ruc = $datosGenerales->firstWhere('Codigo', 'RUC_EESS')->ValorTexto;
+@extends('layouts.oficio')
 
-    $logoHospital = logoHospital('base64');
-    $logoRegion = logoRegion('base64');
-@endphp
+@section('content')
 
+    @php
+        $datosGenerales = parametroClass()::where('Tipo', 'DATOS_GENERALES')->get();
+        $nombre = $datosGenerales->firstWhere('Codigo', 'NOMBRE')->ValorTexto;
+        $direccion = $datosGenerales->firstWhere('Codigo', 'DIRECCION')->ValorTexto;
+        $telefono = $datosGenerales->firstWhere('Codigo', 'TELEFONO')->ValorTexto;
+        $ruc = $datosGenerales->firstWhere('Codigo', 'RUC_EESS')->ValorTexto;
 
-<table width="100%">
-    <tr>
-        <td width="100px">
-            {{-- <img src="{{ $logoHospital }}" alt="logo del hospital" width="100%"> --}}
-        </td>
-        <td style="text-align: center;">
-            <span>{{$nombre}}</span> <br>
-            <span>{{$direccion}}</span> <br>
-            <span>TEL: {{$telefono}}</span>
-            <span style="padding: 0 20px">|</span>
-            <span>RUC: {{ $ruc }}</span>
-        </td>
-        <td width="100px">
-            <img src="{{ $logoRegion }}" alt="logo del hospital" width="100%">
-        </td>
-    </tr>
-</table>
+        $logoHospital = logoHospital('base64');
+        $logoRegion = logoRegion('base64');
+    @endphp
+
+    <table width="100%">
+        <tr>
+            <td class="text-left" width="150px">
+                <img src="{{ $logoHospital }}" alt="logo" height="100px">
+            </td>
+            <td class="text-center">
+                <br>
+                <span style="font-size: 18px" class="text-bold">{{$nombre}}</span> <br>
+                <span>{{$direccion}}</span> <br>
+                <span>TEL: {{$telefono}}</span> <br>
+                <span>RUC: {{ $ruc }}</span> <br>
+            </td>
+            <td class="text-right" width="150px">
+                <img src="{{ $logoRegion }}" alt="logo" height="100px">
+            </td>
+        </tr>
+    </table>
+    <div class="line"></div>
+@endsection
