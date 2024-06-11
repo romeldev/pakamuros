@@ -529,7 +529,6 @@ class Admision extends Atencion
                                                 ->where('Codigo','R')
                                                 ->first();
                 if($subClasificacion) $subClasificacionDx = $subClasificacion;
-                //$IdSubclasificacionDx = $subClasificacion->IdSubclasificacionDx;
             }
 
             AtencionDiagnostico::create([
