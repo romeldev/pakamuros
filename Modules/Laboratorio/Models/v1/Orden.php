@@ -354,6 +354,16 @@ class Orden extends ModelBase
             $orden->EstadoImpresion = 'No Impreso';
             $orden->save();
             if ($cuenta->OrdenExterna) {
+                $procedimientos = $cuenta->admisionProcedimientos;
+                $examenes = ExamenPlantilla::whereIn('codigo', $procedimientos->pluck('Item.Codigo')->toArray())->get();
+                foreach ($examenes as  $value) {
+                    $controller = new OrdenLaboratorioController();
+                    $detalle = $procedimientos->where('Item.Codigo', $value->codigo)->first();
+                    for ($i = 0; $i < $detalle->CantidadSolicitada; $i++) {
+                        $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                    }
+                }
+            } else {
                 //despachar receta
                 $orden->despacharReceta();
                 //save examenes
@@ -366,16 +376,6 @@ class Orden extends ModelBase
                         for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
                             $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
                         }
-                    }
-                }
-            } else {
-                $procedimientos = $cuenta->admisionProcedimientos;
-                $examenes = ExamenPlantilla::whereIn('codigo', $procedimientos->pluck('Item.Codigo')->toArray())->get();
-                foreach ($examenes as  $value) {
-                    $controller = new OrdenLaboratorioController();
-                    $detalle = $procedimientos->where('Item.Codigo', $value->codigo)->first();
-                    for ($i = 0; $i < $detalle->CantidadSolicitada; $i++) {
-                        $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
                     }
                 }
             }
