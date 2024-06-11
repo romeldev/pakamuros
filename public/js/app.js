@@ -106800,7 +106800,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     generaReporte: function generaReporte(item) {
       console.log(item);
       // window.open(`/common/consentimientos/pdf`);
-      window.open("/common/consentimientos/pdf/".concat(item.id));
+      window.open("/enfermeria/nota/pdf/".concat(item.id));
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
