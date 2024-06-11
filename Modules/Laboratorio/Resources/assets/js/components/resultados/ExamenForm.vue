@@ -5,7 +5,8 @@
             <v-chip v-if="!parent" label small outlined color="primary" class="ml-2">
                 Fecha y Hora Registro: {{ examenCmp.FechaCreacion }}
             </v-chip>
-            <v-chip v-if="examenCmp.Registro.IdEmpleado" label small outlined color="warning" class="ml-2" :title="examenCmp.Registro?.ApellidosNombres">
+            <v-chip v-if="examenCmp.Registro.IdEmpleado" label small outlined color="warning" class="ml-2"
+                :title="examenCmp.Registro?.ApellidosNombres">
                 {{ examenCmp.Registro.Abreviatura }}
             </v-chip>
             <v-btn class="ml-2" v-if="examenCmp.Automatico" outlined color="primary" small
@@ -68,7 +69,7 @@
                                     </td>
                                     <td v-if="examenCmp.ClaveE == 10124">
                                         <input v-model="input.adicional" :disabled="deshabilitarInput(input.Resultado, examenCmp)
-                                            " type="text" class="form-control" />
+            " type="text" class="form-control" />
                                     </td>
                                     <td v-if="input.in_sync">
                                         {{ input.previos_res }}
@@ -85,8 +86,7 @@
                                             </div>
                                             <ul type="”A”" v-if="checkParentRef(input)">
                                                 <li v-for="(vrd, i) in input
-                                                    .parentvalrefdet.val_ref_det" :key="i"
-                                                    v-text="formatRefDet(vrd)" />
+            .parentvalrefdet.val_ref_det" :key="i" v-text="formatRefDet(vrd)" />
                                             </ul>
                                         </div>
                                     </td>
@@ -99,38 +99,46 @@
         </v-card-text>
         <v-card-text v-if="!examenCmp.Child">
             <v-row dense>
-                <v-col v-for="(exam, e) in examenCmp.Childs" :key="e" :cols="exam.Pruebas.divide().length > 1 ? '12' : '6'">
+                <v-col v-for="(exam, e) in examenCmp.Childs" :key="e"
+                    :cols="exam.Pruebas.divide().length > 1 ? '12' : '6'">
                     <ExamenForm v-model="examenCmp.Childs[e]" />
                 </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
             <textarea class="form-control" rows="4" :disabled="deshabilitarInput(examenCmp.Comentarios, examenCmp)
-                " v-model="examenCmp.Comentarios" placeholder="Comentario">
+            " v-model="examenCmp.Comentarios" placeholder="Comentario">
             </textarea>
         </v-card-actions>
         <v-card-actions>
             <v-chip class="ma-2" :color="examenCmp.Valido.IdEmpleado ? 'green darken-3' : 'error'" outlined label>
                 <v-icon left>
                     {{
-                        examenCmp.Valido.IdEmpleado ? "mdi-book-check-outline" : "mdi-close-octagon-outline"
-                    }}
+            examenCmp.Valido.IdEmpleado ?
+                "mdi-book-check-outline" :
+                "mdi-close-octagon-outline"
+        }}
                 </v-icon>
                 {{
-                    !examenCmp.Valido.IdEmpleado ? "Validación pendiente" : `Validado por: ${examenCmp.Valido.ApellidosNombres}`
-                }}
+                !examenCmp.Valido.IdEmpleado ? "Validación pendiente" : `Validado por:
+                ${examenCmp.Valido.ApellidosNombres}`
+            }}
+                <v-btn v-if="cargos('Respons.Laboratorio') && examenCmp.Valido.IdEmpleado" right color="error"
+                    @click="rmValidation(examenCmp)" title="ELIMINAR VALIDACIÓN" icon>
+                    <v-icon>
+                        mdi-delete-outline
+                    </v-icon>
+                </v-btn>
             </v-chip>
             <v-spacer />
             <v-btn v-if="showSave" color="primary" @click="save(examenCmp)" :disabled="form.busy" :loading="form.busy">
                 Guardar
             </v-btn>
-            <v-btn
-                v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && checkInputs"
+            <v-btn v-if="!examenCmp.Valido.IdEmpleado && cargos('Validar resultados (Laboratorio)') && checkInputs"
                 color="success" outlined :loading="form.busy" @click="validar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Validar
             </v-btn>
-            <v-btn
-                v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && checkInputs"
+            <v-btn v-if="!examenCmp.Verifico.IdEmpleado && cargos('Verificar resultados (Laboratorio)') && checkInputs"
                 color="primary" outlined :loading="form.busy" @click="verificar(examenCmp)" class="white--text"
                 title="Verifica que el resultado es correcto">Verificar
             </v-btn>
@@ -138,27 +146,33 @@
         <v-card-actions v-if="examenCmp.FechaValidacion" class="my-0 py-0">
             <v-chip color="green darken-3" outlined label class="ma-2">
                 {{
-                    `Fecha y hora de validación: ${formatearFechaHora(examenCmp)}`
-                }}
+            `Fecha y hora de validación: ${formatearFechaHora(examenCmp)}`
+        }}
             </v-chip>
         </v-card-actions>
         <v-card-actions v-if="examenCmp.FechaVerificacion" class="my-0 py-0">
             <v-chip class="ma-2" :color="!examenCmp.Verifico.IdEmpleado ? 'error' : 'indigo darken-3'" outlined label>
                 <v-icon left>
                     {{
-                        !examenCmp.Verifico.IdEmpleado ? "mdi-close-octagon-outline" : "mdi-book-check-outline"
-                    }}
+            !examenCmp.Verifico.IdEmpleado ? "mdi-close-octagon-outline" : "mdi-book-check-outline"
+        }}
                 </v-icon>
                 {{
-                    !examenCmp.Verifico.IdEmpleado ? "Verificación pendiente" : `Verificado por:
+                !examenCmp.Verifico.IdEmpleado ? "Verificación pendiente" : `Verificado por:
                 ${examenCmp.Verifico.ApellidosNombres}`
-                }}
+            }}
+                <v-btn v-if="cargos('Respons.Laboratorio') && examenCmp.Verifico.IdEmpleado" right color="error"
+                    @click="rmVerificacion(examenCmp)" title="ELIMINAR VERIFICACIÓN" icon>
+                    <v-icon>
+                        mdi-delete-outline
+                    </v-icon>
+                </v-btn>
             </v-chip>
         </v-card-actions>
         <v-card-actions v-if="examenCmp.FechaVerificacion" class="my-0 py-0">
             <v-chip color="indigo darken-3" outlined label class="ma-2" v-if="examenCmp.FechaVerificacion">
                 {{
-                    `Fecha y hora de verificación: ${examenCmp.FechaVerificacion}`
+                `Fecha y hora de verificación: ${examenCmp.FechaVerificacion}`
                 }}
             </v-chip>
         </v-card-actions>
@@ -357,6 +371,50 @@ export default {
                 this.examenCmp = data.data;
                 this.original = JSON.stringify(data.data);
                 Toast.fire({ icon: "success", title: 'Examen actualizado' });
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        },
+
+        async rmValidation(exam) {
+            try {
+                let result = await Swal.fire({
+                    title: "Estas seguro?",
+                    text: "Este proceso no se puede revertir!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Si, Eliminar validación!",
+                    cancelButtonText: "Cancelar",
+                });
+                if (!result.isConfirmed) return;
+                var { data } = await this.form.delete(`/lab/orden/examen/validar/${exam.IdExamen}`)
+                this.examenCmp = data.data;
+                this.original = JSON.stringify(data.data);
+                Toast.fire({ icon: "success", title: 'Validación eliminada'});
+            } catch (error) {
+                this.$toast2('error', error)
+            }
+        },
+
+        async rmVerificacion(exam) {
+            try {
+                let result = await Swal.fire({
+                    title: "Estas seguro?",
+                    text: "Este proceso no se puede revertir!",
+                    icon: "warning",
+                    showCancelButton: true,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Si, Eliminar verificación!",
+                    cancelButtonText: "Cancelar",
+                });
+                if (!result.isConfirmed) return;
+                var { data } = await this.form.delete(`/lab/orden/examen/verificar/${exam.IdExamen}`)
+                this.examenCmp = data.data;
+                this.original = JSON.stringify(data.data);
+                Toast.fire({ icon: "success", title: 'verificación eliminada'});
             } catch (error) {
                 this.$toast2('error', error)
             }
