@@ -19,7 +19,7 @@ class CreateAdmisionDiagnosticosTable extends Migration
             $table->integer('IdDiagnostico');
             $table->integer('IdClasificacionDx');
             $table->integer('IdSubclasificacionDx');
-            //$table->string('Tipo',5);
+            $table->string('Tipo',5);
 
             $table->index('IdAtencion');
         });

@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\Parametro;
 use App\SIGH\Models\Common\Receta;
 use App\SIGH\Models\Common\RecetaDetalle;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
@@ -513,33 +514,37 @@ class Admision extends Atencion
                 'IdClasificacionDx' => 1,
                 'IdDiagnostico'     => 15906, //DX Z01.7
                 'IdSubclasificacionDx'=> 102,
+                'Tipo'              => 'D',
             ]);
         }
 
         foreach ($diagnosticos as $diagnostico) {
 
-            $IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
+            //$IdSubclasificacionDx = $diagnostico->IdSubclasificacionDx;
+            $subClasificacionDx   = $diagnostico->subClasificacionDx;
 
             // si DX es Definitivo pasa a Repetitivo
-            if(trim($diagnostico->subClasificacionDx->Codigo) == 'D'){
+            if(trim($subClasificacionDx->Codigo) == 'D'){
                 $subClasificacion = SubclasificacionDiagnostico::where('IdClasificacionDx',$diagnostico->IdClasificacionDx)
                                                 ->where('Codigo','R')
                                                 ->first();
-                if($subClasificacion) $IdSubclasificacionDx = $subClasificacion->IdSubclasificacionDx;
+                if($subClasificacion) $subClasificacionDx = $subClasificacion;
+                //$IdSubclasificacionDx = $subClasificacion->IdSubclasificacionDx;
             }
 
             AtencionDiagnostico::create([
                 'IdAtencion'        =>$this->IdAtencion,
                 'IdClasificacionDx' => $diagnostico->IdClasificacionDx,
                 'IdDiagnostico'     => $diagnostico->IdDiagnostico,
-                'IdSubclasificacionDx'=> $IdSubclasificacionDx,
+                'IdSubclasificacionDx'=> $subClasificacionDx->IdSubclasificacionDx,
             ]);
 
             AdmisionDiagnostico::create([
                 'IdAtencion'        => $this->IdAtencion,
                 'IdClasificacionDx' => $diagnostico->IdClasificacionDx,
                 'IdDiagnostico'     => $diagnostico->IdDiagnostico,
-                'IdSubclasificacionDx'=> $IdSubclasificacionDx,
+                'IdSubclasificacionDx'=> $subClasificacionDx->IdSubclasificacionDx,
+                'Tipo'              => $subClasificacionDx->Codigo
             ]);
         }
     }
@@ -587,11 +592,14 @@ class Admision extends Atencion
                     'IdSubclasificacionDx'=> $diagnostico['IdSubClasificacionDx'],
                 ]);
 
+                $subClasificacionDx = SubClasificacionDx::find($diagnostico['IdSubClasificacionDx']);
+
                 AdmisionDiagnostico::create([
                     'IdAtencion'        => $this->IdAtencion,
                     'IdClasificacionDx' => $diagnostico['IdClasificacionDx'],
                     'IdDiagnostico'     => $diagnostico['IdDiagnostico'],
                     'IdSubclasificacionDx'=> $diagnostico['IdSubClasificacionDx'],
+                    'Tipo'              => $subClasificacionDx->Codigo
                 ]);
             }
 
