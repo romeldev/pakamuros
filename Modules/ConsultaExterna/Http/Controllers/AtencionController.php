@@ -323,7 +323,8 @@ class AtencionController extends Controller
     }
 
     public function updateSincronizaLab(Request $request, Atencion $atencion){
-        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
+        
+        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
         e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado, 
         STUFF(( SELECT  ' / ' + p.Resultado
                 FROM sisjaen..Pruebas p inner join
@@ -341,14 +342,16 @@ class AtencionController extends Controller
         sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
         
     where
-        ol.IdReceta=?
+        ol.IdReceta=? or ol.id_atencion=?
     GROUP BY 
-        ol.IdOrdenLaboratorio,	ol.TipoReferencia, 	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
+        ol.IdOrdenLaboratorio,	ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
         e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion,  ep.codigo,s.idproducto,cf.MuestraResultado";
 
         DB::beginTransaction();
         try{
-            $resultados=DB::select($query,[$request->IdRecetaV]) ; 
+            $resultados=DB::select($query,[$request->IdRecetaV, $request->IdAtencion]);
+            
+            
             foreach ($atencion->procedimientos as $procedimiento) {
                 $ejecuciones =0;
                 $ultima=-1;          
