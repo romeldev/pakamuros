@@ -1,4 +1,6 @@
 <template>
+    
+ 
     <v-card outlined>
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
@@ -6,26 +8,31 @@
 
             <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
+                controlestadoabierto
             </v-btn> -->
 
             <v-spacer></v-spacer>
-            <v-btn rounded class="ml-3" x-small color="primary"
+            <template v-if="controlestadoabierto===0">
+                <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
                 v-if="!readMode"
                 :disabled="!itemsLoaded"
-            >
+                >
                 <v-icon small left>mdi-plus</v-icon> Nuevo
             </v-btn>
+            </template>
+            
         </v-card-subtitle>
+        <!--    disable-filtering
+                disable-pagination -->
         <v-card-text class="pa-0">
-            <v-data-table dense
-                :headers="headers"
-                :items="items"
-                disable-filtering
-                disable-pagination
-                disable-sort
-                hide-default-footer
-                :loading="loading"
+            <v-data-table  
+            :headers="headers"
+            :items="items"
+            :items-per-page="5"
+            density="compact"
+            item-key="name"
+            class="elevation-1"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
@@ -42,36 +49,57 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-eye</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Editar</v-list-item-title>
-                            </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
-                                <v-list-item-icon>
-                                    <v-icon color="error">mdi-delete</v-icon>
-                                </v-list-item-icon>
-                                <v-list-item-title>Eliminar</v-list-item-title>
-                            </v-list-item>
+                            <template v-if="item.Estado === 'Abierto'">
+                                <v-list-item @click="clickCrud('show', item, index )">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Ver</v-list-item-title>
+                                </v-list-item>
+    
+                                <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-pencil</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Editar</v-list-item-title>
+                                </v-list-item>
+    
+                                <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                                    <v-list-item-icon>
+                                        <v-icon color="error">mdi-delete</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Eliminar</v-list-item-title>
+                                </v-list-item>
+                               
+                            </template>
+                            <template v-else>
+                                <v-list-item @click="clickCrud('show', item, index )">
+                                    <v-list-item-icon>
+                                        <v-icon>mdi-eye</v-icon>
+                                    </v-list-item-icon>
+                                    <v-list-item-title>Ver</v-list-item-title>
+                                </v-list-item>
+                                <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                    <v-list-item-title>
+                                        <v-icon left>mdi mdi-printer theme--light</v-icon>
+                                        Imprimir
+                                    </v-list-item-title>
+                                </v-list-item>
+                            </template>
+                            
                         </v-list>
                     </v-menu>
                 </template>
             </v-data-table>
         </v-card-text>
 
-        <!-- <SignosVitalesGrafica ref="SignosVitalesGrafica" :IdAtencion="IdAtencion" /> -->
     </v-card>
+    
 </template>
 
 <script>
-// import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+
+
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -80,7 +108,7 @@ export default {
     },
 
     components: {
-        // SignosVitalesGrafica,
+  
     },
 
     data() {
@@ -89,7 +117,9 @@ export default {
             title: 'NOTAS DE ENFERMERIA',
             loading: false,
             apiResource: `/enfermeria/notas-enfermeria`,
-
+            controlestadoabierto:null,
+            controlestadocerrado:null,
+   
             headers: [
                 { text: 'Fecha', value: 'FechaApertura' },
                 { text: 'Responsable', value: 'IdResponsable' },
@@ -103,6 +133,7 @@ export default {
             form: new Form({
 
             })
+
         }
     },
 
@@ -115,24 +146,28 @@ export default {
 
     methods: {
         clickCrud(action='create', item=null, index=null){
+            // console.log('action==>',action)
+            // console.log('item==>',item)
+            // console.log('index==>',index)
+            let mensaje = ''
             if(action=='create') {
                 item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                // item = {
-                //     IdAtencion: this.IdAtencion,
-                //     Sato2: this.IdAtencion,
-                //     Talla: this.IdAtencion,
-                // }
-            }
+                mensaje = 'Desea abrir una nueva nota de enfermería para el paciente'
+            } 
+            else if(action==='delete') {
 
-            const ingreso = {
-                IdTipoEdad: this.Atencion.IdTipoEdad,
-                Edad: this.Atencion.Edad,
-                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
+                mensaje = 'Desea eliminar esta nota de enfermería del paciente'
             }
+     
 
-            this.$emit('click:crud', {action, item, index, ingreso})
+            this.$emit('click:crud', {action, item, index,mensaje})
         },
+    
 
+    //     showEditForm() {
+    //   this.currentForm = 'edit';
+    // },
+  
         async getData() {
             try {
                 this.loading = true
@@ -142,6 +177,22 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
+                let countAbierto = 0;
+                let countCerrado = 0;
+          
+
+                this.items.forEach(item => {
+                    if (item.Estado.toLowerCase() === "abierto") {
+                        countAbierto++;
+                    } else if (item.Estado.toLowerCase() === "cerrado") {
+                        countCerrado++;
+                    }
+
+                });
+
+                this.controlestadoabierto = countAbierto
+                this.controlestadocerrado = countCerrado
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -158,7 +209,12 @@ export default {
             }
             this.$emit('click:crud',{action, item, index})
         },
-
+       
+        generaReporte(item) {
+            console.log(item)
+            // window.open(`/common/consentimientos/pdf`);
+            window.open(`/common/consentimientos/pdf/${item.id}`);
+        },
         updateItem({action, item, index}){
             if(action=='create'){
                 this.items.unshift(item)

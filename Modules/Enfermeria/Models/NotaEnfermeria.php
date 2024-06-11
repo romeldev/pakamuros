@@ -5,10 +5,12 @@ namespace Modules\Enfermeria\Models;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
 use App\SIGH\Models\Common\Evolucion;
-use Modules\Enfermeria\Models\SignoVital;
 use Illuminate\Support\Facades\Validator;
+use Modules\Enfermeria\Models\SignoVital;
+use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 
 class NotaEnfermeria extends ModelBase {
 
@@ -29,6 +31,7 @@ class NotaEnfermeria extends ModelBase {
         'DatosObjetivos',
         'Observacion',
         'IdSignoVital',
+        'IdNota',
         'Estado',
       
     ];
@@ -54,6 +57,10 @@ class NotaEnfermeria extends ModelBase {
             [ 'IdAtencion', 'SecuenciaEstancia' ],
         );
     }
+    public function paciente()
+    {
+        return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
+    }
 
     // public function usuario()
     // {
@@ -69,83 +76,89 @@ class NotaEnfermeria extends ModelBase {
         return $this->hasOne(SignoVital::class, 'IdSignoVital', 'IdSignoVital');
     }
 
+    public function notasPlanes()
+    {
+        return $this->hasMany(NotaPlan::class, 'IdNota', 'IdNota');
+    }
+    public function notasEvaluacion()
+    {
+        return $this->hasMany(NotaEvaluacion::class, 'IdNota', 'IdNota');
+    }
+    public function notasIntervencion()
+    {
+        return $this->hasMany(NotaIntervencion::class, 'IdNota', 'IdNota');
+    }
+    public function notasDiagnosticos()
+    {
+        return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
+    }
+  
 
-    // public function saveData($request)
-    // {
-          
-    //         $this->IdAtencion = $request->IdAtencion;
-    //         $this->IdServicio = $request->IdServicio;
-    //         $this->SecEstancia = $request->SecEstancia;
-    //         $this->IdResponsable = auth()->id();
-    //         $this->FechaApertura = now();
-    //         $this->FechaCierre = now();
-    //         $this->DatosSubjetivos = $request->DatosSubjetivos;
-    //         $this->DatosObjetivos = $request->DatosObjetivos;
-    //         $this->Observacion = $request->Observacion;
-    //         $this->IdSignoVital = $request->IdSignoVital;
+    public function saveData($request) {
+        // // Validar la solicitud
+        // $validator = Validator::make($request->all(), [
+        //     // Agrega aquí las reglas de validación necesarias
+        // ]);
 
-    //     $this->save();
-    //     return $this;
-    // }
-      public function saveData($request) {
+        // // Si la validación falla, devolver los errores
+        // if ($validator->fails()) {
+        //     return response()->json($validator->errors(), 422);
+        // }
+
+        // Obtener los datos de IdServicio y Secuencia de AtencionesEstanciaHospitalaria
+    //  $atencion = Estancia::where('IdAtencion', $request->IdAtencion)->first();
+        // Obtener el último registro de Estancia para el IdAtencion dado
+        $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
+        ->orderBy('Secuencia', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+        ->first();
+
+            if (!$atencion) {
+            return response()->json(['message' => 'No se encontró el registro de estancia para la atención proporcionada'], 404);
+    }
+        $idServicio = $atencion->IdServicio;
+        $secuencia = $atencion->Secuencia;
+    //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
+        $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
+        ->orderBy('IdSignoVital', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+        ->first();
+
+        if (!$signoVital) {
+            return response()->json(['message' => 'No se encontró el registro de signos vitales para la atención proporcionada'], 404);
+        }
+        $idSignoVital = $signoVital->IdSignoVital;
+ 
+            
+        // Crear una nueva instancia de EnfNotas y asignar los valores
+        $nota = new NotaEnfermeria();
+        $nota->IdAtencion = $request->IdAtencion;
+        $nota->IdServicio = $idServicio;
+        $nota->SecEstancia = $secuencia; 
+        $nota->IdSignoVital = $idSignoVital; 
+        $nota->IdResponsable = auth()->id(); 
+        // $this->IdResponsable = auth()->id();
+        $nota->FechaApertura = $request->FechaApertura;
+        $nota->FechaCierre = $request->FechaCierre;
+    // $nota->IdSignoVital = $request->IdSignoVital;
+        $nota->DatosSubjetivos = $request->DatosSubjetivos;
+        $nota->DatosObjetivos = $request->DatosObjetivos;
+        $nota->Observacion = $request->Observacion;
+    //  $this->IdSignoVital = $request->IdSignoVital;
+        $nota->Estado = 0;
+        // Asignar otros campos de la nota aquí
+
+        // Guardar la nueva nota en la base de datos
+        $nota->save();
+
+        // Devolver la respuesta
+        return $nota;
+
+      
+
+
+
         
-       // Validar la solicitud
-    $validator = Validator::make($request->all(), [
-        // Agrega aquí las reglas de validación necesarias
-    ]);
-
-    // Si la validación falla, devolver los errores
-    if ($validator->fails()) {
-        return response()->json($validator->errors(), 422);
-    }
-
-    // Obtener los datos de IdServicio y Secuencia de AtencionesEstanciaHospitalaria
-  //  $atencion = Estancia::where('IdAtencion', $request->IdAtencion)->first();
-     // Obtener el último registro de Estancia para el IdAtencion dado
-     $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
-     ->orderBy('Secuencia', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
-     ->first();
-
-        if (!$atencion) {
-        return response()->json(['message' => 'No se encontró el registro de estancia para la atención proporcionada'], 404);
-}
-    $idServicio = $atencion->IdServicio;
-    $secuencia = $atencion->Secuencia;
-  //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
-     $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
-     ->orderBy('IdSignoVital', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
-     ->first();
-
-    if (!$signoVital) {
-        return response()->json(['message' => 'No se encontró el registro de signos vitales para la atención proporcionada'], 404);
-    }
-
-    $idSignoVital = $signoVital->IdSignoVital;
-
-    // Crear una nueva instancia de EnfNotas y asignar los valores
-    $nota = new NotaEnfermeria();
-    $nota->IdAtencion = $request->IdAtencion;
-    $nota->IdServicio = $idServicio;
-    $nota->SecEstancia = $secuencia; 
-    $nota->IdSignoVital = $idSignoVital; 
-    $nota->IdResponsable = auth()->id(); 
-    // $this->IdResponsable = auth()->id();
-    $nota->FechaApertura = now();
-    $this->FechaCierre = now();
-   // $nota->IdSignoVital = $request->IdSignoVital;
-    $this->DatosSubjetivos = $request->DatosSubjetivos;
-    $this->DatosObjetivos = $request->DatosObjetivos;
-    $this->Observacion = $request->Observacion;
-  //  $this->IdSignoVital = $request->IdSignoVital;
-    $nota->Estado = 0;
-    // Asignar otros campos de la nota aquí
-
-    // Guardar la nueva nota en la base de datos
-    $nota->save();
-
-    // Devolver la respuesta
-    return response()->json(['message' => 'Nota registrada con éxito'], 200);
-    }
+ 
+     }
 
 
     public function deleteData()

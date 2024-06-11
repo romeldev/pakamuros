@@ -31,6 +31,7 @@ export default [
                 name: "enfermeria.atencion.notas",
                 component: require('@moduleEnfermeria/views/atencion/notas').default,
             },
+    
             {
                 path: "visitas",
                 name: "enfermeria.atencion.visitas",

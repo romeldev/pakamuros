@@ -18,6 +18,31 @@ Route::prefix('enfermeria')->group(function() {
     ]);
 
 
+    Route::get('notas-enfermeria/cerrar-nota/{id}', 'NotaEnfermeriaController@cerrarestadonota');
+    Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
+
+    Route::get('actualizar_notas_null/{id}/{detalle}/{campo}', 'NotaEnfermeriaController@updatenotasnull');
+    Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
+    Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
+    Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
+    Route::get('saveupdateEnfNotasEvaluaciones/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
+
+    Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
+    Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
+    Route::post('saveupdateEnfNotasDiagnosti', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosti');
+    Route::post('destroyAnalisis', 'NotaEnfermeriaController@destroyAnalisis');
+    Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
+    Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
+    Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
+
+    
+
+
+
+
+
+
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
     ]);
