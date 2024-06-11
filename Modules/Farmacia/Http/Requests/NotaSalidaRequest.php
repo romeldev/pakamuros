@@ -16,23 +16,24 @@ class NotaSalidaRequest extends FormRequest
     public function rules()
     {
         return [
-            'MovNumero'                 => 'nullable',
-            'MovTipo'                   => 'nullable',
-            'FechaCreacion'             => 'nullable',
-            'Estado'                    => 'nullable',
-            'IdAlmacenOrigen'           => 'required',
-            'IdAlmacenDestino'          => 'required',
-            'IdTipoConcepto'            => 'required',
-            'DocumentoIdTipo'           => 'required',
-            'Observaciones'             => 'nullable',
-            'DocumentoNumero'           => 'nullable',
-            'IdMotivoAnulacion'         => 'nullable',
-            'TipoPrecioNiNs'            => 'nullable',
-            'DocumentoEsAutomatico'     => 'nullable',
-            'Detalles'                  => 'required|array|min:1',
-            'Detalles.*.Cantidad'       => 'required|numeric|gt:0',
-            'Detalles.*.Precio'         => 'required|numeric|gt:0',
-            'Detalles.*.Total'          => 'required|numeric|gt:0',
+            'MovNumero'                         => 'nullable',
+            'MovTipo'                           => 'nullable',
+            'FechaCreacion'                     => 'nullable',
+            'Estado'                            => 'nullable',
+            'IdAlmacenOrigen'                   => 'required',
+            'IdAlmacenDestino'                  => 'required',
+            'IdTipoConcepto'                    => 'required',
+            'DocumentoIdTipo'                   => 'required',
+            'Observaciones'                     => 'nullable',
+            'DocumentoNumero'                   => 'nullable',
+            'IdMotivoAnulacion'                 => 'nullable',
+            'TipoPrecioNiNs'                    => 'nullable',
+            'DocumentoEsAutomatico'             => 'nullable',
+            'Detalles'                          => 'required|array|min:1',
+            'Detalles.*.IdTipoSalidaBienInsumo' => 'required',
+            'Detalles.*.Cantidad'               => 'required|numeric|gt:0',
+            'Detalles.*.Precio'                 => 'required|numeric|gt:0',
+            'Detalles.*.Total'                  => 'required|numeric|gt:0',
         ];
     }
 
@@ -56,5 +57,21 @@ class NotaSalidaRequest extends FormRequest
                 $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
             }
         }
+    }
+
+    public function attributes()
+    {
+        $attr = [
+            'IdAlmacenOrigen'   => 'Almacén Origen',
+            'IdAlmacenDestino'  => 'Almacén Destino',
+            'IdTipoConcepto'    => 'Tipo Concepto',
+            'DocumentoIdTipo'   => 'Tipo Documento',
+            'IdMotivoAnulacion' => 'Motivo Anulación',
+            'Detalles'          => 'Detalles',
+        ];
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.IdTipoSalidaBienInsumo"] = 'Tipo Salida';
+        }
+        return $attr;
     }
 }
