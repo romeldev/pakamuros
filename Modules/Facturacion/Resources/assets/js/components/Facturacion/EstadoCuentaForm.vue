@@ -381,9 +381,9 @@ export default {
           this.cabecera = data.cabecera[0]
           this.form.fill(this.cabecera)
           this.cuentaAtencion = this.cabecera.Cuenta
-          if(this.cabecera.IdTipoServicio == 1){
+          /*if(this.cabecera.IdTipoServicio == 1){
             this.form.DxEgreso = data.diagnostico ? data.diagnostico.diagnostico.CodigoCIE2004+' '+data.diagnostico?.diagnostico.Descripcion : ''
-          }
+          }*/
           this.data = data
         }else{
           this.$toast("info", 'Sin resultado!!')

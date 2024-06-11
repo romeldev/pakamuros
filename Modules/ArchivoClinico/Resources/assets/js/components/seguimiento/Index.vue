@@ -166,19 +166,18 @@
                 <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
                     mobile-breakpoint="0" :items-per-page="5" density="compact">
                     <template v-slot:[`item.CitaMotivo`]="{ item }">
-                        <v-tooltip top >
+                        <v-tooltip top>
                             <template v-slot:activator="{ on, attrs }">
                                 <span v-bind="attrs" v-on="on">
                                     {{ truncateByWords(item.CitaMotivo, 3) | capitalize }}
                                 </span>
                             </template>
-                            <span>{{item.CitaMotivo | capitalize}}</span>
+                            <span class="tooltip-content">{{item.CitaMotivo | capitalize}}</span>
                         </v-tooltip>
                     </template>
                     <template v-slot:[`item.actions`]="{ item }">
                         <template>
                             <v-btn icon small @click="$refs.estadoCuenta.open({ cuenta: item.IdCuentaAtencion })">
-                                <!--v-icon small>mdi-cog</v-icon-->
                                 <v-icon small>mdi-file-table-box</v-icon>
                             </v-btn>
                         </template>
@@ -245,9 +244,11 @@ export default {
 
             headersAtenciones: [
                 { text: "Fecha Ingreso", value: "FechaHoraIngreso" },
+                { text: "Cuenta", value: "IdCuentaAtencion" },
                 { text: "Tipo Servicio", value: "TipoServicio" },
                 { text: "Especialidad", value: "Especialidad" },
-                { text: "Motivo", value: "CitaMotivo" },
+                { text: "Servicio Ingreso", value: "ServicioIngreso" },
+                //{ text: "Motivo", value: "CitaMotivo" },
                 { text: "Dx Ingreso", value: "DiagnosticoIngreso" },
                 { text: "Médico", value: "MedicoIngreso" },
                 { text: "", value: "actions", width: 100, align: "center" },
@@ -344,7 +345,13 @@ export default {
 
 </script>
 <style scoped>
-.custom-card {
-  border: none;
-}
+    .custom-card {
+    border: none;
+    }
+
+    .tooltip-content {
+        max-width: 80px; /* Ajusta este valor según tus necesidades */
+        white-space: normal; /* Permite que el texto se ajuste a múltiples líneas */
+        word-wrap: break-word; /* Asegura que las palabras largas se dividan correctamente */
+    }
 </style>

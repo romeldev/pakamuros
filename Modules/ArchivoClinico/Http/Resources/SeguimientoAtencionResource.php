@@ -18,10 +18,10 @@ class SeguimientoAtencionResource extends JsonResource
     {   
         $diagnosticoIngreso = null;
         
-        if (in_array($this->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA, TipoServicio::EMERGENCIA])){
+        if (in_array($this->IdTipoServicio, [TipoServicio::CONSULTA_EXTERNA/*, TipoServicio::EMERGENCIA*/])){
             $diagnosticoIngreso = $this->AtencionDiagnosticos->first();
         }
-        if(in_array($this->IdTipoServicio, [TipoServicio::HOSPITALIZACION, TipoServicio::EMERGENCIA_OBS])){
+        if(in_array($this->IdTipoServicio, [TipoServicio::HOSPITALIZACION, TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS])){
             $diagnosticoIngreso = $this->atencionDiagnosticosIngreso()->first();
         }
         return [
@@ -34,6 +34,7 @@ class SeguimientoAtencionResource extends JsonResource
             'TipoServicio'      => $this->TipoServicio->Descripcion,
             'FechaHoraIngreso'  => $this->FechaHoraIngreso2,
             'Especialidad'      => $this->ServicioIngreso->Especialidad->Nombre,
+            'ServicioIngreso'   => $this->ServicioIngreso->Nombre,
             'MedicoIngreso'     => $this->MedicoIngreso->Empleado->ApellidosNombres,
             'CitaMotivo'        => $this->AtencionCe->CitaMotivo,
             'DiagnosticoIngreso'  => !empty($diagnosticoIngreso) ? ($diagnosticoIngreso->Diagnostico->CodigoCIE10.' '.$diagnosticoIngreso->Diagnostico->Descripcion) : '',
