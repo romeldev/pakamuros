@@ -385,7 +385,7 @@ class CommonController extends Controller
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Nombre', 'like', "%$value%")
+                    $q->where('Nombre', 'like', "$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
             })
