@@ -355,7 +355,6 @@ class AdmisionRequest extends FormRequest
 
     public function validarQuienAtiendeConsultorio($validator){
 
-        //dd($this->Paciente);
         $servicio = Servicio::find($this->IdServicioIngreso);
         $resp = true;
         
@@ -388,10 +387,13 @@ class AdmisionRequest extends FormRequest
     public function validarCitaAdicionalSiguienteDia($validator){
         
         $citaAdicional = $this->EsCitaAdicional?? false;
+
         if($citaAdicional){
+
             $programacion = ProgramacionMedica::find($this->IdProgramacion);
             $inicio = Carbon::parse($programacion->HoraInicio);
             $fin = Carbon::parse($this->HoraFin);
+            
             if ($fin->lessThan($inicio)) {
                 $message = "La cita toma el siguiente día";
                 $validator->errors()->add('Paciente.IdPaciente', $message);
