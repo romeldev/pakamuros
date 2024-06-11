@@ -39,10 +39,15 @@ class AdmisionProcedimiento extends ModelBase {
         return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto')->withDefault();
     }
 
+    public function item()
+    {
+        return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto')->withDefault();
+    }
+
     public function diagnostico()
     {
         return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
     }
 
-    
+
 }

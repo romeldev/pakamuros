@@ -91,7 +91,8 @@ class Orden extends ModelBase
         );
     }
 
-    public function fuenteFinanciamiento(){
+    public function fuenteFinanciamiento()
+    {
         return $this->belongsTo(FuenteFinanciamiento::class, 'IdTipoSeguro', 'IdFuenteFinanciamiento')->withDefault();
     }
 
@@ -352,16 +353,28 @@ class Orden extends ModelBase
             $orden->IdReceta = $ordenMed ? $IdOrden : null;
             $orden->EstadoImpresion = 'No Impreso';
             $orden->save();
-            //despachar receta
-            $orden->despacharReceta();
-            //save examenes
-            if ($ordenMed) {
-                $detalles = $ordenMed->Detalles;
-                $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+            if ($cuenta->OrdenExterna) {
+                //despachar receta
+                $orden->despacharReceta();
+                //save examenes
+                if ($ordenMed) {
+                    $detalles = $ordenMed->Detalles;
+                    $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+                    foreach ($examenes as  $value) {
+                        $controller = new OrdenLaboratorioController();
+                        $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
+                        for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                            $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                        }
+                    }
+                }
+            } else {
+                $procedimientos = $cuenta->admisionProcedimientos;
+                $examenes = ExamenPlantilla::whereIn('codigo', $procedimientos->pluck('Item.Codigo')->toArray())->get();
                 foreach ($examenes as  $value) {
                     $controller = new OrdenLaboratorioController();
-                    $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
-                    for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                    $detalle = $procedimientos->where('Item.Codigo', $value->codigo)->first();
+                    for ($i = 0; $i < $detalle->CantidadSolicitada; $i++) {
                         $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
                     }
                 }
