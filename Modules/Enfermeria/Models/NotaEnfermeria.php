@@ -62,10 +62,6 @@ class NotaEnfermeria extends ModelBase {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
     }
 
-    // public function usuario()
-    // {
-    //     return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
-    // }
     public function responsable()
     {
         return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
@@ -95,21 +91,9 @@ class NotaEnfermeria extends ModelBase {
   
 
     public function saveData($request) {
-        // // Validar la solicitud
-        // $validator = Validator::make($request->all(), [
-        //     // Agrega aquí las reglas de validación necesarias
-        // ]);
-
-        // // Si la validación falla, devolver los errores
-        // if ($validator->fails()) {
-        //     return response()->json($validator->errors(), 422);
-        // }
-
-        // Obtener los datos de IdServicio y Secuencia de AtencionesEstanciaHospitalaria
-    //  $atencion = Estancia::where('IdAtencion', $request->IdAtencion)->first();
-        // Obtener el último registro de Estancia para el IdAtencion dado
+    
         $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
-        ->orderBy('Secuencia', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+        ->orderBy('Secuencia', 'desc')
         ->first();
 
             if (!$atencion) {
@@ -119,7 +103,7 @@ class NotaEnfermeria extends ModelBase {
         $secuencia = $atencion->Secuencia;
     //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
         $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
-        ->orderBy('IdSignoVital', 'desc') // Suponiendo que tienes un campo created_at para ordenar cronológicamente
+        ->orderBy('IdSignoVital', 'desc') 
         ->first();
 
         if (!$signoVital) {
@@ -151,15 +135,8 @@ class NotaEnfermeria extends ModelBase {
 
         // Devolver la respuesta
         return $nota;
-
-      
-
-
-
-        
  
      }
-
 
     public function deleteData()
     {

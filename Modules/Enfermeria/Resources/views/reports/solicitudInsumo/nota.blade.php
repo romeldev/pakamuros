@@ -1,51 +1,15 @@
 <!DOCTYPE html>
 <html lang="es">
     @php
-    $consentimientos = \Modules\Enfermeria\Models\NotaEnfermeria::get(); // Obtener todos los consentimientos con las relaciones de paciente y empleado cargadas
+    // $notas = \Modules\Enfermeria\Models\NotaEnfermeria::get(); // Obtener todos los consentimientos con las relaciones de paciente y empleado cargadas
+    $notas = NotaEnfermeria::with(['DatosSubjetivos', 'DatosObjetivos', 'paciente', 'empleado'])->get(); 
 @endphp
 
-@foreach ($consentimientos as $consentimiento)
+@foreach ($notas as $nota)
     @php
-        $observaciones = $consentimiento->observaciones;
-        $fechaRegistro = $consentimiento->fecha_registro;
-        $paciente = $consentimiento->paciente;
-        $nombresPaciente = $paciente ? $paciente->nombres : null;
-        $apellidosPaciente = $paciente ? $paciente->ApellidosNombres : null;
-        $dni = $paciente ? $paciente->NroDocumento : null;
-        $direccion = $paciente ? $paciente->DireccionDomicilio : null;
-        $edad = $paciente ? $paciente->Edad : null;
-        $empleado = $consentimiento->empleado;
-        $apellidosEmpleado = $empleado ? $empleado->ApellidosNombres : null;
-        $testigoid = $consentimiento->testigo_id;
-        $dniE = $empleado ? $empleado->DNI : null;
-        $HistoriaClinica = $paciente ? $paciente->NroHistoriaClinica : null;
-
-        // Obtener los IDs de testigos asociados al consentimiento actual
-        $testigosIds = [];
-
-        // Obtener el campo testigo_id del consentimiento actual
-        $testigosJson = $consentimiento->testigo_id;
-
-        // Verificar si el campo testigo_id no está vacío
-        if (!empty($testigosJson)) {
-            // Decodificar el JSON para obtener los IDs de testigos
-            $testigoIds = json_decode($testigosJson);
-
-            // Verificar si la decodificación fue exitosa y tenemos IDs de testigos
-            if ($testigoIds !== null) {
-                // Convertir los IDs a enteros y asignarlos a $testigosIds
-                $testigosIds = array_map('intval', $testigoIds);
-            }
-        }
-
-        // Verificar si la lista de IDs de testigos no está vacía
-        if (!empty($testigosIds)) {
-            // Obtener los datos de cada testigo asociado al consentimiento actual por su ID
-            $testigos = \Modules\Common\Models\Testigo::whereIn('id', $testigosIds)->get();
-        } else {
-            // Si no hay IDs de testigos asociados al consentimiento, asignar un array vacío a $testigos
-            $testigos = [];
-        }
+        $DatosSubjetivos = $nota->DatosSubjetivos;
+        $DatosObjetivos = $nota->DatosObjetivos;
+      
     
     @endphp
 
@@ -64,7 +28,7 @@
 <link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet">
 
 <body>
-    <header>
+    {{-- <header>
         <table width="100%">
             <tr>
                 <td class="text-center">
@@ -84,7 +48,7 @@
                 </td>
             </tr>
         </table>
-    </header>
+    </header> --}}
     <br>
     <br>
     <body>
@@ -95,16 +59,16 @@
                 <table width="100%" border="1">
                     <thead>
                         <tr>
-                            <th width="54%">Nombres y Apellidos</th>
-                            <th width="10%">DNI</th>
-                            <th width="10%">HISTORIA CLINICA</th>
+                            <th width="10%">FECHA</th>
+                            <th width="10%">HORA</th>
+                            <th width="54%"></th>
                         </tr>
                     </thead>
                     <tbody> 
                         <tr>
-                            <td class="border-bottom text-center" width="50%">{{capitalize($apellidosPaciente)}}</td>
-                            <td class="border-bottom text-center" width="10%">{{$dni}}</td>
-                            <td class="border-bottom text-center" width="8%">{{$HistoriaClinica}}</td>
+                            <td class="border-bottom text-center" width="10%"></td>
+                            <td class="border-bottom text-center" width="10%"></td>
+                            <td class="border-bottom text-center" width="54%">{{$DatosSubjetivos}}</td>
                         </tr>
                     </tbody>
                 </table>
@@ -113,7 +77,7 @@
             <strong class="font-size-12"><span >DATOS TESTIGO(S)</span></strong>
             <br>
             <br>
-            <table width="100%" border="1">
+            {{-- <table width="100%" border="1">
                 <thead>
                     <tr>
                         <th width="54%">Nombres y Apellidos</th>
@@ -134,13 +98,13 @@
                         </tr>
                     @endif
                 </tbody>
-            </table>
+            </table> --}}
         <br>
         <br>
         <strong class="font-size-12"><span >DATOS DEL PROFESIONAL QUE INFORMA Y TOMA EL CONSENTIMIENTO</span></strong>
         <br>
         <br>
-    <table width="100%" border="1" >
+    {{-- <table width="100%" border="1" >
         <thead>
             <tr>
                 <th width="54%">Nombres y Apellidos</th>
@@ -155,14 +119,11 @@
                 </tr>
             </tbody>   
 
-   
-      
-
-    </table>
+    </table> --}}
     <br>
     <br>
         {{-- @endforeach --}}
-        <strong class="font-size-12"><span >OBSERVACIONES:</strong>  <br> <br>{{$observaciones}}</span>
+        {{-- <strong class="font-size-12"><span >OBSERVACIONES:</strong>  <br> <br>{{$observaciones}}</span> --}}
         <br> 
         <br>
 
@@ -174,11 +135,11 @@
             {{-- <title>PDF con fecha de registro</title> --}}
       
         </head>
-        <body>
+        {{-- <body>
             <div class="footer">
                 <strong class="date">FECHA DE REGISTRO: {{$fechaRegistro}}</strong>
             </div>
-        </body>
+        </body> --}}
 
         
     </body>

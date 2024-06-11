@@ -69,11 +69,6 @@ public function index(Request $request)
         DB::connection()->beginTransaction();
         try {
             $notaEnfermeria = NotaEnfermeria::findOrFail();
-
-            // Actualiza los atributos del modelo 'farmInventario' con los datos proporcionados en la solicitud
-         //   $notaEnfermeria->IdAtencion = $request->IdAtencion ?? $notaEnfermeria->IdAtencion;
-          //  $notaEnfermeria->IdServicio = $request->IdServicio ?? $notaEnfermeria->IdServicio;
-          //  $notaEnfermeria->SecEstancia = $request->SecEstancia ?? $notaEnfermeria->SecEstancia;
             $notaEnfermeria->FechaCierre = $request->FechaCierre ?? $notaEnfermeria->FechaCierre;
             $notaEnfermeria->DatosSubjetivos = $request->DatosSubjetivos ?? $notaEnfermeria->DatosSubjetivos;
             $notaEnfermeria->DatosObjetivos = $request->DatosObjetivos ?? $notaEnfermeria->DatosObjetivos;
