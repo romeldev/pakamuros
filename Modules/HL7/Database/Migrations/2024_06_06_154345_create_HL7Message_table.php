@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateHL7MessageTable extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('HL7Messages', function (Blueprint $table) {
+            $table->id('IdMessage');
+            $table->string('Type');
+            $table->longText('Message')->nullable();
+            $table->string('OriAddress')->nullable();
+            $table->string('DestAddress')->nullable();
+            $table->timestamps();
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('HL7Messages');
+    }
+}

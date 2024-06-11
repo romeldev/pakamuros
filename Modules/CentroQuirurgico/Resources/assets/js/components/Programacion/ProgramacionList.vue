@@ -311,7 +311,7 @@ export default {
 
             const url = `${this.apiResource}/generar/reporte?${params.join('&')}`
             window.open(url, '_blank')
-        
+
         }
     }
 }

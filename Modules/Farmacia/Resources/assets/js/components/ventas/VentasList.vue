@@ -165,6 +165,9 @@ export default {
             let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
             this.$refs.PrintTicket.open(url)
         },
+        async onPrint(mode){
+            await this.$refs.PrintTicket.onPrint(mode)
+        }
     },
 };
 </script>

@@ -97,6 +97,7 @@
                                 SpO2: {{ $sv->Sato2 }} % <br>
                                 Peso: {{ $sv->Peso }} kg <br>
                                 Talla: {{ $sv->Talla }} cm <br>
+                                PAB: {{ $sv->Pab }} cm <br>
                                 <br>
                             </td>
                         </tr>

@@ -183,7 +183,7 @@
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                         </template>
                         <template #FechaVencimiento="{ item }">
-                            <v-text-field dense hide-details="auto" class="rm-inputline"
+                            <v-text-field dense hide-details="auto" class="rm-inputline" tabindex="-1"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
                                 type="date">
                             </v-text-field>
@@ -195,12 +195,20 @@
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
-                            <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-minus-circle-outline</v-icon>
                             </v-btn>
                         </template>
                     </CSlimDataTable>
                     <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
+                    <ModalPreventaInfo ref="info" />
+                </v-col>
+            </v-row>
+            <v-row justify="end" dense>
+                <v-col md="1" cols="12" class="text-right">
+                    <v-text-field v-model="form.Total" outlined dense hide-details="auto" label="total"
+                        background-color="blue lighten-4">
+                    </v-text-field>
                 </v-col>
             </v-row>
         </template>
@@ -212,8 +220,9 @@ import { mapActions, mapState } from "vuex";
 import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
+import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -257,6 +266,7 @@ export default {
             Observaciones: null,
             /*DETALLES*/
             Detalles: [],
+            Total: 0,
         }),
     }),
     computed: {
@@ -388,14 +398,19 @@ export default {
                     return;
                 if (this.action === 'create') {
                     let { data } = await this.form.post(this.apiUrl);
-                    this.$emit("event:success", data);
+                    if (this.form.TipoVenta == 'P') {
+                        await this.$refs.info.open(data);
+                    }
+                    this.$emit("event:success", data, this.action);
                 } else if (this.action === 'delete') {
                     let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
-                    this.$emit("event:success", data);
+                    this.$emit("event:success", data, this.action);
                 } else if (this.action === 'edit') {
-                    console.log(this.action, this.form.data());
                     let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
-                    this.$emit("event:success", data);
+                    if (this.form.TipoVenta == 'P') {
+                        await this.$refs.info.open(data);
+                    }
+                    this.$emit("event:success", data, this.action);
                 }
                 this.$toast('success', "Operación realizada con éxito");
                 this.closeForm();
@@ -501,8 +516,9 @@ export default {
             this.form.IdTipoFinanciamiento = this.form.TipoVenta === 'D' ? item.IdTipoFinanciamiento : 1;
             this.form.FuenteFinanciamiento = item.FuenteFinanciamiento;
             if (item.Diagnosticos.length > 0) {
-                this.form.IdDiagnostico = item.Diagnosticos[0]?.IdDiagnostico;
-                this.form.Diagnostico = item.Diagnosticos[0]?.Diagnostico;
+                let diag = item.Diagnosticos[0];
+                this.form.IdDiagnostico = diag?.IdDiagnostico;
+                this.form.Diagnostico = '(' + diag.Codigo + ') ' + diag?.Diagnostico;
             }
             this.form.IdServicioPaciente = item.DatosActuales.IdServicio;
 
@@ -586,6 +602,14 @@ export default {
         },
         changeCantidad(item) {
             item.Total = (item.Cantidad * item.Precio).toFixed(2);
+            this.calcTotal();
+        },
+        calcTotal() {
+            let total = 0;
+            this.form.Detalles.forEach(x => {
+                total += parseFloat(x.Total);
+            });
+            this.form.Total = total.toFixed(2);
         },
         changeTab() {
             this.tab = this.tab === 'tab-1' ? 'tab-2' : 'tab-1';
@@ -642,7 +666,6 @@ export default {
             this.form.IdDiagnostico = null;
             this.form.IdServicioPaciente = null;
             this.form.AtencionText = null;
-
             this.form.Detalles = [];
         },
 
@@ -670,6 +693,7 @@ export default {
             let rm = this.form.Detalles.splice(index, 1);
             this.form.errors.clear(`Detalles.${rm[0].idx_xyz}.Cantidad`);
             this.$emit("removed", rm[0]);
+            this.calcTotal();
         },
     },
 }

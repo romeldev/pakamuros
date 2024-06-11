@@ -54,6 +54,7 @@ Route::group(['prefix' => 'externa'], function () {
     Route::get('atenciones/{atencion}/historial', 'AtencionController@historial');
     Route::get('atenciones/reporte/his', 'AtencionController@reporteHis');
     Route::get('atenciones/{atencion}/ticket', 'AtencionController@ticket');
+    Route::get('atenciones/{atencion}/historia', 'AtencionController@historia');
    
     Route::put('atenciones/{atencion}/egreso', 'AtencionController@saveEgreso');
     Route::delete('atenciones/{atencion}/egreso', 'AtencionController@deleteEgreso');

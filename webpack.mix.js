@@ -49,7 +49,10 @@ mix.js('resources/js/app.js', 'public/js')
     .sass('resources/sass/app.scss', 'public/css')
     .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/sass/svg_styles.css', 'public/css')
-    .copy('resources/img', 'public/img');
+    .copy('resources/img', 'public/img')
+    .copy('resources/logo', 'public/logo')
+    .copy('resources/sass/oficio.css', 'public/css/oficio.css')
+    ;
 
     mix.version();
 if (!mix.inProduction()) {

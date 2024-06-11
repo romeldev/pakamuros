@@ -462,6 +462,13 @@ trait FuaBuilder
                 ];
             }
 
+            if(trim($this->Atencion->TriajeCe->TriajePab)!==''){
+                $data[] = [
+                    'Codigo' => '015',
+                    'Resultado' => $this->Atencion->TriajeCe->TriajePab
+                ];
+            }
+
             if($this->Atencion->IdCondicionMaternaSis === CondicionMaterna::GESTANTE) {
                 // 005	Edad Gestacional (en Semanas)
                 $data[] = [

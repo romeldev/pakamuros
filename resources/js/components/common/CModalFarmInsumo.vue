@@ -65,6 +65,7 @@ export default {
         loading: false,
         filters: new Form({
             Parametro: null,
+            Codigo: null,
         }),
         pagination: new Form({
             page: 1,
@@ -126,6 +127,9 @@ export default {
                     this.items = data.data;
                     this.pagination.fillForce(data.meta);
                     this.pagination.per_page = parseInt(data.meta.per_page);
+                    if (this.items.length === 1) {
+                        this.addItem(this.items[0]);
+                    }
                 })
                 .finally(() => {
                     this.loading = false;

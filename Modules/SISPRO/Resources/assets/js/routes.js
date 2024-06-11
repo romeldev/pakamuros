@@ -34,4 +34,14 @@ export default [
         name: "sis.masivo",
         component: require('./views/masivo.vue').default,
     },
+    {
+        path: "/spa/sis/config-fua",
+        name: "sis.config-fua",
+        component: require('./views/config-fua.vue').default,
+    },
+    {
+        path: "/spa/sis/maestros",
+        name: "sis.maestros",
+        component: require('./views/maestros.vue').default,
+    },
 ];

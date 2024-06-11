@@ -30,221 +30,253 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="py-0">
-                <table class="table table-bordered table-sm">
-                    <thead>
-                        <tr class="text-center">
-                            <th width="50">DX</th>
-                            <th>MEDICAMENTOS</th>
-                            <th width="100">VIA</th>
-                            <th>DOSIS</th>
-                            <th>UM</th>
-                            <th>FRECUENCIA</th>
-                            <th>DURACION</th>
-                            <th width="50">CANT</th>
-                            <th>HAY</th>
-                            <th></th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
-                            <!-- DIAGNOSTICO -->
-                            <td>
-                                <select
-                                    v-model="item.IdDiagnostico"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
-                                    :disabled="readonly"
-                                >
-                                    <option :value="null">Select</option>
-                                    <option
-                                        v-for="(x, key) in diagnosticos"
-                                        :key="key"
-                                        :value="x.IdDiagnostico"
-                                        v-html="x.Codigo"
-                                        :title="x.Diagnostico"
-                                    ></option>
-                                </select>
-                            </td>
-
-                            <!-- NOMBRE -->
-                            <td>
-                                {{item.Nombre}}
-                            </td>
-
-                            <!-- VIA -->
-                            <td>
-                                <select
-                                    v-model="item.IdVia"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdVia`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdVia`) || '' "
-                                    :disabled="readonly"
-                                >
-                                    <option :value="null">Select</option>
-                                    <option
-                                        v-for="(x, key) in meta.vias"
-                                        :key="key"
-                                        :value="x.value"
-                                        v-html="x.text"
-                                    ></option>
-                                </select>
-                            </td>
-                            <!-- DOSIS UNITARIA -->
-                            <td>
-                                <input type="number"
-                                    v-model="item.DosisUnitaria"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`) || '' "
-                                    :disabled="readonly"
-                                >
-                            </td>
-                            <!-- UNIDAD MEDIDA -->
-                            <td>
-                                <input
-                                    v-model="item.UnidadMedida"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`) || '' "
-                                    :disabled="readonly"
-                                >
-                            </td>
-                            <!-- FRECUENCIA -->
-                            <td>
-                                <select
-                                        v-model="item.IdFrecuencia"
-                                        :class="{
-                                            'input-cell': true,
-                                            'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdFrecuencia`)
-                                        }"
-                                        @change="changeFrecuencia(item)"
-                                        :disabled="readonly"
-                                    >
-                                        <option
-                                            v-for="(x, key) in meta.frecuencias"
-                                            :key="key"
-                                            :value="x.IdFrecuencia"
-                                            v-html="x.Descripcion"
-                                        ></option>
-                                    </select>
-
-                                    <input v-if="item.IdFrecuencia==1"
-                                        v-model="item.Observaciones"
-                                        :class="{
-                                            'input-cell': true,
-                                            'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Observaciones`)
-                                        }"
-                                        :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Observaciones`) || '' "
-                                    >
-                            </td>
-                            <!-- DURACION -->
-                            <td>
-                                <input
-                                    v-model="item.DuracionTratamiento"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`) || '' "
-                                    :disabled="readonly"
-                                >
-                            </td>
-                            <!-- CANTIDAD -->
-                            <td>
-                                <input type="number"
-                                    v-model="item.Cantidad"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
-                                    :disabled="readonly"
-                                >
-                            </td>
-                            <!-- HAY -->
-                            <td class="text-center">
-                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
-                            </td>
-                            <!-- actions -->
-                            <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                    <v-icon small>mdi-delete</v-icon>
-                                </v-btn>
-                            </td>
-                        </tr>
-                    </tbody>
-                    <!-- INSUMOS -->
-                    <thead>
-                        <tr class="text-center">
-                            <th>DX</th>
-                            <th colspan="6">INSUMOS</th>
-                            <th>CANT</th>
-                            <th>HAY</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==1)" :key="`med-${key}`">
-                            <!-- DIAGNOSTICO -->
-                            <td>
-                                <select
-                                    v-model="item.IdDiagnostico"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
-                                    :disabled="readonly"
-                                >
-                                    <option :value="null">Select</option>
-                                    <option
-                                        v-for="(x, key) in diagnosticos"
-                                        :key="key"
-                                        :value="x.IdDiagnostico"
-                                        v-html="x.Codigo"
-                                        :title="x.Diagnostico"
-                                    ></option>
-                                </select>
-                            </td>
-
-                            <!-- NOMBRE -->
-                            <td colspan="6">{{item.Nombre}}</td>
-
-                            <!-- CANTIDAD -->
-                            <td>
-                                <input type="number"
-                                    v-model="item.Cantidad"
-                                    :class="{
-                                        'input-cell': true,
-                                        'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
-                                    }"
-                                    :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
-                                    :disabled="readonly"
-                                >
-                            </td>
-
-                            <!-- HAY -->
-                            <td class="text-center">
-                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
-                            </td>
-                            <!-- actions -->
-                            <td class="text-center">
-                                <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
-                                    <v-icon small>mdi-delete</v-icon>
-                                </v-btn>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+            <v-card-text class="pa-0">
+                
+                <v-row class="ma-0">
+                    <!-- Productos -->
+                    <v-col cols="12">
+                        <table class="table table-bordered table-sm" style="margin-bottom: 0px;">
+                            <thead>
+                                <tr class="text-center">
+                                    <th width="50">DX</th>
+                                    <th>MEDICAMENTOS</th>
+                                    <th width="100">VIA</th>
+                                    <th>DOSIS</th>
+                                    <th>UM</th>
+                                    <th>FRECUENCIA</th>
+                                    <th>DURACION</th>
+                                    <th width="50">CANT</th>
+                                    <th>HAY</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item, index) in form.Detalles.filter(x => x.TipoProducto==0)" :key="`med-${index}`">
+                                    <!-- DIAGNOSTICO -->
+                                    <td>
+                                        <select
+                                            v-model="item.IdDiagnostico"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                            <option :value="null">Select</option>
+                                            <option
+                                                v-for="(x, key) in diagnosticos"
+                                                :key="key"
+                                                :value="x.IdDiagnostico"
+                                                v-html="x.Codigo"
+                                                :title="x.Diagnostico"
+                                            ></option>
+                                        </select>
+                                    </td>
+        
+                                    <!-- NOMBRE -->
+                                    <td>
+                                        {{item.Nombre}}
+                                    </td>
+        
+                                    <!-- VIA -->
+                                    <td>
+                                        <select
+                                            v-model="item.IdVia"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdVia`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdVia`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                            <option :value="null">Select</option>
+                                            <option
+                                                v-for="(x, key) in meta.vias"
+                                                :key="key"
+                                                :value="x.value"
+                                                v-html="x.text"
+                                            ></option>
+                                        </select>
+                                    </td>
+                                    <!-- DOSIS UNITARIA -->
+                                    <td>
+                                        <input type="number"
+                                            v-model="item.DosisUnitaria"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DosisUnitaria`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                    </td>
+                                    <!-- UNIDAD MEDIDA -->
+                                    <td>
+                                        <input
+                                            v-model="item.UnidadMedida"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.UnidadMedida`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                    </td>
+                                    <!-- FRECUENCIA -->
+                                    <td>
+                                        <select
+                                                v-model="item.IdFrecuencia"
+                                                :class="{
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdFrecuencia`)
+                                                }"
+                                                @change="changeFrecuencia(item)"
+                                                :disabled="readonly"
+                                            >
+                                                <option
+                                                    v-for="(x, key) in meta.frecuencias"
+                                                    :key="key"
+                                                    :value="x.IdFrecuencia"
+                                                    v-html="x.Descripcion"
+                                                ></option>
+                                            </select>
+        
+                                            <input v-if="item.IdFrecuencia==1"
+                                                v-model="item.Observaciones"
+                                                :class="{
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Observaciones`)
+                                                }"
+                                                :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Observaciones`) || '' "
+                                            >
+                                    </td>
+                                    <!-- DURACION -->
+                                    <td>
+                                        <input
+                                            v-model="item.DuracionTratamiento"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.DuracionTratamiento`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                    </td>
+                                    <!-- CANTIDAD -->
+                                    <td>
+                                        <input type="number"
+                                            v-model="item.Cantidad"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                    </td>
+                                    <!-- HAY -->
+                                    <td class="text-center">
+                                        <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                                    </td>
+                                    <!-- actions -->
+                                    <td class="text-center">
+                                        <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
+                                            <v-icon small>mdi-delete</v-icon>
+                                        </v-btn>
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <!-- INSUMOS -->
+                            <thead>
+                                <tr class="text-center">
+                                    <th>DX</th>
+                                    <th colspan="6">INSUMOS</th>
+                                    <th>CANT</th>
+                                    <th>HAY</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr v-for="(item, key) in form.Detalles.filter(x => x.TipoProducto==1)" :key="`med-${key}`">
+                                    <!-- DIAGNOSTICO -->
+                                    <td>
+                                        <select
+                                            v-model="item.IdDiagnostico"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.IdDiagnostico`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                            <option :value="null">Select</option>
+                                            <option
+                                                v-for="(x, key) in diagnosticos"
+                                                :key="key"
+                                                :value="x.IdDiagnostico"
+                                                v-html="x.Codigo"
+                                                :title="x.Diagnostico"
+                                            ></option>
+                                        </select>
+                                    </td>
+        
+                                    <!-- NOMBRE -->
+                                    <td colspan="6">{{item.Nombre}}</td>
+        
+                                    <!-- CANTIDAD -->
+                                    <td>
+                                        <input type="number"
+                                            v-model="item.Cantidad"
+                                            :class="{
+                                                'input-cell': true,
+                                                'input-invalid': form.errors.has(`Detalles.${realIndex(item.IdItem)}.Cantidad`)
+                                            }"
+                                            :title="form.errors.get(`Detalles.${realIndex(item.IdItem)}.Cantidad`) || '' "
+                                            :disabled="readonly"
+                                        >
+                                    </td>
+        
+                                    <!-- HAY -->
+                                    <td class="text-center">
+                                        <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                                    </td>
+                                    <!-- actions -->
+                                    <td class="text-center">
+                                        <v-btn @click="removeItem(item)" icon small tabindex="-1" v-if="!readonly">
+                                            <v-icon small>mdi-delete</v-icon>
+                                        </v-btn>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <error-message :message="form.errors.get('Detalles')" class="ml-3"></error-message>
+                    </v-col>
+                    <!-- IdMedico -->
+                    <v-col cols="12">
+                        <v-autocomplete dense outlined
+                            :items="medicos"
+                            :label="`Prescriptor ${this.form.IdMedico}`"
+                            v-model="form.IdMedico"
+                            hide-details="auto"
+                            :error="form.errors.has('IdMedico')"
+                            :error-messages="form.errors.get('IdMedico')"
+                            :readonly="readonly"
+                            :disabled="!enablePrescriptor"
+                        ></v-autocomplete>
+                    </v-col>
+                    <!-- Inidicaciones no farmacologicas -->
+                    <!-- <v-col cols="12">
+                        <v-textarea dense outlined
+                            rows="2"
+                            label="Inidicaciones no farmacológicas"
+                            v-model="form.InicacionesNoFarm"
+                            hide-details="auto"
+                            :error="form.errors.has('InicacionesNoFarm')"
+                            :error-messages="form.errors.get('InicacionesNoFarm')"
+                            :readonly="readonly"
+                        ></v-textarea>
+                    </v-col> -->
+                </v-row>
             </v-card-text>
             <v-card-actions>
                 <!-- <v-btn
@@ -309,6 +341,7 @@ export default {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
         IdFarmacia: { type: Number },
+        enablePrescriptor: { type: Boolean, default: false },
     },
 
     components: {
@@ -370,6 +403,7 @@ export default {
     computed: {
         ...mapState({
             puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
+            medicos: (state) => state.repo.maestras.medicos,
         }),
 
         _puntoCarga() {
@@ -379,8 +413,6 @@ export default {
         readonly(){
             return ['delete', 'show'].includes(this.action)
         },
-
-
     },
 
     methods: {

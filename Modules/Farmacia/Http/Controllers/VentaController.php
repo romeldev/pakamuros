@@ -59,11 +59,16 @@ class VentaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             if ($tipoVenta === 'P') {
-                $preventa = FarmPreVenta::storePreVenta($request);
+                $data = FarmPreVenta::storePreVenta($request);
+                DB::connection('sigh')->commit();
+                $data = \Modules\Farmacia\Http\Resources\Venta\PreventaListResource::make($data);
+                return response()->json($data);
             } else {
-                $mov = Venta::storeVentaDirecta($request);
+                $data = Venta::storeVentaDirecta($request);
+                DB::connection('sigh')->commit();
+                $data = VentaListResource::make($data);
+                return response()->json($data);
             }
-            DB::connection('sigh')->commit();
         } catch (\Throwable $th) {
             DB::connection('sigh')->rollBack();
             return response()->json(['message' => $th->getMessage()], 500);
@@ -90,7 +95,7 @@ class VentaController extends Controller
         return response()->json('Ok', 200);
     }
 
-    public function ticket(Venta $venta, $formato = '70')
+    public function ticket(Venta $venta, $formato = '80')
     {
         $venta->load([
             "atencion",
@@ -101,9 +106,9 @@ class VentaController extends Controller
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
-        //return MPDFClass::makeTicket($html,  $formato);
-        return TicketGenerator::make($html, 80, 90);
-        
+        return MPDFClass::makeTicket($html,  $formato);
+        // return TicketGenerator::make($html, 80, 90);
+
     }
 
 

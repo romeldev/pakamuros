@@ -51,6 +51,7 @@ class ConsultorioResource extends JsonResource
             'Servicio' => $this->Servicio->Nombre,
             'SincronizaLab'=>$this->SincronizaLab,
             'GeneraFuaEnBuzon'=>$this->GeneraFuaEnBuzon,
+            'GeneraOrden' => $this->GeneraOrden,
          
             'ServiciosSis' => $this->ServiciosSis->map(function($row){
                 return [
