@@ -175,9 +175,8 @@ class AdmisionController extends Controller
                  ->whereHas('producto', function($q){
                      $q->whereNotIn('Codigo',Rc24::pluck('CodigoCpms')->toArray());
                  })->get();
-                 
+
             } else $detalle = [];
-            //$detalle = RecetaDetalle::where('idReceta',$request->IdRecetaV)->get();
             $data['Detalle'] = RecetaVinculadaResource::collection($detalle);
            
         }
