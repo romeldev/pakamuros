@@ -314,7 +314,7 @@ class CommonController extends Controller
     public function medicamentosNsFarm(Request $request)
     {
         $data = \Modules\Farmacia\Models\SaldoDetallado::query()
-            ->select('farmSaldoDetallado.*','FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
+            ->select('farmSaldoDetallado.*', 'FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
             ->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)
@@ -426,7 +426,7 @@ class CommonController extends Controller
 
     public function getListKardex()
     {
-        $meta['almacenes'] = Almacen::where('idEstado', 1)->DisplaySelect();
+        $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
