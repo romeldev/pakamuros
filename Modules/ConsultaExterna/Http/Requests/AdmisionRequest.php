@@ -15,6 +15,7 @@ use Carbon\Carbon;
 use Illuminate\Foundation\Http\FormRequest;
 use Modules\Common\Models\Parametro;
 use Modules\ConsultaExterna\Models\Cita;
+use Modules\ConsultaExterna\Models\ProgramacionMedica;
 use Modules\Facturacion\Models\CatalogoServicio;
 use Modules\Facturacion\Models\PuntoCarga;
 use Modules\Facturacion\Models\TipoFinanciamiento as ModelsTipoFinanciamiento;
@@ -136,6 +137,8 @@ class AdmisionRequest extends FormRequest
     {
         if( !$validator->fails() ) {
             $validator->after(function ($validator) {
+
+                if( !$this->validarCitaAdicionalSiguienteDia($validator)) return;
 
                 if( !$this->validarCuentaVinculadaYOrden($validator)) return;
 
@@ -380,5 +383,22 @@ class AdmisionRequest extends FormRequest
 
         return $resp;
 
+    }
+
+    public function validarCitaAdicionalSiguienteDia($validator){
+        
+        $citaAdicional = $this->EsCitaAdicional?? false;
+        if($citaAdicional){
+            $programacion = ProgramacionMedica::find($this->IdProgramacion);
+            $inicio = Carbon::parse($programacion->HoraInicio);
+            $fin = Carbon::parse($this->HoraFin);
+            if ($fin->lessThan($inicio)) {
+                $message = "La cita toma el siguiente día";
+                $validator->errors()->add('Paciente.IdPaciente', $message);
+                return false;
+            }
+        }
+
+        return true;
     }
 }
