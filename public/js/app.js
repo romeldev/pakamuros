@@ -117498,14 +117498,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this4.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             case 4:
               IdTipoSalidaBienInsumo = _context3.sent;
+              IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
               if (!_this4.form.Detalles.find(function (x) {
                 return x.Codigo === item.Codigo;
               })) {
-                _context3.next = 7;
+                _context3.next = 8;
                 break;
               }
               return _context3.abrupt("return");
-            case 7:
+            case 8:
               _this4.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -117520,7 +117521,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 SaldoFarm: item.Saldo,
                 DocumentoNumero: null
               });
-            case 8:
+            case 9:
             case "end":
               return _context3.stop();
           }
@@ -242049,7 +242050,8 @@ var render = function render() {
                   "hide-details": "auto",
                   "background-color": _vm.detailsColor,
                   items: _vm.meta["tiposSalida"] || [],
-                  readonly: _vm.disableDetails || _vm.readonly
+                  readonly: _vm.disableDetails || _vm.readonly,
+                  "error-messages": _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".IdTipoSalidaBienInsumo"))
                 },
                 model: {
                   value: item.IdTipoSalidaBienInsumo,
@@ -242164,7 +242166,8 @@ var render = function render() {
                 attrs: {
                   icon: "",
                   "x-small": "",
-                  disable: _vm.readonly
+                  disable: _vm.readonly,
+                  tabindex: "-1"
                 },
                 on: {
                   click: function click($event) {
