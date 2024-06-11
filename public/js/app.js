@@ -29443,6 +29443,318 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue":
+/*!**************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue ***!
+  \**************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Detalle.vue?vue&type=template&id=53662822& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822&");
+/* harmony import */ var _Detalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Detalle.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _Detalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js&":
+/*!***************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js& ***!
+  \***************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Detalle.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&":
+/*!***********************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& ***!
+  \***********************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_style_index_0_id_53662822_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822&":
+/*!*********************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822& ***!
+  \*********************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Detalle.vue?vue&type=template&id=53662822& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Detalle_vue_vue_type_template_id_53662822___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue":
+/*!************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue ***!
+  \************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Index.vue?vue&type=template&id=77be1286& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286&");
+/* harmony import */ var _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Index.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js&":
+/*!*************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js& ***!
+  \*************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286&":
+/*!*******************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286& ***!
+  \*******************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Index.vue?vue&type=template&id=77be1286& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Index_vue_vue_type_template_id_77be1286___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue ***!
+  \*************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02&");
+/* harmony import */ var _NotaEnfermeriaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaEnfermeriaForm.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+  _NotaEnfermeriaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaForm.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& ***!
+  \**********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_style_index_0_id_2eb2fe02_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02&":
+/*!********************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02& ***!
+  \********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaForm_vue_vue_type_template_id_2eb2fe02___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue":
+/*!*************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue ***!
+  \*************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9&");
+/* harmony import */ var _NotaEnfermeriaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaEnfermeriaList.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
+
+
+
+
+/* normalize component */
+
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+  _NotaEnfermeriaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
+  _NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  false,
+  null,
+  null,
+  null
+  
+)
+
+/* hot reload */
+if (false) { var api; }
+component.options.__file = "Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue"
+/* harmony default export */ __webpack_exports__["default"] = (component.exports);
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js&":
+/*!**************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js& ***!
+  \**************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaList.vue?vue&type=script&lang=js& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js&");
+/* empty/unused harmony star reexport */ /* harmony default export */ __webpack_exports__["default"] = (_node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_0__["default"]); 
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9&":
+/*!********************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9& ***!
+  \********************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_NotaEnfermeriaList_vue_vue_type_template_id_1c9fa7d9___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+
+
+
+/***/ }),
+
 /***/ "./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue":
 /*!******************************************************************************!*\
   !*** ./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue ***!
@@ -101812,7 +102124,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         name: 'consulta',
         icon: 'mdi-clipboard-text-outline'
       }, {
-        title: 'Diagnosticos',
+        title: 'Diagnosticoss',
         name: 'diagnosticos',
         icon: 'mdi-loupe'
       }, {
@@ -102694,7 +103006,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         path: 'enfermeria.atencion.signos',
         icon: 'mdi-heart-pulse'
       }, {
-        text: 'NOTAS',
+        text: 'NOTAS ENFERMERIA',
         path: 'enfermeria.atencion.notas',
         icon: 'mdi-clipboard-edit-outline'
       }
@@ -105024,6 +105336,1495 @@ function _objectWithoutPropertiesLoose(source, excluded) { if (source == null) r
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js&":
+/*!***********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=script&lang=js& ***!
+  \***********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
+      title: 'APERTURA - NOTA DE ENFERMERIA',
+      dialog: false,
+      saving: false,
+      loading: false,
+      apiResource: '/enfermeria/notas-enfermeria',
+      currentAction: '',
+      currentItem: null,
+      currentIndex: null,
+      currentMessage: '',
+      form: new Form({
+        FechaApertura: null,
+        IdResponsable: null,
+        DescricionDiag: null,
+        DescripcionPlan: null,
+        DescripcionInterv: null,
+        DescripcionEvol: null,
+        DatosSubjetivos: null,
+        DatosObjetivos: null,
+        IdNota: null,
+        FechaRegistroInter: null,
+        FechaRegistroEvol: null
+        // IdServicio: null,
+      }),
+
+      index: null,
+      action: null,
+      //  Descripcion: '',
+      DescricionDiag: '',
+      DescripcionPlan: '',
+      DescripcionInterv: '',
+      DescripcionEvol: '',
+      FechaRegistroInter: '',
+      FechaRegistroEvol: '',
+      DescricionDiagList: [],
+      DescripcionIntervList: [],
+      // DescripcionEvol: [],
+      DescripcionPlanList: [],
+      DescripcionEvolList: []
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    triajeValoresNormales: function triajeValoresNormales(state) {
+      return state.repo.maestras.triajeValoresNormales;
+    }
+  })), {}, {
+    edadDias: function edadDias() {
+      var tipoEdad = this.ingreso.IdTipoEdad;
+      var edad = this.isNull(this.ingreso.Edad) ? 0 : parseInt(this.ingreso.Edad);
+      if (isNaN(edad)) edad = 0;
+      if (!this.isNull(tipoEdad)) {
+        if (tipoEdad == 1) {
+          //anios
+          return edad * 365;
+        }
+        if (tipoEdad == 2) {
+          //mes
+          return edad * 30;
+        }
+        if (tipoEdad == 3) {
+          //dias
+          return edad;
+        }
+      }
+      return 0;
+    },
+    _valoresNormales: function _valoresNormales() {
+      var _this = this;
+      var IdTipoSexo = parseInt(this.ingreso.IdTipoSexo);
+      var EdadDias300Anios = 300 * 365;
+      return this.triajeValoresNormales.filter(function (x) {
+        var EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios;
+        var matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente);
+        var matchEdad = x.EdadInicialEnDia <= _this.edadDias && _this.edadDias <= EdadFinalEnDia;
+        return matchSexo && matchEdad;
+      });
+    },
+    loadingForm: function loadingForm() {
+      return this.loadingMeta || this.loading;
+    },
+    vnPS: function vnPS() {
+      return this.getValorNormal(this.PS);
+    },
+    vnPD: function vnPD() {
+      return this.getValorNormal(this.PD);
+    },
+    vnFR: function vnFR() {
+      return this.getValorNormal(this.FR);
+    },
+    vnFC: function vnFC() {
+      return this.getValorNormal(this.FC);
+    },
+    vnSAT: function vnSAT() {
+      return this.getValorNormal(this.SAT);
+    },
+    vnPulso: function vnPulso() {
+      return this.getValorNormal(this.PULSO);
+    },
+    vnTemp: function vnTemp() {
+      return this.getValorNormal(this.TEMP);
+    }
+  }),
+  methods: {
+    rangeStr: function rangeStr(vn) {
+      var range = this.rangeArr(vn);
+      if (range.length > 0) {
+        return '[' + range.join(' - ') + ' ]';
+      }
+      return '';
+    },
+    cerrarnotaenfermeria: function cerrarnotaenfermeria() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              console.log('Hola ZL');
+              _this2.$emit('click:crud', {
+                action: 'cerrarnota',
+                item: _this2.currentItem,
+                index: _this2.currentIndex,
+                mensaje: 'Desea cerrar una nota de enfermería del paciente'
+              });
+              _this2.close();
+
+              // try {
+              //     this.saving = true
+              //     this.form.clear()
+
+              //     console.log('IdNota', this.form.IdNota)
+              //     let data
+              //     await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.form.IdNota}`)
+              //     .then(response => {
+              //         this.$toast('success', response.data.message)
+              //         this.$emit('click:crud', {action, item, index, ingreso})
+              //     })   
+              //     this.close()
+              // } catch (error) {
+              //     this.$toast('error', error.message)
+              // } finally {
+              //     this.saving = false
+              // }
+            case 3:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    convertirFecha: function convertirFecha(fecha) {
+      var fechaObj = new Date(fecha);
+      var año = fechaObj.getFullYear();
+      var mes = ('0' + (fechaObj.getMonth() + 1)).slice(-2);
+      var dia = ('0' + fechaObj.getDate()).slice(-2);
+      return "".concat(año, "-").concat(mes, "-").concat(dia);
+    },
+    addRegSanitario: function addRegSanitario(tipo) {
+      console.log('tipotipo===>', tipo);
+      if (tipo == 'subjetivos') {
+        this.saveSubjetivo();
+      }
+      if (tipo == 'objetivos') {
+        this.saveobjetivos();
+      }
+      if (tipo == 'analisis') {
+        this.saveAnalisis();
+      }
+      if (tipo == 'plan') {
+        this.savePlan();
+      }
+      if (tipo == 'intervenciones') {
+        this.saveIntervenciones();
+      }
+      if (tipo == 'evolucion') {
+        this.saveEvoluciones();
+        //    this.editarEvoluciones();
+      }
+    },
+    editDescripcion: function editDescripcion(tipo, item) {
+      console.log('tipotipo===>', tipo);
+      console.log('item===>', item);
+      if (tipo == 'evolucion') {
+        this.editarEvoluciones(item);
+      }
+      if (tipo == 'intervencion') {
+        this.editarIntervenciones(item);
+      }
+      if (tipo == 'plan') {
+        this.editarPlanes(item);
+      }
+      if (tipo == 'analisis') {
+        this.editarAnalisis(item);
+      }
+    },
+    removeDescripcion: function removeDescripcion(tipo, item) {
+      console.log('tipotipo===>', tipo);
+      console.log('item===>', item);
+      if (tipo == 'analisis') {
+        this.removeAnalisis(item);
+      }
+      if (tipo == 'plan') {
+        this.removePlan(item);
+      }
+      if (tipo == 'intervencion') {
+        this.removeIntervencion(item);
+      }
+      if (tipo == 'evaluacion') {
+        this.removeEvaluacion(item);
+      }
+    },
+    saveEvoluciones: function saveEvoluciones() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var detalle, fecha, idnota, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              detalle = _this3.form.DescripcionEvol;
+              fecha = _this3.form.FechaRegistroEvol;
+              idnota = _this3.form.IdNota;
+              if (detalle && fecha) {
+                data = {
+                  'idnota': idnota,
+                  'detalle': detalle,
+                  'fecha': fecha,
+                  'idnotaevaluacionn': ''
+                };
+                axios.get("/enfermeria/saveupdateEnfNotasEvaluaciones/".concat(JSON.stringify(data))).then(function (response) {
+                  console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                  if (response.data.msms == 'success') {
+                    // this.DescripcionIntervList.push(detalle);
+                    _this3.DescripcionEvolList.push({
+                      fecha: fecha,
+                      descripcion: detalle
+                    });
+                    //  this.FechaRegistroInterList.push(fecha);
+                    _this3.DescripcionEvol = '';
+                    _this3.FechaRegistroEvol = '';
+                  }
+                })["catch"](function (error) {
+                  // Manejar errores en la solicitud
+                  console.error('Error al eliminar detalle:', error);
+                });
+              }
+            case 4:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
+      }))();
+    },
+    editarEvoluciones: function editarEvoluciones(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              if (!(item.descripcion && item.fecha && item.idnota)) {
+                _context3.next = 4;
+                break;
+              }
+              data = {
+                idnota: item.idnota,
+                descripcion: item.descripcion,
+                fecha: item.fecha,
+                idnotaevalucion: item.idnotaevalucion
+              };
+              _context3.next = 4;
+              return axios.post("/enfermeria/saveupdateEnfNotasEvaluacion", data).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                // if(response.data.msms == 'success'){
+                // // Actualizamos la entrada en la lista de descripciones y fechas
+                // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                // if (index !== -1) {
+                //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                // }
+                // this.DescripcionEvol = '';
+                // this.FechaRegistroEvol = '';
+                // }
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al editar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3);
+      }))();
+    },
+    editarIntervenciones: function editarIntervenciones(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              if (!(item.descripcion && item.fecha && item.idnota)) {
+                _context4.next = 4;
+                break;
+              }
+              data = {
+                idnota: item.idnota,
+                descripcion: item.descripcion,
+                fecha: item.fecha,
+                idnotaintervencion: item.idnotaintervencion
+              };
+              _context4.next = 4;
+              return axios.post("/enfermeria/saveupdateEnfNotasIntervenciones", data).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                // if(response.data.msms == 'success'){
+                // // Actualizamos la entrada en la lista de descripciones y fechas
+                // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                // if (index !== -1) {
+                //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                // }
+                // this.DescripcionEvol = '';
+                // this.FechaRegistroEvol = '';
+                // }
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al editar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4);
+      }))();
+    },
+    editarPlanes: function editarPlanes(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        var data;
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              if (!(item.descripcion && item.idnota)) {
+                _context5.next = 4;
+                break;
+              }
+              data = {
+                idnota: item.idnota,
+                descripcion: item.descripcion,
+                idnotaplan: item.idnotaplan
+              };
+              _context5.next = 4;
+              return axios.post("/enfermeria/saveupdateEnfNotasPlanes", data).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                // if(response.data.msms == 'success'){
+                // // Actualizamos la entrada en la lista de descripciones y fechas
+                // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                // if (index !== -1) {
+                //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                // }
+                // this.DescripcionEvol = '';
+                // this.FechaRegistroEvol = '';
+                // }
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al editar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5);
+      }))();
+    },
+    editarAnalisis: function editarAnalisis(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              if (!(item.descripcion && item.idnota)) {
+                _context6.next = 4;
+                break;
+              }
+              data = {
+                idnota: item.idnota,
+                descripcion: item.descripcion,
+                idnotadiagnostico: item.idnotadiagnostico
+              };
+              _context6.next = 4;
+              return axios.post("/enfermeria/saveupdateEnfNotasDiagnosti", data).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                // if(response.data.msms == 'success'){
+                // // Actualizamos la entrada en la lista de descripciones y fechas
+                // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                // if (index !== -1) {
+                //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                // }
+                // this.DescripcionEvol = '';
+                // this.FechaRegistroEvol = '';
+                // }
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al editar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6);
+      }))();
+    },
+    removeAnalisis: function removeAnalisis(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+        var data, response, rpta;
+        return _regeneratorRuntime().wrap(function _callee7$(_context7) {
+          while (1) switch (_context7.prev = _context7.next) {
+            case 0:
+              console.log('Item received:', item); // Log the entire item object
+
+              // Check if the item has a valid idnotadiagnostico property
+              if (!(typeof item.idnotadiagnostico === 'undefined' || item.idnotadiagnostico === null)) {
+                _context7.next = 4;
+                break;
+              }
+              console.error('Invalid idnotadiagnostico:', item.idnotadiagnostico);
+              return _context7.abrupt("return");
+            case 4:
+              data = {
+                idnotadiagnostico: item.idnotadiagnostico
+              };
+              console.log('Data to be sent:', data); // Log the data to be sent
+              _context7.prev = 6;
+              _context7.next = 9;
+              return axios.post("/enfermeria/destroyAnalisis", data);
+            case 9:
+              response = _context7.sent;
+              console.log('Response from server:', response); // Log the server response
+              rpta = response.data;
+              console.log('Response data:', rpta); // Log the response data
+              console.log('Response status:', rpta.response); // Log the specific response status
+              _context7.next = 19;
+              break;
+            case 16:
+              _context7.prev = 16;
+              _context7.t0 = _context7["catch"](6);
+              console.error('Error while deleting the record:', _context7.t0);
+            case 19:
+            case "end":
+              return _context7.stop();
+          }
+        }, _callee7, null, [[6, 16]]);
+      }))();
+    },
+    removePlan: function removePlan(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
+        var data, response, rpta;
+        return _regeneratorRuntime().wrap(function _callee8$(_context8) {
+          while (1) switch (_context8.prev = _context8.next) {
+            case 0:
+              console.log('Item received:', item); // Log the entire item object
+
+              // Check if the item has a valid idnotadiagnostico property
+              if (!(typeof item.idnotaplan === 'undefined' || item.idnotaplan === null)) {
+                _context8.next = 4;
+                break;
+              }
+              console.error('Invalid idnotaplan:', item.idnotaplan);
+              return _context8.abrupt("return");
+            case 4:
+              data = {
+                idnotaplan: item.idnotaplan
+              };
+              console.log('Data to be sent:', data); // Log the data to be sent
+              _context8.prev = 6;
+              _context8.next = 9;
+              return axios.post("/enfermeria/destroyPlan", data);
+            case 9:
+              response = _context8.sent;
+              console.log('Response from server:', response); // Log the server response
+              rpta = response.data;
+              console.log('Response data:', rpta); // Log the response data
+              console.log('Response status:', rpta.response); // Log the specific response status
+              _context8.next = 19;
+              break;
+            case 16:
+              _context8.prev = 16;
+              _context8.t0 = _context8["catch"](6);
+              console.error('Error while deleting the record:', _context8.t0);
+            case 19:
+            case "end":
+              return _context8.stop();
+          }
+        }, _callee8, null, [[6, 16]]);
+      }))();
+    },
+    removeIntervencion: function removeIntervencion(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
+        var data, response, rpta;
+        return _regeneratorRuntime().wrap(function _callee9$(_context9) {
+          while (1) switch (_context9.prev = _context9.next) {
+            case 0:
+              console.log('Item received:', item); // Log the entire item object
+
+              // Check if the item has a valid idnotadiagnostico property
+              if (!(typeof item.idnotaintervencion === 'undefined' || item.idnotaintervencion === null)) {
+                _context9.next = 4;
+                break;
+              }
+              console.error('Invalid idnotaintervencion:', item.idnotaintervencion);
+              return _context9.abrupt("return");
+            case 4:
+              data = {
+                idnotaintervencion: item.idnotaintervencion
+              };
+              console.log('Data to be sent:', data); // Log the data to be sent
+              _context9.prev = 6;
+              _context9.next = 9;
+              return axios.post("/enfermeria/destroyIntervencion", data);
+            case 9:
+              response = _context9.sent;
+              console.log('Response from server:', response); // Log the server response
+              rpta = response.data;
+              console.log('Response data:', rpta); // Log the response data
+              console.log('Response status:', rpta.response); // Log the specific response status
+              _context9.next = 19;
+              break;
+            case 16:
+              _context9.prev = 16;
+              _context9.t0 = _context9["catch"](6);
+              console.error('Error while deleting the record:', _context9.t0);
+            case 19:
+            case "end":
+              return _context9.stop();
+          }
+        }, _callee9, null, [[6, 16]]);
+      }))();
+    },
+    removeEvaluacion: function removeEvaluacion(item) {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
+        var data, response, rpta;
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) switch (_context10.prev = _context10.next) {
+            case 0:
+              console.log('Item received:', item); // Log the entire item object
+
+              // Check if the item has a valid idnotadiagnostico property
+              if (!(typeof item.idnotaevalucion === 'undefined' || item.idnotaevalucion === null)) {
+                _context10.next = 4;
+                break;
+              }
+              console.error('Invalid idnotaevalucion:', item.idnotaevalucion);
+              return _context10.abrupt("return");
+            case 4:
+              data = {
+                idnotaevalucion: item.idnotaevalucion
+              };
+              console.log('Data to be sent:', data); // Log the data to be sent
+              _context10.prev = 6;
+              _context10.next = 9;
+              return axios.post("/enfermeria/destroyEvalucion", data);
+            case 9:
+              response = _context10.sent;
+              console.log('Response from server:', response); // Log the server response
+              rpta = response.data;
+              console.log('Response data:', rpta); // Log the response data
+              console.log('Response status:', rpta.response); // Log the specific response status
+              _context10.next = 19;
+              break;
+            case 16:
+              _context10.prev = 16;
+              _context10.t0 = _context10["catch"](6);
+              console.error('Error while deleting the record:', _context10.t0);
+            case 19:
+            case "end":
+              return _context10.stop();
+          }
+        }, _callee10, null, [[6, 16]]);
+      }))();
+    },
+    saveIntervenciones: function saveIntervenciones() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+        var detalle, fecha, idnota, data;
+        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
+          while (1) switch (_context11.prev = _context11.next) {
+            case 0:
+              detalle = _this4.form.DescripcionInterv;
+              fecha = _this4.form.FechaRegistroInter;
+              idnota = _this4.form.IdNota;
+              if (detalle && fecha) {
+                data = {
+                  'idnota': idnota,
+                  'detalle': detalle,
+                  'fecha': fecha,
+                  'idnotaintervencionn': ''
+                };
+                axios.get("/enfermeria/saveupdateEnfNotasIntervencion/".concat(JSON.stringify(data))).then(function (response) {
+                  console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                  if (response.data.msms == 'success') {
+                    // this.DescripcionIntervList.push(detalle);
+                    _this4.DescripcionIntervList.push({
+                      fecha: fecha,
+                      descripcion: detalle
+                    });
+                    //  this.FechaRegistroInterList.push(fecha);
+                    _this4.DescripcionInterv = '';
+                    _this4.FechaRegistroInter = '';
+                  }
+                })["catch"](function (error) {
+                  // Manejar errores en la solicitud
+                  console.error('Error al eliminar detalle:', error);
+                });
+              }
+            case 4:
+            case "end":
+              return _context11.stop();
+          }
+        }, _callee11);
+      }))();
+    },
+    savePlan: function savePlan() {
+      var _this5 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+        var detalle, idnota, data;
+        return _regeneratorRuntime().wrap(function _callee12$(_context12) {
+          while (1) switch (_context12.prev = _context12.next) {
+            case 0:
+              detalle = _this5.form.DescripcionPlan;
+              idnota = _this5.form.IdNota;
+              if (detalle) {
+                data = {
+                  'idnota': idnota,
+                  'detalle': detalle,
+                  'idnotaplann': ''
+                };
+                axios.get("/enfermeria/saveupdateEnfNotasPlan/".concat(JSON.stringify(data))).then(function (response) {
+                  console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                  if (response.data.msms == 'success') {
+                    _this5.DescripcionPlanList.push({
+                      descripcion: detalle
+                    });
+                    _this5.DescripcionPlan = '';
+                  }
+                })["catch"](function (error) {
+                  // Manejar errores en la solicitud
+                  console.error('Error al eliminar detalle:', error);
+                });
+              }
+            case 3:
+            case "end":
+              return _context12.stop();
+          }
+        }, _callee12);
+      }))();
+    },
+    saveAnalisis: function saveAnalisis() {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee13() {
+        var detalle, idnota, data;
+        return _regeneratorRuntime().wrap(function _callee13$(_context13) {
+          while (1) switch (_context13.prev = _context13.next) {
+            case 0:
+              detalle = _this6.form.DescricionDiag;
+              idnota = _this6.form.IdNota;
+              if (detalle) {
+                data = {
+                  'idnota': idnota,
+                  'detalle': detalle,
+                  'ididnotadiagnostio': ''
+                };
+                axios.get("/enfermeria/saveupdateEnfNotasDiagnosticos/".concat(JSON.stringify(data))).then(function (response) {
+                  console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                  if (response.data.msms == 'success') {
+                    _this6.DescricionDiagList.push({
+                      descripcion: detalle
+                    });
+                    _this6.DescripcionPlan = '';
+                    ;
+                    _this6.DescricionDiag = '';
+                  }
+                })["catch"](function (error) {
+                  // Manejar errores en la solicitud
+                  console.error('Error al eliminar detalle:', error);
+                });
+              }
+            case 3:
+            case "end":
+              return _context13.stop();
+          }
+        }, _callee13);
+      }))();
+    },
+    saveSubjetivo: function saveSubjetivo() {
+      var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee14() {
+        var txtDatosSubjetivos, idnota, campo;
+        return _regeneratorRuntime().wrap(function _callee14$(_context14) {
+          while (1) switch (_context14.prev = _context14.next) {
+            case 0:
+              txtDatosSubjetivos = _this7.form.DatosSubjetivos;
+              idnota = _this7.form.IdNota;
+              campo = 'DatosSubjetivos';
+              axios.get("/enfermeria/actualizar_notas_null/".concat(idnota, "/").concat(txtDatosSubjetivos, "/").concat(campo)).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al eliminar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context14.stop();
+          }
+        }, _callee14);
+      }))();
+    },
+    saveobjetivos: function saveobjetivos() {
+      var _this8 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee15() {
+        var txtDatosObjetivos, idnota, campo;
+        return _regeneratorRuntime().wrap(function _callee15$(_context15) {
+          while (1) switch (_context15.prev = _context15.next) {
+            case 0:
+              txtDatosObjetivos = _this8.form.DatosObjetivos;
+              idnota = _this8.form.IdNota;
+              campo = 'DatosObjetivos';
+              axios.get("/enfermeria/actualizar_notas_null/".concat(idnota, "/").concat(txtDatosObjetivos, "/").concat(campo)).then(function (response) {
+                console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al eliminar detalle:', error);
+              });
+            case 4:
+            case "end":
+              return _context15.stop();
+          }
+        }, _callee15);
+      }))();
+    },
+    // removeRegSanitario(tipo,pos){
+    //     if(tipo == 'analisis'){
+    //         console.log('vep===>',pos)
+    //         let elemenoanalisis = this.DescricionDiagList;
+    //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
+    //     }
+    // },
+    rangeArr: function rangeArr(vn) {
+      var range = [];
+      if (vn) {
+        range = [parseInt(vn.ValorNormalMinimo), parseInt(vn.ValorNormalMaximo)];
+      }
+      return range;
+    },
+    getValorNormal: function getValorNormal(key) {
+      var range = [];
+      var item = this._valoresNormales.find(function (x) {
+        return x.IdTriajeVariable == key;
+      }) || null;
+      return item;
+    },
+    open2: function open2(_ref) {
+      var _this9 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16() {
+        var _ref$action, action, _ref$item, item, _ref$index, index, mensaje;
+        return _regeneratorRuntime().wrap(function _callee16$(_context16) {
+          while (1) switch (_context16.prev = _context16.next) {
+            case 0:
+              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
+              _this9.currentAction = action;
+              _this9.currentItem = item;
+              _this9.currentIndex = index;
+              _this9.currentMessage = mensaje;
+              _this9.form.clear();
+              _this9.form.reset();
+              _this9.dialog = true;
+              _this9.action = action;
+              // this.ingreso = ingreso
+              if (action === 'create') {
+                _this9.form.IdAtencion = item.IdAtencion;
+                _this9.form.IdSignoVital = item.IdSignoVital;
+              } else {
+                // this.form.fill(JSON.parse(JSON.stringify(item)))
+                console.log('editoooooo==>', item);
+                _this9.form.DatosSubjetivos = item.DatosSubjetivos;
+                _this9.form.DatosObjetivos = item.DatosObjetivos;
+                _this9.form.IdNota = item.IdNota;
+                // Datos de la Tabla EnfNotasEvaluaciones
+                _this9.DescripcionEvolList = [];
+                // Recorremos las evaluaciones y agregamos las descripciones al array
+                item.notaEvaluacion.forEach(function (ev) {
+                  _this9.DescripcionEvolList.push({
+                    fecha: _this9.convertirFecha(ev.FechaRegistro) || '',
+                    // Asegúrate de que esta propiedad existe y tiene el formato correcto
+                    descripcion: ev.Descripcion || '',
+                    idnota: ev.IdNota || '',
+                    idnotaevalucion: ev.IdNotaEvalucion || '',
+                    combined: "".concat(ev.FechaRegistro || '', " - ").concat(ev.Descripcion || '')
+                    // fecha: ev.FechaRegistro, 
+                    // descripcion: ev.Descripcion
+                  });
+                });
+                // Datos de la Tabla EnfNotasIntervenciones
+                _this9.DescripcionIntervList = [];
+                // Recorremos las evaluaciones y agregamos las descripciones al array
+                item.notaIntervencion.forEach(function (inter) {
+                  _this9.DescripcionIntervList.push({
+                    fecha: _this9.convertirFecha(inter.FechaRegistro) || '',
+                    // Asegúrate de que esta propiedad existe y tiene el formato correcto
+                    descripcion: inter.Descripcion || '',
+                    idnota: inter.IdNota || '',
+                    idnotaintervencion: inter.IdNotaIntervencion || '',
+                    combined: "".concat(inter.FechaRegistro || '', " - ").concat(inter.Descripcion || '')
+                  });
+                });
+                // Datos de la Tabla EnfNotasPlanes
+                _this9.DescripcionPlanList = [];
+                // Recorremos las evaluaciones y agregamos las descripciones al array
+                item.notaPlan.forEach(function (plan) {
+                  _this9.DescripcionPlanList.push({
+                    descripcion: plan.Descripcion,
+                    idnota: plan.IdNota,
+                    idnotaplan: plan.IdNotaPlan
+                  });
+                });
+                // Datos de la Tabla EnfNotasDiagnosticos
+                _this9.DescricionDiagList = [];
+                // Recorremos las evaluaciones y agregamos las descripciones al array
+                item.notaDiagnostico.forEach(function (diag) {
+                  _this9.DescricionDiagList.push({
+                    descripcion: diag.Descripcion || '',
+                    idnota: diag.IdNota || '',
+                    idnotadiagnostico: diag.IdNotaDiagnostico || ''
+                  });
+                });
+              }
+            case 10:
+            case "end":
+              return _context16.stop();
+          }
+        }, _callee16);
+      }))();
+    },
+    close: function close() {
+      this.form.clear();
+      this.form.reset();
+      this.action = null;
+      this.item = null;
+      this.index = null;
+      this.dialog = false;
+      this.ingreso = {};
+    },
+    onSubmit: function onSubmit() {
+      var _this10 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee17() {
+        var method, url, _yield$_this10$form$s, data;
+        return _regeneratorRuntime().wrap(function _callee17$(_context17) {
+          while (1) switch (_context17.prev = _context17.next) {
+            case 0:
+              _context17.prev = 0;
+              _this10.saving = true;
+              _this10.form.clear();
+              method = _this10.action == 'edit' ? 'PUT' : _this10.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this10.apiResource) : "".concat(_this10.apiResource, "/").concat(_this10.form.IdNota);
+              _context17.next = 7;
+              return _this10.form.submit(method, url);
+            case 7:
+              _yield$_this10$form$s = _context17.sent;
+              data = _yield$_this10$form$s.data;
+              // return
+              if (_this10.action == 'create') {
+                _this10.$toast('success', 'Signos Vitales Registrados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: data.data,
+                  index: _this10.index
+                });
+              } else if (_this10.action == 'edit') {
+                _this10.$toast('success', 'Signos Vitales Actualizados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: data.data,
+                  index: _this10.index
+                });
+              } else if (_this10.action == 'delete') {
+                _this10.$toast('info', 'Signos Vitales Eliminados!');
+                _this10.$emit('submited', {
+                  action: _this10.action,
+                  item: _this10.form.data(),
+                  index: _this10.index
+                });
+              }
+              _this10.$emit('submited', {
+                item: data.data
+              });
+              _this10.close();
+              _context17.next = 17;
+              break;
+            case 14:
+              _context17.prev = 14;
+              _context17.t0 = _context17["catch"](0);
+              _this10.$toast('error', _context17.t0.message);
+            case 17:
+              _context17.prev = 17;
+              _this10.saving = false;
+              return _context17.finish(17);
+            case 20:
+            case "end":
+              return _context17.stop();
+          }
+        }, _callee17, null, [[0, 14, 17, 20]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js&":
+/*!*********************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=script&lang=js& ***!
+  \*********************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _NotaEnfermeriaForm_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NotaEnfermeriaForm.vue */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue");
+/* harmony import */ var _NotaEnfermeriaList_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NotaEnfermeriaList.vue */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue");
+/* harmony import */ var _Detalle_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Detalle.vue */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue");
+
+
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  // data() {
+  //     return {
+  //         isEditing: false,
+  //         currentItem: null
+  //     };
+  // },
+  props: {
+    IdAtencion: {
+      type: Number
+    },
+    Atencion: {
+      type: Object
+    },
+    readMode: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  components: {
+    ResourceForm: _NotaEnfermeriaForm_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
+    ResourceList: _NotaEnfermeriaList_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    ResourceEdit: _Detalle_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+  },
+  methods: {
+    fetchData: function fetchData() {
+      // Implementa la lógica para obtener datos frescos aquí
+      // Esto podría ser una llamada a la API o simplemente reevaluar los props
+      console.log("Recargando los datos de la lista...");
+    },
+    handleCrud: function handleCrud(event) {
+      console.log(event);
+      if (event.action === 'edit') {
+        // this.currentItem = event.item;
+        // this.isEditing = true
+        this.$refs.ResourceEdit.open2(event);
+      } else if (event.action === 'delete' || event.action === 'create' || event.action === 'cerrarnota') {
+        // this.$refs.ResourceForm.open(event.action,event.item, `Desea ${event.action === 'create' ? 'abrir una nueva' : 'eliminar esta'} nota de enfermería para el paciente`);
+        this.$refs.ResourceForm.open(event);
+      } else {
+        // this.$refs.ResourceForm.open(event.action,event.item,'');
+        this.$refs.ResourceForm.open(event);
+      }
+    },
+    closeEditForm: function closeEditForm() {
+      this.isEditing = false;
+      this.currentItem = null;
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+/* harmony default export */ __webpack_exports__["default"] = ({
+  data: function data() {
+    return {
+      icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
+      idnota: '',
+      paciente: '',
+      title: '',
+      dialog: false,
+      saving: false,
+      loading: false,
+      apiResource: '/enfermeria/notas-enfermeria',
+      contenido: '',
+      form: new Form({
+        FechaApertura: null,
+        FechaCierre: null,
+        IdResponsable: null,
+        IdNota: null,
+        IdAtencion: null
+      }),
+      index: null,
+      action: null
+    };
+  },
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+    triajeValoresNormales: function triajeValoresNormales(state) {
+      return state.repo.maestras.triajeValoresNormales;
+    }
+  })), {}, {
+    edadDias: function edadDias() {
+      var tipoEdad = this.ingreso.IdTipoEdad;
+      var edad = this.isNull(this.ingreso.Edad) ? 0 : parseInt(this.ingreso.Edad);
+      if (isNaN(edad)) edad = 0;
+      if (!this.isNull(tipoEdad)) {
+        if (tipoEdad == 1) {
+          //anios
+          return edad * 365;
+        }
+        if (tipoEdad == 2) {
+          //mes
+          return edad * 30;
+        }
+        if (tipoEdad == 3) {
+          //dias
+          return edad;
+        }
+      }
+      return 0;
+    },
+    _valoresNormales: function _valoresNormales() {
+      var _this = this;
+      var IdTipoSexo = parseInt(this.ingreso.IdTipoSexo);
+      var EdadDias300Anios = 300 * 365;
+      return this.triajeValoresNormales.filter(function (x) {
+        var EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios;
+        var matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente);
+        var matchEdad = x.EdadInicialEnDia <= _this.edadDias && _this.edadDias <= EdadFinalEnDia;
+        return matchSexo && matchEdad;
+      });
+    },
+    loadingForm: function loadingForm() {
+      return this.loadingMeta || this.loading;
+    },
+    vnPS: function vnPS() {
+      return this.getValorNormal(this.PS);
+    },
+    vnPD: function vnPD() {
+      return this.getValorNormal(this.PD);
+    },
+    vnFR: function vnFR() {
+      return this.getValorNormal(this.FR);
+    },
+    vnFC: function vnFC() {
+      return this.getValorNormal(this.FC);
+    },
+    vnSAT: function vnSAT() {
+      return this.getValorNormal(this.SAT);
+    },
+    vnPulso: function vnPulso() {
+      return this.getValorNormal(this.PULSO);
+    },
+    vnTemp: function vnTemp() {
+      return this.getValorNormal(this.TEMP);
+    }
+  }),
+  methods: {
+    rangeStr: function rangeStr(vn) {
+      var range = this.rangeArr(vn);
+      if (range.length > 0) {
+        return '[' + range.join(' - ') + ' ]';
+      }
+      return '';
+    },
+    rangeArr: function rangeArr(vn) {
+      var range = [];
+      if (vn) {
+        range = [parseInt(vn.ValorNormalMinimo), parseInt(vn.ValorNormalMaximo)];
+      }
+      return range;
+    },
+    getValorNormal: function getValorNormal(key) {
+      var range = [];
+      var item = this._valoresNormales.find(function (x) {
+        return x.IdTriajeVariable == key;
+      }) || null;
+      return item;
+    },
+    convertirFecha: function convertirFecha(fecha) {
+      var fechaObj = new Date(fecha);
+      var año = fechaObj.getFullYear();
+      var mes = ('0' + (fechaObj.getMonth() + 1)).slice(-2);
+      var dia = ('0' + fechaObj.getDate()).slice(-2);
+      return "".concat(año, "-").concat(mes, "-").concat(dia);
+    },
+    open: function open(_ref) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _ref$action, action, _ref$item, item, _ref$index, index, _ref$mensaje, mensaje;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, _ref$mensaje = _ref.mensaje, mensaje = _ref$mensaje === void 0 ? null : _ref$mensaje;
+              console.log('Accion:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
+              //             console("hola")
+
+              _this2.form.clear();
+              _this2.form.reset();
+              _this2.dialog = true;
+              _this2.action = action;
+              //  this.ingreso = ingreso
+              _this2.contenido = mensaje;
+              _this2.paciente = item.atenciones[0].NombrePaciente;
+              if (action === 'create') {
+                _this2.form.IdAtencion = item.IdAtencion;
+                //  this.form.IdServicio = item.IdServicio
+                _this2.form.IdSignoVital = item.IdSignoVital;
+                _this2.title = 'APERTURA - NOTA DE ENFERMERIA';
+              } else if (action === 'cerrarnota') {
+                _this2.title = 'CIERRE - NOTA DE ENFERMERIA';
+                _this2.idnota = item.IdNota;
+              } else {
+                //action eliminar
+                _this2.idnota = item.IdNota;
+                _this2.title = 'ELIMINAR - NOTA DE ENFERMERIA';
+                console.log("fecha", _this2.convertirFecha(item.FechaApertura));
+                _this2.form.FechaApertura = _this2.convertirFecha(item.FechaApertura);
+                if (item) {
+                  _this2.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
+                }
+              }
+            case 9:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    close: function close() {
+      this.form.clear();
+      this.form.reset();
+      this.action = null;
+      this.item = null;
+      this.index = null;
+      this.dialog = false;
+      this.ingreso = {};
+    },
+    onSubmit: function onSubmit() {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var method, url, _yield$_this3$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this3.saving = true;
+              _this3.form.clear();
+              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdNota); // return
+              if (!(_this3.action == 'create')) {
+                _context2.next = 16;
+                break;
+              }
+              _context2.next = 8;
+              return _this3.form.submit(method, url);
+            case 8:
+              _yield$_this3$form$su = _context2.sent;
+              data = _yield$_this3$form$su.data;
+              _this3.$toast('success', 'Nota del paciente registrado!');
+              _this3.$emit('submited', {
+                action: _this3.action,
+                item: data.data,
+                index: _this3.index
+              });
+              _this3.$emit('submited', {
+                item: data.data
+              });
+              // Redirect to the same page after success (assuming Vue Router)
+              // this.$router.push(this.$router.currentRoute.fullPath);
+              _this3.close();
+              _context2.next = 44;
+              break;
+            case 16:
+              if (!(_this3.action == 'cerrarnota')) {
+                _context2.next = 31;
+                break;
+              }
+              _context2.prev = 17;
+              _context2.next = 20;
+              return axios.get("/enfermeria/notas-enfermeria/cerrar-nota/".concat(_this3.idnota)).then(function (response) {
+                _this3.$toast('success', response.data.message);
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: response.data,
+                  index: _this3.index
+                });
+              });
+            case 20:
+              _this3.close();
+              _context2.next = 26;
+              break;
+            case 23:
+              _context2.prev = 23;
+              _context2.t0 = _context2["catch"](17);
+              _this3.$toast('error', _context2.t0.message);
+            case 26:
+              _context2.prev = 26;
+              _this3.saving = false;
+              return _context2.finish(26);
+            case 29:
+              _context2.next = 44;
+              break;
+            case 31:
+              if (!(_this3.action == 'delete')) {
+                _context2.next = 44;
+                break;
+              }
+              _context2.prev = 32;
+              _context2.next = 35;
+              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this3.idnota)).then(function (response) {
+                _this3.$toast('success', response.data.message);
+                _this3.$emit('submited', {
+                  action: _this3.action,
+                  item: response.data,
+                  index: _this3.index
+                });
+              });
+            case 35:
+              _this3.close();
+              _context2.next = 41;
+              break;
+            case 38:
+              _context2.prev = 38;
+              _context2.t1 = _context2["catch"](32);
+              _this3.$toast('error', _context2.t1.message);
+            case 41:
+              _context2.prev = 41;
+              _this3.saving = false;
+              return _context2.finish(41);
+            case 44:
+              _context2.next = 49;
+              break;
+            case 46:
+              _context2.prev = 46;
+              _context2.t2 = _context2["catch"](0);
+              _this3.$toast('error', _context2.t2.message);
+            case 49:
+              _context2.prev = 49;
+              _this3.saving = false;
+              return _context2.finish(49);
+            case 52:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 46, 49, 52], [17, 23, 26, 29], [32, 38, 41, 44]]);
+      }))();
+    }
+  }
+});
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js&":
+/*!**********************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=script&lang=js& ***!
+  \**********************************************************************************************************************************************************************************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+/* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    IdAtencion: {
+      type: Number
+    },
+    Atencion: {
+      type: Object
+    },
+    readMode: {
+      type: Boolean,
+      "default": false
+    }
+  },
+  components: {},
+  data: function data() {
+    return {
+      icon: 'mdi-heart-pulse',
+      title: 'NOTAS DE ENFERMERIA',
+      loading: false,
+      apiResource: "/enfermeria/notas-enfermeria",
+      controlestadoabierto: null,
+      controlestadocerrado: null,
+      headers: [{
+        text: 'Fecha',
+        value: 'FechaApertura'
+      }, {
+        text: 'Responsable',
+        value: 'IdResponsable'
+      }, {
+        text: 'Estado',
+        value: 'Estado'
+      }, {
+        text: '',
+        value: 'actions'
+      }],
+      items: [],
+      itemsLoaded: false,
+      form: new Form({})
+    };
+  },
+  mounted: function mounted() {
+    this.getData();
+    // this.$nextTick(() => {
+    //     this.$refs.SignosVitalesGrafica.open()
+    // })
+  },
+
+  methods: {
+    clickCrud: function clickCrud() {
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+      // console.log('action==>',action)
+      // console.log('item==>',item)
+      // console.log('index==>',index)
+      var mensaje = '';
+      if (action == 'create') {
+        item = _toConsumableArray(this.items).sort(function (a, b) {
+          return b.IdSignoVital - a.IdSignoVital;
+        })[0] || {
+          IdAtencion: this.IdAtencion
+        };
+        mensaje = 'Desea abrir una nueva nota de enfermería para el paciente';
+      } else if (action === 'delete') {
+        mensaje = 'Desea eliminar esta nota de enfermería del paciente';
+      }
+      this.$emit('click:crud', {
+        action: action,
+        item: item,
+        index: index,
+        mensaje: mensaje
+      });
+    },
+    //     showEditForm() {
+    //   this.currentForm = 'edit';
+    // },
+    getData: function getData() {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var params, _yield$_this$form$get, data, countAbierto, countCerrado;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this.loading = true;
+              params = {
+                IdAtencion: _this.IdAtencion
+              };
+              _context.next = 5;
+              return _this.form.get(_this.apiResource, {
+                params: params
+              });
+            case 5:
+              _yield$_this$form$get = _context.sent;
+              data = _yield$_this$form$get.data;
+              _this.items = data.data;
+              _this.itemsLoaded = true;
+              countAbierto = 0;
+              countCerrado = 0;
+              _this.items.forEach(function (item) {
+                if (item.Estado.toLowerCase() === "abierto") {
+                  countAbierto++;
+                } else if (item.Estado.toLowerCase() === "cerrado") {
+                  countCerrado++;
+                }
+              });
+              _this.controlestadoabierto = countAbierto;
+              _this.controlestadocerrado = countCerrado;
+              _context.next = 20;
+              break;
+            case 16:
+              _context.prev = 16;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this.$toast('error', _context.t0.message);
+            case 20:
+              _context.prev = 20;
+              _this.loading = false;
+              return _context.finish(20);
+            case 23:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 16, 20, 23]]);
+      }))();
+    },
+    openForm: function openForm() {
+      var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
+      var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
+      var index = arguments.length > 2 && arguments[2] !== undefined ? arguments[2] : null;
+      if (action == 'create') {
+        item = {
+          IdEvolucion: this.IdEvolucion
+        };
+      }
+      this.$emit('click:crud', {
+        action: action,
+        item: item,
+        index: index
+      });
+    },
+    generaReporte: function generaReporte(item) {
+      console.log(item);
+      // window.open(`/common/consentimientos/pdf`);
+      window.open("/common/consentimientos/pdf/".concat(item.id));
+    },
+    updateItem: function updateItem(_ref) {
+      var action = _ref.action,
+        item = _ref.item,
+        index = _ref.index;
+      if (action == 'create') {
+        this.items.unshift(item);
+      } else if (action == 'delete') {
+        var foundIndex = this.items.findIndex(function (x) {
+          return x.IdNota == item.IdNota;
+        });
+        this.items.splice(foundIndex, 1);
+      } else if (action == 'edit') {
+        var _foundIndex = this.items.findIndex(function (x) {
+          return x.IdNota == item.IdNota;
+        });
+        this.items.splice(_foundIndex, 1, item);
+      }
+    }
+  }
+});
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue?vue&type=script&lang=js&":
 /*!***************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue?vue&type=script&lang=js& ***!
@@ -106337,7 +108138,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _components_SignoVital_Index_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../components/SignoVital/Index.vue */ "./Modules/Enfermeria/Resources/assets/js/components/SignoVital/Index.vue");
+/* harmony import */ var _components_NotaEnfermeria_Index_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../../components/NotaEnfermeria/Index.vue */ "./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue");
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
@@ -106349,7 +108150,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    SingosVitales: _components_SignoVital_Index_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
+    NotaaEnfermeria: _components_NotaEnfermeria_Index_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapState"])({
     atencion: function atencion(state) {
@@ -226052,6 +227853,962 @@ render._withStripped = true;
 
 /***/ }),
 
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=template&id=53662822& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      width: "780",
+      scrollable: "",
+      persistent: "",
+      fullscreen: _vm.$vuetify.breakpoint.xsOnly
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      loading: _vm.loading
+    }
+  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("ul", {
+    staticClass: "nav nav-tabs"
+  }, [_c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link active",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab1"
+    }
+  }, [_vm._v("S (Subjetivo)")])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab2"
+    }
+  }, [_vm._v("O (Objetivo)")])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab3"
+    }
+  }, [_vm._v("A (Análisis)")])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab4"
+    }
+  }, [_vm._v("P (Plan)")])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab5"
+    }
+  }, [_vm._v("I (Intervenciones)")])]), _vm._v(" "), _c("li", {
+    staticClass: "nav-item"
+  }, [_c("a", {
+    staticClass: "nav-link",
+    attrs: {
+      "data-toggle": "tab",
+      href: "#tab6"
+    }
+  }, [_vm._v("E (Evolución)")])])]), _vm._v(" "), _c("div", {
+    staticClass: "tab-content"
+  }, [_c("div", {
+    staticClass: "tab-pane fade show active",
+    attrs: {
+      id: "tab1"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("S (Datos Subjetivos)")]), _vm._v(" "), _c("v-card-text", [_c("textarea", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.DatosSubjetivos,
+      expression: "form.DatosSubjetivos"
+    }],
+    staticStyle: {
+      width: "100%",
+      resize: "vertical",
+      "background-color": "white",
+      border: "2px solid black",
+      "overflow-y": "scroll"
+    },
+    attrs: {
+      rows: "10",
+      label: "Texto",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DatosSubjetivos"),
+      "error-messages": _vm.form.errors.get("DatosSubjetivos")
+    },
+    domProps: {
+      value: _vm.form.DatosSubjetivos
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "DatosSubjetivos", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "d-flex justify-end"
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("subjetivos");
+      }
+    }
+  }, [_vm._v("Guardar")])], 1)], 1)], 1), _vm._v(" "), _c("div", {
+    staticClass: "tab-pane fade",
+    attrs: {
+      id: "tab2"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("O (Datos Objetivos)")]), _vm._v(" "), _c("v-card-text", [_c("textarea", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.DatosObjetivos,
+      expression: "form.DatosObjetivos"
+    }],
+    staticStyle: {
+      width: "100%",
+      resize: "vertical",
+      "background-color": "white",
+      border: "2px solid black",
+      "overflow-y": "scroll"
+    },
+    attrs: {
+      rows: "10",
+      label: "Texto",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DatosObjetivos"),
+      "error-messages": _vm.form.errors.get("DatosObjetivos")
+    },
+    domProps: {
+      value: _vm.form.DatosObjetivos
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "DatosObjetivos", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _c("div", {
+    staticClass: "d-flex justify-end"
+  }, [_c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("objetivos");
+      }
+    }
+  }, [_vm._v("Guardar")])], 1)], 1)], 1), _vm._v(" "), _c("div", {
+    staticClass: "tab-pane fade",
+    attrs: {
+      id: "tab3"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("v-text-field", {
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "10px"
+    },
+    attrs: {
+      label: "Ingresar diagnostico",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DescricionDiag"),
+      "error-messages": _vm.form.errors.get("DescricionDiag")
+    },
+    model: {
+      value: _vm.form.DescricionDiag,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "DescricionDiag", $$v);
+      },
+      expression: "form.DescricionDiag"
+    }
+  }), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("analisis");
+      }
+    }
+  }, [_vm._v("+ Agregar")])], 1), _vm._v(" "), _vm._l(_vm.DescricionDiagList, function (item, index) {
+    return _c("div", {
+      key: index,
+      staticClass: "reg-sanitario-item"
+    }, [_c("v-text-field", {
+      staticStyle: {
+        "background-color": "white",
+        "margin-right": "10px"
+      },
+      attrs: {
+        label: "Descripción de la evolución",
+        "hide-details": "auto",
+        error: _vm.form.errors.has("DescricionDiag"),
+        "error-messages": _vm.form.errors.get("DescricionDiag")
+      },
+      model: {
+        value: item.descripcion,
+        callback: function callback($$v) {
+          _vm.$set(item, "descripcion", $$v);
+        },
+        expression: "item.descripcion"
+      }
+    }), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.editDescripcion("analisis", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.removeDescripcion("analisis", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)], 1);
+  })], 2)], 1)], 1), _vm._v(" "), _c("div", {
+    staticClass: "tab-pane fade",
+    attrs: {
+      id: "tab4"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("P (PLAN DE CUIDADOS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
+    staticClass: "d-flex align-center"
+  }, [_c("v-text-field", {
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "10px"
+    },
+    attrs: {
+      label: "Ingresar Plan de cuidados",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DescripcionPlan"),
+      "error-messages": _vm.form.errors.get("DescripcionPlan")
+    },
+    model: {
+      value: _vm.form.DescripcionPlan,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "DescripcionPlan", $$v);
+      },
+      expression: "form.DescripcionPlan"
+    }
+  }), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("plan");
+      }
+    }
+  }, [_vm._v("+ Agregar")])], 1), _vm._v(" "), _c("br"), _vm._v(" "), _vm._l(_vm.DescripcionPlanList, function (item, index) {
+    return _c("div", {
+      key: index,
+      staticClass: "reg-sanitario-item"
+    }, [_c("v-text-field", {
+      staticStyle: {
+        "background-color": "white",
+        "margin-right": "10px"
+      },
+      attrs: {
+        label: "Descripción de la evolución",
+        "hide-details": "auto"
+      },
+      model: {
+        value: item.descripcion,
+        callback: function callback($$v) {
+          _vm.$set(item, "descripcion", $$v);
+        },
+        expression: "item.descripcion"
+      }
+    }), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.editDescripcion("plan", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.removeDescripcion("plan", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)], 1);
+  })], 2)], 1)], 1), _vm._v(" "), _c("div", {
+    staticClass: "tab-pane fade",
+    attrs: {
+      id: "tab5"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("I (INTERVENCIONES)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
+    staticClass: "reg-sanitario-item"
+  }, [_c("v-text-field", {
+    staticClass: "fecha-field",
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "10px"
+    },
+    attrs: {
+      label: "Fecha ",
+      type: "date"
+    },
+    model: {
+      value: _vm.form.FechaRegistroInter,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaRegistroInter", $$v);
+      },
+      expression: "form.FechaRegistroInter"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    staticClass: "descripcion-field",
+    staticStyle: {
+      "background-color": "white",
+      "margin-left": "0"
+    },
+    attrs: {
+      label: "Ingresar Intervención",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DescripcionInterv"),
+      "error-messages": _vm.form.errors.get("DescripcionInterv")
+    },
+    model: {
+      value: _vm.form.DescripcionInterv,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "DescripcionInterv", $$v);
+      },
+      expression: "form.DescripcionInterv"
+    }
+  }), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("intervenciones");
+      }
+    }
+  }, [_vm._v("+ Agregar")])], 1), _vm._v(" "), _vm._l(_vm.DescripcionIntervList, function (item, index) {
+    return _c("div", {
+      key: index,
+      staticClass: "reg-sanitario-item"
+    }, [_c("v-text-field", {
+      staticClass: "fecha-field",
+      staticStyle: {
+        "background-color": "white",
+        "margin-right": "10px"
+      },
+      attrs: {
+        label: "Fecha ",
+        type: "date"
+      },
+      model: {
+        value: item.fecha,
+        callback: function callback($$v) {
+          _vm.$set(item, "fecha", $$v);
+        },
+        expression: "item.fecha"
+      }
+    }), _vm._v(" "), _c("v-text-field", {
+      staticClass: "descripcion-field",
+      staticStyle: {
+        "background-color": "white",
+        "margin-left": "0"
+      },
+      attrs: {
+        label: "Ingresar evolución de la intervenciones",
+        "hide-details": "auto",
+        error: _vm.form.errors.has("DescripcionInterv"),
+        "error-messages": _vm.form.errors.get("DescripcionInterv")
+      },
+      model: {
+        value: item.descripcion,
+        callback: function callback($$v) {
+          _vm.$set(item, "descripcion", $$v);
+        },
+        expression: "item.descripcion"
+      }
+    }), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.editDescripcion("intervencion", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.removeDescripcion("intervencion", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)], 1);
+  })], 2)], 1)], 1), _vm._v(" "), _c("div", {
+    staticClass: "tab-pane fade",
+    attrs: {
+      id: "tab6"
+    }
+  }, [_c("v-card", {
+    staticClass: "pa-3"
+  }, [_c("v-icon", {
+    staticClass: "mr-2 font-weight-bold"
+  }, [_vm._v("mdi-file-edit-outline")]), _vm._v(" "), _c("span", {
+    staticClass: "font-weight-bold"
+  }, [_vm._v("E (EVALUACIÓN DE LAS INTERVENCIONES EJECUTADAS)")]), _vm._v(" "), _c("v-card-text", [_c("div", {
+    staticClass: "d-flex align-center justify-space-between my-2"
+  }, [_c("v-text-field", {
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "20px"
+    },
+    attrs: {
+      label: "Fecha ",
+      type: "date"
+    },
+    model: {
+      value: _vm.form.FechaRegistroEvol,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaRegistroEvol", $$v);
+      },
+      expression: "form.FechaRegistroEvol"
+    }
+  }), _vm._v(" "), _c("v-text-field", {
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "10px"
+    },
+    attrs: {
+      label: "Ingresar evolución de la intervenciones",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("DescripcionEvol"),
+      "error-messages": _vm.form.errors.get("DescripcionEvol")
+    },
+    model: {
+      value: _vm.form.DescripcionEvol,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "DescripcionEvol", $$v);
+      },
+      expression: "form.DescripcionEvol"
+    }
+  }), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      color: "primary"
+    },
+    on: {
+      click: function click($event) {
+        return _vm.addRegSanitario("evolucion");
+      }
+    }
+  }, [_vm._v("+ Agregar")])], 1), _vm._v(" "), _vm._l(_vm.DescripcionEvolList, function (item, index) {
+    return _c("div", {
+      key: index,
+      staticClass: "d-flex align-center my-1"
+    }, [_c("v-text-field", {
+      staticStyle: {
+        "background-color": "white",
+        "margin-right": "20px"
+      },
+      attrs: {
+        label: "Fecha ",
+        type: "date"
+      },
+      model: {
+        value: item.fecha,
+        callback: function callback($$v) {
+          _vm.$set(item, "fecha", $$v);
+        },
+        expression: "item.fecha"
+      }
+    }), _vm._v(" "), _c("v-text-field", {
+      staticStyle: {
+        "background-color": "white",
+        "margin-right": "10px"
+      },
+      attrs: {
+        label: "Ingresar evolución de la intervenciones",
+        "hide-details": "auto",
+        error: _vm.form.errors.has("DescripcionEvol"),
+        "error-messages": _vm.form.errors.get("DescripcionEvol")
+      },
+      model: {
+        value: item.descripcion,
+        callback: function callback($$v) {
+          _vm.$set(item, "descripcion", $$v);
+        },
+        expression: "item.descripcion"
+      }
+    }), _vm._v(" "), _c("div", [_c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.editDescripcion("evolucion", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-btn", {
+      attrs: {
+        icon: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.removeDescripcion("evaluacion", item);
+        }
+      }
+    }, [_c("v-icon", [_vm._v("mdi-delete")])], 1)], 1)], 1);
+  })], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE ENFERMERIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "edit" ? _c("v-btn", {
+    attrs: {
+      color: "orange lighten-1",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.cerrarnotaenfermeria();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("fa-lock")]), _vm._v("\n                                CERRAR NOTA DE ENFERMERIA")], 1) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1)], 1)])])], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286&":
+/*!*******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Index.vue?vue&type=template&id=77be1286& ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("div", [_c("ResourceForm", {
+    ref: "ResourceForm",
+    on: {
+      submited: function submited($event) {
+        return _vm.$refs.ResourceList.updateItem($event);
+      }
+    }
+  }), _vm._v(" "), _c("ResourceEdit", {
+    ref: "ResourceEdit",
+    on: {
+      "click:crud": _vm.handleCrud
+    }
+  }), _vm._v(" "), _c("ResourceList", {
+    ref: "ResourceList",
+    attrs: {
+      IdAtencion: _vm.IdAtencion,
+      Atencion: _vm.Atencion,
+      readMode: _vm.readMode
+    },
+    on: {
+      "click:crud": _vm.handleCrud
+    }
+  })], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=template&id=2eb2fe02& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-dialog", {
+    attrs: {
+      width: "480",
+      scrollable: "",
+      persistent: "",
+      fullscreen: _vm.$vuetify.breakpoint.xsOnly
+    },
+    model: {
+      value: _vm.dialog,
+      callback: function callback($$v) {
+        _vm.dialog = $$v;
+      },
+      expression: "dialog"
+    }
+  }, [_c("v-card", {
+    attrs: {
+      loading: _vm.loading
+    }
+  }, [_c("v-card-title", [_vm.icon ? _c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]) : _vm._e(), _vm._v("\n            " + _vm._s(_vm.title) + "\n            "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      icon: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.close();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pt-3"
+  }, [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6"
+    }
+  }, [_c("v-text-field", {
+    staticStyle: {
+      "background-color": "white",
+      "margin-right": "20px"
+    },
+    attrs: {
+      label: "Fecha",
+      type: "date"
+    },
+    model: {
+      value: _vm.form.FechaApertura,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "FechaApertura", $$v);
+      },
+      expression: "form.FechaApertura"
+    }
+  })], 1), _vm._v(" "), _c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("div", {
+    staticClass: "message-box"
+  }, [_c("div", {
+    staticClass: "message-content",
+    staticStyle: {
+      "text-align": "center"
+    }
+  }, [_vm._v(" \n                               ¿" + _vm._s(_vm.contenido) + " "), _c("strong", [_vm._v(_vm._s(_vm.paciente) + "?")])])])])], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "create" ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("fa-lock-open")]), _vm._v("\n                ABRIR")], 1) : _vm._e(), _vm._v(" "), _vm.action == "cerrarnota" ? _c("v-btn", {
+    attrs: {
+      color: "warning",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("fa-lock")]), _vm._v("\n                CERRAR")], 1) : _vm._e(), _vm._v(" "), _vm.action == "delete" ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      loading: _vm.saving,
+      disabled: _vm.loadingForm
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("fa-lock-open")]), _vm._v("\n                ELIMINAR")], 1) : _vm._e()], 1)], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaList.vue?vue&type=template&id=1c9fa7d9& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************/
+/*! exports provided: render, staticRenderFns */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
+/* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
+var render = function render() {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("v-card", {
+    attrs: {
+      outlined: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.controlestadoabierto === 0 ? [!_vm.readMode ? _c("v-btn", {
+    staticClass: "ml-3",
+    attrs: {
+      rounded: "",
+      "x-small": "",
+      color: "primary",
+      disabled: !_vm.itemsLoaded
+    },
+    on: {
+      click: function click($event) {
+        return _vm.clickCrud("create");
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      small: "",
+      left: ""
+    }
+  }, [_vm._v("mdi-plus")]), _vm._v(" Nuevo\n        ")], 1) : _vm._e()] : _vm._e()], 2), _vm._v(" "), _c("v-card-text", {
+    staticClass: "pa-0"
+  }, [_c("v-data-table", {
+    staticClass: "elevation-1",
+    attrs: {
+      headers: _vm.headers,
+      items: _vm.items,
+      "items-per-page": 5,
+      density: "compact",
+      "item-key": "name"
+    },
+    scopedSlots: _vm._u([{
+      key: "item.Fecha",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref2) {
+        var item = _ref2.item,
+          index = _ref2.index;
+        return [_c("v-menu", {
+          attrs: {
+            "offset-y": ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  icon: "",
+                  small: ""
+                }
+              }, "v-btn", attrs, false), on), [_c("v-icon", {
+                attrs: {
+                  small: ""
+                }
+              }, [_vm._v("mdi-cog")])], 1)];
+            }
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", {
+          attrs: {
+            dense: ""
+          }
+        }, [item.Estado === "Abierto" ? [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("show", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), !_vm.readMode ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("edit", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("delete", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", {
+          attrs: {
+            color: "error"
+          }
+        }, [_vm._v("mdi-delete")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Eliminar")])], 1) : _vm._e()] : [_c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("show", item, index);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _vm.$canItem("Fuas", "Consultar") ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.generaReporte(item);
+            }
+          }
+        }, [_c("v-list-item-title", [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1) : _vm._e()]], 2)], 1)];
+      }
+    }], null, true)
+  })], 1)], 1);
+};
+var staticRenderFns = [];
+render._withStripped = true;
+
+
+/***/ }),
+
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue?vue&type=template&id=1caee21e&":
 /*!*************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/Panel/InfoLine.vue?vue&type=template&id=1caee21e& ***!
@@ -227117,7 +229874,12 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("div", [_vm._v("\n    crud de notas de enfermeria\n")]);
+  return _c("div", [_c("NotaaEnfermeria", {
+    attrs: {
+      IdAtencion: _vm.atencion.IdAtencion,
+      Atencion: _vm.atencion
+    }
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -325470,6 +328232,44 @@ exports.push([module.i, "\n.text-center[data-v-5a56c29f] input {\n    text-align
 
 /***/ }),
 
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.reg-sanitario-item {\r\n    display: flex;\r\n    align-items: center; /* Vertically align content */\r\n    grid-template-columns: 1fr auto auto; /* Define column widths */\n}\n.reg-sanitario-item v-label {\r\n    font-family: monospace; /* Fixed-width font for consistent spacing */\r\n    display: inline-block; /* Allow hyphenation if needed */\r\n    /* Optional: Add a hyphen after every third character */\n&::after {\r\n      content: \"-\";\r\n      margin-left: 0.3em; /* Adjust spacing as needed */\r\n      display: none; /* Initially hidden */\n}\r\n    /* Show hyphen only if content length is a multiple of 3 */\n&::after {\r\n      display: inline-block;\n}\n&:nth-child(3n)::after {\r\n      display: none;\n}\n}\n.contenedor-flex {\r\n    display: flex;\r\n    /* Opcional: agrega espacio entre elementos */\r\n    justify-content: space-around; /* Distribuye con espacio alrededor */\r\n    align-items: center; /* Alinea verticalmente al centro */\n}\n.fecha {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcion {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.fechaEva {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionEva {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionAnalisis{\r\n    margin-left: 8px; /* Ajusta el valor según necesites */\n}\n.fecha-field {\r\n    width: 150px; /* Ajusta este valor según sea necesario */\r\n    flex-shrink: 0;\n}\n.descripcion-field {\r\n    flex-grow: 1;\r\n    margin-left: 0;\n}\n.v-input__control {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\n}\n.v-input__slot {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\r\n    padding: 0 !important; /* Asegura que no haya padding adicional */\r\n    align-items: center; /* Centra verticalmente el contenido del input */\n}\n.v-text-field__details {\r\n    display: none; /* Oculta los detalles para evitar desalineaciones */\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.message-box {\r\n    background-color: #f0f0f0;\r\n    /* Example background color */\r\n    border-radius: 10px;\r\n    /* Rounded corners */\r\n    padding: 20px;\r\n    display: flex;\r\n    /* Enable flexbox for positioning */\r\n    flex-direction: column;\r\n    /* Arrange content vertically */\r\n    align-items: center;\r\n    /* Center content horizontally */\r\n    position: relative;\r\n    /* For positioning the tip */\n}\n.message-content {\r\n    font-size: 16px;\r\n    line-height: 1.5;\r\n    background-color: white;\r\n    /* Set background color for contrast */\r\n    padding: 15px;\r\n    /* Add padding around the text */\r\n    border-radius: 8px;\r\n    /* Rounded corners for the content area */\r\n    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);\r\n    /* Subtle shadow */\n}\n.message-box::after {\r\n    content: '';\r\n    position: absolute;\r\n    /* Adjust position based on desired corner */\r\n    bottom: -20px;\r\n    /* Bottom-right corner */\r\n    right: -20px;\r\n    /* Right-bottom corner */\r\n    width: 30px;\r\n    /* Width of the tip */\r\n    height: 30px;\r\n    /* Height of the tip */\r\n    background-color: #f0f0f0;\r\n    /* Match the message box color */\r\n    transform: rotate(45deg);\r\n    /* Angle of the tip */\n}\n.v-btn .v-icon {\r\n    margin-right: 10px;\r\n    /* Adjust spacing as needed */\n}\r\n", ""]);
+
+// exports
+
+
+/***/ }),
+
 /***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/Panel/Panel.vue?vue&type=style&index=0&id=a1c0e336&lang=css&":
 /*!*******************************************************************************************************************************************************************************************************************************************************************************************************************!*\
   !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/Panel/Panel.vue?vue&type=style&index=0&id=a1c0e336&lang=css& ***!
@@ -399784,6 +402584,66 @@ if(false) {}
 
 
 var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./InsumoForm.vue?vue&type=style&index=0&id=5a56c29f&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/Insumo/InsumoForm.vue?vue&type=style&index=0&id=5a56c29f&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Detalle.vue?vue&type=style&index=0&id=53662822&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/Detalle.vue?vue&type=style&index=0&id=53662822&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/NotaEnfermeria/NotaEnfermeriaForm.vue?vue&type=style&index=0&id=2eb2fe02&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 
