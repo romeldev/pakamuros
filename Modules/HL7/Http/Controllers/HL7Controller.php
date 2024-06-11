@@ -17,7 +17,7 @@ class HL7Controller extends Controller
         $msg = ADT::build($data);
         $data = ['MsgType' => 'O01', 'IdCuenta' => 749498];
         $obr = ORM::build($data);
-        // return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
+        return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
         return $obr->toString();
     }
     public function store(Request $request)
