@@ -7,14 +7,18 @@ use Modules\HL7\Models\ADT;
 use Modules\HL7\Models\Hl7Interface;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Modules\HL7\Models\ORM;
 
 class HL7Controller extends Controller
 {
     public function index(Request $request)
     {
-        $data = ['MsgType' => 'A01', 'IdPaciente' => 101410];
+        $data = ['MsgType' => 'A01', 'IdCuenta' => 749498];
         $msg = ADT::build($data);
-        return $msg->toString();
+        $data = ['MsgType' => 'O01', 'IdCuenta' => 749498];
+        $obr = ORM::build($data);
+        // return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
+        return $obr->toString();
     }
     public function store(Request $request)
     {

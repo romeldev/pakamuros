@@ -5,6 +5,10 @@ namespace Modules\HL7\Models;
 use App\Models\ModelBase;
 use Aranyasen\HL7\Message;
 use Aranyasen\HL7\Segment;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\RecetaServ;
+use Modules\SISPRO\Models\Maestra\Sexo;
 
 class Hl7Message extends ModelBase
 {
@@ -40,5 +44,116 @@ class Hl7Message extends ModelBase
         $evn->setField(1, $type);
         $evn->setField(2, date('YmdHis'));
         return $evn;
+    }
+
+
+
+    public static function buildPID(Paciente $pac): Segment
+    {
+        $pid = new Segment('PID');
+        $pid->setField(1, $pac->NroHistoriaClinica);
+        $pid->setField(2, $pac->NroDocumento);
+        $pid->setField(3, $pac->NroHistoriaClinica);
+        $pid->setField(4, $pac->IdPaciente);
+        $names = str_replace(' ', '^', $pac->ApellidosNombres);
+        $pid->setField(5, substr($names, 0, 48));
+        $pid->setField(7, $pac->FechaNacimiento->format('Ymd'));
+        $pid->setField(8, $pac->IdTipoSexo == Sexo::MASCULINO ? 'M' : 'F');
+        $pid->setField(10, substr(trim($pac->etnia->desetni), 0, 80));
+        $pid->setField(11, substr(trim($pac->DireccionDomicilio), 0, 106));
+        $pid->setField(13, $pac->TelefonoDomicilio);
+        $pid->setField(15, substr(trim($pac->idioma->Lengua), 0, 60));
+        $pid->setField(16, $pac->estadoCivil->CodigoHL7);
+
+        return $pid;
+    }
+
+    public static function buildPV1(Atencion $ate): Segment
+    {
+        $medico = $ate->medicoIngreso;
+        $empleado = $medico->empleado;
+        $pv1 = new Segment('PV1');
+        $pv1->setField(1, $ate->IdCuentaAtencion);
+        $pv1->setField(2, 'I');
+        $doctor = str_replace(' ', '^', $empleado->ApellidosNombres);
+        $pv1->setField(7, $doctor);
+        $pv1->setField(19, $ate->IdCuentaAtencion);
+        $pv1->setField(44, $ate->FechaHoraIngreso->format('YmdHis'));
+        return $pv1;
+    }
+
+    public static function buildAL1(Paciente $pac): array
+    {
+        $alergias = $pac->Alergias;
+        if (!$alergias) return [];
+        $alergias = explode(",", $alergias);
+        $segments = [];
+        foreach ($alergias as $key => $alergia) {
+            $al1 = new Segment('AL1');
+            $al1->setField(1, $key + 1);
+            $al1->setField(3, substr(trim($alergia), 0, 60));
+            $al1->setField(6, date('Ymd'));
+            $segments[] = $al1;
+        }
+        return $segments;
+    }
+
+    /**
+     * @param Atencion $ate
+     * @param string $control NW(new)|XO(change)|CA(cancel)|SC(status change)
+     * @return Segment
+     */
+    public static function buildORC(Atencion $ate, $control = 'NW'): Segment
+    {
+
+        $orc = new Segment('ORC');
+        $orc->setField(1, $control);
+        $orc->setField(2, $ate->IdCuentaAtencion);
+        $quantity = [
+            '', //quantity
+            '15', //interval
+            '', //duration
+            date('YmdHis'), // start date
+            '', // end date
+            '', // priority
+            '', // condition
+            '', // text
+            '', //conjunction
+            '', //order sequencing
+        ];
+        $orc->setField(7, implode('^', $quantity));
+        $orc->setField(9, date('YmdHis'));
+
+
+        return $orc;
+    }
+
+    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ): array
+    {
+        $segments = [];
+        foreach ($recetaServ->detalles as $key => $row) {
+            $obr = new Segment('OBR');
+            $obr->setField(1, $id);
+            $obr->setField(2, $row->idReceta);
+            $obr->setField(3, $ate->idItem);
+            $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
+            $obr->setField(4, $srvId);
+            $obr->setField(24, 'DX');
+            $quantity = [
+                '', //quantity
+                '15', //interval
+                '', //duration
+                date('YmdHis'), // start date
+                '', // end date
+                '', // priority
+                '', // condition
+                '', // text
+                '', //conjunction
+                '', //order sequencing
+            ];
+            $obr->setField(27, $quantity);
+            $segments[] = $obr;
+        }
+        return $segments;
     }
 }

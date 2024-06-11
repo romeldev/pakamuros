@@ -1,0 +1,48 @@
+<?php
+
+namespace Modules\HL7\Models;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use Aranyasen\HL7\Message;
+
+class ORM extends Hl7Message
+{
+
+    public static function build($data): Message
+    {
+        $msgType =$data['MsgType'];
+        $hl7Msg = Hl7Message::create(['Type' => "ORM_$msgType"]);
+
+        $ate = Atencion::where('IdCuentaAtencion', $data['IdCuenta'])->first();
+        if (!$ate)  throw new \Exception("Atención no encontrada");
+
+        $pac = $ate->paciente;
+        // INIT HL7 MESSAGE
+        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $msg = new Message(null, $conf);
+        //BUILD SEGMENTS
+        $msh = self::buildMSH("ORM_$msgType", $hl7Msg->idValue());
+        $msg->addSegment($msh);
+
+        $pid = self::buildPID($pac);
+        $msg->addSegment($pid);
+
+        $pv1 = self::buildPV1($ate);
+        $msg->addSegment($pv1);
+
+        $ocr = self::buildORC($ate);
+        $msg->addSegment($ocr);
+
+        //$recetas only Rayos X
+        $recetasServ = $ate->recetasServ->where('IdPuntoCarga', 21);
+        foreach ($recetasServ as $key => $receta) {
+            $obr_segments = self::buildOBR($key + 1 , $ate, $receta);
+            foreach ($obr_segments as $key => $row) {
+                $msg->addSegment($row);
+            }
+        }
+
+        return $msg;
+    }
+}
