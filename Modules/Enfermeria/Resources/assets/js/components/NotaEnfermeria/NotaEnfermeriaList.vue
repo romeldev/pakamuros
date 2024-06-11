@@ -213,7 +213,7 @@ export default {
         generaReporte(item) {
             console.log(item)
             // window.open(`/common/consentimientos/pdf`);
-            window.open(`/common/consentimientos/pdf/${item.id}`);
+            window.open(`/enfermeria/nota/pdf/${item.id}`);
         },
         updateItem({action, item, index}){
             if(action=='create'){
