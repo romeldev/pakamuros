@@ -16,6 +16,7 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
+    Route::get('nota/pdf/{id}', 'NotaReporteController@pdf');
 
 
     Route::get('notas-enfermeria/cerrar-nota/{id}', 'NotaEnfermeriaController@cerrarestadonota');
