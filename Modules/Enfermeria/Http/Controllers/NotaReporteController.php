@@ -14,6 +14,7 @@ use App\SIGH\Models\Common\Estancia;
 
 
 use App\SIGH\Models\Common\Paciente;
+use App\SIGH\Models\Common\Servicio;
 use Modules\Enfermeria\Models\NotaPlan;
 use Modules\Common\Models\Consentimiento;
 use Modules\SISPRO\Models\CatalogoManual;
@@ -43,67 +44,45 @@ class NotaReporteController extends Controller
                 ->with(['sexo'])
                 ->first();
                 $atencionEstancia = Estancia::with('servicio')->where('IdAtencion', $atencion->IdAtencion)
-                ->with(['servicio'])
+                ->with(['servicio', 'cama'])
                 ->orderBy('Secuencia', 'desc')
                 ->first();
-                $camasEstancia = Estancia::with('cama')->where('IdAtencion',$atencion->IdAtencion)
-                ->with(['cama'])
+                $ups = Servicio::with('especialidad')->where('IdEspecialidad', $atencion->IdEspecialidad)
+                ->with(['especialidad'])
                 ->first();
+                // $camasEstancia = Estancia::with('cama')->where('IdAtencion',$atencion->IdAtencion)
+                // ->with(['cama'])
+                // ->first();
+                // $ups = Estancia::with('cama')->where('IdAtencion',$atencion->IdAtencion)
+                // ->with(['cama'])
+                // ->first();
                 // return response()->json([
                 //     'success' => true,
                 //     'notaenfermeria' => $notaenfermeria,
                 //     'atencion' => $atencion,
                 //     'sexopaciente' => $sexopaciente,
                 //     'atencionEstancia' => $atencionEstancia,
-                //     'camasEstancia' => $camasEstancia
+                //     'ups' => $ups,
+                //     // 'camasEstancia' => $camasEstancia
                 // ]);
 
 
                 // dd($notaenfermeria);
 
 
-                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','camasEstancia'));
+                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia'));
                 // return $view;
                                                 //         if ($request->format == 'html') {
                                                 //             return $view;
                                                 //         }
                 
-                $pdf = mpdfclass(['margin_top' => 15, 'margin_bottom' => 15], false);
+                $pdf = mpdfclass(['margin_top' => 30, 'margin_bottom' => 30], false);
+                $pdf->loadHeaderView('pdf.common.header_landscape');
                 $pdf->loadHTML($view);
                 return $pdf->stream("Nota.pdf");
 
             }
-            
 
-
-
-
-
-
-            public function reporteNota($id)
-            {
-             
-        
-         
-             
-
-        
-                // $view = view('consultaexterna::reports.his.index', compact('notaplan'));
-        
-                // if ($request->format == 'html') {
-                //     return $view;
-                // }
-        
-                // $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
-                // $pdf->loadHTML($view);
-                // return $pdf->stream("HIS.pdf");
-            }
-
-
-
-
-
-
-
+  
 }
 

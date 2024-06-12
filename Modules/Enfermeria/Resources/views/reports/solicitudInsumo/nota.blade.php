@@ -32,13 +32,24 @@
         }
         .items-nota {
             width: 80%; /* Establece un ancho mayor para Datos Subjetivos */
-        }
+            text-align: left;
+        };
+        .items-nota {
+    border: none;            /* Quita los bordes */
+    text-align: center;      /* Centra el texto */
+    font-size: 24px;         /* Tamaño de fuente más grande */
+    font-weight: bold;       /* Hace el texto en negrita */
+    padding: 0;              /* Elimina el padding */
+    background: none;        /* Quita el fondo */
+    margin: 0;               /* Elimina el margen */
+}
+
     </style>
 </head>
 <body>
     <table>
         {{-- <tr>
-            <th colspan="8" class="header">Hoja de Enfermería</th>
+            <th colspan="8"class="items-not" >Hoja de Enfermería</th>
         </tr> --}}
 
 
@@ -68,27 +79,27 @@
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th class="hora items-title">Hora</th>
-            <th class="items-nota items-title" colspan="4">S (Datos Subjetivos)</th>
+            <th class="items-nota" colspan="4">S (Datos Subjetivos)</th>
         </tr>
         <tr>
             <td class="fecha">{{ $fechaApertura }}</td>
             <td  class="hora">{{ $horaApertura }}</td>
-            <td  class="fecha" colspan="4">{{$notaenfermeria->DatosSubjetivos}}</td>
+            <td  class="items-nota" colspan="4">{{$notaenfermeria->DatosSubjetivos}}</td>
         </tr>
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th  class="hora items-title">Hora</th>
-            <th  class="items-nota items-title" colspan="4">O (Datos Objetivos)</th>
+            <th  class="items-nota" colspan="4">O (Datos Objetivos)</th>
         </tr>
         <tr>
-            <td class="fecha">{{ $fechaCierre }}</td>
-            <td  class="hora">{{ $horaCierre }}</td>
-            <td   class="fecha" colspan="4">{{$notaenfermeria->DatosObjetivos}}</td>
+            <td class="fecha">{{ $fechaApertura }}</td>
+            <td  class="hora">{{ $horaApertura }}</td>
+            <td   class="items-nota" colspan="4">{{$notaenfermeria->DatosObjetivos}}</td>
         </tr>
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th  class="hora items-title">Hora</th>
-            <th  class="items-nota items-title" colspan="4">A (Análisis - Diagnósticos de Enfermería)</th>
+            <th  class="items-nota" colspan="4">A (Análisis - Diagnósticos de Enfermería)</th>
         </tr>
  
         @foreach ($notaenfermeria->notasDiagnosticos as $item)
@@ -100,7 +111,7 @@
         <tr>
             <td class="fecha">{{$fechaRegistro}}</td>
             <td  class="hora">{{$horaRegistro}}</td>
-            <td   class="fecha" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
+            <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
         
@@ -108,7 +119,7 @@
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th  class="hora items-title">Hora</th>
-            <th  class="items-nota items-title" colspan="4">P(Plan de Cuidados)</th>
+            <th  class="items-nota" colspan="4">P(Plan de Cuidados)</th>
         </tr>
         @foreach ($notaenfermeria->notasPlanes as $item)
 
@@ -119,14 +130,14 @@
         <tr>
             <td class="fecha">{{$fechaRegistro}}</td>
             <td  class="hora">{{$horaRegistro}}</td>
-            <td   class="fecha" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
+            <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
 
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th  class="hora items-title">Hora</th>
-            <th  class="items-nota items-title" colspan="4">I (Intervenciones)</th>
+            <th  class="items-nota" colspan="4">I (Intervenciones)</th>
         </tr>
         @foreach ($notaenfermeria->notasIntervencion as $item)
 
@@ -137,13 +148,13 @@
         <tr>
             <td class="fecha">{{$fechaRegistro}}</td>
             <td  class="hora">{{$horaRegistro}}</td>
-            <td   class="fecha" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
+            <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
         <tr>
             <th class="fecha items-title">Fecha</th>
             <th  class="hora items-title">Hora</th>
-            <th  class="items-nota items-title" colspan="4">E (Evaluación de las intervenciones ejecutadas)</th>
+            <th  class="items-nota" colspan="4">E (Evaluación de las intervenciones ejecutadas)</th>
         </tr>
         @foreach ($notaenfermeria->notasEvaluacion as $item)
 
@@ -154,7 +165,7 @@
         <tr>
             <td class="fecha">{{$fechaRegistro}}</td>
             <td  class="hora">{{$horaRegistro}}</td>
-            <td   class="fecha" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
+            <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
      
