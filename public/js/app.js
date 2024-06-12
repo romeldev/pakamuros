@@ -106252,6 +106252,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       currentItem: null,
       currentIndex: null,
       currentMessage: '',
+      cont: -1,
+      minDateApertura: '',
       form: new Form({
         FechaApertura: null,
         IdResponsable: null,
@@ -106647,13 +106649,21 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee6);
       }))();
     },
+    // removeRegSanitario(tipo,pos){
+    //     if(tipo == 'analisis'){
+    //         console.log('vep===>',pos)
+    //         let elemenoanalisis = this.DescricionDiagList;
+    //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
+    //     }
+    // },
     removeAnalisis: function removeAnalisis(item) {
+      var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var data, response, rpta;
+        var data, response, rpta, elemenoanalisis;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
-              console.log('Item received:', item); // Log the entire item object
+              console.log('Item received:', item.cont); // Log the entire item object
 
               // Check if the item has a valid idnotadiagnostico property
               if (!(typeof item.idnotadiagnostico === 'undefined' || item.idnotadiagnostico === null)) {
@@ -106676,59 +106686,65 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               rpta = response.data;
               console.log('Response data:', rpta); // Log the response data
               console.log('Response status:', rpta.response); // Log the specific response status
-              _context7.next = 19;
+              elemenoanalisis = _this4.DescricionDiagList;
+              item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
+              _context7.next = 21;
               break;
-            case 16:
-              _context7.prev = 16;
+            case 18:
+              _context7.prev = 18;
               _context7.t0 = _context7["catch"](6);
               console.error('Error while deleting the record:', _context7.t0);
-            case 19:
+            case 21:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[6, 16]]);
+        }, _callee7, null, [[6, 18]]);
       }))();
     },
     removePlan: function removePlan(item) {
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var data, response, rpta;
+        var data, response, rpta, elemenoanalisis;
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
-              console.log('Item received:', item); // Log the entire item object
-
-              // Check if the item has a valid idnotadiagnostico property
               if (!(typeof item.idnotaplan === 'undefined' || item.idnotaplan === null)) {
-                _context8.next = 4;
+                _context8.next = 3;
                 break;
               }
               console.error('Invalid idnotaplan:', item.idnotaplan);
               return _context8.abrupt("return");
-            case 4:
+            case 3:
               data = {
                 idnotaplan: item.idnotaplan
               };
               console.log('Data to be sent:', data); // Log the data to be sent
-              _context8.prev = 6;
-              _context8.next = 9;
+              _context8.prev = 5;
+              _context8.next = 8;
               return axios.post("/enfermeria/destroyPlan", data);
-            case 9:
+            case 8:
               response = _context8.sent;
               console.log('Response from server:', response); // Log the server response
               rpta = response.data;
               console.log('Response data:', rpta); // Log the response data
               console.log('Response status:', rpta.response); // Log the specific response status
-              _context8.next = 19;
+              elemenoanalisis = _this5.DescripcionPlanList;
+              item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
+
+              //         console.log('vep===>',pos)
+              //         let elemenoanalisis = this.DescricionDiagList;
+              //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
+              _context8.next = 20;
               break;
-            case 16:
-              _context8.prev = 16;
-              _context8.t0 = _context8["catch"](6);
+            case 17:
+              _context8.prev = 17;
+              _context8.t0 = _context8["catch"](5);
               console.error('Error while deleting the record:', _context8.t0);
-            case 19:
+            case 20:
             case "end":
               return _context8.stop();
           }
-        }, _callee8, null, [[6, 16]]);
+        }, _callee8, null, [[5, 17]]);
       }))();
     },
     removeIntervencion: function removeIntervencion(item) {
@@ -106816,15 +106832,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     saveIntervenciones: function saveIntervenciones() {
-      var _this4 = this;
+      var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
         var detalle, fecha, idnota, data;
         return _regeneratorRuntime().wrap(function _callee11$(_context11) {
           while (1) switch (_context11.prev = _context11.next) {
             case 0:
-              detalle = _this4.form.DescripcionInterv;
-              fecha = _this4.form.FechaRegistroInter;
-              idnota = _this4.form.IdNota;
+              detalle = _this6.form.DescripcionInterv;
+              fecha = _this6.form.FechaRegistroInter;
+              idnota = _this6.form.IdNota;
               if (detalle && fecha) {
                 data = {
                   'idnota': idnota,
@@ -106836,13 +106852,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                   if (response.data.msms == 'success') {
                     // this.DescripcionIntervList.push(detalle);
-                    _this4.DescripcionIntervList.push({
+                    _this6.DescripcionIntervList.push({
                       fecha: fecha,
                       descripcion: detalle
                     });
                     //  this.FechaRegistroInterList.push(fecha);
-                    _this4.DescripcionInterv = '';
-                    _this4.FechaRegistroInter = '';
+                    _this6.DescripcionInterv = '';
+                    _this6.FechaRegistroInter = '';
                   }
                 })["catch"](function (error) {
                   // Manejar errores en la solicitud
@@ -106857,14 +106873,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     savePlan: function savePlan() {
-      var _this5 = this;
+      var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
         var detalle, idnota, data;
         return _regeneratorRuntime().wrap(function _callee12$(_context12) {
           while (1) switch (_context12.prev = _context12.next) {
             case 0:
-              detalle = _this5.form.DescripcionPlan;
-              idnota = _this5.form.IdNota;
+              detalle = _this7.form.DescripcionPlan;
+              idnota = _this7.form.IdNota;
               if (detalle) {
                 data = {
                   'idnota': idnota,
@@ -106874,10 +106890,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 axios.get("/enfermeria/saveupdateEnfNotasPlan/".concat(JSON.stringify(data))).then(function (response) {
                   console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                   if (response.data.msms == 'success') {
-                    _this5.DescripcionPlanList.push({
+                    _this7.DescripcionPlanList.push({
                       descripcion: detalle
                     });
-                    _this5.DescripcionPlan = '';
+                    _this7.DescripcionPlan = '';
                   }
                 })["catch"](function (error) {
                   // Manejar errores en la solicitud
@@ -106892,14 +106908,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     saveAnalisis: function saveAnalisis() {
-      var _this6 = this;
+      var _this8 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee13() {
         var detalle, idnota, data;
         return _regeneratorRuntime().wrap(function _callee13$(_context13) {
           while (1) switch (_context13.prev = _context13.next) {
             case 0:
-              detalle = _this6.form.DescricionDiag;
-              idnota = _this6.form.IdNota;
+              detalle = _this8.form.DescricionDiag;
+              idnota = _this8.form.IdNota;
               if (detalle) {
                 data = {
                   'idnota': idnota,
@@ -106909,12 +106925,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 axios.get("/enfermeria/saveupdateEnfNotasDiagnosticos/".concat(JSON.stringify(data))).then(function (response) {
                   console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                   if (response.data.msms == 'success') {
-                    _this6.DescricionDiagList.push({
+                    _this8.DescricionDiagList.push({
                       descripcion: detalle
                     });
-                    _this6.DescripcionPlan = '';
+                    _this8.DescripcionPlan = '';
                     ;
-                    _this6.DescricionDiag = '';
+                    _this8.DescricionDiag = '';
                   }
                 })["catch"](function (error) {
                   // Manejar errores en la solicitud
@@ -106929,14 +106945,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     saveSubjetivo: function saveSubjetivo() {
-      var _this7 = this;
+      var _this9 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee14() {
         var txtDatosSubjetivos, idnota, campo;
         return _regeneratorRuntime().wrap(function _callee14$(_context14) {
           while (1) switch (_context14.prev = _context14.next) {
             case 0:
-              txtDatosSubjetivos = _this7.form.DatosSubjetivos;
-              idnota = _this7.form.IdNota;
+              txtDatosSubjetivos = _this9.form.DatosSubjetivos;
+              idnota = _this9.form.IdNota;
               campo = 'DatosSubjetivos';
               axios.get("/enfermeria/actualizar_notas_null/".concat(idnota, "/").concat(txtDatosSubjetivos, "/").concat(campo)).then(function (response) {
                 console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
@@ -106952,14 +106968,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     saveobjetivos: function saveobjetivos() {
-      var _this8 = this;
+      var _this10 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee15() {
         var txtDatosObjetivos, idnota, campo;
         return _regeneratorRuntime().wrap(function _callee15$(_context15) {
           while (1) switch (_context15.prev = _context15.next) {
             case 0:
-              txtDatosObjetivos = _this8.form.DatosObjetivos;
-              idnota = _this8.form.IdNota;
+              txtDatosObjetivos = _this10.form.DatosObjetivos;
+              idnota = _this10.form.IdNota;
               campo = 'DatosObjetivos';
               axios.get("/enfermeria/actualizar_notas_null/".concat(idnota, "/").concat(txtDatosObjetivos, "/").concat(campo)).then(function (response) {
                 console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
@@ -106974,13 +106990,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee15);
       }))();
     },
-    // removeRegSanitario(tipo,pos){
-    //     if(tipo == 'analisis'){
-    //         console.log('vep===>',pos)
-    //         let elemenoanalisis = this.DescricionDiagList;
-    //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
-    //     }
-    // },
     rangeArr: function rangeArr(vn) {
       var range = [];
       if (vn) {
@@ -106996,37 +107005,41 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return item;
     },
     open2: function open2(_ref) {
-      var _this9 = this;
+      var _this11 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee16() {
         var _ref$action, action, _ref$item, item, _ref$index, index, mensaje;
         return _regeneratorRuntime().wrap(function _callee16$(_context16) {
           while (1) switch (_context16.prev = _context16.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, mensaje = _ref.mensaje;
-              _this9.currentAction = action;
-              _this9.currentItem = item;
-              _this9.currentIndex = index;
-              _this9.currentMessage = mensaje;
-              _this9.form.clear();
-              _this9.form.reset();
-              _this9.dialog = true;
-              _this9.action = action;
+              _this11.currentAction = action;
+              _this11.currentItem = item;
+              _this11.currentIndex = index;
+              _this11.currentMessage = mensaje;
+              _this11.form.clear();
+              _this11.form.reset();
+              _this11.dialog = true;
+              _this11.action = action;
               // this.ingreso = ingreso
               if (action === 'create') {
-                _this9.form.IdAtencion = item.IdAtencion;
-                _this9.form.IdSignoVital = item.IdSignoVital;
+                _this11.form.IdAtencion = item.IdAtencion;
+                _this11.form.IdSignoVital = item.IdSignoVital;
               } else {
+                _this11.minDateApertura = _this11.convertirFecha(item.FechaApertura);
+
                 // this.form.fill(JSON.parse(JSON.stringify(item)))
                 console.log('editoooooo==>', item);
-                _this9.form.DatosSubjetivos = item.DatosSubjetivos;
-                _this9.form.DatosObjetivos = item.DatosObjetivos;
-                _this9.form.IdNota = item.IdNota;
+                _this11.form.DatosSubjetivos = item.DatosSubjetivos;
+                _this11.form.DatosObjetivos = item.DatosObjetivos;
+                _this11.form.IdNota = item.IdNota;
                 // Datos de la Tabla EnfNotasEvaluaciones
-                _this9.DescripcionEvolList = [];
+                _this11.DescripcionEvolList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaEvaluacion.forEach(function (ev) {
-                  _this9.DescripcionEvolList.push({
-                    fecha: _this9.convertirFecha(ev.FechaRegistro) || '',
+                  _this11.cont++;
+                  _this11.DescripcionEvolList.push({
+                    cont: _this11.cont,
+                    fecha: _this11.convertirFecha(ev.FechaRegistro) || '',
                     // Asegúrate de que esta propiedad existe y tiene el formato correcto
                     descripcion: ev.Descripcion || '',
                     idnota: ev.IdNota || '',
@@ -107037,11 +107050,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   });
                 });
                 // Datos de la Tabla EnfNotasIntervenciones
-                _this9.DescripcionIntervList = [];
+                _this11.DescripcionIntervList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaIntervencion.forEach(function (inter) {
-                  _this9.DescripcionIntervList.push({
-                    fecha: _this9.convertirFecha(inter.FechaRegistro) || '',
+                  _this11.cont++;
+                  _this11.DescripcionIntervList.push({
+                    cont: _this11.cont,
+                    fecha: _this11.convertirFecha(inter.FechaRegistro) || '',
                     // Asegúrate de que esta propiedad existe y tiene el formato correcto
                     descripcion: inter.Descripcion || '',
                     idnota: inter.IdNota || '',
@@ -107050,20 +107065,24 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   });
                 });
                 // Datos de la Tabla EnfNotasPlanes
-                _this9.DescripcionPlanList = [];
+                _this11.DescripcionPlanList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaPlan.forEach(function (plan) {
-                  _this9.DescripcionPlanList.push({
+                  _this11.cont++;
+                  _this11.DescripcionPlanList.push({
+                    cont: _this11.cont,
                     descripcion: plan.Descripcion,
                     idnota: plan.IdNota,
                     idnotaplan: plan.IdNotaPlan
                   });
                 });
                 // Datos de la Tabla EnfNotasDiagnosticos
-                _this9.DescricionDiagList = [];
+                _this11.DescricionDiagList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaDiagnostico.forEach(function (diag) {
-                  _this9.DescricionDiagList.push({
+                  _this11.cont++;
+                  _this11.DescricionDiagList.push({
+                    cont: _this11.cont,
                     descripcion: diag.Descripcion || '',
                     idnota: diag.IdNota || '',
                     idnotadiagnostico: diag.IdNotaDiagnostico || ''
@@ -107087,58 +107106,58 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this10 = this;
+      var _this12 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee17() {
-        var method, url, _yield$_this10$form$s, data;
+        var method, url, _yield$_this12$form$s, data;
         return _regeneratorRuntime().wrap(function _callee17$(_context17) {
           while (1) switch (_context17.prev = _context17.next) {
             case 0:
               _context17.prev = 0;
-              _this10.saving = true;
-              _this10.form.clear();
-              method = _this10.action == 'edit' ? 'PUT' : _this10.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this10.apiResource) : "".concat(_this10.apiResource, "/").concat(_this10.form.IdNota);
+              _this12.saving = true;
+              _this12.form.clear();
+              method = _this12.action == 'edit' ? 'PUT' : _this12.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this12.apiResource) : "".concat(_this12.apiResource, "/").concat(_this12.form.IdNota);
               _context17.next = 7;
-              return _this10.form.submit(method, url);
+              return _this12.form.submit(method, url);
             case 7:
-              _yield$_this10$form$s = _context17.sent;
-              data = _yield$_this10$form$s.data;
+              _yield$_this12$form$s = _context17.sent;
+              data = _yield$_this12$form$s.data;
               // return
-              if (_this10.action == 'create') {
-                _this10.$toast('success', 'Signos Vitales Registrados!');
-                _this10.$emit('submited', {
-                  action: _this10.action,
+              if (_this12.action == 'create') {
+                _this12.$toast('success', 'Signos Vitales Registrados!');
+                _this12.$emit('submited', {
+                  action: _this12.action,
                   item: data.data,
-                  index: _this10.index
+                  index: _this12.index
                 });
-              } else if (_this10.action == 'edit') {
-                _this10.$toast('success', 'Signos Vitales Actualizados!');
-                _this10.$emit('submited', {
-                  action: _this10.action,
+              } else if (_this12.action == 'edit') {
+                _this12.$toast('success', 'Signos Vitales Actualizados!');
+                _this12.$emit('submited', {
+                  action: _this12.action,
                   item: data.data,
-                  index: _this10.index
+                  index: _this12.index
                 });
-              } else if (_this10.action == 'delete') {
-                _this10.$toast('info', 'Signos Vitales Eliminados!');
-                _this10.$emit('submited', {
-                  action: _this10.action,
-                  item: _this10.form.data(),
-                  index: _this10.index
+              } else if (_this12.action == 'delete') {
+                _this12.$toast('info', 'Signos Vitales Eliminados!');
+                _this12.$emit('submited', {
+                  action: _this12.action,
+                  item: _this12.form.data(),
+                  index: _this12.index
                 });
               }
-              _this10.$emit('submited', {
+              _this12.$emit('submited', {
                 item: data.data
               });
-              _this10.close();
+              _this12.close();
               _context17.next = 17;
               break;
             case 14:
               _context17.prev = 14;
               _context17.t0 = _context17["catch"](0);
-              _this10.$toast('error', _context17.t0.message);
+              _this12.$toast('error', _context17.t0.message);
             case 17:
               _context17.prev = 17;
-              _this10.saving = false;
+              _this12.saving = false;
               return _context17.finish(17);
             case 20:
             case "end":
@@ -107198,17 +107217,34 @@ __webpack_require__.r(__webpack_exports__);
       console.log("Recargando los datos de la lista...");
     },
     handleCrud: function handleCrud(event) {
-      console.log(event);
-      if (event.action === 'edit') {
-        // this.currentItem = event.item;
-        // this.isEditing = true
+      if (event.action === 'edit' || event.action === 'show') {
         this.$refs.ResourceEdit.open2(event);
       } else if (event.action === 'delete' || event.action === 'create' || event.action === 'cerrarnota') {
-        // this.$refs.ResourceForm.open(event.action,event.item, `Desea ${event.action === 'create' ? 'abrir una nueva' : 'eliminar esta'} nota de enfermería para el paciente`);
         this.$refs.ResourceForm.open(event);
       } else {
-        // this.$refs.ResourceForm.open(event.action,event.item,'');
         this.$refs.ResourceForm.open(event);
+      }
+    },
+    handleSubmited: function handleSubmited(_ref) {
+      var action = _ref.action,
+        item = _ref.item,
+        index = _ref.index;
+      console.log('Acción:', action);
+      console.log('Ítem:', item);
+      console.log('Índice:', index);
+      this.$refs.ResourceList.updateItem({
+        action: action,
+        item: item,
+        index: index
+      });
+      if (action === 'create' || action === 'cerrarnota' || action === 'delete') {
+        // Lógica para actualizar la interfaz o manejar el estado de readMode
+        if (item.estado === 'abierto') {
+          // Actualiza el estado de readMode u otros estados según sea necesario
+          this.readMode = false;
+        } else {
+          this.readMode = true;
+        }
       }
     },
     closeEditForm: function closeEditForm() {
@@ -107217,6 +107253,29 @@ __webpack_require__.r(__webpack_exports__);
     }
   }
 });
+//     handleCrud(event) {
+//         console.log(event)
+//         if (event.action === 'edit') {
+//             // this.currentItem = event.item;
+//             // this.isEditing = true
+//             this.$refs.ResourceEdit.open2(event);
+
+//         }  else if (event.action === 'delete' || event.action === 'create' || event.action ===  'cerrarnota') {
+//             // this.$refs.ResourceForm.open(event.action,event.item, `Desea ${event.action === 'create' ? 'abrir una nueva' : 'eliminar esta'} nota de enfermería para el paciente`);
+//             this.$refs.ResourceForm.open(event);
+
+//         }  
+//         else {
+//             // this.$refs.ResourceForm.open(event.action,event.item,'');
+//             this.$refs.ResourceForm.open(event);
+
+//         }
+//     },
+//     closeEditForm() {
+//         this.isEditing = false;
+//         this.currentItem = null;
+//     }
+// }
 
 /***/ }),
 
@@ -107252,6 +107311,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       apiResource: '/enfermeria/notas-enfermeria',
       contenido: '',
+      today: this.getTodayDate(),
       form: new Form({
         FechaApertura: null,
         FechaCierre: null,
@@ -107325,6 +107385,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   methods: {
+    getTodayDate: function getTodayDate() {
+      var today = new Date();
+      var year = today.getFullYear();
+      var month = String(today.getMonth() + 1).padStart(2, '0');
+      var day = String(today.getDate()).padStart(2, '0');
+      return "".concat(year, "-").concat(month, "-").concat(day);
+    },
     rangeStr: function rangeStr(vn) {
       var range = this.rangeArr(vn);
       if (range.length > 0) {
@@ -107361,8 +107428,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, _ref$mensaje = _ref.mensaje, mensaje = _ref$mensaje === void 0 ? null : _ref$mensaje;
-              console.log('Accion:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-              //             console("hola")
+              // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
+              //             console("hola")e
 
               _this2.form.clear();
               _this2.form.reset();
@@ -107370,15 +107437,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.action = action;
               //  this.ingreso = ingreso
               _this2.contenido = mensaje;
-              _this2.paciente = item.atenciones[0].NombrePaciente;
+
+              // if(item.atenciones[0].NombrePacient){
+              //     this.paciente = item.atenciones[0].NombrePacient    //obtener nombre paciente
+              // }else{
+              //     this.obtengonombrepaciente(item.IdAtencion);
+              // }
+
+              _this2.obtengonombrepaciente(item.IdAtencion); //obtener nombre paciente
+
               if (action === 'create') {
                 _this2.form.IdAtencion = item.IdAtencion;
                 //  this.form.IdServicio = item.IdServicio
                 _this2.form.IdSignoVital = item.IdSignoVital;
+                _this2.FechaApertura = item.FechaApertura;
                 _this2.title = 'APERTURA - NOTA DE ENFERMERIA';
               } else if (action === 'cerrarnota') {
                 _this2.title = 'CIERRE - NOTA DE ENFERMERIA';
                 _this2.idnota = item.IdNota;
+                _this2.FechaApertura = item.FechaCierre;
               } else {
                 //action eliminar
                 _this2.idnota = item.IdNota;
@@ -107389,11 +107466,36 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this2.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
               }
-            case 9:
+            case 8:
             case "end":
               return _context.stop();
           }
         }, _callee);
+      }))();
+    },
+    obtengonombrepaciente: function obtengonombrepaciente(id) {
+      var _this3 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              axios.get("/enfermeria/get_nombre_paciente/".concat(id)).then(function (response) {
+                var rpta = response.data[0].paciente;
+                var segundonombre = rpta.SegundoNombre != null ? rpta.SegundoNombre : '';
+                var tercernombre = rpta.TercerNombre != null ? rpta.TercerNombre : '';
+                var nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre;
+                console.log('nombrepaciente===>', nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
+                // console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
+                _this3.paciente = nombrepaciente;
+              })["catch"](function (error) {
+                // Manejar errores en la solicitud
+                console.error('Error al eliminar detalle:', error);
+              });
+            case 1:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2);
       }))();
     },
     close: function close() {
@@ -107406,113 +107508,113 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var method, url, _yield$_this3$form$su, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var method, url, _yield$_this4$form$su, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _context2.prev = 0;
-              _this3.saving = true;
-              _this3.form.clear();
-              method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdNota); // return
-              if (!(_this3.action == 'create')) {
-                _context2.next = 16;
+              _context3.prev = 0;
+              _this4.saving = true;
+              _this4.form.clear();
+              method = _this4.action == 'edit' ? 'PUT' : _this4.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "".concat(_this4.apiResource) : "".concat(_this4.apiResource, "/").concat(_this4.form.IdNota); // return
+              if (!(_this4.action == 'create')) {
+                _context3.next = 16;
                 break;
               }
-              _context2.next = 8;
-              return _this3.form.submit(method, url);
+              _context3.next = 8;
+              return _this4.form.submit(method, url);
             case 8:
-              _yield$_this3$form$su = _context2.sent;
-              data = _yield$_this3$form$su.data;
-              _this3.$toast('success', 'Nota del paciente registrado!');
-              _this3.$emit('submited', {
-                action: _this3.action,
+              _yield$_this4$form$su = _context3.sent;
+              data = _yield$_this4$form$su.data;
+              _this4.$toast('success', 'Nota del paciente registrado!');
+              _this4.$emit('submited', {
+                action: _this4.action,
                 item: data.data,
-                index: _this3.index
+                index: _this4.index
               });
-              _this3.$emit('submited', {
+              _this4.$emit('submited', {
                 item: data.data
               });
               // Redirect to the same page after success (assuming Vue Router)
               // this.$router.push(this.$router.currentRoute.fullPath);
-              _this3.close();
-              _context2.next = 44;
+              _this4.close();
+              _context3.next = 44;
               break;
             case 16:
-              if (!(_this3.action == 'cerrarnota')) {
-                _context2.next = 31;
+              if (!(_this4.action == 'cerrarnota')) {
+                _context3.next = 31;
                 break;
               }
-              _context2.prev = 17;
-              _context2.next = 20;
-              return axios.get("/enfermeria/notas-enfermeria/cerrar-nota/".concat(_this3.idnota)).then(function (response) {
-                _this3.$toast('success', response.data.message);
-                _this3.$emit('submited', {
-                  action: _this3.action,
+              _context3.prev = 17;
+              _context3.next = 20;
+              return axios.get("/enfermeria/notas-enfermeria/cerrar-nota/".concat(_this4.idnota)).then(function (response) {
+                _this4.$toast('success', response.data.message);
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: response.data,
-                  index: _this3.index
+                  index: _this4.index
                 });
               });
             case 20:
-              _this3.close();
-              _context2.next = 26;
+              _this4.close();
+              _context3.next = 26;
               break;
             case 23:
-              _context2.prev = 23;
-              _context2.t0 = _context2["catch"](17);
-              _this3.$toast('error', _context2.t0.message);
+              _context3.prev = 23;
+              _context3.t0 = _context3["catch"](17);
+              _this4.$toast('error', _context3.t0.message);
             case 26:
-              _context2.prev = 26;
-              _this3.saving = false;
-              return _context2.finish(26);
+              _context3.prev = 26;
+              _this4.saving = false;
+              return _context3.finish(26);
             case 29:
-              _context2.next = 44;
+              _context3.next = 44;
               break;
             case 31:
-              if (!(_this3.action == 'delete')) {
-                _context2.next = 44;
+              if (!(_this4.action == 'delete')) {
+                _context3.next = 44;
                 break;
               }
-              _context2.prev = 32;
-              _context2.next = 35;
-              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this3.idnota)).then(function (response) {
-                _this3.$toast('success', response.data.message);
-                _this3.$emit('submited', {
-                  action: _this3.action,
+              _context3.prev = 32;
+              _context3.next = 35;
+              return axios.get("/enfermeria/notas-enfermeria/eliminar-nota/".concat(_this4.idnota)).then(function (response) {
+                _this4.$toast('success', response.data.message);
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: response.data,
-                  index: _this3.index
+                  index: _this4.index
                 });
               });
             case 35:
-              _this3.close();
-              _context2.next = 41;
+              _this4.close();
+              _context3.next = 41;
               break;
             case 38:
-              _context2.prev = 38;
-              _context2.t1 = _context2["catch"](32);
-              _this3.$toast('error', _context2.t1.message);
+              _context3.prev = 38;
+              _context3.t1 = _context3["catch"](32);
+              _this4.$toast('error', _context3.t1.message);
             case 41:
-              _context2.prev = 41;
-              _this3.saving = false;
-              return _context2.finish(41);
+              _context3.prev = 41;
+              _this4.saving = false;
+              return _context3.finish(41);
             case 44:
-              _context2.next = 49;
+              _context3.next = 49;
               break;
             case 46:
-              _context2.prev = 46;
-              _context2.t2 = _context2["catch"](0);
-              _this3.$toast('error', _context2.t2.message);
+              _context3.prev = 46;
+              _context3.t2 = _context3["catch"](0);
+              _this4.$toast('error', _context3.t2.message);
             case 49:
-              _context2.prev = 49;
-              _this3.saving = false;
-              return _context2.finish(49);
+              _context3.prev = 49;
+              _this4.saving = false;
+              return _context3.finish(49);
             case 52:
             case "end":
-              return _context2.stop();
+              return _context3.stop();
           }
-        }, _callee2, null, [[0, 46, 49, 52], [17, 23, 26, 29], [32, 38, 41, 44]]);
+        }, _callee3, null, [[0, 46, 49, 52], [17, 23, 26, 29], [32, 38, 41, 44]]);
       }))();
     }
   }
@@ -107581,6 +107683,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   mounted: function mounted() {
     this.getData();
+    console.log('66666--->');
     // this.$nextTick(() => {
     //     this.$refs.SignosVitalesGrafica.open()
     // })
@@ -107681,9 +107784,11 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       });
     },
     generaReporte: function generaReporte(item) {
-      console.log(item);
+      console.log('pdf-->', item);
       // window.open(`/common/consentimientos/pdf`);
-      window.open("/enfermeria/nota/pdf/".concat(item.id));
+      // window.open(`/enfermeria/nota/pdf/${item.id}`,"_blank");
+      window.open("/enfermeria/nota/pdf/".concat(item.IdNota));
+      //     window.open(/externa/atenciones/reporte/his/${id}, "_blank");
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
@@ -229586,7 +229691,8 @@ var render = function render() {
     },
     attrs: {
       label: "Fecha ",
-      type: "date"
+      type: "date",
+      min: _vm.minDateApertura
     },
     model: {
       value: _vm.form.FechaRegistroInter,
@@ -229635,7 +229741,8 @@ var render = function render() {
       },
       attrs: {
         label: "Fecha ",
-        type: "date"
+        type: "date",
+        min: _vm.minDateApertura
       },
       model: {
         value: item.fecha,
@@ -229861,9 +229968,7 @@ var render = function render() {
   return _c("div", [_c("ResourceForm", {
     ref: "ResourceForm",
     on: {
-      submited: function submited($event) {
-        return _vm.$refs.ResourceList.updateItem($event);
-      }
+      submited: _vm.handleSubmited
     }
   }), _vm._v(" "), _c("ResourceEdit", {
     ref: "ResourceEdit",
@@ -229947,7 +230052,9 @@ var render = function render() {
     },
     attrs: {
       label: "Fecha",
-      type: "date"
+      type: "date",
+      min: _vm.today,
+      max: _vm.today
     },
     model: {
       value: _vm.form.FechaApertura,
@@ -230137,7 +230244,7 @@ var render = function render() {
               return _vm.clickCrud("show", item, index);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _vm.$canItem("Fuas", "Consultar") ? _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.generaReporte(item);
@@ -230147,7 +230254,7 @@ var render = function render() {
           attrs: {
             left: ""
           }
-        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1) : _vm._e()]], 2)], 1)];
+        }, [_vm._v("mdi mdi-printer theme--light")]), _vm._v("\n                                    Imprimir\n                                ")], 1)], 1)]], 2)], 1)];
       }
     }], null, true)
   })], 1)], 1);
