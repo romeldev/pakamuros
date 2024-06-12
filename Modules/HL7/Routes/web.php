@@ -11,6 +11,8 @@
 |
 */
 
+use Illuminate\Support\Facades\Route;
+
 Route::prefix('hl7')->group(function() {
-    Route::get('/', 'HL7Controller@index');
+    Route::get('/common', 'CommonController@index');
 });
