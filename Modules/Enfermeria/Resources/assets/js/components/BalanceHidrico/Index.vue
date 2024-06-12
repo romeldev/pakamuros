@@ -12,7 +12,7 @@
 
 <script>
 
-import ResourceForm from './SignoVitalForm.vue'
+import ResourceForm from './BalanceForm.vue'
 import ResourceList from './SignoVitalList.vue'
 
 export default {

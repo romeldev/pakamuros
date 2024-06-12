@@ -66,12 +66,11 @@
             </v-data-table>
         </v-card-text>
 
-        <!--SignosVitalesGrafica ref="SignosVitalesGrafica" :IdAtencion="IdAtencion" /-->
     </v-card>
 </template>
 
 <script>
-import SignosVitalesGrafica from './SignosVitalesGrafica.vue'
+
 export default {
     props: {
         IdAtencion: { type: Number },
@@ -80,7 +79,6 @@ export default {
     },
 
     components: {
-        SignosVitalesGrafica,
     },
 
     data() {
@@ -182,6 +180,5 @@ export default {
 }
 </script>
 
-<style>
-
+<style scoped>
 </style>
