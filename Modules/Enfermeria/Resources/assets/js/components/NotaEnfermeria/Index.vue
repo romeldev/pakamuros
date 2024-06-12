@@ -1,6 +1,8 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/>
+        <!-- <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/> -->
+        <ResourceForm ref="ResourceForm" @submited="handleSubmited" />
+        
 
 
         <ResourceEdit ref="ResourceEdit"   @click:crud="handleCrud"   />
@@ -55,28 +57,62 @@ export default {
             // Esto podría ser una llamada a la API o simplemente reevaluar los props
             console.log("Recargando los datos de la lista...");
         },
+
         handleCrud(event) {
-            console.log(event)
-            if (event.action === 'edit') {
-                // this.currentItem = event.item;
-                // this.isEditing = true
-                this.$refs.ResourceEdit.open2(event);
+      if (event.action === 'edit' || event.action === 'show') {
+        this.$refs.ResourceEdit.open2(event);
+      } else if (event.action === 'delete' || event.action === 'create' || event.action === 'cerrarnota') {
+        this.$refs.ResourceForm.open(event);
+      } else {
+        this.$refs.ResourceForm.open(event);
+      }
+    },
+    handleSubmited({ action, item, index }) {
+      console.log('Acción:', action);
+      console.log('Ítem:', item);
+      console.log('Índice:', index);
 
-            }  else if (event.action === 'delete' || event.action === 'create' || event.action ===  'cerrarnota') {
-                // this.$refs.ResourceForm.open(event.action,event.item, `Desea ${event.action === 'create' ? 'abrir una nueva' : 'eliminar esta'} nota de enfermería para el paciente`);
-                this.$refs.ResourceForm.open(event);
+      this.$refs.ResourceList.updateItem({ action, item, index });
 
-            }  
-            else {
-                // this.$refs.ResourceForm.open(event.action,event.item,'');
-                this.$refs.ResourceForm.open(event);
-
-            }
-        },
-        closeEditForm() {
-            this.isEditing = false;
-            this.currentItem = null;
+      if (action === 'create' || action === 'cerrarnota' || action === 'delete') {
+        // Lógica para actualizar la interfaz o manejar el estado de readMode
+        if (item.estado === 'abierto') {
+          // Actualiza el estado de readMode u otros estados según sea necesario
+          this.readMode = false;
+        } else {
+          this.readMode = true;
         }
+      }
+    },
+    closeEditForm() {
+      this.isEditing = false;
+      this.currentItem = null;
     }
+  }
 }
+    //     handleCrud(event) {
+    //         console.log(event)
+    //         if (event.action === 'edit') {
+    //             // this.currentItem = event.item;
+    //             // this.isEditing = true
+    //             this.$refs.ResourceEdit.open2(event);
+
+    //         }  else if (event.action === 'delete' || event.action === 'create' || event.action ===  'cerrarnota') {
+    //             // this.$refs.ResourceForm.open(event.action,event.item, `Desea ${event.action === 'create' ? 'abrir una nueva' : 'eliminar esta'} nota de enfermería para el paciente`);
+    //             this.$refs.ResourceForm.open(event);
+
+    //         }  
+    //         else {
+    //             // this.$refs.ResourceForm.open(event.action,event.item,'');
+    //             this.$refs.ResourceForm.open(event);
+
+    //         }
+    //     },
+    //     closeEditForm() {
+    //         this.isEditing = false;
+    //         this.currentItem = null;
+    //     }
+    // }
+    
+
 </script>

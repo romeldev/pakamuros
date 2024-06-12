@@ -79,7 +79,7 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Ver</v-list-item-title>
                                 </v-list-item>
-                                <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                <v-list-item @click="generaReporte(item)">
                                     <v-list-item-title>
                                         <v-icon left>mdi mdi-printer theme--light</v-icon>
                                         Imprimir
@@ -139,6 +139,7 @@ export default {
 
     mounted() {
         this.getData()
+        console.log('66666--->')
         // this.$nextTick(() => {
         //     this.$refs.SignosVitalesGrafica.open()
         // })
@@ -211,9 +212,12 @@ export default {
         },
        
         generaReporte(item) {
-            console.log(item)
+            console.log('pdf-->',item)
             // window.open(`/common/consentimientos/pdf`);
-            window.open(`/enfermeria/nota/pdf/${item.id}`);
+            // window.open(`/enfermeria/nota/pdf/${item.id}`,"_blank");
+            window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
+        //     window.open(/externa/atenciones/reporte/his/${id}, "_blank");
+
         },
         updateItem({action, item, index}){
             if(action=='create'){
