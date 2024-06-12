@@ -530,7 +530,13 @@ public function index(Request $request)
                 return response()->json(['response' => 'error', 'message' => $e->getMessage()]);
             }
         }
-        
+        public function get_nombre_paciente($id)
+        {
+            $atenciones = Atencion::with('paciente')->where('IdAtencion', $id)->get();
+            return response()->json($atenciones);
+
+         
+        }
         
 
 }

@@ -14,24 +14,12 @@
 
                     <v-col cols="12" sm="6">
 
-                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
+                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura" :min="today" :max="today"
                             style="background-color: white; margin-right: 20px;"></v-text-field>
 
-                        <!-- <v-text-field    label="Fecha Apertura" hide-details="auto" dense outlined 
-                    type="date" v-model="form.FechaApertura" :loading="form.busy"
-                   :error-messages="form.errors.get('FechaApertura')">
-                   </v-text-field> -->
+                      
                     </v-col>
-                    <!-- <v-row>
-                        <v-col cols="12">
-
-                            <v-card class="pa-3" style="width: 100%; resize: vertical; background-color: white;"  >
-                                <v-card-text>
-                                    ¿Desea abrir una nueva nota de enfermería para el paciente {{ form.ApellidosNombres }}?
-                                </v-card-text>
-                            </v-card>
-                        </v-col>
-                    </v-row> -->
+              
                     <v-row>
                         <v-col cols="12">
                             <div class="message-box">
@@ -87,6 +75,7 @@ export default {
             loading: false,
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
+            today: this.getTodayDate(),
             form: new Form({
                 FechaApertura: null,
                 FechaCierre: null,
@@ -155,6 +144,14 @@ export default {
     },
 
     methods: {
+
+        getTodayDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        },
         rangeStr(vn) {
             let range = this.rangeArr(vn)
 
@@ -189,8 +186,8 @@ export default {
         },
 
         async open({ action = 'create', item = null, index = null, mensaje = null }) {
-            console.log('Accion:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-            //             console("hola")
+            // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
+            //             console("hola")e
 
             this.form.clear()
             this.form.reset()
@@ -198,19 +195,28 @@ export default {
             this.action = action
             //  this.ingreso = ingreso
             this.contenido = mensaje
-            this.paciente = item.atenciones[0].NombrePaciente
+
+            // if(item.atenciones[0].NombrePacient){
+            //     this.paciente = item.atenciones[0].NombrePacient    //obtener nombre paciente
+            // }else{
+            //     this.obtengonombrepaciente(item.IdAtencion);
+            // }
+
+            this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
+
 
             if (action === 'create') {
                 this.form.IdAtencion = item.IdAtencion
                 //  this.form.IdServicio = item.IdServicio
                 this.form.IdSignoVital = item.IdSignoVital
-                
+                this.FechaApertura = item.FechaApertura
                 this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
             else if (action === 'cerrarnota') {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
 
                 this.idnota=item.IdNota
+                this.FechaApertura = item.FechaCierre
 
             }
             else {
@@ -228,6 +234,23 @@ export default {
                 }
             }
 
+        },
+
+       async obtengonombrepaciente(id){
+            axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
+                let rpta = response.data[0].paciente
+                let segundonombre = (rpta.SegundoNombre != null) ? rpta.SegundoNombre : '';
+                let tercernombre = (rpta.TercerNombre != null) ? rpta.TercerNombre : '';
+                let nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre
+                console.log('nombrepaciente===>',nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
+                // console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
+                this.paciente = nombrepaciente;
+            })
+            .catch(error => {
+                // Manejar errores en la solicitud
+                console.error('Error al eliminar detalle:', error);
+            });
+            
         },
 
 

@@ -162,7 +162,7 @@
                                     <span class="font-weight-bold">I (INTERVENCIONES)</span>
                             <v-card-text>
                                 <div class="reg-sanitario-item">
-                                    <v-text-field label="Fecha " type="date"  v-model="form.FechaRegistroInter" class="fecha-field"  style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field label="Fecha " type="date" :min="minDateApertura"  v-model="form.FechaRegistroInter" class="fecha-field"  style="background-color: white; margin-right: 10px;"></v-text-field>
                                     <v-text-field 
                                         v-model="form.DescripcionInterv" 
                                         label="Ingresar Intervención"
@@ -177,7 +177,7 @@
                                 <!-- <div v-for="(item, index) in regSanitarioList" :key="index">
                                     <v-label>{{ item }}</v-label> -->
                                     <div v-for="(item, index) in DescripcionIntervList" :key="index" class="reg-sanitario-item">
-                                        <v-text-field label="Fecha " type="date"  v-model="item.fecha"  class="fecha-field"    style="background-color: white; margin-right: 10px;"></v-text-field>
+                                        <v-text-field label="Fecha " type="date" :min="minDateApertura"  v-model="item.fecha"  class="fecha-field"    style="background-color: white; margin-right: 10px;"></v-text-field>
                                         <v-text-field
                                             label="Ingresar evolución de la intervenciones"
                                             hide-details="auto"
@@ -295,6 +295,8 @@ export default {
             currentItem: null,
             currentIndex: null,
             currentMessage: '',
+            cont: -1,
+            minDateApertura: '',
             form: new Form({
                 FechaApertura: null,
                 IdResponsable: null,
@@ -328,7 +330,6 @@ export default {
 
         }
     },
-
     computed: {
         ...mapState({
             triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
@@ -473,7 +474,7 @@ export default {
         removeDescripcion(tipo,item) {
             console.log('tipotipo===>',tipo)
             console.log('item===>',item)
-     
+
             if(tipo == 'analisis'){
                 this.removeAnalisis(item);
             }
@@ -637,9 +638,18 @@ export default {
             }
          },
 
-     
+          // removeRegSanitario(tipo,pos){
+
+        //     if(tipo == 'analisis'){
+        //         console.log('vep===>',pos)
+        //         let elemenoanalisis = this.DescricionDiagList;
+        //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
+        //     }
+
+        // },
          async removeAnalisis(item) {
-            console.log('Item received:', item); // Log the entire item object
+            console.log('Item received:', item.cont); // Log the entire item object
+
 
             // Check if the item has a valid idnotadiagnostico property
             if (typeof item.idnotadiagnostico === 'undefined' || item.idnotadiagnostico === null) {
@@ -661,12 +671,20 @@ export default {
                 let rpta = response.data;
                 console.log('Response data:', rpta); // Log the response data
                 console.log('Response status:', rpta.response); // Log the specific response status
+
+                    
+
+                let elemenoanalisis = this.DescricionDiagList;
+                item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
+
+                
             } catch (error) {
                 console.error('Error while deleting the record:', error);
             }
         },
         async removePlan(item) {
-            console.log('Item received:', item); // Log the entire item object
+            // console.log('Item received:', item); // Log the entire item object
+            // return;
 
             // Check if the item has a valid idnotadiagnostico property
             if (typeof item.idnotaplan === 'undefined' || item.idnotaplan === null) {
@@ -687,6 +705,20 @@ export default {
                 let rpta = response.data;
                 console.log('Response data:', rpta); // Log the response data
                 console.log('Response status:', rpta.response); // Log the specific response status
+
+                let elemenoanalisis = this.DescripcionPlanList;
+                item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
+
+
+        //         console.log('vep===>',pos)
+        //         let elemenoanalisis = this.DescricionDiagList;
+        //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
+
+
+
+
+
+
             } catch (error) {
                 console.error('Error while deleting the record:', error);
             }
@@ -866,15 +898,7 @@ export default {
 
 
 
-        // removeRegSanitario(tipo,pos){
-
-        //     if(tipo == 'analisis'){
-        //         console.log('vep===>',pos)
-        //         let elemenoanalisis = this.DescricionDiagList;
-        //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
-        //     }
-
-        // },
+   
   
 
 
@@ -913,6 +937,10 @@ export default {
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
             }else{
+
+                this.minDateApertura = this.convertirFecha(item.FechaApertura);
+
+
                 // this.form.fill(JSON.parse(JSON.stringify(item)))
                 console.log('editoooooo==>',item)
                 this.form.DatosSubjetivos = item.DatosSubjetivos;
@@ -922,7 +950,9 @@ export default {
                 this.DescripcionEvolList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaEvaluacion.forEach(ev => {
+                    this.cont++;
                     this.DescripcionEvolList.push({
+                        cont: this.cont,
                         fecha: this.convertirFecha(ev.FechaRegistro) || '',  // Asegúrate de que esta propiedad existe y tiene el formato correcto
                         descripcion: ev.Descripcion || '',
                         idnota: ev.IdNota || '',
@@ -937,7 +967,9 @@ export default {
                 this.DescripcionIntervList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaIntervencion.forEach(inter => {
+                    this.cont++;
                     this.DescripcionIntervList.push({
+                        cont: this.cont,
                         fecha: this.convertirFecha(inter.FechaRegistro) || '',  // Asegúrate de que esta propiedad existe y tiene el formato correcto
                         descripcion: inter.Descripcion || '',
                         idnota: inter.IdNota || '',
@@ -949,7 +981,9 @@ export default {
                 this.DescripcionPlanList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaPlan.forEach(plan => {
+                    this.cont++;
                     this.DescripcionPlanList.push({
+                        cont: this.cont,
                         descripcion: plan.Descripcion, 
                         idnota: plan.IdNota,
                         idnotaplan: plan.IdNotaPlan
@@ -959,7 +993,9 @@ export default {
                 this.DescricionDiagList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaDiagnostico.forEach(diag => {
+                    this.cont++;
                     this.DescricionDiagList.push({
+                        cont: this.cont,
                         descripcion: diag.Descripcion || '',
                         idnota: diag.IdNota || '',
                         idnotadiagnostico: diag.IdNotaDiagnostico || ''
