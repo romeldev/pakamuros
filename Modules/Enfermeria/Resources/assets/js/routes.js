@@ -57,6 +57,11 @@ export default [
                 name: "enfermeria.atencion.kardex-recetas",
                 component: require('@moduleEnfermeria/views/atencion/kardex-recetas').default,
             },
+            {
+                path: "balance-hidrico",
+                name: "enfermeria.atencion.balance-hidrico",
+                component: require('@moduleEnfermeria/views/atencion/balance-hidrico').default,
+            },
         ]
     },
 ];
