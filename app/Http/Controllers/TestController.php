@@ -18,11 +18,24 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        dd('test...');
-        $paquete = Paquete::find(403);
+        $url = 'http://127.0.0.1:5500/example/sv.html';
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->loadFile($url);
+        $pdf->setOption('margin-top', '10mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('margin-bottom', '10mm');
+        $pdf->setOption('footer-left', 'Romel Diaz');
+        // cargar js
+        $pdf->setOption('enable-javascript', true);
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        return $pdf->inline();
 
 
-        dd($paquete->toArray());
+        // dd('test...');
+        // $paquete = Paquete::find(403);
+        // dd($paquete->toArray());
     }
 
     public function testPdfWriteText()
