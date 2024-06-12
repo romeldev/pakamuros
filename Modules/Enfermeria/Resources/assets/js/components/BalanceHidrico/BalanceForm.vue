@@ -17,6 +17,9 @@
                     <v-col cols="12" sm="6">
                         <Egreso />
                     </v-col>
+                    <v-col class="text-center" cols="12" sm="6">
+                        <strong>BALANCE =</strong> 
+                    </v-col>
                 </v-row>
             </v-card-text>
         </v-card>

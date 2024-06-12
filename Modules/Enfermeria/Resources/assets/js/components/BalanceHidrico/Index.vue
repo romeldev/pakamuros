@@ -13,7 +13,7 @@
 <script>
 
 import ResourceForm from './BalanceForm.vue'
-import ResourceList from './SignoVitalList.vue'
+import ResourceList from './BalanceList.vue'
 
 export default {
     props: {

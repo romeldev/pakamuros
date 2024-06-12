@@ -43,7 +43,7 @@
             </tr>
 
             <tr>
-               <td rowspan="3" class="vertical-text text-center">DRENAJE</td>
+               <td style="width: 8%;" rowspan="3" class="vertical-text text-center">DRENAJE</td>
                <td>A</td>
                <td></td>
                <td></td>
@@ -66,7 +66,7 @@
                 <td></td>
             </tr>
             <tr>
-               <td rowspan="2" class="vertical-text text-center">OTROS EGRESOS</td>
+               <td style="font-size: 11px;" rowspan="2" class="vertical-text text-center">OTROS <br> EGRESOS</td>
                <td>A</td>
                <td></td>
                <td></td>
@@ -76,6 +76,55 @@
 
             <tr>
                <td>B</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center">PERDIDAS INSENSIBLES</td>
+               <td>Basales</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td>Fiebre/Febrícula</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td>Taquipnea</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td>VM/Traqueotomía</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td>Sudoración/Diaforesis</td>
+               <td></td>
+               <td></td>
+               <td></td> 
+               <td></td> 
+            </tr>
+
+            <tr>
+               <td colspan="2"><strong>TOTAL DE EGRESOS</strong></td>
                <td></td>
                <td></td>
                <td></td> 
