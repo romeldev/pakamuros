@@ -157,5 +157,9 @@ class SaldoDetallado extends ModelSIGH
     {
         return $this->belongsTo(DetalleInventario::class, "FechaVencimiento", "FechaVencimiento");
     }
-    
+
+    public function almacen(){
+        return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+    }
+
 }

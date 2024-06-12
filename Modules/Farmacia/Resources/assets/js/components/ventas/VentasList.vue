@@ -78,6 +78,7 @@
                 </template>
             </CDataTable>
             <CPrintTicket ref="PrintTicket" />
+            <ModalProductoVencido ref="ProductoVencido" />
         </v-card-text>
     </v-card>
 </template>

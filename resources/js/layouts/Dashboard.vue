@@ -251,6 +251,7 @@ export default {
         },
 
         logout() {
+            this.$store.commit("farmacia/maestras/SET_SHOW_PRODUCTO_VENCIDO", true);
             const crsfToken = document
                 .querySelector('meta[name="csrf-token"]')
                 .getAttribute("content");
