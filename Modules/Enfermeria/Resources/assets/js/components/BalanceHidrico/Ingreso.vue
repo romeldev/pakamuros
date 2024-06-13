@@ -259,10 +259,7 @@
 
 export default {
     props: {
-        /*IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },*/
-        Parametros: { type: Array, default: () => []}
+        parametros: { type: Array, default: () => []},
     },
     data() {
         return {
@@ -284,7 +281,7 @@ export default {
                 AguaOx: [],
             }),
 
-            Dieta: null,
+            /*Dieta: null,
             Hidratacion: null,
             TratamientoVOE: null,
             NaCl: null,
@@ -297,19 +294,17 @@ export default {
             HEM02: null,
             TratamientoVPA: null,
             Nutricion: null,
-            AguaOx: null,
+            AguaOx: null,*/
             
             turno: ['M','T','N']
         }
     },
 
     mounted(){
-        console.log('parametros::'+this.Parametros);
+        //console.log('parametros::'+JSON.stringify(this.parametros));
+        console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
     },
 
-    created(){
-        console.log('parametros2::'+this.Parametros);
-    }
 
 }
 </script>

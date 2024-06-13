@@ -12,12 +12,12 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
-                        <Ingreso v-if="meta.ParametrosIngreso" :Parametros="meta.ParametrosIngreso" />
+                        <Ingreso v-if="meta.ParametrosIngreso.length > 0" :parametros="meta.ParametrosIngreso" />
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <Egreso v-if="meta.ParametrosEgreso" :Parametros="meta.ParametrosEgreso" />
+                        <Egreso v-if="meta.ParametrosEgreso.length > 0" :parametros="meta.ParametrosEgreso" />
                     </v-col>
-                    <v-col class="text-center" cols="12" sm="6">
+                    <v-col v-if="meta.ParametrosEgreso.length > 0" class="text-center" cols="12" sm="6">
                         <strong>BALANCE =</strong> 
                     </v-col>
                 </v-row>
@@ -54,14 +54,9 @@ export default {
             meta:{
                 ParametrosIngreso: [],
                 ParametrosEgreso: []
-            }
+            },
+            message: 'xxxx'
         }
-    },
-
-    computed: {
-        commonLabels() {
-            return this.items.map(item => this.$moment(item.Fecha).format('DD-MMM HH:mm A') )
-        },
     },
 
     methods: {
@@ -85,7 +80,6 @@ export default {
                 }
                 const {data} = await this.form.get('/enfermeria/common', {params})
                 this.meta = data
-                console.log('Ingreso::'+JSON.stringify(this.meta.ParametrosIngreso));
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)

@@ -141,9 +141,7 @@
 
 export default {
     props: {
-        IdAtencion: { type: Number },
-        Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
+        parametros: { type: Array, default: () => []}
     },
 
 }
