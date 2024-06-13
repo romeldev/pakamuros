@@ -2,7 +2,6 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
@@ -25,7 +24,7 @@ class CreateBhParametros extends Migration
             $table->string('G2')->nullable();
             $table->integer('Orden');
 
-            DB::table('BhParametros')->insert([
+            BalanceHidricoParametro::insert([
                 ['Nombre' => 'DIETA',           'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null, 'Editable'=> false, 'Orden'=>1],
                 ['Nombre' => 'HIDRATACION',     'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>2],
                 ['Nombre' => 'TRATAMIENTO',     'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>3],
