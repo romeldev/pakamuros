@@ -103746,7 +103746,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       items: [],
       form: new Form({
         Transfusiones: null
-      })
+      }),
+      meta: {
+        ParametrosIngreso: [],
+        ParametrosEgreso: []
+      }
     };
   },
   computed: {
@@ -103765,8 +103769,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _this2.dialog = true;
-              _this2.getData();
-              // this.items = this.fakeItems()
+              _this2.getMeta();
             case 2:
             case "end":
               return _context.stop();
@@ -103780,97 +103783,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.config.reset();
       this.config.clear();
     },
-    getData: function getData() {
+    getMeta: function getMeta() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var params, _yield$axios$get, data;
+        var params, _yield$_this3$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this3.items = [];
               _this3.loading = true;
               params = {
-                IdAtencion: _this3.IdAtencion
+                service: 'getMetaBalanceHidrico'
               };
-              _context2.next = 6;
-              return axios.get(_this3.apiResource, {
+              _context2.next = 5;
+              return _this3.form.get('/enfermeria/common', {
                 params: params
               });
-            case 6:
-              _yield$axios$get = _context2.sent;
-              data = _yield$axios$get.data;
-              _this3.items = data.data.sort(function (a, b) {
-                return new Date(a.Fecha) - new Date(b.Fecha);
-              });
-              _this3.config.data.pa = {
-                labels: _this3.commonLabels,
-                datasets: [{
-                  type: 'bar',
-                  label: 'Presion Arterial',
-                  backgroundColor: '#F5DAFC',
-                  borderColor: '#F0C5FD',
-                  borderWidth: 1,
-                  data: _this3.items.map(function (x) {
-                    return [x.PresionSistolica, x.PresionDiastolica];
-                  })
-                }]
-              };
-              _this3.config.data.temp = {
-                labels: _this3.commonLabels,
-                datasets: [{
-                  type: 'line',
-                  label: 'Temperatura',
-                  borderColor: '#FD7872',
-                  fill: false,
-                  lineTension: 0,
-                  data: _this3.items.map(function (x) {
-                    return x.Temp;
-                  })
-                }]
-              };
-              _this3.config.data.fc = {
-                labels: _this3.commonLabels,
-                datasets: [{
-                  type: 'line',
-                  label: 'Fre.Cardiaca',
-                  borderColor: '#3CB847',
-                  fill: false,
-                  lineTension: 0,
-                  data: _this3.items.map(function (x) {
-                    return x.Fc;
-                  })
-                }]
-              };
-              _this3.config.data.fr = {
-                labels: _this3.commonLabels,
-                datasets: [{
-                  type: 'line',
-                  label: 'Fre.Respiratoria',
-                  borderColor: '#ECDF21',
-                  fill: false,
-                  lineTension: 0,
-                  data: _this3.items.map(function (x) {
-                    return x.Fr;
-                  })
-                }]
-              };
-              _context2.next = 19;
+            case 5:
+              _yield$_this3$form$ge = _context2.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.meta = data;
+              console.log('Ingreso::' + JSON.stringify(_this3.meta.ParametrosIngreso));
+              _context2.next = 15;
               break;
-            case 15:
-              _context2.prev = 15;
+            case 11:
+              _context2.prev = 11;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
               _this3.$toast('error', _context2.t0.message);
-            case 19:
-              _context2.prev = 19;
+            case 15:
+              _context2.prev = 15;
               _this3.loading = false;
-              return _context2.finish(19);
-            case 22:
+              return _context2.finish(15);
+            case 18:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 15, 19, 22]]);
+        }, _callee2, null, [[0, 11, 15, 18]]);
       }))();
     }
   }
@@ -104139,15 +104088,14 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    IdAtencion: {
-      type: Number
-    },
-    Atencion: {
-      type: Object
-    },
-    readMode: {
-      type: Boolean,
-      "default": false
+    /*IdAtencion: { type: Number },
+    Atencion: { type: Object },
+    readMode: { type: Boolean, default: false },*/
+    Parametros: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     }
   },
   data: function data() {
@@ -104170,8 +104118,28 @@ __webpack_require__.r(__webpack_exports__);
         Nutricion: [],
         AguaOx: []
       }),
+      Dieta: null,
+      Hidratacion: null,
+      TratamientoVOE: null,
+      NaCl: null,
+      Dextrosa: null,
+      SOL01: null,
+      SOL02: null,
+      Pg: null,
+      PfC: null,
+      HEM01: null,
+      HEM02: null,
+      TratamientoVPA: null,
+      Nutricion: null,
+      AguaOx: null,
       turno: ['M', 'T', 'N']
     };
+  },
+  mounted: function mounted() {
+    console.log('parametros::' + this.Parametros);
+  },
+  created: function created() {
+    console.log('parametros2::' + this.Parametros);
   }
 });
 
@@ -226928,12 +226896,20 @@ var render = function render() {
       cols: "12",
       sm: "6"
     }
-  }, [_c("Ingreso")], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm.meta.ParametrosIngreso ? _c("Ingreso", {
+    attrs: {
+      Parametros: _vm.meta.ParametrosIngreso
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
     }
-  }, [_c("Egreso")], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm.meta.ParametrosEgreso ? _c("Egreso", {
+    attrs: {
+      Parametros: _vm.meta.ParametrosEgreso
+    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
     staticClass: "text-center",
     attrs: {
       cols: "12",

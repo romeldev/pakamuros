@@ -16,6 +16,9 @@ class BalanceHidricoParametro extends ModelBase {
     protected $primaryKey = 'IdParametro';
 
     public $timestamps = false;
+    
+    CONST INGRESO = 'I';
+    CONST EGRESO  = 'E';
 
     protected $fillable = [
         'Nombre',

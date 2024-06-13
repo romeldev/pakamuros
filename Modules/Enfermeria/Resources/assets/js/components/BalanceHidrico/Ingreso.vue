@@ -259,9 +259,10 @@
 
 export default {
     props: {
-        IdAtencion: { type: Number },
+        /*IdAtencion: { type: Number },
         Atencion: { type: Object },
-        readMode: { type: Boolean, default: false },
+        readMode: { type: Boolean, default: false },*/
+        Parametros: { type: Array, default: () => []}
     },
     data() {
         return {
@@ -282,10 +283,33 @@ export default {
                 Nutricion: [],
                 AguaOx: [],
             }),
+
+            Dieta: null,
+            Hidratacion: null,
+            TratamientoVOE: null,
+            NaCl: null,
+            Dextrosa: null,
+            SOL01: null,
+            SOL02: null,
+            Pg: null,
+            PfC: null,
+            HEM01: null,
+            HEM02: null,
+            TratamientoVPA: null,
+            Nutricion: null,
+            AguaOx: null,
             
             turno: ['M','T','N']
         }
     },
+
+    mounted(){
+        console.log('parametros::'+this.Parametros);
+    },
+
+    created(){
+        console.log('parametros2::'+this.Parametros);
+    }
 
 }
 </script>

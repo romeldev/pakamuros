@@ -12,10 +12,10 @@
             <v-card-text class="pt-3">
                 <v-row>
                     <v-col cols="12" sm="6">
-                        <Ingreso />
+                        <Ingreso v-if="meta.ParametrosIngreso" :Parametros="meta.ParametrosIngreso" />
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <Egreso />
+                        <Egreso v-if="meta.ParametrosEgreso" :Parametros="meta.ParametrosEgreso" />
                     </v-col>
                     <v-col class="text-center" cols="12" sm="6">
                         <strong>BALANCE =</strong> 
@@ -49,7 +49,12 @@ export default {
 
             form:  new Form({
                 Transfusiones: null,
-            })
+            }),
+
+            meta:{
+                ParametrosIngreso: [],
+                ParametrosEgreso: []
+            }
         }
     },
 
@@ -62,8 +67,7 @@ export default {
     methods: {
         async open(){
             this.dialog = true
-            this.getData()
-            // this.items = this.fakeItems()
+            this.getMeta()
         },
 
         close(){
@@ -73,73 +77,15 @@ export default {
             this.config.clear()
         },
 
-        async getData() {
+        async getMeta() {
             try {
-                this.items = []
                 this.loading = true
                 const params = {
-                    IdAtencion: this.IdAtencion
+                    service: 'getMetaBalanceHidrico', 
                 }
-                const {data} = await axios.get(this.apiResource, {params})
-                this.items = data.data.sort( (a, b) => new Date(a.Fecha) - new Date(b.Fecha))
-
-
-                this.config.data.pa = {
-                    labels: this.commonLabels,
-                    datasets: [
-                        {
-                            type: 'bar',
-                            label: 'Presion Arterial',
-                            backgroundColor: '#F5DAFC',
-                            borderColor: '#F0C5FD',
-                            borderWidth: 1,
-                            data: this.items.map(x => [x.PresionSistolica, x.PresionDiastolica]),
-                        },
-                    ]
-                }
-
-                this.config.data.temp = {
-                    labels: this.commonLabels,
-                    datasets: [
-                        {
-                            type: 'line',
-                            label: 'Temperatura',
-                            borderColor: '#FD7872',
-                            fill: false,
-                            lineTension: 0,
-                            data: this.items.map(x => x.Temp),
-                        },
-                    ]
-                }
-
-                this.config.data.fc = {
-                    labels: this.commonLabels,
-                    datasets: [
-                        {
-                            type: 'line',
-                            label: 'Fre.Cardiaca',
-                            borderColor: '#3CB847',
-                            fill: false,
-                            lineTension: 0,
-                            data: this.items.map(x => x.Fc),
-                        },
-                    ]
-                }
-
-                this.config.data.fr = {
-                    labels: this.commonLabels,
-                    datasets: [
-                        {
-                            type: 'line',
-                            label: 'Fre.Respiratoria',
-                            borderColor: '#ECDF21',
-                            fill: false,
-                            lineTension: 0,
-                            data: this.items.map(x => x.Fr),
-                        },
-                    ]
-                }
-
+                const {data} = await this.form.get('/enfermeria/common', {params})
+                this.meta = data
+                console.log('Ingreso::'+JSON.stringify(this.meta.ParametrosIngreso));
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)

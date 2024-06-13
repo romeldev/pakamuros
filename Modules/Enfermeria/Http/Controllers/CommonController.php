@@ -8,6 +8,7 @@ use App\SIGH\Models\Maestra\CondicionOcupacion;
 use App\SIGH\Models\Maestra\EstadoCama;
 use App\SIGH\Models\Maestra\TipoCama;
 use Illuminate\Http\Request;
+use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\NandaClase;
 use Modules\Enfermeria\Models\NandaDiagnostico;
 use Modules\Enfermeria\Models\NandaDominio;
@@ -138,6 +139,17 @@ class CommonController extends Controller
             ];
         });
 
+        return response()->json($data);
+    }
+
+    public function getMetaBalanceHidrico($request)
+    {
+        $data['ParametrosIngreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::INGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();
+        $data['ParametrosEgreso'] = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)
+                                                                    ->orderBy('Orden')
+                                                                    ->get();
         return response()->json($data);
     }
 }
