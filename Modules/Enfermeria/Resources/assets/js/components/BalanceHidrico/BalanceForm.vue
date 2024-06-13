@@ -48,7 +48,7 @@ export default {
             items: [],
 
             form:  new Form({
-                
+                Transfusiones: null,
             })
         }
     },
@@ -163,5 +163,26 @@ export default {
     }
     .form-celda {
         width: 15%;
+    }
+
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
+    }
+
+    .input-cell-center {
+        text-align-last:center !important;
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
     }
 </style>
