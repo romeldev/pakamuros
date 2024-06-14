@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Models;
 
+use Carbon\Carbon;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
@@ -34,7 +35,6 @@ class NotaEnfermeria extends ModelBase {
         'IdSignoVital',
         'IdNota',
         'Estado',
-      
     ];
 
     protected $casts = [
@@ -89,55 +89,56 @@ class NotaEnfermeria extends ModelBase {
     {
         return $this->hasMany(NotaDiagnostico::class, 'IdNota', 'IdNota');
     }
-  
 
-    public function saveData($request) {
-    
+    public function saveData($request)
+    {
+
         $atencion = Estancia::where('IdAtencion', $request->IdAtencion)
-        ->orderBy('Secuencia', 'desc')
-        ->first();
+            ->orderBy('Secuencia', 'desc')
+            ->first();
 
-            if (!$atencion) {
+        if (!$atencion) {
             return response()->json(['message' => 'No se encontró el registro de estancia para la atención proporcionada'], 404);
-    }
+        }
         $idServicio = $atencion->IdServicio;
         $secuencia = $atencion->Secuencia;
-    //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
+        //   Obtener el último registro de enf_signos_vitales para el IdAtencion dado
         $signoVital = SignoVital::where('IdAtencion', $request->IdAtencion)
-        ->orderBy('IdSignoVital', 'desc') 
-        ->first();
+            ->orderBy('IdSignoVital', 'desc')
+            ->first();
 
         if (!$signoVital) {
             return response()->json(['message' => 'No se encontró el registro de signos vitales para la atención proporcionada'], 404);
         }
         $idSignoVital = $signoVital->IdSignoVital;
- 
-            
+
+        // date_default_timezone_set('America/Lima');
+        // $horaActual = date('H:i:s'); // Obtiene la hora actual en formato HH:MM:SS
+
+        // date_default_timezone_set('America/Lima');
+        $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
+        // $fechacierre = $fecha . ' ' . $hora;//aqui se concadena la fecha y hora
+        // $fechahoracierre =  $request->FechaCierre;
+
         // Crear una nueva instancia de EnfNotas y asignar los valores
         $nota = new NotaEnfermeria();
         $nota->IdAtencion = $request->IdAtencion;
         $nota->IdServicio = $idServicio;
-        $nota->SecEstancia = $secuencia; 
-        $nota->IdSignoVital = $idSignoVital; 
-        $nota->IdResponsable = auth()->id(); 
-        // $this->IdResponsable = auth()->id();
-        $nota->FechaApertura = $request->FechaApertura;
-        $nota->FechaCierre = $request->FechaCierre;
-    // $nota->IdSignoVital = $request->IdSignoVital;
+        $nota->SecEstancia = $secuencia;
+        $nota->IdSignoVital = $idSignoVital;
+        $nota->IdResponsable = auth()->id();
+        //   $nota->FechaApertura = $fechahoraapertura;
+        $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
         $nota->DatosSubjetivos = $request->DatosSubjetivos;
         $nota->DatosObjetivos = $request->DatosObjetivos;
         $nota->Observacion = $request->Observacion;
-    //  $this->IdSignoVital = $request->IdSignoVital;
+        $nota->IdMedico = $request->IdMedico;
         $nota->Estado = 0;
-        // Asignar otros campos de la nota aquí
-
         // Guardar la nueva nota en la base de datos
         $nota->save();
-
         // Devolver la respuesta
         return $nota;
- 
-     }
+    }
 
     public function deleteData()
     {
