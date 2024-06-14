@@ -563,3 +563,10 @@ if (!function_exists('capitalize')) {
         return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
     }
 }
+
+
+
+function interpolar($x1, $y1, $x2, $y2, $x)
+{
+    return $y1 + ((($y2 - $y1) / ($x2 - $x1)) * ($x - $x1));
+}

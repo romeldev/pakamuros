@@ -52,6 +52,7 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/img', 'public/img')
     .copy('resources/sass/oficio.css', 'public/css/oficio.css')
     .copy('resources/sass/ticket.css', 'public/css/ticket.css')
+    .copy('resources/build', 'public/build')
     ;
 
     mix.version();

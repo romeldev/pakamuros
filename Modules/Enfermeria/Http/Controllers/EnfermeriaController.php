@@ -2,78 +2,43 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
-use Illuminate\Contracts\Support\Renderable;
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Http\Request;
+
+
+use Barryvdh\Snappy\Facades\SnappyPdf;
+
 
 class EnfermeriaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
-    public function index()
+    public function graficaSv(Request $request)
     {
-        return view('enfermeria::index');
-    }
+        $view = view('enfermeria::reports.grafica-sv.index');
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('enfermeria::create');
-    }
 
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
-    public function store(Request $request)
-    {
-        //
-    }
+        if($request->format=='html') return $view;
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('enfermeria::show');
-    }
+        $pdf = SnappyPdf::loadHTML($view->render());
+        $pdf->setOption('page-size', 'A4');
+        $pdf->setOption('margin-top', '8mm');
+        $pdf->setOption('margin-left', '8mm');
+        $pdf->setOption('margin-right', '8mm');
+        $pdf->setOption('margin-bottom', '0mm');
+        $pdf->setOption('footer-html', '<div></div>');
+        $pdf->setOption('footer-line', false);
+        return $pdf->inline();
 
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('enfermeria::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
-    public function destroy($id)
-    {
-        //
+        // $pdf = \App::make('snappy.pdf.wrapper');
+        // $pdf->setOption('page-size', 'A4');
+        // $pdf->setOption('margin-top', '8mm');
+        // $pdf->setOption('margin-left', '8mm');
+        // $pdf->setOption('margin-right', '8mm');
+        // $pdf->setOption('margin-bottom', '8mm');
+        // $pdf->setOption('footer-html', '<div></div>');
+        // $pdf->setOption('footer-line', false);
+        // $pdf->setOption('print-media-type', true);
+        // // $pdf->setOption('zoom', '1.3');
+        // $pdf->loadHTML($view);
+        // return $pdf->inline();
     }
 }

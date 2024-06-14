@@ -6,6 +6,8 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
@@ -18,24 +20,15 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        $url = 'http://127.0.0.1:5500/example/sv.html';
-
-        $pdf = \App::make('snappy.pdf.wrapper');
-        $pdf->loadFile($url);
-        $pdf->setOption('margin-top', '10mm');
-        $pdf->setOption('margin-left', '10mm');
-        $pdf->setOption('margin-right', '10mm');
-        $pdf->setOption('margin-bottom', '10mm');
-        $pdf->setOption('footer-left', 'Romel Diaz');
-        // cargar js
-        $pdf->setOption('enable-javascript', true);
-        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
-        return $pdf->inline();
+        // atenciones con mas de dos estancias
+        $atenciones = Atencion::query()
+            ->with('Estancias.Servicio')
+            ->where('IdTipoServicio', TipoServicio::EMERGENCIA)
+            ->has('Estancias', '>', 2)
+            ->first();
 
 
-        // dd('test...');
-        // $paquete = Paquete::find(403);
-        // dd($paquete->toArray());
+        dd($atenciones->toArray());
     }
 
     public function testPdfWriteText()
