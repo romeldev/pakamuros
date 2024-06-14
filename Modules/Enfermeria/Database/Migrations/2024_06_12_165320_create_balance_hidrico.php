@@ -1,0 +1,37 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+class CreateBalanceHidrico extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        Schema::create('BalanceHidrico', function (Blueprint $table) {
+            $table->bigIncrements('IdBalanceHidrico');
+            $table->unsignedBigInteger('IdAtencion');
+            $table->unsignedBigInteger('IdEstanciaHospitalaria');
+            $table->integer('IdUsuarioApertura');
+            $table->integer('IdUsuarioCierre')->nullable();
+            $table->integer('TotalIngreso')->nullable();
+            $table->integer('TotalEgreso')->nullable();
+            
+        });
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        Schema::dropIfExists('BalanceHidrico');
+    }
+}

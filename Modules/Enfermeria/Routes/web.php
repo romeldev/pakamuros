@@ -23,6 +23,8 @@ Route::prefix('enfermeria')->group(function() {
 
     Route::get('notas-enfermeria/cerrar-nota/{id}', 'NotaEnfermeriaController@cerrarestadonota');
     Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
+    Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
+
 
     Route::get('actualizar_notas_null/{id}/{detalle}/{campo}', 'NotaEnfermeriaController@updatenotasnull');
     Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
@@ -38,6 +40,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
+  
+    
 
     
 

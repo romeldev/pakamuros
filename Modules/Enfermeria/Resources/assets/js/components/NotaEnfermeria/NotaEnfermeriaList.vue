@@ -6,11 +6,6 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
-                <v-icon left>mdi-chart-line</v-icon> Grafica
-                controlestadoabierto
-            </v-btn> -->
-
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto===0">
                 <v-btn rounded class="ml-3" x-small color="primary"
@@ -79,7 +74,7 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Ver</v-list-item-title>
                                 </v-list-item>
-                                <v-list-item @click="generaReporte(item)" v-if="$canItem('Fuas', 'Consultar')">
+                                <v-list-item @click="generaReporte(item)">
                                     <v-list-item-title>
                                         <v-icon left>mdi mdi-printer theme--light</v-icon>
                                         Imprimir
@@ -139,9 +134,7 @@ export default {
 
     mounted() {
         this.getData()
-        // this.$nextTick(() => {
-        //     this.$refs.SignosVitalesGrafica.open()
-        // })
+        console.log('66666--->')
     },
 
     methods: {
@@ -162,11 +155,7 @@ export default {
 
             this.$emit('click:crud', {action, item, index,mensaje})
         },
-    
 
-    //     showEditForm() {
-    //   this.currentForm = 'edit';
-    // },
   
         async getData() {
             try {
@@ -211,9 +200,8 @@ export default {
         },
        
         generaReporte(item) {
-            console.log(item)
-            // window.open(`/common/consentimientos/pdf`);
-            window.open(`/enfermeria/nota/pdf/${item.id}`);
+            console.log('pdf-->',item)
+            window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
         },
         updateItem({action, item, index}){
             if(action=='create'){

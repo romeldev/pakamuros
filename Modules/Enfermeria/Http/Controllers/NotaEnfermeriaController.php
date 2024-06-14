@@ -158,10 +158,10 @@ public function index(Request $request)
             $msm = '';
             switch ($campo) {
                 case 'DatosSubjetivos':
-                    $msm = 'subjetivo guardado';
+                    $msm = 'Registro Exitoso';
                     break;
                 case 'DatosObjetivos':
-                    $msm = 'objetivo guardado';
+                    $msm = 'Registro Exitoso';
                     break;
                 
                 default:
@@ -530,7 +530,13 @@ public function index(Request $request)
                 return response()->json(['response' => 'error', 'message' => $e->getMessage()]);
             }
         }
-        
+        public function get_nombre_paciente($id)
+        {
+            $atenciones = Atencion::with('paciente')->where('IdAtencion', $id)->get();
+            return response()->json($atenciones);
+
+         
+        }
         
 
 }
