@@ -27,11 +27,13 @@ class BalanceHidricoParametro extends ModelBase {
         'G1',
         'G2',
         'Orden',
+        'Codigo',
     ];
 
     protected $casts = [
         'Orden' => 'integer',
         'Editable' => 'boolean',
+        'Codigo' => 'string',
     ];
 
 }

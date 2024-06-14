@@ -23,17 +23,12 @@ class Egreso24Request extends FormRequest
     {
         $rules = [
             'IdAtencion' => 'required|integer',
-            'Diuresis' => 'required|numeric',
-            'Deposicion' => 'required|numeric',
-            'Vomito' => 'required|numeric',
-            'Aspiracion' => 'required|numeric',
-            'Drenaje' => 'required|numeric',
-            'Otros1' => 'required|numeric',
-            'Otros2' => 'required|numeric',
             'IdEstancia' => 'required|integer',
-            'SecEstancia' => 'required|integer',
-            'IdResponsable' => 'required|integer',
             'FechaRegistro' => 'required|date',
+            'Detalles' => 'required|array|min:1',
+            'Detalles.*.Codigo' => 'required|string',
+            'Detalles.*.Valor' => 'required|numeric',
+            'Detalles.*.Descripcion' => 'required|string',
         ];
 
         return $rules;

@@ -4,7 +4,11 @@
             <SingosVitales :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
         </v-col>
         <v-col cols="12" sm="6" md="4">
-            <Egresos24 :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
+            <Egresos24
+                :IdAtencion="atencion.IdAtencion"
+                :IdEstancia="estancia.IdEstancia"
+                :Atencion="atencion"
+            />
         </v-col>
     </v-row>
 </template>
@@ -24,6 +28,7 @@ export default {
     computed: {
         ...mapState({
             atencion: (state) => state.enfermeria.atencion.atencion,
+            estancia: (state) => state.enfermeria.atencion.atencion?.EstanciaActual || {},
         }),
     },
 }

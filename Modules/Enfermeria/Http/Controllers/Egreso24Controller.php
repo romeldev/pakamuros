@@ -31,40 +31,40 @@ class Egreso24Controller extends Controller
     {
         DB::connection()->beginTransaction();
         try {
-            $signoVital = (new Egreso24())->saveData($request);
-            // return new Egreso24Resource($signoVital);
+            $egreso24 = (new Egreso24())->saveData($request);
+            return new Egreso24Resource($egreso24);
             DB::connection()->commit();
-            return new Egreso24Resource($signoVital);
+            return new Egreso24Resource($egreso24);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function show(Egreso24 $signoVital)
+    public function show(Egreso24 $egreso24)
     {
-        return new Egreso24Resource($signoVital);
+        return new Egreso24Resource($egreso24);
     }
 
-    public function update(Egreso24Request $request, Egreso24 $signoVital)
+    public function update(Egreso24Request $request, Egreso24 $egreso24)
     {
         DB::connection()->beginTransaction();
         try {
-            $signoVital->saveData($request);
-            // return new Egreso24Resource($signoVital);
+            $egreso24->saveData($request);
+            // return new Egreso24Resource($egreso24);
             DB::connection()->commit();
-            return new Egreso24Resource($signoVital);
+            return new Egreso24Resource($egreso24);
         } catch (\Exception $e) {
             DB::connection()->rollBack();
             return response()->json($e->getMessage(), 500);
         }
     }
 
-    public function destroy(Egreso24 $signoVital)
+    public function destroy(Egreso24 $egreso24)
     {
         DB::connection()->beginTransaction();
         try {
-            $deleted = $signoVital->deleteData();
+            $deleted = $egreso24->deleteData();
             // return response()->json([ 'deleted' => $deleted ]);
             DB::connection()->commit();
             return response()->json([ 'deleted' => $deleted ]);

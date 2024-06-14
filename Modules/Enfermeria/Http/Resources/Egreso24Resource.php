@@ -16,19 +16,24 @@ class Egreso24Resource extends JsonResource
     {
         return [
             'IdAtencion' => $this->IdAtencion,
-            'Diuresis' => $this->Diuresis,
-            'Deposicion' => $this->Deposicion,
-            'Vomito' => $this->Vomito,
-            'Aspiracion' => $this->Aspiracion,
-            'Drenaje' => $this->Drenaje,
-            'Otros1' => $this->Otros1,
-            'Otros2' => $this->Otros2,
+            'IdResponsable' => $this->IdResponsable,
             'IdEstancia' => $this->IdEstancia,
             'SecEstancia' => $this->SecEstancia,
-            'IdResponsable' => $this->IdResponsable,
             'FechaRegistro' => $this->FechaRegistro,
-
             'Reponsable' => $this->Responsable->ApellidosNombres,
+
+            'Diuresis' => $this->getDetalle('DIUR'),
+            'Deposicion' => $this->getDetalle('DEP'),
+            'Vomito' => $this->getDetalle('VOM'),
+            'Aspiracion' => $this->getDetalle('ASP'),
+            'Drenaje' => $this->getDetalle('DRE01'),
+            'Otros1' => $this->getDetalle('OE01'),
+            'Otros2' => $this->getDetalle('OE02'),
         ];
+    }
+
+    public function getDetalle($codigo)
+    {
+
     }
 }

@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="360" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -9,117 +9,53 @@
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-title>
-            <v-card-text class="pt-3">
-                <table width="100%" border="0">
-                    <tr>
-                        <td>Descripcion</td>
-                        <td>Valor</td>
-                    </tr>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            v-model="form.FechaRegistro"
+                            hide-details="auto"
+                            :error="form.errors.has('FechaRegistro')"
+                            :error-messages="form.errors.get('FechaRegistro')"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="12">
+                        <table width="100%" border="0">
+                            <thead>
+                                <tr>
+                                    <th class="center" width="150">DESCRIPCIÓN</th>
+                                    <th class="center">VALOR</th>
+                                </tr>
+                            </thead>
 
-                    <tr>
-                        <td>
-                            <v-input dense hide-details="auto">Diuresis</v-input>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Diuresis"
-                                hide-details="auto"
-                                :error="form.errors.has('Diuresis')"
-                                :error-messages="form.errors.get('Diuresis')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-input dense hide-details="auto">Deposición</v-input>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Deposicion"
-                                hide-details="auto"
-                                :error="form.errors.has('Deposicion')"
-                                :error-messages="form.errors.get('Deposicion')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-input dense hide-details="auto">Vómito</v-input>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Vomito"
-                                hide-details="auto"
-                                :error="form.errors.has('Vomito')"
-                                :error-messages="form.errors.get('Vomito')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-input dense hide-details="auto">Aspiración</v-input>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Aspiracion"
-                                hide-details="auto"
-                                :error="form.errors.has('Aspiracion')"
-                                :error-messages="form.errors.get('Aspiracion')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-input dense hide-details="auto">Drenaje</v-input>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Drenaje"
-                                hide-details="auto"
-                                :error="form.errors.has('Drenaje')"
-                                :error-messages="form.errors.get('Drenaje')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-text-field dense outlined
-                                placeholder="Otros 2"
-                                v-model="form.Otros1Nombre"
-                                hide-details="auto"
-                                :error="form.errors.has('Otros1Nombre')"
-                                :error-messages="form.errors.get('Otros1Nombre')"
-                            ></v-text-field>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Otros1"
-                                hide-details="auto"
-                                :error="form.errors.has('Otros1')"
-                                :error-messages="form.errors.get('Otros1')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>
-                            <v-text-field dense outlined
-                                placeholder="Otros 2"
-                                v-model="form.Otros2Nombre"
-                                hide-details="auto"
-                                :error="form.errors.has('Otros2Nombre')"
-                                :error-messages="form.errors.get('Otros2Nombre')"
-                            ></v-text-field>
-                        </td>
-                        <td>
-                            <v-text-field dense outlined
-                                v-model="form.Otros2"
-                                hide-details="auto"
-                                :error="form.errors.has('Otros2')"
-                                :error-messages="form.errors.get('Otros2')"
-                            ></v-text-field>
-                        </td>
-                    </tr>
-                </table>
+                            <tbody>
+                                <tr v-for="(detalle, key) in form.Detalles" :key="detalle.Codigo">
+                                    <td>
+                                        <v-input dense hide-details="auto">{{ detalle.Descripcion+' - '+key }}</v-input>
+                                    </td>
+                                    <td>
+                                        <v-text-field dense outlined
+                                            v-model="detalle.Valor"
+                                            hide-details="auto"
+                                            :error="form.errors.has(`Detalles.${key}.Valor`)"
+                                            :error-messages="form.errors.get(`Detalles.${key}.Valor`)"
+                                        ></v-text-field>
+                                    </td>
+                                </tr>
+                            </tbody>
+
+                            <tfoot>
+                                <tr>
+                                    <th>TOTAL</th>
+                                    <th>{{_total}}</th>
+                                </tr>
+                            </tfoot>
+        
+                        </table>
+                    </v-col>
+                </v-row>
+
             </v-card-text>
             <v-card-actions>
                 <v-spacer></v-spacer>
@@ -127,19 +63,16 @@
                     @click="onSubmit()"
                     v-if="action=='create'"
                     :loading="saving"
-                    :disabled="loadingForm"
                 >Guardar</v-btn>
                 <v-btn color="success"
                     @click="onSubmit()"
                     v-if="action=='edit'"
                     :loading="saving"
-                    :disabled="loadingForm"
                 >Actualizar</v-btn>
                 <v-btn color="error"
                     @click="onSubmit()"
                     v-if="action=='delete'"
                     :loading="saving"
-                    :disabled="loadingForm"
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
@@ -147,9 +80,6 @@
 </template>
 
 <script>
-
-import {mapState} from 'vuex'
-
 export default {
     data() {
         return {
@@ -161,127 +91,56 @@ export default {
             apiResource: '/enfermeria/egresos24',
 
             form: new Form({
-                IdSignoVital: null,
+                IdEgreso: null,
                 IdAtencion: null,
-                Temp: null,
-                Peso: null,
-                Talla: null,
-                Pulso: null,
-                Sato2: null,
-                Fc: null,
-                Fr: null,
-                PresionSistolica: null,
-                PresionDiastolica: null,
+                IdEstancia: null,
+                FechaRegistro: null,
+                Detalles: [],
             }),
 
-            index: null,
             action: null,
 
-            ingreso: {},
-
-            PESO: 1,    //no
-            TALLA: 2,   //no
-            PS: 4,
-            PD: 5,
-            TEMP: 6,
-            FC: 7,
-            FR: 8,
-            PULSO: 9,
-            SAT: 10,
+            meta: { Parametros: [] },
+            loadingMeta: false,
+            loadedMeta: false,
         }
     },
 
     computed: {
-        ...mapState({
-            triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
-        }),
+        _total(){
+            let diuresis = isNaN(parseFloat(this.form.Diuresis)) ? 0 : parseFloat(this.form.Diuresis);
+            let deposicion = isNaN(parseFloat(this.form.Deposicion)) ? 0 : parseFloat(this.form.Deposicion);
+            let vomito = isNaN(parseFloat(this.form.Vomito)) ? 0 : parseFloat(this.form.Vomito);
+            let aspiracion = isNaN(parseFloat(this.form.Aspiracion)) ? 0 : parseFloat(this.form.Aspiracion);
+            let drenaje = isNaN(parseFloat(this.form.Drenaje)) ? 0 : parseFloat(this.form.Drenaje);
+            let otros1 = isNaN(parseFloat(this.form.Otros1)) ? 0 : parseFloat(this.form.Otros1);
+            let otros2 = isNaN(parseFloat(this.form.Otros2)) ? 0 : parseFloat(this.form.Otros2);
 
-        edadDias() {
-            let tipoEdad = this.ingreso.IdTipoEdad
-            let edad = this.isNull(this.ingreso.Edad)? 0: parseInt(this.ingreso.Edad)
-            if(isNaN(edad)) edad = 0
-
-            if( !this.isNull(tipoEdad) ){
-                if( tipoEdad==1) { //anios
-                    return edad * 365
-                }
-                if( tipoEdad==2) { //mes
-                    return edad * 30
-                }
-                if( tipoEdad==3) { //dias
-                    return edad
-                }
-            }
-            return 0
-        },
-
-        _valoresNormales() {
-            const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
-
-            const EdadDias300Anios = 300 * 365;
-
-            return this.triajeValoresNormales.filter(x => {
-                const EdadFinalEnDia = x.EdadFinalEnDia!=null? x.EdadFinalEnDia: EdadDias300Anios
-
-                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
-
-                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
-
-                return matchSexo && matchEdad
-            })
-        },
-
-        loadingForm() {
-            return ( this.loadingMeta || this.loading);
-        },
-        vnPS() { return this.getValorNormal(this.PS) },
-        vnPD() { return this.getValorNormal(this.PD) },
-        vnFR() { return this.getValorNormal(this.FR) },
-        vnFC() { return this.getValorNormal(this.FC) },
-        vnSAT() { return this.getValorNormal(this.SAT) },
-        vnPulso() { return this.getValorNormal(this.PULSO) },
-        vnTemp() { return this.getValorNormal(this.TEMP) },
-
+            return diuresis + deposicion + vomito + aspiracion + drenaje + otros1 + otros2;
+        }
     },
 
     methods: {
-        rangeStr(vn) {
-            let range = this.rangeArr(vn)
-
-            if(range.length > 0) {
-                return '['+ range.join(' - ')+' ]'
-            }
-            return ''
-        },
-
-        rangeArr(vn) {
-            let range = []
-            if(vn){
-                range = [
-                    parseInt(vn.ValorNormalMinimo),
-                    parseInt(vn.ValorNormalMaximo),
-                ]
-            }
-            return range
-        },
-
-        getValorNormal(key) {
-            let range = []
-            let item = this._valoresNormales.find(x => x.IdTriajeVariable==key) || null
-            return item
-        },
-
-        async open({action='create', item=null, index=null, ingreso}){
+        async open({action='create', item=null}){
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
-            this.ingreso = ingreso
+
+            if(!this.loadedMeta) await this.getMeta()
+
             if(action==='create'){
+                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DD HH:mm')
                 this.form.IdAtencion = item.IdAtencion
-                this.form.Peso = item.Peso
-                this.form.Talla = item.Talla
-                this.form.Sato2 = item.Sato2
+                this.form.IdEstancia = item.IdEstancia
+                this.form.Detalles = this.meta.Parametros.map( item => {
+                    return {
+                        Codigo: item.Codigo,
+                        Descripcion: item.Descripcion,
+                        Editable: item.Editable,
+                        Valor: null,
+                    }
+                })
             }else{
                 this.form.fill(JSON.parse(JSON.stringify(item)))
             }
@@ -291,10 +150,7 @@ export default {
             this.form.clear()
             this.form.reset()
             this.action = null
-            this.item = null
-            this.index = null
             this.dialog = false
-            this.ingreso = {}
         },
 
         async onSubmit() {
@@ -307,14 +163,14 @@ export default {
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
-                    this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Egreso en 24 horas registrado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'edit'){
-                    this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
+                    this.$toast('success', 'Egreso en 24 horas actualizado!')
+                    this.$emit('submited', {action: this.action, item: data.data })
                 }else if( this.action== 'delete'){
-                    this.$toast('info', 'Signos Vitales Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$toast('info', 'Egreso en 24 horas eliminado!')
+                    this.$emit('submited', {action: this.action, item: this.form.data() })
                 }
 
                 this.$emit('submited', { item: data.data })
@@ -326,10 +182,25 @@ export default {
                 this.saving = false
             }
         },
+
+        async getMeta() {
+            try {
+                this.loadingMeta = true
+                const params = {
+                    service: 'getMetaEgreso24Form',
+                }
+                const {data} = await this.form.get('/enfermeria/common', {params})
+                this.meta = data
+            } catch (error) {
+                this.$toast('error', 'Ocurrion un error al cargar los metadatos')
+            } finally {
+                this.loadingMeta = false
+            }
+        },
     }
 }
 </script>
 
-<style>
+<style scoped>
 
 </style>

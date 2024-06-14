@@ -27,7 +27,7 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item }" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -38,19 +38,19 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item)">
                                 <v-list-item-icon>
                                     <v-icon>mdi-eye</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('edit', item)" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item)" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -68,6 +68,7 @@
 export default {
     props: {
         IdAtencion: { type: Number },
+        IdEstancia: { type: Number },
         Atencion: { type: Object },
         readMode: { type: Boolean, default: false },
     },
@@ -105,23 +106,15 @@ export default {
     },
 
     methods: {
-        clickCrud(action='create', item=null, index=null){
+        clickCrud(action='create', item=null){
             if(action=='create') {
-                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                // item = {
-                //     IdAtencion: this.IdAtencion,
-                //     Sato2: this.IdAtencion,
-                //     Talla: this.IdAtencion,
-                // }
+                item = {
+                    IdAtencion: this.IdAtencion,
+                    IdEstancia: this.IdEstancia,
+                }
             }
 
-            const ingreso = {
-                IdTipoEdad: this.Atencion.IdTipoEdad,
-                Edad: this.Atencion.Edad,
-                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
-            }
-
-            this.$emit('click:crud', {action, item, index, ingreso})
+            this.$emit('click:crud', {action, item})
         },
 
         async getData() {
@@ -139,15 +132,6 @@ export default {
             } finally {
                 this.loading = false
             }
-        },
-
-        openForm(action='create', item=null, index=null) {
-            if(action=='create') {
-                item = {
-                    IdEvolucion: this.IdEvolucion
-                }
-            }
-            this.$emit('click:crud',{action, item, index})
         },
 
         updateItem({action, item, index}){
