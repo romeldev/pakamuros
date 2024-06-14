@@ -3,11 +3,12 @@
 namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
+use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
 
-class BalanceHidricoParametro extends ModelBase {
+class BalanceHidrico extends ModelBase {
 
     use \Awobaz\Compoships\Compoships;
 
@@ -35,6 +36,31 @@ class BalanceHidricoParametro extends ModelBase {
         'FechaApertura' => 'datetime',
         'FechaCierre' => 'datetime',
     ];
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function ultimaEstancia()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia');
+    }
+
+    public function estancia()
+    {
+        return $this->hasMany(Estancia::class, 'IdEstanciaHospitalaria', 'IdEstanciaHospitalaria');
+    }
+
+    public function usuarioApertura()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioApertura', 'IdEmpleado')->withDefault();
+    }
+
+    public function usuarioCierre()
+    {
+        return $this->belongsTo(Empleado::class, 'IdUsuarioCierre', 'IdEmpleado')->withDefault();
+    }
 
 }
 
