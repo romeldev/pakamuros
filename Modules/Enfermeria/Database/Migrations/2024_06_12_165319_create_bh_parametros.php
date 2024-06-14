@@ -14,7 +14,7 @@ class CreateBhParametros extends Migration
      */
     public function up()
     {
-        Schema::create('BhParametros', function (Blueprint $table) {
+        Schema::create('EnfBhParametros', function (Blueprint $table) {
 
             $table->increments('IdParametro');
             $table->string('Nombre');
