@@ -67,4 +67,9 @@ Route::prefix('enfermeria')->group(function() {
         'kardex-registros' => 'kardexRegistro'
     ]);
 
+
+    // Balance Hidrico
+    Route::get('balance-hidrico', 'BalanceHidricoController@index');
+    //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
+
 });

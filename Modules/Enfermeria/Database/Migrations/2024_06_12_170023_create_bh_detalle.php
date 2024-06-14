@@ -18,7 +18,7 @@ class CreateBhDetalle extends Migration
             $table->unsignedBigInteger('IdBalanceHidrico');
             $table->integer('IdParametro');
             $table->string('Descripcion');
-            $table->integer('Valor');
+            $table->decimal('Valor', 8, 2); 
             $table->string('Turno',1);
             $table->dateTime('Fecha');
             $table->integer('IdUsuario');
