@@ -103768,7 +103768,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       meta: {
         ParametrosIngreso: [],
         ParametrosEgreso: []
-      }
+      },
+      tab: 0
     };
   },
   methods: {
@@ -106400,8 +106401,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
       if (tipo == 'evolucion') {
         this.saveEvoluciones();
-        //    this.editarEvoluciones();
       }
+      console.log("Registro exitoso: ".concat(type));
     },
     editDescripcion: function editDescripcion(tipo, item) {
       console.log('tipotipo===>', tipo);
@@ -106455,12 +106456,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 axios.get("/enfermeria/saveupdateEnfNotasEvaluaciones/".concat(JSON.stringify(data))).then(function (response) {
                   console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                   if (response.data.msms == 'success') {
-                    // this.DescripcionIntervList.push(detalle);
                     _this3.DescripcionEvolList.push({
                       fecha: fecha,
                       descripcion: detalle
                     });
-                    //  this.FechaRegistroInterList.push(fecha);
                     _this3.DescripcionEvol = '';
                     _this3.FechaRegistroEvol = '';
                   }
@@ -106711,10 +106710,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               console.log('Response status:', rpta.response); // Log the specific response status
               elemenoanalisis = _this5.DescripcionPlanList;
               item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
-
-              //         console.log('vep===>',pos)
-              //         let elemenoanalisis = this.DescricionDiagList;
-              //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
               _context8.next = 20;
               break;
             case 17:
@@ -106832,12 +106827,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 axios.get("/enfermeria/saveupdateEnfNotasIntervencion/".concat(JSON.stringify(data))).then(function (response) {
                   console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
                   if (response.data.msms == 'success') {
-                    // this.DescripcionIntervList.push(detalle);
                     _this6.DescripcionIntervList.push({
                       fecha: fecha,
                       descripcion: detalle
                     });
-                    //  this.FechaRegistroInterList.push(fecha);
                     _this6.DescripcionInterv = '';
                     _this6.FechaRegistroInter = '';
                   }
@@ -107007,8 +107000,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this11.form.IdSignoVital = item.IdSignoVital;
               } else {
                 _this11.minDateApertura = _this11.convertirFecha(item.FechaApertura);
-
-                // this.form.fill(JSON.parse(JSON.stringify(item)))
                 console.log('editoooooo==>', item);
                 _this11.form.DatosSubjetivos = item.DatosSubjetivos;
                 _this11.form.DatosObjetivos = item.DatosObjetivos;
@@ -107021,13 +107012,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this11.DescripcionEvolList.push({
                     cont: _this11.cont,
                     fecha: _this11.convertirFecha(ev.FechaRegistro) || '',
-                    // Asegúrate de que esta propiedad existe y tiene el formato correcto
                     descripcion: ev.Descripcion || '',
                     idnota: ev.IdNota || '',
                     idnotaevalucion: ev.IdNotaEvalucion || '',
                     combined: "".concat(ev.FechaRegistro || '', " - ").concat(ev.Descripcion || '')
-                    // fecha: ev.FechaRegistro, 
-                    // descripcion: ev.Descripcion
                   });
                 });
                 // Datos de la Tabla EnfNotasIntervenciones
@@ -107038,7 +107026,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   _this11.DescripcionIntervList.push({
                     cont: _this11.cont,
                     fecha: _this11.convertirFecha(inter.FechaRegistro) || '',
-                    // Asegúrate de que esta propiedad existe y tiene el formato correcto
                     descripcion: inter.Descripcion || '',
                     idnota: inter.IdNota || '',
                     idnotaintervencion: inter.IdNotaIntervencion || '',
@@ -107410,7 +107397,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? 'create' : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item, _ref$index = _ref.index, index = _ref$index === void 0 ? null : _ref$index, _ref$mensaje = _ref.mensaje, mensaje = _ref$mensaje === void 0 ? null : _ref$mensaje;
               // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-              //             console("hola")e
 
               _this2.form.clear();
               _this2.form.reset();
@@ -107418,13 +107404,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this2.action = action;
               //  this.ingreso = ingreso
               _this2.contenido = mensaje;
-
-              // if(item.atenciones[0].NombrePacient){
-              //     this.paciente = item.atenciones[0].NombrePacient    //obtener nombre paciente
-              // }else{
-              //     this.obtengonombrepaciente(item.IdAtencion);
-              // }
-
               _this2.obtengonombrepaciente(item.IdAtencion); //obtener nombre paciente
 
               if (action === 'create') {
@@ -107466,7 +107445,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 var tercernombre = rpta.TercerNombre != null ? rpta.TercerNombre : '';
                 var nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre;
                 console.log('nombrepaciente===>', nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
-                // console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
                 _this3.paciente = nombrepaciente;
               })["catch"](function (error) {
                 // Manejar errores en la solicitud
@@ -107518,8 +107496,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.$emit('submited', {
                 item: data.data
               });
-              // Redirect to the same page after success (assuming Vue Router)
-              // this.$router.push(this.$router.currentRoute.fullPath);
               _this4.close();
               _context3.next = 44;
               break;
@@ -107665,11 +107641,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   mounted: function mounted() {
     this.getData();
     console.log('66666--->');
-    // this.$nextTick(() => {
-    //     this.$refs.SignosVitalesGrafica.open()
-    // })
   },
-
   methods: {
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -107696,9 +107668,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         mensaje: mensaje
       });
     },
-    //     showEditForm() {
-    //   this.currentForm = 'edit';
-    // },
     getData: function getData() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -107766,10 +107735,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
     },
     generaReporte: function generaReporte(item) {
       console.log('pdf-->', item);
-      // window.open(`/common/consentimientos/pdf`);
-      // window.open(`/enfermeria/nota/pdf/${item.id}`,"_blank");
       window.open("/enfermeria/nota/pdf/".concat(item.IdNota));
-      //     window.open(/externa/atenciones/reporte/his/${id}, "_blank");
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,
@@ -226848,7 +226814,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "1100",
+      width: "750",
       scrollable: "",
       persistent: "",
       fullscreen: _vm.$vuetify.breakpoint.xsOnly
@@ -226879,31 +226845,38 @@ var render = function render() {
     }
   }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pt-3"
-  }, [_c("v-row", [_c("v-col", {
+  }, [_c("v-tabs", {
     attrs: {
-      cols: "12",
-      sm: "6"
+      "align-tabs": "center"
+    },
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
     }
+  }, [_c("v-tab", [_vm._v("INGRESOS")]), _vm._v(" "), _c("v-tab", [_vm._v("EGRESOS")])], 1), _vm._v(" "), _c("v-tabs-items", {
+    model: {
+      value: _vm.tab,
+      callback: function callback($$v) {
+        _vm.tab = $$v;
+      },
+      expression: "tab"
+    }
+  }, [_c("v-tab-item", {
+    staticClass: "mt-3"
   }, [_vm.meta.ParametrosIngreso.length > 0 ? _c("Ingreso", {
     attrs: {
       parametros: _vm.meta.ParametrosIngreso
     }
-  }) : _vm._e()], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
+    staticClass: "mt-3"
   }, [_vm.meta.ParametrosEgreso.length > 0 ? _c("Egreso", {
     attrs: {
       parametros: _vm.meta.ParametrosEgreso
     }
-  }) : _vm._e()], 1), _vm._v(" "), _vm.meta.ParametrosEgreso.length > 0 ? _c("v-col", {
-    staticClass: "text-center",
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
-  }, [_c("strong", [_vm._v("BALANCE =")])]) : _vm._e()], 1)], 1)], 1)], 1);
+  }) : _vm._e()], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -227232,7 +227205,6 @@ var render = function render() {
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
-              label: "Editar",
               "single-line": "",
               counter: ""
             },
@@ -227259,29 +227231,29 @@ var render = function render() {
   }, [_vm._v("HIDRATACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.HIDR[index],
-        expression: "form.HIDR[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.HIDR[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.HIDR, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.HIDR[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.HIDR, index, $$v);
+              },
+              expression: "form.HIDR[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227291,29 +227263,29 @@ var render = function render() {
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.TRATVOE[index],
-        expression: "form.TRATVOE[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.TRATVOE[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.TRATVOE, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.TRATVOE[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.TRATVOE, index, $$v);
+              },
+              expression: "form.TRATVOE[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text text-center",
     attrs: {
@@ -227327,55 +227299,55 @@ var render = function render() {
   }, [_vm._v("Soluciones")]), _vm._v(" "), _c("td", [_vm._v("Cloruro de Sodio al 0.9%")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.NACL[index],
-        expression: "form.NACL[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.NACL[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.NACL, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.NACL[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.NACL, index, $$v);
+              },
+              expression: "form.NACL[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Dextrosa")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.DEXT[index],
-        expression: "form.DEXT[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.DEXT[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.DEXT, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.DEXT[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DEXT, index, $$v);
+              },
+              expression: "form.DEXT[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
@@ -227398,29 +227370,29 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.SOL01[index],
-        expression: "form.SOL01[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.SOL01[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.SOL01, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.SOL01[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.SOL01, index, $$v);
+              },
+              expression: "form.SOL01[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
@@ -227443,29 +227415,29 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.SOL02[index],
-        expression: "form.SOL02[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.SOL02[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.SOL02, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.SOL02[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.SOL02, index, $$v);
+              },
+              expression: "form.SOL02[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text",
     attrs: {
@@ -227474,55 +227446,55 @@ var render = function render() {
   }, [_vm._v("Hemoderivados")]), _vm._v(" "), _c("td", [_vm._v("Paquete Globular")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.PG[index],
-        expression: "form.PG[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.PG[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.PG, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.PG[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.PG, index, $$v);
+              },
+              expression: "form.PG[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Plasma Fresco Congelado")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.PFC[index],
-        expression: "form.PFC[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.PFC[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.PFC, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.PFC[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.PFC, index, $$v);
+              },
+              expression: "form.PFC[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
@@ -227545,29 +227517,29 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.HEM01[index],
-        expression: "form.HEM01[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.HEM01[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.HEM01, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.HEM01[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.HEM01, index, $$v);
+              },
+              expression: "form.HEM01[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
@@ -227590,29 +227562,29 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.HEM02[index],
-        expression: "form.HEM02[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.HEM02[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.HEM02, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.HEM02[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.HEM02, index, $$v);
+              },
+              expression: "form.HEM02[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227622,29 +227594,29 @@ var render = function render() {
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.TRATVPA[index],
-        expression: "form.TRATVPA[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.TRATVPA[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.TRATVPA, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.TRATVPA[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.TRATVPA, index, $$v);
+              },
+              expression: "form.TRATVPA[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227654,29 +227626,29 @@ var render = function render() {
   }, [_vm._v("NUTRICIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.NUTR[index],
-        expression: "form.NUTR[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.NUTR[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.NUTR, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.NUTR[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.NUTR, index, $$v);
+              },
+              expression: "form.NUTR[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227686,29 +227658,29 @@ var render = function render() {
   }, [_vm._v("AGUA DE OXIDACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.H2OX[index],
-        expression: "form.H2OX[index]"
-      }],
-      "class": {
-        "input-cell": true
-      },
-      attrs: {
-        type: "number"
-      },
-      domProps: {
-        value: _vm.form.H2OX[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.H2OX, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.H2OX[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.H2OX, index, $$v);
+              },
+              expression: "form.H2OX[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])]);
 };
 var staticRenderFns = [function () {
@@ -229911,6 +229883,7 @@ var render = function render() {
   })]), _vm._v(" "), _c("div", {
     staticClass: "d-flex justify-end"
   }, [_c("v-btn", {
+    staticClass: "flash",
     attrs: {
       color: "primary"
     },
@@ -229963,6 +229936,7 @@ var render = function render() {
   })]), _vm._v(" "), _c("div", {
     staticClass: "d-flex justify-end"
   }, [_c("v-btn", {
+    staticClass: "flash",
     attrs: {
       color: "primary"
     },
@@ -230612,7 +230586,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.controlestadoabierto === 0 ? [!_vm.readMode ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _c("v-spacer"), _vm._v(" "), _vm.controlestadoabierto === 0 ? [!_vm.readMode ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       rounded: "",
@@ -330169,7 +330143,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n} \n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n\n/*.v-small-dialog__menu-content {\n    min-width: 66px !important;\n    max-width: 120px !important;\n\n}*/\n", ""]);
 
 // exports
 
@@ -330226,7 +330200,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.reg-sanitario-item {\r\n    display: flex;\r\n    align-items: center; /* Vertically align content */\r\n    grid-template-columns: 1fr auto auto; /* Define column widths */\n}\n.reg-sanitario-item v-label {\r\n    font-family: monospace; /* Fixed-width font for consistent spacing */\r\n    display: inline-block; /* Allow hyphenation if needed */\r\n    /* Optional: Add a hyphen after every third character */\n&::after {\r\n      content: \"-\";\r\n      margin-left: 0.3em; /* Adjust spacing as needed */\r\n      display: none; /* Initially hidden */\n}\r\n    /* Show hyphen only if content length is a multiple of 3 */\n&::after {\r\n      display: inline-block;\n}\n&:nth-child(3n)::after {\r\n      display: none;\n}\n}\n.contenedor-flex {\r\n    display: flex;\r\n    /* Opcional: agrega espacio entre elementos */\r\n    justify-content: space-around; /* Distribuye con espacio alrededor */\r\n    align-items: center; /* Alinea verticalmente al centro */\n}\n.fecha {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcion {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.fechaEva {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionEva {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionAnalisis{\r\n    margin-left: 8px; /* Ajusta el valor según necesites */\n}\n.fecha-field {\r\n    width: 150px; /* Ajusta este valor según sea necesario */\r\n    flex-shrink: 0;\n}\n.descripcion-field {\r\n    flex-grow: 1;\r\n    margin-left: 0;\n}\n.v-input__control {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\n}\n.v-input__slot {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\r\n    padding: 0 !important; /* Asegura que no haya padding adicional */\r\n    align-items: center; /* Centra verticalmente el contenido del input */\n}\n.v-text-field__details {\r\n    display: none; /* Oculta los detalles para evitar desalineaciones */\n}\r\n", ""]);
+exports.push([module.i, "\n.reg-sanitario-item {\r\n    display: flex;\r\n    align-items: center; /* Vertically align content */\r\n    grid-template-columns: 1fr auto auto; /* Define column widths */\n}\n.reg-sanitario-item v-label {\r\n    font-family: monospace; /* Fixed-width font for consistent spacing */\r\n    display: inline-block; /* Allow hyphenation if needed */\r\n    /* Optional: Add a hyphen after every third character */\n&::after {\r\n      content: \"-\";\r\n      margin-left: 0.3em; /* Adjust spacing as needed */\r\n      display: none; /* Initially hidden */\n}\r\n    /* Show hyphen only if content length is a multiple of 3 */\n&::after {\r\n      display: inline-block;\n}\n&:nth-child(3n)::after {\r\n      display: none;\n}\n}\n.contenedor-flex {\r\n    display: flex;\r\n    /* Opcional: agrega espacio entre elementos */\r\n    justify-content: space-around; /* Distribuye con espacio alrededor */\r\n    align-items: center; /* Alinea verticalmente al centro */\n}\n.fecha {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcion {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.fechaEva {\r\n    margin-right: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionEva {\r\n    margin-left: 83px; /* Ajusta el valor según necesites */\n}\n.descripcionAnalisis{\r\n    margin-left: 8px; /* Ajusta el valor según necesites */\n}\n.fecha-field {\r\n    width: 150px; /* Ajusta este valor según sea necesario */\r\n    flex-shrink: 0;\n}\n.descripcion-field {\r\n    flex-grow: 1;\r\n    margin-left: 0;\n}\n.v-input__control {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\n}\n.v-input__slot {\r\n    margin: 0 !important; /* Asegura que no haya márgenes adicionales */\r\n    padding: 0 !important; /* Asegura que no haya padding adicional */\r\n    align-items: center; /* Centra verticalmente el contenido del input */\n}\n.v-text-field__details {\r\n    display: none; /* Oculta los detalles para evitar desalineaciones */\n}\n.flash {\r\n    animation: flash-animation 1s infinite;\n}\n@keyframes flash-animation {\n0%, 100% {\r\n        opacity: 1;\n}\n50% {\r\n        opacity: 0;\n}\n}\r\n", ""]);
 
 // exports
 

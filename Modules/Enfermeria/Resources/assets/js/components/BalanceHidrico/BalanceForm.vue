@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="1100" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="750" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -10,7 +10,22 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
-                <v-row>
+                <v-tabs
+                  v-model="tab"
+                  align-tabs="center"
+                  >
+                  <v-tab>INGRESOS</v-tab>
+                  <v-tab>EGRESOS</v-tab>
+                </v-tabs>
+                <v-tabs-items v-model="tab">
+                    <v-tab-item class="mt-3">
+                        <Ingreso v-if="meta.ParametrosIngreso.length > 0" :parametros="meta.ParametrosIngreso" />
+                    </v-tab-item>
+                    <v-tab-item class="mt-3">
+                        <Egreso v-if="meta.ParametrosEgreso.length > 0" :parametros="meta.ParametrosEgreso" />
+                    </v-tab-item>
+                </v-tabs-items>
+                <!--v-row>
                     <v-col cols="12" sm="6">
                         <Ingreso v-if="meta.ParametrosIngreso.length > 0" :parametros="meta.ParametrosIngreso" />
                     </v-col>
@@ -20,7 +35,7 @@
                     <v-col v-if="meta.ParametrosEgreso.length > 0" class="text-center" cols="12" sm="6">
                         <strong>BALANCE =</strong> 
                     </v-col>
-                </v-row>
+                </v-row-->
             </v-card-text>
         </v-card>
     </v-dialog>
@@ -55,6 +70,7 @@ export default {
                 ParametrosIngreso: [],
                 ParametrosEgreso: []
             },
+            tab: 0,
 
         }
     },
