@@ -24,7 +24,7 @@ class NotaEnfermeriaRequest extends FormRequest
     public function rules()
     {
         $rules = [
-            //  'IdAtencion' => 'required|integer',
+            //  'IdMedico' => 'required|integer',
            // 'IdEmpleado' => 'required|integer',
           //  'SecuenciaEstancia' => 'required|integer',
             //'FechaApertura' => 'required|date',

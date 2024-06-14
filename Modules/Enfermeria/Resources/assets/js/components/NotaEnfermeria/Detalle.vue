@@ -3,7 +3,7 @@
     <v-dialog v-model="dialog" width="780" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
-                <v-icon left v-if="icon">{{icon}}</v-icon>
+                <v-icon left v-if="icon">{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
@@ -31,121 +31,98 @@
                     <li class="nav-item">
                         <a class="nav-link" data-toggle="tab" href="#tab6">E (Evolución)</a>
                     </li>
-
                 </ul>
-                <div class="tab-content" >
-                    <div id="tab1" class="tab-pane fade show active" >
-                        <v-card class="pa-3" >
-                            <v-icon class="mr-2 font-weight-bold" >mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold" >S (Datos Subjetivos)</span>
+                <div class="tab-content">
+                    <div id="tab1" class="tab-pane fade show active">
+                        <v-card class="pa-3">
+                            <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
+                            <span class="font-weight-bold">S (Datos Subjetivos)</span>
                             <v-card-text>
-                                <textarea rows="10" style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
-                                label="Texto"
-                                v-model="form.DatosSubjetivos"
-                                hide-details="auto"
-                                :error="form.errors.has('DatosSubjetivos')"
-                                :error-messages="form.errors.get('DatosSubjetivos')"
-                              
-                                >
+                                <textarea rows="10"
+                                    style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
+                                    label="Texto" v-model="form.DatosSubjetivos" hide-details="auto"
+                                    :error="form.errors.has('DatosSubjetivos')"
+                                    :error-messages="form.errors.get('DatosSubjetivos')">
                                 </textarea>
                             </v-card-text>
                             <div class="d-flex justify-end">
-                                <v-btn class="flash"  color="primary" @click="addRegSanitario('subjetivos')">Guardar</v-btn>
+                                <v-btn class="flash" color="primary"
+                                    @click="addRegSanitario('subjetivos')">Guardar</v-btn>
                             </div>
                         </v-card>
                     </div>
-       
+
                     <div id="tab2" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
                             <span class="font-weight-bold">O (Datos Objetivos)</span>
                             <v-card-text>
-                                <textarea rows="10" style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
-                                label="Texto"
-                                v-model="form.DatosObjetivos"
-                                hide-details="auto"
-                                :error="form.errors.has('DatosObjetivos')"
-                                :error-messages="form.errors.get('DatosObjetivos')"
-                                >
+                                <textarea rows="10"
+                                    style="width: 100%; resize: vertical; background-color: white; border: 2px solid black; overflow-y: scroll;"
+                                    label="Texto" v-model="form.DatosObjetivos" hide-details="auto"
+                                    :error="form.errors.has('DatosObjetivos')"
+                                    :error-messages="form.errors.get('DatosObjetivos')">
                                 </textarea>
                             </v-card-text>
                             <div class="d-flex justify-end">
-                            <v-btn class="flash"  color="primary" @click="addRegSanitario('objetivos')">Guardar</v-btn>
-                        </div>
+                                <v-btn class="flash" color="primary"
+                                    @click="addRegSanitario('objetivos')">Guardar</v-btn>
+                            </div>
                         </v-card>
                     </div>
-          
+
                     <div id="tab3" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                                    <span class="font-weight-bold">A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)</span>
+                            <span class="font-weight-bold">A (ANÁLISIS - DIAGNOSTICOS DE ENFERMERIA)</span>
                             <v-card-text>
                                 <div class="d-flex align-center">
-                                    
-                                    <v-text-field
-                                        v-model="form.DescricionDiag"
-                                        label="Ingresar diagnostico"
-                                        hide-details="auto"
-                                        :error="form.errors.has('DescricionDiag')"
+                                    <v-text-field v-model="form.DescricionDiag" label="Ingresar diagnostico"
+                                        hide-details="auto" :error="form.errors.has('DescricionDiag')"
                                         :error-messages="form.errors.get('DescricionDiag')"
-                                       
-                                        style="background-color: white; margin-right: 10px;"
-                                    ></v-text-field>
-
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
                                     <v-btn color="primary" @click="addRegSanitario('analisis')">+ Agregar</v-btn>
                                 </div>
-                             
-                                    <div v-for="(item, index) in DescricionDiagList" :key="index" class="reg-sanitario-item">
-                                        
-                                            <v-text-field
-                                            v-model="item.descripcion"
-                                            label="Descripción de la evolución"
-                                            hide-details="auto"
-                                            :error="form.errors.has('DescricionDiag')"
-                                            :error-messages="form.errors.get('DescricionDiag')"
-                                            style="background-color: white; margin-right: 10px;">
-                                        </v-text-field>
-                                            <v-btn icon @click="editDescripcion('analisis',item)">
-                                                <v-icon>mdi-pencil</v-icon>
-                                            </v-btn>
-                                            <v-btn icon @click="removeDescripcion('analisis',item)">
-                                                <v-icon>mdi-delete</v-icon>
-                                            </v-btn>
-                                        </div>
+
+                                <div v-for="(item, index) in DescricionDiagList" :key="index"
+                                    class="reg-sanitario-item">
+                                    <v-text-field v-model="item.descripcion" label="Descripción de la evolución"
+                                        hide-details="auto" :error="form.errors.has('DescricionDiag')"
+                                        :error-messages="form.errors.get('DescricionDiag')"
+                                        style="background-color: white; margin-right: 10px;">
+                                    </v-text-field>
+                                    <v-btn icon @click="editDescripcion('analisis', item)">
+                                        <v-icon>mdi-pencil</v-icon>
+                                    </v-btn>
+                                    <v-btn icon @click="removeDescripcion('analisis', item)">
+                                        <v-icon>mdi-delete</v-icon>
+                                    </v-btn>
+                                </div>
                             </v-card-text>
                         </v-card>
                     </div>
                     <div id="tab4" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                                    <span class="font-weight-bold">P (PLAN DE CUIDADOS)</span>
+                            <span class="font-weight-bold">P (PLAN DE CUIDADOS)</span>
                             <v-card-text>
                                 <div class="d-flex align-center">
-                                    <v-text-field
-                                        v-model="form.DescripcionPlan" 
-                                        label="Ingresar Plan de cuidados"
-                                        hide-details="auto"
-                                        :error="form.errors.has('DescripcionPlan')"
+                                    <v-text-field v-model="form.DescripcionPlan" label="Ingresar Plan de cuidados"
+                                        hide-details="auto" :error="form.errors.has('DescripcionPlan')"
                                         :error-messages="form.errors.get('DescripcionPlan')"
-                                      
-                                        style="background-color: white; margin-right: 10px;"
-                                    ></v-text-field>
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
                                     <v-btn color="primary" @click="addRegSanitario('plan')">+ Agregar</v-btn>
                                 </div>
                                 <br>
-
-                                    <div v-for="(item, index) in DescripcionPlanList" :key="index"  class="reg-sanitario-item">
-                                            <v-text-field
-                                            v-model="item.descripcion"
-                                            label="Descripción de la evolución"
-                                            hide-details="auto"
-                                            style="background-color: white; margin-right: 10px;">
-                                        </v-text-field>
-    
-                                    <v-btn icon @click="editDescripcion('plan',item)">
+                                <div v-for="(item, index) in DescripcionPlanList" :key="index"
+                                    class="reg-sanitario-item">
+                                    <v-text-field v-model="item.descripcion" label="Descripción de la evolución"
+                                        hide-details="auto" style="background-color: white; margin-right: 10px;">
+                                    </v-text-field>
+                                    <v-btn icon @click="editDescripcion('plan', item)">
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-btn>
-                                    <v-btn icon @click="removeDescripcion('plan',item)">
+                                    <v-btn icon @click="removeDescripcion('plan', item)">
                                         <v-icon>mdi-delete</v-icon>
                                     </v-btn>
                                 </div>
@@ -155,38 +132,41 @@
                     <div id="tab5" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                                    <span class="font-weight-bold">I (INTERVENCIONES)</span>
+                            <span class="font-weight-bold">I (INTERVENCIONES)</span>
                             <v-card-text>
                                 <div class="reg-sanitario-item">
-                                    <v-text-field label="Fecha " type="date" :min="minDateApertura"  v-model="form.FechaRegistroInter" class="fecha-field"  style="background-color: white; margin-right: 10px;"></v-text-field>
-                                    <v-text-field 
-                                        v-model="form.DescripcionInterv" 
-                                        label="Ingresar Intervención"
-                                        hide-details="auto"
-                                        class="descripcion-field" 
+                                    <v-text-field label="Fecha " type="date" :min="this.dateintervencion"
+                                        v-model="form.FechaRegistroInter" @change="validofechaInter()"
+                                        class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field label="Hora " type="time" v-model="this.horaintervencion"
+                                        @change="validohora()" class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field v-model="form.DescripcionInterv" label="Ingresar Intervención"
+                                        hide-details="auto" class="descripcion-field"
                                         :error="form.errors.has('DescripcionInterv')"
                                         :error-messages="form.errors.get('DescripcionInterv')"
-                                        style="background-color: white; margin-left: 0;"
-                                    ></v-text-field>
+                                        style="background-color: white; margin-left: 0;"></v-text-field>
                                     <v-btn color="primary" @click="addRegSanitario('intervenciones')">+ Agregar</v-btn>
                                 </div>
 
-                                    <div v-for="(item, index) in DescripcionIntervList" :key="index" class="reg-sanitario-item">
-                                        <v-text-field label="Fecha " type="date" :min="minDateApertura"  v-model="item.fecha"  class="fecha-field"    style="background-color: white; margin-right: 10px;"></v-text-field>
-                                        <v-text-field
-                                            label="Ingresar evolución de la intervenciones"
-                                            hide-details="auto"
-                                            :error="form.errors.has('DescripcionInterv')"
-                                            :error-messages="form.errors.get('DescripcionInterv')"
-                                            v-model="item.descripcion"
-                                            class="descripcion-field" 
-                                            style="background-color: white; margin-left: 0;" 
-                                        ></v-text-field>   
-
-                                    <v-btn icon @click="editDescripcion('intervencion',item)">
+                                <div v-for="(item, index) in DescripcionIntervList" :key="index"
+                                    class="reg-sanitario-item">
+                                    <v-text-field label="Fecha " type="date" :min="minDateApertura" v-model="item.fecha"
+                                        class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field label="Hora " type="time" v-model="form.HoraApertura"
+                                        @change="validohora()" class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field label="Ingresar evolución de la intervenciones" hide-details="auto"
+                                        :error="form.errors.has('DescripcionInterv')"
+                                        :error-messages="form.errors.get('DescripcionInterv')"
+                                        v-model="item.descripcion" class="descripcion-field"
+                                        style="background-color: white; margin-left: 0;"></v-text-field>
+                                    <v-btn icon @click="editDescripcion('intervencion', item)">
                                         <v-icon>mdi-pencil</v-icon>
                                     </v-btn>
-                                    <v-btn icon @click="removeDescripcion('intervencion',item)">
+                                    <v-btn icon @click="removeDescripcion('intervencion', item)">
                                         <v-icon>mdi-delete</v-icon>
                                     </v-btn>
                                 </div>
@@ -196,84 +176,67 @@
                     <div id="tab6" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                                    <span class="font-weight-bold">E (EVALUACIÓN DE LAS INTERVENCIONES EJECUTADAS)</span>
+                            <span class="font-weight-bold">E (EVALUACIÓN DE LAS INTERVENCIONES EJECUTADAS)</span>
                             <v-card-text>
                                 <div class="d-flex align-center  justify-space-between my-2">
-                                    <v-text-field label="Fecha " type="date"  v-model="form.FechaRegistroEvol" style="background-color: white; margin-right: 20px;"></v-text-field>
-                                    <v-text-field
-                                        v-model="form.DescripcionEvol" 
-                                        label="Ingresar evolución de la intervenciones"
-                                        hide-details="auto"
+                                    <v-text-field label="Fecha " type="date" v-model="form.FechaRegistroEvol"
+                                        @change="validofechaEvol()"
+                                        style="background-color: white; margin-right: 20px;"></v-text-field>
+                                    <v-text-field label="Hora " type="time" v-model="form.HoraApertura"
+                                        @change="validohora()" class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field v-model="form.DescripcionEvol"
+                                        label="Ingresar evolución de la intervenciones" hide-details="auto"
                                         :error="form.errors.has('DescripcionEvol')"
                                         :error-messages="form.errors.get('DescripcionEvol')"
-                                        
-                                        style="background-color: white; margin-right: 10px;"
-                                    ></v-text-field>
-                                 
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
                                     <v-btn color="primary" @click="addRegSanitario('evolucion')">+ Agregar</v-btn>
                                 </div>
 
-                                    <div v-for="(item, index) in DescripcionEvolList" :key="index" class="d-flex align-center my-1">
-                                           
-
-                                        <v-text-field label="Fecha " type="date"  v-model="item.fecha"      style="background-color: white; margin-right: 20px;"></v-text-field>
-                                        <v-text-field
-                                            label="Ingresar evolución de la intervenciones"
-                                            hide-details="auto"
-                                            :error="form.errors.has('DescripcionEvol')"
-                                            :error-messages="form.errors.get('DescripcionEvol')"
-                                            v-model="item.descripcion"
-                                            style="background-color: white; margin-right: 10px;"
-                                        ></v-text-field>    
-                                        <div>
-                                            <v-btn icon @click="editDescripcion('evolucion',item)">
-                                                <v-icon>mdi-pencil</v-icon>
-                                            </v-btn>
-                                            <v-btn icon @click="removeDescripcion('evaluacion',item)">
-                                                <v-icon>mdi-delete</v-icon>
-                                            </v-btn>
-                                        </div>
-                                        
+                                <div v-for="(item, index) in DescripcionEvolList" :key="index"
+                                    class="d-flex align-center my-1">
+                                    <v-text-field label="Fecha " type="date" v-model="item.fecha"
+                                        style="background-color: white; margin-right: 20px;"></v-text-field>
+                                    <v-text-field label="Hora " type="time" v-model="form.HoraApertura"
+                                        @change="validohora()" class="fecha-field"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <v-text-field label="Ingresar evolución de la intervenciones" hide-details="auto"
+                                        :error="form.errors.has('DescripcionEvol')"
+                                        :error-messages="form.errors.get('DescripcionEvol')" v-model="item.descripcion"
+                                        style="background-color: white; margin-right: 10px;"></v-text-field>
+                                    <div>
+                                        <v-btn icon @click="editDescripcion('evolucion', item)">
+                                            <v-icon>mdi-pencil</v-icon>
+                                        </v-btn>
+                                        <v-btn icon @click="removeDescripcion('evaluacion', item)">
+                                            <v-icon>mdi-delete</v-icon>
+                                        </v-btn>
                                     </div>
+                                </div>
                             </v-card-text>
                             <v-card-actions>
                                 <v-spacer></v-spacer>
-                                <v-btn color="primary"
-                                    @click="onSubmit()"
-                                    v-if="action=='create'"
-                                    :loading="saving"
+                                <v-btn color="primary" @click="onSubmit()" v-if="action == 'create'" :loading="saving"
                                     :disabled="loadingForm">
                                     <v-icon left>fa-lock</v-icon>
                                     CERRAR NOTA DE ENFERMERIA</v-btn>
-                                <v-btn color="orange lighten-1"
-                                    @click="cerrarnotaenfermeria()"
-                                    v-if="action=='edit'"
-
-                                    :loading="saving"
-                                    :disabled="loadingForm" >
+                                <v-btn color="orange lighten-1" @click="cerrarnotaenfermeria()" v-if="action == 'edit'"
+                                    :loading="saving" :disabled="loadingForm">
                                     <v-icon left>fa-lock</v-icon>
                                     CERRAR NOTA DE ENFERMERIA</v-btn>
-                                <v-btn color="error"
-                                    @click="onSubmit()"
-                                    v-if="action=='delete'"
-                                    :loading="saving"
-                                    :disabled="loadingForm"
-                                >Eliminar</v-btn>
+                                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
+                                    :disabled="loadingForm">Eliminar</v-btn>
                             </v-card-actions>
                         </v-card>
                     </div>
                 </div>
-
             </v-card-text>
-            
         </v-card>
     </v-dialog>
 </template>
-
 <script>
 
-import {mapState} from 'vuex'
-
+import { mapState } from 'vuex'
 export default {
     data() {
         return {
@@ -288,7 +251,16 @@ export default {
             currentIndex: null,
             currentMessage: '',
             cont: -1,
+            contanalisis: 0,
+            contplan: -1,
+            contintervanciones: -1,
+            contevaluacion: -1,
             minDateApertura: '',
+            fechaaperturaintervenciones: null,
+
+            dateintervencion: null,
+            horaintervencion: null,
+            today: this.getTodayDate(),
             form: new Form({
                 FechaApertura: null,
                 IdResponsable: null,
@@ -299,17 +271,18 @@ export default {
                 DatosSubjetivos: null,
                 DatosObjetivos: null,
                 IdNota: null,
-                FechaRegistroInter: null,
-                FechaRegistroEvol: null,
-           // IdServicio: null,
+                FechaRegistroInter: this.getTodayDate(),
+                FechaRegistroEvol: this.getTodayDate(),
+                HoraApertura: this.obtenghoraactual(),
+                // IdServicio: null,
             }),
-
+            fechaInvalida: false,
             index: null,
             action: null,
-          //  Descripcion: '',
+            //  Descripcion: '',
             DescricionDiag: '',
             DescripcionPlan: '',
-            DescripcionInterv: '', 
+            DescripcionInterv: '',
             DescripcionEvol: '',
             FechaRegistroInter: '',
             FechaRegistroEvol: '',
@@ -329,63 +302,94 @@ export default {
 
         edadDias() {
             let tipoEdad = this.ingreso.IdTipoEdad
-            let edad = this.isNull(this.ingreso.Edad)? 0: parseInt(this.ingreso.Edad)
-            if(isNaN(edad)) edad = 0
+            let edad = this.isNull(this.ingreso.Edad) ? 0 : parseInt(this.ingreso.Edad)
+            if (isNaN(edad)) edad = 0
 
-            if( !this.isNull(tipoEdad) ){
-                if( tipoEdad==1) { //anios
+            if (!this.isNull(tipoEdad)) {
+                if (tipoEdad == 1) { //anios
                     return edad * 365
                 }
-                if( tipoEdad==2) { //mes
+                if (tipoEdad == 2) { //mes
                     return edad * 30
                 }
-                if( tipoEdad==3) { //dias
+                if (tipoEdad == 3) { //dias
                     return edad
                 }
             }
             return 0
         },
 
-        _valoresNormales() {
-            const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
-
-            const EdadDias300Anios = 300 * 365;
-
-            return this.triajeValoresNormales.filter(x => {
-                const EdadFinalEnDia = x.EdadFinalEnDia!=null? x.EdadFinalEnDia: EdadDias300Anios
-
-                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
-
-                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
-
-                return matchSexo && matchEdad
-            })
-        },
-
         loadingForm() {
-            return ( this.loadingMeta || this.loading);
+            return (this.loadingMeta || this.loading);
         },
-        vnPS() { return this.getValorNormal(this.PS) },
-        vnPD() { return this.getValorNormal(this.PD) },
-        vnFR() { return this.getValorNormal(this.FR) },
-        vnFC() { return this.getValorNormal(this.FC) },
-        vnSAT() { return this.getValorNormal(this.SAT) },
-        vnPulso() { return this.getValorNormal(this.PULSO) },
-        vnTemp() { return this.getValorNormal(this.TEMP) },
-
     },
 
     methods: {
-        rangeStr(vn) {
-            let range = this.rangeArr(vn)
+        getTodayDate() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const day = String(today.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        },
+        validohora() {
+            let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
+            if (horaval > this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.HoraApertura = this.obtenghoraactual();
+            };
+        },
 
-            if(range.length > 0) {
-                return '['+ range.join(' - ')+' ]'
+        validofechaInter() {
+            let fechaval = this.form.FechaRegistroInter; //obtengo lo que escribo de la fecha
+            // let fechaApertura = item.FechaApertura; // obtengo la fecha de apertura
+
+            if (fechaval > this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.FechaRegistroInter = this.getTodayDate();
+
+            };
+            // Verificar que la fecha ingresada no sea menor que la fecha de apertura
+            // if(fechaval < fechaApertura){
+            //     this.form.FechaRegistroInter = fechaApertura;
+            // };
+            // Comparar las fechas
+        },
+                    
+        validofechaEvol() {
+            let fechaval = this.form.FechaRegistroEvol; //obtengo lo que escribo de la fecha
+            if (fechaval > this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.FechaRegistroEvol = this.getTodayDate();
+            };
+            // Comparar las fechas
+        },
+
+        obtenghoraactual() {
+            let ahora = new Date();
+
+            let horas = ahora.getHours();
+            let minutos = ahora.getMinutes();
+
+            if (horas < 10) {
+                horas = '0' + horas;
             }
-            return ''
+            if (minutos < 10) {
+                minutos = '0' + minutos;
+            }
+            let horaActual = horas + ':' + minutos;
+            return horaActual;
+        },
+
+        validohora() {
+            let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
+            if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.HoraApertura = this.obtenghoraactual();
+            };
+        },
+        clearFilter() {
+            this.form.reset();
+            this.getData();
         },
         async cerrarnotaenfermeria() {
-            console.log('Hola ZL')
+            console.log('Hola')
             this.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: this.currentItem,
@@ -420,251 +424,221 @@ export default {
             return `${año}-${mes}-${dia}`;
         },
         addRegSanitario(tipo) {
-            console.log('tipotipo===>',tipo)
+            console.log('tipotipo===>', tipo)
 
-            if(tipo == 'subjetivos'){
+            if (tipo == 'subjetivos') {
                 this.saveSubjetivo();
             }
-            if(tipo == 'objetivos'){
+            if (tipo == 'objetivos') {
                 this.saveobjetivos();
             }
-            if(tipo == 'analisis'){
+            if (tipo == 'analisis') {
                 this.saveAnalisis();
             }
-            if(tipo == 'plan'){
+            if (tipo == 'plan') {
                 this.savePlan();
             }
-            if(tipo == 'intervenciones'){
+            if (tipo == 'intervenciones') {
                 this.saveIntervenciones();
             }
-            if(tipo == 'evolucion'){
+            if (tipo == 'evolucion') {
                 this.saveEvoluciones();
             }
-            console.log(`Registro exitoso: ${type}`);
+            // console.log(`Registro exitoso: ${type}`);
         },
-        editDescripcion(tipo,item) {
-            console.log('tipotipo===>',tipo)
-            console.log('item===>',item)
-     
-            if(tipo == 'evolucion'){
+        editDescripcion(tipo, item) {
+            console.log('tipotipo===>', tipo)
+            console.log('item===>', item)
+
+            if (tipo == 'evolucion') {
                 this.editarEvoluciones(item);
             }
-            if(tipo == 'intervencion'){
+            if (tipo == 'intervencion') {
                 this.editarIntervenciones(item);
             }
-            if(tipo == 'plan'){
+            if (tipo == 'plan') {
                 this.editarPlanes(item);
             }
-            if(tipo == 'analisis'){
+            if (tipo == 'analisis') {
                 this.editarAnalisis(item);
             }
-            
         },
-        removeDescripcion(tipo,item) {
-            console.log('tipotipo===>',tipo)
-            console.log('item===>',item)
+        removeDescripcion(tipo, item) {
+            console.log('tipotipo===>', tipo)
+            console.log('item===>', item)
 
-            if(tipo == 'analisis'){
+            if (tipo == 'analisis') {
                 this.removeAnalisis(item);
             }
-            if(tipo == 'plan'){
+            if (tipo == 'plan') {
                 this.removePlan(item);
             }
-            if(tipo == 'intervencion'){
+            if (tipo == 'intervencion') {
                 this.removeIntervencion(item);
             }
-            if(tipo == 'evaluacion'){
+            if (tipo == 'evaluacion') {
                 this.removeEvaluacion(item);
             }
-            
-            
-            
         },
         async saveEvoluciones() {
             let detalle = this.form.DescripcionEvol;
             let fecha = this.form.FechaRegistroEvol;
             let idnota = this.form.IdNota;
-
+            let hora = this.form.horaActual;
             if (detalle && fecha) {
-
                 let data = {
                     'idnota': idnota,
                     'detalle': detalle,
                     'fecha': fecha,
+                    'hora': hora,
                     'idnotaevaluacionn': ''
                 };
                 axios.get(`/enfermeria/saveupdateEnfNotasEvaluaciones/${JSON.stringify(data)}`)
-                .then(response => {
-                    console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    if(response.data.msms == 'success'){
-                       this.DescripcionEvolList.push({ fecha: fecha, descripcion: detalle });
-                        this.DescripcionEvol = '';
-                        this.FechaRegistroEvol = '';
-                    }
-                })
-                .catch(error => {
-                    // Manejar errores en la solicitud
-                    console.error('Error al eliminar detalle:', error);
-                });
-
-
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        if (response.data.msms == 'success') {
+                            this.DescripcionEvolList.push({ fecha: fecha, descripcion: detalle, hora: hora });
+                            this.$nextTick(() => {
+                                this.form.DescripcionEvol = '';
+                                this.form.FechaRegistroEvol = '';
+                                this.form.horaActual = '';
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al eliminar detalle:', error);
+                    });
             }
         },
         async editarEvoluciones(item) {
-
             if (item.descripcion && item.fecha && item.idnota) {
-
                 let data = {
-                    idnota:item.idnota,
-                    descripcion:item.descripcion,
-                    fecha:item.fecha,
-                    idnotaevalucion:item.idnotaevalucion
+                    idnota: item.idnota,
+                    descripcion: item.descripcion,
+                    fecha: item.fecha,
+                    idnotaevalucion: item.idnotaevalucion
                 };
-            await  axios.post(`/enfermeria/saveupdateEnfNotasEvaluacion`,data)
-                .then(response => {
-                    console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    // if(response.data.msms == 'success'){
-                    // // Actualizamos la entrada en la lista de descripciones y fechas
-                    // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
-                    // if (index !== -1) {
-                    //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
-                    // }
-                    // this.DescripcionEvol = '';
-                    // this.FechaRegistroEvol = '';
-                    // }
-                })
-                .catch(error => {
-                    // Manejar errores en la solicitud
-                    console.error('Error al editar detalle:', error);
-                });
+                await axios.post(`/enfermeria/saveupdateEnfNotasEvaluacion`, data)
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        // if(response.data.msms == 'success'){
+                        // // Actualizamos la entrada en la lista de descripciones y fechas
+                        // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                        // if (index !== -1) {
+                        //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                        // }
+                        // this.DescripcionEvol = '';
+                        // this.FechaRegistroEvol = '';
+                        // }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al editar detalle:', error);
+                    });
             }
         },
-            async editarIntervenciones(item) {
-
+        async editarIntervenciones(item) {
             if (item.descripcion && item.fecha && item.idnota) {
-
-            let data = {
-            idnota:item.idnota,
-            descripcion:item.descripcion,
-            fecha:item.fecha,
-            idnotaintervencion:item.idnotaintervencion
-            };
-            await  axios.post(`/enfermeria/saveupdateEnfNotasIntervenciones`,data)
-            .then(response => {
-            console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-            // if(response.data.msms == 'success'){
-            // // Actualizamos la entrada en la lista de descripciones y fechas
-            // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
-            // if (index !== -1) {
-            //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
-            // }
-            // this.DescripcionEvol = '';
-            // this.FechaRegistroEvol = '';
-            // }
-            })
-            .catch(error => {
-            // Manejar errores en la solicitud
-            console.error('Error al editar detalle:', error);
-            });
+                let data = {
+                    idnota: item.idnota,
+                    descripcion: item.descripcion,
+                    fecha: item.fecha,
+                    idnotaintervencion: item.idnotaintervencion
+                };
+                await axios.post(`/enfermeria/saveupdateEnfNotasIntervenciones`, data)
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        // if(response.data.msms == 'success'){
+                        // // Actualizamos la entrada en la lista de descripciones y fechas
+                        // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                        // if (index !== -1) {
+                        //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                        // }
+                        // this.DescripcionEvol = '';
+                        // this.FechaRegistroEvol = '';
+                        // }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al editar detalle:', error);
+                    });
             }
         },
         async editarPlanes(item) {
-
-            if (item.descripcion &&  item.idnota) {
-
-            let data = {
-            idnota:item.idnota,
-            descripcion:item.descripcion,
-            idnotaplan:item.idnotaplan
-            };
-            await  axios.post(`/enfermeria/saveupdateEnfNotasPlanes`,data)
-            .then(response => {
-            console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-            // if(response.data.msms == 'success'){
-            // // Actualizamos la entrada en la lista de descripciones y fechas
-            // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
-            // if (index !== -1) {
-            //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
-            // }
-            // this.DescripcionEvol = '';
-            // this.FechaRegistroEvol = '';
-            // }
-            })
-            .catch(error => {
-            // Manejar errores en la solicitud
-            console.error('Error al editar detalle:', error);
-            });
+            if (item.descripcion && item.idnota) {
+                let data = {
+                    idnota: item.idnota,
+                    descripcion: item.descripcion,
+                    idnotaplan: item.idnotaplan
+                };
+                await axios.post(`/enfermeria/saveupdateEnfNotasPlanes`, data)
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        // if(response.data.msms == 'success'){
+                        // // Actualizamos la entrada en la lista de descripciones y fechas
+                        // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                        // if (index !== -1) {
+                        //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                        // }
+                        // this.DescripcionEvol = '';
+                        // this.FechaRegistroEvol = '';
+                        // }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al editar detalle:', error);
+                    });
             }
         },
         async editarAnalisis(item) {
-
-            if (item.descripcion &&  item.idnota) {
-
-            let data = {
-            idnota:item.idnota,
-            descripcion:item.descripcion,
-            idnotadiagnostico:item.idnotadiagnostico
-            };
-            await  axios.post(`/enfermeria/saveupdateEnfNotasDiagnosti`,data)
-            .then(response => {
-            console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-            // if(response.data.msms == 'success'){
-            // // Actualizamos la entrada en la lista de descripciones y fechas
-            // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
-            // if (index !== -1) {
-            //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
-            // }
-            // this.DescripcionEvol = '';
-            // this.FechaRegistroEvol = '';
-            // }
-            })
-            .catch(error => {
-            // Manejar errores en la solicitud
-            console.error('Error al editar detalle:', error);
-            });
+            if (item.descripcion && item.idnota) {
+                let data = {
+                    idnota: item.idnota,
+                    descripcion: item.descripcion,
+                    idnotadiagnostico: item.idnotadiagnostico
+                };
+                await axios.post(`/enfermeria/saveupdateEnfNotasDiagnosti`, data)
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        // if(response.data.msms == 'success'){
+                        // // Actualizamos la entrada en la lista de descripciones y fechas
+                        // let index = this.DescripcionEvolList.findIndex(item => item.idnota === idnota);
+                        // if (index !== -1) {
+                        //     this.DescripcionEvolList[index] = { fecha: fecha, descripcion: detalle, idnota: idnota };
+                        // }
+                        // this.DescripcionEvol = '';
+                        // this.FechaRegistroEvol = '';
+                        // }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al editar detalle:', error);
+                    });
             }
-         },
+        },
 
-          // removeRegSanitario(tipo,pos){
-
-        //     if(tipo == 'analisis'){
-        //         console.log('vep===>',pos)
-        //         let elemenoanalisis = this.DescricionDiagList;
-        //         pos > -1 && elemenoanalisis.splice(pos, 1); //elimina
-        //     }
-
-        // },
-         async removeAnalisis(item) {
-            console.log('Item received:', item.cont); // Log the entire item object
-
-
+        async removeAnalisis(item) {
+            this.contanalisis = item.cont;
+            console.log('Item received:', item); // Log the entire item object
             // Check if the item has a valid idnotadiagnostico property
             if (typeof item.idnotadiagnostico === 'undefined' || item.idnotadiagnostico === null) {
-                console.error('Invalid idnotadiagnostico:', item.idnotadiagnostico);
+                // console.error('Invalid idnotadiagnostico:', item.idnotadiagnostico);
+                alert('error');
                 return; // Exit the function if idnotadiagnostico is not valid
             }
-
             let data = {
                 idnotadiagnostico: item.idnotadiagnostico
             };
-            
             console.log('Data to be sent:', data); // Log the data to be sent
-
             try {
                 let response = await axios.post(`/enfermeria/destroyAnalisis`, data);
                 console.log('Response from server:', response); // Log the server response
-                
-
                 let rpta = response.data;
                 console.log('Response data:', rpta); // Log the response data
                 console.log('Response status:', rpta.response); // Log the specific response status
-
-                    
-
                 let elemenoanalisis = this.DescricionDiagList;
                 item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
-
-                
             } catch (error) {
                 console.error('Error while deleting the record:', error);
             }
@@ -678,44 +652,33 @@ export default {
                 console.error('Invalid idnotaplan:', item.idnotaplan);
                 return; // Exit the function if idnotadiagnostico is not valid
             }
-
             let data = {
                 idnotaplan: item.idnotaplan
             };
-            
             console.log('Data to be sent:', data); // Log the data to be sent
-
             try {
                 let response = await axios.post(`/enfermeria/destroyPlan`, data);
                 console.log('Response from server:', response); // Log the server response
-
                 let rpta = response.data;
                 console.log('Response data:', rpta); // Log the response data
                 console.log('Response status:', rpta.response); // Log the specific response status
-
                 let elemenoanalisis = this.DescripcionPlanList;
                 item.cont > -1 && elemenoanalisis.splice(item.cont, 1); //elimina
-
-
             } catch (error) {
                 console.error('Error while deleting the record:', error);
             }
         },
         async removeIntervencion(item) {
             console.log('Item received:', item); // Log the entire item object
-
             // Check if the item has a valid idnotadiagnostico property
             if (typeof item.idnotaintervencion === 'undefined' || item.idnotaintervencion === null) {
                 console.error('Invalid idnotaintervencion:', item.idnotaintervencion);
                 return; // Exit the function if idnotadiagnostico is not valid
             }
-
             let data = {
                 idnotaintervencion: item.idnotaintervencion
             };
-            
             console.log('Data to be sent:', data); // Log the data to be sent
-
             try {
                 let response = await axios.post(`/enfermeria/destroyIntervencion`, data);
                 console.log('Response from server:', response); // Log the server response
@@ -729,19 +692,15 @@ export default {
         },
         async removeEvaluacion(item) {
             console.log('Item received:', item); // Log the entire item object
-
             // Check if the item has a valid idnotadiagnostico property
             if (typeof item.idnotaevalucion === 'undefined' || item.idnotaevalucion === null) {
                 console.error('Invalid idnotaevalucion:', item.idnotaevalucion);
                 return; // Exit the function if idnotadiagnostico is not valid
             }
-
             let data = {
                 idnotaevalucion: item.idnotaevalucion
             };
-            
             console.log('Data to be sent:', data); // Log the data to be sent
-
             try {
                 let response = await axios.post(`/enfermeria/destroyEvalucion`, data);
                 console.log('Response from server:', response); // Log the server response
@@ -757,160 +716,137 @@ export default {
         async saveIntervenciones() {
             let detalle = this.form.DescripcionInterv;
             let fecha = this.form.FechaRegistroInter;
+            let hora = this.form.horaActual;
             let idnota = this.form.IdNota;
-
             if (detalle && fecha) {
-
                 let data = {
                     'idnota': idnota,
                     'detalle': detalle,
                     'fecha': fecha,
+                    'hora': hora,
                     'idnotaintervencionn': ''
                 };
                 axios.get(`/enfermeria/saveupdateEnfNotasIntervencion/${JSON.stringify(data)}`)
-                .then(response => {
-                    console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    if(response.data.msms == 'success'){
-                       this.DescripcionIntervList.push({ fecha: fecha, descripcion: detalle });
-                        this.DescripcionInterv = '';
-                        this.FechaRegistroInter = '';
-                    }
-                })
-                .catch(error => {
-                    // Manejar errores en la solicitud
-                    console.error('Error al eliminar detalle:', error);
-                });
-
-
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        if (response.data.msms == 'success') {
+                            this.DescripcionIntervList.push({ fecha: fecha, descripcion: detalle });
+                            this.$nextTick(() => {
+                                this.form.DescripcionInterv = '';
+                                this.form.FechaRegistroInter = '';
+                                this.form.horaActual = '';
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al eliminar detalle:', error);
+                    });
             }
         },
         async savePlan() {
             let detalle = this.form.DescripcionPlan;
             let idnota = this.form.IdNota;
-
             if (detalle) {
-
                 let data = {
-                    'idnota':idnota,
-                    'detalle':detalle,
+                    'idnota': idnota,
+                    'detalle': detalle,
                     'idnotaplann': ''
                 };
                 axios.get(`/enfermeria/saveupdateEnfNotasPlan/${JSON.stringify(data)}`)
-                .then(response => {
-                    console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    if(response.data.msms == 'success'){
-                        this.DescripcionPlanList.push({  descripcion: detalle });
-                        this.DescripcionPlan = '';
-                    }
-                })
-                .catch(error => {
-                    // Manejar errores en la solicitud
-                    console.error('Error al eliminar detalle:', error);
-                });
-
-
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        if (response.data.msms == 'success') {
+                            this.DescripcionPlanList.push({ descripcion: detalle });
+                            this.$nextTick(() => {
+                                this.form.DescripcionPlan = '';// Limpiar el campo DescripcionDiag en el formulario
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al eliminar detalle:', error);
+                    });
             }
         },
         async saveAnalisis() {
             let detalle = this.form.DescricionDiag;
             let idnota = this.form.IdNota;
-
             if (detalle) {
-
                 let data = {
-                    'idnota':idnota,
-                    'detalle':detalle,
+                    'idnota': idnota,
+                    'detalle': detalle,
                     'ididnotadiagnostio': ''
                 };
                 axios.get(`/enfermeria/saveupdateEnfNotasDiagnosticos/${JSON.stringify(data)}`)
+                    .then(response => {
+                        console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                        if (response.data.msms == 'success') {
+                            this.DescricionDiagList.push({ descripcion: detalle, cont: this.contanalisis++, idnotadiagnostico: response.data.id });
+                            // this.DescripcionPlan = '';
+                            this.$nextTick(() => {
+                                this.form.DescricionDiag = ''; // Limpiar el campo DescripcionDiag en el formulario
+                            });
+                        }
+                    })
+                    .catch(error => {
+                        // Manejar errores en la solicitud
+                        console.error('Error al eliminar detalle:', error);
+                    });
+            }
+        },
+
+        async saveSubjetivo() {
+            let txtDatosSubjetivos = this.form.DatosSubjetivos;
+            let idnota = this.form.IdNota;
+            let campo = 'DatosSubjetivos';
+            axios.get(`/enfermeria/actualizar_notas_null/${idnota}/${txtDatosSubjetivos}/${campo}`)
                 .then(response => {
-                    console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    if(response.data.msms == 'success'){
-                        this.DescricionDiagList.push({  descripcion: detalle });
-                        this.DescripcionPlan = '';;
-                        this.DescricionDiag = '';
-                    }
+                    console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                    // this.$toast("success", "Registro exitoso!");
+                    alert('Registro actualizado exitosamente');
                 })
                 .catch(error => {
                     // Manejar errores en la solicitud
                     console.error('Error al eliminar detalle:', error);
                 });
-
-
-            }
-        },
-
-        async saveSubjetivo() {
-                let txtDatosSubjetivos = this.form.DatosSubjetivos;
-                let idnota = this.form.IdNota;
-                let campo = 'DatosSubjetivos';
-                
-                axios.get(`/enfermeria/actualizar_notas_null/${idnota}/${txtDatosSubjetivos}/${campo}`)
-                    .then(response => {
-                        console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    })
-                    .catch(error => {
-                        // Manejar errores en la solicitud
-                        console.error('Error al eliminar detalle:', error);
-                    });
         },
 
         async saveobjetivos() {
-                let txtDatosObjetivos = this.form.DatosObjetivos;
-                let idnota = this.form.IdNota;
-                let campo = 'DatosObjetivos';
-                
-                axios.get(`/enfermeria/actualizar_notas_null/${idnota}/${txtDatosObjetivos}/${campo}`)
-                    .then(response => {
-                        console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
-                    })
-                    .catch(error => {
-                        // Manejar errores en la solicitud
-                        console.error('Error al eliminar detalle:', error);
-                    });
+            let txtDatosObjetivos = this.form.DatosObjetivos;
+            let idnota = this.form.IdNota;
+            let campo = 'DatosObjetivos';
+            axios.get(`/enfermeria/actualizar_notas_null/${idnota}/${txtDatosObjetivos}/${campo}`)
+                .then(response => {
+                    console.log('responseresponseresponse===>', response); // Puedes imprimir la respuesta del servidor en la consola
+                    alert('Registro actualizado exitosamente');
+                    // EventBus.$emit('show-message', 'Registro actualizado exitosamente');
+                })
+                .catch(error => {
+                    // Manejar errores en la solicitud
+                    console.error('Error al eliminar detalle:', error);
+                });
         },
-
-        rangeArr(vn) {
-            let range = []
-            if(vn){
-                range = [
-                    parseInt(vn.ValorNormalMinimo),
-                    parseInt(vn.ValorNormalMaximo),
-                ]
-            }
-            return range
-        },
-
-        getValorNormal(key) {
-            let range = []
-            let item = this._valoresNormales.find(x => x.IdTriajeVariable==key) || null
-            return item
-        },
-
-        async open2({action='create', item=null, index=null, mensaje}){
-
-
+  
+        async open2({ action = 'create', item = null, index = null, mensaje }) {
             this.currentAction = action;
             this.currentItem = item;
             this.currentIndex = index;
             this.currentMessage = mensaje;
-
             this.form.clear()
             this.form.reset()
             this.dialog = true
             this.action = action
             // this.ingreso = ingreso
-            if(action==='create'){
+            if (action === 'create') {
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
-            }else{
-
-                this.minDateApertura = this.convertirFecha(item.FechaApertura);
-
-                console.log('editoooooo==>',item)
+            } else {
+                console.log('editoooooo==>', item)
+                this.form.FechaApertura = item.FechaApertura
                 this.form.DatosSubjetivos = item.DatosSubjetivos;
                 this.form.DatosObjetivos = item.DatosObjetivos;
-                this.form.IdNota    = item.IdNota;
+                this.form.IdNota = item.IdNota;
                 // Datos de la Tabla EnfNotasEvaluaciones
                 this.DescripcionEvolList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
@@ -918,7 +854,7 @@ export default {
                     this.cont++;
                     this.DescripcionEvolList.push({
                         cont: this.cont,
-                        fecha: this.convertirFecha(ev.FechaRegistro) || '', 
+                        fecha: this.convertirFecha(ev.FechaRegistro) || '',
                         descripcion: ev.Descripcion || '',
                         idnota: ev.IdNota || '',
                         idnotaevalucion: ev.IdNotaEvalucion || '',
@@ -932,41 +868,52 @@ export default {
                     this.cont++;
                     this.DescripcionIntervList.push({
                         cont: this.cont,
-                        fecha: this.convertirFecha(inter.FechaRegistro) || '',  
+                        fecha: this.convertirFecha(inter.FechaRegistro) || '',
                         descripcion: inter.Descripcion || '',
                         idnota: inter.IdNota || '',
                         idnotaintervencion: inter.IdNotaIntervencion || '',
                         combined: `${inter.FechaRegistro || ''} - ${inter.Descripcion || ''}`
                     });
                 });
-                  // Datos de la Tabla EnfNotasPlanes
+                // Datos de la Tabla EnfNotasPlanes
                 this.DescripcionPlanList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaPlan.forEach(plan => {
                     this.cont++;
                     this.DescripcionPlanList.push({
                         cont: this.cont,
-                        descripcion: plan.Descripcion, 
+                        descripcion: plan.Descripcion,
                         idnota: plan.IdNota,
                         idnotaplan: plan.IdNotaPlan
                     });
                 });
-                // Datos de la Tabla EnfNotasDiagnosticos
-                this.DescricionDiagList = [];
                 // Recorremos las evaluaciones y agregamos las descripciones al array
                 item.notaDiagnostico.forEach(diag => {
-                    this.cont++;
+                    this.contanalisis++;
                     this.DescricionDiagList.push({
-                        cont: this.cont,
+                        cont: this.contanalisis - 1,
                         descripcion: diag.Descripcion || '',
                         idnota: diag.IdNota || '',
                         idnotadiagnostico: diag.IdNotaDiagnostico || ''
                     });
                 });
             }
+            this.validofechaaperturaintervenciones();
         },
- 
-        close(){
+
+        validofechaaperturaintervenciones() {
+            const dateTimeString = this.form.FechaApertura;
+            // Divide la cadena en dos partes: fecha y hora
+            const [date, time] = dateTimeString.split(' ');
+            // Divide la hora para obtener solo horas y minutos
+            const [hour, minute] = time.split(':');
+            // Concatenar la hora y minuto de nuevo
+            const timeWithoutSeconds = `${hour}:${minute}`;
+            this.dateintervencion = date;
+            this.horaintervencion = timeWithoutSeconds;
+        },
+
+        close() {
             this.form.clear()
             this.form.reset()
             this.action = null
@@ -980,24 +927,21 @@ export default {
             try {
                 this.saving = true
                 this.form.clear()
-
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdNota}`
+                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
                 const { data } = await this.form.submit(method, url)
                 // return
-                if( this.action== 'create'){
+                if (this.action == 'create') {
                     this.$toast('success', 'Signos Vitales Registrados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'edit'){
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                } else if (this.action == 'edit') {
                     this.$toast('success', 'Signos Vitales Actualizados!')
-                    this.$emit('submited', {action: this.action, item: data.data, index: this.index })
-                }else if( this.action== 'delete'){
+                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
+                } else if (this.action == 'delete') {
                     this.$toast('info', 'Signos Vitales Eliminados!')
-                    this.$emit('submited', {action: this.action, item: this.form.data(), index: this.index })
+                    this.$emit('submited', { action: this.action, item: this.form.data(), index: this.index })
                 }
-
                 this.$emit('submited', { item: data.data })
-
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)
@@ -1005,12 +949,12 @@ export default {
                 this.saving = false
             }
         },
-    }
+    },
 }
 
 </script>
 
-<style>
+<style scoped>
 .reg-sanitario-item {
     display: flex;
     align-items: center; /* Vertically align content */

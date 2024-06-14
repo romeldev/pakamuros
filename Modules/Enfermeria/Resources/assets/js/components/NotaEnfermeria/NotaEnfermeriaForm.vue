@@ -11,25 +11,38 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-
                     <v-col cols="12" sm="6">
-
                         <v-text-field label="Fecha" type="date" v-model="form.FechaApertura" :min="today" :max="today"
-                            style="background-color: white; margin-right: 20px;"></v-text-field>
-
-                      
+                            @change="validofecha()" style="background-color: white; margin-right: 20px;">
+                        </v-text-field>
                     </v-col>
-              
+                    <v-col cols="12" sm="6">
+                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura" @change="validohora()"
+                            style="background-color: white;">
+                        </v-text-field>
+                    </v-col>
                     <v-row>
                         <v-col cols="12">
                             <div class="message-box">
                                 <div class="message-content" style="text-align: center;">
-                                    <!-- {{ form.ApellidosNombres }}  --> 
-                                   ¿{{ contenido }} <strong>{{ paciente }}?</strong>
+                                    <!-- {{ form.ApellidosNombres }}  -->
+                                    ¿{{ contenido }} <strong>{{ paciente }}?</strong>
                                 </div>
                             </div>
                         </v-col>
                     </v-row>
+                    <!-- IdTipoSexo -->
+                    <v-col cols="12" sm="6">
+                        <v-select dense outlined clearable :items="meta.enfermeros" label="Licenciado(a)" v-model="form.IdMedico"
+                            hide-details="auto" :error="form.errors.has('IdMedico')"
+                            :error-messages="form.errors.get('IdMedico')"></v-select>
+                    </v-col>
+                    <!-- <v-col cols="12" md="6">
+                        <v-autocomplete dense hide-details v-model="form.IdMedico" label="Médico" outlined
+                            :items="medicos" item-value="IdMedico" clearable @change="getData()"
+                            @keydown.enter="getData()" v-if="action == 'cerrarnota'">
+                        </v-autocomplete>
+                    </v-col> -->
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -39,12 +52,12 @@
                     <v-icon left>fa-lock-open</v-icon>
                     ABRIR</v-btn>
 
-                    <v-btn color="warning" @click="onSubmit()" v-if="action == 'cerrarnota'" :loading="saving"
+                <v-btn color="warning" @click="onSubmit()" v-if="action == 'cerrarnota'" :loading="saving"
                     :disabled="loadingForm">
                     <v-icon left>fa-lock</v-icon>
                     CERRAR</v-btn>
 
-                    <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
+                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
                     :disabled="loadingForm">
                     <v-icon left>fa-lock-open</v-icon>
                     ELIMINAR</v-btn>
@@ -52,17 +65,15 @@
         </v-card>
     </v-dialog>
 </template>
-
 <script>
 
 import { mapState } from 'vuex'
-
 export default {
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
-            idnota:'',
-            paciente:'',
+            idnota: '',
+            paciente: '',
             title: '',
             dialog: false,
             saving: false,
@@ -71,22 +82,26 @@ export default {
             contenido: '',
             today: this.getTodayDate(),
             form: new Form({
-                FechaApertura: null,
+                FechaApertura: this.getTodayDate(),
                 FechaCierre: null,
                 IdResponsable: null,
                 IdNota: null,
                 IdAtencion: null,
+                IdMedico: null,
+                // HoraApertura: null,
+                HoraApertura: this.obtenghoraactual(),
             }),
-
+            meta: {
+                enfermeros: [],
+            },
             index: null,
             action: null,
-
         }
     },
 
     computed: {
         ...mapState({
-            triajeValoresNormales: state => state.repo.maestras.triajeValoresNormales,
+            medicos: state => state.repo.maestras.medicos,
         }),
 
         edadDias() {
@@ -108,43 +123,22 @@ export default {
             return 0
         },
 
-        _valoresNormales() {
-            const IdTipoSexo = parseInt(this.ingreso.IdTipoSexo)
-
-            const EdadDias300Anios = 300 * 365;
-
-            return this.triajeValoresNormales.filter(x => {
-                const EdadFinalEnDia = x.EdadFinalEnDia != null ? x.EdadFinalEnDia : EdadDias300Anios
-
-                const matchSexo = [IdTipoSexo, 0].includes(x.SexoPaciente)
-
-                const matchEdad = x.EdadInicialEnDia <= this.edadDias && this.edadDias <= EdadFinalEnDia
-
-                return matchSexo && matchEdad
-            })
-        },
-
         loadingForm() {
             return (this.loadingMeta || this.loading);
         },
-        vnPS() { return this.getValorNormal(this.PS) },
-        vnPD() { return this.getValorNormal(this.PD) },
-        vnFR() { return this.getValorNormal(this.FR) },
-        vnFC() { return this.getValorNormal(this.FC) },
-        vnSAT() { return this.getValorNormal(this.SAT) },
-        vnPulso() { return this.getValorNormal(this.PULSO) },
-        vnTemp() { return this.getValorNormal(this.TEMP) },
-
     },
 
     methods: {
-
         getTodayDate() {
             const today = new Date();
-            const year = today.getFullYear();
-            const month = String(today.getMonth() + 1).padStart(2, '0');
             const day = String(today.getDate()).padStart(2, '0');
+            const month = String(today.getMonth() + 1).padStart(2, '0');
+            const year = today.getFullYear();
             return `${year}-${month}-${day}`;
+        },
+     
+        getData() {
+            this.$refs.dataTable.getRecords();
         },
         rangeStr(vn) {
             let range = this.rangeArr(vn)
@@ -166,11 +160,6 @@ export default {
             return range
         },
 
-        getValorNormal(key) {
-            let range = []
-            let item = this._valoresNormales.find(x => x.IdTriajeVariable == key) || null
-            return item
-        },
         convertirFecha(fecha) {
             const fechaObj = new Date(fecha);
             const año = fechaObj.getFullYear();
@@ -181,7 +170,6 @@ export default {
 
         async open({ action = 'create', item = null, index = null, mensaje = null }) {
             // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -189,55 +177,43 @@ export default {
             //  this.ingreso = ingreso
             this.contenido = mensaje
             this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
-
-
             if (action === 'create') {
                 this.form.IdAtencion = item.IdAtencion
-                //  this.form.IdServicio = item.IdServicio
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
                 this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
             else if (action === 'cerrarnota') {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
-
-                this.idnota=item.IdNota
+                this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
-
             }
             else {
                 //action eliminar
-                this.idnota=item.IdNota
-
+                this.idnota = item.IdNota
                 this.title = 'ELIMINAR - NOTA DE ENFERMERIA'
-
-
                 console.log("fecha", this.convertirFecha(item.FechaApertura))
                 this.form.FechaApertura = this.convertirFecha(item.FechaApertura)
-
                 if (item) {
                     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
             }
-
         },
 
-       async obtengonombrepaciente(id){
+        async obtengonombrepaciente(id) {
             axios.get(`/enfermeria/get_nombre_paciente/${id}`).then(response => {
                 let rpta = response.data[0].paciente
                 let segundonombre = (rpta.SegundoNombre != null) ? rpta.SegundoNombre : '';
                 let tercernombre = (rpta.TercerNombre != null) ? rpta.TercerNombre : '';
                 let nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre
-                console.log('nombrepaciente===>',nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
+                console.log('nombrepaciente===>', nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
                 this.paciente = nombrepaciente;
             })
-            .catch(error => {
-                // Manejar errores en la solicitud
-                console.error('Error al eliminar detalle:', error);
-            });
-            
+                .catch(error => {
+                    // Manejar errores en la solicitud
+                    console.error('Error al eliminar detalle:', error);
+                });
         },
-
 
         close() {
             this.form.clear()
@@ -248,68 +224,115 @@ export default {
             this.dialog = false
             this.ingreso = {}
         },
-
         async onSubmit() {
             try {
                 this.saving = true
                 this.form.clear()
- 
                 const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
                 const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdNota}`
-                
+                // console.log('method',method);
+                // console.log("hola",this.action)
+                // console.log("url",url)
                 // return
                 if (this.action == 'create') {
                     const { data } = await this.form.submit(method, url)
                     this.$toast('success', 'Nota del paciente registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.$emit('submited', { item: data.data })
-
                     this.close()
-                  
                 } else if (this.action == 'cerrarnota') {
-                    try {
-                  
-                        await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}`)
-                        .then(response => {
-                            this.$toast('success', response.data.message)
-                            this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                        })   
-                        this.close()
-                    } catch (error) {
-                        this.$toast('error', error.message)
-                    } finally {
-                        this.saving = false
+                    console.log('-===->', this.form)
+                    // Verifica si IdMedico está presente
+                    if (!this.form.IdMedico) {
+                        this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
+                        return; // Detiene la ejecución si no se ha elegido IdMedico
                     }
-
+                    this.saving = true;
+                    try {
+                        const response = await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
+                        this.$toast('success', response.data.message);
+                        this.$emit('submited', { action: this.action, item: response.data, index: this.index });
+                        this.$emit('submited', { item: response.data });
+                        // Solo cierra el formulario si la llamada a la API es exitosa
+                        this.close();
+                    } catch (error) {
+                        this.$toast('error', error.message);
+                    } finally {
+                        this.saving = false;
+                    }
                 } else if (this.action == 'delete') {
                     try {
-                  
                         await axios.get(`/enfermeria/notas-enfermeria/eliminar-nota/${this.idnota}`)
-                        .then(response => {
-                            this.$toast('success', response.data.message)
-                            this.$emit('submited', { action: this.action, item: response.data, index: this.index })
-                        })   
+                            .then(response => {
+                                this.$toast('success', response.data.message)
+                                this.$emit('submited', { action: this.action, item: response.data, index: this.index })
+                            })
                         this.close()
                     } catch (error) {
                         this.$toast('error', error.message)
                     } finally {
                         this.saving = false
                     }
-
                 }
-
             } catch (error) {
                 this.$toast('error', error.message)
             } finally {
                 this.saving = false
             }
         },
+        validofecha() {
+            let fechaval = this.form.FechaApertura; //obtengo lo que escribo de la fecha
+            if (fechaval != this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.FechaApertura = this.getTodayDate();
+            };
+        },
+        obtenghoraactual() {
+            let ahora = new Date();
+            let horas = ahora.getHours();
+            let minutos = ahora.getMinutes();
+            if (horas < 10) {
+                horas = '0' + horas;
+            }
+            if (minutos < 10) {
+                minutos = '0' + minutos;
+            }
+            let horaActual = horas + ':' + minutos;
+            return horaActual;
+        },
+
+        validohora() {
+            let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
+            if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.HoraApertura = this.obtenghoraactual();
+            };
+        },
+        // async getMeta() {
+        //     try {
+        //         this.loadingMeta = true
+        //         const params = {
+        //             service: 'getMetaEnfermeroForm',
+        //         }
+        //         const response = await axios.get(`/enfermeria/notas-enfermeria/getMetaEnfermeroForm/`);
+        //         // const {data} = await this.form.get(`/enfermeria/notas-enfermeria/getMetaEnfermeroForm/`, {params})
+        //         this.meta = data.data
+        //         this.loadedMeta = true
+        //     } catch (error) {
+        //         console.error(error.message)
+        //         this.$toast('error', 'Error al obtener los meta datos')
+        //     } finally {
+        //         this.loadingMeta = false
+        //     }
+        // },
+        async fnprovincia() {
+            let modicoId = this.form.IdMedico
+            const params = { service: "getIdDistrito", modicoId };
+            const { data } = await this.form.get("/common", { params });
+            this.meta.distritos = data;
+        },
     }
 }
-
 </script>
-
-<style>
+<style scoped>
 .message-box {
     background-color: #f0f0f0;
     /* Example background color */
