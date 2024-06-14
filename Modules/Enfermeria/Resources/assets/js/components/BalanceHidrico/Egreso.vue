@@ -146,5 +146,26 @@ export default {
 
 }
 </script>
-<style>   
+<style scoped>
+    .vertical-text {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        word-break: break-word;
+        width: 25px;
+        white-space: normal;
+        transform: rotate(180deg);
+    }
+    .form-celda {
+        width: 15%;
+    }
+
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
+    }
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }   
 </style>

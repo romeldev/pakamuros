@@ -28243,11 +28243,9 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BalanceForm.vue?vue&type=template&id=233a67df& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&");
+/* harmony import */ var _BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./BalanceForm.vue?vue&type=template&id=233a67df&scoped=true& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true&");
 /* harmony import */ var _BalanceForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./BalanceForm.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&");
-/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
-
+/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
 
 
 
@@ -28255,13 +28253,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
   _BalanceForm_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "233a67df",
   null
   
 )
@@ -28287,35 +28285,19 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&":
-/*!***************************************************************************************************************************************!*\
-  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& ***!
-  \***************************************************************************************************************************************/
-/*! no static exports found */
-/***/ (function(module, __webpack_exports__, __webpack_require__) {
-
-"use strict";
-__webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&");
-/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_0__);
-/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_style_index_0_id_233a67df_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
-
-
-/***/ }),
-
-/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&":
-/*!*************************************************************************************************************************!*\
-  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df& ***!
-  \*************************************************************************************************************************/
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true&":
+/*!*************************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true& ***!
+  \*************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BalanceForm.vue?vue&type=template&id=233a67df& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BalanceForm.vue?vue&type=template&id=233a67df&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_BalanceForm_vue_vue_type_template_id_233a67df_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -28399,9 +28381,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Egreso.vue?vue&type=template&id=26e7e4bc& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&");
+/* harmony import */ var _Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true&");
 /* harmony import */ var _Egreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Egreso.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -28409,13 +28393,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _Egreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "26e7e4bc",
   null
   
 )
@@ -28441,19 +28425,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&":
-/*!********************************************************************************************************************!*\
-  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc& ***!
-  \********************************************************************************************************************/
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_style_index_0_id_26e7e4bc_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true&":
+/*!********************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true& ***!
+  \********************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Egreso.vue?vue&type=template&id=26e7e4bc& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Egreso_vue_vue_type_template_id_26e7e4bc_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -28537,9 +28537,11 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=template&id=988f1860& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&");
+/* harmony import */ var _Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=template&id=988f1860&scoped=true& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true&");
 /* harmony import */ var _Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=script&lang=js& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=script&lang=js&");
-/* empty/unused harmony star reexport *//* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+/* empty/unused harmony star reexport *//* harmony import */ var _Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../../../../../../../node_modules/vue-loader/lib/runtime/componentNormalizer.js */ "./node_modules/vue-loader/lib/runtime/componentNormalizer.js");
+
 
 
 
@@ -28547,13 +28549,13 @@ __webpack_require__.r(__webpack_exports__);
 
 /* normalize component */
 
-var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_2__["default"])(
+var component = Object(_node_modules_vue_loader_lib_runtime_componentNormalizer_js__WEBPACK_IMPORTED_MODULE_3__["default"])(
   _Ingreso_vue_vue_type_script_lang_js___WEBPACK_IMPORTED_MODULE_1__["default"],
-  _Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__["render"],
-  _Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
+  _Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"],
+  _Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"],
   false,
   null,
-  null,
+  "988f1860",
   null
   
 )
@@ -28579,19 +28581,35 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&":
-/*!*********************************************************************************************************************!*\
-  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860& ***!
-  \*********************************************************************************************************************/
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&":
+/*!***********************************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& ***!
+  \***********************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/style-loader!../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& */ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&");
+/* harmony import */ var _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(_node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__);
+/* harmony reexport (unknown) */ for(var __WEBPACK_IMPORT_KEY__ in _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__) if(["default"].indexOf(__WEBPACK_IMPORT_KEY__) < 0) (function(key) { __webpack_require__.d(__webpack_exports__, key, function() { return _node_modules_style_loader_index_js_node_modules_css_loader_index_js_ref_6_1_node_modules_vue_loader_lib_loaders_stylePostLoader_js_node_modules_postcss_loader_src_index_js_ref_6_2_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_style_index_0_id_988f1860_scoped_true_lang_css___WEBPACK_IMPORTED_MODULE_0__[key]; }) }(__WEBPACK_IMPORT_KEY__));
+
+
+/***/ }),
+
+/***/ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true&":
+/*!*********************************************************************************************************************************!*\
+  !*** ./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true& ***!
+  \*********************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=template&id=988f1860& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&");
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__["render"]; });
+/* harmony import */ var _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! -!../../../../../../../node_modules/babel-loader/lib??ref--4-0!../../../../../../../node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=template&id=988f1860&scoped=true& */ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true&");
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "render", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__["render"]; });
 
-/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
+/* harmony reexport (safe) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return _node_modules_babel_loader_lib_index_js_ref_4_0_node_modules_vue_loader_lib_loaders_templateLoader_js_ref_6_node_modules_vue_loader_lib_index_js_vue_loader_options_Ingreso_vue_vue_type_template_id_988f1860_scoped_true___WEBPACK_IMPORTED_MODULE_0__["staticRenderFns"]; });
 
 
 
@@ -103750,8 +103768,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       meta: {
         ParametrosIngreso: [],
         ParametrosEgreso: []
-      },
-      message: 'xxxx'
+      }
     };
   },
   methods: {
@@ -104086,46 +104103,31 @@ __webpack_require__.r(__webpack_exports__);
   data: function data() {
     return {
       form: new Form({
-        Dieta: [],
-        Hidratacion: [],
-        TratamientoE: [],
-        NaCl: [],
-        Dextrosa: [],
-        SolucionA: [],
-        //libre
-        SolucionB: [],
-        //libre
-        Pg: [],
-        PfC: [],
-        HemoA: [],
-        HemoB: [],
-        TratamientoP: [],
-        Nutricion: [],
-        AguaOx: []
+        DIET: [],
+        HIDR: [],
+        TRATVOE: [],
+        NACL: [],
+        DEXT: [],
+        SOL01: [],
+        SOL02: [],
+        PG: [],
+        PFC: [],
+        HEM01: [],
+        HEM02: [],
+        TRATVPA: [],
+        NUTR: [],
+        H2OX: []
       }),
-      /*Dieta: null,
-      Hidratacion: null,
-      TratamientoVOE: null,
-      NaCl: null,
-      Dextrosa: null,
-      SOL01: null,
-      SOL02: null,
-      Pg: null,
-      PfC: null,
-      HEM01: null,
-      HEM02: null,
-      TratamientoVPA: null,
-      Nutricion: null,
-      AguaOx: null,*/
-
       turno: ['M', 'T', 'N']
     };
   },
   mounted: function mounted() {
     //console.log('parametros::'+JSON.stringify(this.parametros));
-    console.log(this.parametros.find(function (obj) {
-      return obj.Codigo == 'Dieta';
-    }).Editable);
+    //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
+    //console.log(jsonData);
+  },
+  methods: {
+    saveRegistro: function saveRegistro(event, index) {}
   }
 });
 
@@ -226830,10 +226832,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&":
-/*!*************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df& ***!
-  \*************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true&":
+/*!*************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=template&id=233a67df&scoped=true& ***!
+  \*************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -227033,10 +227035,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&":
-/*!********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc& ***!
-  \********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true&":
+/*!********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=template&id=26e7e4bc&scoped=true& ***!
+  \********************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -227180,10 +227182,10 @@ render._withStripped = true;
 
 /***/ }),
 
-/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&":
-/*!*********************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860& ***!
-  \*********************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/loaders/templateLoader.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/babel-loader/lib??ref--4-0!./node_modules/vue-loader/lib/loaders/templateLoader.js??ref--6!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=template&id=988f1860&scoped=true& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************/
 /*! exports provided: render, staticRenderFns */
 /***/ (function(module, __webpack_exports__, __webpack_require__) {
 
@@ -227224,31 +227226,30 @@ var render = function render() {
   }, [_vm._v("DIETA")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("input", {
-      directives: [{
-        name: "model",
-        rawName: "v-model",
-        value: _vm.form.Dieta[index],
-        expression: "form.Dieta[index]"
-      }],
-      "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Dieta.".concat(index))
-      },
-      attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Dieta.".concat(index)) || ""
-      },
-      domProps: {
-        value: _vm.form.Dieta[index]
-      },
-      on: {
-        input: function input($event) {
-          if ($event.target.composing) return;
-          _vm.$set(_vm.form.Dieta, index, $event.target.value);
-        }
-      }
-    })]);
+    }, [_c("v-edit-dialog", {
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              label: "Editar",
+              "single-line": "",
+              counter: ""
+            },
+            model: {
+              value: _vm.form.DIET[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DIET, index, $$v);
+              },
+              expression: "form.DIET[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    })])], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227262,24 +227263,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.Hidratacion[index],
-        expression: "form.Hidratacion[index]"
+        value: _vm.form.HIDR[index],
+        expression: "form.HIDR[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Hidratacion.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Hidratacion.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.Hidratacion[index]
+        value: _vm.form.HIDR[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.Hidratacion, index, $event.target.value);
+          _vm.$set(_vm.form.HIDR, index, $event.target.value);
         }
       }
     })]);
@@ -227296,24 +227295,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.TratamientoE[index],
-        expression: "form.TratamientoE[index]"
+        value: _vm.form.TRATVOE[index],
+        expression: "form.TRATVOE[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("TratamientoE.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("TratamientoE.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.TratamientoE[index]
+        value: _vm.form.TRATVOE[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.TratamientoE, index, $event.target.value);
+          _vm.$set(_vm.form.TRATVOE, index, $event.target.value);
         }
       }
     })]);
@@ -227334,24 +227331,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.NaCl[index],
-        expression: "form.NaCl[index]"
+        value: _vm.form.NACL[index],
+        expression: "form.NACL[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("NaCl.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Transfusiones.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.NaCl[index]
+        value: _vm.form.NACL[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.NaCl, index, $event.target.value);
+          _vm.$set(_vm.form.NACL, index, $event.target.value);
         }
       }
     })]);
@@ -227362,24 +227357,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.Dextrosa[index],
-        expression: "form.Dextrosa[index]"
+        value: _vm.form.DEXT[index],
+        expression: "form.DEXT[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Dextrosa.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Dextrosa.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.Dextrosa[index]
+        value: _vm.form.DEXT[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.Dextrosa, index, $event.target.value);
+          _vm.$set(_vm.form.DEXT, index, $event.target.value);
         }
       }
     })]);
@@ -227387,98 +227380,93 @@ var render = function render() {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.SolucionA,
-      expression: "form.SolucionA"
+      value: _vm.form.SOLA,
+      expression: "form.SOLA"
     }],
     "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Transfusiones")
-    },
-    attrs: {
-      title: _vm.form.errors.get("Transfusiones") || ""
+      "input-cell": true
     },
     domProps: {
-      value: _vm.form.SolucionA
+      value: _vm.form.SOLA
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "SolucionA", $event.target.value);
+        _vm.$set(_vm.form, "SOLA", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _c("td", [_c("input", {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("input", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: _vm.form.SOL01[index],
+        expression: "form.SOL01[index]"
+      }],
+      "class": {
+        "input-cell": true
+      },
+      attrs: {
+        type: "number"
+      },
+      domProps: {
+        value: _vm.form.SOL01[index]
+      },
+      on: {
+        input: function input($event) {
+          if ($event.target.composing) return;
+          _vm.$set(_vm.form.SOL01, index, $event.target.value);
+        }
+      }
+    })]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.Transfusiones,
-      expression: "form.Transfusiones"
+      value: _vm.form.SOLB,
+      expression: "form.SOLB"
     }],
     "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Transfusiones")
-    },
-    attrs: {
-      type: "number",
-      title: _vm.form.errors.get("Transfusiones") || ""
+      "input-cell": true
     },
     domProps: {
-      value: _vm.form.Transfusiones
+      value: _vm.form.SOLB
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "Transfusiones", $event.target.value);
+        _vm.$set(_vm.form, "SOLB", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _c("td", [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.Transfusiones,
-      expression: "form.Transfusiones"
-    }],
-    "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Transfusiones")
-    },
-    attrs: {
-      type: "number",
-      title: _vm.form.errors.get("Transfusiones") || ""
-    },
-    domProps: {
-      value: _vm.form.Transfusiones
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "Transfusiones", $event.target.value);
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("input", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: _vm.form.SOL02[index],
+        expression: "form.SOL02[index]"
+      }],
+      "class": {
+        "input-cell": true
+      },
+      attrs: {
+        type: "number"
+      },
+      domProps: {
+        value: _vm.form.SOL02[index]
+      },
+      on: {
+        input: function input($event) {
+          if ($event.target.composing) return;
+          _vm.$set(_vm.form.SOL02, index, $event.target.value);
+        }
       }
-    }
-  })]), _vm._v(" "), _c("td", [_c("input", {
-    directives: [{
-      name: "model",
-      rawName: "v-model",
-      value: _vm.form.Transfusiones,
-      expression: "form.Transfusiones"
-    }],
-    "class": {
-      "input-cell": true,
-      "input-invalid": _vm.form.errors.has("Transfusiones")
-    },
-    attrs: {
-      type: "number",
-      title: _vm.form.errors.get("Transfusiones") || ""
-    },
-    domProps: {
-      value: _vm.form.Transfusiones
-    },
-    on: {
-      input: function input($event) {
-        if ($event.target.composing) return;
-        _vm.$set(_vm.form, "Transfusiones", $event.target.value);
-      }
-    }
-  })]), _vm._v(" "), _c("td")]), _vm._v(" "), _vm._m(2), _vm._v(" "), _c("tr", [_c("td", {
+    })]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text",
     attrs: {
       rowspan: "4"
@@ -227490,24 +227478,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.Pg[index],
-        expression: "form.Pg[index]"
+        value: _vm.form.PG[index],
+        expression: "form.PG[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Pg.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Pg.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.Pg[index]
+        value: _vm.form.PG[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.Pg, index, $event.target.value);
+          _vm.$set(_vm.form.PG, index, $event.target.value);
         }
       }
     })]);
@@ -227518,28 +227504,116 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.PfC[index],
-        expression: "form.PfC[index]"
+        value: _vm.form.PFC[index],
+        expression: "form.PFC[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("PfC.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("PfC.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.PfC[index]
+        value: _vm.form.PFC[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.PfC, index, $event.target.value);
+          _vm.$set(_vm.form.PFC, index, $event.target.value);
         }
       }
     })]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(3), _vm._v(" "), _vm._m(4), _vm._v(" "), _c("tr", {
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.HEMA,
+      expression: "form.HEMA"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    domProps: {
+      value: _vm.form.HEMA
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "HEMA", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("input", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: _vm.form.HEM01[index],
+        expression: "form.HEM01[index]"
+      }],
+      "class": {
+        "input-cell": true
+      },
+      attrs: {
+        type: "number"
+      },
+      domProps: {
+        value: _vm.form.HEM01[index]
+      },
+      on: {
+        input: function input($event) {
+          if ($event.target.composing) return;
+          _vm.$set(_vm.form.HEM01, index, $event.target.value);
+        }
+      }
+    })]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form.HEMB,
+      expression: "form.HEMB"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    domProps: {
+      value: _vm.form.HEMB
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form, "HEMB", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("input", {
+      directives: [{
+        name: "model",
+        rawName: "v-model",
+        value: _vm.form.HEM02[index],
+        expression: "form.HEM02[index]"
+      }],
+      "class": {
+        "input-cell": true
+      },
+      attrs: {
+        type: "number"
+      },
+      domProps: {
+        value: _vm.form.HEM02[index]
+      },
+      on: {
+        input: function input($event) {
+          if ($event.target.composing) return;
+          _vm.$set(_vm.form.HEM02, index, $event.target.value);
+        }
+      }
+    })]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -227552,24 +227626,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.TratamientoP[index],
-        expression: "form.TratamientoP[index]"
+        value: _vm.form.TRATVPA[index],
+        expression: "form.TRATVPA[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("TratamientoP.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("TratamientoP.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.TratamientoP[index]
+        value: _vm.form.TRATVPA[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.TratamientoP, index, $event.target.value);
+          _vm.$set(_vm.form.TRATVPA, index, $event.target.value);
         }
       }
     })]);
@@ -227586,24 +227658,22 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.Nutricion[index],
-        expression: "form.Nutricion[index]"
+        value: _vm.form.NUTR[index],
+        expression: "form.NUTR[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("Nutricion.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("Nutricion.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.Nutricion[index]
+        value: _vm.form.NUTR[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.Nutricion, index, $event.target.value);
+          _vm.$set(_vm.form.NUTR, index, $event.target.value);
         }
       }
     })]);
@@ -227620,28 +227690,26 @@ var render = function render() {
       directives: [{
         name: "model",
         rawName: "v-model",
-        value: _vm.form.AguaOx[index],
-        expression: "form.AguaOx[index]"
+        value: _vm.form.H2OX[index],
+        expression: "form.H2OX[index]"
       }],
       "class": {
-        "input-cell": true,
-        "input-invalid": _vm.form.errors.has("AguaOx.".concat(index))
+        "input-cell": true
       },
       attrs: {
-        type: "number",
-        title: _vm.form.errors.get("AguaOx.".concat(index)) || ""
+        type: "number"
       },
       domProps: {
-        value: _vm.form.AguaOx[index]
+        value: _vm.form.H2OX[index]
       },
       on: {
         input: function input($event) {
           if ($event.target.composing) return;
-          _vm.$set(_vm.form.AguaOx, index, $event.target.value);
+          _vm.$set(_vm.form.H2OX, index, $event.target.value);
         }
       }
     })]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(5)])]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -227662,18 +227730,6 @@ var staticRenderFns = [function () {
       rowspan: "3"
     }
   }, [_vm._v(" Vía Oral / "), _c("br"), _vm._v(" Enteral")]);
-}, function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("tr", [_c("td", [_vm._v("B")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
-}, function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("tr", [_c("td", [_vm._v("A")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
-}, function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("tr", [_c("td", [_vm._v("B")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
@@ -330082,10 +330138,10 @@ exports.push([module.i, "\n.input-prepend[data-v-3bbee4f9] .v-input__prepend-out
 
 /***/ }),
 
-/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&":
-/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& ***!
-  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&":
+/*!*****************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& ***!
+  \*****************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -330094,7 +330150,26 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda {\n    width: 15%;\n}\n.input-cell {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell-center {\n    -moz-text-align-last:center !important;\n         text-align-last:center !important;\n}\n.input-cell:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.input-invalid {\n    border: solid;\n    border-width: 1px !important;\n    border-color: red !important\n}\n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-26e7e4bc] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-26e7e4bc] {\n    width: 15%;\n}\n.input-cell[data-v-26e7e4bc] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-26e7e4bc]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}   \n", ""]);
+
+// exports
+
+
+/***/ }),
+
+/***/ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&":
+/*!******************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+exports = module.exports = __webpack_require__(/*! ../../../../../../../node_modules/css-loader/lib/css-base.js */ "./node_modules/css-loader/lib/css-base.js")(false);
+// imports
+
+
+// module
+exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n} \n", ""]);
 
 // exports
 
@@ -404452,15 +404527,45 @@ if(false) {}
 
 /***/ }),
 
-/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&":
-/*!**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
-  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& ***!
-  \**************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&":
+/*!*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& ***!
+  \*********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
 
-var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/BalanceForm.vue?vue&type=style&index=0&id=233a67df&lang=css&");
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue?vue&type=style&index=0&id=26e7e4bc&scoped=true&lang=css&");
+
+if(typeof content === 'string') content = [[module.i, content, '']];
+
+var transform;
+var insertInto;
+
+
+
+var options = {"hmr":true}
+
+options.transform = transform
+options.insertInto = undefined;
+
+var update = __webpack_require__(/*! ../../../../../../../node_modules/style-loader/lib/addStyles.js */ "./node_modules/style-loader/lib/addStyles.js")(content, options);
+
+if(content.locals) module.exports = content.locals;
+
+if(false) {}
+
+/***/ }),
+
+/***/ "./node_modules/style-loader/index.js!./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&":
+/*!**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** ./node_modules/style-loader!./node_modules/css-loader??ref--6-1!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src??ref--6-2!./node_modules/vue-loader/lib??vue-loader-options!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& ***!
+  \**********************************************************************************************************************************************************************************************************************************************************************************************************************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+
+var content = __webpack_require__(/*! !../../../../../../../node_modules/css-loader??ref--6-1!../../../../../../../node_modules/vue-loader/lib/loaders/stylePostLoader.js!../../../../../../../node_modules/postcss-loader/src??ref--6-2!../../../../../../../node_modules/vue-loader/lib??vue-loader-options!./Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css& */ "./node_modules/css-loader/index.js?!./node_modules/vue-loader/lib/loaders/stylePostLoader.js!./node_modules/postcss-loader/src/index.js?!./node_modules/vue-loader/lib/index.js?!./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue?vue&type=style&index=0&id=988f1860&scoped=true&lang=css&");
 
 if(typeof content === 'string') content = [[module.i, content, '']];
 

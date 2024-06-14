@@ -15,15 +15,28 @@
                <td class="vertical-text" rowspan="3"> Vía Oral / <br> Enteral</td>
                <td colspan="2">DIETA</td>
                <td v-for="(item, index) in turno" :key="index">
-                    <input
-                        v-model="form.Dieta[index]"
+                <!--template v-slot:[`item`]="props"-->
+                    <v-edit-dialog
+                    >
+                        <span class="fixed-width-span"></span>
+                        <template v-slot:input>
+                            <v-text-field
+                               v-model="form.DIET[index]"
+                                label="Editar"
+                                single-line
+                                counter
+                            ></v-text-field>
+                        </template>
+                    </v-edit-dialog>
+                <!--/template-->
+                    <!--input
+                        v-model="form.DIET[index]"
+                        @keyup.enter="saveRegistro($event,index)"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Dieta.${index}`)
                         }"
-                        :title="form.errors.get(`Dieta.${index}`) || '' "
-                    >
+                    -->
                </td>
                <td></td>  
             </tr>
@@ -31,13 +44,11 @@
                <td colspan="2">HIDRATACIÓN</td>
                <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.Hidratacion[index]"
+                        v-model="form.HIDR[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Hidratacion.${index}`)
                         }"
-                        :title="form.errors.get(`Hidratacion.${index}`) || '' "
                     >
                </td>
 
@@ -47,13 +58,11 @@
                <td colspan="2">TRATAMIENTO</td>
                <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.TratamientoE[index]"
+                        v-model="form.TRATVOE[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`TratamientoE.${index}`)
                         }"
-                        :title="form.errors.get(`TratamientoE.${index}`) || '' "
                     >
                </td>
 
@@ -66,13 +75,11 @@
                <td>Cloruro de Sodio al 0.9%</td>
                <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.NaCl[index]"
+                        v-model="form.NACL[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`NaCl.${index}`)
                         }"
-                        :title="form.errors.get(`Transfusiones.${index}`) || '' "
                     >
                </td>
                <td></td> 
@@ -82,13 +89,11 @@
                 <td>Dextrosa</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.Dextrosa[index]"
+                        v-model="form.DEXT[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Dextrosa.${index}`)
                         }"
-                        :title="form.errors.get(`Dextrosa.${index}`) || '' "
                     >
                 </td>
                 <td></td>
@@ -96,54 +101,41 @@
             <tr>
                 <td>
                     <input
-                        v-model="form.SolucionA"
+                        v-model="form.SOLA"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Transfusiones`)
                         }"
-                        :title="form.errors.get(`Transfusiones`) || '' "
                     >
                 </td>
-                <td>
+                <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.Transfusiones"
+                        v-model="form.SOL01[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Transfusiones`)
                         }"
-                        :title="form.errors.get(`Transfusiones`) || '' "
-                    >
-                </td>
-                <td>
-                    <input
-                        v-model="form.Transfusiones"
-                        type="number"
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`Transfusiones`)
-                        }"
-                        :title="form.errors.get(`Transfusiones`) || '' "
-                    >
-                </td>
-                <td>
-                    <input
-                        v-model="form.Transfusiones"
-                        type="number"
-                        :class="{
-                            'input-cell': true,
-                            'input-invalid': form.errors.has(`Transfusiones`)
-                        }"
-                        :title="form.errors.get(`Transfusiones`) || '' "
                     >
                 </td>
                 <td></td>
             </tr>
             <tr>
-                <td>B</td>
-                <td></td>
-                <td></td>
-                <td></td>
+                <td>
+                    <input
+                        v-model="form.SOLB"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
+                <td v-for="(item, index) in turno" :key="index">
+                    <input
+                        v-model="form.SOL02[index]"
+                        type="number"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
                 <td></td>
             </tr>
 
@@ -152,13 +144,11 @@
                 <td>Paquete Globular</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.Pg[index]"
+                        v-model="form.PG[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Pg.${index}`)
                         }"
-                        :title="form.errors.get(`Pg.${index}`) || '' "
                     >
                 </td>
                 <td></td> 
@@ -168,31 +158,55 @@
                 <td>Plasma Fresco Congelado</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.PfC[index]"
+                        v-model="form.PFC[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`PfC.${index}`)
                         }"
-                        :title="form.errors.get(`PfC.${index}`) || '' "
                     >
                 </td>
                 <td></td> 
             </tr>
 
             <tr>
-                <td>A</td>
-                <td></td>
-                <td></td>
-                <td></td> 
+                <td>
+                    <input
+                        v-model="form.HEMA"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
+                <td v-for="(item, index) in turno" :key="index">
+                    <input
+                        v-model="form.HEM01[index]"
+                        type="number"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
                 <td></td> 
             </tr>
 
             <tr>
-                <td>B</td>
-                <td></td>
-                <td></td>
-                <td></td> 
+                <td>
+                    <input
+                        v-model="form.HEMB"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
+                <td v-for="(item, index) in turno" :key="index">
+                    <input
+                        v-model="form.HEM02[index]"
+                        type="number"
+                        :class="{
+                            'input-cell': true,
+                        }"
+                    >
+                </td>
                 <td></td> 
             </tr>
 
@@ -200,13 +214,11 @@
                 <td colspan="2">TRATAMIENTO</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.TratamientoP[index]"
+                        v-model="form.TRATVPA[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`TratamientoP.${index}`)
                         }"
-                        :title="form.errors.get(`TratamientoP.${index}`) || '' "
                     > 
                 </td>
                 <td></td> 
@@ -216,13 +228,11 @@
                 <td colspan="2">NUTRICIÓN</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.Nutricion[index]"
+                        v-model="form.NUTR[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`Nutricion.${index}`)
                         }"
-                        :title="form.errors.get(`Nutricion.${index}`) || '' "
                     > 
                 </td>
                 <td></td> 
@@ -232,13 +242,11 @@
                 <td colspan="3">AGUA DE OXIDACIÓN</td>
                 <td v-for="(item, index) in turno" :key="index">
                     <input
-                        v-model="form.AguaOx[index]"
+                        v-model="form.H2OX[index]"
                         type="number"
                         :class="{
                             'input-cell': true,
-                            'input-invalid': form.errors.has(`AguaOx.${index}`)
                         }"
-                        :title="form.errors.get(`AguaOx.${index}`) || '' "
                     >
                 </td>
                 <td></td> 
@@ -265,48 +273,63 @@ export default {
         return {
             
             form:  new Form({
-                Dieta: [],
-                Hidratacion: [],
-                TratamientoE: [],
-                NaCl: [],
-                Dextrosa: [],
-                SolucionA: [], //libre
-                SolucionB: [], //libre
-                Pg: [],
-                PfC: [],
-                HemoA: [],
-                HemoB: [],
-                TratamientoP: [],
-                Nutricion: [],
-                AguaOx: [],
-            }),
+                DIET: [],
+                HIDR: [],
+                TRATVOE: [],
+                NACL: [],
+                DEXT: [],
+                SOL01: [],
+                SOL02: [],
+                PG: [],
+                PFC: [],
+                HEM01: [],
+                HEM02: [],
+                TRATVPA: [],
+                NUTR: [],
+                H2OX: [],
 
-            /*Dieta: null,
-            Hidratacion: null,
-            TratamientoVOE: null,
-            NaCl: null,
-            Dextrosa: null,
-            SOL01: null,
-            SOL02: null,
-            Pg: null,
-            PfC: null,
-            HEM01: null,
-            HEM02: null,
-            TratamientoVPA: null,
-            Nutricion: null,
-            AguaOx: null,*/
+            }),
             
-            turno: ['M','T','N']
+            turno: ['M','T','N'],
+
         }
     },
 
     mounted(){
         //console.log('parametros::'+JSON.stringify(this.parametros));
-        console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
+        //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
+        //console.log(jsonData);
     },
+
+    methods: {
+        saveRegistro(event,index){
+            
+        }
+    }
 
 
 }
 </script>
-<style>   
+<style scoped>
+    .vertical-text {
+        writing-mode: vertical-rl;
+        text-orientation: mixed;
+        word-break: break-word;
+        width: 25px;
+        white-space: normal;
+        transform: rotate(180deg);
+    }
+    .form-celda {
+        width: 15%;
+    }
+
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
+    }
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    } 
 </style>

@@ -27,30 +27,30 @@ class CreateBhParametros extends Migration
         });
 
         BalanceHidricoParametro::insert([
-            ['Nombre' => 'DIETA',           'Codigo'=> 'Dieta',         'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null, 'Editable'=> false, 'Orden'=>1],
-            ['Nombre' => 'HIDRATACION',     'Codigo'=> 'Hidratacion',   'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>2],
-            ['Nombre' => 'TRATAMIENTO',     'Codigo'=> 'TratamientoVOE',   'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>3],
+            ['Nombre' => 'DIETA',           'Codigo'=> 'DIET',         'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null, 'Editable'=> false, 'Orden'=>1],
+            ['Nombre' => 'HIDRATACION',     'Codigo'=> 'HIDR',   'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>2],
+            ['Nombre' => 'TRATAMIENTO',     'Codigo'=> 'TRATVOE',   'Tipo'=> 'I', 'G1'=>'VOE', 'G2'=>null,  'Editable'=> false, 'Orden'=>3],
 
-            ['Nombre' => 'Cloruro de sodio al 0.9%',    'Codigo'=> 'NaCl', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>4],
-            ['Nombre' => 'Dextrosa',                    'Codigo'=> 'Dextrosa', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>5],
+            ['Nombre' => 'Cloruro de sodio al 0.9%',    'Codigo'=> 'NACL', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>4],
+            ['Nombre' => 'Dextrosa',                    'Codigo'=> 'DEXT', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>5],
             ['Nombre' => 'SOL01',                       'Codigo'=> 'SOL01', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> true, 'Orden'=>6],
             ['Nombre' => 'SOL02',                       'Codigo'=> 'SOL02', 'Tipo'=> 'I', 'G2'=>'SOL', 'G1'=>'VPA', 'Editable'=> true, 'Orden'=>7],
 
-            ['Nombre' => 'Paquete Globular',            'Codigo'=> 'Pg', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>8],
-            ['Nombre' => 'Plasma Fresco Congelado',     'Codigo'=> 'PfC', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>9],
+            ['Nombre' => 'Paquete Globular',            'Codigo'=> 'PG', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>8],
+            ['Nombre' => 'Plasma Fresco Congelado',     'Codigo'=> 'PFC', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> false, 'Orden'=>9],
             ['Nombre' => 'HEM01',                       'Codigo'=> 'HEM01', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> true, 'Orden'=>10],
             ['Nombre' => 'HEM02',                       'Codigo'=> 'HEM02', 'Tipo'=> 'I', 'G2'=>'HEM', 'G1'=>'VPA', 'Editable'=> true, 'Orden'=>11],
 
-            ['Nombre' => 'TRATAMIENTO',                 'Codigo'=> 'TratamientoVPA', 'Tipo'=> 'I', 'G1'=>'VPA', 'G2'=>null, 'Editable'=> false, 'Orden'=>12],
-            ['Nombre' => 'NUTRICION',                   'Codigo'=> 'Nutricion', 'Tipo'=> 'I', 'G1'=>'VPA', 'G2'=>null, 'Editable'=> false, 'Orden'=>13],
-            ['Nombre' => 'AGUA DE OXIDACION',           'Codigo'=> 'AguaOx', 'Tipo'=> 'I', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>14],
+            ['Nombre' => 'TRATAMIENTO',                 'Codigo'=> 'TRATVPA', 'Tipo'=> 'I', 'G1'=>'VPA', 'G2'=>null, 'Editable'=> false, 'Orden'=>12],
+            ['Nombre' => 'NUTRICION',                   'Codigo'=> 'NUTR', 'Tipo'=> 'I', 'G1'=>'VPA', 'G2'=>null, 'Editable'=> false, 'Orden'=>13],
+            ['Nombre' => 'AGUA DE OXIDACION',           'Codigo'=> 'H2OX', 'Tipo'=> 'I', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>14],
 
             // EGRESOS
 
-            ['Nombre' => 'DIUREIS',                     'Codigo'=> 'Diuresis', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false,'Orden'=>1],
-            ['Nombre' => 'DEPOSICIÓN',                  'Codigo'=> 'Deposicion', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>2],
-            ['Nombre' => 'VÓMITO',                      'Codigo'=> 'Vomito', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>3],
-            ['Nombre' => 'ASPIRACIÓN',                  'Codigo'=> 'Aspiracion', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>4],
+            ['Nombre' => 'DIUREIS',                     'Codigo'=> 'DIUR', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false,'Orden'=>1],
+            ['Nombre' => 'DEPOSICIÓN',                  'Codigo'=> 'DEP', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>2],
+            ['Nombre' => 'VÓMITO',                      'Codigo'=> 'VOM', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>3],
+            ['Nombre' => 'ASPIRACIÓN',                  'Codigo'=> 'ASP', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>4],
 
             ['Nombre' => 'DRE01',                       'Codigo'=> 'DRE01', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>5],
             ['Nombre' => 'DRE02',                       'Codigo'=> 'DRE02', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>6],
@@ -59,11 +59,11 @@ class CreateBhParametros extends Migration
             ['Nombre' => 'OE01',                       'Codigo'=> 'OE01', 'Tipo'=> 'E', 'G1'=>'OE', 'G2'=>null, 'Editable'=> true, 'Orden'=>8],
             ['Nombre' => 'OE02',                       'Codigo'=> 'OE02', 'Tipo'=> 'E', 'G1'=>'OE', 'G2'=>null, 'Editable'=> true, 'Orden'=>9],
 
-            ['Nombre' => 'Basales',                     'Codigo'=> 'Basales', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>10],
-            ['Nombre' => 'Fiebre/Febrícula',            'Codigo'=> 'FiFe', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>11],
-            ['Nombre' => 'Taquipnea',                   'Codigo'=> 'Taquipnea', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>12],
-            ['Nombre' => 'VM/Traqueotomía',             'Codigo'=> 'VmTraq', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>13],
-            ['Nombre' => 'Sudoración/Diaforesis',       'Codigo'=> 'SuDia', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>14],
+            ['Nombre' => 'Basales',                     'Codigo'=> 'BAS', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>10],
+            ['Nombre' => 'Fiebre/Febrícula',            'Codigo'=> 'FIFE', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>11],
+            ['Nombre' => 'Taquipnea',                   'Codigo'=> 'TAQP', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>12],
+            ['Nombre' => 'VM/Traqueotomía',             'Codigo'=> 'VMTRAQ', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>13],
+            ['Nombre' => 'Sudoración/Diaforesis',       'Codigo'=> 'DIAF', 'Tipo'=> 'E', 'G1'=>'PEIN', 'G2'=>null, 'Editable'=> false, 'Orden'=>14],
 
         ]);
     }
