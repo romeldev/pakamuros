@@ -48,12 +48,6 @@
                     :disabled="loadingForm">
                     <v-icon left>fa-lock-open</v-icon>
                     ELIMINAR</v-btn>
-
-
-                <!-- <v-btn color="success" @click="onSubmit()" v-if="action == 'edit'" :loading="saving"
-                    :disabled="loadingForm">Actualizar</v-btn>
-                <v-btn color="error" @click="onSubmit()" v-if="action == 'delete'" :loading="saving"
-                    :disabled="loadingForm">Eliminar</v-btn> -->
             </v-card-actions>
         </v-card>
     </v-dialog>
@@ -187,7 +181,6 @@ export default {
 
         async open({ action = 'create', item = null, index = null, mensaje = null }) {
             // console.log('Acciooooon:', action, ' Item:', item, ' index:', index, ' mensaje:', mensaje);
-            //             console("hola")e
 
             this.form.clear()
             this.form.reset()
@@ -195,13 +188,6 @@ export default {
             this.action = action
             //  this.ingreso = ingreso
             this.contenido = mensaje
-
-            // if(item.atenciones[0].NombrePacient){
-            //     this.paciente = item.atenciones[0].NombrePacient    //obtener nombre paciente
-            // }else{
-            //     this.obtengonombrepaciente(item.IdAtencion);
-            // }
-
             this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
 
 
@@ -243,7 +229,6 @@ export default {
                 let tercernombre = (rpta.TercerNombre != null) ? rpta.TercerNombre : '';
                 let nombrepaciente = rpta.ApellidoPaterno + ' ' + rpta.ApellidoMaterno + ' ' + rpta.PrimerNombre + ' ' + segundonombre + ' ' + tercernombre
                 console.log('nombrepaciente===>',nombrepaciente); // Puedes imprimir la respuesta del servidor en la consola
-                // console.log('responseresponseresponse===>',response); // Puedes imprimir la respuesta del servidor en la consola
                 this.paciente = nombrepaciente;
             })
             .catch(error => {
@@ -278,8 +263,7 @@ export default {
                     this.$toast('success', 'Nota del paciente registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                     this.$emit('submited', { item: data.data })
-                     // Redirect to the same page after success (assuming Vue Router)
-                    // this.$router.push(this.$router.currentRoute.fullPath);
+
                     this.close()
                   
                 } else if (this.action == 'cerrarnota') {

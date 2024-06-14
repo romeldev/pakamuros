@@ -6,11 +6,6 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
-                <v-icon left>mdi-chart-line</v-icon> Grafica
-                controlestadoabierto
-            </v-btn> -->
-
             <v-spacer></v-spacer>
             <template v-if="controlestadoabierto===0">
                 <v-btn rounded class="ml-3" x-small color="primary"
@@ -140,9 +135,6 @@ export default {
     mounted() {
         this.getData()
         console.log('66666--->')
-        // this.$nextTick(() => {
-        //     this.$refs.SignosVitalesGrafica.open()
-        // })
     },
 
     methods: {
@@ -163,11 +155,7 @@ export default {
 
             this.$emit('click:crud', {action, item, index,mensaje})
         },
-    
 
-    //     showEditForm() {
-    //   this.currentForm = 'edit';
-    // },
   
         async getData() {
             try {
@@ -213,11 +201,7 @@ export default {
        
         generaReporte(item) {
             console.log('pdf-->',item)
-            // window.open(`/common/consentimientos/pdf`);
-            // window.open(`/enfermeria/nota/pdf/${item.id}`,"_blank");
             window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
-        //     window.open(/externa/atenciones/reporte/his/${id}, "_blank");
-
         },
         updateItem({action, item, index}){
             if(action=='create'){

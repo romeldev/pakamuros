@@ -158,10 +158,10 @@ public function index(Request $request)
             $msm = '';
             switch ($campo) {
                 case 'DatosSubjetivos':
-                    $msm = 'subjetivo guardado';
+                    $msm = 'Registro Exitoso';
                     break;
                 case 'DatosObjetivos':
-                    $msm = 'objetivo guardado';
+                    $msm = 'Registro Exitoso';
                     break;
                 
                 default:

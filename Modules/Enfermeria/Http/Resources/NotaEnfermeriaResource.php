@@ -69,23 +69,7 @@ class NotaEnfermeriaResource extends JsonResource
               'Descripcion' => $diagnostico->Descripcion,
                ];
              }
-                    //  Relacion con la tabla atenciones
-                    $atenciones = Atencion::with('paciente')->where('IdAtencion', $this->IdAtencion)->get();
-                    $atencionesArray = [];
-            
-                    foreach ($atenciones as $atencion) {
-                    $atencionesArray[] = [
-                    'IdAtencion' => $atencion->IdAtencion,
-                    'IdPaciente' => $atencion->IdPaciente,
-                    'NombrePaciente' => $atencion->paciente ? $atencion->paciente->ApellidoPaterno . " ".
-                     $atencion->paciente->ApellidoMaterno . " " . $atencion->paciente->PrimerNombre : "Nombreno disponible" ,  // Asume que 'nombre' es un campo en la tabla 'pacientes'
-                    
-                    
-                    
-                    // SegundoNombre
-                    // TercerNombre
-                     ];
-                   }
+               
           
     
         return [
@@ -103,12 +87,12 @@ class NotaEnfermeriaResource extends JsonResource
             'IdSignoVital' => $this->IdSignoVital,
 
            'Estado' => $this->Estado == 0 ? 'Abierto' : 'Cerrado' ,
+
            'notaPlan' => $notaPlanArray,
            'notaEvaluacion' => $notaEvaluacionArray,
            'notaIntervencion' => $notaIntervencionArray,
            'notaDiagnostico' => $notaDiagnosticoArray,
-           'atenciones' => $atencionesArray,
-        //    'Paciente' => new PacienteShowResource($this->Paciente),
+
        
 
         ];
