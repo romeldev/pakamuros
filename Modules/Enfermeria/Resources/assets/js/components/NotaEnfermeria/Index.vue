@@ -76,11 +76,11 @@ export default {
 
       if (action === 'create' || action === 'cerrarnota' || action === 'delete') {
         // Lógica para actualizar la interfaz o manejar el estado de readMode
-        if (item.estado === 'abierto') {
+        if (item.estado === 'abierto' ) {
           // Actualiza el estado de readMode u otros estados según sea necesario
           this.readMode = false;
-        } else {
-          this.readMode = true;
+        } else if (item.estado === 'cerrado') {
+                this.readMode = true;
         }
       }
     },

@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Models;
 
+use Carbon\Carbon;
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
@@ -19,30 +20,23 @@ class NotaIntervencion extends ModelBase {
         'IdNota',
         'FechaRegistro',
         'Descripcion',
-        
     ];
 
     protected $casts = [
         'IdNota' => 'integer',
-        
     ];
-
-   
 
     public function nota()
     {
         return $this->belongsTo(NotaEnfermeria::class, 'IdNota', 'IdNota')->withDefault();
     }
 
-
     public function saveData($request)
     {
-       
         $this->IdNota = $request->IdNota;
-        $this->FechaRegistro = $request->FechaRegistro;
+        // $this->FechaRegistro = $request->FechaRegistro;
+        $this->FechaRegistro = $request ? Carbon::create($request->FechaRegistro)->format('d/m/Y H:i:s') : null;
         $this->Descripcion = $request->Descripcion;
-  
-        
         $this->save();
         return $this;
     }

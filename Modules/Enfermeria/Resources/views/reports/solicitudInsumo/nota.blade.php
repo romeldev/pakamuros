@@ -2,8 +2,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Hoja de Enfermería</title>
-    <style>
+    <h1 class="header">Notas de Enfermeria</h1>
+    <style scoped>
         table {
             width: 100%;
             border-collapse: collapse;
@@ -42,21 +42,30 @@
     padding: 0;              /* Elimina el padding */
     background: none;        /* Quita el fondo */
     margin: 0;               /* Elimina el margen */
-}
+};
+  
+
 
     </style>
 </head>
-<body>
+
+       
+ 
+    
     <table>
         {{-- <tr>
             <th colspan="8"class="items-not" >Hoja de Enfermería</th>
         </tr> --}}
 
-
+      
+        
+       
         @php
           
              list($fechaApertura, $horaApertura) = explode(" ",$notaenfermeria->FechaApertura);
              list($fechaCierre, $horaCierre) = explode(" ",$notaenfermeria->FechaCierre);
+             $horaApertura = substr($horaApertura, 0, 8);
+            $horaCierre = substr($horaCierre, 0, 8);
         @endphp
 
 
