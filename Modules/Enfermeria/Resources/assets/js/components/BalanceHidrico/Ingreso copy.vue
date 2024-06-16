@@ -332,9 +332,9 @@ export default {
         border-color: #2B81D6 !important
     }
 
-    .v-small-dialog__menu-content {
+    /*.v-small-dialog__menu-content {
         min-width: 66px !important;
         max-width: 120px !important;
 
-    }
+    }*/
 </style>

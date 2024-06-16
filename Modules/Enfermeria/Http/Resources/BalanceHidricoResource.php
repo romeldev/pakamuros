@@ -20,8 +20,11 @@ class BalanceHidricoResource extends JsonResource
             'IdEstanciaHospitalaria' => $this->IdEstanciaHospitalaria,
             'IdUsuarioApertura' => $this->IdUsuarioApertura,
             'IdUsuarioCierre' => $this->IdUsuarioCierre,
-            'FechaApertura' => $this->FechaApertura,
-            'FechaCierre'   => $this->FechaCierre,
+            'FechaApertura' => $this->FechaApertura ? $this->FechaApertura->format('d-m-Y') : '',
+            'FechaCierre'   => $this->FechaCierre ? $this->FechaCierre->format('d-m-Y') : '',
+            'UsuarioApertura' => $this->UsuarioApertura->ApellidosNombres,
+            'UsuarioCierre' => $this->UsuarioCierre->ApellidosNombres,
+            'Estancia'  => $this->Estancia->Servicio->Nombre,
 
         ];
     }

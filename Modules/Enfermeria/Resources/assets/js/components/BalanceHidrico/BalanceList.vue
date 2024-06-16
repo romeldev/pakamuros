@@ -31,7 +31,7 @@
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
                 </template>
 
-                <template v-slot:[`item.actions`]="{ item, index }" >
+                <template v-slot:[`item.actions`]="{ item}" >
                     <v-menu offset-y>
                         <template v-slot:activator="{ on, attrs }">
                             <v-btn icon small
@@ -42,19 +42,19 @@
                             </v-btn>
                         </template>
                         <v-list dense>
-                            <v-list-item @click="clickCrud('show', item, index )">
+                            <v-list-item @click="clickCrud('show', item )">
                                 <v-list-item-icon>
                                     <v-icon>mdi-eye</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('edit', item )" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item )" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -86,20 +86,16 @@ export default {
             icon: 'mdi-scale-balance',
             title: 'Balance Hídrico',
             loading: false,
-            apiResource: `/enfermeria/signos-vitales`,
+            apiResource: `/enfermeria/balance-hidrico`,
 
             headers: [
-                { text: 'ID', value: 'IdSignoVital' },
-                { text: 'Upss', value: 'Fr' },
-                { text: 'Piso', value: 'Temp' },
-                { text: 'Servicio', value: 'Presion' },
-                { text: 'Cama N°', value: 'Pulso' },
-                { text: 'Tipo Seguro', value: 'Fc' },
-                { text: 'Fecha', value: 'Fecha' },
-                { text: 'Peso', value: 'Peso' },
-                /*{ text: 'Talla', value: 'Talla' },
-                { text: 'Usuario', value: 'Usuario' },
-                { text: 'Evolucion', value: 'IdEvolucion' },*/
+                { text: 'ID', value: 'IdBalanceHidrico' },
+                { text: 'Upss', value: '' },
+                { text: 'Estancia', value: 'Estancia' },
+                { text: 'Usuario Apertura', value: 'UsuarioApertura' },
+                { text: 'Usuario Cierre', value: 'UsuarioCierre' },
+                { text: 'Fecha Apertura', value: 'FechaApertura' },
+                { text: 'Fecha Cierre', value: 'FechaCierre' },,
                 { text: '', value: 'actions' },
             ],
 
@@ -114,29 +110,11 @@ export default {
 
     mounted() {
         this.getData()
-        // this.$nextTick(() => {
-        //     this.$refs.SignosVitalesGrafica.open()
-        // })
     },
 
     methods: {
-        clickCrud(action='create', item=null, index=null){
-            if(action=='create') {
-                item = [...this.items].sort( (a, b) => b.IdSignoVital - a.IdSignoVital)[0] || { IdAtencion: this.IdAtencion }
-                // item = {
-                //     IdAtencion: this.IdAtencion,
-                //     Sato2: this.IdAtencion,
-                //     Talla: this.IdAtencion,
-                // }
-            }
-
-            const ingreso = {
-                IdTipoEdad: this.Atencion.IdTipoEdad,
-                Edad: this.Atencion.Edad,
-                IdTipoSexo: this.Atencion.Paciente.IdTipoSexo
-            }
-
-            this.$emit('click:crud', {action, item, index, ingreso})
+        clickCrud(action='create', item=null){
+            this.$emit('click:crud', {action, item})
         },
 
         async getData() {
@@ -148,6 +126,7 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
+                //console.log('items::'+JSON.stringify(this.items));
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -156,7 +135,7 @@ export default {
             }
         },
 
-        openForm(action='create', item=null, index=null) {
+        /*openForm(action='create', item=null, index=null) {
             if(action=='create') {
                 item = {
                     IdEvolucion: this.IdEvolucion
@@ -175,7 +154,7 @@ export default {
                 const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
                 this.items.splice(foundIndex, 1, item)
             }
-        },
+        },*/
     }
 }
 </script>

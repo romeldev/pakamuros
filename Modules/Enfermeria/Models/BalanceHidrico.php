@@ -49,7 +49,7 @@ class BalanceHidrico extends ModelBase {
 
     public function estancia()
     {
-        return $this->hasMany(Estancia::class, 'IdEstanciaHospitalaria', 'IdEstanciaHospitalaria');
+        return $this->belongsTo(Estancia::class, 'IdEstanciaHospitalaria', 'IdEstanciaHospitalaria');
     }
 
     public function usuarioApertura()
@@ -60,6 +60,16 @@ class BalanceHidrico extends ModelBase {
     public function usuarioCierre()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCierre', 'IdEmpleado')->withDefault();
+    }
+
+    public function saveData($request)
+    {
+        $this->IdAtencion = $request->IdAtencion;
+        $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
+        $this->IdUsuarioApertura = userId();
+        $this->FechaApertura = now();
+        $this->save();
+        return $this;
     }
 
 }

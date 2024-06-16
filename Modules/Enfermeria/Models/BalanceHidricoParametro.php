@@ -22,6 +22,7 @@ class BalanceHidricoParametro extends ModelBase {
 
     protected $fillable = [
         'Nombre',
+        'Codigo',
         'Tipo',
         'Editable',
         'G1',

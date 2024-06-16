@@ -52,7 +52,7 @@ class CreateBhParametros extends Migration
             ['Nombre' => 'VÓMITO',                      'Codigo'=> 'VOM', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>3],
             ['Nombre' => 'ASPIRACIÓN',                  'Codigo'=> 'ASP', 'Tipo'=> 'E', 'G1'=>null, 'G2'=>null, 'Editable'=> false, 'Orden'=>4],
 
-            ['Nombre' => 'DRE01',                       'Codigo'=> 'DRE01', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>5],
+            ['Nombre' => 'DRENAJE',                     'Codigo'=> 'DRE01', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>5],
             ['Nombre' => 'DRE02',                       'Codigo'=> 'DRE02', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>6],
             ['Nombre' => 'DRE03',                       'Codigo'=> 'DRE03', 'Tipo'=> 'E', 'G1'=>'DRE', 'G2'=>null, 'Editable'=> true, 'Orden'=>7],
 

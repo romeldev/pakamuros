@@ -1,6 +1,8 @@
 <template>
     <div>
-        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/>
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
+            :IdAtencion="IdAtencion"
+        />
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.open($event)"
             :IdAtencion="IdAtencion"
@@ -26,5 +28,17 @@ export default {
         ResourceForm,
         ResourceList,
     },
+
+    mounted(){
+        console.log('idatencion::'+this.IdAtencion);
+        
+    },
+
+    
+    /*computed: {
+        ...mapState({
+            atencion: (state) => state.enfermeria.atencion.atencion,
+        }),
+    },*/
 }
 </script>

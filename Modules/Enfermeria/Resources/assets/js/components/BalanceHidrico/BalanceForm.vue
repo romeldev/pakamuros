@@ -19,10 +19,14 @@
                 </v-tabs>
                 <v-tabs-items v-model="tab">
                     <v-tab-item class="mt-3">
-                        <Ingreso v-if="meta.ParametrosIngreso.length > 0" :parametros="meta.ParametrosIngreso" />
+                        <Ingreso 
+                            :detalle="detalle"
+                            :IdAtencion="IdAtencion" 
+                            :IdBalanceHidrico="IdBalanceHidrico" />
                     </v-tab-item>
                     <v-tab-item class="mt-3">
-                        <Egreso v-if="meta.ParametrosEgreso.length > 0" :parametros="meta.ParametrosEgreso" />
+                        <Egreso 
+                            :IdAtencion="IdAtencion" />
                     </v-tab-item>
                 </v-tabs-items>
                 <!--v-row>
@@ -61,6 +65,9 @@ export default {
             loading: false,
             apiResource: '/enfermeria/signos-vitales',
             items: [],
+            balance : null,
+            detalle: [],
+            action: null,
 
             form:  new Form({
                 Transfusiones: null,
@@ -71,21 +78,28 @@ export default {
                 ParametrosEgreso: []
             },
             tab: 0,
+            IdBalanceHidrico : null
 
         }
     },
 
     methods: {
-        async open(){
+        async open({action, item}){
+            
+            this.balance = item
+            this.action = action
+            this.IdBalanceHidrico = this.balance.IdBalanceHidrico
+            if(action != 'create'){
+                await this.getData()
+            }
+            
             this.dialog = true
-            this.getMeta()
+            //this.getMeta()        
         },
 
         close(){
             this.dialog = false
             this.items = []
-            this.config.reset()
-            this.config.clear()
         },
 
         async getMeta() {
@@ -96,6 +110,22 @@ export default {
                 }
                 const {data} = await this.form.get('/enfermeria/common', {params})
                 this.meta = data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', error.message)
+            } finally {
+                this.loading = false
+            }
+        },
+
+        async getData() {
+            try {
+                this.loading = true
+                const params = {
+                    IdBalanceHidrico: this.balance.IdBalanceHidrico, 
+                }
+                const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
+                this.detalle = data.data
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
