@@ -10,24 +10,10 @@
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-card outlined>
-                        <v-card-title>ADT</v-card-title>
-                        <v-card-text>
-                            <v-textarea label="MESSAGE" v-model="form.ADT" outlined dense hide-details="auto" rows="10"
-                                :error-messages="form.errors.get('ADT')">
-                            </v-textarea>
-                        </v-card-text>
-                    </v-card>
+                    <Message title="ADT" v-model="form.ADT" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-card outlined>
-                        <v-card-title>ADT</v-card-title>
-                        <v-card-text>
-                            <v-textarea label="MESSAGE" v-model="form.ORM" outlined dense hide-details="auto" rows="10"
-                                :error-messages="form.errors.get('ORM')">
-                            </v-textarea>
-                        </v-card-text>
-                    </v-card>
+                    <Message title="ORM" v-model="form.ORM" />
                 </v-col>
             </v-row>
         </v-card-text>
@@ -35,13 +21,15 @@
 </template>
 
 <script>
+import Message from "../Message.vue";
 import { mapActions } from "vuex";
 export default {
+    components: { Message },
     data: () => ({
         form: new Form({
             IdCuenta: null,
-            ADT: null,
-            ORM: null,
+            ADT: new Object(),
+            ORM: new Object(),
         })
     })
     ,

@@ -15,4 +15,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::prefix('hl7')->group(function() {
     Route::get('/common', 'CommonController@index');
+    Route::post('/send', 'HL7Controller@send');
 });

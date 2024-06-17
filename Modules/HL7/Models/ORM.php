@@ -9,9 +9,9 @@ use Aranyasen\HL7\Message;
 class ORM extends Hl7Message
 {
 
-    public static function build($idCuenta, $msgType = 'O01'): Message
+    public static function build($idCuenta, $msgType = 'O01', $address = '192.168.13.11:50072'): Hl7Message
     {
-        $hl7Msg = Hl7Message::create(['Type' => "ORM^$msgType"]);
+        $hl7Msg = Hl7Message::create(['Type' => "ORM^$msgType", 'DestAddress' => $address]);
 
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
@@ -44,6 +44,6 @@ class ORM extends Hl7Message
 
         $hl7Msg->saveMessage($msg);
 
-        return $msg;
+        return $hl7Msg;
     }
 }

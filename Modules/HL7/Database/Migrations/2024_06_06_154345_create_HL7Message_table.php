@@ -17,6 +17,7 @@ class CreateHL7MessageTable extends Migration
             $table->id('IdMessage');
             $table->string('Type');
             $table->longText('Message')->nullable();
+            $table->longText('MessageResponse')->nullable();
             $table->string('OriAddress')->nullable();
             $table->string('DestAddress')->nullable();
             $table->timestamps();

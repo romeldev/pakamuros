@@ -9,9 +9,9 @@ use Aranyasen\HL7\Message;
 class ADT extends Hl7Message
 {
 
-    public static function build($idCuenta, $msgType = 'A01'): Message
+    public static function build($idCuenta, $msgType = 'A01', $address = '192.168.13.11:50071'): Hl7Message
     {
-        $hl7Msg = ADT::create(['Type' => "ADT^$msgType"]);
+        $hl7Msg = ADT::create(['Type' => "ADT^$msgType", 'DestAddress' => $address]);
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 
@@ -40,6 +40,6 @@ class ADT extends Hl7Message
 
         $hl7Msg->saveMessage($msg);
 
-        return $msg;
+        return $hl7Msg;
     }
 }

@@ -10,6 +10,9 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaServ;
 use Carbon\Carbon;
 use Modules\SISPRO\Models\Maestra\Sexo;
+use GuzzleHttp\Client;
+use GuzzleHttp\Psr7\Request;
+use Modules\Common\Models\Parametro;
 
 class Hl7Message extends ModelBase
 {
@@ -26,6 +29,30 @@ class Hl7Message extends ModelBase
     public function saveMessage(Message $msg){
         $this->Message = $msg->toString();
         $this->save();
+    }
+
+    public function send(){
+        $client = new Client();
+        $headers = ['Content-Type' => 'application/json'];
+        $body = [
+            'message' => $this->Message,
+            'address' => $this->DestAddress,
+        ];
+        $body = json_encode($body);
+        $uri = Parametro::findKey('LABORATORIO.HL7BRIDGE');
+        $request = new Request('POST', $uri.'/print/many', $headers, $body);
+        $res = $client->sendAsync($request)->wait();
+        $statusCode = $res->getStatusCode();
+        $responseBody = (string) $res->getBody();
+        if ($statusCode == 200) {
+            $json = json_decode($responseBody);
+            $this->MessageResponse = $json->message;
+            $this->save();
+            return $this;
+        }
+        else{
+            throw new \Exception($responseBody);
+        }
     }
 
     public static function defaultQuantityTiming($duration = 15): string
