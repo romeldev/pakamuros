@@ -27,6 +27,12 @@
                     {{ item.Usuario | capitalize }}
                 </template>
 
+                <template v-slot:[`item.Delete`]="{ item }" >
+                    <v-btn icon small>
+                        <v-icon color="error" small @click="deleteRegistro(item)">mdi-delete</v-icon>
+                    </v-btn>
+                </template>
+
 
             </v-data-table>
         </v-card-text>
@@ -38,31 +44,54 @@
 
 export default {
     props: {
-        historial: { type: Array, default: () => []}
+        //historial: { type: Array, default: () => []}
     },
 
     data(){
         return{
             dialog: false,
             loading: false,
+            historial: [],
             headers: [
                 { text: 'Turno', value: 'Turno' },
                 { text: 'Valor', value: 'Valor' },
                 { text: 'Fecha', value: 'Fecha' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: '', value: 'actions' },
+                { text: '', value: 'Delete' },
             ],
         }
     },
 
     methods:{
 
-        /*async open({action, item}){
-            this.dialog = true       
-        },*/
+        async open(data){
+
+            this.dialog = true
+            this.historial = data
+
+        },
+
         close(){
+
             this.dialog = false
-            //this.historial = []
+        },
+
+        async deleteRegistro(item){
+;
+            try {
+
+                const params = {
+                    IdBhDetalle: item.IdBhDetalle,
+                }
+                const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-delete",{params})
+                this.$emit('detalle', data.data, item.Tipo)
+                this.dialog = false
+                this.$toast('success', 'Registro eliminado')
+                
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Ocurrio un error al eliminar registro')
+            }
         },
     }
 

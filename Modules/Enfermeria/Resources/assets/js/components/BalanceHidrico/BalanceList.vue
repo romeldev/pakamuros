@@ -3,11 +3,6 @@
         <v-card-subtitle class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
-
-            <!--v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
-                <v-icon left>mdi-chart-line</v-icon> Grafica
-            </v-btn-->
-
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
                 @click="clickCrud('create')"
@@ -29,6 +24,14 @@
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
                     {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                </template>
+
+                <template v-slot:[`item.UsuarioApertura`]="{ item }" >
+                    {{ item.UsuarioApertura | capitalize }}
+                </template>
+
+                <template v-slot:[`item.UsuarioCierre`]="{ item }" >
+                    {{ item.UsuarioCierre | capitalize }}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item}" >
@@ -126,7 +129,6 @@ export default {
                 const {data} = await this.form.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
-                //console.log('items::'+JSON.stringify(this.items));
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -134,27 +136,6 @@ export default {
                 this.loading = false
             }
         },
-
-        /*openForm(action='create', item=null, index=null) {
-            if(action=='create') {
-                item = {
-                    IdEvolucion: this.IdEvolucion
-                }
-            }
-            this.$emit('click:crud',{action, item, index})
-        },
-
-        updateItem({action, item, index}){
-            if(action=='create'){
-                this.items.unshift(item)
-            } else if(action=='delete'){
-                const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
-                this.items.splice(foundIndex, 1)
-            } else if(action=='edit'){
-                const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
-                this.items.splice(foundIndex, 1, item)
-            }
-        },*/
     }
 }
 </script>

@@ -19,7 +19,7 @@ class BhDetalleResource extends JsonResource
             'IdBalanceHidrico' => $this->IdBalanceHidrico,
             'IdParametro' => $this->IdParametro,
             'Valor' => $this->Valor,
-            //'Parametro' => $this->Parametro->Nombre,
+            'Tipo' => $this->Parametro->Tipo,
             //'Codigo' => $this->Parametro->Codigo,
             'Fecha' => $this->Fecha->format('d/m/Y H:i'),
             'Turno' => $this->Turno,

@@ -30,7 +30,7 @@ export default {
     },
 
     mounted(){
-        console.log('idatencion::'+this.IdAtencion);
+        //console.log('idatencion::'+this.IdAtencion);
         
     },
 

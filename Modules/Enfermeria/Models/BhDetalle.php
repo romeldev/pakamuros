@@ -60,10 +60,18 @@ class BhDetalle extends ModelBase {
     }
 
     public function saveData($IdBalanceHidrico,$request)
-    {
+    {   
+        
+        
+
         $this->IdBalanceHidrico = $IdBalanceHidrico;
         $this->IdParametro = $request->IdParametro;
-        $this->Descripcion = $this->Parametro->Nombre;
+        $parametro = $this->Parametro;
+        if ($this->Parametro->Editable) {
+            $this->Descripcion = $request[$parametro->Codigo];
+        }else {
+            $this->Descripcion = $parametro->Nombre;
+        }
         $this->Turno = $request->Turno;
         $this->Valor = $request->Valor;
         $this->Fecha = now();

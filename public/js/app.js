@@ -103806,16 +103806,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _BalanceHidrico_Ingreso_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../BalanceHidrico/Ingreso.vue */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Ingreso.vue");
 /* harmony import */ var _BalanceHidrico_Egreso_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../BalanceHidrico/Egreso.vue */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Egreso.vue");
+/* harmony import */ var _BalanceHidrico_Historial_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../BalanceHidrico/Historial.vue */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Historial.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 
 
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     Ingreso: _BalanceHidrico_Ingreso_vue__WEBPACK_IMPORTED_MODULE_0__["default"],
-    Egreso: _BalanceHidrico_Egreso_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
+    Egreso: _BalanceHidrico_Egreso_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
+    Historial: _BalanceHidrico_Historial_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
   },
   props: {
     IdAtencion: {
@@ -103832,7 +103835,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       apiResource: '/enfermeria/signos-vitales',
       items: [],
       balance: null,
-      detalle: [],
+      detalleIngreso: [],
+      detalleEgreso: [],
       action: null,
       form: new Form({
         Transfusiones: null
@@ -103854,10 +103858,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
-              console.log('action::' + action);
               _this.info = false;
-              //this.detalle = []
-              _this.$set(_this, 'detalle', []);
+              _this.$set(_this, 'detalleIngreso', []);
+              _this.$set(_this, 'detalleEgreso', []);
               _this.dialog = true;
               _this.balance = item;
               _this.action = action;
@@ -103878,8 +103881,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     close: function close() {
       this.dialog = false;
-      //this.detalle = []
-      this.$set(this, 'detalle', []);
     },
     getMeta: function getMeta() {
       var _this2 = this;
@@ -103926,26 +103927,25 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              console.log('getdata');
-              _context3.prev = 1;
+              _context3.prev = 0;
               _this3.loading = true;
               params = {
                 IdBalanceHidrico: _this3.balance.IdBalanceHidrico
               };
-              _context3.next = 6;
+              _context3.next = 5;
               return _this3.form.get('/enfermeria/balance-hidrico/detalle', {
                 params: params
               });
-            case 6:
+            case 5:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
-              _this3.detalle = data.data;
-              //this.$set(this, 'detalle', [...data.data]);
+              _this3.detalleIngreso = data.Ingreso;
+              _this3.detalleEgreso = data.Egreso;
               _context3.next = 15;
               break;
             case 11:
               _context3.prev = 11;
-              _context3.t0 = _context3["catch"](1);
+              _context3.t0 = _context3["catch"](0);
               console.error(_context3.t0.message);
               _this3.$toast('error', _context3.t0.message);
             case 15:
@@ -103957,8 +103957,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[1, 11, 15, 19]]);
+        }, _callee3, null, [[0, 11, 15, 19]]);
       }))();
+    },
+    detalle: function detalle(_detalle, tipo) {
+      if (tipo == 'I') {
+        this.$set(this, 'detalleIngreso', _detalle);
+      } else {
+        this.$set(this, 'detalleEgreso', _detalle);
+      }
     }
   }
 });
@@ -104061,7 +104068,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               data = _yield$_this$form$get.data;
               _this.items = data.data;
               _this.itemsLoaded = true;
-              //console.log('items::'+JSON.stringify(this.items));
               _context.next = 15;
               break;
             case 11:
@@ -104080,25 +104086,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee, null, [[0, 11, 15, 18]]);
       }))();
     }
-    /*openForm(action='create', item=null, index=null) {
-        if(action=='create') {
-            item = {
-                IdEvolucion: this.IdEvolucion
-            }
-        }
-        this.$emit('click:crud',{action, item, index})
-    },
-      updateItem({action, item, index}){
-        if(action=='create'){
-            this.items.unshift(item)
-        } else if(action=='delete'){
-            const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
-            this.items.splice(foundIndex, 1)
-        } else if(action=='edit'){
-            const foundIndex = this.items.findIndex(x => x.IdSignoVital == item.IdSignoVital)
-            this.items.splice(foundIndex, 1, item)
-        }
-    },*/
   }
 });
 
@@ -104113,6 +104100,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     parametros: {
@@ -104120,6 +104116,171 @@ __webpack_require__.r(__webpack_exports__);
       "default": function _default() {
         return [];
       }
+    },
+    IdAtencion: {
+      type: Number
+    },
+    IdBalanceHidrico: {
+      type: Number
+    },
+    detalle: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    }
+  },
+  data: function data() {
+    return {
+      form: new Form({
+        DIUR: [],
+        DEP: [],
+        VOM: [],
+        ASP: [],
+        DRE01: [],
+        DRE02: [],
+        DRE03: [],
+        DRE04: [],
+        OE01: [],
+        OE02: [],
+        OE03: [],
+        BAS: [],
+        FIFE: [],
+        TAQP: [],
+        VMTRAQ: [],
+        DIAF: []
+      }),
+      form2: new Form({
+        DRE01: null,
+        DRE02: null,
+        DRE03: null,
+        DRE04: null,
+        OE01: null,
+        OE02: null,
+        OE03: null
+      }),
+      turno: ['M', 'T', 'N'],
+      tempValor: '',
+      originalValor: null,
+      historial: [],
+      style: 'd-inline-flex align-center'
+    };
+  },
+  mounted: function mounted() {
+    //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
+    if (this.detalle.length > 0) this.poblarDatos(this.detalle);
+  },
+  watch: {
+    detalle: {
+      handler: function handler(newVal) {
+        this.clearForm();
+        if (newVal.length > 0) {
+          this.poblarDatos(newVal);
+        }
+      },
+      deep: true
+    }
+  },
+  methods: {
+    clearForm: function clearForm() {
+      var _this = this;
+      Object.keys(this.form).forEach(function (key) {
+        //reset Form
+        _this.$set(_this.form, key, []);
+      });
+      this.form2.reset();
+    },
+    saveValor: function saveValor(valor, index, IdParametro) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var _yield$axios$post, data;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _context.prev = 0;
+              _this2.saving = true;
+              _context.next = 4;
+              return axios.post("/enfermeria/balance-hidrico", _objectSpread({
+                IdAtencion: _this2.IdAtencion,
+                Valor: valor,
+                Turno: index,
+                IdParametro: IdParametro,
+                IdBalanceHidrico: _this2.IdBalanceHidrico,
+                Tipo: 'E'
+              }, _this2.form2.data()));
+            case 4:
+              _yield$axios$post = _context.sent;
+              data = _yield$axios$post.data;
+              //this.detalle = data.data
+              _this2.poblarDatos(data.data);
+              _this2.$toast('success', 'Valor registrado');
+              _context.next = 14;
+              break;
+            case 10:
+              _context.prev = 10;
+              _context.t0 = _context["catch"](0);
+              console.error(_context.t0.message);
+              _this2.$toast('error', 'Ocurrio un error al guardar los datos');
+            case 14:
+              _context.prev = 14;
+              _this2.saving = false;
+              return _context.finish(14);
+            case 17:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee, null, [[0, 10, 14, 17]]);
+      }))();
+    },
+    cancel: function cancel() {},
+    poblarDatos: function poblarDatos(data) {
+      var _this3 = this;
+      data.forEach(function (item) {
+        /*if (!this.form[item.Codigo]) {
+            this.$set(this.form, item.Codigo, {});
+        }*/
+        _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
+        _this3.form2.fill(item);
+      });
+    },
+    getHistorial: function getHistorial(IdParametro, Turno) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              params = {
+                IdParametro: IdParametro,
+                IdBalanceHidrico: _this4.IdBalanceHidrico,
+                Turno: Turno
+              };
+              _context2.next = 4;
+              return axios.get("/enfermeria/balance-hidrico/historial", {
+                params: params
+              });
+            case 4:
+              _yield$axios$get = _context2.sent;
+              data = _yield$axios$get.data;
+              _this4.$emit('historial', data.data);
+              //this.historial = data.data
+              _context2.next = 13;
+              break;
+            case 9:
+              _context2.prev = 9;
+              _context2.t0 = _context2["catch"](0);
+              console.error(_context2.t0.message);
+              _this4.$toast('error', 'Ocurrio un error al obtener historial');
+            case 13:
+              _context2.prev = 13;
+              return _context2.finish(13);
+            case 15:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 9, 13, 15]]);
+      }))();
     }
   }
 });
@@ -104135,19 +104296,19 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    historial: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    }
+    //historial: { type: Array, default: () => []}
   },
   data: function data() {
     return {
       dialog: false,
       loading: false,
+      historial: [],
       headers: [{
         text: 'Turno',
         value: 'Turno'
@@ -104162,17 +104323,64 @@ __webpack_require__.r(__webpack_exports__);
         value: 'Usuario'
       }, {
         text: '',
-        value: 'actions'
+        value: 'Delete'
       }]
     };
   },
   methods: {
-    /*async open({action, item}){
-        this.dialog = true       
-    },*/
+    open: function open(data) {
+      var _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              _this.dialog = true;
+              _this.historial = data;
+            case 2:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
     close: function close() {
       this.dialog = false;
-      //this.historial = []
+    },
+    deleteRegistro: function deleteRegistro(item) {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var params, _yield$axios$get, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              ;
+              _context2.prev = 1;
+              params = {
+                IdBhDetalle: item.IdBhDetalle
+              };
+              _context2.next = 5;
+              return axios.get("/enfermeria/balance-hidrico/detalle-delete", {
+                params: params
+              });
+            case 5:
+              _yield$axios$get = _context2.sent;
+              data = _yield$axios$get.data;
+              _this2.$emit('detalle', data.data, item.Tipo);
+              _this2.dialog = false;
+              _this2.$toast('success', 'Registro eliminado');
+              _context2.next = 16;
+              break;
+            case 12:
+              _context2.prev = 12;
+              _context2.t0 = _context2["catch"](1);
+              console.error(_context2.t0.message);
+              _this2.$toast('error', 'Ocurrio un error al eliminar registro');
+            case 16:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[1, 12]]);
+      }))();
     }
   }
 });
@@ -104210,7 +104418,7 @@ __webpack_require__.r(__webpack_exports__);
     ResourceList: _BalanceList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   mounted: function mounted() {
-    console.log('idatencion::' + this.IdAtencion);
+    //console.log('idatencion::'+this.IdAtencion);
   }
   /*computed: {
       ...mapState({
@@ -104230,12 +104438,15 @@ __webpack_require__.r(__webpack_exports__);
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
-/* harmony import */ var _BalanceHidrico_Historial_vue__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../BalanceHidrico/Historial.vue */ "./Modules/Enfermeria/Resources/assets/js/components/BalanceHidrico/Historial.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
-
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
     parametros: {
@@ -104257,9 +104468,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     }
   },
-  components: {
-    Historial: _BalanceHidrico_Historial_vue__WEBPACK_IMPORTED_MODULE_0__["default"]
-  },
+  components: {},
   data: function data() {
     return {
       form: new Form({
@@ -104270,34 +104479,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         DEXT: [],
         SOL01: [],
         SOL02: [],
+        SOL03: [],
         PG: [],
         PFC: [],
         HEM01: [],
         HEM02: [],
+        HEM03: [],
         TRATVPA: [],
         NUTR: [],
         H2OX: []
       }),
+      form2: new Form({
+        SOL01: null,
+        SOL02: null,
+        SOL03: null,
+        HEM01: null,
+        HEM02: null,
+        HEM03: null
+      }),
       turno: ['M', 'T', 'N'],
       tempValor: '',
       originalValor: null,
-      menu: false,
       historial: [],
       style: 'd-inline-flex align-center'
     };
   },
   mounted: function mounted() {
     //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
-    console.log('componente Ingreso');
-    this.form.clear();
-    this.form.reset();
     if (this.detalle.length > 0) this.poblarDatos(this.detalle);
   },
   watch: {
-    // Watch for changes in detalle prop
     detalle: {
       handler: function handler(newVal) {
-        //console.log('valor actualizado');
         this.clearForm();
         if (newVal.length > 0) {
           this.poblarDatos(newVal);
@@ -104309,10 +104522,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   methods: {
     clearForm: function clearForm() {
       var _this = this;
-      // Clear/reset form data
       Object.keys(this.form).forEach(function (key) {
+        //reset Form
         _this.$set(_this.form, key, []);
       });
+      this.form2.reset();
     },
     saveValor: function saveValor(valor, index, IdParametro) {
       var _this2 = this;
@@ -104324,34 +104538,36 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 0;
               _this2.saving = true;
               _context.next = 4;
-              return axios.post("/enfermeria/balance-hidrico", {
+              return axios.post("/enfermeria/balance-hidrico", _objectSpread({
                 IdAtencion: _this2.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this2.IdBalanceHidrico
-              });
+                IdBalanceHidrico: _this2.IdBalanceHidrico,
+                Tipo: 'I'
+              }, _this2.form2.data()));
             case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              //this.poblarDatos(data.data)
+              //this.detalle = data.data
+              _this2.poblarDatos(data.data);
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 13;
+              _context.next = 14;
               break;
-            case 9:
-              _context.prev = 9;
+            case 10:
+              _context.prev = 10;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 13:
-              _context.prev = 13;
+            case 14:
+              _context.prev = 14;
               _this2.saving = false;
-              return _context.finish(13);
-            case 16:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 9, 13, 16]]);
+        }, _callee, null, [[0, 10, 14, 17]]);
       }))();
     },
     cancel: function cancel() {},
@@ -104362,6 +104578,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             this.$set(this.form, item.Codigo, {});
         }*/
         _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
+        _this3.form2.fill(item);
       });
     },
     getHistorial: function getHistorial(IdParametro, Turno) {
@@ -104372,38 +104589,35 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this4.$refs.historial.dialog = true;
-              _this4.$refs.historial.loading = true;
               _this4.historial = [];
               params = {
                 IdParametro: IdParametro,
                 IdBalanceHidrico: _this4.IdBalanceHidrico,
                 Turno: Turno
               };
-              _context2.next = 7;
+              _context2.next = 5;
               return axios.get("/enfermeria/balance-hidrico/historial", {
                 params: params
               });
-            case 7:
+            case 5:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this4.historial = data.data;
-              _context2.next = 16;
+              _this4.$emit('historial', data.data);
+              _context2.next = 14;
               break;
-            case 12:
-              _context2.prev = 12;
+            case 10:
+              _context2.prev = 10;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
               _this4.$toast('error', 'Ocurrio un error al obtener historial');
+            case 14:
+              _context2.prev = 14;
+              return _context2.finish(14);
             case 16:
-              _context2.prev = 16;
-              _this4.$refs.historial.loading = false;
-              return _context2.finish(16);
-            case 19:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 12, 16, 19]]);
+        }, _callee2, null, [[0, 10, 14, 16]]);
       }))();
     }
   }
@@ -227144,7 +227358,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
-  var _vm$balance;
+  var _vm$balance, _vm$balance2;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-dialog", {
@@ -227204,17 +227418,34 @@ var render = function render() {
   }, [_vm.info ? _c("Ingreso", {
     ref: "ingreso",
     attrs: {
-      detalle: _vm.detalle,
+      detalle: _vm.detalleIngreso,
       IdAtencion: _vm.IdAtencion,
       IdBalanceHidrico: (_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.IdBalanceHidrico
+    },
+    on: {
+      historial: function historial($event) {
+        return _vm.$refs.historial.open($event);
+      }
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
     staticClass: "mt-3"
   }, [_vm.info ? _c("Egreso", {
     attrs: {
-      IdAtencion: _vm.IdAtencion
+      detalle: _vm.detalleEgreso,
+      IdAtencion: _vm.IdAtencion,
+      IdBalanceHidrico: (_vm$balance2 = _vm.balance) === null || _vm$balance2 === void 0 ? void 0 : _vm$balance2.IdBalanceHidrico
+    },
+    on: {
+      historial: function historial($event) {
+        return _vm.$refs.historial.open($event);
+      }
     }
-  }) : _vm._e()], 1)], 1)], 1)], 1)], 1);
+  }) : _vm._e()], 1)], 1)], 1)], 1), _vm._v(" "), _c("Historial", {
+    ref: "historial",
+    on: {
+      detalle: _vm.detalle
+    }
+  })], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -227246,7 +227477,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n\n        "), _vm._v(" "), _c("v-spacer"), _vm._v(" "), !_vm.readMode ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.icon))]), _vm._v("\n        " + _vm._s(_vm.title) + "\n        "), _c("v-spacer"), _vm._v(" "), !_vm.readMode ? _c("v-btn", {
     staticClass: "ml-3",
     attrs: {
       rounded: "",
@@ -227284,18 +227515,30 @@ var render = function render() {
         return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm A")) + "\n            ")];
       }
     }, {
-      key: "item.actions",
+      key: "item.UsuarioApertura",
       fn: function fn(_ref2) {
         var item = _ref2.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.UsuarioApertura)) + "\n            ")];
+      }
+    }, {
+      key: "item.UsuarioCierre",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.UsuarioCierre)) + "\n            ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-menu", {
           attrs: {
             "offset-y": ""
           },
           scopedSlots: _vm._u([{
             key: "activator",
-            fn: function fn(_ref3) {
-              var on = _ref3.on,
-                attrs = _ref3.attrs;
+            fn: function fn(_ref5) {
+              var on = _ref5.on,
+                attrs = _ref5.attrs;
               return [_c("v-btn", _vm._g(_vm._b({
                 attrs: {
                   icon: "",
@@ -227359,64 +227602,280 @@ __webpack_require__.r(__webpack_exports__);
 var render = function render() {
   var _vm = this,
     _c = _vm._self._c;
-  return _vm._m(0);
-};
-var staticRenderFns = [function () {
-  var _vm = this,
-    _c = _vm._self._c;
-  return _c("table", {
+  return _c("div", [_c("table", {
     attrs: {
       width: "100%",
       border: "1"
     }
-  }, [_c("thead", [_c("tr", {
-    staticClass: "text-center"
-  }, [_c("th", {
-    attrs: {
-      colspan: "6"
-    }
-  }, [_vm._v("EGRESOS")])]), _vm._v(" "), _c("tr", {
+  }, [_c("thead", [_vm._m(0), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("th", {
     staticStyle: {
-      width: "40%"
+      width: "55%"
     },
     attrs: {
       colspan: "2"
     }
+  }), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("th", {
+      key: index,
+      staticClass: "form-celda"
+    }, [_vm._v(_vm._s(item))]);
   }), _vm._v(" "), _c("th", {
     staticClass: "form-celda"
-  }, [_vm._v("M")]), _vm._v(" "), _c("th", {
-    staticClass: "form-celda"
-  }, [_vm._v("T")]), _vm._v(" "), _c("th", {
-    staticClass: "form-celda"
-  }, [_vm._v("N")]), _vm._v(" "), _c("th", {
-    staticClass: "form-celda"
-  }, [_vm._v("TOTAL")])])]), _vm._v(" "), _c("tbody", [_c("tr", {
+  }, [_vm._v("TOTAL")])], 2)]), _vm._v(" "), _c("tbody", [_c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_vm._v("DIURESIS")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", {
+  }, [_vm._v("DIURESIS")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.DIUR[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DIUR[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DIUR, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DIUR, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DIUR[index], item, 15);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DIUR[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DIUR, index, $$v);
+              },
+              expression: "form.DIUR[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DIUR[index]))])]), _vm._v(" "), _vm.form.DIUR[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(15, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_vm._v("DEPOSICIÓN")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", {
+  }, [_vm._v("DEPOSICIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.DEP[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DEP[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DEP, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DEP, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DEP[index], item, 16);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DEP[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DEP, index, $$v);
+              },
+              expression: "form.DEP[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DEP[index]))])]), _vm._v(" "), _vm.form.DEP[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(16, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_vm._v("VÓMITO")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", {
+  }, [_vm._v("VÓMITO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.VOM[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.VOM[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.VOM, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.VOM, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.VOM[index], item, 17);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.VOM[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.VOM, index, $$v);
+              },
+              expression: "form.VOM[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.VOM[index]))])]), _vm._v(" "), _vm.form.VOM[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(17, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_vm._v("ASPIRACIÓN")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", {
+  }, [_vm._v("ASPIRACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.ASP[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.ASP[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.ASP, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.ASP, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.ASP[index], item, 18);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.ASP[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.ASP, index, $$v);
+              },
+              expression: "form.ASP[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.ASP[index]))])]), _vm._v(" "), _vm.form.ASP[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(18, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text text-center",
     staticStyle: {
       width: "8%"
@@ -227424,15 +227883,407 @@ var staticRenderFns = [function () {
     attrs: {
       rowspan: "3"
     }
-  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_vm._v("A")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("B")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("C")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text text-center",
-    staticStyle: {
-      "font-size": "11px"
+  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.DRE01,
+      expression: "form2.DRE01"
+    }],
+    "class": {
+      "input-cell": true
     },
     attrs: {
-      rowspan: "2"
+      disabled: _vm.form.DRE01.length > 0
+    },
+    domProps: {
+      value: _vm.form2.DRE01
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "DRE01", $event.target.value);
+      }
     }
-  }, [_vm._v("OTROS "), _c("br"), _vm._v(" EGRESOS")]), _vm._v(" "), _c("td", [_vm._v("A")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("B")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.DRE01[index] ? _vm.style : ""
+    }, [_vm.form2.DRE01 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DRE01[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE01, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE01, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DRE01[index], item, 19);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DRE01[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DRE01, index, $$v);
+              },
+              expression: "form.DRE01[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DRE01[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.DRE01[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(19, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.DRE02,
+      expression: "form2.DRE02"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.form.DRE02.length > 0
+    },
+    domProps: {
+      value: _vm.form2.DRE02
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "DRE02", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.DRE02[index] ? _vm.style : ""
+    }, [_vm.form2.DRE02 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DRE02[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE02, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE02, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DRE02[index], item, 20);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DRE02[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DRE02, index, $$v);
+              },
+              expression: "form.DRE02[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DRE02[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.DRE02[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(20, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.DRE03,
+      expression: "form2.DRE03"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.form.DRE03.length > 0
+    },
+    domProps: {
+      value: _vm.form2.DRE03
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "DRE03", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.DRE03[index] ? _vm.style : ""
+    }, [_vm.form2.DRE03 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DRE03[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE03, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE03, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DRE03[index], item, 21);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DRE03[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DRE03, index, $$v);
+              },
+              expression: "form.DRE03[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DRE03[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.DRE03[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(21, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_vm._m(1), _vm._v(" "), _c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.OE01,
+      expression: "form2.OE01"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.form.OE01.length > 0
+    },
+    domProps: {
+      value: _vm.form2.OE01
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "OE01", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.OE01[index] ? _vm.style : ""
+    }, [_vm.form2.OE01 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.OE01[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE01, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE01, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.OE01[index], item, 22);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.OE01[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.OE01, index, $$v);
+              },
+              expression: "form.OE01[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.OE01[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.OE01[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(22, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.OE02,
+      expression: "form2.OE02"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.form.OE02.length > 0
+    },
+    domProps: {
+      value: _vm.form2.OE02
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "OE02", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.OE02[index] ? _vm.style : ""
+    }, [_vm.form2.OE02 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.OE02[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE02, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE02, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.OE02[index], item, 23);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.OE02[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.OE02, index, $$v);
+              },
+              expression: "form.OE02[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.OE02[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.OE02[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(23, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text text-center",
     staticStyle: {
       "font-size": "11px"
@@ -227440,11 +228291,323 @@ var staticRenderFns = [function () {
     attrs: {
       rowspan: "5"
     }
-  }, [_vm._v("PERDIDAS INSENSIBLES")]), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Fiebre/Febrícula")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Taquipnea")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("VM/Traqueotomía")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Sudoración/Diaforesis")]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]), _vm._v(" "), _c("tr", [_c("td", {
+  }, [_vm._v("PERDIDAS INSENSIBLES")]), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.BAS[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.BAS[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.BAS, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.BAS, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.BAS[index], item, 24);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.BAS[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.BAS, index, $$v);
+              },
+              expression: "form.BAS[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.BAS[index]))])]), _vm._v(" "), _vm.form.BAS[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(24, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Fiebre/Febrícula")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.FIFE[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.FIFE[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.FIFE, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.FIFE, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.FIFE[index], item, 25);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.FIFE[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.FIFE, index, $$v);
+              },
+              expression: "form.FIFE[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.FIFE[index]))])]), _vm._v(" "), _vm.form.FIFE[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(25, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Taquipnea")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.TAQP[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.TAQP[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TAQP, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TAQP, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.TAQP[index], item, 26);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.TAQP[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.TAQP, index, $$v);
+              },
+              expression: "form.TAQP[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.TAQP[index]))])]), _vm._v(" "), _vm.form.TAQP[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(26, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("VM/Traqueotomía")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.VMTRAQ[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.VMTRAQ[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.VMTRAQ, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.VMTRAQ, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.VMTRAQ[index], item, 27);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.VMTRAQ[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.VMTRAQ, index, $$v);
+              },
+              expression: "form.VMTRAQ[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.VMTRAQ[index]))])]), _vm._v(" "), _vm.form.VMTRAQ[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(27, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Sudoración/Diaforesis")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index
+    }, [_c("div", {
+      "class": _vm.form.DIAF[index] ? _vm.style : ""
+    }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DIAF[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DIAF, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DIAF, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DIAF[index], item, 28);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DIAF[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DIAF, index, $$v);
+              },
+              expression: "form.DIAF[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DIAF[index]))])]), _vm._v(" "), _vm.form.DIAF[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(28, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])])]);
+};
+var staticRenderFns = [function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("tr", {
+    staticClass: "text-center"
+  }, [_c("th", {
+    attrs: {
+      colspan: "6"
+    }
+  }, [_vm._v("EGRESOS")])]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("td", {
+    staticClass: "vertical-text text-center",
+    staticStyle: {
+      "font-size": "11px"
+    },
+    attrs: {
+      rowspan: "2"
+    }
+  }, [_vm._v("OTROS "), _c("br"), _vm._v(" EGRESOS")]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("tr", [_c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_c("strong", [_vm._v("TOTAL DE EGRESOS")])]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")])])]);
+  }, [_c("strong", [_vm._v("TOTAL DE EGRESOS")])]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
 }];
 render._withStripped = true;
 
@@ -227505,6 +228668,27 @@ var render = function render() {
       fn: function fn(_ref) {
         var item = _ref.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("capitalize")(item.Usuario)) + "\n            ")];
+      }
+    }, {
+      key: "item.Delete",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
+        return [_c("v-btn", {
+          attrs: {
+            icon: "",
+            small: ""
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            color: "error",
+            small: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.deleteRegistro(item);
+            }
+          }
+        }, [_vm._v("mdi-delete")])], 1)];
       }
     }], null, true)
   })], 1)], 1)], 1);
@@ -227666,7 +228850,23 @@ var render = function render() {
   }, [_vm._v("HIDRATACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.HIDR[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.HIDR[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HIDR, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HIDR, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.HIDR[index], item, 2);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
@@ -227689,7 +228889,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.HIDR[index]))])]), _vm._v(" "), _vm.form.HIDR[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(2, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227699,14 +228913,31 @@ var render = function render() {
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.TRATVOE[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.TRATVOE[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TRATVOE, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TRATVOE, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.TRATVOE[index], item, 3);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.TRATVOE[index],
@@ -227721,7 +228952,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.TRATVOE[index]))])]), _vm._v(" "), _vm.form.TRATVOE[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(3, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text text-center",
     attrs: {
@@ -227734,15 +228979,33 @@ var render = function render() {
     }
   }, [_vm._v("Soluciones")]), _vm._v(" "), _c("td", [_vm._v("Cloruro de Sodio al 0.9%")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.NACL[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.NACL[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.NACL, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.NACL, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.NACL[index], item, 4);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.NACL[index],
@@ -227757,18 +229020,50 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.NACL[index]))])]), _vm._v(" "), _vm.form.NACL[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(4, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Dextrosa")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.DEXT[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DEXT[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DEXT, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DEXT, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DEXT[index], item, 5);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.DEXT[index],
@@ -227783,37 +229078,72 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.DEXT[index]))])]), _vm._v(" "), _vm.form.DEXT[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(5, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.SOLA,
-      expression: "form.SOLA"
+      value: _vm.form2.SOL01,
+      expression: "form2.SOL01"
     }],
     "class": {
       "input-cell": true
     },
+    attrs: {
+      disabled: _vm.form.SOL01.length > 0
+    },
     domProps: {
-      value: _vm.form.SOLA
+      value: _vm.form2.SOL01
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "SOLA", $event.target.value);
+        _vm.$set(_vm.form2, "SOL01", $event.target.value);
       }
     }
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
-    }, [_vm.form.SOLA ? _c("v-edit-dialog", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.SOL01[index] ? _vm.style : ""
+    }, [_vm.form2.SOL01 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.SOL01[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL01, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL01, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.SOL01[index], item, 6);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.SOL01[index],
@@ -227828,37 +229158,72 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })]) : _vm._e()], 1);
+    }, [_vm._v(_vm._s(_vm.form.SOL01[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.SOL01[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(6, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.SOLB,
-      expression: "form.SOLB"
+      value: _vm.form2.SOL02,
+      expression: "form2.SOL02"
     }],
     "class": {
       "input-cell": true
     },
+    attrs: {
+      disabled: _vm.form2.SOL02
+    },
     domProps: {
-      value: _vm.form.SOLB
+      value: _vm.form2.SOL02
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "SOLB", $event.target.value);
+        _vm.$set(_vm.form2, "SOL02", $event.target.value);
       }
     }
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
-    }, [_c("v-edit-dialog", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.SOL02[index] ? _vm.style : ""
+    }, [_vm.form2.SOL02 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.SOL02[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL02, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL02, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.SOL02[index], item, 7);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.SOL02[index],
@@ -227873,7 +229238,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.SOL02[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.SOL02[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(7, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text",
     attrs: {
@@ -227881,15 +229260,33 @@ var render = function render() {
     }
   }, [_vm._v("Hemoderivados")]), _vm._v(" "), _c("td", [_vm._v("Paquete Globular")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.PG[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.PG[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.PG, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.PG, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.PG[index], item, 8);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.PG[index],
@@ -227904,18 +229301,49 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.PG[index]))])]), _vm._v(" "), _vm.form.PG[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(8, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Plasma Fresco Congelado")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.PFC[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.PFC[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.PFC, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.PFC, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.PFC[index], item, 9);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.PFC[index],
@@ -227930,37 +229358,72 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.PFC[index]))])]), _vm._v(" "), _vm.form.PFC[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(9, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.HEMA,
-      expression: "form.HEMA"
+      value: _vm.form2.HEM01,
+      expression: "form2.HEM01"
     }],
     "class": {
       "input-cell": true
     },
+    attrs: {
+      disabled: _vm.form2.HEM01
+    },
     domProps: {
-      value: _vm.form.HEMA
+      value: _vm.form2.HEM01
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "HEMA", $event.target.value);
+        _vm.$set(_vm.form2, "HEM01", $event.target.value);
       }
     }
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
-    }, [_c("v-edit-dialog", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.HEM01[index] ? _vm.style : ""
+    }, [_vm.form2.HEM01 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.HEM01[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM01, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM01, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.HEM01[index], item, 10);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.HEM01[index],
@@ -227975,37 +229438,72 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.HEM01[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.HEM01[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(10, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
-      value: _vm.form.HEMB,
-      expression: "form.HEMB"
+      value: _vm.form2.HEM02,
+      expression: "form2.HEM02"
     }],
     "class": {
       "input-cell": true
     },
+    attrs: {
+      disabled: _vm.form2.HEM02
+    },
     domProps: {
-      value: _vm.form.HEMB
+      value: _vm.form2.HEM02
     },
     on: {
       input: function input($event) {
         if ($event.target.composing) return;
-        _vm.$set(_vm.form, "HEMB", $event.target.value);
+        _vm.$set(_vm.form2, "HEM02", $event.target.value);
       }
     }
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
-    }, [_c("v-edit-dialog", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.HEM02[index] ? _vm.style : ""
+    }, [_vm.form2.HEM02 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.HEM02[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM02, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM02, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.HEM02[index], item, 11);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.HEM02[index],
@@ -228020,7 +229518,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.HEM02[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.HEM02[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(11, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -228030,12 +229542,22 @@ var render = function render() {
   }, [_vm._v("TRATAMIENTO")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.TRATVPA[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.TRATVPA[index]
+      },
       on: {
-        open: function open($event) {
-          return _vm.openValor(_vm.props.item);
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TRATVPA, index, $event);
         },
-        save: _vm.saveValor
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.TRATVPA, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.TRATVPA[index], item, 12);
+        }
       },
       scopedSlots: _vm._u([{
         key: "input",
@@ -228043,7 +229565,8 @@ var render = function render() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.TRATVPA[index],
@@ -228058,7 +229581,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.TRATVPA[index]))])]), _vm._v(" "), _vm.form.TRATVPA[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(12, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -228068,14 +229605,31 @@ var render = function render() {
   }, [_vm._v("NUTRICIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.NUTR[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.NUTR[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.NUTR, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.NUTR, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.NUTR[index], item, 13);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.NUTR[index],
@@ -228090,7 +229644,21 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    }, [_vm._v(_vm._s(_vm.form.NUTR[index]))])]), _vm._v(" "), _vm.form.NUTR[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(13, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -228100,14 +229668,31 @@ var render = function render() {
   }, [_vm._v("AGUA DE OXIDACIÓN")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
+    }, [_c("div", {
+      "class": _vm.form.H2OX[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.H2OX[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.H2OX, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.H2OX, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.H2OX[index], item, 14);
+        }
+      },
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.H2OX[index],
@@ -228122,13 +229707,22 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])]), _vm._v(" "), _c("Historial", {
-    ref: "historial",
-    attrs: {
-      historial: _vm.historial
-    }
-  })], 1);
+    }, [_vm._v(_vm._s(_vm.form.H2OX[index]))])]), _vm._v(" "), _vm.form.H2OX[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(14, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -330741,7 +332335,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n\n/*.v-small-dialog__menu-content {\n    min-width: 66px !important;\n    max-width: 120px !important;\n\n}*/\n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n\n", ""]);
 
 // exports
 

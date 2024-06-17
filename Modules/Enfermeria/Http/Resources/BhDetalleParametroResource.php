@@ -20,6 +20,7 @@ class BhDetalleParametroResource extends JsonResource
             'Codigo' => $this->Parametro->Codigo,
             'Turno' => $this->TurnoNumeric,
             'Total' => $this->Total,
+            $this->Parametro->Codigo => $this->Descripcion,
         ];
 
         

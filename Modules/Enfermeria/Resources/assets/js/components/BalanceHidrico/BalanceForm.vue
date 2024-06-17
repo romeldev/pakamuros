@@ -21,27 +21,34 @@
                     <v-tab-item class="mt-3">
                         <Ingreso v-if="info"
                         ref="ingreso"
-                            :detalle="detalle"
+                            @historial="$refs.historial.open($event)"
+                            :detalle="detalleIngreso"
                             :IdAtencion="IdAtencion" 
                             :IdBalanceHidrico="balance?.IdBalanceHidrico" />
                     </v-tab-item>
                     <v-tab-item class="mt-3">
-                        <Egreso v-if="info" 
-                            :IdAtencion="IdAtencion" />
+                        <Egreso v-if="info"
+                            @historial="$refs.historial.open($event)"
+                            :detalle="detalleEgreso"
+                            :IdAtencion="IdAtencion" 
+                            :IdBalanceHidrico="balance?.IdBalanceHidrico" />
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
         </v-card>
+        <Historial ref="historial" @detalle="detalle" />
     </v-dialog>
 </template>
 
 <script>
 import Ingreso from '../BalanceHidrico/Ingreso.vue'
 import Egreso from '../BalanceHidrico/Egreso.vue'
+import Historial from '../BalanceHidrico/Historial.vue'
 export default {
     components: {
         Ingreso,
-        Egreso
+        Egreso,
+        Historial
     },
     props: {
         IdAtencion: { type: Number },
@@ -56,7 +63,8 @@ export default {
             apiResource: '/enfermeria/signos-vitales',
             items: [],
             balance : null,
-            detalle: [],
+            detalleIngreso: [],
+            detalleEgreso: [],
             action: null,
 
             form:  new Form({
@@ -76,10 +84,9 @@ export default {
     methods: {
         async open({action, item=null}){
 
-            console.log('action::'+action);
             this.info = false
-            //this.detalle = []
-            this.$set(this, 'detalle', [])
+            this.$set(this, 'detalleIngreso', [])
+            this.$set(this, 'detalleEgreso', [])
             this.dialog = true
             this.balance = item
             this.action = action
@@ -93,8 +100,6 @@ export default {
 
         close(){
             this.dialog = false
-            //this.detalle = []
-            this.$set(this, 'detalle', [])
         },
 
         async getMeta() {
@@ -114,15 +119,15 @@ export default {
         },
 
         async getData() {
-            console.log('getdata');
+
             try {
                 this.loading = true
                 const params = {
                     IdBalanceHidrico: this.balance.IdBalanceHidrico, 
                 }
                 const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
-                this.detalle = data.data
-                //this.$set(this, 'detalle', [...data.data]);
+                this.detalleIngreso = data.Ingreso
+                this.detalleEgreso  = data.Egreso
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -131,6 +136,16 @@ export default {
                 this.loading = false
             }
         },
+
+        detalle(detalle, tipo){
+
+            if (tipo == 'I') {
+                this.$set(this, 'detalleIngreso', detalle)
+            }
+            else{
+                this.$set(this, 'detalleEgreso', detalle)
+            } 
+        }
 
     }
 }
