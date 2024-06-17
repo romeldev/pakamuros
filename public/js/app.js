@@ -103842,31 +103842,34 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         ParametrosEgreso: []
       },
       tab: 0,
-      IdBalanceHidrico: null
+      info: false
     };
   },
   methods: {
     open: function open(_ref) {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var action, item;
+        var action, _ref$item, item;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              action = _ref.action, item = _ref.item;
+              action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              console.log('action::' + action);
+              _this.info = false;
+              //this.detalle = []
+              _this.$set(_this, 'detalle', []);
+              _this.dialog = true;
               _this.balance = item;
               _this.action = action;
-              _this.IdBalanceHidrico = _this.balance.IdBalanceHidrico;
               if (!(action != 'create')) {
-                _context.next = 7;
+                _context.next = 10;
                 break;
               }
-              _context.next = 7;
+              _context.next = 10;
               return _this.getData();
-            case 7:
-              _this.dialog = true;
-              //this.getMeta()        
-            case 8:
+            case 10:
+              _this.info = true;
+            case 11:
             case "end":
               return _context.stop();
           }
@@ -103875,7 +103878,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     close: function close() {
       this.dialog = false;
-      this.items = [];
+      //this.detalle = []
+      this.$set(this, 'detalle', []);
     },
     getMeta: function getMeta() {
       var _this2 = this;
@@ -103922,35 +103926,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
-              _context3.prev = 0;
+              console.log('getdata');
+              _context3.prev = 1;
               _this3.loading = true;
               params = {
                 IdBalanceHidrico: _this3.balance.IdBalanceHidrico
               };
-              _context3.next = 5;
+              _context3.next = 6;
               return _this3.form.get('/enfermeria/balance-hidrico/detalle', {
                 params: params
               });
-            case 5:
+            case 6:
               _yield$_this3$form$ge = _context3.sent;
               data = _yield$_this3$form$ge.data;
               _this3.detalle = data.data;
-              _context3.next = 14;
+              //this.$set(this, 'detalle', [...data.data]);
+              _context3.next = 15;
               break;
-            case 10:
-              _context3.prev = 10;
-              _context3.t0 = _context3["catch"](0);
+            case 11:
+              _context3.prev = 11;
+              _context3.t0 = _context3["catch"](1);
               console.error(_context3.t0.message);
               _this3.$toast('error', _context3.t0.message);
-            case 14:
-              _context3.prev = 14;
+            case 15:
+              _context3.prev = 15;
+              _this3.info = true;
               _this3.loading = false;
-              return _context3.finish(14);
-            case 17:
+              return _context3.finish(15);
+            case 19:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 10, 14, 17]]);
+        }, _callee3, null, [[1, 11, 15, 19]]);
       }))();
     }
   }
@@ -104275,80 +104282,102 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       tempValor: '',
       originalValor: null,
       menu: false,
-      historial: []
+      historial: [],
+      style: 'd-inline-flex align-center'
     };
   },
   mounted: function mounted() {
     //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
-    //console.log('detalle::'+JSON.stringify(this.detalle));
-    this.poblarDatos(this.detalle);
+    console.log('componente Ingreso');
+    this.form.clear();
+    this.form.reset();
+    if (this.detalle.length > 0) this.poblarDatos(this.detalle);
+  },
+  watch: {
+    // Watch for changes in detalle prop
+    detalle: {
+      handler: function handler(newVal) {
+        //console.log('valor actualizado');
+        this.clearForm();
+        if (newVal.length > 0) {
+          this.poblarDatos(newVal);
+        }
+      },
+      deep: true
+    }
   },
   methods: {
-    saveValor: function saveValor(valor, index, IdParametro) {
+    clearForm: function clearForm() {
       var _this = this;
+      // Clear/reset form data
+      Object.keys(this.form).forEach(function (key) {
+        _this.$set(_this.form, key, []);
+      });
+    },
+    saveValor: function saveValor(valor, index, IdParametro) {
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.saving = true;
+              _this2.saving = true;
               _context.next = 4;
               return axios.post("/enfermeria/balance-hidrico", {
-                IdAtencion: _this.IdAtencion,
+                IdAtencion: _this2.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this.IdBalanceHidrico
+                IdBalanceHidrico: _this2.IdBalanceHidrico
               });
             case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              _this.poblarDatos(data.data);
-              _this.$toast('success', 'Valor registrado');
-              _context.next = 14;
+              //this.poblarDatos(data.data)
+              _this2.$toast('success', 'Valor registrado');
+              _context.next = 13;
               break;
-            case 10:
-              _context.prev = 10;
+            case 9:
+              _context.prev = 9;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 14:
-              _context.prev = 14;
-              _this.saving = false;
-              return _context.finish(14);
-            case 17:
+              _this2.$toast('error', 'Ocurrio un error al guardar los datos');
+            case 13:
+              _context.prev = 13;
+              _this2.saving = false;
+              return _context.finish(13);
+            case 16:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 10, 14, 17]]);
+        }, _callee, null, [[0, 9, 13, 16]]);
       }))();
     },
     cancel: function cancel() {},
     poblarDatos: function poblarDatos(data) {
-      var _this2 = this;
+      var _this3 = this;
       data.forEach(function (item) {
-        // Verificar si el código ya existe en el formulario, de lo contrario inicializarlo
         /*if (!this.form[item.Codigo]) {
-         this.$set(this.form, item.Codigo, {});
-         }*/
-        _this2.$set(_this2.form[item.Codigo], item.Turno, parseFloat(item.Total));
+            this.$set(this.form, item.Codigo, {});
+        }*/
+        _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
       });
     },
     getHistorial: function getHistorial(IdParametro, Turno) {
-      var _this3 = this;
+      var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var params, _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this3.$refs.historial.dialog = true;
-              _this3.$refs.historial.loading = true;
-              _this3.historial = [];
+              _this4.$refs.historial.dialog = true;
+              _this4.$refs.historial.loading = true;
+              _this4.historial = [];
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this3.IdBalanceHidrico,
+                IdBalanceHidrico: _this4.IdBalanceHidrico,
                 Turno: Turno
               };
               _context2.next = 7;
@@ -104358,17 +104387,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 7:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this3.historial = data.data;
+              _this4.historial = data.data;
               _context2.next = 16;
               break;
             case 12:
               _context2.prev = 12;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
-              _this3.$toast('error', 'Ocurrio un error al obtener historial');
+              _this4.$toast('error', 'Ocurrio un error al obtener historial');
             case 16:
               _context2.prev = 16;
-              _this3.$refs.historial.loading = false;
+              _this4.$refs.historial.loading = false;
               return _context2.finish(16);
             case 19:
             case "end":
@@ -227115,6 +227144,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
+  var _vm$balance;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-dialog", {
@@ -227171,19 +227201,20 @@ var render = function render() {
     }
   }, [_c("v-tab-item", {
     staticClass: "mt-3"
-  }, [_c("Ingreso", {
+  }, [_vm.info ? _c("Ingreso", {
+    ref: "ingreso",
     attrs: {
       detalle: _vm.detalle,
       IdAtencion: _vm.IdAtencion,
-      IdBalanceHidrico: _vm.IdBalanceHidrico
+      IdBalanceHidrico: (_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.IdBalanceHidrico
     }
-  })], 1), _vm._v(" "), _c("v-tab-item", {
+  }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
     staticClass: "mt-3"
-  }, [_c("Egreso", {
+  }, [_vm.info ? _c("Egreso", {
     attrs: {
       IdAtencion: _vm.IdAtencion
     }
-  })], 1)], 1)], 1)], 1)], 1);
+  }) : _vm._e()], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -227573,7 +227604,7 @@ var render = function render() {
     return _c("td", {
       key: index
     }, [_c("div", {
-      staticClass: "d-inline-flex align-center"
+      "class": _vm.form.DIET[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
       attrs: {
         "return-value": _vm.form.DIET[index]
@@ -227611,7 +227642,7 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    }, [_vm._v(_vm._s(_vm.form.DIET[index]))])]), _vm._v(" "), _c("v-btn", {
+    }, [_vm._v(_vm._s(_vm.form.DIET[index]))])]), _vm._v(" "), _vm.form.DIET[index] ? _c("v-btn", {
       attrs: {
         icon: "",
         small: ""
@@ -227625,7 +227656,7 @@ var render = function render() {
       attrs: {
         small: ""
       }
-    }, [_vm._v("mdi-eye")])], 1)], 1)]);
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
@@ -227642,7 +227673,8 @@ var render = function render() {
           return [_c("v-text-field", {
             attrs: {
               "single-line": "",
-              counter: ""
+              counter: "",
+              type: "Number"
             },
             model: {
               value: _vm.form.HIDR[index],
@@ -227774,7 +227806,7 @@ var render = function render() {
   })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index
-    }, [_c("v-edit-dialog", {
+    }, [_vm.form.SOLA ? _c("v-edit-dialog", {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
@@ -227796,7 +227828,7 @@ var render = function render() {
       }], null, true)
     }, [_c("span", {
       staticClass: "fixed-width-span"
-    })])], 1);
+    })]) : _vm._e()], 1);
   }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",

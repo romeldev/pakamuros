@@ -16,7 +16,7 @@
                 <td class="vertical-text" rowspan="3"> Vía Oral / <br> Enteral</td>
                 <td colspan="2">DIETA</td>
                 <td v-for="(item, index) in turno" :key="index">
-                    <div class="d-inline-flex align-center">
+                    <div :class="form.DIET[index] ?  style : '' ">
                         <v-edit-dialog
                             :return-value.sync="form.DIET[index]"
                             @save="saveValor(form.DIET[index], item, 1)"
@@ -31,7 +31,7 @@
                                 ></v-text-field>
                             </template>
                         </v-edit-dialog>
-                        <v-btn icon small @click="getHistorial(1,item)">
+                        <v-btn v-if="form.DIET[index]" icon small @click="getHistorial(1,item)">
                             <v-icon small>mdi-eye</v-icon>
                         </v-btn>
                     </div>
@@ -48,6 +48,7 @@
                                 v-model="form.HIDR[index]"
                                     single-line
                                     counter
+                                    type="Number"
                                 ></v-text-field>
                             </template>
                         </v-edit-dialog>
@@ -118,7 +119,7 @@
                         >
                     </td>
                     <td v-for="(item, index) in turno" :key="index">
-                        <v-edit-dialog>
+                        <v-edit-dialog v-if="form.SOLA">
                             <span class="fixed-width-span"></span>
                             <template v-slot:input>
                                 <v-text-field
@@ -343,16 +344,39 @@ export default {
             originalValor: null,  
             menu: false,
             historial: [],
+            style: 'd-inline-flex align-center'
         }
     },
 
     mounted(){
         //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
-        //console.log('detalle::'+JSON.stringify(this.detalle));
-        this.poblarDatos(this.detalle);
+        console.log('componente Ingreso')
+        this.form.clear()
+        this.form.reset()
+        if(this.detalle.length>0) this.poblarDatos(this.detalle);
     },
 
+    watch: {
+    // Watch for changes in detalle prop
+    detalle: {
+      handler(newVal) {
+        //console.log('valor actualizado');
+        this.clearForm();
+        if (newVal.length > 0) {
+          this.poblarDatos(newVal);
+        }
+      },
+      deep: true,
+    },
+},
+
     methods: {
+        clearForm() {
+      // Clear/reset form data
+      Object.keys(this.form).forEach(key => {
+        this.$set(this.form, key, []);
+      });
+    },
         async saveValor(valor,index,IdParametro){
             try {
                 this.saving = true
@@ -363,7 +387,7 @@ export default {
                     IdParametro: IdParametro,
                     IdBalanceHidrico: this.IdBalanceHidrico
                 });
-                this.poblarDatos(data.data)
+                //this.poblarDatos(data.data)
                 this.$toast('success', 'Valor registrado')
             } catch (error) {
                 console.error(error.message)
@@ -378,9 +402,8 @@ export default {
 
         poblarDatos(data) {
             data.forEach(item => {
-                // Verificar si el código ya existe en el formulario, de lo contrario inicializarlo
-               /*if (!this.form[item.Codigo]) {
-                this.$set(this.form, item.Codigo, {});
+                /*if (!this.form[item.Codigo]) {
+                    this.$set(this.form, item.Codigo, {});
                 }*/
                 this.$set(this.form[item.Codigo], item.Turno, parseFloat(item.Total));
             });

@@ -19,27 +19,17 @@
                 </v-tabs>
                 <v-tabs-items v-model="tab">
                     <v-tab-item class="mt-3">
-                        <Ingreso 
+                        <Ingreso v-if="info"
+                        ref="ingreso"
                             :detalle="detalle"
                             :IdAtencion="IdAtencion" 
-                            :IdBalanceHidrico="IdBalanceHidrico" />
+                            :IdBalanceHidrico="balance?.IdBalanceHidrico" />
                     </v-tab-item>
                     <v-tab-item class="mt-3">
-                        <Egreso 
+                        <Egreso v-if="info" 
                             :IdAtencion="IdAtencion" />
                     </v-tab-item>
                 </v-tabs-items>
-                <!--v-row>
-                    <v-col cols="12" sm="6">
-                        <Ingreso v-if="meta.ParametrosIngreso.length > 0" :parametros="meta.ParametrosIngreso" />
-                    </v-col>
-                    <v-col cols="12" sm="6">
-                        <Egreso v-if="meta.ParametrosEgreso.length > 0" :parametros="meta.ParametrosEgreso" />
-                    </v-col>
-                    <v-col v-if="meta.ParametrosEgreso.length > 0" class="text-center" cols="12" sm="6">
-                        <strong>BALANCE =</strong> 
-                    </v-col>
-                </v-row-->
             </v-card-text>
         </v-card>
     </v-dialog>
@@ -78,28 +68,33 @@ export default {
                 ParametrosEgreso: []
             },
             tab: 0,
-            IdBalanceHidrico : null
+            info: false
 
         }
     },
 
     methods: {
-        async open({action, item}){
-            
+        async open({action, item=null}){
+
+            console.log('action::'+action);
+            this.info = false
+            //this.detalle = []
+            this.$set(this, 'detalle', [])
+            this.dialog = true
             this.balance = item
             this.action = action
-            this.IdBalanceHidrico = this.balance.IdBalanceHidrico
+
             if(action != 'create'){
                 await this.getData()
             }
-            
-            this.dialog = true
-            //this.getMeta()        
+            this.info = true
+        
         },
 
         close(){
             this.dialog = false
-            this.items = []
+            //this.detalle = []
+            this.$set(this, 'detalle', [])
         },
 
         async getMeta() {
@@ -119,6 +114,7 @@ export default {
         },
 
         async getData() {
+            console.log('getdata');
             try {
                 this.loading = true
                 const params = {
@@ -126,10 +122,12 @@ export default {
                 }
                 const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
                 this.detalle = data.data
+                //this.$set(this, 'detalle', [...data.data]);
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
             } finally {
+                this.info = true
                 this.loading = false
             }
         },
