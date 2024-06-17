@@ -229,6 +229,7 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = NotaIngreso::query()
+            ->with(['movimiento'])
             // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
             // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
             ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))

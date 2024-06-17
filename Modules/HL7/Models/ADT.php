@@ -17,7 +17,7 @@ class ADT extends Hl7Message
 
         $pac = $ate->paciente;
         // INIT HL7 MESSAGE
-        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $conf['SEGMENT_SEPARATOR'] = "\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
         $msh = self::buildMSH("ADT^$msgType", $hl7Msg->idValue());

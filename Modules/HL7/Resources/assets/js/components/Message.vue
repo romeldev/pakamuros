@@ -35,10 +35,10 @@ export default {
     },
     computed: {
         rows() {
-            return this.value?.Message ? this.value.Message.split('\n').length : 3
+            return this.value?.Message ? this.value.Message.split('\r').length : 3
         },
         rowsResp(){
-            return this.value?.MessageResponse ? this.value.MessageResponse.split('\n').length : 3
+            return this.value?.MessageResponse ? this.value.MessageResponse.split('\r').length : 3
         }
     },
     methods: {
