@@ -22,6 +22,7 @@ class CreateHL7MessageTable extends Migration
             $table->string('DestAddress')->nullable();
             $table->unsignedBigInteger('IdCuenta')->nullable();
             $table->string('IdItems')->nullable();
+            $table->boolean('Procesado')->default(false);
             $table->timestamps();
         });
     }

@@ -63,14 +63,18 @@ class HL7Controller extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $msg = new Message($request->message);
-        $hl7 = new Hl7Interface([
-            'address' => $request->address,
-            'app' => $request->sending_application,
-            'facility' => $request->sending_facility,
-            'message' => $request->message,
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        $type = $msh->getField(9);
+        $hl7 = new Hl7Message([
+            'Type' => implode('^', $type),
+            'OriAddress' => $request->address,
+            'Message' => $request->message,
         ]);
         $msgType = $hl7->Type;
         $respType = "ACK^$msgType[1]";
-        return $hl7->generateACKOk($respType)->toString();
+        $ack = $hl7->generateACKOk($respType)->toString();
+        $hl7->MessageResponse = $ack;
+        $hl7->save();
+        return $ack;
     }
 }

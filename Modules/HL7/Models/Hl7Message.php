@@ -26,7 +26,8 @@ class Hl7Message extends ModelBase
         'OriAddress',
         'DestAddress',
         'IdCuenta',
-        'IdItems'
+        'IdItems',
+        'Procesado',
     ];
 
     public function getIdItemsArrayAttribute()
@@ -34,6 +35,13 @@ class Hl7Message extends ModelBase
         return array_map(function ($item) {
             return (int) $item;
         }, explode(',', $this->IdItems));
+    }
+
+    public function getTypeAttribute()
+    {
+        $msg = new Message($this->Message);
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        return $msh->getField(9);
     }
 
     public function saveMessage(Message $msg)
@@ -197,5 +205,84 @@ class Hl7Message extends ModelBase
             $segments[] = $obr;
         }
         return $segments;
+    }
+
+    public static function defaultMSH(): Segment
+    {
+        $msh = new Segment('MSH');
+        $msh->setField(1, '|');
+        $msh->setField(2, '^~\&');
+        $msh->setField(6, date('YmdHis'));
+        $msh->setField(9, 'ACK');
+        return $msh;
+    }
+
+    public function buildMSHResponse(Segment $msh, $type = 'ACK'): Segment
+    {
+        $build = Self::defaultMSH();
+        $build->setField(3, $msh->getField(5));
+        $build->setField(4, $msh->getField(6));
+        $build->setField(5, $msh->getField(3));
+        $build->setField(6, $msh->getField(4));
+        $build->setField(7, $msh->getField(7));
+        $build->setField(8, $msh->getField(8));
+        $build->setField(9, $type);
+        $build->setField(10, $msh->getField(10));
+        $build->setField(11, $msh->getField(11));
+        $build->setField(12, $msh->getField(12));
+        $build->setField(13, $msh->getField(13));
+        $build->setField(14, $msh->getField(14));
+        $build->setField(15, $msh->getField(15));
+        $build->setField(16, $msh->getField(16));
+        $build->setField(17, $msh->getField(17));
+        $build->setField(18, $msh->getField(18));
+        $build->setField(19, $msh->getField(19));
+        $build->setField(20, "");
+        $build->setField(21, "");
+        $build->setField(22, "");
+
+        return $build;
+    }
+
+    public function generateACKOk($type = 'ACK'): Message
+    {
+        $msg = new Message($this->Message);
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        $mshResp = $this->buildMSHResponse($msh, $type);
+        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $ack = new Message(null, $conf);
+        $ack->addSegment($mshResp);
+        $ack->addSegment(new Segment('MSA', [
+            'AA',
+            $msh->getField(9),
+            'Message accepted',
+            '',
+            '',
+            '0',
+            ''
+        ]));
+
+        return $ack;
+    }
+
+    public function generateAckReject(): Message
+    {
+        $msg = new Message($this->Message);
+        $msh = $msg->getFirstSegmentInstance('MSH');
+        $mshResp = $this->buildMSHResponse($msh);
+        $conf['SEGMENT_SEPARATOR'] = "\n\r";
+        $ack = new Message(null, $conf);
+        $ack->addSegment($mshResp);
+        $ack->addSegment(new Segment('MSA', [
+            'AR',
+            $msh->getField(9),
+            'Unsupported message type',
+            '',
+            '',
+            '200',
+            ''
+        ]));
+
+        return $ack;
     }
 }
