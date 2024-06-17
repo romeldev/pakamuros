@@ -11,7 +11,7 @@ class ADT extends Hl7Message
 
     public static function build($idCuenta, $msgType = 'A01', $address = '192.168.13.11:50071'): Hl7Message
     {
-        $hl7Msg = ADT::create(['Type' => "ADT^$msgType", 'DestAddress' => $address]);
+        $hl7Msg = ADT::create(['Type' => "ADT^$msgType", 'DestAddress' => $address, 'IdCuenta' => $idCuenta]);
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 

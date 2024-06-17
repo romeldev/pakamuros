@@ -21,7 +21,7 @@ class AtencionShowResource extends JsonResource
             'IdCuenta' => $this->IdCuentaAtencion,
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
             'ADT' => HL7Resource::make(ADT::build($this->IdCuentaAtencion)),
-            'ORM' => HL7Resource::make(ORM::build($this->IdCuentaAtencion)),
+            // 'ORM' => HL7Resource::make(ORM::build($this->IdCuentaAtencion)),
         ];
     }
 }

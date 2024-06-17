@@ -17,9 +17,9 @@ class HL7Controller extends Controller
     public function index(Request $request)
     {
         $msg = ADT::build(749498);
-        $obr = ORM::build(749498);
-        return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
-        return $obr->toString();
+        // $obr = ORM::build(749498);
+        // return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
+        // return $obr->toString();
     }
 
     public function send(Request $request)
@@ -42,6 +42,17 @@ class HL7Controller extends Controller
     }
 
     public function store(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdCuenta' => 'required',
+            'IdItems'  => 'required|array|min:0',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $data = ORM::build($request->IdCuenta, $request->IdItems);
+        return response()->json(HL7Resource::make($data));
+    }
+
+    public function receive(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'address' => 'required',

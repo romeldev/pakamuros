@@ -22,16 +22,28 @@ class Hl7Message extends ModelBase
     protected $fillable = [
         'Type',
         'Message',
+        'MessageResponse',
         'OriAddress',
         'DestAddress',
+        'IdCuenta',
+        'IdItems'
     ];
 
-    public function saveMessage(Message $msg){
+    public function getIdItemsArrayAttribute()
+    {
+        return array_map(function ($item) {
+            return (int) $item;
+        }, explode(',', $this->IdItems));
+    }
+
+    public function saveMessage(Message $msg)
+    {
         $this->Message = $msg->toString();
         $this->save();
     }
 
-    public function send(){
+    public function send()
+    {
         $client = new Client();
         $headers = ['Content-Type' => 'application/json'];
         $body = [
@@ -40,7 +52,7 @@ class Hl7Message extends ModelBase
         ];
         $body = json_encode($body);
         $uri = Parametro::findKey('LABORATORIO.HL7BRIDGE');
-        $request = new Request('POST', $uri.'/print/many', $headers, $body);
+        $request = new Request('POST', $uri . '/print/many', $headers, $body);
         $res = $client->sendAsync($request)->wait();
         $statusCode = $res->getStatusCode();
         $responseBody = (string) $res->getBody();
@@ -49,8 +61,7 @@ class Hl7Message extends ModelBase
             $this->MessageResponse = $json->message;
             $this->save();
             return $this;
-        }
-        else{
+        } else {
             throw new \Exception($responseBody);
         }
     }

@@ -9,9 +9,14 @@ use Aranyasen\HL7\Message;
 class ORM extends Hl7Message
 {
 
-    public static function build($idCuenta, $msgType = 'O01', $address = '192.168.13.11:50072'): Hl7Message
+    public static function build($idCuenta, array $idItems, $msgType = 'O01', $address = '192.168.13.11:50072'): Hl7Message
     {
-        $hl7Msg = Hl7Message::create(['Type' => "ORM^$msgType", 'DestAddress' => $address]);
+        $hl7Msg = Hl7Message::create([
+            'Type' => "ORM^$msgType",
+            'DestAddress' => $address,
+            'IdCuenta' => $idCuenta,
+            'IdItems' => implode( ',', $idItems),
+        ]);
 
         $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
@@ -34,9 +39,17 @@ class ORM extends Hl7Message
         $msg->addSegment($ocr);
 
         //$recetas only Rayos X
-        $recetasServ = $ate->recetasServ->where('IdPuntoCarga', 21);
+        $recetasServ = $ate->recetasServ()
+            ->with(['detalles' => function ($query) use ($idItems) {
+                $query->whereIn('idItem', $idItems);
+            }])
+            ->whereHas('detalles', function ($query) use ($idItems) {
+                $query->whereIn('idItem', $idItems);
+            })
+            ->where('IdPuntoCarga', 21)
+            ->get();
         foreach ($recetasServ as $key => $receta) {
-            $obr_segments = self::buildOBR($key + 1 , $ate, $receta);
+            $obr_segments = self::buildOBR($key + 1, $ate, $receta);
             foreach ($obr_segments as $key => $row) {
                 $msg->addSegment($row);
             }

@@ -1,6 +1,6 @@
 <template>
     <v-card outlined>
-        <v-card-title>{{ title }}</v-card-title>
+        <v-card-title v-if="title">{{ title }}</v-card-title>
         <v-card-text>
             <v-row>
                 <v-col cols="12">
@@ -35,7 +35,7 @@ export default {
     },
     computed: {
         rows() {
-            return this.value?.Message ? this.value.Message.split('\r').length : 3
+            return this.value?.Message ? this.value.Message.split('\r').length + 3 : 3
         },
         rowsResp(){
             return this.value?.MessageResponse ? this.value.MessageResponse.split('\r').length : 3
