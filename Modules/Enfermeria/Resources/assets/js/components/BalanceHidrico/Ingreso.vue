@@ -140,7 +140,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.DEXT) }}</td>
+                    <td class="text-center">{{ totalParametro(form.DEXT) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -173,7 +173,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.SOL01) }}</td>
+                    <td class="text-center">{{ totalParametro(form.SOL01) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -206,7 +206,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.SOL02) }}</td>
+                    <td class="text-center">{{ totalParametro(form.SOL02) }}</td>
                 </tr>
 
                 <!--tr>
@@ -293,7 +293,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.PFC) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.PFC) }}</td> 
                 </tr>
 
                 <tr>
@@ -327,7 +327,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.HEM01) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.HEM01) }}</td> 
                 </tr>
 
                 <tr>
@@ -361,7 +361,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td>{{ totalParametro(form.HEM02) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.HEM02) }}</td> 
                 </tr>
 
                 <!--tr>
@@ -421,7 +421,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.TRATVPA) }}</td> 
                 </tr>
 
                 <tr class="text-center">

@@ -35,7 +35,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>  
+                    <td>{{ totalParametro(form.DIUR) }}</td>  
                 </tr>
                 <tr class="text-center">
                     <td colspan="2">DEPOSICIÓN</td>
@@ -60,7 +60,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>  
+                    <td>{{ totalParametro(form.DEP) }}</td>  
                 </tr>
                 <tr class="text-center">
                     <td colspan="2">VÓMITO</td>
@@ -85,7 +85,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>  
+                    <td>{{ totalParametro(form.VOM) }}</td>  
                 </tr>
                 <tr class="text-center">
                     <td colspan="2">ASPIRACIÓN</td>
@@ -110,7 +110,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>  
+                    <td>{{ totalParametro(form.ASP) }}</td>  
                 </tr>
 
                 <tr>
@@ -145,7 +145,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.DRE01) }}</td> 
                 </tr>
 
                 <tr>
@@ -179,7 +179,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td class="text-center">{{ totalParametro(form.DRE02) }}</td>
                 </tr>
 
                 <tr>
@@ -213,7 +213,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td class="text-center">{{ totalParametro(form.DRE03) }}</td>
                 </tr>
 
                 <!--tr>
@@ -247,7 +247,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td class="text-center">{{ totalParametro(form.DRE04) }}</td>
                 </tr-->
 
                 <tr>
@@ -282,7 +282,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.OE01) }}</td> 
                 </tr>
 
                 <tr>
@@ -316,7 +316,7 @@
                             </v-btn>
                         </div>
                     </td>  
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.OE02) }}</td> 
                 </tr>
 
                 <!--tr>
@@ -350,7 +350,7 @@
                             </v-btn>
                         </div>
                     </td>  
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.OE03) }}</td> 
                 </tr-->
 
                 <tr>
@@ -377,7 +377,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.BAS) }}</td> 
                 </tr>
 
                 <tr>
@@ -403,7 +403,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.FIFE) }}</td> 
                 </tr>
 
                 <tr>
@@ -429,7 +429,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.TAQP) }}</td> 
                 </tr>
 
                 <tr>
@@ -455,7 +455,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.VMTRAQ) }}</td> 
                 </tr>
 
                 <tr>
@@ -481,7 +481,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.DIAF) }}</td> 
                 </tr>
 
                 <tr>
@@ -583,6 +583,11 @@ export default {
             this.form2.reset()
         },
 
+        totalParametro(data){
+            let suma = data.reduce((acc, val) => acc + (parseFloat(val) || 0), 0)
+            return suma == 0 ? '' : suma
+        },
+
         async saveValor(valor,index,IdParametro){
             try {
                 this.saving = true
@@ -620,7 +625,7 @@ export default {
 
         },
         async getHistorial(IdParametro,Turno){
-            
+
             try {
                 const params = {
                     IdParametro: IdParametro,
