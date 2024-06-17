@@ -104505,7 +104505,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   mounted: function mounted() {
-    //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
     if (this.detalle.length > 0) this.poblarDatos(this.detalle);
   },
   watch: {
@@ -104527,6 +104526,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         _this.$set(_this.form, key, []);
       });
       this.form2.reset();
+    },
+    totalParametro: function totalParametro(data) {
+      var suma = data.reduce(function (acc, val) {
+        return acc + (parseFloat(val) || 0);
+      }, 0);
+      return suma == 0 ? '' : suma;
     },
     saveValor: function saveValor(valor, index, IdParametro) {
       var _this2 = this;
@@ -104574,9 +104579,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     poblarDatos: function poblarDatos(data) {
       var _this3 = this;
       data.forEach(function (item) {
-        /*if (!this.form[item.Codigo]) {
-            this.$set(this.form, item.Codigo, {});
-        }*/
         _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
         _this3.form2.fill(item);
       });
@@ -228841,7 +228843,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIET)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -228904,7 +228906,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.HIDR)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -228967,7 +228969,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.TRATVOE)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text text-center",
     attrs: {
       rowspan: "10"
@@ -229035,7 +229037,9 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Dextrosa")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.NACL)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Dextrosa")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229093,7 +229097,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DEXT)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229173,7 +229177,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.SOL01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229253,7 +229257,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.SOL02)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
     staticClass: "vertical-text",
     attrs: {
       rowspan: "4"
@@ -229316,9 +229320,12 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Plasma Fresco Congelado")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.PG)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm._v("Plasma Fresco Congelado")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
-      key: index
+      key: index,
+      staticClass: "text-center"
     }, [_c("div", {
       "class": _vm.form.PFC[index] ? _vm.style : ""
     }, [_c("v-edit-dialog", {
@@ -229373,7 +229380,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.PFC)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229453,7 +229460,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.HEM01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229533,7 +229540,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.HEM02)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -229659,7 +229666,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.NUTR)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -229722,7 +229729,7 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _vm._m(2)])])]);
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _vm._m(2)])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,

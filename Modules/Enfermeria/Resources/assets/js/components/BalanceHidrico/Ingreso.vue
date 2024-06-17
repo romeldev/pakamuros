@@ -13,109 +13,108 @@
             </thead>
             <tbody>
                 <tr class="text-center">
-                <td class="vertical-text" rowspan="3"> Vía Oral / <br> Enteral</td>
-                <td colspan="2">DIETA</td>
-                <td v-for="(item, index) in turno" :key="index">
-                    <div :class="form.DIET[index] ?  style : '' ">
-                        <v-edit-dialog
-                            :return-value.sync="form.DIET[index]"
-                            @save="saveValor(form.DIET[index], item, 1)"
-                        >
-                            <span class="fixed-width-span">{{ form.DIET[index] }}</span>
-                            <template v-slot:input>
-                                <v-text-field
-                                v-model="form.DIET[index]"
-                                    single-line
-                                    counter
-                                    type="Number"
-                                ></v-text-field>
-                            </template>
-                        </v-edit-dialog>
-                        <v-btn v-if="form.DIET[index]" icon small @click="getHistorial(1,item)">
-                            <v-icon small>mdi-eye</v-icon>
-                        </v-btn>
-                    </div>
-                </td>
-                <td></td>  
+                    <td class="vertical-text" rowspan="3"> Vía Oral / <br> Enteral</td>
+                    <td colspan="2">DIETA</td>
+                    <td v-for="(item, index) in turno" :key="index">
+                        <div :class="form.DIET[index] ?  style : '' ">
+                            <v-edit-dialog
+                                :return-value.sync="form.DIET[index]"
+                                @save="saveValor(form.DIET[index], item, 1)"
+                            >
+                                <span class="fixed-width-span">{{ form.DIET[index] }}</span>
+                                <template v-slot:input>
+                                    <v-text-field
+                                    v-model="form.DIET[index]"
+                                        single-line
+                                        counter
+                                        type="Number"
+                                    ></v-text-field>
+                                </template>
+                            </v-edit-dialog>
+                            <v-btn v-if="form.DIET[index]" icon small @click="getHistorial(1,item)">
+                                <v-icon small>mdi-eye</v-icon>
+                            </v-btn>
+                        </div>
+                    </td>
+                    <td>{{ totalParametro(form.DIET) }}</td>  
                 </tr>
                 <tr class="text-center">
-                <td colspan="2">HIDRATACIÓN</td>
-                <td v-for="(item, index) in turno" :key="index">
-                    <div :class="form.HIDR[index] ?  style : '' ">
-                        <v-edit-dialog
-                            :return-value.sync="form.HIDR[index]"
-                            @save="saveValor(form.HIDR[index], item, 2)"
-                        >
-                            <span class="fixed-width-span">{{ form.HIDR[index] }}</span>
-                            <template v-slot:input>
-                                <v-text-field
-                                v-model="form.HIDR[index]"
-                                    single-line
-                                    counter
-                                    type="Number"
-                                ></v-text-field>
-                            </template>
-                        </v-edit-dialog>
-                        <v-btn v-if="form.HIDR[index]" icon small @click="getHistorial(2,item)">
-                            <v-icon small>mdi-eye</v-icon>
-                        </v-btn>
-                    </div>
-                </td>
-
-                <td></td>  
+                    <td colspan="2">HIDRATACIÓN</td>
+                    <td v-for="(item, index) in turno" :key="index">
+                        <div :class="form.HIDR[index] ?  style : '' ">
+                            <v-edit-dialog
+                                :return-value.sync="form.HIDR[index]"
+                                @save="saveValor(form.HIDR[index], item, 2)"
+                            >
+                                <span class="fixed-width-span">{{ form.HIDR[index] }}</span>
+                                <template v-slot:input>
+                                    <v-text-field
+                                    v-model="form.HIDR[index]"
+                                        single-line
+                                        counter
+                                        type="Number"
+                                    ></v-text-field>
+                                </template>
+                            </v-edit-dialog>
+                            <v-btn v-if="form.HIDR[index]" icon small @click="getHistorial(2,item)">
+                                <v-icon small>mdi-eye</v-icon>
+                            </v-btn>
+                        </div>
+                    </td>
+                    <td>{{ totalParametro(form.HIDR) }}</td>  
                 </tr>
                 <tr class="text-center">
-                <td colspan="2">TRATAMIENTO</td>
-                <td v-for="(item, index) in turno" :key="index">
-                    <div :class="form.TRATVOE[index] ?  style : '' ">
-                        <v-edit-dialog
-                            :return-value.sync="form.TRATVOE[index]"
-                            @save="saveValor(form.TRATVOE[index], item, 3)"
-                        >
-                            <span class="fixed-width-span">{{ form.TRATVOE[index] }}</span>
-                            <template v-slot:input>
-                                <v-text-field
-                                v-model="form.TRATVOE[index]"
-                                    single-line
-                                    counter
-                                    type="Number"
-                                ></v-text-field>
-                            </template>
-                        </v-edit-dialog>
-                        <v-btn v-if="form.TRATVOE[index]" icon small @click="getHistorial(3,item)">
-                            <v-icon small>mdi-eye</v-icon>
-                        </v-btn>
-                    </div>
-                </td>
-                <td></td>  
+                    <td colspan="2">TRATAMIENTO</td>
+                    <td v-for="(item, index) in turno" :key="index">
+                        <div :class="form.TRATVOE[index] ?  style : '' ">
+                            <v-edit-dialog
+                                :return-value.sync="form.TRATVOE[index]"
+                                @save="saveValor(form.TRATVOE[index], item, 3)"
+                            >
+                                <span class="fixed-width-span">{{ form.TRATVOE[index] }}</span>
+                                <template v-slot:input>
+                                    <v-text-field
+                                    v-model="form.TRATVOE[index]"
+                                        single-line
+                                        counter
+                                        type="Number"
+                                    ></v-text-field>
+                                </template>
+                            </v-edit-dialog>
+                            <v-btn v-if="form.TRATVOE[index]" icon small @click="getHistorial(3,item)">
+                                <v-icon small>mdi-eye</v-icon>
+                            </v-btn>
+                        </div>
+                    </td>
+                    <td>{{ totalParametro(form.TRATVOE) }}</td>  
                 </tr>
 
                 <tr>
-                <td rowspan="10" class="vertical-text text-center">Vía Parenteral</td>
-                <td rowspan="4" class="vertical-text text-center">Soluciones</td>
-                <td>Cloruro de Sodio al 0.9%</td>
-                <td v-for="(item, index) in turno" :key="index" class="text-center">
-                    <div :class="form.NACL[index] ?  style : '' ">
-                        <v-edit-dialog
-                            :return-value.sync="form.NACL[index]"
-                            @save="saveValor(form.NACL[index], item, 4)"
-                        >
-                            <span class="fixed-width-span">{{ form.NACL[index] }}</span>
-                            <template v-slot:input>
-                                <v-text-field
-                                v-model="form.NACL[index]"
-                                    single-line
-                                    counter
-                                    type="Number"
-                                ></v-text-field>
-                            </template>
-                        </v-edit-dialog>
-                        <v-btn v-if="form.NACL[index]" icon small @click="getHistorial(4,item)">
-                            <v-icon small>mdi-eye</v-icon>
-                        </v-btn>
-                    </div>
-                </td>
-                <td></td> 
+                    <td rowspan="10" class="vertical-text text-center">Vía Parenteral</td>
+                    <td rowspan="4" class="vertical-text text-center">Soluciones</td>
+                    <td>Cloruro de Sodio al 0.9%</td>
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
+                        <div :class="form.NACL[index] ?  style : '' ">
+                            <v-edit-dialog
+                                :return-value.sync="form.NACL[index]"
+                                @save="saveValor(form.NACL[index], item, 4)"
+                            >
+                                <span class="fixed-width-span">{{ form.NACL[index] }}</span>
+                                <template v-slot:input>
+                                    <v-text-field
+                                    v-model="form.NACL[index]"
+                                        single-line
+                                        counter
+                                        type="Number"
+                                    ></v-text-field>
+                                </template>
+                            </v-edit-dialog>
+                            <v-btn v-if="form.NACL[index]" icon small @click="getHistorial(4,item)">
+                                <v-icon small>mdi-eye</v-icon>
+                            </v-btn>
+                        </div>
+                    </td>
+                    <td class="text-center">{{ totalParametro(form.NACL) }}</td> 
                 </tr>
 
                 <tr>
@@ -141,7 +140,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td>{{ totalParametro(form.DEXT) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -174,7 +173,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td>{{ totalParametro(form.SOL01) }}</td>
                 </tr>
                 <tr>
                     <td>
@@ -207,7 +206,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
+                    <td>{{ totalParametro(form.SOL02) }}</td>
                 </tr>
 
                 <!--tr>
@@ -268,12 +267,12 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.PG) }}</td> 
                 </tr>
 
                 <tr>
                     <td>Plasma Fresco Congelado</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.PFC[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PFC[index]"
@@ -294,7 +293,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.PFC) }}</td> 
                 </tr>
 
                 <tr>
@@ -328,7 +327,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.HEM01) }}</td> 
                 </tr>
 
                 <tr>
@@ -362,7 +361,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.HEM02) }}</td> 
                 </tr>
 
                 <!--tr>
@@ -448,7 +447,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.NUTR) }}</td> 
                 </tr>
 
                 <tr class="text-center">
@@ -474,7 +473,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td>{{ totalParametro(form.H2OX) }}</td> 
                 </tr>
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
@@ -545,7 +544,7 @@ export default {
     },
 
     mounted(){
-        //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
+
         if(this.detalle.length>0) this.poblarDatos(this.detalle);
     },
 
@@ -571,6 +570,11 @@ export default {
                 this.$set(this.form, key, [])
             })
             this.form2.reset()
+        },
+
+        totalParametro(data){
+            let suma = data.reduce((acc, val) => acc + (parseFloat(val) || 0), 0)
+            return suma == 0 ? '' : suma
         },
 
         async saveValor(valor,index,IdParametro){
@@ -601,9 +605,6 @@ export default {
 
         poblarDatos(data) {
             data.forEach(item => {
-                /*if (!this.form[item.Codigo]) {
-                    this.$set(this.form, item.Codigo, {});
-                }*/
                 this.$set(this.form[item.Codigo], item.Turno, parseFloat(item.Total));
                 this.form2.fill(item);
             });
