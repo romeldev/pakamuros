@@ -8,6 +8,7 @@ use Aranyasen\HL7\Segment;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\RecetaServ;
+use Carbon\Carbon;
 use Modules\SISPRO\Models\Maestra\Sexo;
 
 class Hl7Message extends ModelBase
@@ -21,6 +22,32 @@ class Hl7Message extends ModelBase
         'OriAddress',
         'DestAddress',
     ];
+
+    public function saveMessage(Message $msg){
+        $this->Message = $msg->toString();
+        $this->save();
+    }
+
+    public static function defaultQuantityTiming($duration = 15): string
+    {
+        $dt = Carbon::now();
+        $start = $dt->format('YmdHis');
+        $end = $dt->addMinutes($duration)->format('YmdHis');
+        return implode('^', [
+            '', //quantity
+            '', //interval
+            $duration, //duration
+            $start, // start date
+            $end, // end date
+            '', // priority
+            '', // condition
+            '', // text
+            '', //conjunction
+            '', //order sequencing
+            '', //occurrence duration
+            ''  //total occurrences
+        ]);
+    }
 
     public static function buildMSH($type, $id): Segment
     {
@@ -109,21 +136,9 @@ class Hl7Message extends ModelBase
         $orc = new Segment('ORC');
         $orc->setField(1, $control);
         $orc->setField(2, $ate->IdCuentaAtencion);
-        $quantity = [
-            '', //quantity
-            '15', //interval
-            '', //duration
-            date('YmdHis'), // start date
-            '', // end date
-            '', // priority
-            '', // condition
-            '', // text
-            '', //conjunction
-            '', //order sequencing
-        ];
-        $orc->setField(7, implode('^', $quantity));
+        $orc->setField(7, Self::defaultQuantityTiming());
         $orc->setField(9, date('YmdHis'));
-
+        $orc->setField(11, $ate->medicoIngreso->empleado->ApellidosNombres);
 
         return $orc;
     }
@@ -138,20 +153,9 @@ class Hl7Message extends ModelBase
             $obr->setField(3, $ate->idItem);
             $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
             $obr->setField(4, $srvId);
+            $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
             $obr->setField(24, 'DX');
-            $quantity = [
-                '', //quantity
-                '15', //interval
-                '', //duration
-                date('YmdHis'), // start date
-                '', // end date
-                '', // priority
-                '', // condition
-                '', // text
-                '', //conjunction
-                '', //order sequencing
-            ];
-            $obr->setField(27, $quantity);
+            $obr->setField(27, Self::defaultQuantityTiming());
             $segments[] = $obr;
         }
         return $segments;

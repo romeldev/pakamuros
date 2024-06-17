@@ -9,12 +9,11 @@ use Aranyasen\HL7\Message;
 class ORM extends Hl7Message
 {
 
-    public static function build($data): Message
+    public static function build($idCuenta, $msgType = 'O01'): Message
     {
-        $msgType =$data['MsgType'];
-        $hl7Msg = Hl7Message::create(['Type' => "ORM_$msgType"]);
+        $hl7Msg = Hl7Message::create(['Type' => "ORM^$msgType"]);
 
-        $ate = Atencion::where('IdCuentaAtencion', $data['IdCuenta'])->first();
+        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 
         $pac = $ate->paciente;
@@ -22,7 +21,7 @@ class ORM extends Hl7Message
         $conf['SEGMENT_SEPARATOR'] = "\n\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ORM_$msgType", $hl7Msg->idValue());
+        $msh = self::buildMSH("ORM^$msgType", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
         $pid = self::buildPID($pac);
@@ -42,6 +41,8 @@ class ORM extends Hl7Message
                 $msg->addSegment($row);
             }
         }
+
+        $hl7Msg->saveMessage($msg);
 
         return $msg;
     }

@@ -27,7 +27,6 @@ class CommonController extends Controller
                 },
             ])
             ->first();
-        // dd($atencion);
-        return \Modules\HL7\Http\Resources\AtencionShowResource::make($atencion);
+        return response()->json(\Modules\HL7\Http\Resources\AtencionShowResource::make($atencion));
     }
 }

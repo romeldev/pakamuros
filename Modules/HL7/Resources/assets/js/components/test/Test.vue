@@ -3,10 +3,31 @@
         <v-card-title>HL7 Test</v-card-title>
         <v-card-text>
             <v-row>
-                <v-col>
+                <v-col cols="12">
                     <v-text-field label="N°Cuenta" v-model="form.IdCuenta" outlined dense hide-details="auto"
-                        :error-messages="form.errors.get('IdCuenta')" @keydown.enter="findCuenta()" >
+                        v-mask="'#############'" :error-messages="form.errors.get('IdCuenta')"
+                        @keydown.enter="findCuenta()">
                     </v-text-field>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-card outlined>
+                        <v-card-title>ADT</v-card-title>
+                        <v-card-text>
+                            <v-textarea label="MESSAGE" v-model="form.ADT" outlined dense hide-details="auto" rows="10"
+                                :error-messages="form.errors.get('ADT')">
+                            </v-textarea>
+                        </v-card-text>
+                    </v-card>
+                </v-col>
+                <v-col cols="12" sm="6">
+                    <v-card outlined>
+                        <v-card-title>ADT</v-card-title>
+                        <v-card-text>
+                            <v-textarea label="MESSAGE" v-model="form.ORM" outlined dense hide-details="auto" rows="10"
+                                :error-messages="form.errors.get('ORM')">
+                            </v-textarea>
+                        </v-card-text>
+                    </v-card>
                 </v-col>
             </v-row>
         </v-card-text>
@@ -38,8 +59,9 @@ export default {
         },
 
         async findCuenta() {
-            let params = {IdCuenta: this.form.IdCuenta };
+            let params = { IdCuenta: this.form.IdCuenta };
             let { data } = await this.fetchCommon({ service: 'findCuenta', params });
+            this.form.fill(data)
             console.log(data)
         },
 

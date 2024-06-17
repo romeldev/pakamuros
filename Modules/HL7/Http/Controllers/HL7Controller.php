@@ -13,10 +13,8 @@ class HL7Controller extends Controller
 {
     public function index(Request $request)
     {
-        $data = ['MsgType' => 'A01', 'IdCuenta' => 749498];
-        $msg = ADT::build($data);
-        $data = ['MsgType' => 'O01', 'IdCuenta' => 749498];
-        $obr = ORM::build($data);
+        $msg = ADT::build(749498);
+        $obr = ORM::build(749498);
         return ['ADT' => $msg->toString(), 'ORM' => $obr->toString()];
         return $obr->toString();
     }

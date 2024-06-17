@@ -3,6 +3,8 @@
 namespace Modules\HL7\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\HL7\Models\ADT;
+use Modules\HL7\Models\ORM;
 
 class AtencionShowResource extends JsonResource
 {
@@ -18,6 +20,8 @@ class AtencionShowResource extends JsonResource
             'IdAtencion' => $this->IdAtencion,
             'IdCuenta' => $this->IdCuentaAtencion,
             'RecetasServ' =>  RecetaServResource::collection($this->RecetasServ),
+            'ADT' => ADT::build($this->IdCuentaAtencion)->toString(),
+            'ORM' => ORM::build($this->IdCuentaAtencion)->toString(),
         ];
     }
 }

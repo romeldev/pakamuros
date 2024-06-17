@@ -9,11 +9,10 @@ use Aranyasen\HL7\Message;
 class ADT extends Hl7Message
 {
 
-    public static function build($data): Message
+    public static function build($idCuenta, $msgType = 'A01'): Message
     {
-        $msgType =$data['MsgType'];
-        $hl7Msg = ADT::create(['Type' => "ADT_$msgType"]);
-        $ate = Atencion::where('IdCuentaAtencion', $data['IdCuenta'])->first();
+        $hl7Msg = ADT::create(['Type' => "ADT^$msgType"]);
+        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
         if (!$ate)  throw new \Exception("Atención no encontrada");
 
         $pac = $ate->paciente;
@@ -21,7 +20,7 @@ class ADT extends Hl7Message
         $conf['SEGMENT_SEPARATOR'] = "\n\r";
         $msg = new Message(null, $conf);
         //BUILD SEGMENTS
-        $msh = self::buildMSH("ADT_$msgType", $hl7Msg->idValue());
+        $msh = self::buildMSH("ADT^$msgType", $hl7Msg->idValue());
         $msg->addSegment($msh);
 
         $evn = self::buildEVN("$msgType");
@@ -38,6 +37,8 @@ class ADT extends Hl7Message
         foreach ($al1Segments as $al1) {
             $msg->addSegment($al1);
         }
+
+        $hl7Msg->saveMessage($msg);
 
         return $msg;
     }
