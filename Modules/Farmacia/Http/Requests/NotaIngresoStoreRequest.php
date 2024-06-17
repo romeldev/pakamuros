@@ -235,7 +235,15 @@ class NotaIngresoStoreRequest extends FormRequest
             ->where('OrigenIdTipo', $this->DocumentoOrigenId)
             ->first();
         if ($mov) {
-            $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+            //check if is unique in year
+            if ($mov->movimiento->tipoDocumento->UniqueInYear) {
+                $date = $mov->movimiento->fechaCreacion;
+                if ($date->format('Y') == date('Y')) {
+                    $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
+                }
+            } else {
+                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+            }
         }
     }
 

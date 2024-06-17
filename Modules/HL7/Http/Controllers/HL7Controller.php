@@ -40,6 +40,7 @@ class HL7Controller extends Controller
 
         return response()->json(HL7Resource::make($hl7Model));
     }
+
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
