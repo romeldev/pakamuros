@@ -45,7 +45,6 @@ export default {
         async submit() {
             try {
                 let { data } = await axios.post('/hl7/send', this.value);
-                console.log(data)
                 this.value.MessageResponse = data.MessageResponse;
             } catch (error) {
                 this.$toast2('error', error)
