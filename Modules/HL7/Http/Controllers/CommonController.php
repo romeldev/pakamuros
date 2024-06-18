@@ -27,6 +27,10 @@ class CommonController extends Controller
                 },
             ])
             ->first();
+
+        if (!$atencion) {
+            throw new \Exception("Atención no encontrada");
+        }
         return response()->json(\Modules\HL7\Http\Resources\AtencionShowResource::make($atencion));
     }
 }

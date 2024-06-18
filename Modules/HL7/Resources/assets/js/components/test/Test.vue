@@ -18,14 +18,19 @@
                         <v-card-text>
                             <v-row dense>
                                 <v-col cols="12">
-                                    <v-autocomplete v-model="form.IdItems" :items="servicios" hide-details="auto" dense
-                                        outlined :error-messages="form.errors.get('IdItems')" :loading="form.busy"
-                                        multiple>
+                                    <v-autocomplete v-model="form.IdReceta" :items="recetas" hide-details="auto" dense
+                                        outlined :error-messages="form.errors.get('IdReceta')" :loading="form.busy">
                                     </v-autocomplete>
                                 </v-col>
                                 <v-col cols="12">
-                                    <v-btn block color="primary" @click="generar()" :loading="form.busy">GENERAR
-                                        ORM</v-btn>
+                                    <v-autocomplete v-model="form.IdItem" :items="servicios" hide-details="auto" dense
+                                        outlined :error-messages="form.errors.get('IdItem')" :loading="form.busy">
+                                    </v-autocomplete>
+                                </v-col>
+                                <v-col cols="12">
+                                    <v-btn block color="primary" @click="generar()" :loading="form.busy">
+                                        GENERAR ORM
+                                    </v-btn>
                                 </v-col>
                                 <v-col cols="12">
                                     <Message v-model="form.ORM" />
@@ -47,22 +52,39 @@ export default {
     data: () => ({
         form: new Form({
             IdCuenta: null,
-            IdItems: null,
+            IdReceta: null,
+            IdItem: null,
             RecetasServ: [],
             ADT: new Object(),
             ORM: new Object(),
         })
     }),
     computed: {
+        recetas() {
+            this.form.IdReceta = null;
+            if (this.form.RecetasServ.length == 1) {
+                this.form.IdReceta = this.form.RecetasServ[0].IdReceta;
+            }
+            return this.form.RecetasServ.map(receta => {
+                return {
+                    text: `RECETA N°${receta.IdReceta} - PUNTO CARGA: ${receta.PuntoCarga} - ${receta.Detalles.length} ITEMS`,
+                    value: receta.IdReceta
+                }
+            })
+        },
         servicios() {
+            if (!this.form.IdReceta) return [];
             let items = [];
-            this.form.RecetasServ.forEach(receta => {
-                receta.Detalles.forEach(det => {
-                    items.push({
-                        value: det.IdItem,
-                        text: det.Nombre,
-                    })
-                });
+            let receta = this.form.RecetasServ.find(receta => receta.IdReceta == this.form.IdReceta);
+            if (!receta.Detalles.length == 1) {
+                this.form.IdItem = receta.Detalles[0].IdItem;
+            }
+            receta.Detalles.forEach(det => {
+                items.push({
+                    value: det.IdItem,
+                    text: det.Nombre,
+                    IdReceta: receta.IdReceta,
+                })
             });
             return items;
         }
@@ -71,20 +93,11 @@ export default {
         ...mapActions({
             fetchCommon: "hl7/config/FETCH_TO_COMMON",
         }),
-        async submit() {
-            try {
-                let { data } = await this.form.post('/api/hl7/test')
-                console.log(data)
-            } catch (error) {
-
-            }
-        },
 
         async findCuenta() {
             let params = { IdCuenta: this.form.IdCuenta };
             let { data } = await this.fetchCommon({ service: 'findCuenta', params });
             this.form.fill(data)
-            console.log(data)
         },
 
         async generar() {
@@ -92,9 +105,9 @@ export default {
                 let { data } = await this.form.post('/hl7/orm')
                 this.form.ORM = data;
             } catch (error) {
-                console.log(error)
+                this.$toast2('error', error)
             }
-        }
+        },
 
     }
 }

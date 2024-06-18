@@ -21,21 +21,16 @@ class Hl7Message extends ModelBase
 
     protected $fillable = [
         'Type',
+        'Event',
         'Message',
         'MessageResponse',
         'OriAddress',
         'DestAddress',
         'IdCuenta',
-        'IdItems',
+        'IdReceta',
+        'IdItem',
         'Procesado',
     ];
-
-    public function getIdItemsArrayAttribute()
-    {
-        return array_map(function ($item) {
-            return (int) $item;
-        }, explode(',', $this->IdItems));
-    }
 
     public function getTypeAttribute()
     {
