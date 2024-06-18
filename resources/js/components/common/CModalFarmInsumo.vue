@@ -59,6 +59,7 @@ export default {
     props: {
         apiResource: { type: String, default: "common" },
         metaService: { type: String, default: "getFarmInsumos" },
+        withMov: { type: Boolean, default: false },
     },
     data: () => ({
         showModal: false,
@@ -140,6 +141,7 @@ export default {
                 ...this.pagination.data(),
                 ...this.filters.data(),
                 service: this.metaService,
+                withMov: this.withMov ? 1 : 0,
             });
         },
         openModal() {
