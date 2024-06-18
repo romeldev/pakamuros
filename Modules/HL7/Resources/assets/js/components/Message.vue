@@ -20,7 +20,9 @@
         </v-card-text>
         <v-card-actions>
             <v-spacer />
-            <v-btn text color="primary" @click="submit">Send</v-btn>
+            <v-btn text color="primary" @click="submit">
+                Send <v-icon right>mdi-send</v-icon>
+            </v-btn>
         </v-card-actions>
     </v-card>
 </template>
@@ -37,7 +39,7 @@ export default {
         rows() {
             return this.value?.Message ? this.value.Message.split('\r').length + 3 : 3
         },
-        rowsResp(){
+        rowsResp() {
             return this.value?.MessageResponse ? this.value.MessageResponse.split('\r').length : 3
         }
     },
