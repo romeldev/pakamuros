@@ -125,8 +125,6 @@ class SistemaController extends Controller
         }
     }
 
-
-
     public function parametros()
     {
         $data = Parametro::where('Manual', true)

@@ -3,16 +3,14 @@
         <v-card-title class="d-flex py-2">
             <v-icon left>{{icon}}</v-icon>
             <span class="font-weight-bold">{{ title }}</span>
-
-
-            <v-switch dense
+            <!-- <v-switch dense
                 class="ma-0 pl-5 custom-switch"
                 v-model="processSoasis"
                 inset
                 label="PSS"
                 hide-details
                 title="Procesamiento SOASIS"
-            ></v-switch>
+            ></v-switch> -->
 
             <v-switch dense
                 class="ma-0 pl-5 custom-switch"
@@ -31,6 +29,30 @@
             </v-btn>
         </v-card-title>
 
+        <v-row class="ma-0">
+            <v-col cols="12" sm="4">
+                <v-text-field dense outlined
+                    type="date"
+                    label="F.Registro"
+                    v-model="form.FechaRegistro"
+                    hide-details="auto"
+                    :error="form.errors.has('FechaRegistro')"
+                    :error-messages="form.errors.get('FechaRegistro')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+            <v-col cols="12" sm="4">
+                <v-text-field dense outlined
+                    label="Paquete"
+                    v-model="form.NombrePaquete"
+                    hide-details="auto"
+                    :error="form.errors.has('NombrePaquete')"
+                    :error-messages="form.errors.get('NombrePaquete')"
+                    @keyup.enter="getData()"
+                ></v-text-field>
+            </v-col>
+        </v-row>
+
         <v-card-text class="px-0 py-0">
             <v-data-table dense
                 :headers="_headers"
@@ -41,6 +63,7 @@
                 hide-default-footer
                 :loading="loading"
             >
+            
                 <template v-slot:[`item.FechaAtencion`]="{ item }" >
                     {{ item.FechaAtencion? $moment(item.FechaAtencion).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
@@ -57,47 +80,50 @@
                     {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
                 </template>
                 
-                <template v-slot:[`item.SisTrama.SIS_ESTADO`]="{ item }" >
-                    <div v-if="item.SisTrama?.SIS_ESTADO">
+                <template v-slot:[`item.oc_estado`]="{ item }" >
+                    <div v-if="item.Trama">
+                        <v-btn icon x-small color="info" @click="$refs.InfoTrama.open(item.IdPaquete)">
+                            <v-icon small>mdi-information</v-icon>
+                        </v-btn>
                         <v-chip
                             x-small
                             label
                             outlined
                             :color="sisTramaEstadoColor(item)"
                         >
-                            {{ item.SisTrama.SIS_ESTADO }}
+                            {{ item.Trama.estado }}
                         </v-chip>
+                        
                     </div>
                 </template>
-                <template v-slot:[`item.SisTrama.SIS_CANTIDAD_OBSERVADO`]="{ item }">
-                    <div v-if="item?.SisTrama?.SIS_ID">
-                        {{ item.SisTrama.SIS_CANTIDAD_OBSERVADO }}
+                <template v-slot:[`item.oc_registros`]="{ item }" >
+                    {{ item.Trama?.cantidad_ate }}
+                </template>
+                <template v-slot:[`item.oc_consolidados`]="{ item }" >
+                    {{ item.Trama?.cantidad_exito }}
+                </template>
+                <template v-slot:[`item.oc_observados`]="{ item }">
+                    <div v-if="item.Trama">
+                        {{ item.Trama.cantidad_observado }}
                         <v-btn x-small icon
                             @click="$refs.ObservacionesOc.open(item.IdPaquete)"
-                            v-if="item.SisTrama.SIS_CANTIDAD_OBSERVADO>0"
+                            v-if="item.Trama.cantidad_observado>0"
                         >
                             <v-icon small icon>mdi-eye-outline</v-icon>
                         </v-btn>
                     </div>
                 </template>
                 
-                <template v-slot:[`item.SisTrama.COMPLETADO`]="{ item }" >
-                    <v-progress-linear v-if="sisTramaProgress(item)=='100.0'"
-                        color="#BAF6AE"
-                        height="20"
-                        :value="sisTramaProgress(item)"
-                    >
-                        <span class="font-weight-bold text-caption">{{ sisTramaProgress(item) }}%</span>
-                    </v-progress-linear>
-
-                    <v-progress-linear v-else
-                        color="light-blue"
-                        height="20"
-                        :value="sisTramaProgress(item)"
-                        striped
-                    >
-                        <span class="font-weight-bold text-caption">{{ sisTramaProgress(item) }}%</span>
-                    </v-progress-linear>
+                <template v-slot:[`item.oc_completado`]="{ item }" >
+                    <div v-if="item.Trama">
+                        <v-progress-linear
+                            :color="item.Trama.progreso==100? '#BAF6AE': 'light-blue'"
+                            height="20"
+                            :value="item.Trama.progreso"
+                        >
+                            <span class="font-weight-bold text-caption">{{ item.Trama.progreso }}%</span>
+                        </v-progress-linear>
+                    </div>
                 </template>
 
                 <template v-slot:[`item.Estado`]="{ item }" >
@@ -163,6 +189,7 @@
 
         <InfoPaquete ref="InfoPaquete" />
         <ObservacionesOc ref="ObservacionesOc" />
+        <InfoTrama ref="InfoTrama" />
     </v-card>
 </template>
 
@@ -170,12 +197,14 @@
 import { mapGetters, mapState } from 'vuex'
 import InfoPaquete from './InfoPaquete.vue'
 import ObservacionesOc from './ObservacionesOc.vue'
+import InfoTrama from './InfoTrama.vue'
 
 export default {
 
     components: {
         InfoPaquete,
         ObservacionesOc,
+        InfoTrama,
     },
 
     data() {
@@ -186,15 +215,16 @@ export default {
             apiResource: '/sis/paquetes',
 
             form: new Form({
-
+                FechaRegistro: this.$moment().format('YYYY-MM-DD'),
+                NombrePaquete: null,
             }),
 
             headers: [
-                { text: 'NRO', value: 'IdPaquete' },
-                { text: 'PERIODO', value: 'AnioMes' },
+                { text: 'NRO', value: 'IdPaquete', width: 60 },
+                { text: 'PERIODO', value: 'AnioMes', width: 100 },
                 { text: 'PAQUETE', value: 'Nombre' },
-                { text: 'N° ATENCIONES', value: 'CantATE' },
-                { text: 'OPCIONES', value: 'opciones', align: 'center'  },
+                { text: 'ATENCIONES', value: 'CantATE', align: 'center'},
+                { text: 'OPCIONES', value: 'opciones', align: 'center', width: 150 },
                 { text: 'ESTADO', value: 'Estado', align: 'center' },
                 { text: 'F.ENVIO', value: 'FechaEnvio' },
                 { text: 'F.CONSULTA', value: 'FechaConsulta' },
@@ -207,11 +237,11 @@ export default {
                 { text: 'F.REGISTRO', value: 'FechaRegistro' },
                 { text: 'INFO', value: 'Info', width: '100', align: 'center' },
 
-                { text: 'OC.Estado', value: 'SisTrama.SIS_ESTADO', align: 'center' },
-                { text: 'OC.Registros', value: 'SisTrama.SIS_CANTIDAD_ATE', align: 'center' },
-                { text: 'OC.Observados', value: 'SisTrama.SIS_CANTIDAD_OBSERVADO', align: 'right' },
-                { text: 'OC.Consolidados', value: 'SisTrama.SIS_CANTIDAD_EXITO', align: 'center' },
-                { text: 'OC.Completado', value: 'SisTrama.COMPLETADO' },
+                { text: 'OC.Estado', value: 'oc_estado', align: 'left', width: '150' },
+                { text: 'OC.Registros', value: 'oc_registros', align: 'center' },
+                { text: 'OC.Observados', value: 'oc_observados', align: 'right' },
+                { text: 'OC.Consolidados', value: 'oc_consolidados', align: 'center' },
+                { text: 'OC.Completado', value: 'oc_completado' },
             ],
 
 
@@ -239,11 +269,11 @@ export default {
 
             if(this.processOpenClinic===false) {
                 items = items.filter(x => ![
-                    'SisTrama.SIS_ESTADO',
-                    'SisTrama.SIS_CANTIDAD_ATE',
-                    'SisTrama.SIS_CANTIDAD_OBSERVADO',
-                    'SisTrama.SIS_CANTIDAD_EXITO',
-                    'SisTrama.COMPLETADO',
+                    'oc_estado',
+                    'oc_registros',
+                    'oc_observados',
+                    'oc_consolidados',
+                    'oc_completado',
                 ].includes(x.value))
             }
 
@@ -292,7 +322,7 @@ export default {
         },
 
         sisTramaEstadoColor(item) {
-            const estado = item.SisTrama.SIS_ESTADO
+            const estado = item.Trama.estado
             if(estado=='completado') {
                 return 'success'
             } else if(estado=='anulado') {

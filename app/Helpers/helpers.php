@@ -562,8 +562,18 @@ function truncateText($text, $length = 100)
 if (!function_exists('capitalize')) {
     function capitalize($text)
     {
+        if (is_null($text)) return null;
+        //check if is a string
+        if (!is_string($text)){
+            dd($text, gettype($text));
+        };
         return ucwords(mb_convert_case($text, MB_CASE_LOWER, "UTF-8"));
     }
+}
+
+function writeHtml($value)
+{
+    return nl2br($value ?? '');
 }
 
 function hasRol($search){
@@ -581,3 +591,4 @@ function hasRol($search){
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
 }
+

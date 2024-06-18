@@ -1,3 +1,33 @@
+<<<<<<< HEAD
+SELECT
+    IdServicio AS IdConsultorio,
+    IdTipoServicio,
+    IdEspecialidad AS IdServicio,
+    Nombre,
+    Codigo,
+    UsaFUA AS GeneraFua,
+    idEstado AS Activo,
+    IdProducto,
+    soloTipoSexo AS IdTipoSexo,
+    TipoEdad AS IdTipoEdad,
+    MinimaEdad AS EdadMinima,
+    maximaEdad AS EdadMaxima,
+    UsaGalenHos AS GeneraFuaEnCita,
+    CostoCeroCE,
+    Triaje AS RequiereTriaje,
+    UsaModuloNinoSano,
+    UsaModuloMaterno,
+    EsTriaje AS EsTriajeEmer,
+    EsTopico AS EsTopicoEmer,
+    EsObservacionEmergencia AS EsObservacionEmer,
+    codigoServicioRenaes AS CodigoRenaes,
+    TiempoPromedioAtencion,
+    Color,
+    RegistraCondicionMaterna,
+    UsaModuloOdontologico
+FROM
+    dbo.Servicios
+=======
 Reenvio de paquete 0000421020240500011.zip por incluye smi (edad gestacional)
 
 select * from fuas where Lote = 24
@@ -38,3 +68,4 @@ and Correlativo in (
 49528
 
 
+>>>>>>> 272615d76257bbb6c0bb5ad33ac4ffc3e115b1c2

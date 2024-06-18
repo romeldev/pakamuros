@@ -23,22 +23,9 @@
                 <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0">
                 <template v-slot:[`item.actions`]="{ item }">
-
                     <v-btn icon small @click="clickCrud('select', item)">
-                            <v-icon samll>mdi-cursor-pointer</v-icon>
-                        </v-btn>
-                    <!-- <v-menu offset-y>
-                        <template v-slot:activator="{ on, attrs }">
-                            <v-btn icon small v-bind="attrs" v-on="on">
-                                <v-icon small>mdi-cog</v-icon>
-                            </v-btn>
-                        </template>                        
-                         <v-list dense>
-                            <v-list-item @click="clickCrud('select', item)">
-                                <v-list-item-title>Ver</v-list-item-title>
-                            </v-list-item>                            
-                        </v-list> 
-                    </v-menu> -->
+                        <v-icon samll>mdi-cursor-pointer</v-icon>
+                    </v-btn>                    
                 </template>
 
             </v-data-table>
@@ -100,12 +87,14 @@ export default {
     // },
 
     methods: {
-        clickCrud(action = 'select', item = null) {
-            console.log('selecionado');
-            this.$emit('click:crud', { 
-                action, 
-                item 
-            })
+        async clickCrud(action = 'select', item = null) {   
+            this.form.clear();
+            const method =  'GET'
+            const url =  `/common/catalogoServicio/${this.form.IdProducto} `
+            const {data} = await this.form.submit(method, url)
+                                      
+            this.$emit('click:crud', { action, item });
+            this.closeForm();
         },
 
         async open({ action = "create", item = null }) {
@@ -132,45 +121,7 @@ export default {
             this.item = null;
             this.dialog = false;
 
-        },
-
-        async onSubmit() {
-            try {
-                this.saving = true;
-                this.form.clear();
-
-                const method =
-                    this.action == "edit"
-                        ? "PUT"
-                        : this.action == "delete"
-                            ? "DELETE"
-                            : "POST";
-                const url =
-                    method == "POST"
-                        ? `/common/servicio`
-                        : `/common/servicio/${this.form.IdEspecialidad}`;
-                        
-                const { data } = await this.form.submit(method, url);
-
-                // return
-
-                if (this.action == "create") {
-                    this.$toast("success", "Servicio Registrado!");
-                    this.$emit("submited", {
-                        action: this.action,
-                        item: data.data,
-                        index: this.index,
-                    });
-                } 
-                this.closeForm();
-            } catch (error) {
-                if (error.response && error.response.status != 422) {
-                    this.$toast("error", error.message);
-                }
-            } finally {
-                this.saving = false;
-            }
-        },
+        },        
 
         closeForm() {
             this.form.clear()

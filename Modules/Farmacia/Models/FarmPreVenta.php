@@ -144,16 +144,16 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
-    public static function storePreVenta($request)
+    public static function storePreVenta($request) : FarmPreVenta
     {
         $detalles = $request->Detalles;
         /*graba tabla PreVentas*/
         $preVenta = new FarmPreVenta();
         $preVenta->savePreVenta($request);
-        $preVenta->storeDetalles($detalles);
+        $preVenta->saveDetalles($detalles);
 
         $orden = $preVenta->saveFactOrdenBien($request);
-        $orden->storeDetalles($detalles);
+        $orden->saveDetalles($detalles);
 
         if ($request->IdReceta > 0) {
             $receta = RecetaFarm::find($request->IdReceta);
@@ -163,6 +163,26 @@ class FarmPreVenta extends ModelSIGH
             $receta->saveDespacho($detalles, $preVenta->idPreventa);
         }
         return $preVenta;
+    }
+
+    public function updatePreVenta($request)
+    {
+        $detalles = $request->Detalles;
+        /*graba tabla PreVentas*/
+        $this->savePreVenta($request);
+        $this->saveDetalles($detalles);
+
+        $orden = $this->saveFactOrdenBien($request);
+        $orden->saveDetalles($detalles);
+
+        if ($request->IdReceta > 0) {
+            $receta = RecetaFarm::find($request->IdReceta);
+            $receta->idEstado = 2; //Atendido
+            $receta->save();
+            auditSIGH($receta, 'M', null, 'RecetaCabeceraModificar');
+            $receta->saveDespacho($detalles, $this->idPreventa);
+        }
+        return $this;
     }
 
     public function savePreVenta($request): FarmPreVenta
@@ -219,18 +239,19 @@ class FarmPreVenta extends ModelSIGH
         return $this->factOrdenBien;
     }
 
-    public function storeDetalles($detalles)
+    public function saveDetalles($detalles)
     {
         $many = [];
         foreach ($detalles as $key => $detalle) {
             $many[] = new FarmPreVentaDetalle([
                 'idProducto' => $detalle['IdProducto'],
                 'Cantidad' => $detalle['Cantidad'],
-                'item' => $key,
+                'item' => $key + 1,
                 'Precio' => $detalle['Precio'],
                 'Importe' => $detalle['Total'],
             ]);
         }
+        $this->detalles()->delete();
         $this->detalles()->saveMany($many);
     }
 

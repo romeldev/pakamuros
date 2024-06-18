@@ -44,7 +44,7 @@
         <td colspan="3" class="bbr" rowspan="2">{{ $AteUps }}</td>
         <td colspan="1" class="bbr" rowspan="2">
             {{ $CodPres }} <br>
-            <span style="font-size: 10px; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px">
+            <span style="font-size: 6pt; display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-height: 4em; width: 100px">
                 {{ $CodPresServicio}}
             </span>
         </td>
@@ -76,10 +76,11 @@
         <td colspan="1" class="bbr" rowspan="2">{{--*--}}</td>
         <td colspan="2" class="bbr" rowspan="2">{{--*--}}</td>
     </tr>
+
     <tr>
         <!-- <td colspan="4" class="bbrl">REPORTE VINCULADO</td> -->
-        <td colspan="4" class="bbr">{{--*--}}</td>
-        <td colspan="4" class="bbr">{{--*--}}</td>
+        <td colspan="4" class="bbr">{!! $fua->CodigoAutorizacionFormat?? '&nbsp;' !!}</td>
+        <td colspan="4" class="bbr">{!! $fua->FuaVinculadoFormat?? '&nbsp;' !!}</td>
         <!-- <td colspan="2" class="bbr">DE CORTE ADMINISTRATIVO</td>
         <td colspan="1" class="bbr">{{--*--}}</td>
         <td colspan="1" class="bbr">{{--*--}}</td>

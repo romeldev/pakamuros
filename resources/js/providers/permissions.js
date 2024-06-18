@@ -14,6 +14,7 @@ export default {
     },
     REPORT: (clave) => {
         const report_permissions = store.getters.GET_REPORT_PERMISSIONS;
+
         var _return = false;
         for (var i = 0; i < report_permissions.length; i++) {
             if (report_permissions[i].IdMenuReporte === clave.toUpperCase()) {

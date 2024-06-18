@@ -16,8 +16,8 @@
             <v-row class="pa-3">
                 <v-col cols="12" sm="2">
                     <v-text-field outlined clearable dense type="date" label="Periodo"
-                            @keyup.enter="getData()" 
-                            v-model="form.Fecha" 
+                            @keyup.enter="getData()"
+                            v-model="form.Fecha"
                             hide-details="auto"
                         ></v-text-field>
                 </v-col>
@@ -38,16 +38,16 @@
                 </v-col>
 
                 <v-col cols="12" sm="3">
-                    <v-autocomplete outlined dense 
-                        :items="meta.especialidades" 
-                        label="Especialidad" 
+                    <v-autocomplete outlined dense
+                        :items="meta.especialidades"
+                        label="Especialidad"
                         v-model="form.EspecialidadId"
                         @change="getData()"
                         hide-details="auto" clearable ></v-autocomplete>
                 </v-col>
-                
+
                 <!--v-col cols="12" sm="3">
-                    <v-autocomplete outlined dense 
+                    <v-autocomplete outlined dense
                         label="Consultorios" v-model="form.IdServicio" hide-details="auto"
                         :error="form.errors.has('IdServicio')" clearable
                         :error-message="form.errors.get('IdServicio')"></v-autocomplete>
@@ -71,7 +71,7 @@
                 <template v-slot:[`item.FechaRegistro`]="{ item }">
                     {{ $moment(item.FechaRegistro+" "+item.HoraRegistro).format('DD/MM/YYYY HH:mm') }}
                 </template>
-               
+
                 <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
                     <v-icon small color="green" v-if="item.GeneraOrdenMedica">mdi-check-bold</v-icon>
                 </template>
@@ -110,11 +110,11 @@ export default {
                 Fecha: null,
                 EspecialidadId: null,
                 MedicoId: null,
-     
+
             }),
             medicos: [],
             meta: {
-                especialidades: [],       
+                especialidades: [],
                 //upsOptions:[],
             },
 
@@ -154,7 +154,7 @@ export default {
                 this.$toast("error", error.message);
             }
         }
-            
+
     },
 
     async deleteCupo(id){
@@ -170,7 +170,7 @@ export default {
                 this.$toast("error", error.message);
             }
         }
-        
+
     },
 
     clickCrud(action='create', item=null) {
@@ -191,9 +191,9 @@ export default {
         });
 
         this.items = data.data.data;
-        this.totalItems = data.data.total;        
+        this.totalItems = data.data.total;
         this.pageCount = data.data.last_page;
-        
+
       } catch (error) {
         this.loading = false;
         this.$toast("error", error.message);
@@ -202,7 +202,7 @@ export default {
       }
     },
 
-    
+
     async getMeta() {
         try {
             this.loadingMeta = true;
@@ -216,7 +216,7 @@ export default {
             //this.loadingMeta = false;
         }
     },
-   
+
   },
 }
 

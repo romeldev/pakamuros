@@ -27,6 +27,8 @@ class AtencionProcedimiento extends ModelBase {
         'IdResponsable',
         'FechaRegistro',
         'IdEvolucion',
+        'Resultado',
+
         'IdSubclasificacionDx',
         'IdHisLab',
         'IdHisLab2',
@@ -44,6 +46,8 @@ class AtencionProcedimiento extends ModelBase {
         'IdResponsable' => 'integer',
         'FechaRegistro' => 'datetime',
         'IdEvolucion' => 'integer',
+        'Resultado'=>'string',
+
         'IdHisLab' => 'integer',
         'IdHisLab2' => 'integer',
         'IdHisLab3' => 'integer',
@@ -103,10 +107,13 @@ class AtencionProcedimiento extends ModelBase {
         $this->CantidadEjecutada = $request->CantidadEjecutada;
         $this->Observacion = $request->Observacion;
         $this->IdEvolucion = $request->IdEvolucion;
+        $this->Resultado=$request->Resultado;
+
         $this->IdSubclasificacionDx = $request->IdSubclasificacionDx;
         $this->IdHisLab   = $request->IdHisLab;
         $this->IdHisLab2  = $request->IdHisLab2;
         $this->IdHisLab3  = $request->IdHisLab3;
+
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
         return $this;

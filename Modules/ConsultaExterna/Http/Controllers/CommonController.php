@@ -12,6 +12,7 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Models\Maestra\Especialidad;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
 use App\SIGH\Models\Maestra\OrigenAtencion;
+use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\Models\Maestra\TipoServicio;
 use App\User;
@@ -129,6 +130,11 @@ class CommonController extends Controller
                     'productos' => $productos,
                 ];
             });
+        
+        $data['empleados'] = Empleado::DisplaySelect();
+        
+        $data['subClasificacionDx'] = SubClasificacionDx::DisplaySelect();
+        
 
         return response()->json(['data' => $data]);
     }

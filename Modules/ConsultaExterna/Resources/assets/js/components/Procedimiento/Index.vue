@@ -8,6 +8,7 @@
             :diagnosticos="diagnosticos"
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
+          
             class="pa-3"
         />
         <ResourceList ref="resourceList"
@@ -15,6 +16,7 @@
             :readonly="readonly"
             :IdAtencion="IdAtencion"
             :items="items"
+            :atencion="atencion"            
         />
     </div>
 </template>
@@ -31,8 +33,9 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdPuntoCarga: { type: Number },
         items: { type: Array, default: () => [] },
-        diagnosticos: { type: Array, default: () => [] },
-        IdClasificacionDx: { type: Number },
+        diagnosticos: { type: Array, default: () => [] },      
+        atencion:{type:Object,default:()=>{}},
+        IdClasificacionDx: { type: Number },  
     },
 
     components: {

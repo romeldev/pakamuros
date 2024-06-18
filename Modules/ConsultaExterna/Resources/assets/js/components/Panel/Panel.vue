@@ -117,6 +117,9 @@ export default {
 
     mounted() {
         const menuIndex = this.menus.findIndex((menu) => menu.path === this.$router.currentRoute.name)
+        if (!this.atencion.UsaModuloOdontologico) {
+            this.menus = this.menus.filter((menu) => menu.path !== 'externa.atencion.odonto')
+        }
         this.btnNav = menuIndex || 0
         // console.log({
         //     'tieneAlta': this.tieneAlta,

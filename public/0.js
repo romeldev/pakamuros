@@ -390,9 +390,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       });
     },
     logout: function logout() {
+      var _this3 = this;
       var crsfToken = document.querySelector('meta[name="csrf-token"]').getAttribute("content");
       window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
       axios.post("/logout").then(function (response) {
+        _this3.$store.commit("farmacia/maestras/SET_SHOW_PRODUCTO_VENCIDO", true);
         window.location.reload(true);
       })["catch"](function (error) {
         console.log(error.config);

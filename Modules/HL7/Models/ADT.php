@@ -1,0 +1,45 @@
+<?php
+
+namespace Modules\HL7\Models;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use Aranyasen\HL7\Message;
+
+class ADT extends Hl7Message
+{
+
+    public static function build($idCuenta, $msgType = 'A01', $address = '192.168.13.11:50071'): Hl7Message
+    {
+        $hl7Msg = ADT::create(['Type' => "ADT^$msgType", 'DestAddress' => $address, 'IdCuenta' => $idCuenta]);
+        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
+        if (!$ate)  throw new \Exception("Atención no encontrada");
+
+        $pac = $ate->paciente;
+        // INIT HL7 MESSAGE
+        $conf['SEGMENT_SEPARATOR'] = "\r";
+        $msg = new Message(null, $conf);
+        //BUILD SEGMENTS
+        $msh = self::buildMSH("ADT^$msgType", $hl7Msg->idValue());
+        $msg->addSegment($msh);
+
+        $evn = self::buildEVN("$msgType");
+        $msg->addSegment($evn);
+
+        $pid = self::buildPID($pac);
+        $msg->addSegment($pid);
+
+        $pv1 = self::buildPV1($ate);
+        $msg->addSegment($pv1);
+
+
+        $al1Segments = self::buildAL1($pac);
+        foreach ($al1Segments as $al1) {
+            $msg->addSegment($al1);
+        }
+
+        $hl7Msg->saveMessage($msg);
+
+        return $hl7Msg;
+    }
+}

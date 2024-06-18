@@ -33,6 +33,7 @@ use Modules\Farmacia\Http\Resources\AtencionShowResource;
 use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
+use Modules\Farmacia\Models\VentaDetalleView;
 
 class CommonController extends Controller
 {
@@ -181,26 +182,54 @@ class CommonController extends Controller
         $request->validate([
             'IdCuenta' => 'required|integer',
         ]);
-        $records = Venta::query()
-            ->with([
-                'ordenBien.comprobantePago',
-                'movimiento.destino',
-                'movimiento.origen',
-                'tipoFinanciamiento',
-                'movDetalles.devoluciones.detalles',
-                'movDetalles.bien.saldos',
-                'movDetalles.ventaDetalle.ordenBien',
-                'movDetalles.ventaDetalle.BienesFinanciados',
-            ])
+        $dinit = now();
+        $records = VentaDetalleView::with([
+            'Saldos',
+            'Origen',
+            // 'Destino',
+            'TipoSalida',
+            // 'BienesFinanciados',
+            // 'Devoluciones.Detalles',
+        ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
-            ->whereHas('movimiento', function ($q) {
-                $q->where('idEstadoMovimiento', 1);
-            })
-            ->limit(2)
+            ->orderBy('MovNumero', 'asc')
+            ->orderBy('Item', 'asc')
+            // ->limit(1)
             ->get();
 
-        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaResource::collection($records));
+
+        return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\MovDetalleVentaViewResource::collection($records));
     }
+
+    // public function findMovVentaDetallesPorCuenta($request)
+    // {
+    //     //VALIDATE REQUEST
+    //     $request->validate([
+    //         'IdCuenta' => 'required|integer',
+    //     ]);
+    //     $dinit = now();
+    //     $records = Venta::query()
+    //         ->with([
+    //             'ordenBien.comprobantePago',
+    //             'movimiento.destino',
+    //             'movimiento.origen',
+    //             'tipoFinanciamiento',
+    //             'movDetalles.devoluciones.detalles',
+    //             'movDetalles.tipoSalida',
+    //             'movDetalles.bien.saldos',
+    //             'movDetalles.ventaDetalle.ordenBien',
+    //             'movDetalles.ventaDetalle.BienesFinanciados',
+    //             'movDetalles.ventaDetalle.devoluciones.detalles',
+    //         ])
+    //         ->where('idCuentaAtencion', $request->IdCuenta)
+    //         ->whereHas('movimiento', function ($q) {
+    //             $q->where('idEstadoMovimiento', 1);
+    //         })
+    //         ->get();
+    //         // dd($records->count(), now()->diffInSeconds($dinit));
+
+    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
+    // }
 
     public function findMovVentaPorComprobante($request)
     {
@@ -276,15 +305,16 @@ class CommonController extends Controller
     public function medicamentos(Request $request)
     {
         $data = InventarioCabecera::query()
-        ->with(['catalogoBienInsumo'])
-        ->with(['inventarioCabeceraDetalle'])
-        ->paginate($request->itemsPerPage ?? 10);
+            ->with(['catalogoBienInsumo'])
+            ->with(['inventarioCabeceraDetalle'])
+            ->paginate($request->itemsPerPage ?? 10);
         return InventarioCabeceraResource::collection($data);
     }
 
     public function medicamentosNsFarm(Request $request)
     {
         $data = \Modules\Farmacia\Models\SaldoDetallado::query()
+            ->select('farmSaldoDetallado.*', 'FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
             ->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)
@@ -396,7 +426,7 @@ class CommonController extends Controller
 
     public function getListKardex()
     {
-        $meta['almacenes'] = Almacen::where('idEstado', 1)->DisplaySelect();
+        $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -521,12 +551,15 @@ class CommonController extends Controller
     {
         $query = \App\SIGH\Models\Common\Diagnostico::where('EsActivo', 1)
             ->whereNotNull('DescripcionMINSA')
-            ->when($request->Descripcion, function ($q, $value) {
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('CodigoCIE10',  $value);
+            })
+            ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
-                return $q->where('Descripcion', 'like', "%$value%");
-            })->when($request->Codigo, function ($q, $value) {
-                $value = trim($value);
-                return $q->where('CodigoCIE10', 'like', "%$value%");
+                return $q->where(function ($q) use ($value) {
+                    $q->where('Descripcion', 'like', "%$value%")
+                        ->orWhere('CodigoCIE10', 'like', "%$value%");
+                });
             });
 
         $query = $query->orderBy('Descripcion')
@@ -632,21 +665,23 @@ class CommonController extends Controller
     public function getRInventario($request)
     {
         try {
-          //  $fecha_cierre = $request->input('fecha_cierre');
+            //  $fecha_cierre = $request->input('fecha_cierre');
             $id_inventario = $request->input('id_inventario');
             $estado = 1; //Registrado idEstadoInventario
 
             $inventario = Inventario::findOrFail($id_inventario);
             $inventario->idEstadoInventario = $estado;
-         //   $inventario->FechaCierre = $fecha_cierre;
+            //   $inventario->FechaCierre = $fecha_cierre;
             $inventario->save();
 
-            return response()->json([
-                'success' => true,
-                'status'  => 200,
-                'message'=>'Inventario Cerrado',
-            ],
-            200);
+            return response()->json(
+                [
+                    'success' => true,
+                    'status'  => 200,
+                    'message' => 'Inventario Cerrado',
+                ],
+                200
+            );
         } catch (\Exception $e) {
             return response()->json([
                 'success' => false,

@@ -9,6 +9,7 @@ export default {
         IdFarmNI: null,
         IdFarmIntervSan: null,
         IdFarmDonacion: null,
+        ShowProductoVencido: true,
     }),
     mutations: {
         SET_MAESTRAS(state, value) {
@@ -35,6 +36,9 @@ export default {
         RESET(state) {
             state.meta = new Object();
         },
+        SET_SHOW_PRODUCTO_VENCIDO(state, value) {
+            state.ShowProductoVencido = value;
+        }
     },
     actions: {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {

@@ -25,9 +25,11 @@ class AtencionProcedimientoResource extends JsonResource
             'IdResponsable' => $this->IdResponsable,
             'FechaRegistro' => $this->FechaRegistro,
             'IdEvolucion' => $this->IdEvolucion,
-
+            'Resultado'=>$this->Resultado,
+            
             'CodigoProducto' => $this->Producto->Codigo,
             'NombreProducto' => $this->Producto->Nombre,
+            
 
             'CodigoDx' => $this->Diagnostico->Codigo,
             'DescripcionDx' => $this->Diagnostico->Descripcion,

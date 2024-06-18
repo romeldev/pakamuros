@@ -128,7 +128,8 @@
                         <template #TipoSalidaBienInsumo="{ item }">
                             <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
                                 :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
-                                :readonly="disableDetails || readonly">
+                                :readonly="disableDetails || readonly"
+                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.IdTipoSalidaBienInsumo`)">
                             </v-select>
                         </template>
 
@@ -161,7 +162,7 @@
                         </template>
 
                         <template #actions="{ item }">
-                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
@@ -336,6 +337,7 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+            IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
             if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,

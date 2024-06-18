@@ -645,15 +645,15 @@ class OrdenLaboratorioController extends Controller
             event(new OrdenEvent((int)$IdOrdenLaboratorio, "Completo", (int)$IdEmpleado));
         }
     }
-    private  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    public  function clonaExamen($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen = 1)
     {
         if ($examen_old['child']) {
-            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+            $this->clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, null, $NroExamen);
         } else {
-            $this->clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado);
+            $this->clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen);
         }
     }
-    private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado)
+    private function clonarExamenConHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $NroExamen = 1)
     {
         $examen = Examen::create([
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
@@ -663,7 +663,8 @@ class OrdenLaboratorioController extends Controller
             'prioridad'          => $examen_old['prioridad'],
             'custom_view'        => $examen_old['custom_view'],
             'clave_e'            => $examen_old['IdExamenPlantilla'],
-            'empleado_id'        => $IdEmpleado
+            'empleado_id'        => $IdEmpleado,
+            'NroExamen'          => $NroExamen
         ]);
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $subexamenes = $plantilla->subexamenes;
@@ -673,7 +674,7 @@ class OrdenLaboratorioController extends Controller
         $detalle_json = json_encode(['clave_e' => $examen->clave_e, 'IdOrdenLaboratorio' => (string) $IdOrdenLaboratorio]);
         Auditoria::Registrar($IdEmpleado, 'Examenes', 'Registrar', $examen->IdExamen, $detalle_json);
     }
-    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL)
+    private function clonarExamenSinHijos($examen_old, $IdOrdenLaboratorio, $IdEmpleado, $Id_padre = NULL, $NroExamen = 1)
     {
         $examen = Examen::create([
             'IdOrdenLaboratorio' => $IdOrdenLaboratorio,
@@ -684,7 +685,8 @@ class OrdenLaboratorioController extends Controller
             'custom_view'        => $examen_old['custom_view'],
             'clave_e'        => $examen_old['IdExamenPlantilla'],
             'examen_id'        => $Id_padre,
-            'empleado_id'        => $IdEmpleado
+            'empleado_id'        => $IdEmpleado,
+            'NroExamen'          => $NroExamen
         ]);
         $plantilla = ExamenPlantilla::find($examen_old['IdExamenPlantilla']);
         $pruebas = $plantilla->pruebas;

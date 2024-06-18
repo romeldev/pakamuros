@@ -36,7 +36,7 @@
                                 </v-col>
                                 <v-col cols="12">
                                     <span v-if="item.IdCita">
-                                        <span class="mr-3">H: {{ item.NroHistoria }}</span>
+                                        <span class="mr-3">N° Archivo: {{ item.NroHistoria }}</span>
                                         <span class="mr-3">C: {{ item.IdCuenta }}</span>
                                         <span class="mr-3"> {{ item.TipoFinanciamiento }}</span>
                                         <v-chip small color="orange"
@@ -194,6 +194,7 @@ export default {
 
                     IdMedico: this.programacion.IdMedico,
                     IdServicio: this.programacion.IdServicio,
+                    SincronizaLab: this.programacion.SincronizaLab,
                     IdEspecialidad: this.programacion.IdEspecialidad,
                 })
             }

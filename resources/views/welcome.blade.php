@@ -1,20 +1,12 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
-
-@php
-    $logoApp = logoApp();
-
-@endphp
-
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
     <title>{{ config('app.name', 'Laravel') }}</title>
 
-    @if ($logoApp)
-        <link rel="shortcut icon" href="{{$logoApp}}" />
-    @endif
+    <link rel="shortcut icon" href="/logo/app-32.png" />
 
     <!-- Fonts -->
     <link href="https://fonts.googleapis.com/css?family=Nunito:200,600" rel="stylesheet">

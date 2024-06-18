@@ -11,16 +11,25 @@ use Modules\SISPRO\Http\Resources\PaqueteResource;
 use Modules\SISPRO\Http\Resources\PaqueteShowResource;
 use Modules\SISPRO\Models\Paquete;
 use App\SIGH\Models\Common\Auditoria;
+use Illuminate\Support\Facades\Http;
 
 class PaqueteController extends Controller
 {
     public function index(Request $request)
     {
         $data = Paquete::query()
-            ->with(['Resumen', 'EstadoEnvio', 'SisTrama'])
+            ->with(['Resumen', 'EstadoEnvio'])
+            ->when($request->FechaRegistro, function($query, $value) {
+                $query->whereDate('FechaRegistro', $value);
+            })
+            ->when($request->NombrePaquete, function($query, $value) {
+                $query->where('Nombre', 'like', "%$value%");
+            })
             ->orderBy('Nombre', 'desc')
             ->paginate($request->itemsPerPage?? 10)
             ;
+
+        $request->tramas = $this->consultarTramas( $data->pluck('Nombre')->toArray() );
 
         return PaqueteResource::collection($data);
     }
@@ -82,6 +91,7 @@ class PaqueteController extends Controller
         DB::connection('sispro')->beginTransaction();
         try {
             $envio = $paquete->enviar();
+            // $request->tramas = $this->consultarTramas( [$paquete->nombre] );
             $data = [
                 'envio' => $envio,
                 'paquete' => new PaqueteResource($paquete)
@@ -113,6 +123,12 @@ class PaqueteController extends Controller
         }
     }
 
+    public function generateZip(Paquete $paquete)
+    {
+        $x = $paquete->buildZip();
+        return response()->json(['data' => 'Paquete generado!']);
+    }
+
     public function downloadZip(Paquete $paquete)
     {
         // $filepath = $paquete->Filepath;
@@ -135,4 +151,53 @@ class PaqueteController extends Controller
         $res['paquete'] = new PaqueteResource($paquete);
         return response()->json(['data' => $res]);
     }
+
+    public function observacionesTrama(Paquete $paquete)
+    {
+        $data = [
+            'status' => false,
+            'message' => 'No se encontraron observaciones',
+            'data' => null,
+        ];
+
+        if( param('ARFSIS.PKOC_ACTIVO') && ($url=param('ARFSIS.PKOC_URL')) ) {
+            try {
+                $url = $url.'/api/tramas/'.$paquete->Nombre;
+                $res = Http::post($url);
+                if($res->status() == 200){
+                    $trama = $res->json()['data'];
+                    $data['status'] = true;
+                    $data['message'] = 'Consulta existosa!';
+                    $data['data'] = $trama;
+                }
+            } catch (\Exception $e) {
+                $data['message'] = $e->getMessage();
+            }
+        }
+
+        return response()->json(['data' => $data]);
+    }
+
+    public function consultarTramas($paquetes=[])
+    {
+        $data = [];
+
+        if(count($paquetes) && param('ARFSIS.PKOC_ACTIVO') && ($url=param('ARFSIS.PKOC_URL'))) {
+            try {
+                $url = $url.'/api/tramas/progreso';
+                $res = Http::timeout(10)->post($url, [
+                    'paquetes' => $paquetes
+                ]);
+                if($res->status() == 200){
+                    $data = $res->json()['data'];
+                }
+            } catch (\Exception $e) {
+                // dd($e->getMessage());
+            }
+        }
+
+        return collect($data);
+    }
 }
+
+

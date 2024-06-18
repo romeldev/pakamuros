@@ -83,10 +83,16 @@ class Sistema extends ModelSIGH {
         if($request->Hospital) {
             $pathHospital = $this->saveImage($request->Hospital, 'hospital');
             $this->updateValue('IMAGEN.HOSPITAL', $pathHospital);
+
+            // $path = $this->saveImageLogo($request->Hospital, 'hospital');
+            // $this->updateValue('IMAGEN.LOGO_HOSPITAL', $path);
         }
         if($request->Region) {
             $pathRegion = $this->saveImage($request->Region, 'region');
             $this->updateValue('IMAGEN.REGION', $pathRegion);
+
+            // $path = $this->saveImageLogo($request->Region, 'region');
+            // $this->updateValue('IMAGEN.LOGO_REGION', $path);
         }
     }
 
@@ -133,6 +139,8 @@ class Sistema extends ModelSIGH {
         $this->updateValue('ARFSIS.USUARIO', $request->Usuario);
         $this->updateValue('ARFSIS.CLAVE', $request->Clave);
         $this->updateValue('ARFSIS.ACTIVO', $request->Activo);
+        $this->updateValue('ARFSIS.PKOC_ACTIVO', $request->PkocActivo);
+        $this->updateValue('ARFSIS.PKOC_URL', $request->PkocUrl);
     }
 
     public function getLogosAttribute()
@@ -219,6 +227,8 @@ class Sistema extends ModelSIGH {
             'Usuario' => $this->getValue('ARFSIS.USUARIO'),
             'Clave' => $this->getValue('ARFSIS.CLAVE'),
             'Activo' => $this->getValue('ARFSIS.ACTIVO'),
+            'PkocActivo' => $this->getValue('ARFSIS.PKOC_ACTIVO'),
+            'PkocUrl' => $this->getValue('ARFSIS.PKOC_URL'),
         ];
     }
 
@@ -236,6 +246,28 @@ class Sistema extends ModelSIGH {
     public function saveImage($base64Image, $name)
     {
         if(!$name) $name = 'image_' . time();
+
+        $ext = explode('/', mime_content_type($base64Image))[1];
+
+        $content64 = explode(',', $base64Image)[1];
+
+        $filename = "{$name}.{$ext}";
+
+        $path = "logo/{$filename}";
+
+        Storage::disk('public')->put($path, base64_decode($content64));
+
+        return $path;
+    }
+
+
+    public function saveImageLogo($base64Image, $name)
+    {
+        // eliminar logo anterior
+        $path = $this->getValue('IMAGEN.LOGO_'.strtoupper($name));
+        if(Storage::disk('public')->exists($path)) Storage::disk('public')->delete($path);
+
+        $name = $name.'_'. time();
 
         $ext = explode('/', mime_content_type($base64Image))[1];
 

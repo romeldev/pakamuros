@@ -252,12 +252,13 @@ export default {
 
         logout() {
             const crsfToken = document
-                .querySelector('meta[name="csrf-token"]')
-                .getAttribute("content");
+            .querySelector('meta[name="csrf-token"]')
+            .getAttribute("content");
             window.axios.defaults.headers.common["X-CSRF-TOKEN"] = crsfToken;
 
             axios.post("/logout")
-                .then((response) => {
+            .then((response) => {
+                    this.$store.commit("farmacia/maestras/SET_SHOW_PRODUCTO_VENCIDO", true);
                     window.location.reload(true);
                 })
                 .catch((error) => {
