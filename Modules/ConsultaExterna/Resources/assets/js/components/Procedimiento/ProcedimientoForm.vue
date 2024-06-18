@@ -92,16 +92,6 @@
                             :error-messages="form.errors.get('Resultado')"></v-text-field>
                     </v-col>
 
-
-                    <!-- Resultado -->
-                    <v-col cols="12">
-                        <v-text-field dense outlined type="text" min="1" label="Resultado"
-                            v-model="form.Resultado" hide-details="auto" maxlength="50"
-                            :error="form.errors.has('Resultado')"
-                            :error-messages="form.errors.get('Resultado')"></v-text-field>
-                    </v-col>
-
-
                     <!-- Observacion -->
                     <v-col cols="12">
                         <v-textarea dense outlined rows="2" :items="diagnosticos" label="Observación"
