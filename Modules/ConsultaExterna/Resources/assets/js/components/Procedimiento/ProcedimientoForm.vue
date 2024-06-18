@@ -7,19 +7,16 @@
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
-                </v-btn>
+                </v-btn>                
             </v-card-title>
             <v-card-text>
                 <v-row class="mt-1">
                     <!-- IdProducto -->
                     <v-col cols="12" sm="12">
                         <SelectProcedimiento v-model="form.IdProducto" label="Procedimiento"
-                            :error="form.errors.has('IdProducto')" 
-                            :error-messages="form.errors.get('IdProducto')"
-                            ref="SelectProcedimiento" 
-                            :IdTipoFinanciamiento="IdTipoFinanciamiento"
-                            :IdPuntoCarga="IdPuntoCarga" 
-                        />
+                            :error="form.errors.has('IdProducto')" :error-messages="form.errors.get('IdProducto')"
+                            ref="SelectProcedimiento" :IdTipoFinanciamiento="IdTipoFinanciamiento"
+                            :IdPuntoCarga="IdPuntoCarga" />
                     </v-col>
 
                     <!-- IdDiagnostico -->
@@ -33,20 +30,8 @@
                         </v-select>
                     </v-col>
 
-                    <!-- tipo diagnostico -->
-                    <v-col cols="12" sm="2">
-                        <v-select dense outlined 
-                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
-                            label="Tipo"
-                            v-model="form.IdSubclasificacionDx"
-                            hide-details="auto" 
-                            :error="form.errors.has('IdSubclasificacionDx')"
-                            :error-messages="form.errors.get('IdSubclasificacionDx')">
-                        </v-select>
-                    </v-col>
-
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" sm="2">
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -54,15 +39,14 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" sm="2">
+                    <v-col cols="12" sm="3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
-
-                    <!-- campo lab 1 -->
-                    <v-col cols="12" sm="4">
+                     <!-- campo lab 1 -->
+                     <v-col cols="12" sm="4">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 1"
@@ -99,6 +83,15 @@
                         >
                         </v-autocomplete>
                     </v-col>
+
+                    <!-- Resultado -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined type="text" min="1" label="Resultado"
+                            v-model="form.Resultado" hide-details="auto" maxlength="50"
+                            :error="form.errors.has('Resultado')"
+                            :error-messages="form.errors.get('Resultado')"></v-text-field>
+                    </v-col>
+
 
                     <!-- Observacion -->
                     <v-col cols="12">
@@ -152,14 +145,15 @@ export default {
                 IdAtencion: null,
                 IdProducto: null,
                 IdDiagnostico: null,
-                IdSubclasificacionDx: null,
-                IdHisLab: null,
-                IdHisLab2: null,
-                IdHisLab3: null,
                 CantidadSolicitada: null,
                 CantidadEjecutada: null,
                 Observacion: null,
                 IdEvolucion: null,
+                Resultado:null,
+
+                IdHisLab: null,
+                IdHisLab2: null,
+                IdHisLab3: null,
             }),
 
             action: null,
@@ -182,6 +176,7 @@ export default {
 
             if (action != 'create') {
                 this.form.fill(item)
+
 
                 this.$nextTick(() => {
                     this.$refs.SelectProcedimiento.findAndSelect(item.IdProducto)
