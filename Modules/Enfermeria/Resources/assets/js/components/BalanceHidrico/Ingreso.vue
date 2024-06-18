@@ -495,7 +495,8 @@ export default {
     props: {
         parametros: { type: Array, default: () => []},
         IdAtencion: { type: Number },
-        IdBalanceHidrico: {type: Number},
+        balance: { type: Object },
+        formCabecera: {type: Object},
         detalle: { type: Array, default: () => []},
     },
     components: {
@@ -534,6 +535,8 @@ export default {
                 HEM03: null,
 
             }),
+
+            detalleAux: null,
             
             turno: ['M','T','N'],
             tempValor: '',
@@ -578,6 +581,9 @@ export default {
         },
 
         async saveValor(valor,index,IdParametro){
+
+            console.log('formcabecera::'+JSON.stringify(this.formCabecera.data()));
+            return;
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico", {
@@ -585,12 +591,16 @@ export default {
                     Valor : valor,
                     Turno: index,
                     IdParametro: IdParametro,
-                    IdBalanceHidrico: this.IdBalanceHidrico,
+                    IdBalanceHidrico: this.balance?.IdBalanceHidrico,
                     Tipo: 'I',
                     ...this.form2.data()
                 });
-                //this.detalle = data.data
-                this.poblarDatos(data.data)
+                if (!this.balance) {
+                    this.$emit('update:balance', data.Balance); 
+                    //this.$set(this,'balance', data.Balance);
+                }
+                
+                this.poblarDatos(data.Detalle)
                 this.$toast('success', 'Valor registrado')
             } catch (error) {
                 console.error(error.message)
@@ -616,7 +626,7 @@ export default {
                 this.historial = []
                 const params = {
                     IdParametro: IdParametro,
-                    IdBalanceHidrico: this.IdBalanceHidrico,
+                    IdBalanceHidrico: this.balance.IdBalanceHidrico,
                     Turno: Turno
                 }
                 const {data} = await axios.get("/enfermeria/balance-hidrico/historial",{params})

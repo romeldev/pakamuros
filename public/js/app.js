@@ -103823,6 +103823,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   props: {
     IdAtencion: {
       type: Number
+    },
+    Atencion: {
+      type: Object
     }
   },
   data: function data() {
@@ -103839,7 +103842,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       detalleEgreso: [],
       action: null,
       form: new Form({
-        Transfusiones: null
+        Transfusiones: null,
+        Peso: null,
+        Sc: null
       }),
       meta: {
         ParametrosIngreso: [],
@@ -103848,6 +103853,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       tab: 0,
       info: false
     };
+  },
+  mounted: function mounted() {
+    //console.log('atencion::'+JSON.stringify(this.Atencion));
   },
   methods: {
     open: function open(_ref) {
@@ -103966,6 +103974,58 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       } else {
         this.$set(this, 'detalleEgreso', _detalle);
       }
+    },
+    updateBalance: function updateBalance(newBalance) {
+      this.balance = newBalance;
+      this.$emit("submited", {
+        action: 'create',
+        item: newBalance
+      });
+    },
+    onSubmit: function onSubmit() {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
+        var _yield$axios$delete, data;
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
+            case 0:
+              _context4.prev = 0;
+              _this4.saving = true;
+              _this4.form.clear();
+              if (!(_this4.action == 'delete')) {
+                _context4.next = 11;
+                break;
+              }
+              _context4.next = 6;
+              return axios["delete"]("/enfermeria/balance-hidrico/".concat(_this4.balance.IdBalanceHidrico));
+            case 6:
+              _yield$axios$delete = _context4.sent;
+              data = _yield$axios$delete.data;
+              _this4.$toast("info", "Balance eliminado");
+              _this4.$emit("submited", {
+                action: _this4.action,
+                IdBalanceHidrico: _this4.balance.IdBalanceHidrico
+              });
+              _this4.dialog = false;
+            case 11:
+              _context4.next = 16;
+              break;
+            case 13:
+              _context4.prev = 13;
+              _context4.t0 = _context4["catch"](0);
+              if (_context4.t0.response && _context4.t0.response.status != 422) {
+                _this4.$toast("error", _context4.t0.message);
+              }
+            case 16:
+              _context4.prev = 16;
+              _this4.saving = false;
+              return _context4.finish(16);
+            case 19:
+            case "end":
+              return _context4.stop();
+          }
+        }, _callee4, null, [[0, 13, 16, 19]]);
+      }))();
     }
   }
 });
@@ -104085,6 +104145,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee, null, [[0, 11, 15, 18]]);
       }))();
+    },
+    updateItem: function updateItem(_ref) {
+      var action = _ref.action,
+        item = _ref.item;
+      if (action == 'edit') {
+        var index = this.items.findIndex(function (x) {
+          return x.IdPuntoCarga == item.IdPuntoCarga;
+        });
+        this.items.splice(index, 1, item);
+      } else if (action == 'delete') {
+        var _index = this.items.findIndex(function (x) {
+          return x.IdBalanceHidrico == item;
+        });
+        this.items.splice(_index, 1);
+      } else {
+        this.items.push(item);
+        //this.getData()
+      }
     }
   }
 });
@@ -104120,8 +104198,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     IdAtencion: {
       type: Number
     },
-    IdBalanceHidrico: {
-      type: Number
+    //IdBalanceHidrico: {type: Number},
+    balance: {
+      type: Object
     },
     detalle: {
       type: Array,
@@ -104199,7 +104278,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     saveValor: function saveValor(valor, index, IdParametro) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$post, data;
+        var _this2$balance, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
@@ -104211,31 +104290,33 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this2.IdBalanceHidrico,
+                IdBalanceHidrico: (_this2$balance = _this2.balance) === null || _this2$balance === void 0 ? void 0 : _this2$balance.IdBalanceHidrico,
                 Tipo: 'E'
               }, _this2.form2.data()));
             case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              //this.detalle = data.data
-              _this2.poblarDatos(data.data);
+              if (!_this2.balance) {
+                _this2.$emit('update:balance', data.Balance);
+              }
+              _this2.poblarDatos(data.Detalle);
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 14;
+              _context.next = 15;
               break;
-            case 10:
-              _context.prev = 10;
+            case 11:
+              _context.prev = 11;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 14:
-              _context.prev = 14;
+            case 15:
+              _context.prev = 15;
               _this2.saving = false;
-              return _context.finish(14);
-            case 17:
+              return _context.finish(15);
+            case 18:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 10, 14, 17]]);
+        }, _callee, null, [[0, 11, 15, 18]]);
       }))();
     },
     cancel: function cancel() {},
@@ -104259,7 +104340,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.prev = 0;
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this4.IdBalanceHidrico,
+                IdBalanceHidrico: _this4.balance.IdBalanceHidrico,
                 Turno: Turno
               };
               _context2.next = 4;
@@ -104270,7 +104351,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
               _this4.$emit('historial', data.data);
-              //this.historial = data.data
               _context2.next = 13;
               break;
             case 9:
@@ -104424,7 +104504,7 @@ __webpack_require__.r(__webpack_exports__);
     ResourceList: _BalanceList_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   mounted: function mounted() {
-    //console.log('idatencion::'+this.IdAtencion);
+    //console.log('idatencion::'+JSON.stringify(this.Atencion));
   }
   /*computed: {
       ...mapState({
@@ -104464,8 +104544,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     IdAtencion: {
       type: Number
     },
-    IdBalanceHidrico: {
-      type: Number
+    balance: {
+      type: Object
+    },
+    formCabecera: {
+      type: Object
     },
     detalle: {
       type: Array,
@@ -104503,6 +104586,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         HEM02: null,
         HEM03: null
       }),
+      detalleAux: null,
       turno: ['M', 'T', 'N'],
       tempValor: '',
       originalValor: null,
@@ -104542,43 +104626,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     saveValor: function saveValor(valor, index, IdParametro) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$axios$post, data;
+        var _this2$balance, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _context.prev = 0;
-              _this2.saving = true;
-              _context.next = 4;
-              return axios.post("/enfermeria/balance-hidrico", _objectSpread({
-                IdAtencion: _this2.IdAtencion,
-                Valor: valor,
-                Turno: index,
-                IdParametro: IdParametro,
-                IdBalanceHidrico: _this2.IdBalanceHidrico,
-                Tipo: 'I'
-              }, _this2.form2.data()));
-            case 4:
+              console.log('formcabecera::' + JSON.stringify(_this2.formCabecera.data()));
+              return _context.abrupt("return");
+            case 6:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              //this.detalle = data.data
-              _this2.poblarDatos(data.data);
+              if (!_this2.balance) {
+                _this2.$emit('update:balance', data.Balance);
+                //this.$set(this,'balance', data.Balance);
+              }
+
+              _this2.poblarDatos(data.Detalle);
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 14;
+              _context.next = 17;
               break;
-            case 10:
-              _context.prev = 10;
-              _context.t0 = _context["catch"](0);
+            case 13:
+              _context.prev = 13;
+              _context.t0 = _context["catch"](2);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 14:
-              _context.prev = 14;
-              _this2.saving = false;
-              return _context.finish(14);
             case 17:
+              _context.prev = 17;
+              _this2.saving = false;
+              return _context.finish(17);
+            case 20:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 10, 14, 17]]);
+        }, _callee, null, [[2, 13, 17, 20]]);
       }))();
     },
     cancel: function cancel() {},
@@ -104600,7 +104679,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this4.historial = [];
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this4.IdBalanceHidrico,
+                IdBalanceHidrico: _this4.balance.IdBalanceHidrico,
                 Turno: Turno
               };
               _context2.next = 5;
@@ -227366,7 +227445,6 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
-  var _vm$balance, _vm$balance2;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-dialog", {
@@ -227402,7 +227480,56 @@ var render = function render() {
     }
   }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "pt-3"
-  }, [_c("v-tabs", {
+  }, [_c("v-row", [_c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("label", [_c("strong", [_vm._v("Paciente:")])]), _vm._v("\n                    " + _vm._s(_vm.Atencion.Paciente.ApellidosNombres) + "\n                ")]), _vm._v(" "), _c("v-col", {
+    staticClass: "pt-0",
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "number",
+      label: "Peso",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Peso"),
+      "error-messages": _vm.form.errors.get("Peso")
+    },
+    model: {
+      value: _vm.form.Peso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Peso", $$v);
+      },
+      expression: "form.Peso"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "pt-0",
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      type: "number",
+      label: "Superficie Corporal",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("Sc"),
+      "error-messages": _vm.form.errors.get("Sc")
+    },
+    model: {
+      value: _vm.form.Sc,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Sc", $$v);
+      },
+      expression: "form.Sc"
+    }
+  })], 1)], 1), _vm._v(" "), _c("v-tabs", {
     attrs: {
       "align-tabs": "center"
     },
@@ -227426,29 +227553,53 @@ var render = function render() {
   }, [_vm.info ? _c("Ingreso", {
     ref: "ingreso",
     attrs: {
+      formCabecera: _vm.form,
       detalle: _vm.detalleIngreso,
       IdAtencion: _vm.IdAtencion,
-      IdBalanceHidrico: (_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.IdBalanceHidrico
+      balance: _vm.balance
     },
     on: {
       historial: function historial($event) {
         return _vm.$refs.historial.open($event);
-      }
+      },
+      "update:balance": _vm.updateBalance
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
     staticClass: "mt-3"
   }, [_vm.info ? _c("Egreso", {
     attrs: {
+      formCabecera: _vm.form,
       detalle: _vm.detalleEgreso,
       IdAtencion: _vm.IdAtencion,
-      IdBalanceHidrico: (_vm$balance2 = _vm.balance) === null || _vm$balance2 === void 0 ? void 0 : _vm$balance2.IdBalanceHidrico
+      balance: _vm.balance
     },
     on: {
       historial: function historial($event) {
         return _vm.$refs.historial.open($event);
+      },
+      "update:balance": _vm.updateBalance
+    }
+  }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), (_vm.action == "edit" || _vm.action == "create") && _vm.info ? _c("v-btn", {
+    attrs: {
+      color: "primary",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
       }
     }
-  }) : _vm._e()], 1)], 1)], 1)], 1), _vm._v(" "), _c("Historial", {
+  }, [_vm._v("Cerrar Balance")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" && _vm.info ? _c("v-btn", {
+    attrs: {
+      color: "error",
+      loading: _vm.saving
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSubmit();
+      }
+    }
+  }, [_vm._v("Eliminar")]) : _vm._e()], 1)], 1), _vm._v(" "), _c("Historial", {
     ref: "historial",
     on: {
       detalle: _vm.detalle
@@ -228744,7 +228895,8 @@ var render = function render() {
   return _c("div", [_c("ResourceForm", {
     ref: "ResourceForm",
     attrs: {
-      IdAtencion: _vm.IdAtencion
+      IdAtencion: _vm.IdAtencion,
+      Atencion: _vm.Atencion
     },
     on: {
       submited: function submited($event) {

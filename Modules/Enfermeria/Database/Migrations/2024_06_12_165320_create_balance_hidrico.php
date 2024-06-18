@@ -16,6 +16,8 @@ class CreateBalanceHidrico extends Migration
         Schema::create('EnfBalanceHidrico', function (Blueprint $table) {
             $table->bigIncrements('IdBalanceHidrico');
             $table->unsignedBigInteger('IdAtencion');
+            $table->integer('Peso');
+            $table->integer('Sc')->nullable();
             $table->unsignedBigInteger('IdEstanciaHospitalaria');
             $table->integer('IdUsuarioApertura');
             $table->integer('IdUsuarioCierre')->nullable();

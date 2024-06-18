@@ -2,6 +2,7 @@
     <div>
         <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"
             :IdAtencion="IdAtencion"
+            :Atencion="Atencion"
         />
 
         <ResourceList ref="ResourceList" @click:crud="$refs.ResourceForm.open($event)"
@@ -30,7 +31,7 @@ export default {
     },
 
     mounted(){
-        //console.log('idatencion::'+this.IdAtencion);
+        //console.log('idatencion::'+JSON.stringify(this.Atencion));
         
     },
 

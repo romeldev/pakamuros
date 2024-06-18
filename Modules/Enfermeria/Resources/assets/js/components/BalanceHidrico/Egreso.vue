@@ -507,7 +507,8 @@ export default {
     props: {
         parametros: { type: Array, default: () => []},
         IdAtencion: { type: Number },
-        IdBalanceHidrico: {type: Number},
+        //IdBalanceHidrico: {type: Number},
+        balance: { type: Object },
         detalle: { type: Array, default: () => []},
     },
     
@@ -596,12 +597,14 @@ export default {
                     Valor : valor,
                     Turno: index,
                     IdParametro: IdParametro,
-                    IdBalanceHidrico: this.IdBalanceHidrico,
+                    IdBalanceHidrico: this.balance?.IdBalanceHidrico,
                     Tipo: 'E',
                     ...this.form2.data()
                 });
-                //this.detalle = data.data
-                this.poblarDatos(data.data)
+                if (!this.balance) {
+                    this.$emit('update:balance', data.Balance); 
+                }
+                this.poblarDatos(data.Detalle)
                 this.$toast('success', 'Valor registrado')
             } catch (error) {
                 console.error(error.message)
@@ -629,12 +632,11 @@ export default {
             try {
                 const params = {
                     IdParametro: IdParametro,
-                    IdBalanceHidrico: this.IdBalanceHidrico,
+                    IdBalanceHidrico: this.balance.IdBalanceHidrico,
                     Turno: Turno
                 }
                 const {data} = await axios.get("/enfermeria/balance-hidrico/historial",{params})
                 this.$emit('historial', data.data)
-                //this.historial = data.data
                 
             } catch (error) {
                 console.error(error.message)

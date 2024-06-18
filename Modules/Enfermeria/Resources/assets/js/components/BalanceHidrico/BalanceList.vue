@@ -136,6 +136,19 @@ export default {
                 this.loading = false
             }
         },
+
+        updateItem({action, item}){
+            if(action=='edit'){
+                const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
+                this.items.splice(index, 1, item)                                
+            } else if(action=='delete'){
+                const index = this.items.findIndex(x => x.IdBalanceHidrico==item)
+                this.items.splice(index, 1)
+            }else{
+                this.items.push(item)
+                //this.getData()
+            }
+        },
     }
 }
 </script>

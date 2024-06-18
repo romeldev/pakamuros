@@ -15,6 +15,7 @@ class BhDetalleParametroResource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdBalanceHidrico' => $this->IdBalanceHidrico,
             'IdParametro' => $this->IdParametro,
             'Parametro' => $this->Parametro->Nombre,
             'Codigo' => $this->Parametro->Codigo,

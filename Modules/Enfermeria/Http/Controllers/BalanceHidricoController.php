@@ -32,16 +32,22 @@ class BalanceHidricoController extends Controller
         try {
 
             if(empty($request->IdBalanceHidrico)){
+
                 $balance= (new BalanceHidrico())->saveData($request);
                 $IdBalanceHidrico = $balance->IdBalanceHidrico;
+                $data['Balance'] = BalanceHidricoResource::make($balance);
+
             }else $IdBalanceHidrico = $request->IdBalanceHidrico;
             
             $detalle = (new BhDetalle())->saveData($IdBalanceHidrico, $request);
             DB::commit();
 
-            if($request->Tipo == 'I')
-                return $this->getSumDetalleIngreso($IdBalanceHidrico);
-            else return $this->getSumDetalleEgreso($IdBalanceHidrico);
+            if($request->Tipo == 'I') $data['Detalle'] = $this->getSumDetalleIngreso($IdBalanceHidrico);
+            else $data['Detalle'] = $this->getSumDetalleEgreso($IdBalanceHidrico);
+            
+            return response()->json($data);
+                
+            
 
         } catch (\Exception $e) {
 
@@ -62,11 +68,11 @@ class BalanceHidricoController extends Controller
     public function getSumDetalleIngreso($IdBalanceHidrico){
 
         $data = BhDetalle::where('IdBalanceHidrico',$IdBalanceHidrico)
-                            ->selectRaw('IdParametro,Descripcion, Turno, SUM(Valor) as Total')
+                            ->selectRaw('IdBalanceHidrico,IdParametro,Descripcion, Turno, SUM(Valor) as Total')
                             ->whereHas('parametro', function ($q) {
                                 $q->where('Tipo', BalanceHidricoParametro::INGRESO);
                             })
-                            ->groupBy('IdParametro','Descripcion','Turno')
+                            ->groupBy('IdBalanceHidrico','IdParametro','Descripcion','Turno')
                             ->get();
         
         return BhDetalleParametroResource::collection($data);
@@ -75,11 +81,11 @@ class BalanceHidricoController extends Controller
     public function getSumDetalleEgreso($IdBalanceHidrico){
 
         $data = BhDetalle::where('IdBalanceHidrico',$IdBalanceHidrico)
-                            ->selectRaw('IdParametro,Descripcion, Turno, SUM(Valor) as Total')
+                            ->selectRaw('IdBalanceHidrico,IdParametro,Descripcion, Turno, SUM(Valor) as Total')
                             ->whereHas('parametro', function ($q) {
                                 $q->where('Tipo', BalanceHidricoParametro::EGRESO);
                             })
-                            ->groupBy('IdParametro','Descripcion','Turno')
+                            ->groupBy('IdBalanceHidrico','IdParametro','Descripcion','Turno')
                             ->get();
         
         return BhDetalleParametroResource::collection($data);
@@ -117,6 +123,20 @@ class BalanceHidricoController extends Controller
             return response()->json($e, 500);
         }
 
+    }
+
+    public function destroy(BalanceHidrico $balanceHidrico)
+    {   
+        //dd($balanceHidrico);
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $deleted = $balanceHidrico->delete();
+            DB::commit();
+            return response()->json(['deleted' => $deleted]);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 
 }

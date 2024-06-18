@@ -10,6 +10,32 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
+                <v-row>
+                    <v-col cols="12" class="pb-0">
+                        <label><strong>Paciente:</strong></label>
+                        {{ Atencion.Paciente.ApellidosNombres }}
+                    </v-col>
+                    <v-col cols="6" class="pt-0">
+                        <v-text-field dense outlined
+                            type="number"
+                            label="Peso"
+                            v-model="form.Peso"
+                            hide-details="auto"
+                            :error="form.errors.has('Peso')"
+                            :error-messages="form.errors.get('Peso')"
+                        ></v-text-field>
+                    </v-col>
+                    <v-col cols="6" class="pt-0">
+                        <v-text-field dense outlined
+                            type="number"
+                            label="Superficie Corporal"
+                            v-model="form.Sc"
+                            hide-details="auto"
+                            :error="form.errors.has('Sc')"
+                            :error-messages="form.errors.get('Sc')"
+                        ></v-text-field>
+                    </v-col>
+                </v-row>
                 <v-tabs
                   v-model="tab"
                   align-tabs="center"
@@ -22,19 +48,39 @@
                         <Ingreso v-if="info"
                         ref="ingreso"
                             @historial="$refs.historial.open($event)"
+                            @update:balance="updateBalance"
+                            :formCabecera="form"
                             :detalle="detalleIngreso"
                             :IdAtencion="IdAtencion" 
-                            :IdBalanceHidrico="balance?.IdBalanceHidrico" />
+                            :balance="balance" />
                     </v-tab-item>
                     <v-tab-item class="mt-3">
                         <Egreso v-if="info"
                             @historial="$refs.historial.open($event)"
+                            @update:balance="updateBalance"
+                            :formCabecera="form"
                             :detalle="detalleEgreso"
-                            :IdAtencion="IdAtencion" 
-                            :IdBalanceHidrico="balance?.IdBalanceHidrico" />
+                            :IdAtencion="IdAtencion"
+                            :balance="balance" />
                     </v-tab-item>
                 </v-tabs-items>
             </v-card-text>
+            <v-card-actions>
+        <v-spacer></v-spacer>
+        <v-btn
+            color="primary"
+            @click="onSubmit()"
+            :loading="saving"
+            v-if="(action == 'edit' || action == 'create') && info"
+          >Cerrar Balance</v-btn>
+
+        <v-btn
+          color="error"
+          @click="onSubmit()"
+          :loading="saving"
+          v-if="action == 'delete' && info"
+          >Eliminar</v-btn>
+      </v-card-actions>
         </v-card>
         <Historial ref="historial" @detalle="detalle" />
     </v-dialog>
@@ -52,6 +98,7 @@ export default {
     },
     props: {
         IdAtencion: { type: Number },
+        Atencion: { type: Object },
     },
     data() {
         return {
@@ -69,7 +116,11 @@ export default {
 
             form:  new Form({
                 Transfusiones: null,
+                Peso: null,
+                Sc: null,
             }),
+
+            
 
             meta:{
                 ParametrosIngreso: [],
@@ -79,6 +130,10 @@ export default {
             info: false
 
         }
+    },
+
+    mounted(){
+        //console.log('atencion::'+JSON.stringify(this.Atencion));
     },
 
     methods: {
@@ -145,7 +200,40 @@ export default {
             else{
                 this.$set(this, 'detalleEgreso', detalle)
             } 
-        }
+        },
+
+        updateBalance(newBalance) {
+            this.balance = newBalance;
+            this.$emit("submited", {
+                action: 'create',
+                item: newBalance,
+            });
+        },
+
+        async onSubmit(){
+
+            try {
+                this.saving = true
+                this.form.clear()
+
+                if (this.action == 'delete') {
+                    const {data} = await axios.delete(`/enfermeria/balance-hidrico/${this.balance.IdBalanceHidrico}`)
+                    this.$toast("info", "Balance eliminado");
+                    this.$emit("submited", {
+                        action: this.action,
+                        IdBalanceHidrico: this.balance.IdBalanceHidrico,
+                    });
+                    this.dialog = false
+                }
+            } catch (error) {
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+            } finally {
+                this.saving = false;
+            }
+
+        },
 
     }
 }
