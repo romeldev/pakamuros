@@ -187,7 +187,7 @@ export default {
         BuscarMedicamento
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE SALIDA FARMACIA",
+        title: "FORMULARIO NOTA DE SALIDA ALMACEN",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/almacen/nota/salida",
