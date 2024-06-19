@@ -45,10 +45,11 @@ class HL7Controller extends Controller
     {
         $validator = Validator::make($request->all(), [
             'IdCuenta' => 'required',
-            'IdItems'  => 'required|array|min:0',
+            'IdItem'  => 'required',
+            'IdReceta' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-        $data = ORM::build($request->IdCuenta, $request->IdItems);
+        $data = ORM::build($request->IdCuenta, $request->IdReceta, $request->IdItem);
         return response()->json(HL7Resource::make($data));
     }
 

@@ -187,7 +187,7 @@ export default {
         BuscarMedicamento
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE SALIDA FARMACIA",
+        title: "FORMULARIO NOTA DE SALIDA ALMACEN",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/almacen/nota/salida",
@@ -338,7 +338,7 @@ export default {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
             IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
-            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,

@@ -118713,7 +118713,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   data: function data() {
     return {
-      title: "FORMULARIO NOTA DE SALIDA FARMACIA",
+      title: "FORMULARIO NOTA DE SALIDA ALMACEN",
       dialog: false,
       action: "create",
       apiUrl: "/farmacia/almacen/nota/salida",
@@ -118980,14 +118980,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 4:
               IdTipoSalidaBienInsumo = _context3.sent;
               IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
-              if (!_this4.form.Detalles.find(function (x) {
-                return x.Codigo === item.Codigo;
-              })) {
-                _context3.next = 8;
-                break;
-              }
-              return _context3.abrupt("return");
-            case 8:
+              // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
               _this4.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -119002,7 +118995,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 SaldoFarm: item.Saldo,
                 DocumentoNumero: null
               });
-            case 9:
+            case 7:
             case "end":
               return _context3.stop();
           }
@@ -129405,7 +129398,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     return {
       form: new Form({
         IdCuenta: null,
-        IdItems: null,
+        IdReceta: null,
+        IdItem: null,
         RecetasServ: [],
         ADT: new Object(),
         ORM: new Object()
@@ -129413,14 +129407,33 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     };
   },
   computed: {
+    recetas: function recetas() {
+      this.form.IdReceta = null;
+      if (this.form.RecetasServ.length == 1) {
+        this.form.IdReceta = this.form.RecetasServ[0].IdReceta;
+      }
+      return this.form.RecetasServ.map(function (receta) {
+        return {
+          text: "RECETA N\xB0".concat(receta.IdReceta, " - PUNTO CARGA: ").concat(receta.PuntoCarga, " - ").concat(receta.Detalles.length, " ITEMS"),
+          value: receta.IdReceta
+        };
+      });
+    },
     servicios: function servicios() {
+      var _this = this;
+      if (!this.form.IdReceta) return [];
       var items = [];
-      this.form.RecetasServ.forEach(function (receta) {
-        receta.Detalles.forEach(function (det) {
-          items.push({
-            value: det.IdItem,
-            text: det.Nombre
-          });
+      var receta = this.form.RecetasServ.find(function (receta) {
+        return receta.IdReceta == _this.form.IdReceta;
+      });
+      if (!receta.Detalles.length == 1) {
+        this.form.IdItem = receta.Detalles[0].IdItem;
+      }
+      receta.Detalles.forEach(function (det) {
+        items.push({
+          value: det.IdItem,
+          text: det.Nombre,
+          IdReceta: receta.IdReceta
         });
       });
       return items;
@@ -129429,84 +129442,57 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
     fetchCommon: "hl7/config/FETCH_TO_COMMON"
   })), {}, {
-    submit: function submit() {
-      var _this = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _yield$_this$form$pos, data;
-        return _regeneratorRuntime().wrap(function _callee$(_context) {
-          while (1) switch (_context.prev = _context.next) {
-            case 0:
-              _context.prev = 0;
-              _context.next = 3;
-              return _this.form.post('/api/hl7/test');
-            case 3:
-              _yield$_this$form$pos = _context.sent;
-              data = _yield$_this$form$pos.data;
-              console.log(data);
-              _context.next = 10;
-              break;
-            case 8:
-              _context.prev = 8;
-              _context.t0 = _context["catch"](0);
-            case 10:
-            case "end":
-              return _context.stop();
-          }
-        }, _callee, null, [[0, 8]]);
-      }))();
-    },
     findCuenta: function findCuenta() {
       var _this2 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var params, _yield$_this2$fetchCo, data;
-        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
-          while (1) switch (_context2.prev = _context2.next) {
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
             case 0:
               params = {
                 IdCuenta: _this2.form.IdCuenta
               };
-              _context2.next = 3;
+              _context.next = 3;
               return _this2.fetchCommon({
                 service: 'findCuenta',
                 params: params
               });
             case 3:
-              _yield$_this2$fetchCo = _context2.sent;
+              _yield$_this2$fetchCo = _context.sent;
               data = _yield$_this2$fetchCo.data;
               _this2.form.fill(data);
-              console.log(data);
-            case 7:
+            case 6:
             case "end":
-              return _context2.stop();
+              return _context.stop();
           }
-        }, _callee2);
+        }, _callee);
       }))();
     },
     generar: function generar() {
       var _this3 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var _yield$_this3$form$po, data;
-        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
-          while (1) switch (_context3.prev = _context3.next) {
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _context3.prev = 0;
-              _context3.next = 3;
+              _context2.prev = 0;
+              _context2.next = 3;
               return _this3.form.post('/hl7/orm');
             case 3:
-              _yield$_this3$form$po = _context3.sent;
+              _yield$_this3$form$po = _context2.sent;
               data = _yield$_this3$form$po.data;
               _this3.form.ORM = data;
-              _context3.next = 11;
+              _context2.next = 11;
               break;
             case 8:
-              _context3.prev = 8;
-              _context3.t0 = _context3["catch"](0);
-              console.log(_context3.t0);
+              _context2.prev = 8;
+              _context2.t0 = _context2["catch"](0);
+              _this3.$toast2('error', _context2.t0);
             case 11:
             case "end":
-              return _context3.stop();
+              return _context2.stop();
           }
-        }, _callee3, null, [[0, 8]]);
+        }, _callee2, null, [[0, 8]]);
       }))();
     }
   })
@@ -158430,6 +158416,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     metaService: {
       type: String,
       "default": "getFarmInsumos"
+    },
+    withMov: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
@@ -158560,7 +158550,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     getQueryParameters: function getQueryParameters() {
       return QueryString.stringify(_objectSpread(_objectSpread(_objectSpread({}, this.pagination.data()), this.filters.data()), {}, {
-        service: this.metaService
+        service: this.metaService,
+        withMov: this.withMov ? 1 : 0
       }));
     },
     openModal: function openModal() {
@@ -241479,6 +241470,9 @@ var render = function render() {
     }])
   })], 1), _vm._v(" "), _c("CModalFarmInsumo", {
     ref: "seleccionfarmref",
+    attrs: {
+      withMov: ""
+    },
     on: {
       selected: function selected($event) {
         return _vm.selectedInsumo($event);
@@ -259906,20 +259900,39 @@ var render = function render() {
     }
   }, [_c("v-autocomplete", {
     attrs: {
+      items: _vm.recetas,
+      "hide-details": "auto",
+      dense: "",
+      outlined: "",
+      "error-messages": _vm.form.errors.get("IdReceta"),
+      loading: _vm.form.busy
+    },
+    model: {
+      value: _vm.form.IdReceta,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdReceta", $$v);
+      },
+      expression: "form.IdReceta"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
       items: _vm.servicios,
       "hide-details": "auto",
       dense: "",
       outlined: "",
-      "error-messages": _vm.form.errors.get("IdItems"),
-      loading: _vm.form.busy,
-      multiple: ""
+      "error-messages": _vm.form.errors.get("IdItem"),
+      loading: _vm.form.busy
     },
     model: {
-      value: _vm.form.IdItems,
+      value: _vm.form.IdItem,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdItems", $$v);
+        _vm.$set(_vm.form, "IdItem", $$v);
       },
-      expression: "form.IdItems"
+      expression: "form.IdItem"
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
@@ -259936,7 +259949,7 @@ var render = function render() {
         return _vm.generar();
       }
     }
-  }, [_vm._v("GENERAR\n                                    ORM")])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("\n                                    GENERAR ORM\n                                ")])], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }

@@ -391,6 +391,9 @@ class CommonController extends Controller
             })
             ->when($request->Codigo, function ($q, $value) {
                 return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
