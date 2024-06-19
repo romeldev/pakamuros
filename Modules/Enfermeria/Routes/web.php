@@ -69,4 +69,18 @@ Route::prefix('enfermeria')->group(function() {
         'kardex-registros' => 'kardexRegistro'
     ]);
 
+
+    // Balance Hidrico
+    Route::prefix('balance-hidrico')->group(function () {
+        Route::get('/', 'BalanceHidricoController@index');
+        Route::post('/', 'BalanceHidricoController@save');
+        Route::get('detalle', 'BalanceHidricoController@detalle');
+        Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
+        Route::get('historial', 'BalanceHidricoController@historial');
+        Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
+    });
+   
+    
+    //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
+
 });
