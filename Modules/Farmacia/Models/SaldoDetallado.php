@@ -92,7 +92,7 @@ class SaldoDetallado extends ModelSIGH
         return $query->whereProducto($idProducto)
             ->whereAlmacen($idAlmacen)
             ->WhereLote($lote)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->whereDate('FechaVencimiento', $fVencimiento)
             ->when($param347, function ($query) use ($idTipoSalida) {
