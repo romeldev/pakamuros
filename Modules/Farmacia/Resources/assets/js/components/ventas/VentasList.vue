@@ -1,8 +1,21 @@
 <template>
     <v-card elevation="0">
         <v-card-subtitle>
-            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()" @click:clean="clearForm()" filter
-                clearable :crud="$can('Ventas', 'A')" @click:create="$emit('click:crud')">
+            <CDataFilter v-model="form.SeeMore" :iconTag="icon" :textTag="title" @click:search="getData()"
+                @click:clean="clearForm()" filter clearable :crud="$can('Ventas', 'A')">
+                <template #crud>
+                    <v-col cols="auto">
+                        <v-spacer></v-spacer>
+                        <v-btn color="#107D42" dark small @click="print('excel')" :loading="form.busy">
+                            <v-icon left>mdi-microsoft-excel</v-icon>
+                            EXPORTAR EXCEL
+                        </v-btn>
+                        <v-btn color="primary" small outlined @click="$emit('click:crud')">
+                            <v-icon left>mdi-plus</v-icon>
+                            Nuevo
+                        </v-btn>
+                    </v-col>
+                </template>
                 <template #body.append>
                     <v-col md="2">
                         <v-autocomplete label="Farmacia" :items="almacenes" v-model="form.almacenId" hide-details dense
@@ -14,11 +27,11 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
-                        v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
-                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                        <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -31,9 +44,10 @@
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2" v-if="!form.preventa">
-                        <v-select label="Tipo Financiamiento" :items="financiamientos" v-model="form.idFuenteFinanciamiento"
-                            item-text="Descripcion" item-value="IdFuenteFinanciamiento" hide-details dense outlined
-                            clearable @change="getData()" @keydown.enter="getData()">
+                        <v-select label="Tipo Financiamiento" :items="financiamientos"
+                            v-model="form.idFuenteFinanciamiento" item-text="Descripcion"
+                            item-value="IdFuenteFinanciamiento" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -49,15 +63,15 @@
                 :filters="form" @dblclick:row="ticket">
 
                 <template slot="Paciente" slot-scope="{ item }">
-                    {{ item.Paciente | capitalize}}
+                    {{ item.Paciente | capitalize }}
                 </template>
 
                 <template slot="Usuario" slot-scope="{ item }">
-                    {{ item.Usuario | capitalize}}
+                    {{ item.Usuario | capitalize }}
                 </template>
 
                 <template slot="FarmaciaOrigen" slot-scope="{ item }">
-                    {{ item.FarmaciaOrigen | capitalize}}
+                    {{ item.FarmaciaOrigen | capitalize }}
                 </template>
 
                 <template #FechaCreacion="{ item }">
@@ -166,9 +180,18 @@ export default {
             let url = `${this.apiUrl}/${this.form.preventa ? item.IdPreVenta : item.MovNumero}/ticket`
             this.$refs.PrintTicket.open(url)
         },
-        async onPrint(mode){
+        async onPrint(mode) {
             await this.$refs.PrintTicket.onPrint(mode)
-        }
+        },
+        print(formato) {
+            let params = QueryString.stringify(this.form.data());
+            let url = `/farmacia/venta/export/${formato}?${params}`;
+            if (formato === 'pdf') {
+                this.$refs.PrintTicket.open(url);
+            } else {
+                window.open(url, '_blank');
+            }
+        },
     },
 };
 </script>
