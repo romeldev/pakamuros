@@ -694,7 +694,7 @@ class CommonController extends Controller
     }
 
     public function reportRecetasDiarias($request){
-        $meta['farmacias'] = FarmAlmacen::DisplaySelect();
+        $meta['farmacias'] = FarmAlmacen::OnlyFarm()->DisplaySelect();
         $meta['estados'] = RecetaEstado::DisplaySelect();
         $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();

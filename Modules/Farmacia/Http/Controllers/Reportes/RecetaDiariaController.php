@@ -16,8 +16,8 @@ class RecetaDiariaController extends Controller
 {
     public function index(Request $request)
     {
-        // dd($request->all());
         $records = $this->getRecords($request->all());
+        // return $records->toSql();
         return RecetaDiariaResource::collection($records->paginate($request->per_page));
     }
 
