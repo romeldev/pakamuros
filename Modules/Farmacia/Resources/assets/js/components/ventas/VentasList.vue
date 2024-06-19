@@ -33,6 +33,10 @@
                         <v-text-field label="N° Comprobante" v-model="form.docNumero" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2" v-if="!form.preventa">
+                        <v-text-field label="N° Mov" v-model="form.movimiento" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
@@ -112,6 +116,7 @@ export default {
             almacenId: null,
             idCuenta: null,
             docNumero: null,
+            movimiento: null,
             idFuenteFinanciamiento: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
