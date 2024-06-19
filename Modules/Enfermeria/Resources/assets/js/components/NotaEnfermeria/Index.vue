@@ -1,21 +1,11 @@
 <template>
     <div>
-        <!-- <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/> -->
-        <ResourceForm ref="ResourceForm" @submited="handleSubmited" />
-        
+        <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)" />
+        <!-- <ResourceEdit ref="ResourceEdit"   @click:crud="handleCrud"   /> -->
+        <!-- <ResourceEdit ref="ResourceEdit"   @click:crud="handleCrud"   /> -->
+        <ResourceEdit ref="ResourceEdit"   @click:crud="handleCrud"     @submited="$refs.ResourceList.updateItem($event)" />
 
 
-        <ResourceEdit ref="ResourceEdit"   @click:crud="handleCrud"   />
-<!-- 
-        <ResourceEdit ref="ResourceEdit"   v-if="isEditing" :item="currentItem"
-        :IdAtencion="IdAtencion"
-        :Atencion="Atencion"
-        :readMode="readMode"
-    />
-
- -->
-
-<!-- @click:crud="$refs.ResourceForm.open($event)" -->
         <ResourceList ref="ResourceList" 
         @click:crud="handleCrud"
             :IdAtencion="IdAtencion"
@@ -52,13 +42,7 @@ export default {
         ResourceEdit,
     },
     methods:{
-        fetchData() {
-            // Implementa la lógica para obtener datos frescos aquí
-            // Esto podría ser una llamada a la API o simplemente reevaluar los props
-            console.log("Recargando los datos de la lista...");
-        },
-
-        handleCrud(event) {
+    handleCrud(event) {
       if (event.action === 'edit' || event.action === 'show') {
         this.$refs.ResourceEdit.open2(event);
       } else if (event.action === 'delete' || event.action === 'create' || event.action === 'cerrarnota') {
@@ -67,30 +51,16 @@ export default {
         this.$refs.ResourceForm.open(event);
       }
     },
-    handleSubmited({ action, item, index }) {
-      console.log('Acción:', action);
-      console.log('Ítem:', item);
-      console.log('Índice:', index);
 
-      this.$refs.ResourceList.updateItem({ action, item, index });
 
-      if (action === 'create' || action === 'cerrarnota' || action === 'delete') {
-        // Lógica para actualizar la interfaz o manejar el estado de readMode
-        if (item.estado === 'abierto' ) {
-          // Actualiza el estado de readMode u otros estados según sea necesario
-          this.readMode = false;
-        } else if (item.estado === 'cerrado') {
-                this.readMode = true;
-        }
-      }
-    },
     closeEditForm() {
       this.isEditing = false;
       this.currentItem = null;
     }
   }
 }
-    //     handleCrud(event) {
+</script>  
+//     handleCrud(event) {
     //         console.log(event)
     //         if (event.action === 'edit') {
     //             // this.currentItem = event.item;
@@ -115,4 +85,4 @@ export default {
     // }
     
 
-</script>
+

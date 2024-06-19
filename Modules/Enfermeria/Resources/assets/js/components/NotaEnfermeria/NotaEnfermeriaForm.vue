@@ -23,26 +23,31 @@
                     </v-col>
                     <v-row>
                         <v-col cols="12">
-                            <div class="message-box">
-                                <div class="message-content" style="text-align: center;">
+                            <div class="message-box elevation-5" style=" color: white;">
+                                <div class="message-content elevation-5" style="text-align: center; background: linear-gradient(to right, #FFD1DC, #FFF5F7); color: #4B4B4B;">
                                     <!-- {{ form.ApellidosNombres }}  -->
-                                    ¿{{ contenido }} <strong>{{ paciente }}?</strong>
+                                    <!-- ¿{{ contenido }} <strong>{{ paciente }}?</strong> -->
+                                    <span class="content-text">¿{{ contenido }}</span> <strong class="patient-text">{{ paciente }}</strong>?
                                 </div>
                             </div>
                         </v-col>
                     </v-row>
-                    <!-- IdTipoSexo -->
-                    <v-col cols="12" sm="6">
-                        <v-select dense outlined clearable :items="meta.enfermeros" label="Licenciado(a)" v-model="form.IdMedico"
-                            hide-details="auto" :error="form.errors.has('IdMedico')"
-                            :error-messages="form.errors.get('IdMedico')"></v-select>
-                    </v-col>
-                    <!-- <v-col cols="12" md="6">
-                        <v-autocomplete dense hide-details v-model="form.IdMedico" label="Médico" outlined
-                            :items="medicos" item-value="IdMedico" clearable @change="getData()"
-                            @keydown.enter="getData()" v-if="action == 'cerrarnota'">
-                        </v-autocomplete>
-                    </v-col> -->
+                    <v-row v-if="action == 'cerrarnota'" >
+                        <v-col cols="12" >
+                            <div  class="message-box elevation-5" style=" width: 70%; max-width: 600px; margin: auto; padding: 50px; background: linear-gradient(to right, #FFD1DC, #FFF5F7);">
+                                <div class="message-content elevation-5" style="text-align: center; margin-bottom: 10px;   width: 140%; max-width: 600px; ">
+                                  Ingresar <strong>LICENCIADA(O)</strong> que releva.
+                                </div>
+                                <v-col cols="12" sm="16" class="text-center elevation-5" >
+                                    <v-autocomplete dense outlined clearable :items="meta.enfermeros"
+                                        label="Licenciado(a)" v-model="form.IdMedico" hide-details="auto"
+                                        :error="form.errors.has('IdMedico')"
+                                        :error-messages="form.errors.get('IdMedico')"
+                                        v-if="action == 'cerrarnota'" ></v-autocomplete>
+                                </v-col>
+                            </div>
+                        </v-col>
+                    </v-row>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -72,12 +77,13 @@ export default {
     data() {
         return {
             icon: 'notranslate mdi mdi-clipboard-edit-outline theme--lighte',
-            idnota: '',
+            // idnota: '',
             paciente: '',
             title: '',
             dialog: false,
             saving: false,
             loading: false,
+            loadingMeta:false,
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
             today: this.getTodayDate(),
@@ -177,12 +183,17 @@ export default {
             //  this.ingreso = ingreso
             this.contenido = mensaje
             this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
+             await this.getMeta()
+           
             if (action === 'create') {
+                this.idnota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
                 this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
+            // if(!this.loadedMeta) await this.getMeta()
+
             else if (action === 'cerrarnota') {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
                 this.idnota = item.IdNota
@@ -238,7 +249,8 @@ export default {
                     const { data } = await this.form.submit(method, url)
                     this.$toast('success', 'Nota del paciente registrado!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.index })
-                    this.$emit('submited', { item: data.data })
+ 
+                  
                     this.close()
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
@@ -252,7 +264,6 @@ export default {
                         const response = await axios.get(`/enfermeria/notas-enfermeria/cerrar-nota/${this.idnota}/${this.form.FechaApertura}/${this.form.HoraApertura}/${this.form.IdMedico}`);
                         this.$toast('success', response.data.message);
                         this.$emit('submited', { action: this.action, item: response.data, index: this.index });
-                        this.$emit('submited', { item: response.data });
                         // Solo cierra el formulario si la llamada a la API es exitosa
                         this.close();
                     } catch (error) {
@@ -306,28 +317,34 @@ export default {
                 this.form.HoraApertura = this.obtenghoraactual();
             };
         },
-        // async getMeta() {
-        //     try {
-        //         this.loadingMeta = true
-        //         const params = {
-        //             service: 'getMetaEnfermeroForm',
-        //         }
-        //         const response = await axios.get(`/enfermeria/notas-enfermeria/getMetaEnfermeroForm/`);
-        //         // const {data} = await this.form.get(`/enfermeria/notas-enfermeria/getMetaEnfermeroForm/`, {params})
-        //         this.meta = data.data
-        //         this.loadedMeta = true
-        //     } catch (error) {
-        //         console.error(error.message)
-        //         this.$toast('error', 'Error al obtener los meta datos')
-        //     } finally {
-        //         this.loadingMeta = false
-        //     }
-        // },
-        async fnprovincia() {
-            let modicoId = this.form.IdMedico
-            const params = { service: "getIdDistrito", modicoId };
-            const { data } = await this.form.get("/common", { params });
-            this.meta.distritos = data;
+        async getMeta() {
+            try {
+                this.loadingMeta = true;
+                const params = {
+                    service: 'getMetaEnfermeroForm',
+                };
+                const { data } = await this.form.get('/common', { params });
+                if (data.enfermeros) {
+                    this.meta.enfermeros = data.enfermeros;
+                    // this.loadedMeta = true;
+                } else {
+                    console.error('Error fetching enfermeros:', data);
+                    this.$toast('error', 'Error al obtener los meta datos');
+                }
+                // this.loadedMeta = true;
+ 
+            } catch (error) {
+                console.error(error.message);
+                this.$toast('error', 'Error al obtener los meta datos');
+            } finally {
+                this.loadingMeta = false;
+            }
+        },
+        async fnenegermeros() {
+            let medicoId = this.form.IdMedico
+            const params = { service: "getMetaEnfermeroForm", medicoId };
+            const { data } = await this.form.get("/enfermeria/getMetaEnfermeroForm", { params });
+            this.meta.enfermeros = data;
         },
     }
 }
@@ -380,9 +397,20 @@ export default {
     /* Angle of the tip */
 }
 
-
 .v-btn .v-icon {
     margin-right: 10px;
     /* Adjust spacing as needed */
+}
+.message-content {
+    color: #4B4B4B; /* Gris plomo */
+}
+
+.message-content .content-text {
+    color: #4B4B4B; /* Gris plomo */
+}
+
+.message-content .patient-text {
+    color: #4B4B4B; /* Gris plomo */
+    font-weight: bold;
 }
 </style>

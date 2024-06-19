@@ -30,9 +30,9 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
     Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
     Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
-    Route::get('saveupdateEnfNotasEvaluaciones/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
+    Route::get('saveupdateEnfNotasEvaluacion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
 
-    Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
     Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
     Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
     Route::post('saveupdateEnfNotasDiagnosti', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosti');

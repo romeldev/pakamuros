@@ -17,8 +17,9 @@
         <v-card-text class="pa-0">
             <v-data-table :headers="headers" :items="items" :items-per-page="5" density="compact" item-key="name"
                 class="elevation-1">
-                <template v-slot:[`item.Fecha`]="{ item }">
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                <template v-slot:[`item.FechaApertura`]="{ item }">
+               
+                     {{ formatFecha(item.FechaApertura)  }}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
@@ -74,6 +75,7 @@
     </v-card>
 </template>
 <script>
+import moment from "moment";
 
 export default {
     props: {
@@ -87,7 +89,7 @@ export default {
 
     data() {
         return {
-            icon: 'mdi-heart-pulse',
+            icon: 'notranslate mdi mdi-clipboard-edit-outline theme--light',
             title: 'NOTAS DE ENFERMERIA',
             loading: false,
             apiResource: `/enfermeria/notas-enfermeria`,
@@ -111,6 +113,10 @@ export default {
         console.log('66666--->')
     },
     methods: {
+        formatFecha(fecha) {
+            console.log("hola fecha");
+            return moment(fecha).format('DD/MM/YYYY HH:mm');
+        },
         clickCrud(action = 'create', item = null, index = null) {
             // console.log('action==>',action)
             // console.log('item==>',item)
@@ -170,13 +176,21 @@ export default {
         },
         updateItem({ action, item, index }) {
             if (action == 'create') {
-                this.items.unshift(item)
+                //this.items.unshift(item)
+                this.getData()
+              
             } else if (action == 'delete') {
-                const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
-                this.items.splice(foundIndex, 1)
+                // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
+                // this.items.splice(foundIndex, 1)
+                this.getData()
+
+            }else if (action == 'cerrarnota'){
+                this.getData()
             } else if (action == 'edit') {
-                const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
-                this.items.splice(foundIndex, 1, item)
+                // const foundIndex = this.items.findIndex(x => x.IdNota == item.IdNota)
+                // this.items.splice(foundIndex, 1, item)
+                this.getData()
+
             }
         },
 
@@ -184,4 +198,5 @@ export default {
 }
 </script>
 <style>
+
 </style>

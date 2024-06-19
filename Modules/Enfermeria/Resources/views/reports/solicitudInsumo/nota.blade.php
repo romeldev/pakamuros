@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <h1 class="header">Notas de Enfermeria</h1>
     <style scoped>
+         body {
+            font-size: 18px; /* Ajusta esto según tus necesidades */
+        }
         table {
             width: 100%;
             border-collapse: collapse;
@@ -43,25 +46,21 @@
     background: none;        /* Quita el fondo */
     margin: 0;               /* Elimina el margen */
 };
-  
-
-
     </style>
 </head>
 
-       
- 
-    
     <table>
         {{-- <tr>
             <th colspan="8"class="items-not" >Hoja de Enfermería</th>
         </tr> --}}
 
-      
-        
-       
         @php
-          
+        use Carbon\Carbon;
+            $fechaApertura = new Carbon($notaenfermeria->FechaApertura);
+            $fechaNacimiento = new Carbon($atencion->paciente->FechaNacimiento);
+            $edad = $fechaNacimiento->diffInYears($fechaApertura);
+
+
              list($fechaApertura, $horaApertura) = explode(" ",$notaenfermeria->FechaApertura);
              list($fechaCierre, $horaCierre) = explode(" ",$notaenfermeria->FechaCierre);
              $horaApertura = substr($horaApertura, 0, 8);
@@ -81,7 +80,12 @@
             <td class="fecha">{{capitalize($atencion->paciente->ApellidoPaterno)}}</td>
             <td class="fecha">{{$atencion->paciente->ApellidoMaterno}}</td>
             <td class="fecha">{{capitalize($atencion->paciente->PrimerNombre)}} {{capitalize($atencion->paciente->SegundoNombre)}} {{capitalize($atencion->paciente->TercerNombre)}}</td>
-            <td class="fecha">{{$atencion->paciente->Edad}}</td>
+            
+            
+            {{-- <td class="fecha">{{$atencion->paciente->Edad}} - {{$notaenfermeria->FechaApertura}}-{{$atencion->paciente->FechaNacimiento}}</td> --}}
+            
+            <td class="fecha">{{$edad}}</td>
+
             <td class="fecha">{{$sexopaciente->sexo->Descripcion}}</td>
             <td class="fecha">{{$atencion->paciente->NroHistoriaClinica}}</td>
         </tr>
@@ -193,12 +197,15 @@
         </tr>
         <tr>
             <td></td>
-            <td  class="fecha">{{capitalize($atencionEstancia->servicio->Nombre)}} </td>
+            <td  class="fecha">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
             <td></td>
-            <td></td>
-            </td> <!-- Rowspan para unir dos filas, si es necesario -->
-            <td></td>
-            <td></td>
+            <td  class="fecha">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Codigo)) : '' }} </td>
+            <td  class="fecha">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Nombre)) : '' }} </td>
+
+            <td class="fecha">
+                {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
+            </td>
+            
         </tr>
         {{-- <tr>
             <td colspan="6" style="text-align: center;">
