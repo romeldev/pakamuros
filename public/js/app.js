@@ -104042,12 +104042,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _yield$_this5$form$po = _context5.sent;
               data = _yield$_this5$form$po.data;
               _this5.balance = data.data;
-              _this5.dialog = false;
+              //this.dialog = false
               console.log('data::' + JSON.stringify(data.data));
               _this5.$emit("submited", {
                 action: 'create',
                 item: data.data
               });
+              _this5.action = 'edit';
               _context5.next = 15;
               break;
             case 12:
@@ -104666,34 +104667,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              console.log('formcabecera::' + JSON.stringify(_this2.formCabecera.data()));
-              return _context.abrupt("return");
-            case 6:
+              _context.prev = 0;
+              _this2.saving = true;
+              _context.next = 4;
+              return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
+                IdAtencion: _this2.IdAtencion,
+                Valor: valor,
+                Turno: index,
+                IdParametro: IdParametro,
+                IdBalanceHidrico: (_this2$balance = _this2.balance) === null || _this2$balance === void 0 ? void 0 : _this2$balance.IdBalanceHidrico,
+                Tipo: 'I'
+              }, _this2.form2.data()));
+            case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              if (!_this2.balance) {
-                _this2.$emit('update:balance', data.Balance);
-                //this.$set(this,'balance', data.Balance);
-              }
+              /*if (!this.balance) {
+                  this.$emit('update:balance', data.Balance); 
+                  //this.$set(this,'balance', data.Balance);
+              }*/
 
-              _this2.poblarDatos(data.Detalle);
+              _this2.poblarDatos(data.data);
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 17;
+              _context.next = 14;
               break;
-            case 13:
-              _context.prev = 13;
-              _context.t0 = _context["catch"](2);
+            case 10:
+              _context.prev = 10;
+              _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 17:
-              _context.prev = 17;
+            case 14:
+              _context.prev = 14;
               _this2.saving = false;
-              return _context.finish(17);
-            case 20:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 13, 17, 20]]);
+        }, _callee, null, [[0, 10, 14, 17]]);
       }))();
     },
     cancel: function cancel() {},

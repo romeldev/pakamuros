@@ -586,7 +586,7 @@ export default {
             //return;
             try {
                 this.saving = true
-                const { data } = await axios.post("/enfermeria/balance-hidrico", {
+                const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
                     IdAtencion: this.IdAtencion,
                     Valor : valor,
                     Turno: index,
@@ -595,12 +595,12 @@ export default {
                     Tipo: 'I',
                     ...this.form2.data()
                 });
-                if (!this.balance) {
+                /*if (!this.balance) {
                     this.$emit('update:balance', data.Balance); 
                     //this.$set(this,'balance', data.Balance);
-                }
+                }*/
                 
-                this.poblarDatos(data.Detalle)
+                this.poblarDatos(data.data)
                 this.$toast('success', 'Valor registrado')
             } catch (error) {
                 console.error(error.message)

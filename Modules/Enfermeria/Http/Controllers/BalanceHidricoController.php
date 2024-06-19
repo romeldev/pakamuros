@@ -57,8 +57,8 @@ class BalanceHidricoController extends Controller
         
     }
 
-    public function save2( BalanceHidricoRequest $request )
-    {   
+    public function save2( BalanceHidricoRequest $request ){
+
         DB::beginTransaction();
         try {
 
@@ -73,6 +73,24 @@ class BalanceHidricoController extends Controller
 
         }
         
+    }
+
+    public function saveDetalle(Request $request){
+
+        DB::beginTransaction();
+        try {
+            
+            $detalle = (new BhDetalle())->saveData($request);
+            DB::commit();
+            if($request->Tipo == 'I') return  $this->getSumDetalleIngreso($request->IdBalanceHidrico);
+            else return $this->getSumDetalleEgreso($request->IdBalanceHidrico);
+
+        } catch (\Exception $e) {
+
+            DB::rollBack();
+            return response()->json($e, 500);
+        }
+
     }
 
     public function detalle(Request $request){

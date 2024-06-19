@@ -253,12 +253,13 @@ export default {
                 this.form.IdAtencion = this.IdAtencion
                 const { data } = await this.form.post("/enfermeria/balance-hidrico",)
                 this.balance = data.data
-                this.dialog = false
-                console.log('data::'+JSON.stringify(data.data));
+                //this.dialog = false
+                console.log('data::'+JSON.stringify(data.data))
                 this.$emit("submited", {
                     action: 'create',
                     item: data.data,
                 });
+                this.action = 'edit'
                 
             } catch (error) {
                 
