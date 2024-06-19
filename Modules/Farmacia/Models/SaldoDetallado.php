@@ -104,7 +104,7 @@ class SaldoDetallado extends ModelSIGH
     {
         $param347 = Parametros::where('IdParametro', 347)->first();
         return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->when($param347->ValorTexto !== 'S', function ($query) use ($idTipoSalida) {
                 return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
