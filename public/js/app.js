@@ -92960,6 +92960,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         Observacion: null,
         IdEvolucion: null,
         Resultado: null,
+        IdSubclasificacionDx: null,
         IdHisLab: null,
         IdHisLab2: null,
         IdHisLab3: null
@@ -217447,7 +217448,31 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "2"
+    }
+  }, [_c("v-select", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      items: _vm.SubClasificacionesDx.filter(function (x) {
+        return x.IdClasificacionDx == _vm.IdClasificacionDx;
+      }),
+      label: "Tipo",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("IdSubclasificacionDx"),
+      "error-messages": _vm.form.errors.get("IdSubclasificacionDx")
+    },
+    model: {
+      value: _vm.form.IdSubclasificacionDx,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdSubclasificacionDx", $$v);
+      },
+      expression: "form.IdSubclasificacionDx"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "2"
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -217470,7 +217495,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "3"
+      sm: "2"
     }
   }, [_c("v-text-field", {
     attrs: {

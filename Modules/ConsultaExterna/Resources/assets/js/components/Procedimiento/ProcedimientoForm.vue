@@ -30,8 +30,20 @@
                         </v-select>
                     </v-col>
 
+                    <!-- tipo diagnostico -->
+                    <v-col cols="12" sm="2">
+                        <v-select dense outlined 
+                            :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
+                            label="Tipo"
+                            v-model="form.IdSubclasificacionDx"
+                            hide-details="auto" 
+                            :error="form.errors.has('IdSubclasificacionDx')"
+                            :error-messages="form.errors.get('IdSubclasificacionDx')">
+                        </v-select>
+                    </v-col>
+
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" sm="2">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -39,7 +51,7 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" sm="3">
+                    <v-col cols="12" sm="2">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
@@ -150,6 +162,7 @@ export default {
                 IdEvolucion: null,
                 Resultado:null,
 
+                IdSubclasificacionDx: null,
                 IdHisLab: null,
                 IdHisLab2: null,
                 IdHisLab3: null,
