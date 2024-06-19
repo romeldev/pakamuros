@@ -15,7 +15,7 @@
                         <label><strong>Paciente:</strong></label>
                         {{ Atencion.Paciente.ApellidosNombres }}
                     </v-col>
-                    <v-col cols="6" class="pt-0">
+                    <v-col cols="5" class="pt-0">
                         <v-text-field dense outlined
                             type="number"
                             label="Peso"
@@ -25,7 +25,7 @@
                             :error-messages="form.errors.get('Peso')"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="6" class="pt-0">
+                    <v-col cols="5" class="pt-0">
                         <v-text-field dense outlined
                             type="number"
                             label="Superficie Corporal"
@@ -35,52 +35,64 @@
                             :error-messages="form.errors.get('Sc')"
                         ></v-text-field>
                     </v-col>
+                    <v-col cols="2" class="pt-0">
+                        <v-btn
+                            small
+                            color="primary"
+                            @click="aperturar()"
+                            :loading="saving"
+                            v-if="(action == 'create' )"
+                        >Aperturar</v-btn>
+                    </v-col>
                 </v-row>
-                <v-tabs
-                  v-model="tab"
-                  align-tabs="center"
-                  >
-                  <v-tab>INGRESOS</v-tab>
-                  <v-tab>EGRESOS</v-tab>
-                </v-tabs>
-                <v-tabs-items v-model="tab">
-                    <v-tab-item class="mt-3">
-                        <Ingreso v-if="info"
-                        ref="ingreso"
-                            @historial="$refs.historial.open($event)"
-                            @update:balance="updateBalance"
-                            :formCabecera="form"
-                            :detalle="detalleIngreso"
-                            :IdAtencion="IdAtencion" 
-                            :balance="balance" />
-                    </v-tab-item>
-                    <v-tab-item class="mt-3">
-                        <Egreso v-if="info"
-                            @historial="$refs.historial.open($event)"
-                            @update:balance="updateBalance"
-                            :formCabecera="form"
-                            :detalle="detalleEgreso"
-                            :IdAtencion="IdAtencion"
-                            :balance="balance" />
-                    </v-tab-item>
-                </v-tabs-items>
+                <template v-if="action != 'create' ">
+                    <v-tabs
+                        v-model="tab"
+                        align-tabs="center"
+                    >
+                        <v-tab>INGRESOS</v-tab>
+                        <v-tab>EGRESOS</v-tab>
+                    </v-tabs>
+                    <v-tabs-items v-model="tab">
+                        <v-tab-item class="mt-3">
+                            <Ingreso v-if="info"
+                            ref="ingreso"
+                                @historial="$refs.historial.open($event)"
+                                @update:balance="updateBalance"
+                                :formCabecera="form"
+                                :detalle="detalleIngreso"
+                                :IdAtencion="IdAtencion" 
+                                :balance="balance" />
+                        </v-tab-item>
+                        <v-tab-item class="mt-3">
+                            <Egreso v-if="info"
+                                @historial="$refs.historial.open($event)"
+                                @update:balance="updateBalance"
+                                :formCabecera="form"
+                                :detalle="detalleEgreso"
+                                :IdAtencion="IdAtencion"
+                                :balance="balance" />
+                        </v-tab-item>
+                    </v-tabs-items>
+                </template>
+                
             </v-card-text>
             <v-card-actions>
-        <v-spacer></v-spacer>
-        <v-btn
-            color="primary"
-            @click="onSubmit()"
-            :loading="saving"
-            v-if="(action == 'edit' || action == 'create') && info"
-          >Cerrar Balance</v-btn>
+                <v-spacer></v-spacer>
+                <v-btn
+                    color="primary"
+                    @click="onSubmit()"
+                    :loading="saving"
+                    v-if="(action == 'edit' /*|| action == 'create'*/) && info"
+                >Cerrar Balance</v-btn>
 
-        <v-btn
-          color="error"
-          @click="onSubmit()"
-          :loading="saving"
-          v-if="action == 'delete' && info"
-          >Eliminar</v-btn>
-      </v-card-actions>
+                <v-btn
+                color="error"
+                @click="onSubmit()"
+                :loading="saving"
+                v-if="action == 'delete' && info"
+                >Eliminar</v-btn>
+            </v-card-actions>
         </v-card>
         <Historial ref="historial" @detalle="detalle" />
     </v-dialog>
@@ -115,9 +127,9 @@ export default {
             action: null,
 
             form:  new Form({
-                Transfusiones: null,
                 Peso: null,
                 Sc: null,
+                IdAtencion: null,
             }),
 
             
@@ -233,6 +245,27 @@ export default {
                 this.saving = false;
             }
 
+        },
+
+        async aperturar(){
+
+            try {
+                this.form.IdAtencion = this.IdAtencion
+                const { data } = await this.form.post("/enfermeria/balance-hidrico",)
+                this.balance = data.data
+                this.dialog = false
+                console.log('data::'+JSON.stringify(data.data));
+                this.$emit("submited", {
+                    action: 'create',
+                    item: data.data,
+                });
+                
+            } catch (error) {
+                
+                if (error.response && error.response.status != 422) {
+                    this.$toast("error", error.message);
+                }
+            }
         },
 
     }

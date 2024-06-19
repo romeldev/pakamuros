@@ -21,6 +21,8 @@ class BalanceHidrico extends ModelBase {
 
     protected $fillable = [
         'IdAtencion',
+        'Peso',
+        'Sc',
         'IdEstanciaHospitalaria',
         'IdUsuarioApertura',
         'IdUsuarioCierre',
@@ -30,6 +32,8 @@ class BalanceHidrico extends ModelBase {
 
     protected $casts = [
         'IdAtencion' => 'integer',
+        'Peso' => 'integer',
+        'Sc' => 'integer',
         'IdEstanciaHospitalaria' => 'integer',
         'IdUsuarioApertura' => 'integer',
         'IdUsuarioCierre' => 'integer',
@@ -65,6 +69,8 @@ class BalanceHidrico extends ModelBase {
     public function saveData($request)
     {
         $this->IdAtencion = $request->IdAtencion;
+        $this->Peso = $request->Peso;
+        $this->Sc = $request->Sc;
         $this->IdEstanciaHospitalaria = $this->UltimaEstancia->IdEstanciaHospitalaria;
         $this->IdUsuarioApertura = userId();
         $this->FechaApertura = now();

@@ -5,14 +5,13 @@ namespace Modules\Enfermeria\Http\Controllers;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
-use Modules\Enfermeria\Http\Requests\RecibirTransferenciaRequest;
+use Modules\Enfermeria\Http\Requests\BalanceHidricoRequest;
 use Modules\Enfermeria\Http\Resources\BalanceHidricoResource;
 use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
 use Modules\Enfermeria\Http\Resources\BhDetalleResource;
 use Modules\Enfermeria\Models\BalanceHidrico;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\BhDetalle;
-use PhpParser\Node\Stmt\TryCatch;
 
 class BalanceHidricoController extends Controller
 {
@@ -48,6 +47,26 @@ class BalanceHidricoController extends Controller
             return response()->json($data);
                 
             
+
+        } catch (\Exception $e) {
+
+           DB::rollBack();
+           return response()->json($e, 500);
+
+        }
+        
+    }
+
+    public function save2( BalanceHidricoRequest $request )
+    {   
+        DB::beginTransaction();
+        try {
+
+            $balance= (new BalanceHidrico())->saveData($request);
+            //$data['Balance'] = BalanceHidricoResource::make($balance);
+            DB::commit();
+            return BalanceHidricoResource::make($balance);
+            //return response()->json($data);
 
         } catch (\Exception $e) {
 
@@ -127,7 +146,7 @@ class BalanceHidricoController extends Controller
 
     public function destroy(BalanceHidrico $balanceHidrico)
     {   
-        //dd($balanceHidrico);
+
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $balanceHidrico->delete();
