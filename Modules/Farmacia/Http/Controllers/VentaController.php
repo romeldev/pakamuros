@@ -14,6 +14,9 @@ use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\Venta\VentaListResource;
 use Modules\Farmacia\Http\Resources\Venta\VentaShowResource;
 use Modules\Farmacia\Models\FarmPreVenta;
+use App\Models\Auditoria;
+use App\Exports\CommonExport;
+use Carbon\Carbon;
 
 class VentaController extends Controller
 {
@@ -27,6 +30,18 @@ class VentaController extends Controller
     {
         $query = $this->getData($request);
         return VentaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function export(Request $request, $type)
+    {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $data = $this->getData($request->all())->get();
+        $resources = [];
+        $resources['records'] = VentaListResource::collection($data)->toArray($request);
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'farmMovimientoVentas', 'EXCEL', '');
+
+        return (new CommonExport())->resources($resources)->download('Ventas farmacia' . Carbon::now() . '.xlsx');
     }
 
     public function show(Venta $venta)
@@ -110,7 +125,6 @@ class VentaController extends Controller
         // return TicketGenerator::make($html, 80, 90);
 
     }
-
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {

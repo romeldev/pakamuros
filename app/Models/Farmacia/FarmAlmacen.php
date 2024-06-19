@@ -22,10 +22,16 @@ class FarmAlmacen extends Model
         "regenerarDias"     => "integer",
     ];
 
+    public function scopeOnlyFarm($query)
+    {
+        return $query->where('idTipoLocales', 'F');
+    }
+
     public function almacen()
     {
         return $this->belongsTo(FarmMovimiento::class, 'idAlmacenDestino', 'idAlmacen');
     }
+
     public function storeDetallesAlmacen($detalles)
     {
         if (count($detalles) == 0) {
@@ -69,7 +75,7 @@ class FarmAlmacen extends Model
         // $this->DocumentoNumero = $request['DocumentoNumero'];
         // $this->Observaciones = $request['Observaciones'];
         // $this->Total = $request['Total'];
-        
+
         $this->save();
       //  auditSIGH($this->AuditTabla, $action, 0);
         return $this;

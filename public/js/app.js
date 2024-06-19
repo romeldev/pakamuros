@@ -120281,26 +120281,120 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 "use strict";
 __webpack_require__.r(__webpack_exports__);
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! moment */ "./node_modules/moment/moment.js");
+/* harmony import */ var moment__WEBPACK_IMPORTED_MODULE_0___default = /*#__PURE__*/__webpack_require__.n(moment__WEBPACK_IMPORTED_MODULE_0__);
+/* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
+function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
+function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ _regeneratorRuntime = function _regeneratorRuntime() { return e; }; var t, e = {}, r = Object.prototype, n = r.hasOwnProperty, o = Object.defineProperty || function (t, e, r) { t[e] = r.value; }, i = "function" == typeof Symbol ? Symbol : {}, a = i.iterator || "@@iterator", c = i.asyncIterator || "@@asyncIterator", u = i.toStringTag || "@@toStringTag"; function define(t, e, r) { return Object.defineProperty(t, e, { value: r, enumerable: !0, configurable: !0, writable: !0 }), t[e]; } try { define({}, ""); } catch (t) { define = function define(t, e, r) { return t[e] = r; }; } function wrap(t, e, r, n) { var i = e && e.prototype instanceof Generator ? e : Generator, a = Object.create(i.prototype), c = new Context(n || []); return o(a, "_invoke", { value: makeInvokeMethod(t, r, c) }), a; } function tryCatch(t, e, r) { try { return { type: "normal", arg: t.call(e, r) }; } catch (t) { return { type: "throw", arg: t }; } } e.wrap = wrap; var h = "suspendedStart", l = "suspendedYield", f = "executing", s = "completed", y = {}; function Generator() {} function GeneratorFunction() {} function GeneratorFunctionPrototype() {} var p = {}; define(p, a, function () { return this; }); var d = Object.getPrototypeOf, v = d && d(d(values([]))); v && v !== r && n.call(v, a) && (p = v); var g = GeneratorFunctionPrototype.prototype = Generator.prototype = Object.create(p); function defineIteratorMethods(t) { ["next", "throw", "return"].forEach(function (e) { define(t, e, function (t) { return this._invoke(e, t); }); }); } function AsyncIterator(t, e) { function invoke(r, o, i, a) { var c = tryCatch(t[r], t, o); if ("throw" !== c.type) { var u = c.arg, h = u.value; return h && "object" == _typeof(h) && n.call(h, "__await") ? e.resolve(h.__await).then(function (t) { invoke("next", t, i, a); }, function (t) { invoke("throw", t, i, a); }) : e.resolve(h).then(function (t) { u.value = t, i(u); }, function (t) { return invoke("throw", t, i, a); }); } a(c.arg); } var r; o(this, "_invoke", { value: function value(t, n) { function callInvokeWithMethodAndArg() { return new e(function (e, r) { invoke(t, n, e, r); }); } return r = r ? r.then(callInvokeWithMethodAndArg, callInvokeWithMethodAndArg) : callInvokeWithMethodAndArg(); } }); } function makeInvokeMethod(e, r, n) { var o = h; return function (i, a) { if (o === f) throw new Error("Generator is already running"); if (o === s) { if ("throw" === i) throw a; return { value: t, done: !0 }; } for (n.method = i, n.arg = a;;) { var c = n.delegate; if (c) { var u = maybeInvokeDelegate(c, n); if (u) { if (u === y) continue; return u; } } if ("next" === n.method) n.sent = n._sent = n.arg;else if ("throw" === n.method) { if (o === h) throw o = s, n.arg; n.dispatchException(n.arg); } else "return" === n.method && n.abrupt("return", n.arg); o = f; var p = tryCatch(e, r, n); if ("normal" === p.type) { if (o = n.done ? s : l, p.arg === y) continue; return { value: p.arg, done: n.done }; } "throw" === p.type && (o = s, n.method = "throw", n.arg = p.arg); } }; } function maybeInvokeDelegate(e, r) { var n = r.method, o = e.iterator[n]; if (o === t) return r.delegate = null, "throw" === n && e.iterator["return"] && (r.method = "return", r.arg = t, maybeInvokeDelegate(e, r), "throw" === r.method) || "return" !== n && (r.method = "throw", r.arg = new TypeError("The iterator does not provide a '" + n + "' method")), y; var i = tryCatch(o, e.iterator, r.arg); if ("throw" === i.type) return r.method = "throw", r.arg = i.arg, r.delegate = null, y; var a = i.arg; return a ? a.done ? (r[e.resultName] = a.value, r.next = e.nextLoc, "return" !== r.method && (r.method = "next", r.arg = t), r.delegate = null, y) : a : (r.method = "throw", r.arg = new TypeError("iterator result is not an object"), r.delegate = null, y); } function pushTryEntry(t) { var e = { tryLoc: t[0] }; 1 in t && (e.catchLoc = t[1]), 2 in t && (e.finallyLoc = t[2], e.afterLoc = t[3]), this.tryEntries.push(e); } function resetTryEntry(t) { var e = t.completion || {}; e.type = "normal", delete e.arg, t.completion = e; } function Context(t) { this.tryEntries = [{ tryLoc: "root" }], t.forEach(pushTryEntry, this), this.reset(!0); } function values(e) { if (e || "" === e) { var r = e[a]; if (r) return r.call(e); if ("function" == typeof e.next) return e; if (!isNaN(e.length)) { var o = -1, i = function next() { for (; ++o < e.length;) if (n.call(e, o)) return next.value = e[o], next.done = !1, next; return next.value = t, next.done = !0, next; }; return i.next = i; } } throw new TypeError(_typeof(e) + " is not iterable"); } return GeneratorFunction.prototype = GeneratorFunctionPrototype, o(g, "constructor", { value: GeneratorFunctionPrototype, configurable: !0 }), o(GeneratorFunctionPrototype, "constructor", { value: GeneratorFunction, configurable: !0 }), GeneratorFunction.displayName = define(GeneratorFunctionPrototype, u, "GeneratorFunction"), e.isGeneratorFunction = function (t) { var e = "function" == typeof t && t.constructor; return !!e && (e === GeneratorFunction || "GeneratorFunction" === (e.displayName || e.name)); }, e.mark = function (t) { return Object.setPrototypeOf ? Object.setPrototypeOf(t, GeneratorFunctionPrototype) : (t.__proto__ = GeneratorFunctionPrototype, define(t, u, "GeneratorFunction")), t.prototype = Object.create(g), t; }, e.awrap = function (t) { return { __await: t }; }, defineIteratorMethods(AsyncIterator.prototype), define(AsyncIterator.prototype, c, function () { return this; }), e.AsyncIterator = AsyncIterator, e.async = function (t, r, n, o, i) { void 0 === i && (i = Promise); var a = new AsyncIterator(wrap(t, r, n, o), i); return e.isGeneratorFunction(r) ? a : a.next().then(function (t) { return t.done ? t.value : a.next(); }); }, defineIteratorMethods(g), define(g, u, "Generator"), define(g, a, function () { return this; }), define(g, "toString", function () { return "[object Generator]"; }), e.keys = function (t) { var e = Object(t), r = []; for (var n in e) r.push(n); return r.reverse(), function next() { for (; r.length;) { var t = r.pop(); if (t in e) return next.value = t, next.done = !1, next; } return next.done = !0, next; }; }, e.values = values, Context.prototype = { constructor: Context, reset: function reset(e) { if (this.prev = 0, this.next = 0, this.sent = this._sent = t, this.done = !1, this.delegate = null, this.method = "next", this.arg = t, this.tryEntries.forEach(resetTryEntry), !e) for (var r in this) "t" === r.charAt(0) && n.call(this, r) && !isNaN(+r.slice(1)) && (this[r] = t); }, stop: function stop() { this.done = !0; var t = this.tryEntries[0].completion; if ("throw" === t.type) throw t.arg; return this.rval; }, dispatchException: function dispatchException(e) { if (this.done) throw e; var r = this; function handle(n, o) { return a.type = "throw", a.arg = e, r.next = n, o && (r.method = "next", r.arg = t), !!o; } for (var o = this.tryEntries.length - 1; o >= 0; --o) { var i = this.tryEntries[o], a = i.completion; if ("root" === i.tryLoc) return handle("end"); if (i.tryLoc <= this.prev) { var c = n.call(i, "catchLoc"), u = n.call(i, "finallyLoc"); if (c && u) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } else if (c) { if (this.prev < i.catchLoc) return handle(i.catchLoc, !0); } else { if (!u) throw new Error("try statement without catch or finally"); if (this.prev < i.finallyLoc) return handle(i.finallyLoc); } } } }, abrupt: function abrupt(t, e) { for (var r = this.tryEntries.length - 1; r >= 0; --r) { var o = this.tryEntries[r]; if (o.tryLoc <= this.prev && n.call(o, "finallyLoc") && this.prev < o.finallyLoc) { var i = o; break; } } i && ("break" === t || "continue" === t) && i.tryLoc <= e && e <= i.finallyLoc && (i = null); var a = i ? i.completion : {}; return a.type = t, a.arg = e, i ? (this.method = "next", this.next = i.finallyLoc, y) : this.complete(a); }, complete: function complete(t, e) { if ("throw" === t.type) throw t.arg; return "break" === t.type || "continue" === t.type ? this.next = t.arg : "return" === t.type ? (this.rval = this.arg = t.arg, this.method = "return", this.next = "end") : "normal" === t.type && e && (this.next = e), y; }, finish: function finish(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.finallyLoc === t) return this.complete(r.completion, r.afterLoc), resetTryEntry(r), y; } }, "catch": function _catch(t) { for (var e = this.tryEntries.length - 1; e >= 0; --e) { var r = this.tryEntries[e]; if (r.tryLoc === t) { var n = r.completion; if ("throw" === n.type) { var o = n.arg; resetTryEntry(r); } return o; } } throw new Error("illegal catch attempt"); }, delegateYield: function delegateYield(e, r, n) { return this.delegate = { iterator: values(e), resultName: r, nextLoc: n }, "next" === this.method && (this.arg = t), y; } }, e; }
+function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
+function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
+function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
+function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
+function _defineProperty(obj, key, value) { key = _toPropertyKey(key); if (key in obj) { Object.defineProperty(obj, key, { value: value, enumerable: true, configurable: true, writable: true }); } else { obj[key] = value; } return obj; }
+function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _typeof(key) === "symbol" ? key : String(key); }
+function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
+
+
 /* harmony default export */ __webpack_exports__["default"] = ({
   name: "FarmRecetasDiarias",
   data: function data() {
     return {
+      icon: "mdi-file-document",
+      title: "Recetas Diarias",
       donwload: false,
-      apiResource: "farmacia/reportes/recetas",
-      headers: [],
-      filters: {
-        period: "date",
-        date_start: Moment().format("YYYY-MM-DD"),
-        date_end: Moment().format("YYYY-MM-DD"),
-        month_start: Moment().format("YYYY-MM"),
-        month_end: Moment().format("YYYY-MM"),
+      apiResource: "/farmacia/reportes/recetas",
+      meta: [],
+      form: new Form({
+        fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
+        fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD'),
         empleadoId: null,
         estadoId: null,
         DocumentoNumero: null,
         farmaciaId: null,
         atencionIds: null,
         codigo: null
-      }
+      }),
+      headers: [{
+        text: "N°Receta",
+        align: "start",
+        sortable: false,
+        value: "idReceta"
+      }, {
+        text: "F.Reg.Receta",
+        align: "start",
+        sortable: false,
+        value: "fechaRegReceta"
+      }, {
+        text: "F.Despacho",
+        align: "start",
+        sortable: false,
+        value: "fechaRegDespacho"
+      }, {
+        text: "N° Mov",
+        align: "start",
+        sortable: false,
+        value: "movNumero"
+      }, {
+        text: "Concepto",
+        align: "start",
+        sortable: false,
+        value: "tipoConcepto"
+      }, {
+        text: "TipoOperacion",
+        align: "start",
+        sortable: false,
+        value: "tipoOperacion"
+      }, {
+        text: "N° Doc",
+        align: "start",
+        sortable: false,
+        value: "DocumentoNumero"
+      }, {
+        text: "Farmacia",
+        align: "start",
+        sortable: false,
+        value: "origen"
+      }, {
+        text: "Prescriptor",
+        align: "start",
+        sortable: false,
+        value: "prescriptor"
+      }, {
+        text: "Serv.Ing",
+        align: "start",
+        sortable: false,
+        value: "servicioIngreso"
+      }, {
+        text: "Paciente",
+        align: "start",
+        sortable: false,
+        value: "pacienteName"
+      }, {
+        text: "Telefono",
+        align: "start",
+        sortable: false,
+        value: "telefono"
+      }, {
+        text: "N°Cuenta",
+        align: "start",
+        sortable: false,
+        value: "idAtencion"
+      }, {
+        text: "FF",
+        align: "start",
+        sortable: false,
+        value: "fuenteFinanciamiento"
+      }, {
+        text: "Estado",
+        align: "start",
+        sortable: false,
+        value: "estado"
+      }, {
+        text: "Dispensador",
+        align: "start",
+        sortable: false,
+        value: "dispensador"
+      }]
     };
   },
   computed: {
@@ -120317,97 +120411,79 @@ __webpack_require__.r(__webpack_exports__);
       }
     }
   },
-  mounted: function mounted() {
-    this.headers = [{
-      text: "N°Receta",
-      align: "start",
-      sortable: false,
-      value: "idReceta"
-    }, {
-      text: "F.Reg.Receta",
-      align: "start",
-      sortable: false,
-      value: "fechaRegReceta"
-    }, {
-      text: "F.Despacho",
-      align: "start",
-      sortable: false,
-      value: "fechaRegDespacho"
-    }, {
-      text: "N° Mov",
-      align: "start",
-      sortable: false,
-      value: "movNumero"
-    }, {
-      text: "Concepto",
-      align: "start",
-      sortable: false,
-      value: "tipoConcepto"
-    }, {
-      text: "TipoOperacion",
-      align: "start",
-      sortable: false,
-      value: "tipoOperacion"
-    }, {
-      text: "N° Doc",
-      align: "start",
-      sortable: false,
-      value: "DocumentoNumero"
-    }, {
-      text: "Farmacia",
-      align: "start",
-      sortable: false,
-      value: "origen"
-    }, {
-      text: "Prescriptor",
-      align: "start",
-      sortable: false,
-      value: "prescriptor"
-    }, {
-      text: "Serv.Ing",
-      align: "start",
-      sortable: false,
-      value: "servicioIngreso"
-    }, {
-      text: "Paciente",
-      align: "start",
-      sortable: false,
-      value: "pacienteName"
-    }, {
-      text: "Telefono",
-      align: "start",
-      sortable: false,
-      value: "telefono"
-    }, {
-      text: "N°Cuenta",
-      align: "start",
-      sortable: false,
-      value: "idAtencion"
-    }, {
-      text: "FF",
-      align: "start",
-      sortable: false,
-      value: "fuenteFinanciamiento"
-    }, {
-      text: "Estado",
-      align: "start",
-      sortable: false,
-      value: "estado"
-    }, {
-      text: "Dispensador",
-      align: "start",
-      sortable: false,
-      value: "dispensador"
-    }];
+  created: function created() {
+    this.getResources();
   },
-  methods: {
+  methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_1__["mapActions"])({
+    fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
+  })), {}, {
     selectedInsumo: function selectedInsumo(event) {
       this.filters.codigo = event.Codigo;
     },
     generateDoc: function generateDoc(id) {
       window.open("/".concat(this.apiResource, "/print/").concat(id), "_blank");
+    },
+    print: function print(formato) {
+      var params = QueryString.stringify(this.form.data());
+      var url = "".concat(this.apiResource, "/export/").concat(formato, "?").concat(params);
+      if (formato === 'pdf') {
+        this.$refs.PrintTicket.open(url);
+      } else {
+        window.open(url, '_blank');
+      }
+    },
+    getData: function getData() {
+      var _arguments = arguments,
+        _this = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
+        var reset;
+        return _regeneratorRuntime().wrap(function _callee$(_context) {
+          while (1) switch (_context.prev = _context.next) {
+            case 0:
+              reset = _arguments.length > 0 && _arguments[0] !== undefined ? _arguments[0] : true;
+              _this.$nextTick(function () {
+                _this.$refs.dataTable.getRecords(reset);
+              });
+            case 2:
+            case "end":
+              return _context.stop();
+          }
+        }, _callee);
+      }))();
+    },
+    getResources: function getResources() {
+      var _this2 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
+        var _yield$_this2$fetchCo, data;
+        return _regeneratorRuntime().wrap(function _callee2$(_context2) {
+          while (1) switch (_context2.prev = _context2.next) {
+            case 0:
+              _context2.prev = 0;
+              _this2.form.busy = true;
+              _context2.next = 4;
+              return _this2.fetchCommon('reportRecetasDiarias');
+            case 4:
+              _yield$_this2$fetchCo = _context2.sent;
+              data = _yield$_this2$fetchCo.data;
+              _this2.meta = data;
+              _context2.next = 12;
+              break;
+            case 9:
+              _context2.prev = 9;
+              _context2.t0 = _context2["catch"](0);
+              _this2.$toast2('error', _context2.t0);
+            case 12:
+              _context2.prev = 12;
+              _this2.form.busy = false;
+              return _context2.finish(12);
+            case 15:
+            case "end":
+              return _context2.stop();
+          }
+        }, _callee2, null, [[0, 9, 12, 15]]);
+      }))();
     }
-  }
+  })
 });
 
 /***/ }),
@@ -123172,6 +123248,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           }
         }, _callee);
       }))();
+    },
+    print: function print(formato) {
+      var params = QueryString.stringify(this.form.data());
+      var url = "/farmacia/venta/export/".concat(formato, "?").concat(params);
+      if (formato === 'pdf') {
+        this.$refs.PrintTicket.open(url);
+      } else {
+        window.open(url, '_blank');
+      }
     }
   })
 });
@@ -247503,90 +247588,120 @@ var render = function render() {
     attrs: {
       elevation: "0"
     }
-  }, [_c("v-card-title", [_c("c-basic-filters", {
+  }, [_c("v-card-title", [_c("CDataFilter", {
     attrs: {
-      form: _vm.filters,
-      resource: _vm.apiResource,
-      donwload: _vm.donwload,
-      pdf: false
+      iconTag: _vm.icon,
+      iconColor: "error",
+      textTag: _vm.title,
+      filter: "",
+      clearable: "",
+      crud: ""
     },
     on: {
-      "update:form": function updateForm($event) {
-        _vm.filters = $event;
+      "click:search": function clickSearch($event) {
+        return _vm.getData();
       },
-      clicked: function clicked($event) {
-        return _vm.$refs.seleccionfiltersref.getRecordsByFilter(true);
-      },
-      crudClicked: function crudClicked($event) {
-        return _vm.$refs.seleccionformref.openForm($event);
+      "click:clean": function clickClean($event) {
+        return _vm.clearForm();
       }
     },
     scopedSlots: _vm._u([{
-      key: "title",
+      key: "crud",
       fn: function fn() {
-        return [_vm._v("\n        RECETAS DIARIAS\n      ")];
+        return [_c("v-col", {
+          attrs: {
+            cols: "auto"
+          }
+        }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            color: "success",
+            small: "",
+            outlined: "",
+            loading: _vm.form.busy
+          },
+          on: {
+            click: function click($event) {
+              return _vm.print("excel");
+            }
+          }
+        }, [_c("VueIcon", {
+          attrs: {
+            icon: "mdi-microsoft-excel",
+            left: ""
+          }
+        }), _vm._v("\n                        EXPORTAR EXCEL\n                    ")], 1)], 1)];
       },
       proxy: true
     }, {
-      key: "filters",
-      fn: function fn(_ref) {
-        var meta = _ref.meta;
-        return [_c("div", {
-          staticClass: "col-md-2 col-lg-2"
+      key: "body.append",
+      fn: function fn() {
+        return [_c("v-col", {
+          attrs: {
+            md: "2"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             dense: "",
             "hide-details": "",
             outlined: "",
-            items: meta.farmacias,
+            items: _vm.meta.farmacias,
             clearable: "",
             label: "Farmacia"
           },
           model: {
-            value: _vm.filters.farmaciaId,
+            value: _vm.form.farmaciaId,
             callback: function callback($$v) {
-              _vm.$set(_vm.filters, "farmaciaId", $$v);
+              _vm.$set(_vm.form, "farmaciaId", $$v);
             },
-            expression: "filters.farmaciaId"
+            expression: "form.farmaciaId"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             dense: "",
             "hide-details": "",
             outlined: "",
-            items: meta.medicos,
+            items: _vm.meta.medicos,
             clearable: "",
             label: "Medicos"
           },
           model: {
-            value: _vm.filters.empleadoId,
+            value: _vm.form.empleadoId,
             callback: function callback($$v) {
-              _vm.$set(_vm.filters, "empleadoId", $$v);
+              _vm.$set(_vm.form, "empleadoId", $$v);
             },
-            expression: "filters.empleadoId"
+            expression: "form.empleadoId"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
         }, [_c("v-autocomplete", {
           attrs: {
             dense: "",
             "hide-details": "",
             outlined: "",
-            items: meta.estados,
+            items: _vm.meta.estados,
             clearable: "",
             label: "Estado"
           },
           model: {
-            value: _vm.filters.estadoId,
+            value: _vm.form.estadoId,
             callback: function callback($$v) {
-              _vm.$set(_vm.filters, "estadoId", $$v);
+              _vm.$set(_vm.form, "estadoId", $$v);
             },
-            expression: "filters.estadoId"
+            expression: "form.estadoId"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
         }, [_c("v-text-field", {
           attrs: {
             dense: "",
@@ -247596,14 +247711,17 @@ var render = function render() {
             label: "Cuentas"
           },
           model: {
-            value: _vm.filters.atencionIds,
+            value: _vm.form.atencionIds,
             callback: function callback($$v) {
-              _vm.$set(_vm.filters, "atencionIds", $$v);
+              _vm.$set(_vm.form, "atencionIds", $$v);
             },
-            expression: "filters.atencionIds"
+            expression: "form.atencionIds"
           }
-        })], 1), _vm._v(" "), _c("div", {
-          staticClass: "col-md-2 col-lg-2"
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
         }, [_c("v-text-field", {
           attrs: {
             dense: "",
@@ -247613,34 +247731,93 @@ var render = function render() {
             label: "N° Documento"
           },
           model: {
-            value: _vm.filters.DocumentoNumero,
+            value: _vm.form.DocumentoNumero,
             callback: function callback($$v) {
-              _vm.$set(_vm.filters, "DocumentoNumero", $$v);
+              _vm.$set(_vm.form, "DocumentoNumero", $$v);
             },
-            expression: "filters.DocumentoNumero"
+            expression: "form.DocumentoNumero"
           }
-        })], 1)];
-      }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Inicio",
+            type: "date",
+            "hide-details": "auto",
+            dense: "",
+            loading: _vm.form.busy,
+            "error-messages": _vm.form.errors.get("fechaInicio"),
+            outlined: "",
+            clearable: ""
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.fechaInicio,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "fechaInicio", $$v);
+            },
+            expression: "form.fechaInicio"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Fecha Fin",
+            type: "date",
+            "hide-details": "auto",
+            dense: "",
+            clearable: "",
+            loading: _vm.form.busy,
+            outlined: "",
+            "error-messages": _vm.form.errors.get("fechaFin")
+          },
+          on: {
+            change: function change($event) {
+              return _vm.getData();
+            },
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.getData();
+            }
+          },
+          model: {
+            value: _vm.form.fechaFin,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "fechaFin", $$v);
+            },
+            expression: "form.fechaFin"
+          }
+        })], 1), _vm._v(" "), _c("v-spacer")];
+      },
+      proxy: true
     }])
-  })], 1), _vm._v(" "), _c("v-card-text", {
-    staticClass: "py-1"
-  }, [_c("c-simple-data-table", {
-    ref: "seleccionfiltersref",
+  })], 1), _vm._v(" "), _c("v-card-text", [_c("CDataTable", {
+    ref: "dataTable",
     attrs: {
       apiResource: _vm.apiResource,
       headers: _vm.headers,
-      filters: _vm.filters,
-      donwload: _vm.donwload
-    },
-    on: {
-      "update:donwload": function updateDonwload($event) {
-        _vm.donwload = $event;
-      }
+      queryActions: "",
+      filters: _vm.form.data(),
+      autoSearch: ""
     },
     scopedSlots: _vm._u([{
       key: "servicioIngreso",
-      fn: function fn(_ref2) {
-        var item = _ref2.item;
+      fn: function fn(_ref) {
+        var item = _ref.item;
         return [_c("div", [_vm._v(_vm._s(item.servicioIngreso))]), _vm._v(" "), _c("v-chip", {
           attrs: {
             small: "",
@@ -247651,8 +247828,8 @@ var render = function render() {
       }
     }, {
       key: "estado",
-      fn: function fn(_ref3) {
-        var item = _ref3.item;
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_c("c-state", {
           attrs: {
             values: item.estado,
@@ -250815,12 +250992,50 @@ var render = function render() {
       },
       "click:clean": function clickClean($event) {
         return _vm.clearForm();
-      },
-      "click:create": function clickCreate($event) {
-        return _vm.$emit("click:crud");
       }
     },
     scopedSlots: _vm._u([{
+      key: "crud",
+      fn: function fn() {
+        return [_c("v-col", {
+          attrs: {
+            cols: "auto"
+          }
+        }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            color: "#107D42",
+            dark: "",
+            small: "",
+            loading: _vm.form.busy
+          },
+          on: {
+            click: function click($event) {
+              return _vm.print("excel");
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-microsoft-excel")]), _vm._v("\n                        EXPORTAR EXCEL\n                    ")], 1), _vm._v(" "), _c("v-btn", {
+          attrs: {
+            color: "primary",
+            small: "",
+            outlined: ""
+          },
+          on: {
+            click: function click($event) {
+              return _vm.$emit("click:crud");
+            }
+          }
+        }, [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-plus")]), _vm._v("\n                        Nuevo\n                    ")], 1)], 1)];
+      },
+      proxy: true
+    }, {
       key: "body.append",
       fn: function fn() {
         return [_c("v-col", {
