@@ -56,7 +56,7 @@
                 </template>
             </v-data-table>
         </v-card-text>
-        <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)">
+        <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)" withMov>
         </CModalFarmInsumo>
     </v-card>
 </template>

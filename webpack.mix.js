@@ -40,6 +40,7 @@ mix.webpackConfig({
             '@moduleProg':path.resolve(__dirname, 'Modules/Programacion/Resources/assets/js'),
             '@moduleRefcon':path.resolve(__dirname, 'Modules/Refcon/Resources/assets/js'),
             '@moduleOdonto':path.resolve(__dirname, 'Modules/Odonto/Resources/assets/js'),
+            '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }

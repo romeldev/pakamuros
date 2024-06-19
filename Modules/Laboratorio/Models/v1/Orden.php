@@ -91,7 +91,8 @@ class Orden extends ModelBase
         );
     }
 
-    public function fuenteFinanciamiento(){
+    public function fuenteFinanciamiento()
+    {
         return $this->belongsTo(FuenteFinanciamiento::class, 'IdTipoSeguro', 'IdFuenteFinanciamiento')->withDefault();
     }
 
@@ -323,7 +324,8 @@ class Orden extends ModelBase
             $ordenMed = RecetaServ::where('IdReceta', $IdOrden)->with(['Detalles.Item'])->first();
             $paciente = $cuenta->paciente;
             $orden = new Orden();
-            $servicio = $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
+            $esExterna = $cuenta->OrdenExterna;
+            $servicio = $esExterna && $ordenMed ? $ordenMed->servicio : $cuenta->servicioIngreso;
             $generaPago = $cuenta->tipoFinanciamiento->GeneraReciboPago;
             $estado = $generaPago ? 'Pendiente Pago' : 'Ingresado';
             $orden->TipoReferencia = $generaPago ? 'N° Boleta' : 'N° Orden';
@@ -335,8 +337,8 @@ class Orden extends ModelBase
             $orden->DireccionDomicilio = $paciente->DireccionDomicilio;
             $orden->Sexo = $paciente->Sexo->Descripcion;
             $orden->Edad = $paciente->EdadText;
-            $orden->IdMedicoTratante = $ordenMed ? $ordenMed->idMedicoReceta : null;
-            $orden->DescripcionMedicoTratante = $ordenMed ? $ordenMed->medico->empleado->ApellidosNombres : null;
+            $orden->IdMedicoTratante = $esExterna && $ordenMed ? $ordenMed->idMedicoReceta : null;
+            $orden->DescripcionMedicoTratante = $esExterna && $ordenMed ? $ordenMed->medico->empleado->ApellidosNombres : null;
             $orden->IdTomaMuestra = $IdTomaMuestra;
             $orden->IdTipoSeguro = $cuenta->idFuenteFinanciamiento;
             $orden->TipoSeguro = $cuenta->fuenteFinanciamiento->Descripcion;
@@ -349,20 +351,32 @@ class Orden extends ModelBase
             $orden->EsPrograma = $EsPrograma;
             $orden->id_atencion = $IdCuenta;
             $orden->empleado_id = auth()->id();
-            $orden->IdReceta = $ordenMed ? $IdOrden : null;
+            $orden->IdReceta = $esExterna && $ordenMed ? $IdOrden : null;
             $orden->EstadoImpresion = 'No Impreso';
             $orden->save();
-            //despachar receta
-            $orden->despacharReceta();
-            //save examenes
-            if ($ordenMed) {
-                $detalles = $ordenMed->Detalles;
-                $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+            if ($cuenta->OrdenExterna) {
+                $procedimientos = $cuenta->admisionProcedimientos;
+                $examenes = ExamenPlantilla::whereIn('codigo', $procedimientos->pluck('Item.Codigo')->toArray())->get();
                 foreach ($examenes as  $value) {
                     $controller = new OrdenLaboratorioController();
-                    $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
-                    for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                    $detalle = $procedimientos->where('Item.Codigo', $value->codigo)->first();
+                    for ($i = 0; $i < $detalle->CantidadSolicitada; $i++) {
                         $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                    }
+                }
+            } else {
+                //despachar receta
+                $orden->despacharReceta();
+                //save examenes
+                if ($ordenMed) {
+                    $detalles = $ordenMed->Detalles;
+                    $examenes = ExamenPlantilla::whereIn('codigo', $detalles->pluck('Item.Codigo')->toArray())->get();
+                    foreach ($examenes as  $value) {
+                        $controller = new OrdenLaboratorioController();
+                        $detalle = $detalles->where('Item.Codigo', $value->codigo)->first();
+                        for ($i = 0; $i < $detalle->CantidadPedida; $i++) {
+                            $controller->clonaExamen($value, $orden->IdOrdenLaboratorio, $orden->empleado_id, $i + 1);
+                        }
                     }
                 }
             }

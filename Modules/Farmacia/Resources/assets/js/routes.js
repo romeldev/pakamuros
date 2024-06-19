@@ -124,6 +124,11 @@ export default [
                 name: "farmacia.reporte.saldo",
                 component: require('@moduleFarm/views/SaldoCalcView').default,
             },
+            {
+                path: "producto-vencido",
+                name: "farmacia.reporte.producto_vencido",
+                component: require('@moduleFarm/views/ProductoVencidoView').default,
+            },
         ],
     },
 
