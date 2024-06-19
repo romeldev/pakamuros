@@ -36,12 +36,13 @@ class VentaController extends Controller
     {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
-        $data = $this->getData($request->all())->get();
+        $data = $this->getData($request)->get();
         $resources = [];
+        // dd($data, $request->all());
         $resources['records'] = VentaListResource::collection($data)->toArray($request);
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'farmMovimientoVentas', 'EXCEL', '');
 
-        return (new CommonExport())->resources($resources)->download('Ventas farmacia' . Carbon::now() . '.xlsx');
+        return (new CommonExport())->resources($resources, 'farmacia::reports.venta.ventaExcel')->download('Ventas farmacia' . Carbon::now() . '.xlsx');
     }
 
     public function show(Venta $venta)
