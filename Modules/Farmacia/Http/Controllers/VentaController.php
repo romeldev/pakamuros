@@ -35,10 +35,10 @@ class VentaController extends Controller
     public function export(Request $request, $type)
     {
         ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
         $data = $this->getData($request->all())->get();
         $resources = [];
         $resources['records'] = VentaListResource::collection($data)->toArray($request);
-        // $resources['headers'] = $this->headersExcel();
         Auditoria::Registrar(auth()->user()->IdEmpleado, 'farmMovimientoVentas', 'EXCEL', '');
 
         return (new CommonExport())->resources($resources)->download('Ventas farmacia' . Carbon::now() . '.xlsx');
