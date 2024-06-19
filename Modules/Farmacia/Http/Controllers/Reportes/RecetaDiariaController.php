@@ -5,8 +5,6 @@ namespace Modules\Farmacia\Http\Controllers\Reportes;
 use App\Exports\CommonExport;
 use App\Http\Controllers\Controller;
 use App\Models\Auditoria;
-use App\Models\Farmacia\FarmAlmacen;
-use App\Models\Servicio;
 use App\SIGH\Models\Maestra\RecetaEstado;
 use App\User;
 use Carbon\Carbon;
@@ -22,14 +20,7 @@ class RecetaDiariaController extends Controller
         $records = $this->getRecords($request->all());
         return RecetaDiariaResource::collection($records->paginate($request->per_page));
     }
-    public function filters(Request $request)
-    {
-        $meta['farmacias'] = FarmAlmacen::DisplaySelect();
-        $meta['estados'] = RecetaEstado::DisplaySelect();
-        $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
-        $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
-        return response()->json($meta);
-    }
+
     public function export(Request $request, $type)
     {
         // dd($request->all());

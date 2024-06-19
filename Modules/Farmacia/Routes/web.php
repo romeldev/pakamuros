@@ -47,8 +47,8 @@ Route::group(['prefix' => 'farmacia'], function () {
         Route::group(['prefix' => 'recetas'], function () {
             // Route::get('/', 'RecetaDiariaController@records');
             // Route::get('records', 'RecetaDiariaController@records');
-            Route::get('filter', 'RecetaDiariaController@filters');
-            Route::get('{type}', 'RecetaDiariaController@donwload');
+            // Route::get('filter', 'RecetaDiariaController@filters');
+            // Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
 

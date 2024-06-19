@@ -34,6 +34,8 @@ use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
+use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Servicio;
 
 class CommonController extends Controller
 {
@@ -689,5 +691,13 @@ class CommonController extends Controller
                 'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function reportRecetasDiarias($request){
+        $meta['farmacias'] = FarmAlmacen::DisplaySelect();
+        $meta['estados'] = RecetaEstado::DisplaySelect();
+        $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
+        $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
+        return response()->json($meta);
     }
 }

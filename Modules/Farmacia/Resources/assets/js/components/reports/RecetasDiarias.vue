@@ -72,6 +72,7 @@
 
 <script>
 import moment from 'moment';
+import { mapActions } from "vuex";
 export default {
     name: "FarmRecetasDiarias",
     data: () => ({
@@ -123,7 +124,13 @@ export default {
             },
         },
     },
+    created() {
+        this.getResources();
+    },
     methods: {
+        ...mapActions({
+            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
+        }),
         selectedInsumo(event) {
             this.filters.codigo = event.Codigo;
         },
@@ -139,11 +146,22 @@ export default {
                 window.open(url, '_blank');
             }
         },
-        async getData(reset = true){
+        async getData(reset = true) {
             this.$nextTick(() => {
                 this.$refs.dataTable.getRecords(reset)
             });
-        }
+        },
+        async getResources() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('reportRecetasDiarias');
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
     },
 };
 </script>
