@@ -11,34 +11,34 @@
     <table>
         <thead>
             <tr>
-                <td class="nb" width="15px">&nbsp;</td><!--MARGEN-->
-                <td class="nb" width="10px">&nbsp;</td>
+                <td class="nb" width="10px">&nbsp;</td><!--MARGEN-->
                 <td class="nb" width="20px">&nbsp;</td>
+                <td class="nb" width="30px">&nbsp;</td>
                 <td class="nb" width="45px">&nbsp;</td>
-                <td class="nb" width="80px">&nbsp;</td><!--HISTORIA CLINICA-->
-                <td class="nb" width="25px">&nbsp;</td><!-- FINANCIAMIENTO -->
+                <td class="nb" width="120px">&nbsp;</td><!--HISTORIA CLINICA-->
+                <td class="nb" width="40px">&nbsp;</td><!-- FINANCIAMIENTO -->
                 <td class="nb" width="30px">&nbsp;</td><!-- FINANCIAMIENTO -->
-                <td class="nb" width="130px">&nbsp;</td><!-- CENTRO POBLADO -->
-                <td class="nb" width="25px">&nbsp;</td>
-                <td class="nb" width="25px">&nbsp;</td>
-                <td class="nb" width="25px">&nbsp;</td>
-                <td class="nb" width="15px">&nbsp;</td>
-                <td class="nb" width="40px">&nbsp;</td>
-                <td class="nb" width="40px">&nbsp;</td><!---->
-                <td class="nb" width="50px">&nbsp;</td><!-- peso -->
-                <td class="nb" width="40px">&nbsp;</td><!---->
+                <td class="nb" width="200px">&nbsp;</td><!-- CENTRO POBLADO -->
+                <td class="nb" width="40px">&nbsp;</td><!-- Edad -->
+                <td class="nb" width="25px">&nbsp;</td><!-- Edad -->
+                <td class="nb" width="40px">&nbsp;</td><!-- Sexo -->
+                <td class="nb" width="40px">&nbsp;</td> <!-- 5 -->
+                <td class="nb" width="40px">&nbsp;</td><!-- perimetro-->
+                <td class="nb" width="60px">&nbsp;</td><!-- perimetro-->
+                <td class="nb" width="60px">&nbsp;</td><!-- peso -->
+                <td class="nb" width="50px">&nbsp;</td><!-- peso-->
                 <td class="nb" width="40px">&nbsp;</td><!-- ESTABLECIMIENTO-->
                 <td class="nb" width="30px">&nbsp;</td><!-- SERVICIO-->
                 <td class="nb" width="100px">&nbsp;</td>
-                <td class="nb" width="20px">&nbsp;</td>
+                <td class="nb" width="40px">&nbsp;</td><!-- 6 -->
                 <td class="nb" width="380px">&nbsp;</td><!--40 DX-->
-                <td class="nb" width="20px">&nbsp;</td><!-- TIPO P DX-->
-                <td class="nb" width="20px">&nbsp;</td><!-- TIPO D DX-->
-                <td class="nb" width="20px">&nbsp;</td><!-- TIPO R DX-->
+                <td class="nb" width="30px">&nbsp;</td><!-- TIPO P DX-->
+                <td class="nb" width="30px">&nbsp;</td><!-- TIPO D DX-->
+                <td class="nb" width="30px">&nbsp;</td><!-- TIPO R DX-->
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 1-->
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 2-->
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 3-->
-                <td class="nb" width="70px">&nbsp;</td>
+                <td class="nb" width="80px">&nbsp;</td>
             </tr>
             @php
                 //dd($his);

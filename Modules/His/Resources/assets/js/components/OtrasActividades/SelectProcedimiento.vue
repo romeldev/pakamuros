@@ -42,7 +42,7 @@ export default {
         label: { type: String, default: 'Buscar' },
         value: { type: undefined },
         error: { type: Boolean },
-        errorMessages: { type: Array },
+        errorMessages: { type: String },
     },
 
     data() {

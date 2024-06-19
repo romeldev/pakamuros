@@ -87439,7 +87439,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.$refs.SelectProcedimiento.$refs.autocomplete.internalValue = null;
     },
     changeDiagnostico: function changeDiagnostico(data) {
-      console.log('data::' + JSON.stringify(data));
       var dx = {
         'IdDiagnostico': null,
         'Nombre': null,
@@ -130391,7 +130390,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       type: Boolean
     },
     errorMessages: {
-      type: Array
+      type: String
     }
   },
   data: function data() {

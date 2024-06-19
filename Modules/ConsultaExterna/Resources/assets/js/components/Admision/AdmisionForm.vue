@@ -1288,7 +1288,7 @@ export default {
         },
 
         changeDiagnostico(data) {
-            console.log('data::'+JSON.stringify(data))
+
             let dx = {
                 'IdDiagnostico'    : null,
                 'Nombre'           : null,

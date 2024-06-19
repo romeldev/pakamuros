@@ -68,7 +68,6 @@
                 'Lab2'      =>  $dx->HisLab2->Valor ?? '',
                 'Lab3'      =>  $dx->HisLab3->Valor ?? '',
                 'Codigo'    =>  $dx->Diagnostico->codigoCIEsinPto ,//$dx->Diagnostico->Codigo,
-                //'Orden'     =>  $orden++,
             ];
             $detalles->push($item);
             $counter++;
@@ -76,26 +75,25 @@
 
 
 
-            foreach ($his->Procedimientos as $key => $procedimiento) {
+        foreach ($his->Procedimientos as $key => $procedimiento) {
 
-                //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
-                $tipoDx = $procedimiento->TipoDx;
+            //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+            $tipoDx = $procedimiento->TipoDx;
 
-                $item = (object) [
-                    'Orden' => $procedimiento->Orden,
-                    'Descripcion'   => $procedimiento->Producto->Nombre,
-                    'TipoP'         => $tipoDx =='P'? 'X' : '',
-                    'TipoD'         => $tipoDx =='D'? 'X': '',
-                    'TipoR'         => $tipoDx =='R'? 'X': '',
-                    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
-                    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
-                    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
-                    'Codigo'        => $procedimiento->Producto->Codigo,
-                    //'Orden'         =>  $orden++,
-                ];
-                $detalles->push($item);
-                $counter++;
-            }
+            $item = (object) [
+                'Orden' => $procedimiento->Orden,
+                'Descripcion'   => $procedimiento->Producto->Nombre,
+                'TipoP'         => $tipoDx =='P'? 'X' : '',
+                'TipoD'         => $tipoDx =='D'? 'X': '',
+                'TipoR'         => $tipoDx =='R'? 'X': '',
+                'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+                'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+                'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
+                'Codigo'        => $procedimiento->Producto->Codigo,
+            ];
+            $detalles->push($item);
+            $counter++;
+        }
 
         $detalles = $detalles->sortBy('Orden');
         $descripLimit = 50;
