@@ -582,8 +582,8 @@ export default {
 
         async saveValor(valor,index,IdParametro){
 
-            console.log('formcabecera::'+JSON.stringify(this.formCabecera.data()));
-            return;
+            //console.log('formcabecera::'+JSON.stringify(this.formCabecera.data()));
+            //return;
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico", {

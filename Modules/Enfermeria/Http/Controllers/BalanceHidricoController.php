@@ -63,10 +63,8 @@ class BalanceHidricoController extends Controller
         try {
 
             $balance= (new BalanceHidrico())->saveData($request);
-            //$data['Balance'] = BalanceHidricoResource::make($balance);
             DB::commit();
             return BalanceHidricoResource::make($balance);
-            //return response()->json($data);
 
         } catch (\Exception $e) {
 
