@@ -32,9 +32,9 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
     Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
     Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
-    Route::get('saveupdateEnfNotasEvaluaciones/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
+    Route::get('saveupdateEnfNotasEvaluacion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
 
-    Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
     Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
     Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
     Route::post('saveupdateEnfNotasDiagnosti', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosti');
@@ -79,5 +79,22 @@ Route::prefix('enfermeria')->group(function() {
         'egresos24' => 'egreso24'
     ]);
 
+
+
+    // Balance Hidrico
+    Route::prefix('balance-hidrico')->group(function () {
+        Route::get('/', 'BalanceHidricoController@index');
+        //Route::post('/', 'BalanceHidricoController@save');
+        Route::post('/', 'BalanceHidricoController@save');
+        Route::post('cerrar', 'BalanceHidricoController@cerrarBalance');
+        Route::post('detalle', 'BalanceHidricoController@saveDetalle');
+        Route::get('detalle', 'BalanceHidricoController@detalle');
+        Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
+        Route::get('historial', 'BalanceHidricoController@historial');
+        Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
+    });
+   
+    
+    //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 });

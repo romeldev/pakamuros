@@ -13,15 +13,17 @@ class CreateBhDetalle extends Migration
      */
     public function up()
     {
-        Schema::create('BhDetalle', function (Blueprint $table) {
+        Schema::create('EnfBhDetalle', function (Blueprint $table) {
             $table->bigIncrements('IdBhDetalle');
-            $table->unsignedBigInteger('IdBalanceHIdrico');
+            $table->unsignedBigInteger('IdBalanceHidrico');
             $table->integer('IdParametro');
             $table->string('Descripcion');
-            $table->integer('Valor');
+            $table->decimal('Valor', 8, 2); 
             $table->string('Turno',1);
             $table->dateTime('Fecha');
             $table->integer('IdUsuario');
+
+            $table->foreign('IdBalanceHidrico')->references('IdBalanceHidrico')->on('EnfBalanceHidrico')->onDelete('cascade'); 
 
         });
     }
@@ -33,6 +35,6 @@ class CreateBhDetalle extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('BhDetalle');
+        Schema::dropIfExists('EnfBhDetalle');
     }
 }

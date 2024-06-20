@@ -13,12 +13,16 @@ class CreateBalanceHidrico extends Migration
      */
     public function up()
     {
-        Schema::create('BalanceHidrico', function (Blueprint $table) {
+        Schema::create('EnfBalanceHidrico', function (Blueprint $table) {
             $table->bigIncrements('IdBalanceHidrico');
             $table->unsignedBigInteger('IdAtencion');
+            $table->integer('Peso');
+            $table->integer('Sc')->nullable();
             $table->unsignedBigInteger('IdEstanciaHospitalaria');
             $table->integer('IdUsuarioApertura');
             $table->integer('IdUsuarioCierre')->nullable();
+            $table->dateTime('FechaApertura');
+            $table->dateTime('FechaCierre')->nullable();
             $table->integer('TotalIngreso')->nullable();
             $table->integer('TotalEgreso')->nullable();
             
@@ -32,6 +36,6 @@ class CreateBalanceHidrico extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('BalanceHidrico');
+        Schema::dropIfExists('EnfBalanceHidrico');
     }
 }

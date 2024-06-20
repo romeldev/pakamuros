@@ -130,7 +130,8 @@ class NotaEnfermeriaController extends Controller
 
     public function eliminarnota(NotaEnfermeria $NotaEnfermeria, $id)
     {
-        $NotaEnfermeria = NotaEnfermeria::where('IdNota', $id)->delete();
+        DB::table('EnfNotas')->where('IdNota', $id)->delete();
+
         return response()->json(['success' => true, 'message' => "Nota eliminada correctamente"]);
     }
 
@@ -171,7 +172,7 @@ class NotaEnfermeriaController extends Controller
         $idnotadiagnostico = $data->ididnotadiagnostio;
         try {
             if (empty($idnotadiagnostico)) { // add
-                // date_default_timezone_set('America/Lima');
+                date_default_timezone_set('America/Lima');
                 $notaDiagnostico = NotaDiagnostico::create([
                     'IdNota' => $idnota,
                     // 'FechaRegistro' => now(),
@@ -232,16 +233,18 @@ class NotaEnfermeriaController extends Controller
     {
         $data = json_decode($rpta);
         $idnota = $data->idnota;
+
         $detalle = $data->detalle;
         $fecha = $data->fecha;
+        $hora = $data->hora;
         $idnotaintervencion = $data->idnotaintervencionn;
         try {
-            // $fechahoraregistro = $fecha->FechaRegistro . ' ' . $fecha->HoraApertura;
+            $fechahoraregistro = $fecha . ' ' . $hora;
             if (empty($idnotaintervencion)) { // add
                 NotaIntervencion::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => $fecha,
-                    'FechaRegistro' => Carbon::create($fecha)->format('d/m/Y H:i:s'),
+                    // 'FechaRegistro' => $fechahoraregistro,
+                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
                     'Descripcion' => $detalle,
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
@@ -263,21 +266,22 @@ class NotaEnfermeriaController extends Controller
             return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
-    public function saveupdateEnfNotasEvaluaciones($rpta)
+    public function saveupdateEnfNotasEvaluacion($rpta)
     {
         $data = json_decode($rpta);
         $idnota = $data->idnota;
         $detalle = $data->detalle;
         $fecha = $data->fecha;
+        $hora = $data->hora;
         $idnotaevaluacion = $data->idnotaevaluacionn;
         try {
+            $fechahoraregistro = $fecha . ' ' . $hora;
             if (empty($idnotaevaluacion)) { // add
                 NotaEvaluacion::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => $fecha,
                     'Descripcion' => $detalle,
-                    'FechaRegistro' => Carbon::create($fecha)->format('d/m/Y H:i:s'),
-
+                    // 'FechaRegistro' => $fechahoraregistro,
+                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
             } else { // edit
@@ -299,17 +303,21 @@ class NotaEnfermeriaController extends Controller
             return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
-    public function saveupdateEnfNotasEvaluacion(NotaEnfermeriaRequest $request)
+    public function saveupdateEnfNotasEvaluaciones(NotaEnfermeriaRequest $request)
     {
         try {
+            // dd($request->all());
             // Buscar la nota de evaluación por idnota
+            $fechahoraapertura =  $request->fecha . ' ' . $request->hora;
             $notaEvaluacion = NotaEvaluacion::where('idnotaevalucion', $request->idnotaevalucion)->first();
             if (!$notaEvaluacion) {
                 return response()->json(['msms' => 'error', 'message' => 'Nota de evaluación no encontrada'], 404);
             }
             // Actualizar los detalles de la nota de evaluación
             $notaEvaluacion->Descripcion = $request->descripcion;
-            $notaEvaluacion->FechaRegistro = $request->fecha;
+            // $notaEvaluacion->FechaRegistro = $fechahoraapertura;
+            $notaEvaluacion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+
             $notaEvaluacion->save();
             // dd($notaEvaluacion);
             return response()->json(['msms' => 'success', 'message' => 'Nota de evaluación actualizada correctamente'], 200);
@@ -320,14 +328,18 @@ class NotaEnfermeriaController extends Controller
     public function saveupdateEnfNotasIntervenciones(NotaEnfermeriaRequest $request)
     {
         try {
+           // dd($request->all());
             // Buscar la nota de evaluación por idnota
+            $fechahoraapertura =  $request->fecha . ' ' . $request->hora;
             $notaIntervencion = NotaIntervencion::where('idnotaintervencion', $request->idnotaintervencion)->first();
             if (!$notaIntervencion) {
                 return response()->json(['msms' => 'error', 'message' => 'Nota de Intervención no encontrada'], 404);
             }
             // Actualizar los detalles de la nota de evaluación
             $notaIntervencion->Descripcion = $request->descripcion;
-            $notaIntervencion->FechaRegistro = $request->fecha;
+            // $notaIntervencion->FechaRegistro = $fechahoraapertura;
+            $notaIntervencion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+
             $notaIntervencion->save();
             // dd($notaEvaluacion);
             return response()->json(['msms' => 'success', 'message' => 'Nota de evaluación actualizada correctamente'], 200);
@@ -478,30 +490,16 @@ class NotaEnfermeriaController extends Controller
         $atenciones = Atencion::with('paciente')->where('IdAtencion', $id)->get();
         return response()->json($atenciones);
     }
-    // public function getMetaConsultorioForm(Request $request)
-    // {
-
-    //     $data['enfermeros'] = Empleado::displaySelect();
-
-    //     return response()->json(['data' => $data]);
-    // }
-    public function getMetaEnfermeroForm(Request $request)
+ 
+    public function getMetaEnfermeroForm($request)
     {
-        // Consulta SQL para obtener los datos solicitados
-        $consulta = DB::table('medicos AS m')
-        ->select('te.Descripcion', 'm.IdEmpleado', 'e.ApellidoPaterno', 'e.ApellidoMaterno')
-        ->join('Empleados AS e', 'm.IdEmpleado', '=', 'e.IdEmpleado')
-        ->join('TiposEmpleado AS te', 'te.IdTipoEmpleado', '=', 'e.IdTipoEmpleado')
-        ->where('te.IdTipoEmpleado', '=', 19)
-            ->get();
-
-        // Aquí obtienes los enfermeros como lo estabas haciendo
-        $data['enfermeros'] = Empleado::displaySelect();
-
-        // Añades los resultados de tu consulta a los datos de respuesta
-        $data['consulta'] = $consulta;
-
-        return response()->json(['data' => $data]);
+        // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
+        $data['ApellidoPaetrno'] = Empleado::displaySelect();
+        // $data['distritos'] = Distritos::displaySelect();
+        // $data['provincias'] = Provincias::displaySelect();
+        // $data['departamentos'] = Departamentos::displaySelect();
+        return response()->json($data);
     }
+
         
 }

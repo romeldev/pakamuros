@@ -70,8 +70,6 @@ class NotaEnfermeriaResource extends JsonResource
                ];
              }
                
-          
-    
         return [
             'IdNota' => $this->IdNota,
             'IdAtencion' => $this->IdAtencion,

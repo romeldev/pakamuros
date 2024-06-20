@@ -14,7 +14,8 @@ use Illuminate\Support\Facades\Validator;
 use Modules\Enfermeria\Models\SignoVital;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 
-class NotaEnfermeria extends ModelBase {
+class NotaEnfermeria extends ModelBase
+{
 
     protected $table = 'EnfNotas';
 
@@ -53,9 +54,12 @@ class NotaEnfermeria extends ModelBase {
     }
     public function estancia()
     {
-        return $this->belongsTo(Estancia::class, 'IdAtencion', 'IdAtencion',
-            [ 'IdAtencion', 'Secuencia' ],
-            [ 'IdAtencion', 'SecuenciaEstancia' ],
+        return $this->belongsTo(
+            Estancia::class,
+            'IdAtencion',
+            'IdAtencion',
+            ['IdAtencion', 'Secuencia'],
+            ['IdAtencion', 'SecuenciaEstancia'],
         );
     }
     public function paciente()
@@ -98,7 +102,7 @@ class NotaEnfermeria extends ModelBase {
             ->first();
 
         if (!$atencion) {
-            return response()->json(['message' => 'No se encontró el registro de estancia para la atención proporcionada'], 404);
+            throw new \Exception("No se encontró el registro de estancia para la atención proporcionada", 1);
         }
         $idServicio = $atencion->IdServicio;
         $secuencia = $atencion->Secuencia;
@@ -108,14 +112,14 @@ class NotaEnfermeria extends ModelBase {
             ->first();
 
         if (!$signoVital) {
-            return response()->json(['message' => 'No se encontró el registro de signos vitales para la atención proporcionada'], 404);
+            throw new \Exception("No se encontró el registro de signos vitales para la atención proporcionada", 1);
         }
         $idSignoVital = $signoVital->IdSignoVital;
 
         // date_default_timezone_set('America/Lima');
         // $horaActual = date('H:i:s'); // Obtiene la hora actual en formato HH:MM:SS
 
-        // date_default_timezone_set('America/Lima');
+        date_default_timezone_set('America/Lima');
         $fechahoraapertura =  $request->FechaApertura . ' ' . $request->HoraApertura;
         // $fechacierre = $fecha . ' ' . $hora;//aqui se concadena la fecha y hora
         // $fechahoracierre =  $request->FechaCierre;
@@ -127,7 +131,7 @@ class NotaEnfermeria extends ModelBase {
         $nota->SecEstancia = $secuencia;
         $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
-        //   $nota->FechaApertura = $fechahoraapertura;
+        // $nota->FechaApertura = $fechahoraapertura;
         $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
         $nota->DatosSubjetivos = $request->DatosSubjetivos;
         $nota->DatosObjetivos = $request->DatosObjetivos;
