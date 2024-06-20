@@ -118,7 +118,7 @@ export default {
             docNumero: null,
             movimiento: null,
             idFuenteFinanciamiento: null,
-            fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
+            fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
         headers: [
