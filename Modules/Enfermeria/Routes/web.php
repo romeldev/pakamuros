@@ -74,7 +74,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::prefix('balance-hidrico')->group(function () {
         Route::get('/', 'BalanceHidricoController@index');
         //Route::post('/', 'BalanceHidricoController@save');
-        Route::post('/', 'BalanceHidricoController@save2');
+        Route::post('/', 'BalanceHidricoController@save');
+        Route::post('cerrar', 'BalanceHidricoController@cerrarBalance');
         Route::post('detalle', 'BalanceHidricoController@saveDetalle');
         Route::get('detalle', 'BalanceHidricoController@detalle');
         Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');

@@ -24,7 +24,7 @@
                                 <span class="fixed-width-span">{{ form.DIET[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.DIET[index]"
+                                        v-model="form.DIET[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -477,9 +477,9 @@
                 </tr>
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
-                    <td></td>
-                    <td></td>
-                    <td></td> 
+                    <td>{{ totalesTurno[0] }}</td>
+                    <td>{{ totalesTurno[1] }}</td>
+                    <td>{{ totalesTurno[2] }}</td> 
                     <td></td> 
                 </tr>
             </tbody>
@@ -493,11 +493,10 @@
 
 export default {
     props: {
-        parametros: { type: Array, default: () => []},
         IdAtencion: { type: Number },
         balance: { type: Object },
-        formCabecera: {type: Object},
         detalle: { type: Array, default: () => []},
+        action: { type: String}
     },
     components: {
 
@@ -566,6 +565,24 @@ export default {
         },
     },
 
+    computed: {
+
+        totalesTurno(){
+            const totalesPorTurno = this.detalle.reduce((acc, item) => {
+            const { Turno, Total } = item;
+            if (!acc[Turno]) {
+                acc[Turno] = parseFloat(Total);
+            } else {
+                acc[Turno] += parseFloat(Total);
+            }
+            return acc;
+            }, {});
+
+            return totalesPorTurno
+        }
+
+    },
+
     methods: {
 
         clearForm() {
@@ -581,9 +598,24 @@ export default {
         },
 
         async saveValor(valor,index,IdParametro){
+            
+            const detalle = this.detalle
+            if(valor == '' || valor == 0 ){
 
-            //console.log('formcabecera::'+JSON.stringify(this.formCabecera.data()));
-            //return;
+                //this.$set(this, 'detalle', [])
+                this.clearForm();
+                //this.poblarDatos(detalle)
+                this.$set(this, 'detalle', detalle)
+                //this.$emit('update:balance', detalle)
+                this.$toast('info', 'Ingrese un valor > 0 ')
+
+                console.log('detalle::'+JSON.stringify(this.detalle))
+                this.poblarDatos(detalle)
+
+                return;
+
+            } 
+
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
@@ -595,13 +627,9 @@ export default {
                     Tipo: 'I',
                     ...this.form2.data()
                 });
-                /*if (!this.balance) {
-                    this.$emit('update:balance', data.Balance); 
-                    //this.$set(this,'balance', data.Balance);
-                }*/
-                
-                this.poblarDatos(data.data)
+                this.$emit('update:detalle', data.data,'I')
                 this.$toast('success', 'Valor registrado')
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')
@@ -620,6 +648,7 @@ export default {
             });
 
         },
+
         async getHistorial(IdParametro,Turno){
             try {
                 
@@ -639,7 +668,8 @@ export default {
             finally{
                 //this.$refs.historial.loading = false
             }
-        }
+        },
+       
     }
 
 

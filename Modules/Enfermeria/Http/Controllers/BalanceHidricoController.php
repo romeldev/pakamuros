@@ -24,7 +24,7 @@ class BalanceHidricoController extends Controller
         return BalanceHidricoResource::collection($data);
     }
 
-    public function save(Request $request )
+    public function saveDeprecated(Request $request )
     {   
 
         DB::beginTransaction();
@@ -57,7 +57,7 @@ class BalanceHidricoController extends Controller
         
     }
 
-    public function save2( BalanceHidricoRequest $request ){
+    public function save( BalanceHidricoRequest $request ){
 
         DB::beginTransaction();
         try {
@@ -97,6 +97,7 @@ class BalanceHidricoController extends Controller
 
         $data['Ingreso']    =   $this->getSumDetalleIngreso($request->IdBalanceHidrico);
         $data['Egreso']     =   $this->getSumDetalleEgreso($request->IdBalanceHidrico);
+
         return response()->json($data);
     }
 
@@ -172,6 +173,23 @@ class BalanceHidricoController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function cerrarBalance(Request $request){
+
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $balance = BalanceHidrico::find($request->IdBalanceHidrico);
+            $balance->FechaCierre = now();
+            $balance->IdUsuarioCierre = userId();
+            $balance->save();
+            DB::commit();
+            return BalanceHidricoResource::make($balance);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+
     }
 
 }

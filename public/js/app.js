@@ -103844,7 +103844,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       form: new Form({
         Peso: null,
         Sc: null,
-        IdAtencion: null
+        IdAtencion: null,
+        IdBalanceHidrico: null
       }),
       meta: {
         ParametrosIngreso: [],
@@ -103857,6 +103858,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   mounted: function mounted() {
     //console.log('atencion::'+JSON.stringify(this.Atencion));
   },
+  computed: {},
   methods: {
     open: function open(_ref) {
       var _this = this;
@@ -103873,14 +103875,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.balance = item;
               _this.action = action;
               if (!(action != 'create')) {
-                _context.next = 10;
+                _context.next = 11;
                 break;
               }
-              _context.next = 10;
+              //console.log('item:'+JSON.stringify(item));
+              _this.form.fill(item);
+              _context.next = 11;
               return _this.getData();
-            case 10:
-              _this.info = true;
             case 11:
+              _this.info = true;
+            case 12:
             case "end":
               return _context.stop();
           }
@@ -103975,12 +103979,20 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.$set(this, 'detalleEgreso', _detalle);
       }
     },
-    updateBalance: function updateBalance(newBalance) {
-      this.balance = newBalance;
+    updateDetalle: function updateDetalle(newBalance, tipo) {
+      if (tipo == 'I') this.$set(this, 'detalleIngreso', newBalance);else this.$set(this, 'detalleEgreso', newBalance);
+      /*this.balance = newBalance;
       this.$emit("submited", {
-        action: 'create',
-        item: newBalance
-      });
+          action: 'create',
+          item: newBalance,
+      });*/
+      //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso))
+      //this.$set(this, 'detalleIngreso', [])
+      //console.log('ba::'+JSON.stringify(newBalance))
+      //this.$set(this, 'detalleIngreso', [newBalance])
+
+      //console.log('detalle ingreso22::'+JSON.stringify(this.detalleIngreso));
+      //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso));
     },
     onSubmit: function onSubmit() {
       var _this4 = this;
@@ -104027,7 +104039,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee4, null, [[0, 13, 16, 19]]);
       }))();
     },
-    aperturar: function aperturar() {
+    aperturarBalance: function aperturarBalance() {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
         var _yield$_this5$form$po, data;
@@ -104035,33 +104047,76 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
               _context5.prev = 0;
+              _this5.saving = true;
               _this5.form.IdAtencion = _this5.IdAtencion;
-              _context5.next = 4;
+              _context5.next = 5;
               return _this5.form.post("/enfermeria/balance-hidrico");
-            case 4:
+            case 5:
               _yield$_this5$form$po = _context5.sent;
               data = _yield$_this5$form$po.data;
               _this5.balance = data.data;
-              //this.dialog = false
-              console.log('data::' + JSON.stringify(data.data));
               _this5.$emit("submited", {
                 action: 'create',
                 item: data.data
               });
               _this5.action = 'edit';
-              _context5.next = 15;
+              _this5.$toast('success', 'Balance aperturado');
+              _context5.next = 16;
               break;
-            case 12:
-              _context5.prev = 12;
+            case 13:
+              _context5.prev = 13;
               _context5.t0 = _context5["catch"](0);
               if (_context5.t0.response && _context5.t0.response.status != 422) {
                 _this5.$toast("error", _context5.t0.message);
               }
-            case 15:
+            case 16:
+              _context5.prev = 16;
+              _this5.saving = false;
+              return _context5.finish(16);
+            case 19:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[0, 12]]);
+        }, _callee5, null, [[0, 13, 16, 19]]);
+      }))();
+    },
+    cerrarBalance: function cerrarBalance() {
+      var _this6 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var _yield$_this6$form$po, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.prev = 0;
+              _this6.saving = true;
+              _this6.form.IdBalanceHidrico = _this6.balance.IdBalanceHidrico;
+              _context6.next = 5;
+              return _this6.form.post("/enfermeria/balance-hidrico/cerrar");
+            case 5:
+              _yield$_this6$form$po = _context6.sent;
+              data = _yield$_this6$form$po.data;
+              _this6.balance = data.data;
+              _this6.$emit("submited", {
+                action: 'edit',
+                item: data.data
+              });
+              _this6.$toast('success', 'Balance cerrado.');
+              _context6.next = 15;
+              break;
+            case 12:
+              _context6.prev = 12;
+              _context6.t0 = _context6["catch"](0);
+              _this6.$toast("error", _context6.t0.message);
+            case 15:
+              _context6.prev = 15;
+              _this6.dialog = false;
+              _this6.saving = false;
+              return _context6.finish(15);
+            case 19:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 12, 15, 19]]);
       }))();
     }
   }
@@ -104188,7 +104243,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         item = _ref.item;
       if (action == 'edit') {
         var index = this.items.findIndex(function (x) {
-          return x.IdPuntoCarga == item.IdPuntoCarga;
+          return x.IdBalanceHidrico == item.IdBalanceHidrico;
         });
         this.items.splice(index, 1, item);
       } else if (action == 'delete') {
@@ -104226,16 +104281,9 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    parametros: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    },
     IdAtencion: {
       type: Number
     },
-    //IdBalanceHidrico: {type: Number},
     balance: {
       type: Object
     },
@@ -104244,6 +104292,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    action: {
+      type: String
     }
   },
   data: function data() {
@@ -104297,6 +104348,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       deep: true
     }
   },
+  computed: {
+    totalesTurno: function totalesTurno() {
+      var totalesPorTurno = this.detalle.reduce(function (acc, item) {
+        var Turno = item.Turno,
+          Total = item.Total;
+        if (!acc[Turno]) {
+          acc[Turno] = parseFloat(Total);
+        } else {
+          acc[Turno] += parseFloat(Total);
+        }
+        return acc;
+      }, {});
+      return totalesPorTurno;
+    }
+  },
   methods: {
     clearForm: function clearForm() {
       var _this = this;
@@ -104322,7 +104388,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context.prev = 0;
               _this2.saving = true;
               _context.next = 4;
-              return axios.post("/enfermeria/balance-hidrico", _objectSpread({
+              return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
                 IdAtencion: _this2.IdAtencion,
                 Valor: valor,
                 Turno: index,
@@ -104333,27 +104399,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              if (!_this2.balance) {
-                _this2.$emit('update:balance', data.Balance);
-              }
-              _this2.poblarDatos(data.Detalle);
+              _this2.$emit('update:detalle', data.data, 'E');
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 15;
+              _context.next = 14;
               break;
-            case 11:
-              _context.prev = 11;
+            case 10:
+              _context.prev = 10;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 15:
-              _context.prev = 15;
+            case 14:
+              _context.prev = 14;
               _this2.saving = false;
-              return _context.finish(15);
-            case 18:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 11, 15, 18]]);
+        }, _callee, null, [[0, 10, 14, 17]]);
       }))();
     },
     cancel: function cancel() {},
@@ -104572,19 +104635,10 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    parametros: {
-      type: Array,
-      "default": function _default() {
-        return [];
-      }
-    },
     IdAtencion: {
       type: Number
     },
     balance: {
-      type: Object
-    },
-    formCabecera: {
       type: Object
     },
     detalle: {
@@ -104592,6 +104646,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    action: {
+      type: String
     }
   },
   components: {},
@@ -104645,6 +104702,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       deep: true
     }
   },
+  computed: {
+    totalesTurno: function totalesTurno() {
+      var totalesPorTurno = this.detalle.reduce(function (acc, item) {
+        var Turno = item.Turno,
+          Total = item.Total;
+        if (!acc[Turno]) {
+          acc[Turno] = parseFloat(Total);
+        } else {
+          acc[Turno] += parseFloat(Total);
+        }
+        return acc;
+      }, {});
+      return totalesPorTurno;
+    }
+  },
   methods: {
     clearForm: function clearForm() {
       var _this = this;
@@ -104663,13 +104735,28 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     saveValor: function saveValor(valor, index, IdParametro) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this2$balance, _yield$axios$post, data;
+        var detalle, _this2$balance, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _context.prev = 0;
+              detalle = _this2.detalle;
+              if (!(valor == '' || valor == 0)) {
+                _context.next = 8;
+                break;
+              }
+              //this.$set(this, 'detalle', [])
+              _this2.clearForm();
+              //this.poblarDatos(detalle)
+              _this2.$set(_this2, 'detalle', detalle);
+              //this.$emit('update:balance', detalle)
+              _this2.$toast('info', 'Ingrese un valor > 0 ');
+              console.log('detalle::' + JSON.stringify(_this2.detalle));
+              _this2.poblarDatos(detalle);
+              return _context.abrupt("return");
+            case 8:
+              _context.prev = 8;
               _this2.saving = true;
-              _context.next = 4;
+              _context.next = 12;
               return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
                 IdAtencion: _this2.IdAtencion,
                 Valor: valor,
@@ -104678,32 +104765,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                 IdBalanceHidrico: (_this2$balance = _this2.balance) === null || _this2$balance === void 0 ? void 0 : _this2$balance.IdBalanceHidrico,
                 Tipo: 'I'
               }, _this2.form2.data()));
-            case 4:
+            case 12:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              /*if (!this.balance) {
-                  this.$emit('update:balance', data.Balance); 
-                  //this.$set(this,'balance', data.Balance);
-              }*/
-
-              _this2.poblarDatos(data.data);
+              _this2.$emit('update:detalle', data.data, 'I');
               _this2.$toast('success', 'Valor registrado');
-              _context.next = 14;
+              _context.next = 22;
               break;
-            case 10:
-              _context.prev = 10;
-              _context.t0 = _context["catch"](0);
+            case 18:
+              _context.prev = 18;
+              _context.t0 = _context["catch"](8);
               console.error(_context.t0.message);
               _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 14:
-              _context.prev = 14;
+            case 22:
+              _context.prev = 22;
               _this2.saving = false;
-              return _context.finish(14);
-            case 17:
+              return _context.finish(22);
+            case 25:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 10, 14, 17]]);
+        }, _callee, null, [[8, 18, 22, 25]]);
       }))();
     },
     cancel: function cancel() {},
@@ -227847,6 +227929,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "render", function() { return render; });
 /* harmony export (binding) */ __webpack_require__.d(__webpack_exports__, "staticRenderFns", function() { return staticRenderFns; });
 var render = function render() {
+  var _vm$balance, _vm$balance2, _vm$balance3;
   var _vm = this,
     _c = _vm._self._c;
   return _c("v-dialog", {
@@ -227885,9 +227968,14 @@ var render = function render() {
   }, [_c("v-row", [_c("v-col", {
     staticClass: "pb-0",
     attrs: {
-      cols: "12"
+      cols: "6"
     }
   }, [_c("label", [_c("strong", [_vm._v("Paciente:")])]), _vm._v("\n                    " + _vm._s(_vm.Atencion.Paciente.ApellidosNombres) + "\n                ")]), _vm._v(" "), _c("v-col", {
+    staticClass: "pb-0",
+    attrs: {
+      cols: "6"
+    }
+  }, [_c("label", [_c("strong", [_vm._v("Estancia:")])]), _vm._v("\n                    " + _vm._s((_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.Estancia) + "\n                ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pt-0",
     attrs: {
       cols: "5"
@@ -227899,6 +227987,7 @@ var render = function render() {
       type: "number",
       label: "Peso",
       "hide-details": "auto",
+      readonly: !!((_vm$balance2 = _vm.balance) !== null && _vm$balance2 !== void 0 && _vm$balance2.IdBalanceHidrico),
       error: _vm.form.errors.has("Peso"),
       "error-messages": _vm.form.errors.get("Peso")
     },
@@ -227920,6 +228009,7 @@ var render = function render() {
       outlined: "",
       type: "number",
       label: "Superficie Corporal",
+      readonly: !!((_vm$balance3 = _vm.balance) !== null && _vm$balance3 !== void 0 && _vm$balance3.IdBalanceHidrico),
       "hide-details": "auto",
       error: _vm.form.errors.has("Sc"),
       "error-messages": _vm.form.errors.get("Sc")
@@ -227944,7 +228034,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.aperturar();
+        return _vm.aperturarBalance();
       }
     }
   }, [_vm._v("Aperturar")]) : _vm._e()], 1)], 1), _vm._v(" "), _vm.action != "create" ? [_c("v-tabs", {
@@ -227971,31 +228061,31 @@ var render = function render() {
   }, [_vm.info ? _c("Ingreso", {
     ref: "ingreso",
     attrs: {
-      formCabecera: _vm.form,
       detalle: _vm.detalleIngreso,
       IdAtencion: _vm.IdAtencion,
-      balance: _vm.balance
+      balance: _vm.balance,
+      action: _vm.action
     },
     on: {
       historial: function historial($event) {
         return _vm.$refs.historial.open($event);
       },
-      "update:balance": _vm.updateBalance
+      "update:detalle": _vm.updateDetalle
     }
   }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
     staticClass: "mt-3"
   }, [_vm.info ? _c("Egreso", {
     attrs: {
-      formCabecera: _vm.form,
       detalle: _vm.detalleEgreso,
       IdAtencion: _vm.IdAtencion,
-      balance: _vm.balance
+      balance: _vm.balance,
+      action: _vm.action
     },
     on: {
       historial: function historial($event) {
         return _vm.$refs.historial.open($event);
       },
-      "update:balance": _vm.updateBalance
+      "update:detalle": _vm.updateDetalle
     }
   }) : _vm._e()], 1)], 1)] : _vm._e()], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "edit" /*|| action == 'create'*/ && _vm.info ? _c("v-btn", {
     attrs: {
@@ -228004,7 +228094,7 @@ var render = function render() {
     },
     on: {
       click: function click($event) {
-        return _vm.onSubmit();
+        return _vm.cerrarBalance();
       }
     }
   }, [_vm._v("Cerrar Balance")]) : _vm._e(), _vm._v(" "), _vm.action == "delete" && _vm.info ? _c("v-btn", {
@@ -229173,7 +229263,9 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIAF)))])], 2), _vm._v(" "), _vm._m(2)])])]);
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIAF)))])], 2), _vm._v(" "), _c("tr", {
+    staticClass: "text-center"
+  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td")])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -229200,11 +229292,11 @@ var staticRenderFns = [function () {
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("tr", [_c("td", {
+  return _c("td", {
     attrs: {
       colspan: "2"
     }
-  }, [_c("strong", [_vm._v("TOTAL DE EGRESOS")])]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
+  }, [_c("strong", [_vm._v("TOTAL DE EGRESOS")])]);
 }];
 render._withStripped = true;
 
@@ -230337,7 +230429,9 @@ var render = function render() {
         small: ""
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
-  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _vm._m(2)])])]);
+  }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _c("tr", {
+    staticClass: "text-center"
+  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td")])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -230361,13 +230455,11 @@ var staticRenderFns = [function () {
 }, function () {
   var _vm = this,
     _c = _vm._self._c;
-  return _c("tr", {
-    staticClass: "text-center"
-  }, [_c("td", {
+  return _c("td", {
     attrs: {
       colspan: "3"
     }
-  }, [_c("strong", [_vm._v("TOTAL DE INGRESOS")])]), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td"), _vm._v(" "), _c("td")]);
+  }, [_c("strong", [_vm._v("TOTAL DE INGRESOS")])]);
 }];
 render._withStripped = true;
 

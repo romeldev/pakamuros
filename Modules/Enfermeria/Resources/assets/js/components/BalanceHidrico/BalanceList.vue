@@ -139,7 +139,7 @@ export default {
 
         updateItem({action, item}){
             if(action=='edit'){
-                const index = this.items.findIndex(x => x.IdPuntoCarga==item.IdPuntoCarga)
+                const index = this.items.findIndex(x => x.IdBalanceHidrico==item.IdBalanceHidrico)
                 this.items.splice(index, 1, item)                                
             } else if(action=='delete'){
                 const index = this.items.findIndex(x => x.IdBalanceHidrico==item)

@@ -484,11 +484,11 @@
                     <td class="text-center">{{ totalParametro(form.DIAF) }}</td> 
                 </tr>
 
-                <tr>
+                <tr class="text-center">
                     <td colspan="2"><strong>TOTAL DE EGRESOS</strong></td>
-                    <td></td>
-                    <td></td>
-                    <td></td> 
+                    <td>{{ totalesTurno[0] }}</td>
+                    <td>{{ totalesTurno[1] }}</td>
+                    <td>{{ totalesTurno[2] }}</td> 
                     <td></td> 
                 </tr>
 
@@ -505,11 +505,10 @@
 export default {
 
     props: {
-        parametros: { type: Array, default: () => []},
         IdAtencion: { type: Number },
-        //IdBalanceHidrico: {type: Number},
         balance: { type: Object },
         detalle: { type: Array, default: () => []},
+        action: { type: String}
     },
     
     data() {
@@ -575,6 +574,24 @@ export default {
         },
     },
 
+    computed: {
+
+        totalesTurno(){
+            const totalesPorTurno = this.detalle.reduce((acc, item) => {
+            const { Turno, Total } = item;
+            if (!acc[Turno]) {
+                acc[Turno] = parseFloat(Total);
+            } else {
+                acc[Turno] += parseFloat(Total);
+            }
+            return acc;
+            }, {});
+
+            return totalesPorTurno
+        }
+
+    },
+
     methods: {
 
         clearForm() {
@@ -592,7 +609,7 @@ export default {
         async saveValor(valor,index,IdParametro){
             try {
                 this.saving = true
-                const { data } = await axios.post("/enfermeria/balance-hidrico", {
+                const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
                     IdAtencion: this.IdAtencion,
                     Valor : valor,
                     Turno: index,
@@ -601,11 +618,9 @@ export default {
                     Tipo: 'E',
                     ...this.form2.data()
                 });
-                if (!this.balance) {
-                    this.$emit('update:balance', data.Balance); 
-                }
-                this.poblarDatos(data.Detalle)
+                this.$emit('update:detalle', data.data,'E')
                 this.$toast('success', 'Valor registrado')
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrio un error al guardar los datos')

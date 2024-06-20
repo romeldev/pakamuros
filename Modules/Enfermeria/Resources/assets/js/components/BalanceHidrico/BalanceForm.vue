@@ -11,9 +11,13 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <v-col cols="12" class="pb-0">
+                    <v-col cols="6" class="pb-0">
                         <label><strong>Paciente:</strong></label>
                         {{ Atencion.Paciente.ApellidosNombres }}
+                    </v-col>
+                    <v-col cols="6" class="pb-0">
+                        <label><strong>Estancia:</strong></label>
+                        {{ balance?.Estancia }}
                     </v-col>
                     <v-col cols="5" class="pt-0">
                         <v-text-field dense outlined
@@ -21,6 +25,7 @@
                             label="Peso"
                             v-model="form.Peso"
                             hide-details="auto"
+                            :readonly="!!balance?.IdBalanceHidrico"
                             :error="form.errors.has('Peso')"
                             :error-messages="form.errors.get('Peso')"
                         ></v-text-field>
@@ -29,6 +34,7 @@
                         <v-text-field dense outlined
                             type="number"
                             label="Superficie Corporal"
+                            :readonly="!!balance?.IdBalanceHidrico"
                             v-model="form.Sc"
                             hide-details="auto"
                             :error="form.errors.has('Sc')"
@@ -39,7 +45,7 @@
                         <v-btn
                             small
                             color="primary"
-                            @click="aperturar()"
+                            @click="aperturarBalance()"
                             :loading="saving"
                             v-if="(action == 'create' )"
                         >Aperturar</v-btn>
@@ -58,20 +64,20 @@
                             <Ingreso v-if="info"
                             ref="ingreso"
                                 @historial="$refs.historial.open($event)"
-                                @update:balance="updateBalance"
-                                :formCabecera="form"
+                                @update:detalle="updateDetalle"
                                 :detalle="detalleIngreso"
                                 :IdAtencion="IdAtencion" 
-                                :balance="balance" />
+                                :balance="balance" 
+                                :action="action"/>
                         </v-tab-item>
                         <v-tab-item class="mt-3">
                             <Egreso v-if="info"
                                 @historial="$refs.historial.open($event)"
-                                @update:balance="updateBalance"
-                                :formCabecera="form"
+                                @update:detalle="updateDetalle"
                                 :detalle="detalleEgreso"
                                 :IdAtencion="IdAtencion"
-                                :balance="balance" />
+                                :balance="balance"
+                                :action="action" />
                         </v-tab-item>
                     </v-tabs-items>
                 </template>
@@ -81,7 +87,7 @@
                 <v-spacer></v-spacer>
                 <v-btn
                     color="primary"
-                    @click="onSubmit()"
+                    @click="cerrarBalance()"
                     :loading="saving"
                     v-if="(action == 'edit' /*|| action == 'create'*/) && info"
                 >Cerrar Balance</v-btn>
@@ -130,6 +136,7 @@ export default {
                 Peso: null,
                 Sc: null,
                 IdAtencion: null,
+                IdBalanceHidrico: null,
             }),
 
             
@@ -148,6 +155,10 @@ export default {
         //console.log('atencion::'+JSON.stringify(this.Atencion));
     },
 
+    computed: {
+
+    },
+
     methods: {
         async open({action, item=null}){
 
@@ -159,6 +170,8 @@ export default {
             this.action = action
 
             if(action != 'create'){
+                //console.log('item:'+JSON.stringify(item));
+                this.form.fill(item)
                 await this.getData()
             }
             this.info = true
@@ -195,6 +208,7 @@ export default {
                 const {data} = await this.form.get('/enfermeria/balance-hidrico/detalle', {params})
                 this.detalleIngreso = data.Ingreso
                 this.detalleEgreso  = data.Egreso
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', error.message)
@@ -214,12 +228,22 @@ export default {
             } 
         },
 
-        updateBalance(newBalance) {
-            this.balance = newBalance;
+        updateDetalle(newBalance, tipo) {
+
+            if(tipo == 'I') this.$set(this, 'detalleIngreso', newBalance)
+            else this.$set(this, 'detalleEgreso', newBalance)
+            /*this.balance = newBalance;
             this.$emit("submited", {
                 action: 'create',
                 item: newBalance,
-            });
+            });*/
+            //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso))
+            //this.$set(this, 'detalleIngreso', [])
+            //console.log('ba::'+JSON.stringify(newBalance))
+            //this.$set(this, 'detalleIngreso', [newBalance])
+
+            //console.log('detalle ingreso22::'+JSON.stringify(this.detalleIngreso));
+            //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso));
         },
 
         async onSubmit(){
@@ -247,25 +271,48 @@ export default {
 
         },
 
-        async aperturar(){
+        async aperturarBalance(){
 
             try {
+                this.saving = true
                 this.form.IdAtencion = this.IdAtencion
                 const { data } = await this.form.post("/enfermeria/balance-hidrico",)
                 this.balance = data.data
-                //this.dialog = false
-                console.log('data::'+JSON.stringify(data.data))
                 this.$emit("submited", {
                     action: 'create',
                     item: data.data,
                 });
                 this.action = 'edit'
+                this.$toast('success','Balance aperturado')
                 
             } catch (error) {
                 
                 if (error.response && error.response.status != 422) {
                     this.$toast("error", error.message);
                 }
+            } finally{
+                this.saving = false
+            }
+        },
+
+        async cerrarBalance(){
+
+            try {
+
+                this.saving = true
+                this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
+                const { data } = await this.form.post("/enfermeria/balance-hidrico/cerrar",)
+                this.balance = data.data
+                this.$emit("submited", {
+                    action: 'edit',
+                    item: data.data,
+                });
+                this.$toast('success','Balance cerrado.')
+            } catch (error) {
+                this.$toast("error", error.message);
+            } finally{
+                this.dialog = false
+                this.saving = false
             }
         },
 
