@@ -45,7 +45,7 @@ class AdmisionRequest extends FormRequest
 
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
-            $rules['NroReferenciaOrigen'] = ['required', 'digits:8'];
+            $rules['NroReferenciaOrigen'] = ['required'];
             $rules['IdEstablecimientoOrigen'] = 'required';
         }
 

@@ -15,25 +15,21 @@ class Egreso24Resource extends JsonResource
     public function toArray($request)
     {
         return [
+            'IdEgreso' => $this->IdEgreso,
             'IdAtencion' => $this->IdAtencion,
             'IdResponsable' => $this->IdResponsable,
             'IdEstancia' => $this->IdEstancia,
             'SecEstancia' => $this->SecEstancia,
             'FechaRegistro' => $this->FechaRegistro,
-            'Reponsable' => $this->Responsable->ApellidosNombres,
+            'Responsable' => $this->Responsable->UserAbrev,
 
-            'Diuresis' => $this->getDetalle('DIUR'),
-            'Deposicion' => $this->getDetalle('DEP'),
-            'Vomito' => $this->getDetalle('VOM'),
-            'Aspiracion' => $this->getDetalle('ASP'),
-            'Drenaje' => $this->getDetalle('DRE01'),
-            'Otros1' => $this->getDetalle('OE01'),
-            'Otros2' => $this->getDetalle('OE02'),
+            'Detalles' => $this->Detalles->map(function($detalle) {
+                return [
+                    'Codigo' => $detalle->Codigo,
+                    'Valor' => $detalle->Valor,
+                    'Descripcion' => $detalle->Descripcion,
+                ];
+            }),
         ];
-    }
-
-    public function getDetalle($codigo)
-    {
-
     }
 }

@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Enfermeria\Models\BalanceHidricoParametro;
 
 class Egreso24Request extends FormRequest
 {
@@ -26,10 +27,27 @@ class Egreso24Request extends FormRequest
             'IdEstancia' => 'required|integer',
             'FechaRegistro' => 'required|date',
             'Detalles' => 'required|array|min:1',
-            'Detalles.*.Codigo' => 'required|string',
-            'Detalles.*.Valor' => 'required|numeric',
-            'Detalles.*.Descripcion' => 'required|string',
         ];
+
+        if(is_array($this->Detalles) && count($this->Detalles) > 0) {
+            $parametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
+            
+            foreach ($this->Detalles as $key => $detalle) {
+
+                
+
+                if( in_array($detalle['Codigo'], ['OE01', 'OE02']) && trim($detalle['Valor'])!=='' ) {
+                    $rules['Detalles.'.$key.'.Codigo'] = 'required|string';
+                    $rules['Detalles.'.$key.'.Valor'] = 'nullable|numeric';
+                    $rules['Detalles.'.$key.'.Descripcion'] = 'required|string';
+                }else {
+                    $rules['Detalles.'.$key.'.Codigo'] = 'required|string';
+                    $rules['Detalles.'.$key.'.Valor'] = 'nullable|numeric';
+                    $rules['Detalles.'.$key.'.Descripcion'] = 'nullable|string';
+                }
+
+            }
+        }
 
         return $rules;
     }

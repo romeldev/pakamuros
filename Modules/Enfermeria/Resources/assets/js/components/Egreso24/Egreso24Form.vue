@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="360" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -21,38 +21,62 @@
                         ></v-text-field>
                     </v-col>
                     <v-col cols="12">
-                        <table width="100%" border="0">
-                            <thead>
-                                <tr>
-                                    <th class="center" width="150">DESCRIPCIÓN</th>
-                                    <th class="center">VALOR</th>
-                                </tr>
-                            </thead>
+                        <v-card outlined>
+                            <!-- <v-select dense outlined
+                                :items="meta.Parametros"
+                                item-text="Descripcion"
+                                item-value="Codigo"
+                                type="datetime-local"
+                                hide-details="auto"
+                            ></v-select> -->
+                            <table class="table custom-table mb-0" dense>
+                                <thead>
+                                    <tr>
+                                        <th class="center">DESCRIPCIÓN</th>
+                                        <th class="center" width="150">VALOR</th>
+                                    </tr>
+                                </thead>
+    
+                                <tbody>
+                                    <tr v-for="(detalle, key) in form.Detalles" :key="key">
+                                        <td>
+                                            <input
+                                                v-model="detalle.Descripcion"
+                                                :class="{
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Detalles.${key}.Descripcion`)
+                                                }"
+                                                :title="form.errors.get(`Detalles.${key}.Descripcion`)"
+                                                :readonly="!detalle.Editable"
+                                                :placeholder="detalle.Editable? 'otros': ''"
+                                                :tabindex="detalle.Editable? 0: -1"
+                                            >
+                                        </td>
+                                        <td>
+                                            <input
+                                                type="number"
+                                                v-model="detalle.Valor"
+                                                :class="{
+                                                    'input-grey': true,
+                                                    'input-cell': true,
+                                                    'input-invalid': form.errors.has(`Detalles.${key}.Valor`)
+                                                }"
+                                                :title="form.errors.get(`Detalles.${key}.Valor`)"
+                                            >
+                                        </td>
+                                    </tr>
+                                </tbody>
+    
+                                <tfoot>
+                                    <tr>
+                                        <th>TOTAL</th>
+                                        <th>{{_total}}</th>
+                                    </tr>
+                                </tfoot>
+            
+                            </table>
+                        </v-card>
 
-                            <tbody>
-                                <tr v-for="(detalle, key) in form.Detalles" :key="detalle.Codigo">
-                                    <td>
-                                        <v-input dense hide-details="auto">{{ detalle.Descripcion+' - '+key }}</v-input>
-                                    </td>
-                                    <td>
-                                        <v-text-field dense outlined
-                                            v-model="detalle.Valor"
-                                            hide-details="auto"
-                                            :error="form.errors.has(`Detalles.${key}.Valor`)"
-                                            :error-messages="form.errors.get(`Detalles.${key}.Valor`)"
-                                        ></v-text-field>
-                                    </td>
-                                </tr>
-                            </tbody>
-
-                            <tfoot>
-                                <tr>
-                                    <th>TOTAL</th>
-                                    <th>{{_total}}</th>
-                                </tr>
-                            </tfoot>
-        
-                        </table>
                     </v-col>
                 </v-row>
 
@@ -108,15 +132,12 @@ export default {
 
     computed: {
         _total(){
-            let diuresis = isNaN(parseFloat(this.form.Diuresis)) ? 0 : parseFloat(this.form.Diuresis);
-            let deposicion = isNaN(parseFloat(this.form.Deposicion)) ? 0 : parseFloat(this.form.Deposicion);
-            let vomito = isNaN(parseFloat(this.form.Vomito)) ? 0 : parseFloat(this.form.Vomito);
-            let aspiracion = isNaN(parseFloat(this.form.Aspiracion)) ? 0 : parseFloat(this.form.Aspiracion);
-            let drenaje = isNaN(parseFloat(this.form.Drenaje)) ? 0 : parseFloat(this.form.Drenaje);
-            let otros1 = isNaN(parseFloat(this.form.Otros1)) ? 0 : parseFloat(this.form.Otros1);
-            let otros2 = isNaN(parseFloat(this.form.Otros2)) ? 0 : parseFloat(this.form.Otros2);
+            const total = this.form.Detalles.reduce((acc, item) => {
+                const valor = isNaN(parseFloat(item.Valor)) ? 0 : parseFloat(item.Valor)
+                return acc + valor
+            }, 0)
 
-            return diuresis + deposicion + vomito + aspiracion + drenaje + otros1 + otros2;
+            return total
         }
     },
 
@@ -136,13 +157,24 @@ export default {
                 this.form.Detalles = this.meta.Parametros.map( item => {
                     return {
                         Codigo: item.Codigo,
-                        Descripcion: item.Descripcion,
                         Editable: item.Editable,
+                        Descripcion: item.Editable? null: item.Descripcion,
                         Valor: null,
                     }
                 })
             }else{
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+                const itemTmp = JSON.parse(JSON.stringify(item))
+                itemTmp.FechaRegistro = this.$moment(itemTmp.FechaRegistro).format('YYYY-MM-DD HH:mm')
+                itemTmp.Detalles = this.meta.Parametros.map( param => {
+                    const detalle = item.Detalles.find( d => d.Codigo == param.Codigo)
+                    return {
+                        Codigo: param.Codigo,
+                        Editable: param.Editable,
+                        Descripcion: param.Editable? (detalle?.Descripcion || null): param.Descripcion,
+                        Valor: detalle? detalle.Valor: null,
+                    }
+                })
+                this.form.fill(itemTmp)
             }
         },
 
@@ -159,7 +191,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdSignoVital}`
+                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdEgreso}`
                 const { data } = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){
@@ -191,6 +223,7 @@ export default {
                 }
                 const {data} = await this.form.get('/enfermeria/common', {params})
                 this.meta = data
+                this.loadedMeta = true
             } catch (error) {
                 this.$toast('error', 'Ocurrion un error al cargar los metadatos')
             } finally {
@@ -202,5 +235,35 @@ export default {
 </script>
 
 <style scoped>
+    .custom-table >>> td {
+        padding: 0 !important;
 
+    }
+
+    .input-cell {
+        width: 100% !important;
+        outline: 0 !important;
+
+        text-align-last: left !important;
+
+        /* alto total de la celda */
+        height: 36px !important;
+        padding-left: 5px !important;
+    }
+
+    .input-cell:focus {
+        border: solid;
+        border-width: 1px !important;
+        border-color: #2B81D6 !important
+    }
+
+    .input-invalid {
+        border: solid;
+        border-width: 1px !important;
+        border-color: red !important
+    }
+
+    .input-grey {
+        background-color: #e8e8e8 !important;
+    }
 </style>

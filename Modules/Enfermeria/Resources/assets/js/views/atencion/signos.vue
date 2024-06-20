@@ -1,9 +1,12 @@
 <template>
     <v-row>
-        <v-col cols="12" sm="6" md="8">
+        <v-col cols="12" class="pb-0">
+            <v-btn x-small color="orange" class="mt-2" dark @click="goGraficaSV()">Hoja gráfica de signos vitales de efermería</v-btn>
+        </v-col>
+        <v-col cols="12">
             <SingosVitales :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
         </v-col>
-        <v-col cols="12" sm="6" md="4">
+        <v-col cols="12">
             <Egresos24
                 :IdAtencion="atencion.IdAtencion"
                 :IdEstancia="estancia.IdEstancia"
@@ -31,6 +34,13 @@ export default {
             estancia: (state) => state.enfermeria.atencion.atencion?.EstanciaActual || {},
         }),
     },
+
+    methods: {
+        goGraficaSV() {
+            const path = '/enfermeria/grafica-sv?IdAtencion='+this.atencion.IdAtencion
+            window.open(path, '_blank')
+        },
+    }
 }
 </script>
 

@@ -215,6 +215,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function getIdEstadoAttribute()
+    {
+        return $this->idEstadoAtencion;
+    }
+
+    public function setIdEstadoAttribute($value)
+    {
+        $this->attributes['idEstadoAtencion'] = $value;
+    }
+
     public function getTieneEgresoAttribute()
     {
         return !!$this->FechaEgreso;
@@ -608,6 +618,21 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function estanciaInicial()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderBy('Secuencia')
+            ->withDefault(['Secuencia' => 1]);
+    }
+
+    public function estanciaFinal()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderByDesc('Secuencia')
+            ->withDefault();
+    }
+
     public function estanciasDx(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion')->orderBy('Secuencia');

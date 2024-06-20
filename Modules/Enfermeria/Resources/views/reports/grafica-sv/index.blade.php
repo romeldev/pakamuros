@@ -13,105 +13,22 @@
 <body>
 
     @php
-
         $logoHospital = logoHospital('base64');
         $logoRegion = logoRegion('base64');
 
-        $fakeData = function($min, $max, $cant=21) {
-            $arr = [];
-            for ($i = 0; $i < $cant; $i++) {
-
-                $x = $i + mt_rand(100000, 900000)/1000000.0;
-
-                $y = rand($min, $max) + mt_rand(100000, 900000)/1000000.0;
-
-                $arr[] = [$x, $y];
-            }
-
-            return $arr;
-        };
-
-
-
         $wCell = 30;
-
         $hCell = 20;
-
         $hCell2 = 28;
-
-
         $fontSize = 10;
-
-
         $totalRows = 67;
-
 
         $wc = 30; //ancho de la grilla
         $hc = 11; //alto de la grilla
-
         $x0 = 9 * $wc;
         $y0 = 67 * $hc;
 
-
-
-        
-        $datasets = [
-            // 'PA' => [
-            //     'minValue' => 0,
-            //     'maxValue' => 300,
-            //     'center' => [15, 121],
-            //     'color' => 'grey',
-            //     'circle' => false,
-            //     'data' => [],
-            //     'minCell' => 36,
-            //     'maxCell' => 66,
-            // ],
-            'TEMP' => [
-                'minValue' => 35,
-                'maxValue' => 41,
-                'center' => [105, 286],
-                'color' => 'green',
-                'circle' => true,
-                'data' => $fakeData(35, 40),
-                // 'data' => [
-                //     [0.5, 40],
-                //     [0.7, 40],
-                //     [1.5, 36],
-                //     [2.5, 37],
-                //     [3.5, 41.5],
-                //     [4.5, 34.5],
-                // ],
-                'minCell' => 36, //celda de referencia
-                'maxCell' => 66,
-            ],
-            'FC' => [
-                'minValue' => 40,
-                'maxValue' => 160,
-                'center' => [195, 616],
-                'color' => 'red',
-                'circle' => true,
-                'data' => $fakeData(40, 160),
-                'minCell' => 1,
-                'maxCell' => 61
-            ],
-            'FR' => [
-                'minValue' => 10,
-                'maxValue' => 70,
-                'center' => [105, 671],
-                'color' => 'blue',
-                'circle' => true,
-                'data' => $fakeData(10, 70),
-                'minCell' => 1,
-                'maxCell' => 31,
-            ],
-        ];
-
-
-        // dd($datasets);
-
-        
-
-        
+        $pesosTallas = array_values($datos['PesosTallas']);
+        $egresos24 = array_values($datos['Egresos24']);
     @endphp
 
 
@@ -158,9 +75,6 @@
         ";   
     @endphp
 
-
-
-
     <div class="container">
 
         <svg class="svg-sv">
@@ -172,12 +86,26 @@
                         'y' => $dataset['center'][1],
                     ])
                 @endif
+
+
                 @if (count($dataset['data']))
-                    @include('enfermeria::reports.grafica-sv.polyline', [
-                        'dataset' => $dataset,
-                    ])
+                    @if($dataset['type']=='lineas')
+                        @include('enfermeria::reports.grafica-sv.polyline', [
+                            'dataset' => $dataset,
+                        ])
+                    @endif
+                    @if($dataset['type']=='barras')
+                        @include('enfermeria::reports.grafica-sv.barras', [
+                            'dataset' => $dataset,
+                        ])
+                    @endif
                 @endif
+
+
             @endforeach
+
+            @include('enfermeria::reports.grafica-sv.linea-control')
+
         </svg>
 
         <table class="table ">
@@ -217,28 +145,42 @@
     
             <!-- CABECERA -->
             <tr>
-                <td class="cell nb" rowspan="5" colspan="3">
+                <td class="cell nb" colspan="3">
                     <img src="{{ $logoHospital }}" alt="hospital" width="100%">
                 </td>
-                <td class="cell nb title" rowspan="5" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE ENFERMERIA</td>
-                <td class="cell nb br" rowspan="5" colspan="3" style="padding:1px">
+                <td class="cell nb title" colspan="15">HOJA GRÁFICA DE SIGNOS VITALES <br>DE ENFERMERIA</td>
+                <td class="cell nb br" colspan="3" style="padding:1px">
                     <img src="{{ $logoRegion }}" alt="region" width="100%">
                 </td>
-                <td class="cell" colspan="9">ALERGIA A MEDICAMENTOS</td>
+                <td class="cell" colspan="9">
+                    <div style="background: none; min-height: 105px !important">
+                        <div class="text-center text-bold" style="height: 21px !important">ALERGIA A MEDICAMENTOS</div>
+                        <div class="text-center" style="height: 21px !important; padding-left: 5px;">
+                            <label style="margin-right: 50px">
+                                <span>SI</span>
+                                <div class="cuadrado"></div>
+                            </label>
+        
+                            <label>
+                                <span>NO</span>
+                                <div class="cuadrado"></div>
+                            </label>
+                        </div>
+                        <div class="text-left" style="height: 42px !important; padding-left: 5px;">ESPECIFÍQUE:</div>
+                        <div class="text-left" style="height: 21px !important; padding-left: 5px;">
+                            <b>INGRESO DE INGRESO: </b> {{ $atencion->FechaHoraIngreso->format('d/m/Y H:i') }}
+                        </div>
+                    </div>
+                </td>
             </tr>
-            <tr>
-                <td class="cell text-left" colspan="9">SI/NO</td>
-            </tr>
-            <tr>
-                <td class="cell text-left" colspan="9">ESPECIFÍQUE:</td>
-            </tr>
-            <tr>
-                <td class="cell text-left" colspan="9">FECHA</td>
-            </tr>
-            <tr>
-                <td class="cell text-left" colspan="9">INGRESO</td>
-            </tr>
+     
 
+
+            @php
+                $fechaInicio = $datos['FechaInicio'];
+                $edad = $fechaInicio->diffInYears($atencion->Paciente->FechaNacimiento);
+                $filiacion = $atencion->DatosAdicionales->SisFiliacion;
+            @endphp
             <!-- PACIENTE -->
             <tr class="bg-grey">
                 <td class="cell" colspan="6">APELLIDO PATERNO</td>
@@ -249,12 +191,12 @@
                 <td class="cell" colspan="6">HC</td>
             </tr>
             <tr>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="6"></td>
+                <td class="cell" colspan="6">{{ $atencion->Paciente->ApellidoPaterno }}</td>
+                <td class="cell" colspan="6">{{ $atencion->Paciente->ApellidoMaterno }}</td>
+                <td class="cell" colspan="6">{{ $atencion->Paciente->Nombres }}</td>
+                <td class="cell" colspan="3">{{ $edad }}</td>
+                <td class="cell" colspan="3">{{ $atencion->Paciente->Sexo->Descripcion }}</td>
+                <td class="cell" colspan="6">{{ $atencion->Paciente->NumeroHistoria }}</td>
             </tr>
             
             <!-- break -->
@@ -269,26 +211,28 @@
                 <td class="cell" colspan="6">N° DE SEGURO</td>
             </tr>
             <tr>
-                <td class="cell" colspan="6"></td>
+                <td class="cell" colspan="6">{{ $ups }}</td>
                 <td class="cell" colspan="3"></td>
                 <td class="cell" colspan="6"></td>
                 <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="6"></td>
+                <td class="cell" colspan="6">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+                <td class="cell" colspan="6">{{ $filiacion->CodigoAsegurado }}</td>
             </tr>
+
+           
 
             <!-- break -->
             <tr><td colspan="30" class="cell-break"></td></tr>
             <!-- FECHA -->
             <tr>
                 <td class="cell" colspan="9">FECHA</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(0)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(1)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(2)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(3)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(4)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(5)->format('d/m/Y') }}</td>
+                <td class="cell" colspan="3">{{ $fechaInicio->clone()->addDays(6)->format('d/m/Y') }}</td>
             </tr>
             <tr>
                 <td class="cell" colspan="9">Días de hospitalización</td>
@@ -855,7 +799,7 @@
             </tr>
             <!-- 16 (150, 38, 140) -->
             <tr class="nb bl">
-                <td class="nb" rowspan="2">105</td>
+                <td class="nb" rowspan="2">150</td>
                 <td class="nb br"></td>
                 <td class="nb"></td>
                 <td class="nb" rowspan="2">38</td>
@@ -2571,13 +2515,13 @@
             <!-- SATURACION -->
             <tr>
                 <td class="cell" colspan="9">Sat O2 (%)</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $pesosTallas[0]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[1]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[2]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[3]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[4]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[5]['Sato2']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[6]['Sato2']?? null }}</td>
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
@@ -2594,112 +2538,109 @@
             </tr>
             <!-- break -->
             <tr><td colspan="30" class="cell-break bg-grey"></td></tr>
-    
+
+            {{-- EGRESOS EN 24 HORAS --}}
             <!-- Diuresis -->
             <tr>
-                {{-- <td class="cell text-vertical" colspan="3" rowspan="7">
-                    EGRESOS EN<br>24 HORAS
-                </td> --}}
                 <td class="cell" colspan="3" rowspan="7">
                     <img src="{{ asset('build/img/egresos_24h.png')}}" alt="" width="28px">
                 </td>
                 <td class="cell" colspan="6">Diuresis</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['DIUR']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['DIUR']?? null }}</td>
             </tr>
             <!-- Deposición -->
             <tr>
                 <td class="cell" colspan="6">Deposición</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['DEP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['DEP']?? null }}</td>
             </tr>
             <!-- Vómito -->
             <tr>
                 <td class="cell" colspan="6">Vómito</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['VOM']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['VOM']?? null }}</td>
             </tr>
-            
             <!-- Aspiración -->
             <tr>
                 <td class="cell" colspan="6">Aspiración</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['ASP']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['ASP']?? null }}</td>
             </tr>
             <!-- Drenaje -->
             <tr>
                 <td class="cell" colspan="6">Drenaje</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['DRE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['DRE01']?? null }}</td>
             </tr>
-            <!-- Blank -->
+            <!-- Otros #1 -->
             <tr>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="6">Otros #1</td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['OE01']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['OE01']?? null }}</td>
             </tr>
-            <!-- Blank -->
+            <!-- Otros #2 -->
             <tr>
-                <td class="cell" colspan="6"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="6">Otros #2</td>
+                <td class="cell" colspan="3">{{ $egresos24[0]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[1]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[2]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[3]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[4]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[5]['OE02']?? null }}</td>
+                <td class="cell" colspan="3">{{ $egresos24[6]['OE02']?? null }}</td>
             </tr>
-            <!-- PESO -->
+
+            {{-- PESO Y TALLA --}}
             <tr>
                 <td class="cell" colspan="9">PESO</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $pesosTallas[0]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[1]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[2]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[3]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[4]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[5]['Peso']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[6]['Peso']?? null }}</td>
             </tr>
-            <!-- TALLA -->
             <tr>
                 <td class="cell" colspan="9">TALLA</td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
-                <td class="cell" colspan="3"></td>
+                <td class="cell" colspan="3">{{ $pesosTallas[0]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[1]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[2]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[3]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[4]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[5]['Talla']?? null }}</td>
+                <td class="cell" colspan="3">{{ $pesosTallas[6]['Talla']?? null }}</td>
             </tr>
         </table>
 

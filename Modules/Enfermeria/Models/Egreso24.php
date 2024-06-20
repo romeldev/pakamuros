@@ -4,7 +4,7 @@ namespace Modules\Enfermeria\Models;
 
 use App\Models\ModelBase;
 use App\SIGH\Models\Common\Estancia;
-use Illuminate\Contracts\Support\Responsable;
+use Modules\Common\Models\Empleado;
 
 class Egreso24 extends ModelBase {
 
@@ -37,7 +37,7 @@ class Egreso24 extends ModelBase {
 
     public function responsable()
     {
-        return $this->belongsTo(Responsable::class, 'IdResponsable', 'IdEmpleado')->withDefault();
+        return $this->belongsTo(Empleado::class, 'IdResponsable', 'IdEmpleado')->withDefault();
     }
 
     public function estancia()
@@ -66,33 +66,16 @@ class Egreso24 extends ModelBase {
         $this->SecEstancia = $estancia->IdSecuencia;
         $this->FechaRegistro = $request->FechaRegistro;
         $this->save();
-        $this->saveDetalles($request);
+        $this->saveDetalles($request->Detalles);
         return $this;
     }
 
-    public function saveDetalles($request)
+    public function saveDetalles($data)
     {
-        $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
-
-        $pDiuresis = $bhParametros->where('Codigo', 'DIUR')->first();
-        $pDeposicion = $bhParametros->where('Codigo', 'DEP')->first();
-        $pVomito = $bhParametros->where('Codigo', 'VOM')->first();
-        $pAspiracion = $bhParametros->where('Codigo', 'ASP')->first();
-        $pDrenaje = $bhParametros->where('Codigo', 'DRE01')->first();
-        $pOtros1 = $bhParametros->where('Codigo', 'OE01')->first();
-        $pOtros2 = $bhParametros->where('Codigo', 'OE02')->first();
-
-        $detalles = [
-            [ 'Codigo' => $pDiuresis->Codigo, 'Descripcion' => $pDiuresis->Nombre, 'Valor' => $request->Diuresis ],
-            [ 'Codigo' => $pDeposicion->Codigo, 'Descripcion' => $pDeposicion->Nombre, 'Valor' => $request->Deposicion ],
-            [ 'Codigo' => $pVomito->Codigo, 'Descripcion' => $pVomito->Nombre, 'Valor' => $request->Vomito ],
-            [ 'Codigo' => $pAspiracion->Codigo, 'Descripcion' => $pAspiracion->Nombre, 'Valor' => $request->Aspiracion ],
-            [ 'Codigo' => $pDrenaje->Codigo, 'Descripcion' => $pDrenaje->Nombre, 'Valor' => $request->Drenaje ],
-            [ 'Codigo' => $pOtros1->Codigo, 'Descripcion' => $pOtros1->Nombre, 'Valor' => $request->Otros1 ],
-            [ 'Codigo' => $pOtros2->Codigo, 'Descripcion' => $pOtros2->Nombre, 'Valor' => $request->Otros2 ],
-        ];
-
-        $detalles = collect($detalles)->mapWithKeys(function($detalle) {
+        $detalles = collect($data)->filter(function($detalle) {
+            return trim($detalle['Valor']) !== '';
+        })
+        ->mapWithKeys(function($detalle) {
             return [
                 $detalle['Codigo'] => [
                     'Descripcion' => $detalle['Descripcion'],

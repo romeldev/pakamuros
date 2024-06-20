@@ -20,7 +20,7 @@ class Egreso24Controller extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $data = Egreso24::where('IdAtencion', $request->IdAtencion)
-            ->with(['Responsable'])
+            ->with(['Responsable', 'Detalles.Parametro'])
             ->orderBy('FechaRegistro', 'desc')
             ->get();
 
@@ -32,7 +32,7 @@ class Egreso24Controller extends Controller
         DB::connection()->beginTransaction();
         try {
             $egreso24 = (new Egreso24())->saveData($request);
-            return new Egreso24Resource($egreso24);
+            // return new Egreso24Resource($egreso24);
             DB::connection()->commit();
             return new Egreso24Resource($egreso24);
         } catch (\Exception $e) {

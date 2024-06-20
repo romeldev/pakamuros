@@ -71,3 +71,19 @@ tr.nb, td.nb {
 .bg-grey {
     background: rgb(188, 188, 188);
 }
+
+
+.text-left {
+    text-align: left !important;
+}
+
+.text-bold {
+    font-weight: bold;
+}
+
+.cuadrado {
+    width: 10px; /* Ancho del cuadrado */
+    height: 10px; /* Altura del cuadrado */
+    border: 1px solid black; /* Grosor y color del borde */
+    display: inline-block;
+}

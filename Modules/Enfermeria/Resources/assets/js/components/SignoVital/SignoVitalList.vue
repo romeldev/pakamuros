@@ -22,9 +22,7 @@
                 :headers="headers"
                 :items="items"
                 disable-filtering
-                disable-pagination
                 disable-sort
-                hide-default-footer
                 :loading="loading"
             >
                 <template v-slot:[`item.Fecha`]="{ item }" >
@@ -102,7 +100,7 @@ export default {
                 { text: 'Peso', value: 'Peso' },
                 { text: 'Talla', value: 'Talla' },
                 { text: 'Usuario', value: 'Usuario' },
-                { text: 'Evolucion', value: 'IdEvolucion' },
+                // { text: 'Evolucion', value: 'IdEvolucion' },
                 { text: '', value: 'actions' },
             ],
 

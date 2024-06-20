@@ -158,12 +158,12 @@ class CommonController extends Controller
     {
         $parametros = [];
         $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
-        $addParam = function($codigo) use ($bhParametros, &$parametros) {
+        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
             $item = $bhParametros->where('Codigo', $codigo)->first();
             $parametros[] = [
                 'Codigo' => $item->Codigo,
                 'Descripcion' => $item->Nombre,
-                'Editable' => $item->Editable,
+                'Editable' => $editable===null? $item->Editable: $editable,
             ];
         };
 
@@ -171,7 +171,7 @@ class CommonController extends Controller
         $addParam('DEP');
         $addParam('VOM');
         $addParam('ASP');
-        $addParam('DRE01');
+        $addParam('DRE01', false);
         $addParam('OE01');
         $addParam('OE02');
 

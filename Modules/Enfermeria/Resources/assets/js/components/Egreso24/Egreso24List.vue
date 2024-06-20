@@ -18,13 +18,32 @@
                 :headers="headers"
                 :items="items"
                 disable-filtering
-                disable-pagination
                 disable-sort
-                hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): '' }}
+                </template>
+                <template v-slot:[`item.DIUR`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'DIUR')?.Valor }}
+                </template>
+                <template v-slot:[`item.DEP`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'DEP')?.Valor }}
+                </template>
+                <template v-slot:[`item.VOM`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'VOM')?.Valor }}
+                </template>
+                <template v-slot:[`item.ASP`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'ASP')?.Valor }}
+                </template>
+                <template v-slot:[`item.DRE01`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'DRE01')?.Valor }}
+                </template>
+                <template v-slot:[`item.OE01`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'OE01')?.Valor }}
+                </template>
+                <template v-slot:[`item.OE02`]="{ item }" >
+                    {{ item.Detalles.find(x => x.Codigo == 'OE02')?.Valor }}
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item }" >
@@ -81,23 +100,21 @@ export default {
             apiResource: `/enfermeria/egresos24`,
 
             headers: [
-                { text: 'ID', value: 'IdSignoVital' },
-                { text: 'Diuresis', value: 'diuresis' },
-                { text: 'Deposición', value: 'deposicion' },
-                { text: 'Vómito', value: 'vomito' },
-                { text: 'Aspiración', value: 'aspiracion' },
-                { text: 'Drenaje', value: 'drenaje' },
-                { text: 'Otros #1', value: 'otros1' },
-                { text: 'Otros #2', value: 'otros2' },
+                { text: 'ID', value: 'IdEgreso' },
+                { text: 'Fecha', value: 'FechaRegistro' },
+                { text: 'Diuresis', value: 'DIUR' },
+                { text: 'Deposición', value: 'DEP' },
+                { text: 'Vómito', value: 'VOM' },
+                { text: 'Aspiración', value: 'ASP' },
+                { text: 'Drenaje', value: 'DRE01' },
+                { text: 'Otros #1', value: 'OE01' },
+                { text: 'Otros #2', value: 'OE02' },
+                { text: 'Responsable', value: 'Responsable' },
                 { text: '', value: 'actions' },
             ],
 
             items: [],
             itemsLoaded: false,
-
-            form: new Form({
-
-            })
         }
     },
 
@@ -123,7 +140,7 @@ export default {
                 const params = {
                     IdAtencion: this.IdAtencion
                 }
-                const {data} = await this.form.get(this.apiResource, {params})
+                const {data} = await axios.get(this.apiResource, {params})
                 this.items = data.data
                 this.itemsLoaded = true
             } catch (error) {

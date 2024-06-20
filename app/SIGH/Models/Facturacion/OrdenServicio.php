@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\DB;
 
 class OrdenServicio extends ModelSIGH {
 
-    use HasAudit;
+    // use HasAudit;
 
     protected $table = 'FactOrdenServicio';
 
