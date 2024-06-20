@@ -3,23 +3,24 @@
         <v-menu offset-y v-show="_servicio.GeneraFuaEnCita">
             <template v-slot:activator="{ on, attrs }">
                 <v-btn
-                color="primary"
-                dark
-                v-bind="attrs"
-                v-on="on"
+                    :color="_canGenerar? 'warning': 'info'"
+                    dark
+                    v-bind="attrs"
+                    v-on="on"
                 >
+                    <v-icon left>mdi-table</v-icon>
                     FUA
                 </v-btn>
             </template>
             <v-list dense class="my-0">
-                <v-list-item @click="onGenerar()">
+                <v-list-item @click="onGenerar()" v-if="_canGenerar">
                     <v-list-item-title>Generar</v-list-item-title>
                 </v-list-item>
-                <v-list-item @click="onEliminar()">
-                    <v-list-item-title>Eliminar</v-list-item-title>
-                </v-list-item>
-                <v-list-item @click="onReporte()">
+                <v-list-item @click="onReporte()" v-if="_canReporte">
                     <v-list-item-title>Reporte</v-list-item-title>
+                </v-list-item>
+                <v-list-item @click="onEliminar()" v-if="_canEliminar">
+                    <v-list-item-title>Eliminar</v-list-item-title>
                 </v-list-item>
             </v-list>
         </v-menu>
@@ -48,7 +49,19 @@ export default {
 
         _servicio() {
             return this.servicios.find(x => x.IdServicio == this.form.IdServicioIngreso) || {}
-        }
+        },
+
+        _canGenerar(){
+            return this.form.IdFua == null
+        },
+
+        _canEliminar(){
+            return this.form.IdFua != null
+        },
+
+        _canReporte(){
+            return this.form.IdFua != null
+        },
     },
 
     methods: {
@@ -67,7 +80,7 @@ export default {
         },
 
         onReporte() {
-            console.log('onReporte')
+            window.open(`/sis/fuas/${this.form.IdFua}/pdf`, '_blank')
         },
 
         handleFuaForm({action, item}) {

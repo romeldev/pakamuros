@@ -79,6 +79,9 @@ class AtencionFormResource extends JsonResource
             'Paciente' => new PacienteResource($this->Paciente),
 
             'Filiacion' => $this->getFiliacion(),
+
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
         ];
     }
 

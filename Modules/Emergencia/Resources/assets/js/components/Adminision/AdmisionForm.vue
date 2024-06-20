@@ -487,6 +487,7 @@ export default {
                 IdEstadoCuenta: null,
                 IdEstadoAtencion: null,
                 IdFua: null,
+                IdEstadoFua: null,
             }),
 
             servicioIngreso: null,

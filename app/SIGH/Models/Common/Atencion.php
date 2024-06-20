@@ -54,6 +54,7 @@ use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
+use Modules\Enfermeria\Models\SignoVital;
 
 class Atencion extends ModelSIGH
 {
@@ -374,6 +375,16 @@ class Atencion extends ModelSIGH
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function signosVitalesEnf()
+    {
+        return $this->hasMany(SignoVital::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ultimosSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
     }
 
     public function origen()
