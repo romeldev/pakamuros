@@ -66,8 +66,10 @@ class HL7Controller extends Controller
         $msg = new Message($request->message);
         $msh = $msg->getFirstSegmentInstance('MSH');
         $type = $msh->getField(9);
+        $type = $msh->getField(9);
         $hl7 = new Hl7Message([
-            'Type' => implode('^', $type),
+            'Type' => $type[0],
+            'Event' => $type[1],
             'OriAddress' => $request->address,
             'Message' => $request->message,
         ]);
