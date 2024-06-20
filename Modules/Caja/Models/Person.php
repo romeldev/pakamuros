@@ -44,29 +44,42 @@ class Person extends ModelBase
         $type_str = $type == 1 ? 'dni' : 'ruc';
         if ($type_str == 'dni') {
             $resp = WsReniecMQ::basicToPerson($number);
+            if (!$resp || !$resp->success) throw new \Exception($resp->message);
+            $data = (object)$resp->data;
+            $person = new Person();
+            $person->identity_document_type_id = $type;
+            $person->number = $number;
+            $person->name = $data->nombre_completo;
+            $person->department_id = $data->ubigeo[0] ?? 0;
+            $person->province_id = $data->ubigeo[1] ?? 0;
+            $person->district_id = $data->ubigeo[2] ?? 0;
+            $person->address = $data->direccion ?? "";
+            $person->full_address = $data->direccion_completa ?? "";
+            $person->condition = $data->condicion ?? 'HABIDO';
+            $person->state = $data->estado ?? 'ACTIVO';
+            $person->save();
+            return $person;
+
         } else {
             $resp = (object)ServicePersonData::ruc( $number);
             if (!$resp || !$resp->status) throw new \Exception(json_encode($resp));
-            $resp->success = $resp->status;
-            $resp->message = "No se pudo obtener la información del RUC.";
+            if (!$resp->status) throw new \Exception("No se encontró información para el RUC ingresado.");
+            $resp = (object)$resp->data;
+            $person = new Person();
+            $person->identity_document_type_id = $type;
+            $person->number = $number;
+            $person->name = $resp->razon_social;
+            $person->department_id = 0;
+            $person->province_id = 0;
+            $person->district_id = $resp->ubigeo;
+            $person->address = "";
+            $person->full_address = "";
+            $person->condition = $resp->condicion_domicilio;
+            $person->state = $resp->estado_contribuyente;
+            $person->save();
+            $person->updateProveedor();
+            return $person;
         }
-        if (!$resp || !$resp->success) throw new \Exception($resp->message);
-        $data = (object)$resp->data;
-        $person = new Person();
-        $person->identity_document_type_id = $type;
-        $person->number = $number;
-        $trn_name = $data->nombre_completo ?? $data->razon_social;
-        $person->name = str_replace(',', '', $trn_name);
-        $person->department_id = $data->ubigeo[0] ?? 0;
-        $person->province_id = $data->ubigeo[1] ?? 0;
-        $person->district_id = $data->ubigeo[2] ?? 0;
-        $person->address = $data->direccion ?? "";
-        $person->full_address = $data->direccion_completa ?? "";
-        $person->condition = $data->condicion ?? 'HABIDO';
-        $person->state = $data->estado ?? 'ACTIVO';
-        $person->save();
-        $person->updateProveedor();
-        return $person;
     }
 
     public function updateProveedor()
