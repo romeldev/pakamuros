@@ -46,6 +46,7 @@ class Person extends ModelBase
             $resp = WsReniecMQ::basicToPerson($number);
         } else {
             $resp = (object)ServicePersonData::ruc( $number);
+            if (!$resp || !$resp->status) throw new \Exception(json_encode($resp));
             $resp->success = $resp->status;
             $resp->message = "No se pudo obtener la información del RUC.";
         }
@@ -54,7 +55,7 @@ class Person extends ModelBase
         $person = new Person();
         $person->identity_document_type_id = $type;
         $person->number = $number;
-        $trn_name = $data->nombre_completo ?? $data->nombre_o_razon_social;
+        $trn_name = $data->nombre_completo ?? $data->razon_social;
         $person->name = str_replace(',', '', $trn_name);
         $person->department_id = $data->ubigeo[0] ?? 0;
         $person->province_id = $data->ubigeo[1] ?? 0;
