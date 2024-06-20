@@ -51,7 +51,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('imprimir', item )" v-if="!readMode && item.FechaCierre">
+                                <v-list-item-icon>
+                                    <v-icon>mdi-pencil</v-icon>
+                                </v-list-item-icon>
+                                <v-list-item-title>Imprimir</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>

@@ -23,7 +23,8 @@
                                 <span class="fixed-width-span">{{ form.DIUR[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.DIUR[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.DIUR[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -48,7 +49,8 @@
                                 <span class="fixed-width-span">{{ form.DEP[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.DEP[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.DEP[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -73,7 +75,8 @@
                                 <span class="fixed-width-span">{{ form.VOM[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.VOM[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.VOM[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -98,7 +101,8 @@
                                 <span class="fixed-width-span">{{ form.ASP[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.ASP[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.ASP[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -117,6 +121,7 @@
                     <td style="width: 8%;" rowspan="3" class="vertical-text text-center">DRENAJE</td>
                     <td>
                         <input
+                            v-if="action=='edit'"
                             v-model="form2.DRE01"
                             :disabled="form.DRE01.length>0"
                             :class="{
@@ -133,6 +138,7 @@
                                 <span class="fixed-width-span">{{ form.DRE01[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
+                                        v-if="action=='edit'"
                                         v-model="form.DRE01[index]"
                                         single-line
                                         counter
@@ -151,6 +157,7 @@
                 <tr>
                     <td>
                         <input
+                            v-if="action=='edit'"
                             v-model="form2.DRE02"
                             :disabled="form.DRE02.length>0"
                             :class="{
@@ -167,6 +174,7 @@
                                 <span class="fixed-width-span">{{ form.DRE02[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
+                                        v-if="action=='edit'"
                                         v-model="form.DRE02[index]"
                                         single-line
                                         counter
@@ -185,6 +193,7 @@
                 <tr>
                     <td>
                         <input
+                            v-if="action=='edit'"
                             v-model="form2.DRE03"
                             :disabled="form.DRE03.length>0"
                             :class="{
@@ -201,6 +210,7 @@
                                 <span class="fixed-width-span">{{ form.DRE03[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
+                                        v-if="action=='edit'"
                                         v-model="form.DRE03[index]"
                                         single-line
                                         counter
@@ -254,6 +264,7 @@
                     <td style="font-size: 11px;" rowspan="2" class="vertical-text text-center">OTROS <br> EGRESOS</td>
                     <td>
                         <input
+                            v-if="action=='edit'"
                             v-model="form2.OE01"
                             :disabled="form.OE01.length>0"
                             :class="{
@@ -288,6 +299,7 @@
                 <tr>
                     <td>
                         <input
+                            v-if="action=='edit'"
                             v-model="form2.OE02"
                             :disabled="form.OE02.length>0"
                             :class="{
@@ -304,6 +316,7 @@
                                 <span class="fixed-width-span">{{ form.OE02[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
+                                        v-if="action=='edit'"
                                         v-model="form.OE02[index]"
                                         single-line
                                         counter
@@ -365,7 +378,8 @@
                                 <span class="fixed-width-span">{{ form.BAS[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.BAS[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.BAS[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -391,7 +405,8 @@
                                 <span class="fixed-width-span">{{ form.FIFE[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.FIFE[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.FIFE[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -417,7 +432,8 @@
                                 <span class="fixed-width-span">{{ form.TAQP[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.TAQP[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.TAQP[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -443,7 +459,8 @@
                                 <span class="fixed-width-span">{{ form.VMTRAQ[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.VMTRAQ[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.VMTRAQ[index]"
                                         single-line
                                         counter
                                         type="Number"
@@ -469,7 +486,8 @@
                                 <span class="fixed-width-span">{{ form.DIAF[index] }}</span>
                                 <template v-slot:input>
                                     <v-text-field
-                                    v-model="form.DIAF[index]"
+                                        v-if="action=='edit'"
+                                        v-model="form.DIAF[index]"
                                         single-line
                                         counter
                                         type="Number"

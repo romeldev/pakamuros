@@ -228228,7 +228228,13 @@ var render = function render() {
               return _vm.clickCrud("show", item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), !_vm.readMode ? _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), !_vm.readMode && item.FechaCierre ? _c("v-list-item", {
+          on: {
+            click: function click($event) {
+              return _vm.clickCrud("imprimir", item);
+            }
+          }
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Imprimir")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode && !item.FechaCierre ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item);
@@ -228319,7 +228325,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228332,7 +228338,7 @@ var render = function render() {
               },
               expression: "form.DIUR[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228382,7 +228388,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228395,7 +228401,7 @@ var render = function render() {
               },
               expression: "form.DEP[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228445,7 +228451,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228458,7 +228464,7 @@ var render = function render() {
               },
               expression: "form.VOM[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228508,7 +228514,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228521,7 +228527,7 @@ var render = function render() {
               },
               expression: "form.ASP[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228550,7 +228556,7 @@ var render = function render() {
     attrs: {
       rowspan: "3"
     }
-  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_c("input", {
+  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_vm.action == "edit" ? _c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -228572,7 +228578,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE01", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -228596,7 +228602,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228609,7 +228615,7 @@ var render = function render() {
               },
               expression: "form.DRE01[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228632,7 +228638,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -228654,7 +228660,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE02", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -228678,7 +228684,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228691,7 +228697,7 @@ var render = function render() {
               },
               expression: "form.DRE02[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228714,7 +228720,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -228736,7 +228742,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE03", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -228760,7 +228766,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228773,7 +228779,7 @@ var render = function render() {
               },
               expression: "form.DRE03[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228796,7 +228802,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(1), _vm._v(" "), _c("td", [_c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(1), _vm._v(" "), _c("td", [_vm.action == "edit" ? _c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -228818,7 +228824,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "OE01", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -228878,7 +228884,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -228900,7 +228906,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "OE02", $event.target.value);
       }
     }
-  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -228924,7 +228930,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -228937,7 +228943,7 @@ var render = function render() {
               },
               expression: "form.OE02[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -228991,7 +228997,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229004,7 +229010,7 @@ var render = function render() {
               },
               expression: "form.BAS[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229050,7 +229056,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229063,7 +229069,7 @@ var render = function render() {
               },
               expression: "form.FIFE[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229109,7 +229115,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229122,7 +229128,7 @@ var render = function render() {
               },
               expression: "form.TAQP[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229168,7 +229174,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229181,7 +229187,7 @@ var render = function render() {
               },
               expression: "form.VMTRAQ[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229227,7 +229233,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229240,7 +229246,7 @@ var render = function render() {
               },
               expression: "form.DIAF[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229497,7 +229503,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229510,7 +229516,7 @@ var render = function render() {
               },
               expression: "form.DIET[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229560,7 +229566,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229573,7 +229579,7 @@ var render = function render() {
               },
               expression: "form.HIDR[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229623,7 +229629,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229636,7 +229642,7 @@ var render = function render() {
               },
               expression: "form.TRATVOE[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229691,7 +229697,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229704,7 +229710,7 @@ var render = function render() {
               },
               expression: "form.NACL[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229751,7 +229757,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229764,7 +229770,7 @@ var render = function render() {
               },
               expression: "form.DEXT[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229798,7 +229804,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.SOL01.length > 0
+      disabled: _vm.form.SOL01.length > 0 || _vm.action == "edit"
     },
     domProps: {
       value: _vm.form2.SOL01
@@ -229833,7 +229839,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229846,7 +229852,7 @@ var render = function render() {
               },
               expression: "form.SOL01[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229880,7 +229886,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.SOL02
+      disabled: _vm.form2.SOL02 || _vm.action == "edit"
     },
     domProps: {
       value: _vm.form2.SOL02
@@ -229915,7 +229921,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229928,7 +229934,7 @@ var render = function render() {
               },
               expression: "form.SOL02[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -229980,7 +229986,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -229993,7 +229999,7 @@ var render = function render() {
               },
               expression: "form.PG[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230040,7 +230046,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230053,7 +230059,7 @@ var render = function render() {
               },
               expression: "form.PFC[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230087,7 +230093,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.HEM01
+      disabled: _vm.form2.HEM01 || _vm.action == "edit"
     },
     domProps: {
       value: _vm.form2.HEM01
@@ -230122,7 +230128,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230135,7 +230141,7 @@ var render = function render() {
               },
               expression: "form.HEM01[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230169,7 +230175,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.HEM02
+      disabled: _vm.form2.HEM02 || _vm.action == "edit"
     },
     domProps: {
       value: _vm.form2.HEM02
@@ -230204,7 +230210,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230217,7 +230223,7 @@ var render = function render() {
               },
               expression: "form.HEM02[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230269,7 +230275,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230282,7 +230288,7 @@ var render = function render() {
               },
               expression: "form.TRATVPA[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230332,7 +230338,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230345,7 +230351,7 @@ var render = function render() {
               },
               expression: "form.NUTR[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
@@ -230395,7 +230401,7 @@ var render = function render() {
       scopedSlots: _vm._u([{
         key: "input",
         fn: function fn() {
-          return [_c("v-text-field", {
+          return [_vm.action == "edit" ? _c("v-text-field", {
             attrs: {
               "single-line": "",
               counter: "",
@@ -230408,7 +230414,7 @@ var render = function render() {
               },
               expression: "form.H2OX[index]"
             }
-          })];
+          }) : _vm._e()];
         },
         proxy: true
       }], null, true)
