@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <h1 class="header">Notas de Enfermeria</h1>
+    <h1 class="header">Notas de Enfermería</h1>
     <style scoped>
          body {
             font-size: 18px; /* Ajusta esto según tus necesidades */
@@ -63,22 +63,30 @@
 
              list($fechaApertura, $horaApertura) = explode(" ",$notaenfermeria->FechaApertura);
              list($fechaCierre, $horaCierre) = explode(" ",$notaenfermeria->FechaCierre);
-             $horaApertura = substr($horaApertura, 0, 8);
-            $horaCierre = substr($horaCierre, 0, 8);
+             $horaApertura = substr($horaApertura, 0, 5);
+            $horaCierre = substr($horaCierre, 0, 5);
         @endphp
 
 
-        <tr>
+        {{-- <tr>
             <th>Apellido Paterno</th>
             <th>Apellido Materno</th>
             <th>Nombre(s)</th>
             <th>Edad</th>
             <th>Sexo (M-F)</th>
             <th>Nº HISTORIA CLÍNICA</th>
+        </tr> --}}
+        <tr>
+            <th style="text-transform: uppercase;">Apellido Paterno</th>
+            <th style="text-transform: uppercase;">Apellido Materno</th>
+            <th style="text-transform: uppercase;">Nombre(s)</th>
+            <th style="text-transform: uppercase;">Edad</th>
+            <th style="text-transform: uppercase;">Sexo (M-F)</th>
+            <th style="text-transform: uppercase;">Nº HISTORIA CLÍNICA</th>
         </tr>
         <tr>
             <td class="fecha">{{capitalize($atencion->paciente->ApellidoPaterno)}}</td>
-            <td class="fecha">{{$atencion->paciente->ApellidoMaterno}}</td>
+            <td class="fecha">{{capitalize($atencion->paciente->ApellidoMaterno)}}</td>
             <td class="fecha">{{capitalize($atencion->paciente->PrimerNombre)}} {{capitalize($atencion->paciente->SegundoNombre)}} {{capitalize($atencion->paciente->TercerNombre)}}</td>
             
             
@@ -90,9 +98,9 @@
             <td class="fecha">{{$atencion->paciente->NroHistoriaClinica}}</td>
         </tr>
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th class="hora items-title">Hora</th>
-            <th class="items-nota" colspan="4">S (Datos Subjetivos)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th class="items-nota" colspan="4" style="text-transform: uppercase;">S (Datos Subjetivos)</th>
         </tr>
         <tr>
             <td class="fecha">{{ $fechaApertura }}</td>
@@ -100,9 +108,9 @@
             <td  class="items-nota" colspan="4">{{$notaenfermeria->DatosSubjetivos}}</td>
         </tr>
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th  class="hora items-title">Hora</th>
-            <th  class="items-nota" colspan="4">O (Datos Objetivos)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th  class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th  class="items-nota" colspan="4" style="text-transform: uppercase;">O (Datos Objetivos)</th>
         </tr>
         <tr>
             <td class="fecha">{{ $fechaApertura }}</td>
@@ -110,9 +118,9 @@
             <td   class="items-nota" colspan="4">{{$notaenfermeria->DatosObjetivos}}</td>
         </tr>
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th  class="hora items-title">Hora</th>
-            <th  class="items-nota" colspan="4">A (Análisis - Diagnósticos de Enfermería)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th  class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th  class="items-nota" colspan="4" style="text-transform: uppercase;">A (Análisis - Diagnósticos de Enfermería)</th>
         </tr>
  
         @foreach ($notaenfermeria->notasDiagnosticos as $item)
@@ -122,17 +130,19 @@
             @endphp
 
         <tr>
-            <td class="fecha">{{$fechaRegistro}}</td>
-            <td  class="hora">{{$horaRegistro}}</td>
+            {{-- <td class="fecha">{{$fechaRegistro}}</td>
+            <td  class="hora">{{$horaRegistro}}</td> --}}
+            <td class="fecha">-</td>
+            <td  class="hora">-</td>    
             <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
         
         
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th  class="hora items-title">Hora</th>
-            <th  class="items-nota" colspan="4">P(Plan de Cuidados)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th  class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th  class="items-nota" colspan="4" style="text-transform: uppercase;">P(Plan de Cuidados)</th>
         </tr>
         @foreach ($notaenfermeria->notasPlanes as $item)
 
@@ -141,21 +151,24 @@
         @endphp
 
         <tr>
-            <td class="fecha">{{$fechaRegistro}}</td>
-            <td  class="hora">{{$horaRegistro}}</td>
+            {{-- <td class="fecha">{{$fechaRegistro}}</td>
+            <td  class="hora">{{$horaRegistro}}</td> --}}
+            <td class="fecha">-</td>
+            <td  class="hora">-</td>
             <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
 
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th  class="hora items-title">Hora</th>
-            <th  class="items-nota" colspan="4">I (Intervenciones)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th  class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th  class="items-nota" colspan="4" style="text-transform: uppercase;">I (Intervenciones)</th>
         </tr>
         @foreach ($notaenfermeria->notasIntervencion as $item)
 
         @php
         list($fechaRegistro, $horaRegistro) = explode(" ",$item->FechaRegistro);
+        $horaRegistro = substr($horaRegistro, 0, 5);
         @endphp
 
         <tr>
@@ -165,14 +178,15 @@
         </tr>
         @endforeach
         <tr>
-            <th class="fecha items-title">Fecha</th>
-            <th  class="hora items-title">Hora</th>
-            <th  class="items-nota" colspan="4">E (Evaluación de las intervenciones ejecutadas)</th>
+            <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
+            <th  class="hora items-title" style="text-transform: uppercase;">Hora</th>
+            <th  class="items-nota" colspan="4" style="text-transform: uppercase;">E (Evaluación de las intervenciones ejecutadas)</th>
         </tr>
         @foreach ($notaenfermeria->notasEvaluacion as $item)
 
         @php
         list($fechaRegistro, $horaRegistro) = explode(" ",$item->FechaRegistro);
+        $horaRegistro = substr($horaRegistro, 0, 5);
         @endphp
 
         <tr>
@@ -188,12 +202,12 @@
 
 
         <tr>
-            <th class="items-foter items-title" >Upss</th>
-            <th>Servicio </th>
-            <th class="fecha" >Nº de Cama</th>
-            <th  >Tipo de seguro</th>
-            <th>Nº de seguro</th>
-            <th>Firma y sello del profesional de enfermeria</th>
+            <th class="items-foter items-title" style="text-transform: uppercase;" >Upss</th>
+            <th style="text-transform: uppercase;">Servicio </th>
+            <th class="fecha"  style="text-transform: uppercase;">Nº de Cama</th>
+            <th style="text-transform: uppercase;" >Tipo de seguro</th>
+            <th style="text-transform: uppercase;">Nº de seguro</th>
+            <th style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
         </tr>
         <tr>
             <td></td>
