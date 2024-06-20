@@ -49,7 +49,7 @@
 <tr>
     <td class="nb text-right" colspan="4">DNI DIGITADOR</td>
     <td class="" colspan="3"></td>
-    <td class="nb bold" colspan="14" style="font-size: 17.5pt">Registro Diario de Atención y Otras Actividades de Salud</td>
+    <td class="nb bold" colspan="14" style="font-size: 20.5pt">Registro Diario de Atención y Otras Actividades de Salud</td>
     <td class="" colspan="1">1</td>
     <td class="dark" colspan="6">TURNO</td>
 </tr>

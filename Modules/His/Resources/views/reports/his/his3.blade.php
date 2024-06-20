@@ -73,8 +73,6 @@
             $counter++;
         }
 
-
-
         foreach ($his->Procedimientos as $key => $procedimiento) {
 
             //$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
@@ -93,7 +91,7 @@
             ];
             $detalles->push($item);
             $counter++;
-        }
+        } ///
 
         $detalles = $detalles->sortBy('Orden');
         $descripLimit = 50;

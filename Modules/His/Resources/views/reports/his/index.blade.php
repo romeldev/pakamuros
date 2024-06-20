@@ -18,7 +18,7 @@
                 <td class="nb" width="120px">&nbsp;</td><!--HISTORIA CLINICA-->
                 <td class="nb" width="40px">&nbsp;</td><!-- FINANCIAMIENTO -->
                 <td class="nb" width="30px">&nbsp;</td><!-- FINANCIAMIENTO -->
-                <td class="nb" width="200px">&nbsp;</td><!-- CENTRO POBLADO -->
+                <td class="nb" width="220px">&nbsp;</td><!-- CENTRO POBLADO -->
                 <td class="nb" width="40px">&nbsp;</td><!-- Edad -->
                 <td class="nb" width="25px">&nbsp;</td><!-- Edad -->
                 <td class="nb" width="40px">&nbsp;</td><!-- Sexo -->
@@ -38,7 +38,7 @@
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 1-->
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 2-->
                 <td class="nb" width="50px">&nbsp;</td><!--LAB 3-->
-                <td class="nb" width="80px">&nbsp;</td>
+                <td class="nb" width="95px">&nbsp;</td>
             </tr>
             @php
                 //dd($his);

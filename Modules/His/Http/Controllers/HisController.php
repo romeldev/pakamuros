@@ -244,7 +244,7 @@ class HisController extends Controller
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
         $pdf->loadHTML($view);
         return $pdf->stream("HIS.pdf");
-        return $view;
+        //return $view;
     }
 
     public function actividades(Request $request){
