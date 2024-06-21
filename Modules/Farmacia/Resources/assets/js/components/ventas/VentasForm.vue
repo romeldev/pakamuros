@@ -180,23 +180,9 @@
                         </template>
                         <template #Nombre="{ item, index }">
                             <VSearchMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
-                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
-                                @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)" title="Farmacia"
-                                v-if="showFarmBtn" hideStockZero :search="isNull(item.IdProducto)" />
-                            <!-- <v-text-field class="rm-inputline" hide-details="auto" dense focused v-model="item.Nombre"
-                                :ref="`prodRef${index}`"
-                                :background-color="item.IdProducto ? 'blue lighten-5' : 'error lighten-4'"
-                                :readonly="readonly" @keydown.enter="buscarDiagnostico">
-                                <template #append>
-                                    <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
-                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
-                                        <v-icon>mdi-magnify</v-icon>
-                                    </v-btn>
-                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
-                                        <v-icon>mdi-close</v-icon>
-                                    </v-btn>
-                                </template>
-        </v-text-field> -->
+                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento" :readonly="readonly || !isNull(item.IdProducto)"
+                                @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)"
+                                title="Farmacia" hideStockZero :search="isNull(item.IdProducto)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
@@ -208,10 +194,11 @@
                                 type="date">
                             </v-text-field>
                         </template>
-                        <template #Cantidad="{ item }">
-                            <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" :background-color="detailsCantColor" v-model="item.Cantidad"
-                                @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
+                        <template #Cantidad="{ item, index }">
+                            <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
+                                class="rm-inputline" append-icon="" :background-color="detailsCantColor"
+                                v-model="item.Cantidad" @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
+                                :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
@@ -395,16 +382,17 @@ export default {
             }
         },
         async addCleanDetail() {
+            if (!this.showFarmBtn) return;
             let total = this.form.Detalles.length;
             this.form.Detalles.push({
                 nro: total + 1,
-                IdProducto : null,
+                IdProducto: null,
                 Codigo: null,
                 Nombre: null,
                 Precio: 0,
                 SaldoFarm: 0,
                 StockGeneral: 0,
-                Cantidad: 0,
+                Cantidad: null,
                 Total: 0,
             });
             this.focusDetail(total);
@@ -504,12 +492,12 @@ export default {
         },
         handleDetail(item, idx) {
             Object.assign(this.form.Detalles[idx], item);
-            console.log('handleDetail', item, idx)
+            this.$refs[`cantRef${idx}`].focus();
         },
-        clearDetail(idx){
+        clearDetail(idx) {
             let temp = {
                 nro: this.form.Detalles[idx].nro,
-                IdProducto : null,
+                IdProducto: null,
                 Codigo: null,
                 Nombre: null,
                 Precio: 0,

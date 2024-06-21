@@ -24,7 +24,7 @@
                     </v-row>
                     <!-- </v-btn> -->
                 </v-list-item>
-                <v-list-item v-for="(item, idx) in items" :key="idx">
+                <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`litem${idx}`">
                     <v-row no-gutters align="center" dense @click="clickItem(item, idx)" :ref="`item${idx}`"
                         :id="`itemId${idx}`" :class="idx == index ? 'row-selected' : ''">
                         <v-col cols="1">{{ item.Codigo }}</v-col>
@@ -111,43 +111,40 @@ export default {
             }
         },
     },
-    // created() {
-    //     window.addEventListener('keydown', this.handleKeyDown);
-    // },
-    // beforeDestroy() {
-    //     window.removeEventListener('keydown', this.handleKeyDown);
-    // },
+    created() {
+        window.addEventListener('keydown', this.handleKeyDown);
+    },
+    beforeDestroy() {
+        window.removeEventListener('keydown', this.handleKeyDown);
+    },
 
     methods: {
         buscarDiagnostico() {
 
         },
-        // handleKeyDown(event) {
-        //     //press down arrow
-        //     if (event.keyCode === 40 && this.items.length > 0) {
-        //         if (this.index === null) {
-        //             this.index = 0;
-        //             //click first item
-        //             let doc = document.getElementById('itemId0');
-        //             doc.click();
-        //             doc.focus();
-        //             console.log(doc)
-        //         } else {
-        //             this.index = Math.min(this.index + 1, this.items.length - 1);
-        //         }
-        //         event.preventDefault();
-        //     }
-        //     //press up arrow
-        //     if (event.keyCode === 38 && this.items.length > 0) {
-        //         if (this.index === null) {
-        //             this.index = this.items.length - 1;
-        //         } else {
-        //             this.index = Math.max(this.index - 1, 0);
-        //         }
-        //         event.preventDefault();
-        //     }
-        //     console.log(this.index)
-        // },
+        handleKeyDown(event) {
+            //press down arrow
+            if (event.keyCode === 40 && this.items.length > 0) {
+                if (this.index === null) {
+                    this.index = 0;
+                    //click first item
+                    this.$refs[`litem${0}`].focus();
+                } else {
+                    this.index = Math.min(this.index + 1, this.items.length - 1);
+                }
+                event.preventDefault();
+            }
+            //press up arrow
+            if (event.keyCode === 38 && this.items.length > 0) {
+                if (this.index === null) {
+                    this.index = this.items.length - 1;
+                } else {
+                    this.index = Math.max(this.index - 1, 0);
+                }
+                event.preventDefault();
+            }
+            console.log(this.index)
+        },
         visibilityChanged(isVisible, entry) {
             if (isVisible) {
                 this.getRecords(false);
@@ -206,7 +203,7 @@ export default {
             });
         },
         clickItem(item, idx) {
-            // this.index = idx;
+            this.index = idx;
             this.$emit('click:item', item);
             this.menu = false;
         },
