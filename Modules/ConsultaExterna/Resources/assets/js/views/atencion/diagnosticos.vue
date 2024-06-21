@@ -7,6 +7,7 @@
             :IdClasificacionDx="1"
             :items="diagnosticos"
             :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
+            :OtrasActividades="OtrasActividades"
         />
     </div>
 </template>
@@ -25,6 +26,7 @@ export default {
         ...mapState({
             atencion: (state) => state.externa.atencion.atencion,
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
+            OtrasActividades: state => state.externa.atencion.otrasActividades, //agregado
         }),
     },
 }

@@ -140,6 +140,7 @@ export default {
         IdFuenteFinanciamiento: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
         items: { type: Array, default: () => [] },
+        OtrasActividades: { type: Array, default: () => [] },
     },
 
     components: {
@@ -255,6 +256,15 @@ export default {
         },
 
         async onSubmit() {
+
+            if(this.OtrasActividades.length > 0){
+                this.$store.dispatch("SWAL_MESSAGE", {
+                    title: "",
+                    message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico esas actividades deberán ser registradas en los procedimientos',
+                    });
+                return false;
+            }
+
             this.form.IdAtencion = this.IdAtencion
             this.form.IdClasificacionDx = this.IdClasificacionDx
             try {

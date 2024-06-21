@@ -71,10 +71,8 @@ export default {
         readMode: { type: Boolean, default: false },
         IdAtencion: { type: Number },
         Diagnosticos: { type: Array, default: () => [] },
-        //IdServicio: { type: Number },
         IdMedico: { type: Number },
         items: { type: Array, default: () => [] },
-        //loading: { type: Boolean },
     },
 
     data() {
@@ -102,7 +100,7 @@ export default {
     },
 
     mounted() {
-        //this.getData() // revisar
+
     },
 
     methods: {
@@ -118,24 +116,6 @@ export default {
             }
             this.$emit('click:crud', {action, item, index})
         },
-
-        /*async getData() {
-            try {
-                this.loading = true
-                const params = {
-                    //BuscarPor: 'IdAtencion',
-                    //BuscarTexto: this.IdAtencion
-                    'IdAtencion': this.IdAtencion,
-                }
-                const {data} = await this.form.get(this.apiResource, {params})
-                this.items = data.data
-            } catch (error) {
-                console.error(error.message)
-                this.$toast('error', error.message)
-            } finally {
-                this.loading = false
-            }
-        },*/
 
         openForm(action='create', item=null, index=null) {
             if(action=='create') {

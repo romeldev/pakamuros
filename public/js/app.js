@@ -91087,6 +91087,12 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       "default": function _default() {
         return [];
       }
+    },
+    OtrasActividades: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
     }
   },
   components: {
@@ -91197,16 +91203,26 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
+              if (!(_this3.OtrasActividades.length > 0)) {
+                _context.next = 3;
+                break;
+              }
+              _this3.$store.dispatch("SWAL_MESSAGE", {
+                title: "",
+                message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico esas actividades deberán ser registradas en los procedimientos'
+              });
+              return _context.abrupt("return", false);
+            case 3:
               _this3.form.IdAtencion = _this3.IdAtencion;
               _this3.form.IdClasificacionDx = _this3.IdClasificacionDx;
-              _context.prev = 2;
+              _context.prev = 5;
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdAtencionDiagnostico);
-              _context.next = 9;
+              _context.next = 12;
               return _this3.form.submit(method, url);
-            case 9:
+            case 12:
               _yield$_this3$form$su = _context.sent;
               data = _yield$_this3$form$su.data;
               // return
@@ -91230,21 +91246,21 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
                 });
               }
               _this3.close();
-              _context.next = 18;
+              _context.next = 21;
               break;
-            case 15:
-              _context.prev = 15;
-              _context.t0 = _context["catch"](2);
-              _this3.$toast('error', _context.t0.message);
             case 18:
               _context.prev = 18;
-              _this3.saving = false;
-              return _context.finish(18);
+              _context.t0 = _context["catch"](5);
+              _this3.$toast('error', _context.t0.message);
             case 21:
+              _context.prev = 21;
+              _this3.saving = false;
+              return _context.finish(21);
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 15, 18, 21]]);
+        }, _callee, null, [[5, 18, 21, 24]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -91597,6 +91613,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       type: Number
     },
     items: {
+      type: Array,
+      "default": function _default() {
+        return [];
+      }
+    },
+    OtrasActividades: {
       type: Array,
       "default": function _default() {
         return [];
@@ -95073,7 +95095,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     diagnosticos: function diagnosticos(state) {
       return state.externa.atencion.diagnosticos;
-    }
+    },
+    OtrasActividades: function OtrasActividades(state) {
+      return state.externa.atencion.otrasActividades;
+    } //agregado
   }))
 });
 
@@ -130325,7 +130350,6 @@ __webpack_require__.r(__webpack_exports__);
         return [];
       }
     },
-    //IdServicio: { type: Number },
     IdMedico: {
       type: Number
     },
@@ -130335,7 +130359,6 @@ __webpack_require__.r(__webpack_exports__);
         return [];
       }
     }
-    //loading: { type: Boolean },
   },
   data: function data() {
     return {
@@ -130368,9 +130391,7 @@ __webpack_require__.r(__webpack_exports__);
       loading: false
     };
   },
-  mounted: function mounted() {
-    //this.getData() // revisar
-  },
+  mounted: function mounted() {},
   methods: {
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -130390,23 +130411,6 @@ __webpack_require__.r(__webpack_exports__);
         index: index
       });
     },
-    /*async getData() {
-        try {
-            this.loading = true
-            const params = {
-                //BuscarPor: 'IdAtencion',
-                //BuscarTexto: this.IdAtencion
-                'IdAtencion': this.IdAtencion,
-            }
-            const {data} = await this.form.get(this.apiResource, {params})
-            this.items = data.data
-        } catch (error) {
-            console.error(error.message)
-            this.$toast('error', error.message)
-        } finally {
-            this.loading = false
-        }
-    },*/
     openForm: function openForm() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
       var item = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : null;
@@ -215780,7 +215784,8 @@ var render = function render() {
       IdClasificacionDx: _vm.IdClasificacionDx,
       SubClasificacionesDx: _vm.SubClasificacionesDx,
       IdFuenteFinanciamiento: _vm.IdFuenteFinanciamiento,
-      items: _vm.items
+      items: _vm.items,
+      OtrasActividades: _vm.OtrasActividades
     },
     on: {
       submited: function submited($event) {
@@ -219832,7 +219837,8 @@ var render = function render() {
       IdAtencion: _vm.atencion.IdAtencion,
       IdClasificacionDx: 1,
       items: _vm.diagnosticos,
-      IdFuenteFinanciamiento: _vm.atencion.IdFuenteFinanciamiento
+      IdFuenteFinanciamiento: _vm.atencion.IdFuenteFinanciamiento,
+      OtrasActividades: _vm.OtrasActividades
     }
   })], 1);
 };
@@ -261563,7 +261569,7 @@ var render = function render() {
         return _vm.$refs.ResourceList.updateItem($event);
       }
     }
-  }), _vm._v(" "), _c("ResourceList", {
+  }), _vm._v(" "), _vm.Diagnosticos.length == 0 ? _c("ResourceList", {
     ref: "ResourceList",
     attrs: {
       readMode: _vm.readMode,
@@ -261579,7 +261585,7 @@ var render = function render() {
         return _vm.$refs.ResourceForm.open($event);
       }
     }
-  })], 1);
+  }) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

@@ -7,6 +7,7 @@
             :SubClasificacionesDx="SubClasificacionesDx"
             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
             :items="items"
+            :OtrasActividades="OtrasActividades"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"
@@ -32,6 +33,7 @@ export default {
         IdClasificacionDx: { type: Number },
         IdFuenteFinanciamiento: { type: Number },
         items: { type: Array, default: () => [] },
+        OtrasActividades: { type: Array, default: () => [] },
     },
 
     components: {

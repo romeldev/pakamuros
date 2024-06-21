@@ -12,6 +12,7 @@
             :items="items"
             :Diagnosticos="Diagnosticos"
             :loading="loading"
+            v-if="Diagnosticos.length == 0"
         />
     </div>
 </template>
