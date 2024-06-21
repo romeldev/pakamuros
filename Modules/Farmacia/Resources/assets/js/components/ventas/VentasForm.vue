@@ -180,7 +180,7 @@
                         </template>
                         <template #Nombre="{ item, index }">
                             <VSearchMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
-                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento" :readonly="readonly"
+                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento" :readonly="readonly || !showFarmBtn"
                                 @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)"
                                 title="Farmacia" hideStockZero :search="isNull(item.IdProducto)" />
                         </template>
