@@ -35,6 +35,8 @@ class AtencionFormResource extends JsonResource
             'IdCamaIngreso' => $this->IdCamaIngreso,
             'IdTipoGravedad' => $this->IdTipoGravedad,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
+            'IdEstadoCuenta' => $this->Cuenta->IdEstado,
+            'IdEstadoAtencion' => $this->IdEstado,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -45,12 +47,12 @@ class AtencionFormResource extends JsonResource
             'IdSiaSis' => $this->DatosAdicionales->IdSiaSis,
             'CodigoEstablAdscripcion' => null,
 
-         
             // REFERENCIA
             'IdTipoReferenciaOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen,
             'IdEstablecimientoOrigen' => $this->DatosAdicionales->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $this->DatosAdicionales->IdEstablecimientoOrigen: $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen,
             'NroReferenciaOrigen' => $this->DatosAdicionales->NroReferenciaOrigen,
             'EstablecimientoOrigen' => $this->getEstablecimientoOrigen(),
+            'FechaReferencia' => $this->DatosAdicionales->FechaReferencia,
 
             // 'IdTriajeIngreso' => $this->triajeIngreso->id,
             'IdTriaje' => $this->triajeIngreso->IdTriaje,
@@ -77,6 +79,9 @@ class AtencionFormResource extends JsonResource
             'Paciente' => new PacienteResource($this->Paciente),
 
             'Filiacion' => $this->getFiliacion(),
+
+            'IdFua' => $this->Fua->IdFua?? null,
+            'IdEstadoFua' => $this->Fua->IdEstado?? null,
         ];
     }
 
@@ -91,7 +96,7 @@ class AtencionFormResource extends JsonResource
 
         return $establecimientoOrigen;
     }
-
+    
     public function getFiliacion()
     {
         $filiacion = [
@@ -111,10 +116,11 @@ class AtencionFormResource extends JsonResource
                 'CodigoEstab' => $this->DatosAdicionales->SisFiliacion->CodigoEstab,
                 'Estado' => $this->DatosAdicionales->SisFiliacion->Estado,
                 'FechaCaducidad' => $this->DatosAdicionales->SisFiliacion->FechaCaducidad,
-                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->Establecimiento->Nombre,
+                'DescripcionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Nombre,
+                'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Distrito->Descripcion,
             ];
         }
-
         return $filiacion;
     }
+
 }

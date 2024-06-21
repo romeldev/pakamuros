@@ -13,6 +13,8 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
+    
+ 
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
@@ -68,6 +70,15 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('kardex-registros', 'KardexRegistroController')->parameters([
         'kardex-registros' => 'kardexRegistro'
     ]);
+
+
+    Route::get('grafica-sv', 'EnfermeriaController@graficaSv');
+
+
+    Route::apiResource('egresos24', 'Egreso24Controller')->parameters([
+        'egresos24' => 'egreso24'
+    ]);
+
 
 
     // Balance Hidrico

@@ -5,10 +5,8 @@ namespace Modules\ConsultaExterna\Models;
 use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Parametro;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
-use Modules\ArchivoClinico\Models\SolicitudHistoria;
 use Modules\Common\Models\Consultorio;
 use Modules\Facturacion\Models\CatalogoServicioHosp;
 use Modules\Facturacion\Models\EstadoFacturacion;
@@ -115,7 +113,7 @@ class Admision extends Atencion
         // 2. guardar atencion
         $this->saveAtencion($request);
 
-        // 3 Datos adicionales
+        // 3. guardar datos adicionales
         $this->saveDatosAdicionales($request);
 
         // 4. guardar cita
@@ -124,10 +122,10 @@ class Admision extends Atencion
         // 5. guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
 
-        // 4. guardar facturacion
+        // 6. guardar facturacion
         $this->saveOrdenServicio();
 
-        // 5. guardar programacion
+        // 7. guardar programacion
         $this->saveProgramacion();
 
         return $this;
@@ -155,6 +153,8 @@ class Admision extends Atencion
 
     public function saveAtencion($request)
     {
+        // $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
+
         $this->IdCuentaAtencion = $this->Cuenta->IdCuentaAtencion;
         $this->IdPaciente = $request->Paciente['IdPaciente'];
         $this->Edad = $request->Edad;
@@ -255,7 +255,10 @@ class Admision extends Atencion
         // ]);
 
         $IdProductoConsulta = $this->Cita->IdProducto;
-        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)->first()->PrecioUnitario?? 0;
+        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
+            ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+            ->first()->PrecioUnitario?? 0;
+
         $productos[] = [
             'IdProducto' => $IdProductoConsulta,
             'Precio' => $PrecioConsulta,

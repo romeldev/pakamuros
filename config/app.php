@@ -250,6 +250,9 @@ return [
         'SnappyImage' => Barryvdh\Snappy\Facades\SnappyImage::class,
 
         'Zip' => ZanySoft\Zip\Facades\Zip::class,
+
+
+        'PDF' => Barryvdh\Snappy\Facades\SnappyPdf::class,
     ],
 
 ];

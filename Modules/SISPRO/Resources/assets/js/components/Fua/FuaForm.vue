@@ -35,14 +35,14 @@
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="6" md="7">
-                                <v-select dense outlined
+                                <v-autocomplete dense outlined
                                     :items="meta.mServicios"
                                     label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
-                                ></v-select>
+                                ></v-autocomplete>
                             </v-col>
 
                             <v-col cols="12" sm="3" md="3">

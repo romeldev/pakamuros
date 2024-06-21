@@ -275,14 +275,14 @@
                             ></v-text-field>
                         </v-col>
                         <v-col cols="12">
-                            <v-select dense outlined
+                            <v-autocomplete dense outlined
                                 :items="meta.ups"
                                 :label="`UPS ${form.CodigoUps}`"
                                 v-model="form.CodigoUps"
                                 hide-details="auto"
                                 :error="form.errors.has('CodigoUps')"
                                 :error-messages="form.errors.get('CodigoUps')"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <!-- Reporte Vinculado -->
                         <v-col cols="6">
