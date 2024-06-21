@@ -81,6 +81,7 @@ Route::prefix('enfermeria')->group(function() {
         Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
         Route::get('historial', 'BalanceHidricoController@historial');
         Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
+        Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     });
    
     

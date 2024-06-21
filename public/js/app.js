@@ -104255,6 +104255,11 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         this.items.push(item);
         //this.getData()
       }
+    },
+    generaHoja: function generaHoja(item) {
+      var url = "/enfermeria/balance-hidrico/".concat(item.IdBalanceHidrico, "/hoja-balance");
+      window.open(url, '_blank');
+      //console.log('data::'+JSON.stringify(item));
     }
   }
 });
@@ -228231,16 +228236,20 @@ var render = function render() {
         }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-eye")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Ver")])], 1), _vm._v(" "), !_vm.readMode && item.FechaCierre ? _c("v-list-item", {
           on: {
             click: function click($event) {
-              return _vm.clickCrud("imprimir", item);
+              return _vm.generaHoja(item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Imprimir")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode && !item.FechaCierre ? _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", {
+          attrs: {
+            left: ""
+          }
+        }, [_vm._v("mdi-file-account-outline")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Hoja de Balance")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode && !item.FechaCierre ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("edit", item);
             }
           }
-        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode ? _c("v-list-item", {
+        }, [_c("v-list-item-icon", [_c("v-icon", [_vm._v("mdi-pencil")])], 1), _vm._v(" "), _c("v-list-item-title", [_vm._v("Editar")])], 1) : _vm._e(), _vm._v(" "), !_vm.readMode && !item.FechaCierre ? _c("v-list-item", {
           on: {
             click: function click($event) {
               return _vm.clickCrud("delete", item);
@@ -229804,7 +229813,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.SOL01.length > 0 || _vm.action == "edit"
+      readonly: _vm.action == "edit"
     },
     domProps: {
       value: _vm.form2.SOL01
