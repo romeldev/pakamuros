@@ -178,10 +178,30 @@
                         <template #nro="{ index }">
                             {{ index + 1 }}
                         </template>
-                        <template #Nombre="{ item }">
+                        <template #Nombre="{ item, index }">
+                            <VSearchMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
+                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                                @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)" title="Farmacia"
+                                v-if="showFarmBtn" hideStockZero :search="isNull(item.IdProducto)" />
+                            <!-- <v-text-field class="rm-inputline" hide-details="auto" dense focused v-model="item.Nombre"
+                                :ref="`prodRef${index}`"
+                                :background-color="item.IdProducto ? 'blue lighten-5' : 'error lighten-4'"
+                                :readonly="readonly" @keydown.enter="buscarDiagnostico">
+                                <template #append>
+                                    <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
+                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
+                                        <v-icon>mdi-magnify</v-icon>
+                                    </v-btn>
+                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
+                                        <v-icon>mdi-close</v-icon>
+                                    </v-btn>
+                                </template>
+        </v-text-field> -->
+                        </template>
+                        <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                        </template>
+                        </template> -->
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" tabindex="-1"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
@@ -200,6 +220,7 @@
                             </v-btn>
                         </template>
                     </CSlimDataTable>
+                    <small v-if="showFarmBtn" class="primary--text">(F10)AGREGAR</small>
                     <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                     <ModalPreventaInfo ref="info" />
                 </v-col>
@@ -221,8 +242,9 @@ import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
+import VSearchMed from "./VSearchMed.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSearchMed },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -354,12 +376,44 @@ export default {
             return items;
         }
     },
-    mounted() {
+    created() {
+        window.addEventListener('keydown', this.handleKeyDown);
+    },
+    beforeDestroy() {
+        window.removeEventListener('keydown', this.handleKeyDown);
     },
     methods: {
         ...mapActions({
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
+        handleKeyDown(event) {
+            //press F10
+            if (event.keyCode === 121 && this.showFarmBtn) {
+                this.addCleanDetail();
+                event.preventDefault()
+                // event.stopPropagation()
+            }
+        },
+        async addCleanDetail() {
+            let total = this.form.Detalles.length;
+            this.form.Detalles.push({
+                nro: total + 1,
+                IdProducto : null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: 0,
+                Total: 0,
+            });
+            this.focusDetail(total);
+        },
+        async focusDetail(index) {
+            await this.$nextTick();
+            this.$refs[`prodRef${index}`].focus();
+            this.form.Detalles[index].Nombre = null;
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();
@@ -447,6 +501,27 @@ export default {
         clearDiagnostico() {
             this.form.IdDiagnostico = null;
             this.form.Diagnostico = null;
+        },
+        handleDetail(item, idx) {
+            Object.assign(this.form.Detalles[idx], item);
+            console.log('handleDetail', item, idx)
+        },
+        clearDetail(idx){
+            let temp = {
+                nro: this.form.Detalles[idx].nro,
+                IdProducto : null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: 0,
+                Total: 0,
+                _Saldos: [],
+                _SaldosFarm: [],
+            };
+            //replace
+            Object.assign(this.form.Detalles[idx], temp);
         },
         handleBuscar({ item, isPack }) {
             if (isPack) {
