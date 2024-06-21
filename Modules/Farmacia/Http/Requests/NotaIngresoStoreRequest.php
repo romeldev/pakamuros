@@ -35,7 +35,7 @@ class NotaIngresoStoreRequest extends FormRequest
             'DocumentoIdTipo'           => "required|numeric",
             'DocumentoOrigenId'         => "required|numeric",
             'IdTipoCompra'              => "nullable|numeric",
-            'Observaciones'             => "nullable",
+            'Observaciones'             => "nullable|max:100",
             //
             'DocumentoNumero'           => "nullable",
             'DocumentoOrigenNumero'     => "nullable",
@@ -227,13 +227,22 @@ class NotaIngresoStoreRequest extends FormRequest
     {
         $nroDocumento = (int)$this->DocumentoOrigenNumero;
         $mov = NotaIngreso::query()
+            ->with(['movimiento'])
             // ->whereRaw("ISNUMERIC(OrigenNumero) = 1")
             // ->where(DB::raw("CAST(OrigenNumero AS BIGINT)"), $nroDocumento)
             ->where(DB::raw("RTRIM(LTRIM(OrigenNumero))"), trim($nroDocumento))
             ->where('OrigenIdTipo', $this->DocumentoOrigenId)
             ->first();
         if ($mov) {
-            $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+            //check if is unique in year
+            if ($mov->movimiento->tipoDocumento->UniqueInYear) {
+                $date = $mov->movimiento->fechaCreacion;
+                if ($date->format('Y') == date('Y')) {
+                    $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
+                }
+            } else {
+                $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado');
+            }
         }
     }
 

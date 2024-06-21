@@ -21,7 +21,7 @@ td {
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 .text-bold { font-weight: bold; }
-
+.text-cursive { font-style: italic;  }
 
 .table {
     width: 100%;
@@ -47,4 +47,8 @@ td {
     /* list-style-type: none; */
     margin: 0;
     padding-left: 20px;
+}
+
+.line {
+    border-top: 1px solid #000000;
 }

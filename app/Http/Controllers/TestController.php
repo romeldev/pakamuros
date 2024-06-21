@@ -7,6 +7,7 @@ use Illuminate\Routing\Controller;
 use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Empleado;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
@@ -29,11 +30,51 @@ class TestController extends Controller
 
         // dd($atencion->toArray());
 
-        for ($i=0; $i < 3 ; $i+=2) { 
-            echo "linea $i <br>";
-        }
-
+        // for ($i=0; $i < 3 ; $i+=2) { 
+        //     echo "linea $i <br>";
+        // }
+        $this->crearDbf();
         
+    }
+
+    public function crearDbf()
+    {
+
+        // DBASE_TYPE_DBASE = 3;
+        // DBASE_TYPE_FOXPRO = 48;
+
+        $empleados = Empleado::limit(10)->get();
+
+        $estructura = [
+            ["Nombre", "C", 100],  // C: Character, 50: longitud
+            ["Documento", "C", 15],  // N: Numeric, 10: longitud total, 2: decimales
+        ];
+        
+        // Crear el archivo DBF
+        $dbf = dbase_create('C:\laragon\www\pakamuros\example\empleados.dbf', $estructura, 48);
+        
+        if (!$dbf) {
+            echo 'Error al crear el archivo DBF';
+            exit;
+        }
+        
+        // Añadir los datos al archivo DBF
+        foreach ($empleados as $fila) {
+            $registro = [];
+            foreach ($estructura as $campo) {
+                $registro[0] = $fila->ApellidosNombres;
+                $registro[1] = $fila->NroDocumento;
+            }
+
+            dbase_add_record($dbf, $registro);
+        }
+        
+        // Cerrar el archivo DBF
+        dbase_close($dbf);
+
+        exec('shpadd -c UTF-8 empleados.dbf');
+        
+        echo 'Archivo DBF creado con éxito';
     }
 
     public function testPdfWriteText()

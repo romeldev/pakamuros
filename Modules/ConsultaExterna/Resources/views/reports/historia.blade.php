@@ -1,14 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Historia - CE</title>
+@extends('layouts.oficio')
 
-    <link rel="stylesheet" href="{{ asset('css/oficio.css') }}">
-</head>
-<body>
+@section('content')
+
     @php
         $paciente = $atencion->Paciente;
         $filiacion = $atencion->DatosAdicionales->SisFiliacion;
@@ -19,21 +12,25 @@
         $citaMotivo = $atencionCe->CitaMotivoJson;
         $examenFisico = $atencionCe->CitaExamenClinicoJson;
 
-        // dd($examenFisico);
+        $detallesSol = function($solicitudes) {
+            return $solicitudes->flatMap->Detalles->map(function($detalle) {
+                return '('.$detalle->Item->Codigo.' - '.$detalle->Item->Nombre.')';
+            })->implode(' ');
+        };
 
+        $solicitudesLab = $atencion->RecetasServ->whereIn('IdPuntoCarga', [2, 3]); //Patologia clinica y Anatomia patologica
+        $solicitudesImg = $atencion->RecetasServ->whereIn('IdPuntoCarga', [4, 20, 21, 22, 23]);
+        $solicitudesProc = $atencion->RecetasServ->whereIn('IdPuntoCarga', [2040]);
 
-        // dd($pacienteAd->toArray());
-
-   
-        
-
+        $detallesLab = $detallesSol($solicitudesLab);
+        $detallesImg = $detallesSol($solicitudesImg);
     @endphp
 
     {{-- TITULO --}}
     <div class="text-center">
-        {{-- <h2>HISTORIA - CONSULTA EXTERNA</h2> --}}
+        <div class="text-bold" style="font-size: 18px;">HISTORIA - CONSULTA EXTERNA</div>
     </div>
-
+    
     <br>
     {{-- I. DATOS GENERALES: SERVICIO Y PACIENTE --}}
     <div>
@@ -42,7 +39,7 @@
             <table border="0" width="100%">
                 <tr>
                     <td width="50%">
-                        <table class="table table-condensed table-border">
+                        <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold" width="80px;">Cuenta</td>
                                 <td colspan="3">{{ $atencion->IdCuenta }}</td>
@@ -66,7 +63,7 @@
                         </table>
                     </td>
                     <td width="50%">
-                        <table class="table table-condensed table-border">
+                        <table class="table table-condensed">
                             <tr>
                                 <td class="text-bold" width="100px;">Paciente:</td>
                                 <td colspan="3">{{ $paciente->ApellidosNombres }}</td>
@@ -145,7 +142,7 @@
             <div>
                 <span class="text-bold">Funciones vitales:</span> {{ $atencionCe->SignosVitalesDescripcion }}
             </div>
-            <div>
+            <div class="text-justify">
                 <span class="text-bold">Examen general:</span> <br> {!! nl2br($examenFisico->General?? '') !!}
             </div>
             <div>
@@ -201,24 +198,106 @@
     <div>
         <div class="text-bold mb-1">V. PLAN DE TRABAJO</div>
         <div style="margin-left: 10px">
-
-            @if ($atencion->DestinoAtencion->Codigo=='R')
-                <div>
-                    <span class="text-bold">Referencia:</span> {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
-                </div>
-            @endif
-            @if ($atencion->DestinoAtencion->Codigo=='C')
-                <div>
-                    <span class="text-bold">Contrareferencia:</span> {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
-                </div>
-            @endif
-
-
+            {{-- Apoyo al diagnóstico --}}
             <div>
+                <div class="text-bold">Apoyo al diagnóstico:</div>
+                <ul class="list">
+                    <li class="text-justify">
+                        <span class="text-bold">Laboratorio (especifique): </span> {{ $detallesLab }}
+                    </li>
+                    <li class="text-justify">
+                        <span class="text-bold">Imagenes (especifique): </span> {{ $detallesImg }}
+                    </li>
+                    <li class="text-justify">
+                        <span class="text-bold">Resultado RX: </span>
+                    </li>
+                </ul>
+            </div>
+            {{-- Procedimientos de consulta abulatoria --}}
+            <div>
+                <div class="text-bold">Procedimientos de consulta abulatoria:</div>
+                <ul class="list">
+                    @foreach ($atencion->Procedimientos as $item)
+                        <li>
+                            {{ $item->Producto->Codigo.' - '.$item->Producto->Nombre.' (x'.$item->CantidadEjecutada.')' }}
+                            @if (trim($item->Observacion)!=='')
+                                <span class="text-cursive">{{ ' Obs: '.$item->Observacion }}</span>
+                            @endif
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+            {{-- Interconsulta --}}
+            <div>
+                <span class="text-bold">Interconsulta:</span>
+                <ul class="list">
+                    @foreach ($atencion->AtencionInterconsultas as $item)
+                        @php
+                            $dxs = $item->InterconsultaDiagnosticos->pluck('Diagnostico.Codigo')->implode(',');
+                        @endphp
+
+                        <li>{{ $item->EspecialidadSolicitada->Nombre.' - '.$item->MotivoInterconsulta->Descripcion.': '.$item->Resumen.' (DX:'.$dxs.') ' }}</li>
+                    @endforeach
+                </ul>
+            </div>
+            {{-- Solicitudes de otros procedimientos --}}
+            <div>
+                <div class="text-bold">Solicitudes de otros procedimientos:</div>
+                <ul class="list">
+                    @foreach ($solicitudesProc->flatMap->Detalles as $item)
+                        <li>
+                            {{ $item->Item->Codigo.' - '.$item->Item->Nombre.' (x'.$item->CantidadPedida.')' }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Tratamiento (no insumos) --}}
+            <div>
+                <div class="text-bold">Tratamiento:</div>
+                <ul class="list">
+                    @foreach ($atencion->RecetasFarm->flatMap->Detalles as $item)
+                        <li>
+                            {{ $item->Indicacion2 }}
+                        </li>
+                    @endforeach
+                </ul>
+            </div>
+
+            {{-- Observaciones --}}
+            <div class="text-justify">
                 <span class="text-bold">Observación:</span> {!! nl2br($atencionCe->CitaObservaciones?? '')  !!}
+            </div>
+
+            {{-- Destino --}}
+            <div class="text-justify">
+                <span class="text-bold">Destino:</span> {{ $atencion->DestinoAtencion->Descripcion }}
+
+                @if ($atencion->DestinoAtencion->Codigo=='I')
+                <div>
+                    <span>Proxima cita:</span>
+                    {{ $atencion->DatosAdicionales->ProximaCita? $atencion->DatosAdicionales->ProximaCita->format('d/m/Y'): ''}}
+                </div>
+                @endif
+                @if ($atencion->DestinoAtencion->Codigo=='H')
+                <div>
+                    <span>Servicio de hospitalización (especifique):</span>
+                </div>
+                @endif
+                @if ($atencion->DestinoAtencion->Codigo=='R')
+                <div>
+                    <span>Establecimiento de destino::</span>
+                    {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
+                </div>
+                @endif
+                @if ($atencion->DestinoAtencion->Codigo=='C')
+                <div>
+                    <span>Establecimiento de origen::</span>
+                    {{ $atencion->DatosAdicionales->establecimientoDestino->Codigo.' - '.$atencion->DatosAdicionales->establecimientoDestino->Nombre }}
+                </div>
+                @endif
             </div>
         </div>
     </div>
-    </div>
-</body>
-</html>
+
+@endsection

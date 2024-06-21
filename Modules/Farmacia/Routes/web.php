@@ -42,16 +42,22 @@ Route::group(['prefix' => 'farmacia'], function () {
         });
 
         //RECETAS DIARIAS EMITIDAS
+        Route::get('recetas', 'RecetaDiariaController@index');
+        Route::get('recetas/export/{format}', 'RecetaDiariaController@export');
         Route::group(['prefix' => 'recetas'], function () {
-            Route::get('records', 'RecetaDiariaController@records');
-            Route::get('filter', 'RecetaDiariaController@filters');
-            Route::get('{type}', 'RecetaDiariaController@donwload');
+            // Route::get('/', 'RecetaDiariaController@records');
+            // Route::get('records', 'RecetaDiariaController@records');
+            // Route::get('filter', 'RecetaDiariaController@filters');
+            // Route::get('{type}', 'RecetaDiariaController@donwload');
             Route::post('notificacionVencidos', 'RecetaDiariaController@movimientosVencidos');
         });
 
         //KARDEX
         Route::get('kardex', 'KardexController@index');
         Route::get('kardex/export/{format}', 'KardexController@export');
+        //PRODUCTOS VENCIDOS
+        Route::get('producto-vencido', 'ProductoVencidoController@index');
+        Route::get('producto-vencido/export/{format}', 'ProductoVencidoController@export');
         //DEVOLUCION-PACIENTES
         Route::get('devoluciones-paciente', 'DevolucionPacienteController@index');
         Route::get('devoluciones-paciente/export/{format}', 'DevolucionPacienteController@export');
@@ -70,6 +76,7 @@ Route::group(['prefix' => 'farmacia'], function () {
 
     Route::apiResource('venta', 'VentaController')->only(['index', 'show', 'store', 'destroy'])->parameters(['venta' => 'venta']);
     Route::get('venta/{venta}/ticket', 'VentaController@ticket');
+    Route::get('venta/export/{format}', 'VentaController@export');
     Route::apiResource('preventa', 'PreventaController')->only(['index', 'show', 'update'])->parameters(['preventa' => 'preventa']);
     Route::get('preventa/{preventa}/ticket', 'PreventaController@ticket');
     Route::apiResource('inventario', 'InventarioController')->only(['index', 'show', 'store', 'destroy', 'destroyC', 'update'])->parameters(['inventario' => 'inventario']);

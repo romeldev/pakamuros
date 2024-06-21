@@ -40,6 +40,8 @@ use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
 use Modules\Common\Models\SolicitudProcedimiento;
 use Modules\Common\Models\SolicitudProcedimientoCab;
+use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Emergencia\Models\HistoriaEmergencia;
@@ -109,6 +111,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
         'CondicionMaterna',
+        'OrdenExterna',
 
         // (new)
         'IdFua',
@@ -157,6 +160,7 @@ class Atencion extends ModelSIGH
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
         'CondicionMaterna' => 'integer',
+        'OrdenExterna' => 'boolean',
     ];
 
     protected $appends = [
@@ -312,6 +316,11 @@ class Atencion extends ModelSIGH
     public function procedimientos()
     {
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function admisionProcedimientos()
+    {
+        return $this->hasMany(AdmisionProcedimiento::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function ordenesTerapias()
@@ -517,6 +526,11 @@ class Atencion extends ModelSIGH
     public function atencionDiagnosticos(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function admisionDiagnosticos(): HasMany
+    {
+        return $this->hasMany(AdmisionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
 
     public function atencionDiagnosticosIngreso(): HasMany

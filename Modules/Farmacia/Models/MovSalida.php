@@ -30,7 +30,8 @@ class MovSalida extends FarmMovimiento
             //farmMovimientoDetalleAgregar
             $saldos = $detalle['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
-            $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'));
+            $saldos = $saldos->where('FechaVencimiento', '>=', $fechaMinDespacho->format('Y-m-d'))
+                ->where("Cantidad", ">", 0);
             $stockTotal = $saldos->sum('Cantidad');
             if ($stockTotal < $detalle['Cantidad']) {
                 $almacenDesc = $this->origen->descripcion;

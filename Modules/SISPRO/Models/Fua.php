@@ -547,18 +547,13 @@ class Fua extends ModelSISPRO {
 
     public function saveData($request)
     {
-        //verificar si hay un correlativo temporar para reusar
-        $fuaGenerator = FuaTmp::next();
-        if($fuaGenerator==null){
-            $fuaGenerator = FuaGenerator::next();
-        }
-
         if($this->IdFua==null) {
+            //verificar si hay un correlativo temporar para reusar
+            $fuaGenerator = FuaTmp::next();
+            if($fuaGenerator==null) $fuaGenerator = FuaGenerator::next();
+
             $this->IdDigitador = auth()->id();
             $this->FechaRegistro = now();
-            // $this->Anio = '2023';
-            // $this->Mes = '08';
-
             $this->FuaDisa = $fuaGenerator->Disa;
             $this->Lote = $fuaGenerator->Lote;
             $this->Correlativo = $fuaGenerator->Numero;

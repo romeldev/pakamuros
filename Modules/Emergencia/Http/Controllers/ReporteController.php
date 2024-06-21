@@ -149,6 +149,7 @@ class ReporteController extends Controller
     }
 
     public function getRecortsHospitalizacion($request){
+
         $parametroFecha = $request->filtroFecha == 'I' ? 'FechaIngreso' : 'FechaEgreso';
         $data = Atencion::with(['paciente:IdPaciente,NroHistoriaClinica,NroDocumento,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,IdTipoSexo,IdDistritoDomicilio,IdCentroPobladoProcedencia',
                                 'condicionAlta:IdCondicionAlta,Descripcion',
@@ -248,12 +249,18 @@ class ReporteController extends Controller
     }
 
     public function excel(Request $request)
-    {   if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
+    {   
+
+        if($request->tipoServicio == 'H')$archivoName = 'Hospitalizacion.xlsx';
         if($request->tipoServicio == 'E')$archivoName = 'Emergencia.xlsx';
         $data = $this->getRecortsHospitalizacion($request)->get();
-        $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 'fechaInicio'=> $request->fecha_desde, 'fechaFin'=> $request->fecha_hasta, 'tipoServicio'=>$request->tipoServicio]);
+        $view =  view('emergencia::reports.diagnostico.reportExcel', ['atenciones' => $data, 
+                                                                        'fechaInicio'=> $request->fecha_desde, 
+                                                                        'fechaFin'=> $request->fecha_hasta,
+                                                                        'filtro' => $request->filtroFecha, 
+                                                                        'tipoServicio'=>$request->tipoServicio]);
         return Excel::download(new AtencionesExcelExport ($view), $archivoName);
-        //return Excel::download(new AtencionDiagnosticoExport ($data,$request->fecha_desde,$request->fecha_hasta,$request->tipoServicio), $archivoName);
+
     }
 
     public function buscarPaciente(Request $request){

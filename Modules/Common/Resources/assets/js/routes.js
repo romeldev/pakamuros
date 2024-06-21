@@ -64,4 +64,9 @@ export default [
         name: "rpt.indicadores",
         component: require('./views/report/RptIndicadores.vue').default,
     },
+    {
+        path: "/spa/common/hl7",
+        name: "hl7.test",
+        component: require('./components/hl7/Test.vue').default,
+    },
 ];
