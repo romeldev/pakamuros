@@ -463,7 +463,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_NSF", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NS", value);
             }
             this.form.IdAlmacenOrigen = value;
         },
@@ -478,7 +478,6 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();

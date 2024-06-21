@@ -35535,6 +35535,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       IdFarmVenta: null,
       IdFarmNIF: null,
       IdFarmNSF: null,
+      IdFarmNS: null,
       IdFarmNI: null,
       IdFarmIntervSan: null,
       IdFarmDonacion: null,
@@ -35553,6 +35554,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     SET_ID_FARM_NSF: function SET_ID_FARM_NSF(state, value) {
       state.IdFarmNSF = value;
+    },
+    SET_ID_FARM_NS: function SET_ID_FARM_NS(state, value) {
+      state.IdFarmNS = value;
     },
     SET_ID_FARM_NI: function SET_ID_FARM_NI(state, value) {
       state.IdFarmNI = value;
@@ -117834,6 +117838,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var almacen = this.almacenes.find(function (x) {
         return x.value === _this.form.IdAlmacenOrigen;
       });
+      if (!almacen) return [];
       return this.meta['conceptos'].filter(function (x) {
         return x.TipoMov === 'S' && x.TipoAlmacen === almacen.TipoAlmacen && x.TipoSuministro === almacen.TipoSuministro;
       }).map(function (x) {
@@ -118295,12 +118300,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context9.abrupt("return");
             case 5:
               item = _this10.concepto;
-              console.log(item);
               _this10.disable.Detalles = false;
               _this10.form.DocumentoIdTipo = item.DocumentoId;
-              _context9.next = 11;
+              _context9.next = 10;
               return _this10.getAlmacenesByConcept();
-            case 11:
+            case 10:
               /**PRODUCTOS*/
               _this10.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
               _this10.form.MuestraLoteParaDespachoNS = item.MuestraLoteParaDespachoNS === 'S';
@@ -118308,7 +118312,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this10.isCreate && _this10.form.DocumentoEsAutomatico) {
                 _this10.form.DocumentoNumero = (item === null || item === void 0 ? void 0 : item.DocumentoUltimoNumero) + 1;
               }
-            case 15:
+            case 14:
             case "end":
               return _context9.stop();
           }
@@ -119291,7 +119295,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     changeAlmacen: function changeAlmacen(value) {
       this.clearForm();
       if (value) {
-        this.$store.commit("farmacia/maestras/SET_ID_FARM_NSF", value);
+        this.$store.commit("farmacia/maestras/SET_ID_FARM_NS", value);
       }
       this.form.IdAlmacenOrigen = value;
     },
@@ -119322,12 +119326,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _context9.abrupt("return");
             case 5:
               item = _this10.concepto;
-              console.log(item);
               _this10.disable.Detalles = false;
               _this10.form.DocumentoIdTipo = item.DocumentoId;
-              _context9.next = 11;
+              _context9.next = 10;
               return _this10.getAlmacenesByConcept();
-            case 11:
+            case 10:
               /**PRODUCTOS*/
               _this10.form.TipoPrecioNiNs = item.TipoPrecioParaNiNs;
               _this10.form.MuestraLoteParaDespachoNS = item.MuestraLoteParaDespachoNS === 'S';
@@ -119335,7 +119338,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this10.isCreate && _this10.form.DocumentoEsAutomatico) {
                 _this10.form.DocumentoNumero = (item === null || item === void 0 ? void 0 : item.DocumentoUltimoNumero) + 1;
               }
-            case 15:
+            case 14:
             case "end":
               return _context9.stop();
           }
@@ -123154,7 +123157,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         docNumero: null,
         movimiento: null,
         idFuenteFinanciamiento: null,
-        fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
+        fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD'),
         fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
       }),
       headers: [{
@@ -268616,7 +268619,7 @@ var render = function render() {
     on: {
       seccionClick: _vm.seccionSelected
     }
-  })], 1)])])])]), _vm._v(" "), _c("div", {
+  }, [_vm._v("\n                                            " + _vm._s("".concat(_vm.form.cuadrante).concat(_vm.form.posicion)) + "\n                                        ")])], 1)])])])]), _vm._v(" "), _c("div", {
     staticClass: "col-md-6 col-lg-6"
   }, [_c("CSlimDataTable", {
     attrs: {
@@ -270414,9 +270417,7 @@ var render = function render() {
       x: "23",
       y: "17"
     }
-  }, [_vm._t("default", function () {
-    return [_vm._v("16")];
-  })], 2), _vm._v(" "), "raiz_tipo_1" == _vm.raiz.clave ? _c("RaizUno") : "raiz_tipo_2" == _vm.raiz.clave ? _c("RaizDos") : "raiz_tipo_3" == _vm.raiz.clave ? _c("RaizTres") : "raiz_tipo_2_a" == _vm.raiz.clave ? _c("RaizDosA") : "raiz_tipo_2_b" == _vm.raiz.clave ? _c("RaizDosB") : _vm._e(), _vm._v(" "), _c("g", {
+  }, [_vm._t("default")], 2), _vm._v(" "), "raiz_tipo_1" == _vm.raiz.clave ? _c("RaizUno") : "raiz_tipo_2" == _vm.raiz.clave ? _c("RaizDos") : "raiz_tipo_3" == _vm.raiz.clave ? _c("RaizTres") : "raiz_tipo_2_a" == _vm.raiz.clave ? _c("RaizDosA") : "raiz_tipo_2_b" == _vm.raiz.clave ? _c("RaizDosB") : _vm._e(), _vm._v(" "), _c("g", {
     on: {
       click: function click($event) {
         return _vm.$emit("seccionClick", "cara_ves");
@@ -270660,9 +270661,7 @@ var render = function render() {
       x: "23",
       y: "17"
     }
-  }, [_vm._t("default", function () {
-    return [_vm._v("16")];
-  })], 2), _vm._v(" "), "raiz_tipo_1" == _vm.raiz.clave ? _c("RaizUno") : "raiz_tipo_2" == _vm.raiz.clave ? _c("RaizDos") : "raiz_tipo_3" == _vm.raiz.clave ? _c("RaizTres") : "raiz_tipo_2_b" == _vm.raiz.clave ? _c("RaizDosA") : "raiz_tipo_2_a" == _vm.raiz.clave ? _c("RaizDosB") : _vm._e(), _vm._v(" "), _c("g", {
+  }, [_vm._t("default")], 2), _vm._v(" "), "raiz_tipo_1" == _vm.raiz.clave ? _c("RaizUno") : "raiz_tipo_2" == _vm.raiz.clave ? _c("RaizDos") : "raiz_tipo_3" == _vm.raiz.clave ? _c("RaizTres") : "raiz_tipo_2_b" == _vm.raiz.clave ? _c("RaizDosA") : "raiz_tipo_2_a" == _vm.raiz.clave ? _c("RaizDosB") : _vm._e(), _vm._v(" "), _c("g", {
     on: {
       click: function click($event) {
         return _vm.$emit("seccionClick", "cara_ves");

@@ -6,6 +6,7 @@ export default {
         IdFarmVenta: null,
         IdFarmNIF: null,
         IdFarmNSF: null,
+        IdFarmNS: null,
         IdFarmNI: null,
         IdFarmIntervSan: null,
         IdFarmDonacion: null,
@@ -23,6 +24,9 @@ export default {
         },
         SET_ID_FARM_NSF(state, value) {
             state.IdFarmNSF = value;
+        },
+        SET_ID_FARM_NS(state, value) {
+            state.IdFarmNS = value;
         },
         SET_ID_FARM_NI(state, value) {
             state.IdFarmNI = value;
