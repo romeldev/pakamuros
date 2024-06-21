@@ -106,7 +106,7 @@ export default {
     data: () => ({
         menu: false,
 
-        searchBy: 'Paquete', // Producto, Paquete
+        searchBy: 'Producto', // Producto, Paquete
 
         form: new Form({
             search: null,
