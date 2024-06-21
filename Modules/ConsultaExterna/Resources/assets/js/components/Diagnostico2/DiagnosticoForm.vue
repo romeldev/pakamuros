@@ -260,7 +260,7 @@ export default {
             if(this.OtrasActividades.length > 0){
                 this.$store.dispatch("SWAL_MESSAGE", {
                     title: "",
-                    message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico esas actividades deberán ser registradas en los procedimientos',
+                    message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico, esas actividades deberán ser registradas en los procedimientos',
                     });
                 return false;
             }
