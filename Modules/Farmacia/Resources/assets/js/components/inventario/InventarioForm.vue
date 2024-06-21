@@ -16,22 +16,26 @@
                     <v-row dense>
                         <v-col cols="6">
                             <v-text-field label="N° Inventario" hide-details="auto" dense outlined
-                                v-model="form.numeroInventario" :readonly="readonly" :loading="form.busy"
+                                v-model="form.numeroInventario" :readonly="action !='create'" :loading="form.busy"
                                 :error-messages="form.errors.get('numeroInventario')" :disabled="disabledForm">
                             </v-text-field>
                         </v-col>
-                        <v-col cols="6">
-                            <!-- <v-text-field label="Fecha Registro" hide-details="auto" dense outlined
-                            :disabled="disable.FechaCreacion" :readonly="readonly" v-model="form.FechaCreacion"
-                            :loading="form.busy" type="date" :error-messages="form.errors.get('FechaCreacion')">
-                         </v-text-field> -->
-                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined :readonly="readonly"
+                         <v-col cols="6">
+
+                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined   :readonly="action !='create'"
                                 type="date" v-model="form.FechaCreacion" :loading="form.busy"
-                                :error-messages="form.errors.get('FechaCreacion')">
+                                :error-messages="form.errors.get('FechaCreacion')" :disabled="disabledForm">
                             </v-text-field>
                         </v-col>
+                       <!--   <v-col cols="6">
+
+                            <v-text-field label="Fecha Registro" hide-details="auto" dense outlined  :readonly="action !='create'"
+                                type="date" v-model="form.FechaCreacion" :loading="form.busy"
+                                :error-messages="getFechaCreacionError()">
+                            </v-text-field>
+                        </v-col>-->
                     </v-row>
-                        
+
                     <v-row dense>
                             <v-col cols="4">
                                 <!-- <v-autocomplete label="Farmacias" hide-details="auto" dense outlined v-model="form.IdTipoConcepto"
@@ -63,14 +67,14 @@
                             :readonly="readonly" v-model="form.FechaModificacion"
                             :loading="form.busy"  type="date" :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm">
                             </v-text-field> -->
-                
+
                                 <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
                                         :readonly="readonly" type="date" v-model="form.FechaModificacion" :loading="form.busy"
                                         :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm" >
                                 </v-text-field>
                             <!-- <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined
                                     :readonly="readonly"
-                                    v-model="form.FechaModificacion" :loading="form.busy" 
+                                    v-model="form.FechaModificacion" :loading="form.busy"
                                     :error-messages="form.errors.get('FechaModificacion')" :disabled="disabledForm">
                             </v-text-field> -->
                             <!-- <v-text-field label="Fecha Modificación" hide-details="auto" dense outlined readonly
@@ -78,7 +82,7 @@
                                     :error-messages="form.errors.get('FechaModificacion')">
                                 </v-text-field> -->
                         </v-col>
-                        
+
                         <v-col cols="6">
                             <v-autocomplete label="Tipo Inventario" hide-details="auto" dense outlined
                                     v-model="form.idTipoInventario" :items="tipoInventario" :readonly="readonly"
@@ -86,7 +90,7 @@
                             </v-autocomplete>
                         </v-col>
                     </v-row>
-        </v-card-text>    
+        </v-card-text>
     </v-col>
 </v-row>
             <v-row justify="end" align="start">
@@ -121,8 +125,8 @@
             </v-col>
         </v-row>
     </v-row>
-                
-                
+
+
 
                 <!-- DATOS HISTORIA -->
                 <!-- <v-col cols="8" >
@@ -130,18 +134,18 @@
                         <v-card-subtitle class="mb-3">DATOS</v-card-subtitle>
                         <v-card-text>
                             <v-row>
-                              
+
                                 <v-col cols="3">
                                     <v-text-field label="Estado" hide-details="auto" dense outlined
                                     v-model="form.estadoI"
-                                        :disabled="true" :readonly="readonly" :items="estadoInventario" 
+                                        :disabled="true" :readonly="readonly" :items="estadoInventario"
                                         :loading="form.busy" :error-messages="form.errors.get('idEstadoInventario')" >
                                     </v-text-field>
                                 </v-col>
                                 <v-col cols="3">
-                                  
-                                    <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined 
-                                    :readonly="readonly" type="date"  v-model="form.FechaCierre"  :loading="form.busy" 
+
+                                    <v-text-field label="Fecha Cierre" hide-details="auto" dense outlined
+                                    :readonly="readonly" type="date"  v-model="form.FechaCierre"  :loading="form.busy"
                                     :error-messages="form.errors.get('FechaCierre')" :disabled="disabledForm">
                                 </v-text-field>
                                 </v-col>
@@ -160,7 +164,7 @@
                             <v-card-subtitle class="mb-3">DATOS</v-card-subtitle>
                             <v-card-text>
                                 <v-row>
-                                   
+
                                     <v-col cols="3">
                                         <v-text-field label="Estado" hide-details="auto" dense outlined v-model="form.estadoI"
                                             :disabled="true" :readonly="readonly" :items="estadoInventario" :loading="form.busy"
@@ -243,7 +247,7 @@
                                 <!-- <v-icon>mdi-cursor-pointer</v-icon> -->
                             </v-btn>
                         </template>
-                        <!--                      
+                        <!--
                             <template v-slot:[`item.select`]="{ item }">
                                <v-btn icon @click="selectItem(item)" title="Seleccionar"
                                 :loading="loadingCiex.includes(item.CodigoSinPto)">
@@ -262,12 +266,12 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                         
+
                             <v-text-field label="Fecha Vencimiento" hide-details="auto" dense outlined
                                 :readonly="readonly" type="date" v-model="form.FechaVencimiento" :loading="form.busy"
                                 :error-messages="form.errors.get('FechaVencimiento')" @change="validafecha(form.FechaVencimiento)">
                             </v-text-field>
-                          
+
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Tipo Salida" hide-details="auto" dense outlined
@@ -321,7 +325,7 @@ import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
 import DetalleProductos from './DetalleProductos.vue'
 export default {
-    
+
     props: {
         closeAfterSelect: {
             type: Boolean,
@@ -331,15 +335,15 @@ export default {
         //     type: Number,
         // }
     },
-    
+
     components: {
         BuscarMedicamento,
         DetalleProductos,
     },
 
-    
+
     data: () => ({
-   
+
         disabledForm: true,
         ocultoetiquetas: true,
         title: "FORMULARIO INVENTARIO",
@@ -347,12 +351,12 @@ export default {
         saving: false,
         action: "create",
         apiUrl: "/farmacia/inventario",
-
+        i : 0,
         selectedItem: null,
         meta: [],
         detalleProductos: [],
         metaLoaded: false,
-       
+
         form: new Form({
             idInventario: null,
            // idProducto: 684,
@@ -362,18 +366,10 @@ export default {
            Nombre: null,
            idUsuario:738,
            numeroInventario:null,
-           // FechaCreacion: Moment().format('YYYY-MM-DD HH:mm:ss'),
-           FechaCreacion: Moment().format('Y-m-d H:i'),
-           // FechaCreacion: Moment().format('d-m-Y'),
-         //   FechaCreacion: null,
-           // FechaCierre: Moment().format('Y-m-d H:i'),
-                // FechaCierre: Moment().format('Y-m-d H:i'),
-                // FechaModificacion: Moment().format('Y-m-d H:i'),
-           // FechaVencimiento: Moment().format('Y-m-d H:i'),
+    //  FechaCreacion: Moment().format('Y-m-d H:i'),
+       FechaCreacion:  Moment().format('YYYY-MM-DD'),
 
-          
-     
-      
+
             idAlmacen:null,
             idEstadoInventario:1,
             idTipoInventario:null,
@@ -381,7 +377,7 @@ export default {
             estadoI:null,
             cabecnom:null,
             idProductoSeleccionado:null,
-            
+
           //  IdAlmacenDestino: null,
            // TipoSalidaBienInsumo: null,
            // RegistroSanitario: null,
@@ -389,12 +385,12 @@ export default {
            // FechaVencimiento: null,
           //  IdTipoSalidaBienInsumo: null,
             idTipoSalidaBienInsumo: null,
-  
+
             //PrecioDistribucion: null,
             IdTipoConcepto: null,
-            
+
             Detalles: [],
-      
+
             TipoPrecioNiNs: null,
             EsUnaDonacionOestrategico: null,
             Total: 0,
@@ -421,7 +417,7 @@ export default {
             estadoInventario: state => state.farmacia.maestras.meta.estadoInventario || [],
 
         }),
-           
+
         respHeaders() {
             let headers = [
                 { text: 'Seleccionar', value: 'EsPreVenta', sortable: false, "width": "5rem"  },
@@ -492,7 +488,7 @@ export default {
         this.getResources();
     },
     methods: {
-      
+
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
@@ -503,6 +499,24 @@ export default {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
            this.form.idAlmacen = this.idFarmNIFDefault;
         },
+        getFechaCreacionError() {
+            const fechaCreacion = new Date(this.form.FechaCreacion);
+            const hoy = new Date();
+
+            // Verifica si la fecha de creación está vacía o es inválida
+            if (!this.form.FechaCreacion || isNaN(fechaCreacion.getTime())) {
+                return ['Por favor, introduce una fecha de hoy.'];
+            }
+
+            // Verifica si la fecha de creación no es igual a la fecha de hoy
+            if (fechaCreacion.toDateString() !== hoy.toDateString()) {
+                return ['La fecha de creación debe ser igual a la fecha de hoy.'];
+            }
+
+            // No hay errores
+            return [];
+         },
+
         clearCuenta() {
             this.form.IdCuenta = null;
             this.form.CuentaInfo = null;
@@ -519,7 +533,7 @@ export default {
             this.form.Cantidad = null;
             this.form.Lote = null;
           //  this.form.PrecioDistribucion = null;
-    
+
         },
         clearComprobante() {
             this.form.IdComprobantePago = null;
@@ -532,7 +546,20 @@ export default {
         async addAll() {
 
         try {
+            if (!this.form.RegistroSanitario || !this.form.Lote || !this.form.Cantidad || !this.form.FechaVencimiento) {
+            throw new Error('Todos los campos obligatorios deben ser llenados.');
+        }
+        // Validar que la cantidad sea mayor que 0
+        if (this.form.Cantidad <= 0) {
+            throw new Error('La cantidad debe ser mayor que 0.');
+        }
+            // Validar que el Lote tenga al menos 6 dígitos
+            if (this.form.Lote.length < 6) {
+            throw new Error('El Lote debe tener al menos 6 dígitos.');
+        }
+
             this.form.DetallesProductos.push({
+                cont: this.i++,
                 // IdPuntoCarga: e.value,
                 // RegistroSanitario: text,
                 // EsPreVenta: false,
@@ -541,14 +568,14 @@ export default {
               //  Lote: this.form.Lote,
                 FechaVencimiento: this.form.FechaVencimiento,
              //   IdTipoSalidaBienInsumo: this.form.IdTipoSalidaBienInsumo,
-                idTipoSalidaBienInsumo: this.form.idTipoSalidaBienInsumo, 
+                idTipoSalidaBienInsumo: this.form.idTipoSalidaBienInsumo,
                 Cantidad: this.form.Cantidad,
                 Precio: this.form.Precio,
                 Lote: this.form.Lote,
                 nombreProducto: this.form.Nombre,
                 total: this.form.Cantidad * this.form.Precio,
-                
-               
+
+
                 })
                 let almaceno = this.form.DetallesProductos;
                 let totalcantidad = 0;
@@ -569,7 +596,7 @@ export default {
         }
             catch (error) {
                 this.$toast2('error', error);
-                
+
             }
         },
 
@@ -610,7 +637,7 @@ export default {
         },
 
         async addClose() {
-            
+
             try {
                 let fecha_cierre = this.form.FechaCierre;
                 let fecha_modificacion = this.form.FechaModificacion;
@@ -623,12 +650,12 @@ export default {
             }
             catch (error) {
                 this.$toast2('error', error);
-                
+
             }
             setTimeout(() => {
                     window.location.reload();
                 }, 10);
-       
+
         },
         async openForm(action = 'create', data) {
            // this.form.IdAlmacenDestino = this.idFarmNIFDefault;
@@ -636,7 +663,7 @@ export default {
             console.log('->',this.idFarmNIFDefault);
             this.form.idTipoInventario = this.idTipoInventario;
            // this.form.idEstadoInventario = this.idEstadoInventario;
-           
+
             this.action = action;
             this.dialog = true;
             console.log('-----data------->',data);
@@ -648,8 +675,8 @@ export default {
                 this.form.idAlmacen = data.idAlmacen;
                 this.form.IdTipoConcepto = data.idAlmacen;
               //  this.form.nombreCatalogo = data.nombreCatalogo;
-          
-                
+
+
                 if(data.idEstadoInventario != "Cerrado"){
                     this.disabledForm = false;
                 }
@@ -659,7 +686,7 @@ export default {
                //inventario
                let cabecera = data.inventarioCabeceras;
                cabecera.forEach(cab => {
-                    
+
                     this.form.Detalles.push({
                        // Nombre: cab.Nombre,
                        codigo: cab.catalogo_bien_insumo.Codigo,
@@ -680,20 +707,20 @@ export default {
                         let cabeceradetalle = data.inventarioCabeceraDetalle;
                         cabeceradetalle.forEach(det => {
                          console.log('det--->',det);
-                
+
                         this.form.DetallesProductos.push({
-                    
+
                         RegistroSanitario: det.RegistroSanitario,
                         idProducto: det.idProducto,
                         FechaVencimiento:  det.FechaVencimiento.split(' ')[0],
-                        idTipoSalidaBienInsumo: det.IdTipoSalidaBienInsumo, 
+                        idTipoSalidaBienInsumo: det.IdTipoSalidaBienInsumo,
                         Cantidad: det.Cantidad,
                         Precio: det.Precio,
                         Lote: det.Lote,
                         total: det.Cantidad * det.Precio,
                         idCabeceraDetalle: det.idCabeceraDetalle,
                         nombreProducto: det.catalogo_bien_insumo.Nombre,
-                       
+
                     })
                });
                this.$emit('habilita', false);
@@ -703,7 +730,7 @@ export default {
 
             }
             if(action!='create', data){
-                  try{                    
+                  try{
                      // this.loading=true;
                       const itemTemp=  JSON.parse(JSON.stringify(item));
                        console.log(itemTemp);
@@ -717,7 +744,7 @@ export default {
                   }
               }
         },
-        
+
         async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
             //sghVentaEstrategico
             // if (IdTipoSalidaBienInsumo == 3) {
@@ -799,19 +826,19 @@ export default {
 
           try {
                this.form.DetallesProductos.push({
-             
+
               // PrecioDistribucion: this.form.PrecioDistribucion,
                nombreDistribucion: this.form.cabecnom,
                productoIdSeleccionado: this.form.idProductoSeleccionado,
-                
+
             })
-            
+
             this.clearDetalleProductos();
 
         }
             catch (error) {
                 this.$toast2('error', error);
-                
+
             }
         },
 
@@ -834,7 +861,7 @@ export default {
     //         // Manejar cualquier error que ocurra al obtener los datos
     //       });
     //    },
-        
+
         async submit() {
             console.log('envio--->',this.form);
            // return;
@@ -845,32 +872,32 @@ export default {
                   if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                   if (this.action === 'create') {
-                    let cabecera = this.selectedItem;
-                    console.log('cabecera--->',cabecera);
-                    if(cabecera && cabecera.length !== 0 ){
+                    let cabecera = this.form.Detalles; //producto
+                    let cabeceraDetalles = this.form.DetallesProductos; //producto
+                    if(cabecera.length !== 0 && cabeceraDetalles.length !== 0 ){
                     //  const params = { service: "getRInventario",  id_inventario };
                     // let id_inventario = this.form.idInventario;
                         let { data } = await this.form.post(this.apiUrl);
-                        this.$emit("event:success", data);  
+                        this.$emit("event:success", data);
                         console.log('holamundo'+data)
                     }else{
                          this.$toast('info', "Debes agregar almenos un detalle producto");
                         return;
                     }
-                  } 
- 
+                  }
+
                     if (this.action === 'edit') {
                         let { data } = await this.form.put(this.apiUrl + '/' + this.form.idInventario) ;
                         this.$emit("event:success", data);
                         console.log('holaworld'+data)
-                        
+
                     }
                     if (this.action === 'delete') {
                         let { data } = await this.form.delete(this.apiUrl + '/' + this.form.idInventario);
                         // axios.get(`/farmacia/detalle_del/${idCabecera}`)
                         this.$emit("event:success", data);
                     }
-                    
+
                     this.$toast('success', "Operación realizada con éxito");
                     this.closeForm();
 
@@ -879,17 +906,17 @@ export default {
                     // }, 100);
 
             //    this.refreshForm();
-                
+
                     }
                     catch (error) {
                         this.$toast2('error', error);
                     }
                     finally {
                     this.saving = false;
-            
+
       }
         },
-      
+
         async getResources() {
             if (this.metaLoaded) return;
             try {
@@ -1161,36 +1188,47 @@ export default {
          removeDetail(index) {
                 let idCabecera = index.idCabecera;
              //  let idCabecera = this.form.idCabecera;
-                console.log('---->',index)
+                console.log('---->',index.Cantidad)
 
-                // Realizar la solicitud para eliminar el detalle al backend
-                  //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
-                  axios.get(`/farmacia/detalle_del/${idCabecera}`)
-                        .then(response => {
-                            // Manejar la respuesta del servidor, si es necesario
-                            let rpta = response.data;
-                            console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
-                            console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
-                         
+                if(index.Cantidad !=0){
+                    this.$toast('waning','debe borrar su detalle....');
+                    return;
+                }
 
-                            if(rpta.response == 'success')
-                            {
-                                console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+                if(idCabecera != undefined){
 
-                                this.$toast('success',rpta.message);
-                                this.form.Detalles.splice(index.idx_xyz, 1);
-                                this.form.Detalles
-                            }else{
-                                console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
-                                
-                                this.$toast('error',rpta.message);
-                            }
-                            
-                        })
-                        .catch(error => {
-                            // Manejar errores en la solicitud
-                            console.error('Error al eliminar detalle:', error);
-                        });
+                    // Realizar la solicitud para eliminar el detalle al backend
+                     //  axios.post(`/farmacia/inventario/eliminarDetalle/${idCabecera}`)
+                    axios.get(`/farmacia/detalle_del/${idCabecera}`)
+                            .then(response => {
+                                // Manejar la respuesta del servidor, si es necesario
+                                let rpta = response.data;
+                                console.log(rpta); // Puedes imprimir la respuesta del servidor en la consola
+                                console.log(rpta.response); // Puedes imprimir la respuesta del servidor en la consola
+
+
+                                if(rpta.response == 'success')
+                                {
+                                    console.log('elimino1'); // Puedes imprimir la respuesta del servidor en la consola
+
+                                    this.$toast('success',rpta.message);
+                                    this.form.Detalles.splice(index.idx_xyz, 1);
+                                    this.form.Detalles
+                                }else{
+                                    console.log('elimino2'); // Puedes imprimir la respuesta del servidor en la consola
+
+                                    this.$toast('error',rpta.message);
+                                }
+
+                            })
+                            .catch(error => {
+                                // Manejar errores en la solicitud
+                                console.error('Error al eliminar detalle:', error);
+                            });
+
+                }else{
+                    this.form.Detalles.splice(index.idx_xyz, 1);
+                }
             },
 
         // removeDetail(index) {
@@ -1215,15 +1253,15 @@ export default {
         //         // Si no hay un id definido, simplemente elimina el detalle localmente en el formulario
         //         this.form.splice(index, 1);
         //     }
-         
-           
+
+
         // },
         // removeDetail(index) {
         //     let rm = this.form.Detalles.splice(index, 1);
-          
-           
+
+
         // },
-                
+
 
         validateForm() {
             this.form.errors.clear();
@@ -1246,12 +1284,13 @@ export default {
         validafecha(val){
             let fechaSeleccionada = new Date(val);
             let fechaHoy = new Date();
-    
+
             if (fechaSeleccionada < fechaHoy) {
                 this.$toast2('error', 'La Fecha de Vencimiento debe ser mayor a la fecha actual');
                 this.form.FechaVencimiento = ""
             }
         }
+
     },
 }
 </script>

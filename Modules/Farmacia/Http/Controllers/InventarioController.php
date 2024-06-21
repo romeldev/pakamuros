@@ -420,7 +420,7 @@ class InventarioController extends Controller
             //         return response()->json($e->getMessage(), 500);
             //     }
             //   }
-                    public function destroyD($id)
+            public function destroyD($id)
             {
                 DB::connection('sigh')->beginTransaction();
                 try {
