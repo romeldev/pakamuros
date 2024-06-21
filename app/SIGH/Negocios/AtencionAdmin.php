@@ -61,6 +61,7 @@ class AtencionAdmin extends Atencion {
         // 2.  guardar atencion
         $this->saveAtencion($request);
 
+
         // 3.  guardar datos adicionales (FALTA REVISAR)
         $this->saveDatosAdicionales($request);
 
@@ -72,6 +73,8 @@ class AtencionAdmin extends Atencion {
 
         // 5.  guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
+
+
 
         // 6.  guardar facturacion
         if($this->isNew) {
@@ -142,6 +145,7 @@ class AtencionAdmin extends Atencion {
         $triaje = Triaje::with([
             'TriajeDiagnosticos.Diagnostico',
             'TriajeDiagnosticos.SubclasificacionDx',
+            'Ingreso.SignosVitales'
         ])->find($request->IdTriaje);
 
         // 1. Copiamos los diagnosticos de triaje a la atencion
@@ -158,20 +162,23 @@ class AtencionAdmin extends Atencion {
             ]);
         });
 
+
         $this->atencionDiagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
         $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
 
-        // $triaje->update(['IdAtencion' => $this->IdAtencion]);
+        $triaje->IdAtencion = $this->IdAtencion;
+        $triaje->save();
 
         // 1. Copiar los signos vitales a los de enfermeria
-        $this->copySvToEnfermeria($triaje->ingreso->signosVitales);
+        $this->copySvToEnfermeria($triaje->Ingreso->SignosVitales);
 
         // 2. Copiar los signos vitales en AtencionCe
-        $this->copySvToTriajeCe($triaje);
+        $this->copySvToTriajeCe($triaje->Ingreso->SignosVitales);
 
         // 3. Copiar el motivo de consulta en AtencionEmergencia
         $this->copyMotivoToAtencionEm($triaje);
-        return $atencionDiagnosticos;
+
+        return true;
     }
 
     // OK
@@ -342,11 +349,6 @@ class AtencionAdmin extends Atencion {
     {
         $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
 
-        $this->IdServicioEgreso = $this->IdServicioIngreso;
-        if($this->EstanciaFinal->IdEstancia) {
-            $this->IdServicioEgreso = $this->EstanciaFinal->IdServicio;
-        }
-
         $this->IdCuenta = $this->Cuenta->IdCuenta;
         $this->IdPaciente = $this->Cuenta->IdPaciente;
         $this->Edad = $request->Edad;
@@ -366,8 +368,13 @@ class AtencionAdmin extends Atencion {
  
         $this->IdCamaIngreso = $request->IdCamaIngreso;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
+
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
+        if($this->EstanciaFinal->IdEstancia) {
+            $this->IdServicioEgreso = $this->EstanciaFinal->IdServicio;
+        }
+
         $this->save();
-        // dd('saveAtencion', $this->toArray());
     }
 
     // OK
@@ -506,24 +513,23 @@ class AtencionAdmin extends Atencion {
     }
 
     // OK (descontinuar en el futuro)
-    public function copySvToTriajeCe($triaje)
+    public function copySvToTriajeCe($sv)
     {
-        $sv = $triaje->ingreso->signosVitales;
-        $this->triajeCe->NroHistoriaClinica = $this->NroHistoria;
-        $this->triajeCe->TriajeEdad = $this->EdadAnios;
-        $this->triajeCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
-        $this->triajeCe->TriajeFecha = $sv->FechaCreacion;
-        $this->triajeCe->TriajePresion = $sv->Presion;
-        $this->triajeCe->TriajeTalla = $sv->Talla;
-        $this->triajeCe->TriajeTemperatura = $sv->Temp;
-        $this->triajeCe->TriajePeso = $sv->Peso;
-        $this->triajeCe->TriajePulso = $sv->Pulso;
-        $this->triajeCe->TriajeFrecRespiratoria = $sv->Fr;
-        $this->triajeCe->TriajeFrecCardiaca = $sv->Fc;
-        $this->triajeCe->TriajeSaturacion = $sv->Sato2;
-        $this->triajeCe->TriajeIdUsuario = $sv->IdUsuario;
-        $this->triajeCe->save();
-        // dd('triajeCe', $this->triajeCe->toArray());
+        $this->AtencionCe->NroHistoriaClinica = $this->NroHistoria;
+        $this->AtencionCe->TriajeEdad = $this->EdadAnios;
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->TriajeFecha = $sv->FechaCreacion;
+        $this->AtencionCe->TriajePresion = $sv->Presion;
+        $this->AtencionCe->TriajeTalla = $sv->Talla;
+        $this->AtencionCe->TriajeTemperatura = $sv->Temp;
+        $this->AtencionCe->TriajePeso = $sv->Peso;
+        $this->AtencionCe->TriajePulso = $sv->Pulso;
+        $this->AtencionCe->TriajeFrecRespiratoria = $sv->Fr;
+        $this->AtencionCe->TriajeFrecCardiaca = $sv->Fc;
+        $this->AtencionCe->TriajeSaturacion = $sv->Sato2;
+        $this->AtencionCe->TriajeIdUsuario = $sv->IdUsuario;
+        $this->AtencionCe->save();
+        // dd('AtencionCe', $this->AtencionCe->toArray());
     }
 
     public static function AtencionesSeleccionarPorIdPaciente($IdPaciente, $IdTipoServicio)

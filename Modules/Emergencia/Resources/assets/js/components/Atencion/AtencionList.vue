@@ -214,6 +214,9 @@ export default {
     methods: {
 
         mostrarAlerta(item) {
+
+            console.log('mostrarAlerta', item)
+
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
 
