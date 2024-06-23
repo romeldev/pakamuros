@@ -96394,6 +96394,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   methods: {
     mostrarAlerta: function mostrarAlerta(item) {
+      console.log('mostrarAlerta', item);
       var horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso);
       var servicioActual = this.servicios.find(function (x) {
         return x.IdServicio == item.IdServicioActual;
