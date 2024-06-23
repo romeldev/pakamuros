@@ -151,7 +151,7 @@
                     <td>
                         <input
                             v-model="form2.SOL01"
-                            
+                            :disabled="form.SOL01.length>0 || action=='edit'"
                             :readonly="action=='edit'"
                             :class="{
                                 'input-cell': true,

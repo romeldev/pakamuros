@@ -198,12 +198,15 @@ class BalanceHidricoController extends Controller
 
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
-        //$mpdf->loadView('pdf.consulta_reniec.consulta', compact('balanceHidrico'));
         $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'));
         return $mpdf->stream();
+        /*$view = view('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'))->render();
+        return $view;*/
 
         /*$view = view('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'));
+       
         $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
+        
         $pdf->loadHTML($view);
         return $pdf->stream("balance.pdf");*/
 

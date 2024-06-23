@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
+use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
 
 class BalanceHidrico extends ModelBase {
 
@@ -64,6 +65,42 @@ class BalanceHidrico extends ModelBase {
     public function usuarioCierre()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCierre', 'IdEmpleado')->withDefault();
+    }
+
+    public function detalle()
+    {
+        return $this->hasMany(BhDetalle::class, 'IdBalanceHidrico','IdBalanceHidrico');
+    }
+
+    public function getIngresosAttribute()
+    {
+        $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
+                        ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
+                        /*->whereHas('parametro', function ($q) {
+                            $q->where('Tipo', BalanceHidricoParametro::INGRESO);
+                        })*/
+                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno')
+                        ->get();
+        return $data;
+    }
+
+    public function parametro($idParametro, $turno)
+    {   
+        //dd($this->Ingresos);
+        return $this->Ingresos->where('IdParametro', $idParametro)
+                              ->where('Turno', $turno)->first();
+    }
+
+    public function getEgresosAttribute()
+    {
+        $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
+                        ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
+                        ->whereHas('parametro', function ($q) {
+                            $q->where('Tipo', BalanceHidricoParametro::EGRESO);
+                        })
+                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno')
+                        ->get();
+        return BhDetalleParametroResource::collection($data);
     }
 
     public function saveData($request)

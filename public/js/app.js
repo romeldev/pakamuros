@@ -230837,6 +230837,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
+      disabled: _vm.form.SOL01.length > 0 || _vm.action == "edit",
       readonly: _vm.action == "edit"
     },
     domProps: {
