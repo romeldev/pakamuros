@@ -72,36 +72,24 @@ class BalanceHidrico extends ModelBase {
         return $this->hasMany(BhDetalle::class, 'IdBalanceHidrico','IdBalanceHidrico');
     }
 
-    public function getIngresosAttribute()
+    public function getParametroSumAttribute()
     {
         $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
                         ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
-                        /*->whereHas('parametro', function ($q) {
-                            $q->where('Tipo', BalanceHidricoParametro::INGRESO);
-                        })*/
-                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno')
-                        ->get();
+                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno');
+                        //->get();
         return $data;
     }
 
-    public function parametro($idParametro, $turno)
+    public function parametro($idParametro, $turno= null)
     {   
-        //dd($this->Ingresos);
-        return $this->Ingresos->where('IdParametro', $idParametro)
-                              ->where('Turno', $turno)->first();
+        return $this->ParametroSum->where('IdParametro', $idParametro)
+                          ->when($turno, function($q) use ($turno) {
+                              $q->where('Turno', $turno);
+                          })
+                          ->first();
     }
 
-    public function getEgresosAttribute()
-    {
-        $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
-                        ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
-                        ->whereHas('parametro', function ($q) {
-                            $q->where('Tipo', BalanceHidricoParametro::EGRESO);
-                        })
-                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno')
-                        ->get();
-        return BhDetalleParametroResource::collection($data);
-    }
 
     public function saveData($request)
     {

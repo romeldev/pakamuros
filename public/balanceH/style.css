@@ -74,3 +74,10 @@ td.text-right {
 .bold {
     font-weight: bold !important;
 }
+
+.bn{
+    border: none; 
+}
+.bg-grey {
+    background: rgb(188, 188, 188);
+}

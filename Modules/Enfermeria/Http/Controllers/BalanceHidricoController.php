@@ -10,7 +10,6 @@ use Modules\Enfermeria\Http\Resources\BalanceHidricoResource;
 use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
 use Modules\Enfermeria\Http\Resources\BhDetalleResource;
 use Modules\Enfermeria\Models\BalanceHidrico;
-use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\BhDetalle;
 
 class BalanceHidricoController extends Controller
@@ -24,102 +23,45 @@ class BalanceHidricoController extends Controller
         return BalanceHidricoResource::collection($data);
     }
 
-    public function saveDeprecated(Request $request )
-    {   
-
-        DB::beginTransaction();
-        try {
-
-            if(empty($request->IdBalanceHidrico)){
-
-                $balance= (new BalanceHidrico())->saveData($request);
-                $IdBalanceHidrico = $balance->IdBalanceHidrico;
-                $data['Balance'] = BalanceHidricoResource::make($balance);
-
-            }else $IdBalanceHidrico = $request->IdBalanceHidrico;
-            
-            $detalle = (new BhDetalle())->saveData($IdBalanceHidrico, $request);
-            DB::commit();
-
-            if($request->Tipo == 'I') $data['Detalle'] = $this->getSumDetalleIngreso($IdBalanceHidrico);
-            else $data['Detalle'] = $this->getSumDetalleEgreso($IdBalanceHidrico);
-            
-            return response()->json($data);
-                
-            
-
-        } catch (\Exception $e) {
-
-           DB::rollBack();
-           return response()->json($e, 500);
-
-        }
-        
-    }
-
     public function save( BalanceHidricoRequest $request ){
 
         DB::beginTransaction();
         try {
-
             $balance= (new BalanceHidrico())->saveData($request);
             DB::commit();
             return BalanceHidricoResource::make($balance);
-
         } catch (\Exception $e) {
-
            DB::rollBack();
            return response()->json($e, 500);
-
         }
-        
     }
 
     public function saveDetalle(Request $request){
 
         DB::beginTransaction();
         try {
-            
             $detalle = (new BhDetalle())->saveData($request);
             DB::commit();
-            if($request->Tipo == 'I') return  $this->getSumDetalleIngreso($request->IdBalanceHidrico);
-            else return $this->getSumDetalleEgreso($request->IdBalanceHidrico);
-
+            return  $this->getSumDetalleTipo($request->IdBalanceHidrico,$request->Tipo);
         } catch (\Exception $e) {
-
             DB::rollBack();
             return response()->json($e, 500);
         }
-
     }
 
     public function detalle(Request $request){
 
-        $data['Ingreso']    =   $this->getSumDetalleIngreso($request->IdBalanceHidrico);
-        $data['Egreso']     =   $this->getSumDetalleEgreso($request->IdBalanceHidrico);
-
+        $data['Ingreso']    =   $this->getSumDetalleTipo($request->IdBalanceHidrico,'I');
+        $data['Egreso']     =   $this->getSumDetalleTipo($request->IdBalanceHidrico,'E');
         return response()->json($data);
     }
 
-    public function getSumDetalleIngreso($IdBalanceHidrico){
-
-        $data = BhDetalle::where('IdBalanceHidrico',$IdBalanceHidrico)
-                            ->selectRaw('IdBalanceHidrico,IdParametro,Descripcion, Turno, SUM(Valor) as Total')
-                            ->whereHas('parametro', function ($q) {
-                                $q->where('Tipo', BalanceHidricoParametro::INGRESO);
-                            })
-                            ->groupBy('IdBalanceHidrico','IdParametro','Descripcion','Turno')
-                            ->get();
+    public function getSumDetalleTipo($IdBalanceHidrico, $tipo){
         
-        return BhDetalleParametroResource::collection($data);
-    }
-
-    public function getSumDetalleEgreso($IdBalanceHidrico){
-
         $data = BhDetalle::where('IdBalanceHidrico',$IdBalanceHidrico)
                             ->selectRaw('IdBalanceHidrico,IdParametro,Descripcion, Turno, SUM(Valor) as Total')
-                            ->whereHas('parametro', function ($q) {
-                                $q->where('Tipo', BalanceHidricoParametro::EGRESO);
+                            ->whereHas('parametro', function ($q) use($tipo){
+                                $q->where('Tipo', $tipo);
                             })
                             ->groupBy('IdBalanceHidrico','IdParametro','Descripcion','Turno')
                             ->get();
@@ -140,30 +82,22 @@ class BalanceHidricoController extends Controller
     public function detalleDelete(Request $request){
 
         DB::beginTransaction();
-
         try {
-
             $data = BhDetalle::find($request->IdBhDetalle);
             $tipo = $data->Parametro->Tipo;
             $IdBalanceHidrico = $data->IdBalanceHidrico;
             $data->delete();
             DB::commit();
-
-            if($tipo == 'I')
-                return $this->getSumDetalleIngreso($IdBalanceHidrico);
-            else return $this->getSumDetalleEgreso($IdBalanceHidrico);
+            return $this->getSumDetalleTipo($IdBalanceHidrico,$tipo);
 
         } catch (\Exception $e) {
-            
             DB::rollBack();
             return response()->json($e, 500);
         }
-
     }
 
     public function destroy(BalanceHidrico $balanceHidrico)
     {   
-
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $balanceHidrico->delete();
@@ -189,27 +123,14 @@ class BalanceHidricoController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
-
     }
 
     public function hojaBalance(BalanceHidrico $balanceHidrico){
 
-        //$view = view('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'))->render();
-
         $mpdf = mpdfclass(["margin_top" => 28], false);
         $mpdf->loadHeaderView('pdf.common.header_landscape_v2');
         $mpdf->loadView('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'));
-        return $mpdf->stream();
-        /*$view = view('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'))->render();
-        return $view;*/
-
-        /*$view = view('enfermeria::reports.balanceHidrico.hoja-balance', compact('balanceHidrico'));
-       
-        $pdf = mpdfclass(['margin_top' => 5, 'margin_bottom' => 5], false);
-        
-        $pdf->loadHTML($view);
-        return $pdf->stream("balance.pdf");*/
-
+        return $mpdf->stream("Balance");
     }
 
 }

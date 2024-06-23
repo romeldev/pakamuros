@@ -2,10 +2,10 @@
     <div>
         <table width="100%" border="1">
             <thead>
-                <tr class="text-center">
+                <tr class="text-center bg-grey">
                     <th colspan="6">EGRESOS</th>
                 </tr>
-                <tr class="text-center">
+                <tr class="text-center bg-grey">
                     <th style="width: 55%;" colspan="2"></th>
                     <th v-for="(item, index) in turno" :key="index" class="form-celda">{{ item }}</th>
                     <th class="form-celda">TOTAL</th>
@@ -18,7 +18,7 @@
                         <div :class="form.DIUR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DIUR[index]"
-                                @save="saveValor(form.DIUR[index], item, 15)"
+                                @save="saveValor(form.DIUR[index], item, 17)"
                             >
                                 <span class="fixed-width-span">{{ form.DIUR[index] }}</span>
                                 <template v-slot:input>
@@ -31,7 +31,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DIUR[index]" icon small @click="getHistorial(15,item)">
+                            <v-btn v-if="form.DIUR[index]" icon small @click="getHistorial(17,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -44,7 +44,7 @@
                         <div :class="form.DEP[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DEP[index]"
-                                @save="saveValor(form.DEP[index], item, 16)"
+                                @save="saveValor(form.DEP[index], item, 18)"
                             >
                                 <span class="fixed-width-span">{{ form.DEP[index] }}</span>
                                 <template v-slot:input>
@@ -57,7 +57,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DEP[index]" icon small @click="getHistorial(16,item)">
+                            <v-btn v-if="form.DEP[index]" icon small @click="getHistorial(18,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -70,7 +70,7 @@
                         <div :class="form.VOM[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.VOM[index]"
-                                @save="saveValor(form.VOM[index], item, 17)"
+                                @save="saveValor(form.VOM[index], item, 19)"
                             >
                                 <span class="fixed-width-span">{{ form.VOM[index] }}</span>
                                 <template v-slot:input>
@@ -83,7 +83,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.VOM[index]" icon small @click="getHistorial(17,item)">
+                            <v-btn v-if="form.VOM[index]" icon small @click="getHistorial(19,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -96,7 +96,7 @@
                         <div :class="form.ASP[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.ASP[index]"
-                                @save="saveValor(form.ASP[index], item, 18)"
+                                @save="saveValor(form.ASP[index], item, 20)"
                             >
                                 <span class="fixed-width-span">{{ form.ASP[index] }}</span>
                                 <template v-slot:input>
@@ -109,7 +109,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.ASP[index]" icon small @click="getHistorial(18,item)">
+                            <v-btn v-if="form.ASP[index]" icon small @click="getHistorial(20,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -118,12 +118,11 @@
                 </tr>
 
                 <tr>
-                    <td style="width: 8%;" rowspan="3" class="vertical-text text-center">DRENAJE</td>
+                    <td style="width: 8%;" rowspan="4" class="vertical-text text-center bg-grey">DRENAJE</td>
                     <td>
                         <input
-                            v-if="action=='edit'"
                             v-model="form2.DRE01"
-                            :disabled="form.DRE01.length>0"
+                            :disabled="existeIdParametro(21) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -133,7 +132,7 @@
                         <div :class="form.DRE01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.DRE01"
                                 :return-value.sync="form.DRE01[index]"
-                                @save="saveValor(form.DRE01[index], item, 19)"
+                                @save="saveValor(form.DRE01[index], item, 21)"
                             >
                                 <span class="fixed-width-span">{{ form.DRE01[index] }}</span>
                                 <template v-slot:input>
@@ -146,7 +145,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DRE01[index]" icon small @click="getHistorial(19,item)">
+                            <v-btn v-if="form.DRE01[index]" icon small @click="getHistorial(21,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -157,9 +156,8 @@
                 <tr>
                     <td>
                         <input
-                            v-if="action=='edit'"
                             v-model="form2.DRE02"
-                            :disabled="form.DRE02.length>0"
+                            :disabled="existeIdParametro(22) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -169,7 +167,7 @@
                         <div :class="form.DRE02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.DRE02"
                                 :return-value.sync="form.DRE02[index]"
-                                @save="saveValor(form.DRE02[index], item, 20)"
+                                @save="saveValor(form.DRE02[index], item, 22)"
                             >
                                 <span class="fixed-width-span">{{ form.DRE02[index] }}</span>
                                 <template v-slot:input>
@@ -182,7 +180,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DRE02[index]" icon small @click="getHistorial(20,item)">
+                            <v-btn v-if="form.DRE02[index]" icon small @click="getHistorial(22,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -193,9 +191,8 @@
                 <tr>
                     <td>
                         <input
-                            v-if="action=='edit'"
                             v-model="form2.DRE03"
-                            :disabled="form.DRE03.length>0"
+                            :disabled="existeIdParametro(23) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -205,7 +202,7 @@
                         <div :class="form.DRE03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.DRE03"
                                 :return-value.sync="form.DRE03[index]"
-                                @save="saveValor(form.DRE03[index], item, 21)"
+                                @save="saveValor(form.DRE03[index], item, 23)"
                             >
                                 <span class="fixed-width-span">{{ form.DRE03[index] }}</span>
                                 <template v-slot:input>
@@ -218,7 +215,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DRE03[index]" icon small @click="getHistorial(21,item)">
+                            <v-btn v-if="form.DRE03[index]" icon small @click="getHistorial(23,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -226,11 +223,11 @@
                     <td class="text-center">{{ totalParametro(form.DRE03) }}</td>
                 </tr>
 
-                <!--tr>
+                <tr>
                     <td>
                         <input
                             v-model="form2.DRE04"
-                            :disabled="form.DRE04.length>0"
+                            :disabled="existeIdParametro(24) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -240,7 +237,7 @@
                         <div :class="form.DRE04[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.DRE04"
                                 :return-value.sync="form.DRE04[index]"
-                                @save="saveValor(form.DRE04[index], item, 22)"
+                                @save="saveValor(form.DRE04[index], item, 24)"
                             >
                                 <span class="fixed-width-span">{{ form.DRE04[index] }}</span>
                                 <template v-slot:input>
@@ -252,21 +249,20 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DRE04[index]" icon small @click="getHistorial(22,item)">
+                            <v-btn v-if="form.DRE04[index]" icon small @click="getHistorial(24,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
                     </td>
                     <td class="text-center">{{ totalParametro(form.DRE04) }}</td>
-                </tr-->
+                </tr>
 
                 <tr>
-                    <td style="font-size: 11px;" rowspan="2" class="vertical-text text-center">OTROS <br> EGRESOS</td>
+                    <td style="font-size: 11px;" rowspan="3" class="vertical-text text-center bg-grey">OTROS <br> EGRESOS</td>
                     <td>
                         <input
-                            v-if="action=='edit'"
                             v-model="form2.OE01"
-                            :disabled="form.OE01.length>0"
+                            :disabled="existeIdParametro(25) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -276,7 +272,7 @@
                         <div :class="form.OE01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.OE01"
                                 :return-value.sync="form.OE01[index]"
-                                @save="saveValor(form.OE01[index], item, 22)"
+                                @save="saveValor(form.OE01[index], item, 25)"
                             >
                                 <span class="fixed-width-span">{{ form.OE01[index] }}</span>
                                 <template v-slot:input>
@@ -288,7 +284,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.OE01[index]" icon small @click="getHistorial(22,item)">
+                            <v-btn v-if="form.OE01[index]" icon small @click="getHistorial(25,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -299,9 +295,8 @@
                 <tr>
                     <td>
                         <input
-                            v-if="action=='edit'"
                             v-model="form2.OE02"
-                            :disabled="form.OE02.length>0"
+                            :disabled="existeIdParametro(26) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -311,7 +306,7 @@
                         <div :class="form.OE02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.OE02"
                                 :return-value.sync="form.OE02[index]"
-                                @save="saveValor(form.OE02[index], item, 23)"
+                                @save="saveValor(form.OE02[index], item, 26)"
                             >
                                 <span class="fixed-width-span">{{ form.OE02[index] }}</span>
                                 <template v-slot:input>
@@ -324,7 +319,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.OE02[index]" icon small @click="getHistorial(23,item)">
+                            <v-btn v-if="form.OE02[index]" icon small @click="getHistorial(26,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -332,11 +327,11 @@
                     <td class="text-center">{{ totalParametro(form.OE02) }}</td> 
                 </tr>
 
-                <!--tr>
+                <tr>
                     <td>
                         <input
                             v-model="form2.OE03"
-                            :disabled="form.OE03.length>0"
+                            :disabled="existeIdParametro(27) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -346,7 +341,7 @@
                         <div :class="form.OE03[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.OE03"
                                 :return-value.sync="form.OE03[index]"
-                                @save="saveValor(form.OE03[index], item, 24)"
+                                @save="saveValor(form.OE03[index], item, 27)"
                             >
                                 <span class="fixed-width-span">{{ form.OE03[index] }}</span>
                                 <template v-slot:input>
@@ -358,22 +353,22 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.OE03[index]" icon small @click="getHistorial(24,item)">
+                            <v-btn v-if="form.OE03[index]" icon small @click="getHistorial(27,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
                     </td>  
                     <td class="text-center">{{ totalParametro(form.OE03) }}</td> 
-                </tr-->
+                </tr>
 
                 <tr>
-                    <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center">PERDIDAS INSENSIBLES</td>
+                    <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS INSENSIBLES</td>
                     <td>Basales</td>
                     <td v-for="(item, index) in turno" :key="index">
                         <div :class="form.BAS[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.BAS[index]"
-                                @save="saveValor(form.BAS[index], item, 24)"
+                                @save="saveValor(form.BAS[index], item, 28)"
                             >
                                 <span class="fixed-width-span">{{ form.BAS[index] }}</span>
                                 <template v-slot:input>
@@ -386,7 +381,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.BAS[index]" icon small @click="getHistorial(24,item)">
+                            <v-btn v-if="form.BAS[index]" icon small @click="getHistorial(28,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -400,7 +395,7 @@
                         <div :class="form.FIFE[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.FIFE[index]"
-                                @save="saveValor(form.FIFE[index], item, 25)"
+                                @save="saveValor(form.FIFE[index], item, 29)"
                             >
                                 <span class="fixed-width-span">{{ form.FIFE[index] }}</span>
                                 <template v-slot:input>
@@ -413,7 +408,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.FIFE[index]" icon small @click="getHistorial(25,item)">
+                            <v-btn v-if="form.FIFE[index]" icon small @click="getHistorial(29,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -427,7 +422,7 @@
                         <div :class="form.TAQP[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TAQP[index]"
-                                @save="saveValor(form.TAQP[index], item, 26)"
+                                @save="saveValor(form.TAQP[index], item, 30)"
                             >
                                 <span class="fixed-width-span">{{ form.TAQP[index] }}</span>
                                 <template v-slot:input>
@@ -440,7 +435,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.TAQP[index]" icon small @click="getHistorial(26,item)">
+                            <v-btn v-if="form.TAQP[index]" icon small @click="getHistorial(30,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -454,7 +449,7 @@
                         <div :class="form.VMTRAQ[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.VMTRAQ[index]"
-                                @save="saveValor(form.VMTRAQ[index], item, 27)"
+                                @save="saveValor(form.VMTRAQ[index], item, 31)"
                             >
                                 <span class="fixed-width-span">{{ form.VMTRAQ[index] }}</span>
                                 <template v-slot:input>
@@ -467,7 +462,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.VMTRAQ[index]" icon small @click="getHistorial(27,item)">
+                            <v-btn v-if="form.VMTRAQ[index]" icon small @click="getHistorial(31,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -481,7 +476,7 @@
                         <div :class="form.DIAF[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DIAF[index]"
-                                @save="saveValor(form.DIAF[index], item, 28)"
+                                @save="saveValor(form.DIAF[index], item, 32)"
                             >
                                 <span class="fixed-width-span">{{ form.DIAF[index] }}</span>
                                 <template v-slot:input>
@@ -494,7 +489,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.DIAF[index]" icon small @click="getHistorial(28,item)">
+                            <v-btn v-if="form.DIAF[index]" icon small @click="getHistorial(32,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -507,7 +502,7 @@
                     <td>{{ totalesTurno[0] }}</td>
                     <td>{{ totalesTurno[1] }}</td>
                     <td>{{ totalesTurno[2] }}</td> 
-                    <td></td> 
+                    <td>{{ totalEgreso }}</td> 
                 </tr>
 
                 
@@ -573,7 +568,6 @@ export default {
     },
 
     mounted(){
-        //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
         if(this.detalle.length>0) this.poblarDatos(this.detalle);
     },
 
@@ -606,6 +600,16 @@ export default {
             }, {});
 
             return totalesPorTurno
+        },
+
+        existeIdParametro() {
+            return (idParametro) => {
+                return this.detalle.some(item => item.IdParametro === idParametro);
+            }
+        },
+
+        totalEgreso(){
+            return Object.values(this.totalesTurno).reduce((acc, value) => acc + value, 0);
         }
 
     },
@@ -651,12 +655,12 @@ export default {
         },
 
         poblarDatos(data) {
+
             data.forEach(item => {
-                /*if (!this.form[item.Codigo]) {
-                    this.$set(this.form, item.Codigo, {});
-                }*/
                 this.$set(this.form[item.Codigo], item.Turno, parseFloat(item.Total));
-                this.form2.fill(item);
+                if (this.form2.hasOwnProperty(item.Codigo)) {
+                    this.$set(this.form2, item.Codigo, item[item.Codigo]);
+                }
             });
 
         },
@@ -705,5 +709,8 @@ export default {
         border: solid;
         border-width: 1px !important;
         border-color: #2B81D6 !important
-    }   
+    }
+    .bg-grey {
+        background: rgb(188, 188, 188);
+    }
 </style>

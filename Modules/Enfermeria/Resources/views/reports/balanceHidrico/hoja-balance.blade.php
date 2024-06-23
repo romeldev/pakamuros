@@ -11,33 +11,16 @@
     <!--link href="{{ asset('his/style.css') }}" rel="stylesheet"-->
 
     <style>
-        /*.firma {
-            min-width: 220px;
-            display: inline-block;
-            border-top: 1px solid black;
-            margin-top: 100px;
-            font-weight: bold;
-        }*/
-        .vertical-text {
-            writing-mode: vertical-rl !important;
-            text-orientation: mixed !important;
-            word-break: break-word !important;
-            width: 25px;
-            white-space: normal;
-            transform: rotate(180deg);
-        }
         .bn{
             border: none; 
+        }
+        .bg-grey {
+            background: rgb(188, 188, 188);
         }
     </style>
 </head>
 <body>
     
-
-    {{-- TITULO --}}
-    <!--div class="text-center">
-        <h2>HOJA DE BALANCE HIDRICO DE ENFERMERIA</h2>
-    </div-->
     <table style="font-size: .9rem">
         <thead>
             <tr>
@@ -68,11 +51,9 @@
             </tr>
         </thead>
         @include('enfermeria::reports.balanceHidrico.ingresosEgresos')
+        
         <tr>
-            <td style="height: 20px" colspan="13">BALANCE=</td>
-        </tr>
-        <tr>
-            <td style="height: 50px" colspan="5">ENFERMERA QUE CIERRA <br>{{ $balanceHidrico->UsuarioApertura->ApellidosNombres}}</td>
+            <td style="height: 50px" colspan="5">{{ $balanceHidrico->UsuarioApertura->ApellidosNombres}}</td>
             <td colspan="8"></td>
         </tr>
     </table>

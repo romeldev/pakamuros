@@ -16,7 +16,7 @@
                         {{ Atencion.Paciente.ApellidosNombres }}
                     </v-col>
                     <v-col cols="6" class="pb-0">
-                        <label><strong>Estancia:</strong></label>
+                        <label v-if="balance"><strong>Estancia:</strong></label>
                         {{ balance?.Estancia }}
                     </v-col>
                     <v-col cols="5" class="pt-0">
@@ -62,7 +62,7 @@
                     <v-tabs-items v-model="tab">
                         <v-tab-item class="mt-3">
                             <Ingreso v-if="info"
-                            ref="ingreso"
+                                ref="ingreso"
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleIngreso"
@@ -72,6 +72,7 @@
                         </v-tab-item>
                         <v-tab-item class="mt-3">
                             <Egreso v-if="info"
+                                ref="egreso"
                                 @historial="$refs.historial.open($event)"
                                 @update:detalle="updateDetalle"
                                 :detalle="detalleEgreso"
@@ -80,6 +81,9 @@
                                 :action="action" />
                         </v-tab-item>
                     </v-tabs-items>
+                    <v-col class="text-center" v-if="info">
+                        <strong>Balance: </strong> {{ totalI - totalE}}
+                    </v-col>
                 </template>
                 
             </v-card-text>
@@ -89,7 +93,7 @@
                     color="primary"
                     @click="cerrarBalance()"
                     :loading="saving"
-                    v-if="(action == 'edit' /*|| action == 'create'*/) && info"
+                    v-if="action == 'edit' && info"
                 >Cerrar Balance</v-btn>
 
                 <v-btn
@@ -152,16 +156,25 @@ export default {
     },
 
     mounted(){
-        //console.log('atencion::'+JSON.stringify(this.Atencion));
+        
     },
 
     computed: {
-
+        totalI() {
+            return this.detalleIngreso.reduce((acc, item) => {
+                return acc + parseFloat(item.Total);
+                }, 0);
+        },
+        totalE() {
+            return this.detalleEgreso.reduce((acc, item) => {
+                return acc + parseFloat(item.Total);
+                }, 0);
+        }
     },
 
     methods: {
         async open({action, item=null}){
-
+            this.form.reset()
             this.info = false
             this.$set(this, 'detalleIngreso', [])
             this.$set(this, 'detalleEgreso', [])
@@ -170,7 +183,6 @@ export default {
             this.action = action
 
             if(action != 'create'){
-                //console.log('item:'+JSON.stringify(item));
                 this.form.fill(item)
                 await this.getData()
             }
@@ -232,18 +244,7 @@ export default {
 
             if(tipo == 'I') this.$set(this, 'detalleIngreso', newBalance)
             else this.$set(this, 'detalleEgreso', newBalance)
-            /*this.balance = newBalance;
-            this.$emit("submited", {
-                action: 'create',
-                item: newBalance,
-            });*/
-            //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso))
-            //this.$set(this, 'detalleIngreso', [])
-            //console.log('ba::'+JSON.stringify(newBalance))
-            //this.$set(this, 'detalleIngreso', [newBalance])
 
-            //console.log('detalle ingreso22::'+JSON.stringify(this.detalleIngreso));
-            //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso));
         },
 
         async onSubmit(){

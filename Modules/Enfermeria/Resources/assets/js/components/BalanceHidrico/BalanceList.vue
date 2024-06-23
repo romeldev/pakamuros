@@ -160,7 +160,6 @@ export default {
 
             const url = `/enfermeria/balance-hidrico/${item.IdBalanceHidrico}/hoja-balance`
             window.open(url, '_blank');
-            //console.log('data::'+JSON.stringify(item));
         }
     }
 }

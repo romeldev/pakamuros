@@ -104286,10 +104286,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       info: false
     };
   },
-  mounted: function mounted() {
-    //console.log('atencion::'+JSON.stringify(this.Atencion));
+  mounted: function mounted() {},
+  computed: {
+    totalI: function totalI() {
+      return this.detalleIngreso.reduce(function (acc, item) {
+        return acc + parseFloat(item.Total);
+      }, 0);
+    },
+    totalE: function totalE() {
+      return this.detalleEgreso.reduce(function (acc, item) {
+        return acc + parseFloat(item.Total);
+      }, 0);
+    }
   },
-  computed: {},
   methods: {
     open: function open(_ref) {
       var _this = this;
@@ -104299,6 +104308,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               action = _ref.action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
+              _this.form.reset();
               _this.info = false;
               _this.$set(_this, 'detalleIngreso', []);
               _this.$set(_this, 'detalleEgreso', []);
@@ -104306,16 +104316,15 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _this.balance = item;
               _this.action = action;
               if (!(action != 'create')) {
-                _context.next = 11;
+                _context.next = 12;
                 break;
               }
-              //console.log('item:'+JSON.stringify(item));
               _this.form.fill(item);
-              _context.next = 11;
+              _context.next = 12;
               return _this.getData();
-            case 11:
-              _this.info = true;
             case 12:
+              _this.info = true;
+            case 13:
             case "end":
               return _context.stop();
           }
@@ -104412,18 +104421,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     updateDetalle: function updateDetalle(newBalance, tipo) {
       if (tipo == 'I') this.$set(this, 'detalleIngreso', newBalance);else this.$set(this, 'detalleEgreso', newBalance);
-      /*this.balance = newBalance;
-      this.$emit("submited", {
-          action: 'create',
-          item: newBalance,
-      });*/
-      //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso))
-      //this.$set(this, 'detalleIngreso', [])
-      //console.log('ba::'+JSON.stringify(newBalance))
-      //this.$set(this, 'detalleIngreso', [newBalance])
-
-      //console.log('detalle ingreso22::'+JSON.stringify(this.detalleIngreso));
-      //console.log('detalle ingreso::'+JSON.stringify(this.detalleIngreso));
     },
     onSubmit: function onSubmit() {
       var _this4 = this;
@@ -104690,7 +104687,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     generaHoja: function generaHoja(item) {
       var url = "/enfermeria/balance-hidrico/".concat(item.IdBalanceHidrico, "/hoja-balance");
       window.open(url, '_blank');
-      //console.log('data::'+JSON.stringify(item));
     }
   }
 });
@@ -104770,7 +104766,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     };
   },
   mounted: function mounted() {
-    //console.log(this.parametros.find(obj => obj.Codigo == 'Dieta').Editable)
     if (this.detalle.length > 0) this.poblarDatos(this.detalle);
   },
   watch: {
@@ -104797,14 +104792,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return acc;
       }, {});
       return totalesPorTurno;
+    },
+    existeIdParametro: function existeIdParametro() {
+      var _this = this;
+      return function (idParametro) {
+        return _this.detalle.some(function (item) {
+          return item.IdParametro === idParametro;
+        });
+      };
+    },
+    totalEgreso: function totalEgreso() {
+      return Object.values(this.totalesTurno).reduce(function (acc, value) {
+        return acc + value;
+      }, 0);
     }
   },
   methods: {
     clearForm: function clearForm() {
-      var _this = this;
+      var _this2 = this;
       Object.keys(this.form).forEach(function (key) {
         //reset Form
-        _this.$set(_this.form, key, []);
+        _this2.$set(_this2.form, key, []);
       });
       this.form2.reset();
     },
@@ -104815,38 +104823,38 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return suma == 0 ? '' : suma;
     },
     saveValor: function saveValor(valor, index, IdParametro) {
-      var _this2 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var _this2$balance, _yield$axios$post, data;
+        var _this3$balance, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this2.saving = true;
+              _this3.saving = true;
               _context.next = 4;
               return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
-                IdAtencion: _this2.IdAtencion,
+                IdAtencion: _this3.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
-                IdBalanceHidrico: (_this2$balance = _this2.balance) === null || _this2$balance === void 0 ? void 0 : _this2$balance.IdBalanceHidrico,
+                IdBalanceHidrico: (_this3$balance = _this3.balance) === null || _this3$balance === void 0 ? void 0 : _this3$balance.IdBalanceHidrico,
                 Tipo: 'E'
-              }, _this2.form2.data()));
+              }, _this3.form2.data()));
             case 4:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              _this2.$emit('update:detalle', data.data, 'E');
-              _this2.$toast('success', 'Valor registrado');
+              _this3.$emit('update:detalle', data.data, 'E');
+              _this3.$toast('success', 'Valor registrado');
               _context.next = 14;
               break;
             case 10:
               _context.prev = 10;
               _context.t0 = _context["catch"](0);
               console.error(_context.t0.message);
-              _this2.$toast('error', 'Ocurrio un error al guardar los datos');
+              _this3.$toast('error', 'Ocurrio un error al guardar los datos');
             case 14:
               _context.prev = 14;
-              _this2.saving = false;
+              _this3.saving = false;
               return _context.finish(14);
             case 17:
             case "end":
@@ -104857,17 +104865,16 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     cancel: function cancel() {},
     poblarDatos: function poblarDatos(data) {
-      var _this3 = this;
+      var _this4 = this;
       data.forEach(function (item) {
-        /*if (!this.form[item.Codigo]) {
-            this.$set(this.form, item.Codigo, {});
-        }*/
-        _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
-        _this3.form2.fill(item);
+        _this4.$set(_this4.form[item.Codigo], item.Turno, parseFloat(item.Total));
+        if (_this4.form2.hasOwnProperty(item.Codigo)) {
+          _this4.$set(_this4.form2, item.Codigo, item[item.Codigo]);
+        }
       });
     },
     getHistorial: function getHistorial(IdParametro, Turno) {
-      var _this4 = this;
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var params, _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
@@ -104876,7 +104883,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               _context2.prev = 0;
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this4.balance.IdBalanceHidrico,
+                IdBalanceHidrico: _this5.balance.IdBalanceHidrico,
                 Turno: Turno
               };
               _context2.next = 4;
@@ -104886,14 +104893,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 4:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this4.$emit('historial', data.data);
+              _this5.$emit('historial', data.data);
               _context2.next = 13;
               break;
             case 9:
               _context2.prev = 9;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
-              _this4.$toast('error', 'Ocurrio un error al obtener historial');
+              _this5.$toast('error', 'Ocurrio un error al obtener historial');
             case 13:
               _context2.prev = 13;
               return _context2.finish(13);
@@ -105151,14 +105158,27 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return acc;
       }, {});
       return totalesPorTurno;
+    },
+    existeIdParametro: function existeIdParametro() {
+      var _this = this;
+      return function (idParametro) {
+        return _this.detalle.some(function (item) {
+          return item.IdParametro === idParametro;
+        });
+      };
+    },
+    totalIngreso: function totalIngreso() {
+      return Object.values(this.totalesTurno).reduce(function (acc, value) {
+        return acc + value;
+      }, 0);
     }
   },
   methods: {
     clearForm: function clearForm() {
-      var _this = this;
+      var _this2 = this;
       Object.keys(this.form).forEach(function (key) {
         //reset Form
-        _this.$set(_this.form, key, []);
+        _this2.$set(_this2.form, key, []);
       });
       this.form2.reset();
     },
@@ -105169,81 +105189,82 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return suma == 0 ? '' : suma;
     },
     saveValor: function saveValor(valor, index, IdParametro) {
-      var _this2 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
-        var detalle, _this2$balance, _yield$axios$post, data;
+        var detalle, _this3$balance, _yield$axios$post, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              detalle = _this2.detalle;
+              detalle = _this3.detalle;
               if (!(valor == '' || valor == 0)) {
-                _context.next = 8;
+                _context.next = 7;
                 break;
               }
               //this.$set(this, 'detalle', [])
-              _this2.clearForm();
+              _this3.clearForm();
               //this.poblarDatos(detalle)
-              _this2.$set(_this2, 'detalle', detalle);
+              _this3.$set(_this3, 'detalle', detalle);
               //this.$emit('update:balance', detalle)
-              _this2.$toast('info', 'Ingrese un valor > 0 ');
-              console.log('detalle::' + JSON.stringify(_this2.detalle));
-              _this2.poblarDatos(detalle);
+              _this3.$toast('info', 'Ingrese un valor > 0 ');
+              _this3.poblarDatos(detalle);
               return _context.abrupt("return");
-            case 8:
-              _context.prev = 8;
-              _this2.saving = true;
-              _context.next = 12;
+            case 7:
+              _context.prev = 7;
+              _this3.saving = true;
+              _context.next = 11;
               return axios.post("/enfermeria/balance-hidrico/detalle", _objectSpread({
-                IdAtencion: _this2.IdAtencion,
+                IdAtencion: _this3.IdAtencion,
                 Valor: valor,
                 Turno: index,
                 IdParametro: IdParametro,
-                IdBalanceHidrico: (_this2$balance = _this2.balance) === null || _this2$balance === void 0 ? void 0 : _this2$balance.IdBalanceHidrico,
+                IdBalanceHidrico: (_this3$balance = _this3.balance) === null || _this3$balance === void 0 ? void 0 : _this3$balance.IdBalanceHidrico,
                 Tipo: 'I'
-              }, _this2.form2.data()));
-            case 12:
+              }, _this3.form2.data()));
+            case 11:
               _yield$axios$post = _context.sent;
               data = _yield$axios$post.data;
-              _this2.$emit('update:detalle', data.data, 'I');
-              _this2.$toast('success', 'Valor registrado');
-              _context.next = 22;
+              _this3.$emit('update:detalle', data.data, 'I');
+              _this3.$toast('success', 'Valor registrado');
+              _context.next = 21;
               break;
-            case 18:
-              _context.prev = 18;
-              _context.t0 = _context["catch"](8);
+            case 17:
+              _context.prev = 17;
+              _context.t0 = _context["catch"](7);
               console.error(_context.t0.message);
-              _this2.$toast('error', 'Ocurrio un error al guardar los datos');
-            case 22:
-              _context.prev = 22;
-              _this2.saving = false;
-              return _context.finish(22);
-            case 25:
+              _this3.$toast('error', 'Ocurrio un error al guardar los datos');
+            case 21:
+              _context.prev = 21;
+              _this3.saving = false;
+              return _context.finish(21);
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[8, 18, 22, 25]]);
+        }, _callee, null, [[7, 17, 21, 24]]);
       }))();
     },
     cancel: function cancel() {},
     poblarDatos: function poblarDatos(data) {
-      var _this3 = this;
+      var _this4 = this;
       data.forEach(function (item) {
-        _this3.$set(_this3.form[item.Codigo], item.Turno, parseFloat(item.Total));
-        _this3.form2.fill(item);
+        _this4.$set(_this4.form[item.Codigo], item.Turno, parseFloat(item.Total));
+        if (_this4.form2.hasOwnProperty(item.Codigo)) {
+          _this4.$set(_this4.form2, item.Codigo, item[item.Codigo]);
+        }
       });
     },
     getHistorial: function getHistorial(IdParametro, Turno) {
-      var _this4 = this;
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var params, _yield$axios$get, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this4.historial = [];
+              _this5.historial = [];
               params = {
                 IdParametro: IdParametro,
-                IdBalanceHidrico: _this4.balance.IdBalanceHidrico,
+                IdBalanceHidrico: _this5.balance.IdBalanceHidrico,
                 Turno: Turno
               };
               _context2.next = 5;
@@ -105253,14 +105274,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 5:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this4.$emit('historial', data.data);
+              _this5.$emit('historial', data.data);
               _context2.next = 14;
               break;
             case 10:
               _context2.prev = 10;
               _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
-              _this4.$toast('error', 'Ocurrio un error al obtener historial');
+              _this5.$toast('error', 'Ocurrio un error al obtener historial');
             case 14:
               _context2.prev = 14;
               return _context2.finish(14);
@@ -229005,7 +229026,7 @@ var render = function render() {
     attrs: {
       cols: "6"
     }
-  }, [_c("label", [_c("strong", [_vm._v("Estancia:")])]), _vm._v("\n                    " + _vm._s((_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.Estancia) + "\n                ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm.balance ? _c("label", [_c("strong", [_vm._v("Estancia:")])]) : _vm._e(), _vm._v("\n                    " + _vm._s((_vm$balance = _vm.balance) === null || _vm$balance === void 0 ? void 0 : _vm$balance.Estancia) + "\n                ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pt-0",
     attrs: {
       cols: "5"
@@ -229105,6 +229126,7 @@ var render = function render() {
   }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", {
     staticClass: "mt-3"
   }, [_vm.info ? _c("Egreso", {
+    ref: "egreso",
     attrs: {
       detalle: _vm.detalleEgreso,
       IdAtencion: _vm.IdAtencion,
@@ -229117,7 +229139,9 @@ var render = function render() {
       },
       "update:detalle": _vm.updateDetalle
     }
-  }) : _vm._e()], 1)], 1)] : _vm._e()], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "edit" /*|| action == 'create'*/ && _vm.info ? _c("v-btn", {
+  }) : _vm._e()], 1)], 1), _vm._v(" "), _vm.info ? _c("v-col", {
+    staticClass: "text-center"
+  }, [_c("strong", [_vm._v("Balance: ")]), _vm._v(" " + _vm._s(_vm.totalI - _vm.totalE) + "\n                ")]) : _vm._e()] : _vm._e()], 2), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _vm.action == "edit" && _vm.info ? _c("v-btn", {
     attrs: {
       color: "primary",
       loading: _vm.saving
@@ -229315,7 +229339,7 @@ var render = function render() {
       border: "1"
     }
   }, [_c("thead", [_vm._m(0), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
+    staticClass: "text-center bg-grey"
   }, [_c("th", {
     staticStyle: {
       width: "55%"
@@ -229353,7 +229377,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DIUR, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DIUR[index], item, 15);
+          return _vm.saveValor(_vm.form.DIUR[index], item, 17);
         }
       },
       scopedSlots: _vm._u([{
@@ -229385,7 +229409,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(15, item);
+          return _vm.getHistorial(17, item);
         }
       }
     }, [_c("v-icon", {
@@ -229416,7 +229440,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DEP, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DEP[index], item, 16);
+          return _vm.saveValor(_vm.form.DEP[index], item, 18);
         }
       },
       scopedSlots: _vm._u([{
@@ -229448,7 +229472,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(16, item);
+          return _vm.getHistorial(18, item);
         }
       }
     }, [_c("v-icon", {
@@ -229479,7 +229503,7 @@ var render = function render() {
           return _vm.$set(_vm.form.VOM, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.VOM[index], item, 17);
+          return _vm.saveValor(_vm.form.VOM[index], item, 19);
         }
       },
       scopedSlots: _vm._u([{
@@ -229511,7 +229535,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(17, item);
+          return _vm.getHistorial(19, item);
         }
       }
     }, [_c("v-icon", {
@@ -229542,7 +229566,7 @@ var render = function render() {
           return _vm.$set(_vm.form.ASP, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.ASP[index], item, 18);
+          return _vm.saveValor(_vm.form.ASP[index], item, 20);
         }
       },
       scopedSlots: _vm._u([{
@@ -229574,7 +229598,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(18, item);
+          return _vm.getHistorial(20, item);
         }
       }
     }, [_c("v-icon", {
@@ -229583,14 +229607,14 @@ var render = function render() {
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.ASP)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text text-center",
+    staticClass: "vertical-text text-center bg-grey",
     staticStyle: {
       width: "8%"
     },
     attrs: {
-      rowspan: "3"
+      rowspan: "4"
     }
-  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_vm.action == "edit" ? _c("input", {
+  }, [_vm._v("DRENAJE")]), _vm._v(" "), _c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229601,7 +229625,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.DRE01.length > 0
+      disabled: _vm.existeIdParametro(21) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.DRE01
@@ -229612,7 +229636,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE01", $event.target.value);
       }
     }
-  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229630,7 +229654,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DRE01, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DRE01[index], item, 19);
+          return _vm.saveValor(_vm.form.DRE01[index], item, 21);
         }
       },
       scopedSlots: _vm._u([{
@@ -229662,7 +229686,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(19, item);
+          return _vm.getHistorial(21, item);
         }
       }
     }, [_c("v-icon", {
@@ -229672,7 +229696,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229683,7 +229707,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.DRE02.length > 0
+      disabled: _vm.existeIdParametro(22) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.DRE02
@@ -229694,7 +229718,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE02", $event.target.value);
       }
     }
-  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229712,7 +229736,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DRE02, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DRE02[index], item, 20);
+          return _vm.saveValor(_vm.form.DRE02[index], item, 22);
         }
       },
       scopedSlots: _vm._u([{
@@ -229744,7 +229768,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(20, item);
+          return _vm.getHistorial(22, item);
         }
       }
     }, [_c("v-icon", {
@@ -229754,7 +229778,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229765,7 +229789,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.DRE03.length > 0
+      disabled: _vm.existeIdParametro(23) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.DRE03
@@ -229776,7 +229800,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "DRE03", $event.target.value);
       }
     }
-  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229794,7 +229818,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DRE03, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DRE03[index], item, 21);
+          return _vm.saveValor(_vm.form.DRE03[index], item, 23);
         }
       },
       scopedSlots: _vm._u([{
@@ -229826,7 +229850,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(21, item);
+          return _vm.getHistorial(23, item);
         }
       }
     }, [_c("v-icon", {
@@ -229836,7 +229860,89 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(1), _vm._v(" "), _c("td", [_vm.action == "edit" ? _c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE03)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.DRE04,
+      expression: "form2.DRE04"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.existeIdParametro(24) || _vm.action == "show"
+    },
+    domProps: {
+      value: _vm.form2.DRE04
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "DRE04", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.DRE04[index] ? _vm.style : ""
+    }, [_vm.form2.DRE04 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.DRE04[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE04, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.DRE04, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.DRE04[index], item, 24);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.DRE04[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.DRE04, index, $$v);
+              },
+              expression: "form.DRE04[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.DRE04[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.DRE04[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(24, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DRE04)))])], 2), _vm._v(" "), _c("tr", [_vm._m(1), _vm._v(" "), _c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229847,7 +229953,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.OE01.length > 0
+      disabled: _vm.existeIdParametro(25) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.OE01
@@ -229858,7 +229964,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "OE01", $event.target.value);
       }
     }
-  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229876,7 +229982,7 @@ var render = function render() {
           return _vm.$set(_vm.form.OE01, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.OE01[index], item, 22);
+          return _vm.saveValor(_vm.form.OE01[index], item, 25);
         }
       },
       scopedSlots: _vm._u([{
@@ -229908,7 +230014,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(22, item);
+          return _vm.getHistorial(25, item);
         }
       }
     }, [_c("v-icon", {
@@ -229918,7 +230024,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_vm.action == "edit" ? _c("input", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE01)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
     directives: [{
       name: "model",
       rawName: "v-model",
@@ -229929,7 +230035,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.OE02.length > 0
+      disabled: _vm.existeIdParametro(26) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.OE02
@@ -229940,7 +230046,7 @@ var render = function render() {
         _vm.$set(_vm.form2, "OE02", $event.target.value);
       }
     }
-  }) : _vm._e()]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -229958,7 +230064,7 @@ var render = function render() {
           return _vm.$set(_vm.form.OE02, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.OE02[index], item, 23);
+          return _vm.saveValor(_vm.form.OE02[index], item, 26);
         }
       },
       scopedSlots: _vm._u([{
@@ -229990,7 +230096,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(23, item);
+          return _vm.getHistorial(26, item);
         }
       }
     }, [_c("v-icon", {
@@ -230000,8 +230106,90 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text text-center",
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.OE03,
+      expression: "form2.OE03"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.existeIdParametro(27) || _vm.action == "show"
+    },
+    domProps: {
+      value: _vm.form2.OE03
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "OE03", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.OE03[index] ? _vm.style : ""
+    }, [_vm.form2.OE03 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.OE03[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE03, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.OE03, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.OE03[index], item, 27);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.OE03[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.OE03, index, $$v);
+              },
+              expression: "form.OE03[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.OE03[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.OE03[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(27, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
+    staticClass: "vertical-text text-center bg-grey",
     staticStyle: {
       "font-size": "11px"
     },
@@ -230025,7 +230213,7 @@ var render = function render() {
           return _vm.$set(_vm.form.BAS, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.BAS[index], item, 24);
+          return _vm.saveValor(_vm.form.BAS[index], item, 28);
         }
       },
       scopedSlots: _vm._u([{
@@ -230057,7 +230245,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(24, item);
+          return _vm.getHistorial(28, item);
         }
       }
     }, [_c("v-icon", {
@@ -230084,7 +230272,7 @@ var render = function render() {
           return _vm.$set(_vm.form.FIFE, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.FIFE[index], item, 25);
+          return _vm.saveValor(_vm.form.FIFE[index], item, 29);
         }
       },
       scopedSlots: _vm._u([{
@@ -230116,7 +230304,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(25, item);
+          return _vm.getHistorial(29, item);
         }
       }
     }, [_c("v-icon", {
@@ -230143,7 +230331,7 @@ var render = function render() {
           return _vm.$set(_vm.form.TAQP, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.TAQP[index], item, 26);
+          return _vm.saveValor(_vm.form.TAQP[index], item, 30);
         }
       },
       scopedSlots: _vm._u([{
@@ -230175,7 +230363,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(26, item);
+          return _vm.getHistorial(30, item);
         }
       }
     }, [_c("v-icon", {
@@ -230202,7 +230390,7 @@ var render = function render() {
           return _vm.$set(_vm.form.VMTRAQ, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.VMTRAQ[index], item, 27);
+          return _vm.saveValor(_vm.form.VMTRAQ[index], item, 31);
         }
       },
       scopedSlots: _vm._u([{
@@ -230234,7 +230422,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(27, item);
+          return _vm.getHistorial(31, item);
         }
       }
     }, [_c("v-icon", {
@@ -230261,7 +230449,7 @@ var render = function render() {
           return _vm.$set(_vm.form.DIAF, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.DIAF[index], item, 28);
+          return _vm.saveValor(_vm.form.DIAF[index], item, 32);
         }
       },
       scopedSlots: _vm._u([{
@@ -230293,7 +230481,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(28, item);
+          return _vm.getHistorial(32, item);
         }
       }
     }, [_c("v-icon", {
@@ -230305,13 +230493,13 @@ var render = function render() {
     staticClass: "text-center"
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIAF)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
-  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td")])])])]);
+  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalEgreso))])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("tr", {
-    staticClass: "text-center"
+    staticClass: "text-center bg-grey"
   }, [_c("th", {
     attrs: {
       colspan: "6"
@@ -230321,12 +230509,12 @@ var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("td", {
-    staticClass: "vertical-text text-center",
+    staticClass: "vertical-text text-center bg-grey",
     staticStyle: {
       "font-size": "11px"
     },
     attrs: {
-      rowspan: "2"
+      rowspan: "3"
     }
   }, [_vm._v("OTROS "), _c("br"), _vm._v(" EGRESOS")]);
 }, function () {
@@ -230493,7 +230681,7 @@ var render = function render() {
       border: "1"
     }
   }, [_c("thead", [_vm._m(0), _vm._v(" "), _c("tr", {
-    staticClass: "text-center"
+    staticClass: "text-center bg-grey"
   }, [_c("th", {
     staticStyle: {
       width: "55%"
@@ -230698,14 +230886,14 @@ var render = function render() {
       }
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.TRATVOE)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text text-center",
+    staticClass: "vertical-text text-center bg-grey",
     attrs: {
-      rowspan: "10"
+      rowspan: "12"
     }
   }, [_vm._v("Vía Parenteral")]), _vm._v(" "), _c("td", {
-    staticClass: "vertical-text text-center",
+    staticClass: "vertical-text text-center bg-grey",
     attrs: {
-      rowspan: "4"
+      rowspan: "5"
     }
   }, [_vm._v("Soluciones")]), _vm._v(" "), _c("td", [_vm._v("Cloruro de Sodio al 0.9%")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
@@ -230838,8 +231026,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form.SOL01.length > 0 || _vm.action == "edit",
-      readonly: _vm.action == "edit"
+      disabled: _vm.existeIdParametro(6) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.SOL01
@@ -230921,7 +231108,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.SOL02 || _vm.action == "edit"
+      disabled: _vm.existeIdParametro(7) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.SOL02
@@ -230992,10 +231179,92 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.SOL02)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text",
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.SOL02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.SOL03,
+      expression: "form2.SOL03"
+    }],
+    "class": {
+      "input-cell": true
+    },
     attrs: {
-      rowspan: "4"
+      disabled: _vm.existeIdParametro(8) || _vm.action == "show"
+    },
+    domProps: {
+      value: _vm.form2.SOL03
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "SOL03", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.SOL03[index] ? _vm.style : ""
+    }, [_vm.form2.SOL03 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.SOL03[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL03, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.SOL03, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.SOL03[index], item, 8);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.SOL03[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.SOL03, index, $$v);
+              },
+              expression: "form.SOL03[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.SOL03[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.SOL03[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(8, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td", {
+    staticClass: "text-center"
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.SOL03)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
+    staticClass: "vertical-text bg-grey",
+    attrs: {
+      rowspan: "5"
     }
   }, [_vm._v("Hemoderivados")]), _vm._v(" "), _c("td", [_vm._v("Paquete Globular")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
@@ -231015,7 +231284,7 @@ var render = function render() {
           return _vm.$set(_vm.form.PG, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.PG[index], item, 8);
+          return _vm.saveValor(_vm.form.PG[index], item, 9);
         }
       },
       scopedSlots: _vm._u([{
@@ -231047,7 +231316,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(8, item);
+          return _vm.getHistorial(9, item);
         }
       }
     }, [_c("v-icon", {
@@ -231075,7 +231344,7 @@ var render = function render() {
           return _vm.$set(_vm.form.PFC, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.PFC[index], item, 9);
+          return _vm.saveValor(_vm.form.PFC[index], item, 10);
         }
       },
       scopedSlots: _vm._u([{
@@ -231107,7 +231376,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(9, item);
+          return _vm.getHistorial(10, item);
         }
       }
     }, [_c("v-icon", {
@@ -231128,7 +231397,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.HEM01 || _vm.action == "edit"
+      disabled: _vm.existeIdParametro(11) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.HEM01
@@ -231157,7 +231426,7 @@ var render = function render() {
           return _vm.$set(_vm.form.HEM01, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.HEM01[index], item, 10);
+          return _vm.saveValor(_vm.form.HEM01[index], item, 11);
         }
       },
       scopedSlots: _vm._u([{
@@ -231189,7 +231458,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(10, item);
+          return _vm.getHistorial(11, item);
         }
       }
     }, [_c("v-icon", {
@@ -231210,7 +231479,7 @@ var render = function render() {
       "input-cell": true
     },
     attrs: {
-      disabled: _vm.form2.HEM02 || _vm.action == "edit"
+      disabled: _vm.existeIdParametro(12) || _vm.action == "show"
     },
     domProps: {
       value: _vm.form2.HEM02
@@ -231239,7 +231508,7 @@ var render = function render() {
           return _vm.$set(_vm.form.HEM02, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.HEM02[index], item, 11);
+          return _vm.saveValor(_vm.form.HEM02[index], item, 12);
         }
       },
       scopedSlots: _vm._u([{
@@ -231271,7 +231540,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(11, item);
+          return _vm.getHistorial(12, item);
         }
       }
     }, [_c("v-icon", {
@@ -231281,7 +231550,87 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.HEM02)))])], 2), _vm._v(" "), _c("tr", {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.HEM02)))])], 2), _vm._v(" "), _c("tr", [_c("td", [_c("input", {
+    directives: [{
+      name: "model",
+      rawName: "v-model",
+      value: _vm.form2.HEM03,
+      expression: "form2.HEM03"
+    }],
+    "class": {
+      "input-cell": true
+    },
+    attrs: {
+      disabled: _vm.existeIdParametro(13) || _vm.action == "show"
+    },
+    domProps: {
+      value: _vm.form2.HEM03
+    },
+    on: {
+      input: function input($event) {
+        if ($event.target.composing) return;
+        _vm.$set(_vm.form2, "HEM03", $event.target.value);
+      }
+    }
+  })]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+    return _c("td", {
+      key: index,
+      staticClass: "text-center"
+    }, [_c("div", {
+      "class": _vm.form.HEM03[index] ? _vm.style : ""
+    }, [_vm.form2.HEM03 ? _c("v-edit-dialog", {
+      attrs: {
+        "return-value": _vm.form.HEM03[index]
+      },
+      on: {
+        "update:returnValue": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM03, index, $event);
+        },
+        "update:return-value": function updateReturnValue($event) {
+          return _vm.$set(_vm.form.HEM03, index, $event);
+        },
+        save: function save($event) {
+          return _vm.saveValor(_vm.form.HEM03[index], item, 13);
+        }
+      },
+      scopedSlots: _vm._u([{
+        key: "input",
+        fn: function fn() {
+          return [_c("v-text-field", {
+            attrs: {
+              "single-line": "",
+              counter: "",
+              type: "Number"
+            },
+            model: {
+              value: _vm.form.HEM03[index],
+              callback: function callback($$v) {
+                _vm.$set(_vm.form.HEM03, index, $$v);
+              },
+              expression: "form.HEM03[index]"
+            }
+          })];
+        },
+        proxy: true
+      }], null, true)
+    }, [_c("span", {
+      staticClass: "fixed-width-span"
+    }, [_vm._v(_vm._s(_vm.form.HEM03[index]))])]) : _vm._e(), _vm._v(" "), _vm.form.HEM03[index] ? _c("v-btn", {
+      attrs: {
+        icon: "",
+        small: ""
+      },
+      on: {
+        click: function click($event) {
+          return _vm.getHistorial(13, item);
+        }
+      }
+    }, [_c("v-icon", {
+      attrs: {
+        small: ""
+      }
+    }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
+  }), _vm._v(" "), _c("td")], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
   }, [_c("td", {
     attrs: {
@@ -231304,7 +231653,7 @@ var render = function render() {
           return _vm.$set(_vm.form.TRATVPA, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.TRATVPA[index], item, 12);
+          return _vm.saveValor(_vm.form.TRATVPA[index], item, 14);
         }
       },
       scopedSlots: _vm._u([{
@@ -231336,7 +231685,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(12, item);
+          return _vm.getHistorial(14, item);
         }
       }
     }, [_c("v-icon", {
@@ -231367,7 +231716,7 @@ var render = function render() {
           return _vm.$set(_vm.form.NUTR, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.NUTR[index], item, 13);
+          return _vm.saveValor(_vm.form.NUTR[index], item, 15);
         }
       },
       scopedSlots: _vm._u([{
@@ -231399,7 +231748,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(13, item);
+          return _vm.getHistorial(15, item);
         }
       }
     }, [_c("v-icon", {
@@ -231430,7 +231779,7 @@ var render = function render() {
           return _vm.$set(_vm.form.H2OX, index, $event);
         },
         save: function save($event) {
-          return _vm.saveValor(_vm.form.H2OX[index], item, 14);
+          return _vm.saveValor(_vm.form.H2OX[index], item, 16);
         }
       },
       scopedSlots: _vm._u([{
@@ -231462,7 +231811,7 @@ var render = function render() {
       },
       on: {
         click: function click($event) {
-          return _vm.getHistorial(14, item);
+          return _vm.getHistorial(16, item);
         }
       }
     }, [_c("v-icon", {
@@ -231472,13 +231821,13 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalParametro(_vm.form.H2OX)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
-  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td")])])])]);
+  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[0]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[1]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalesTurno[2]))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(_vm.totalIngreso))])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("tr", {
-    staticClass: "text-center"
+    staticClass: "text-center bg-grey"
   }, [_c("th", {
     attrs: {
       colspan: "7"
@@ -231488,7 +231837,7 @@ var staticRenderFns = [function () {
   var _vm = this,
     _c = _vm._self._c;
   return _c("td", {
-    staticClass: "vertical-text",
+    staticClass: "vertical-text bg-grey",
     attrs: {
       rowspan: "3"
     }
@@ -334576,7 +334925,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-26e7e4bc] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-26e7e4bc] {\n    width: 15%;\n}\n.input-cell[data-v-26e7e4bc] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-26e7e4bc]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}   \n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-26e7e4bc] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-26e7e4bc] {\n    width: 15%;\n}\n.input-cell[data-v-26e7e4bc] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-26e7e4bc]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-26e7e4bc] {\n    background: rgb(188, 188, 188);\n}\n", ""]);
 
 // exports
 
@@ -334595,7 +334944,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n\n", ""]);
+exports.push([module.i, "\n.vertical-text[data-v-988f1860] {\n    writing-mode: vertical-rl;\n    text-orientation: mixed;\n    word-break: break-word;\n    width: 25px;\n    white-space: normal;\n    transform: rotate(180deg);\n}\n.form-celda[data-v-988f1860] {\n    width: 15%;\n}\n.input-cell[data-v-988f1860] {\n    width: 100% !important;\n    outline: 0 !important;\n}\n.input-cell[data-v-988f1860]:focus {\n    border: solid;\n    border-width: 1px !important;\n    border-color: #2B81D6 !important\n}\n.bg-grey[data-v-988f1860] {\n    background: rgb(188, 188, 188);\n}\n\n", ""]);
 
 // exports
 
