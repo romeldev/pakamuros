@@ -54,6 +54,7 @@ use Modules\Odonto\Models\Evaluacion as OdontoEvaluacion;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
+use Modules\Enfermeria\Models\SignoVital;
 
 class Atencion extends ModelSIGH
 {
@@ -215,6 +216,16 @@ class Atencion extends ModelSIGH
         return $this->hasOne(ProgramacionCqx::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function getIdEstadoAttribute()
+    {
+        return $this->idEstadoAtencion;
+    }
+
+    public function setIdEstadoAttribute($value)
+    {
+        $this->attributes['idEstadoAtencion'] = $value;
+    }
+
     public function getTieneEgresoAttribute()
     {
         return !!$this->FechaEgreso;
@@ -364,6 +375,16 @@ class Atencion extends ModelSIGH
     public function triajeIngreso()
     {
         return $this->hasOne(Triaje::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function signosVitalesEnf()
+    {
+        return $this->hasMany(SignoVital::class, 'IdAtencion', 'IdAtencion');
+    }
+
+    public function ultimosSignosVitalesEnf()
+    {
+        return $this->hasOne(SignoVital::class, 'IdAtencion', 'IdAtencion')->latest('Fecha')->withDefault();
     }
 
     public function origen()
@@ -608,6 +629,21 @@ class Atencion extends ModelSIGH
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function estanciaInicial()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderBy('Secuencia')
+            ->withDefault(['Secuencia' => 1]);
+    }
+
+    public function estanciaFinal()
+    {
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->orderByDesc('Secuencia')
+            ->withDefault();
+    }
+
     public function estanciasDx(): HasMany
     {
         return $this->hasMany(Estancia::class, 'IdAtencion', 'IdAtencion')->orderBy('Secuencia');

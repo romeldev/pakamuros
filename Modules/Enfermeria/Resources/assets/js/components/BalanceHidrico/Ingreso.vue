@@ -2,10 +2,10 @@
     <div>
         <table width="100%" border="1">
             <thead>
-                <tr class="text-center">
+                <tr class="text-center bg-grey">
                     <th colspan="7">INGRESOS</th>
                 </tr>
-                <tr class="text-center">
+                <tr class="text-center bg-grey">
                     <th style="width: 55%;" colspan="3"></th>
                     <th v-for="(item, index) in turno" :key="index" class="form-celda">{{ item }}</th>
                     <th class="form-celda">TOTAL</th>
@@ -13,7 +13,7 @@
             </thead>
             <tbody>
                 <tr class="text-center">
-                    <td class="vertical-text" rowspan="3"> Vía Oral / <br> Enteral</td>
+                    <td class="vertical-text bg-grey" rowspan="3"> Vía Oral / <br> Enteral</td>
                     <td colspan="2">DIETA</td>
                     <td v-for="(item, index) in turno" :key="index">
                         <div :class="form.DIET[index] ?  style : '' ">
@@ -93,8 +93,8 @@
                 </tr>
 
                 <tr>
-                    <td rowspan="10" class="vertical-text text-center">Vía Parenteral</td>
-                    <td rowspan="4" class="vertical-text text-center">Soluciones</td>
+                    <td rowspan="12" class="vertical-text text-center bg-grey">Vía Parenteral</td>
+                    <td rowspan="5" class="vertical-text text-center bg-grey">Soluciones</td>
                     <td>Cloruro de Sodio al 0.9%</td>
                     <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.NACL[index] ?  style : '' ">
@@ -151,7 +151,7 @@
                     <td>
                         <input
                             v-model="form2.SOL01"
-                            :disabled="form.SOL01.length>0 || action=='edit'"
+                            :disabled="existeIdParametro(6) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -185,7 +185,7 @@
                     <td>
                         <input
                             v-model="form2.SOL02"
-                            :disabled="form2.SOL02 || action=='edit' "
+                            :disabled="existeIdParametro(7) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -216,11 +216,11 @@
                     <td class="text-center">{{ totalParametro(form.SOL02) }}</td>
                 </tr>
 
-                <!--tr>
+                <tr>
                     <td>
                         <input
                             v-model="form2.SOL03"
-                            :disabled="form2.SOL03"
+                            :disabled="existeIdParametro(8) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -247,17 +247,17 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td>
-                </tr-->
+                    <td class="text-center">{{ totalParametro(form.SOL03) }}</td>
+                </tr>
 
                 <tr>
-                    <td rowspan="4" class="vertical-text">Hemoderivados</td>
+                    <td rowspan="5" class="vertical-text bg-grey">Hemoderivados</td>
                     <td>Paquete Globular</td>
                     <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.PG[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PG[index]"
-                                @save="saveValor(form.PG[index], item, 8)"
+                                @save="saveValor(form.PG[index], item, 9)"
                             >
                                 <span class="fixed-width-span">{{ form.PG[index] }}</span>
                                 <template v-slot:input>
@@ -270,7 +270,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.PG[index]" icon small @click="getHistorial(8,item)">
+                            <v-btn v-if="form.PG[index]" icon small @click="getHistorial(9,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -284,7 +284,7 @@
                         <div :class="form.PFC[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.PFC[index]"
-                                @save="saveValor(form.PFC[index], item, 9)"
+                                @save="saveValor(form.PFC[index], item, 10)"
                             >
                                 <span class="fixed-width-span">{{ form.PFC[index] }}</span>
                                 <template v-slot:input>
@@ -297,7 +297,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.PFC[index]" icon small @click="getHistorial(9,item)">
+                            <v-btn v-if="form.PFC[index]" icon small @click="getHistorial(10,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -309,7 +309,7 @@
                     <td>
                         <input
                             v-model="form2.HEM01"
-                            :disabled="form2.HEM01 || action=='edit'"
+                            :disabled="existeIdParametro(11) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -319,7 +319,7 @@
                         <div :class="form.HEM01[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM01"
                                 :return-value.sync="form.HEM01[index]"
-                                @save="saveValor(form.HEM01[index], item, 10)"
+                                @save="saveValor(form.HEM01[index], item, 11)"
                             >
                                 <span class="fixed-width-span">{{ form.HEM01[index] }}</span>
                                 <template v-slot:input>
@@ -332,7 +332,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.HEM01[index]" icon small @click="getHistorial(10,item)">
+                            <v-btn v-if="form.HEM01[index]" icon small @click="getHistorial(11,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -344,7 +344,7 @@
                     <td>
                         <input
                             v-model="form2.HEM02"
-                            :disabled="form2.HEM02 || action=='edit'"
+                            :disabled="existeIdParametro(12) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -354,7 +354,7 @@
                         <div :class="form.HEM02[index] ?  style : '' ">
                             <v-edit-dialog v-if="form2.HEM02"
                                 :return-value.sync="form.HEM02[index]"
-                                @save="saveValor(form.HEM02[index], item, 11)"
+                                @save="saveValor(form.HEM02[index], item, 12)"
                             >
                                 <span class="fixed-width-span">{{ form.HEM02[index] }}</span>
                                 <template v-slot:input>
@@ -367,7 +367,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.HEM02[index]" icon small @click="getHistorial(11,item)">
+                            <v-btn v-if="form.HEM02[index]" icon small @click="getHistorial(12,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -375,11 +375,11 @@
                     <td class="text-center">{{ totalParametro(form.HEM02) }}</td> 
                 </tr>
 
-                <!--tr>
+                <tr>
                     <td>
                         <input
                             v-model="form2.HEM03"
-                            :disabled="form2.HEM03"
+                            :disabled="existeIdParametro(13) || action=='show'"
                             :class="{
                                 'input-cell': true,
                             }"
@@ -407,7 +407,7 @@
                         </div>
                     </td>
                     <td></td> 
-                </tr-->
+                </tr>
 
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
@@ -415,7 +415,7 @@
                         <div :class="form.TRATVPA[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TRATVPA[index]"
-                                @save="saveValor(form.TRATVPA[index], item, 12)"
+                                @save="saveValor(form.TRATVPA[index], item, 14)"
                             >
                                 <span class="fixed-width-span">{{ form.TRATVPA[index] }}</span>
                                 <template v-slot:input>
@@ -428,7 +428,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.TRATVPA[index]" icon small @click="getHistorial(12,item)">
+                            <v-btn v-if="form.TRATVPA[index]" icon small @click="getHistorial(14,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -442,7 +442,7 @@
                         <div :class="form.NUTR[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.NUTR[index]"
-                                @save="saveValor(form.NUTR[index], item, 13)"
+                                @save="saveValor(form.NUTR[index], item, 15)"
                             >
                                 <span class="fixed-width-span">{{ form.NUTR[index] }}</span>
                                 <template v-slot:input>
@@ -455,7 +455,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.NUTR[index]" icon small @click="getHistorial(13,item)">
+                            <v-btn v-if="form.NUTR[index]" icon small @click="getHistorial(15,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -469,7 +469,7 @@
                         <div :class="form.H2OX[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.H2OX[index]"
-                                @save="saveValor(form.H2OX[index], item, 14)"
+                                @save="saveValor(form.H2OX[index], item, 16)"
                             >
                                 <span class="fixed-width-span">{{ form.H2OX[index] }}</span>
                                 <template v-slot:input>
@@ -482,7 +482,7 @@
                                     ></v-text-field>
                                 </template>
                             </v-edit-dialog>
-                            <v-btn v-if="form.H2OX[index]" icon small @click="getHistorial(14,item)">
+                            <v-btn v-if="form.H2OX[index]" icon small @click="getHistorial(16,item)">
                                 <v-icon small>mdi-eye</v-icon>
                             </v-btn>
                         </div>
@@ -494,7 +494,7 @@
                     <td>{{ totalesTurno[0] }}</td>
                     <td>{{ totalesTurno[1] }}</td>
                     <td>{{ totalesTurno[2] }}</td> 
-                    <td></td> 
+                    <td>{{ totalIngreso }}</td> 
                 </tr>
             </tbody>
             
@@ -593,6 +593,16 @@ export default {
             }, {});
 
             return totalesPorTurno
+        },
+
+        existeIdParametro() {
+            return (idParametro) => {
+                return this.detalle.some(item => item.IdParametro === idParametro);
+            }
+        },
+
+        totalIngreso(){
+            return Object.values(this.totalesTurno).reduce((acc, value) => acc + value, 0);
         }
 
     },
@@ -623,7 +633,6 @@ export default {
                 //this.$emit('update:balance', detalle)
                 this.$toast('info', 'Ingrese un valor > 0 ')
 
-                console.log('detalle::'+JSON.stringify(this.detalle))
                 this.poblarDatos(detalle)
 
                 return;
@@ -658,7 +667,9 @@ export default {
         poblarDatos(data) {
             data.forEach(item => {
                 this.$set(this.form[item.Codigo], item.Turno, parseFloat(item.Total));
-                this.form2.fill(item);
+                if (this.form2.hasOwnProperty(item.Codigo)) {
+                    this.$set(this.form2, item.Codigo, item[item.Codigo]);
+                }
             });
 
         },
@@ -710,6 +721,9 @@ export default {
         border: solid;
         border-width: 1px !important;
         border-color: #2B81D6 !important
+    }
+    .bg-grey {
+        background: rgb(188, 188, 188);
     }
 
 </style>

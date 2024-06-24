@@ -105,8 +105,10 @@ class Servicio extends ModelSIGH {
         });
     }
 
-
-
+    public function getGeneraFuaEnCitaAttribute()
+    {
+        return !!$this->UsaGalenHos;
+    }
 
     public function codigoPrestacional()
     {

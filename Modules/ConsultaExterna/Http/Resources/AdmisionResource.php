@@ -100,7 +100,6 @@ class AdmisionResource extends JsonResource
                 'UbicacionEstab' => $this->DatosAdicionales->SisFiliacion->EstablecimientoAdscrito->Distrito->Descripcion,
             ];
         }
-
         return $filiacion;
     }
 

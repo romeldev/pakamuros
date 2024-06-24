@@ -51,11 +51,11 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('imprimir', item )" v-if="!readMode && item.FechaCierre">
+                            <v-list-item @click="generaHoja(item)" v-if="!readMode && item.FechaCierre">
                                 <v-list-item-icon>
-                                    <v-icon>mdi-pencil</v-icon>
+                                    <v-icon left>mdi-file-account-outline</v-icon>
                                 </v-list-item-icon>
-                                <v-list-item-title>Imprimir</v-list-item-title>
+                                <v-list-item-title>Hoja de Balance</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="clickCrud('edit', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-icon>
@@ -63,7 +63,7 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item )" v-if="!readMode && !item.FechaCierre">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -155,6 +155,12 @@ export default {
                 //this.getData()
             }
         },
+
+        generaHoja(item){
+
+            const url = `/enfermeria/balance-hidrico/${item.IdBalanceHidrico}/hoja-balance`
+            window.open(url, '_blank');
+        }
     }
 }
 </script>

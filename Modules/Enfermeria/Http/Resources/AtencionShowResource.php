@@ -108,6 +108,7 @@ class AtencionShowResource extends JsonResource
                 'IdCama' => $this->EstanciaActual->IdCama,
                 'LlegoAlServicio' => $this->EstanciaActual->LlegoAlServicio,
                 'Servicio' => $this->EstanciaActual->Servicio->Nombre,
+                'IdEstancia' => $this->EstanciaActual->IdEstanciaHospitalaria,
             ],
         ];
     }

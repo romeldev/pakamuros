@@ -1,9 +1,7 @@
 
 <template>
-    <v-card outlined flat
-        class="mx-auto overflow-hidden"
-        style="height: calc(100vh - 90px)"
-    >
+    <!-- <v-card outlined flat class="mx-auto overflow-hidden" style="height: calc(100vh - 90px)"> -->
+    <v-card outlined flat class="mx-auto">
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
         <v-app-bar
             color="enfermeria accent-0"

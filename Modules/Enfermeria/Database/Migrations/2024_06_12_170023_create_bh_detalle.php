@@ -23,7 +23,8 @@ class CreateBhDetalle extends Migration
             $table->dateTime('Fecha');
             $table->integer('IdUsuario');
 
-            $table->foreign('IdBalanceHidrico')->references('IdBalanceHidrico')->on('EnfBalanceHidrico')->onDelete('cascade'); 
+            $table->foreign('IdBalanceHidrico')->references('IdBalanceHidrico')->on('EnfBalanceHidrico')->onDelete('cascade');
+            $table->foreign('IdParametro')->references('IdParametro')->on('EnfBhParametros'); 
 
         });
     }

@@ -7,6 +7,7 @@ use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Servicio;
+use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
 
 class BalanceHidrico extends ModelBase {
 
@@ -65,6 +66,30 @@ class BalanceHidrico extends ModelBase {
     {
         return $this->belongsTo(Empleado::class, 'IdUsuarioCierre', 'IdEmpleado')->withDefault();
     }
+
+    public function detalle()
+    {
+        return $this->hasMany(BhDetalle::class, 'IdBalanceHidrico','IdBalanceHidrico');
+    }
+
+    public function getParametroSumAttribute()
+    {
+        $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
+                        ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
+                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno');
+                        //->get();
+        return $data;
+    }
+
+    public function parametro($idParametro, $turno= null)
+    {   
+        return $this->ParametroSum->where('IdParametro', $idParametro)
+                          ->when($turno, function($q) use ($turno) {
+                              $q->where('Turno', $turno);
+                          })
+                          ->first();
+    }
+
 
     public function saveData($request)
     {

@@ -153,6 +153,32 @@ class CommonController extends Controller
                                                                     ->get();
         return response()->json($data);
     }
+
+
+    public function getMetaEgreso24Form()
+    {
+        $parametros = [];
+        $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
+        $addParam = function($codigo, $editable=null) use ($bhParametros, &$parametros) {
+            $item = $bhParametros->where('Codigo', $codigo)->first();
+            $parametros[] = [
+                'Codigo' => $item->Codigo,
+                'Descripcion' => $item->Nombre,
+                'Editable' => $editable===null? $item->Editable: $editable,
+            ];
+        };
+
+        $addParam('DIUR');
+        $addParam('DEP');
+        $addParam('VOM');
+        $addParam('ASP');
+        $addParam('DRE01', false);
+        $addParam('OE01');
+        $addParam('OE02');
+
+        $data['Parametros'] = $parametros;
+        return response()->json($data);
+    }
     private function getMetaEnfermeroForm($request)
     {
         // $data['tipoSubsectorOptions'] = Subsector::displaySelect();

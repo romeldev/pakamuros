@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Common\Evolucion;
+use Modules\Common\Models\Empleado as ModelsEmpleado;
 
 class SignoVital extends ModelBase {
 
@@ -43,6 +44,11 @@ class SignoVital extends ModelBase {
     public function usuario()
     {
         return $this->belongsTo(Empleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
+    }
+
+    public function responsable()
+    {
+        return $this->belongsTo(ModelsEmpleado::class, 'IdUsuario', 'IdEmpleado')->withDefault();
     }
 
     public function evolucion()
