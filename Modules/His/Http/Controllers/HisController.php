@@ -52,7 +52,6 @@ class HisController extends Controller
         $data = $request->all();
         DB::beginTransaction();
         try{
-
             if (!$this->validaAcceso($request[0]['IdMedicoIngreso'])) {
                 return ['message' => false];
             }
@@ -182,23 +181,17 @@ class HisController extends Controller
 
         DB::beginTransaction();
         try{
-
             $his = HisAtencion::find($request->Id);
-
             if (!$this->validaAcceso($his->IdMedico)) {
                 return ['message' => false];
             }
-
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $his->IdAtencion, $his->getTable(), deviceName(), new DetalleHisResource($his));
             $his->delete();
             DB::commit();
             return ['message' => True];
-
         }catch(\Exception $e){
-
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
-
         }
     }
 

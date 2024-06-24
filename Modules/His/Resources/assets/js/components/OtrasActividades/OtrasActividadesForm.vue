@@ -156,25 +156,6 @@ export default {
     },
 
     methods: {
-        /*onAddProcedimiento(item){
-            const foundItem = this.form.Procedimientos.find(x => x.IdProcedimiento==item.IdProcedimiento)
-            if(foundItem){
-                this.$toast('warning', 'El procedimiento ya fue agregado')
-                this.$refs.BuscarProcedimiento.reset()
-                return
-            }
-            this.form.Procedimientos.push({
-                IdProcedimiento: item.IdProcedimiento,
-                Codigo: item.Codigo,
-                Descripcion: item.Descripcion,
-                Indicaciones: null,
-            })
-            this.$refs.BuscarProcedimiento.reset()
-        },*/
-
-        /*onRemoveProcedimiento(item, index){
-            this.form.Procedimientos.splice(index, 1)
-        },*/
 
         async open({action='create', item=null, index=null}){
             this.form.clear()
