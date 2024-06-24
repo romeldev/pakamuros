@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\DBase;
 use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -8,6 +9,7 @@ use Maatwebsite\Excel\Facades\Excel;
 use App\Imports\ReadImport;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use Modules\Common\Models\Establecimiento;
@@ -20,61 +22,143 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $atencion = Atencion::query()
-        //     ->where('IdTipoServicio', 1)
-        //     ->has('Diagnosticos', '>', 3)
-        //     ->has('RecetasFarm', '>', 1)
-        //     ->has('AtencionInterconsultas', '>', 1)
-        //     ->first();
+        // $this->manageDbf();
 
+        // $this->createDbf();
 
-        // dd($atencion->toArray());
-
-        // for ($i=0; $i < 3 ; $i+=2) { 
-        //     echo "linea $i <br>";
-        // }
-        $this->crearDbf();
-        
+        $this->generaCatPre();
     }
 
-    public function crearDbf()
+
+    public function generaCatPre()
     {
 
-        // DBASE_TYPE_DBASE = 3;
-        // DBASE_TYPE_FOXPRO = 48;
+        // leer una carpeta en red \\192.168.27.144\ArchivosDBF\anterior febrero con contraseña
+        // leer una carpeta en red \\
+        // $file = "Z:\\anterior febrero\\catprec20240301.dbf";
+        // $files = scandir($file);
 
-        $empleados = Empleado::limit(10)->get();
 
-        $estructura = [
-            ["Nombre", "C", 100],  // C: Character, 50: longitud
-            ["Documento", "C", 15],  // N: Numeric, 10: longitud total, 2: decimales
+        $calculoDesde = Carbon::parse($periodoCalculo)->startOfMonth();
+        $calculoHasta = Carbon::parse($periodoCalculo)->endOfMonth();
+
+        $fechaReporte = Carbon::parse($periodoReporte)->startOfMonth();
+
+        $filename = "C:\\Users\\romel\\Desktop\\tmp\\catprec".$fechaReporte->format('Ymd').".DBF";
+
+        $zipname = "C:\\Users\\romel\\Desktop\\tmp\\Catprec_202405_04210_20240601.zip";
+
+        $data = DB::connection('sigh')->select("exec usp_Select_Reportecatprec_20221006 ?, ?", [$calculoDesde->format('d/m/Y'), $calculoHasta->format('d/m/Y')]);
+        // $data = DB::connection('sigh')->select("exec usp_Select_Reportecatprec_20221006 ?, ?", ['2024-06-01', '2024-06-30']); --produccion
+
+        $struct = [
+            ['CDISA', 'C', 3],
+            ['CPERIODO', 'C', 6],
+            ['CCODUE', 'C', 10],
+            ['MEDCOD', 'C', 8],
+            ['DESCR', 'C', 250],
+            ['MEDTIP', 'C', 1],
+            ['PREADJ', 'N', 12, 6],
+            ['PREDIST', 'N', 12, 6],
+            ['PREOPE', 'N', 12, 6],
+            ['FECHAMOD', 'D', 8],
+            ['REG_SANIT', 'C', 20],
         ];
-        
-        // Crear el archivo DBF
-        $dbf = dbase_create('C:\laragon\www\pakamuros\example\empleados.dbf', $estructura, 48);
-        
-        if (!$dbf) {
-            echo 'Error al crear el archivo DBF';
-            exit;
-        }
-        
-        // Añadir los datos al archivo DBF
-        foreach ($empleados as $fila) {
-            $registro = [];
-            foreach ($estructura as $campo) {
-                $registro[0] = $fila->ApellidosNombres;
-                $registro[1] = $fila->NroDocumento;
-            }
 
-            dbase_add_record($dbf, $registro);
-        }
-        
-        // Cerrar el archivo DBF
-        dbase_close($dbf);
+        $dbase = new DBase($filename);
+        $dbase->create($struct);
 
-        exec('shpadd -c UTF-8 empleados.dbf');
-        
-        echo 'Archivo DBF creado con éxito';
+        foreach($data as $item)
+        {
+            // format fecha = 20261230
+            $fechaMod = Carbon::createFromFormat('d/m/Y', $item->FECHAMOD)->format('Ymd');
+
+            $dbase->addRecord([
+                'CDISA' => $item->CDISA,
+                'CPERIODO' => $item->CPERIODO,
+                'CCODUE' => $item->CCODUE,
+                'MEDCOD' => $item->MEDCOD,
+                'DESCR' => $item->DESCR,
+                'MEDTIP' => $item->MEDTIP,
+                'PREADJ' => number_format($item->PREADJ, 6, '.', ''),
+                'PREDIST' => number_format($item->PREDIST, 6, '.', ''),
+                'PREOPE' => number_format($item->PREOPE, 6, '.', ''),
+                'FECHAMOD' => $fechaMod,
+                'REG_SANIT' => $item->REG_SANIT,
+            ]);
+        }
+       
+        $dbase->close();
+
+
+        // Generar ZIP
+        // Agregar el archivo generado al zip
+        $zip = new \ZipArchive;
+        if ($zip->open($zipname, \ZipArchive::CREATE) === TRUE) {
+            $zip->addFile($filename, basename($filename));
+            $zip->close();
+        }else {
+            throw new \Exception('Error al crear zip');
+        }
+
+        dd('dbf y zip generado');
+    }
+
+    public function createDbf()
+    {
+        $empleados = Empleado::all();
+        $dbase = new DBase("C:\\laragon\\www\\pakamuros\\example\\EMPLOYEES.DBF");
+        $dbase->create([
+            ['Nombre', 'C', 100],
+            ['Documento', 'N', 15, 2],
+            ['Nacimiento', 'N', 8, 0],
+        ]);
+
+        foreach($empleados as $empleado)
+        {
+            $dbase->addRecord([
+                'Nombre' => $empleado->ApellidosNombres,
+                'Documento' => $empleado->NroDocumento,
+                'Nacimiento' => $empleado->FechaNacimiento? $empleado->FechaNacimiento->format('Ymd'): null,
+            ]);
+        }
+
+        $dbase->close();
+    }
+
+    public function manageDbf()
+    {
+        $dbase = new DBase("C:\\Users\\romel\\Desktop\\tmp\\catpre_real\\catprec20240501.DBF");
+        $dbase->open();
+        $headers = $dbase->getHeaders();
+        $record = $dbase->getRecord(1224);
+        $numFields = $dbase->getNumFields();
+        $numRecords = $dbase->getNumRecords();
+        // $deleteRecord = $dbase->deleteRecord(1225);
+        // $addRecord = $dbase->addRecord([
+        //     "CDISA" => "16",
+        //     "CPERIODO" => "202306",
+        //     "CCODUE" => " 4210",
+        //     "MEDCOD" => "56",
+        //     "DESCR" => "MEDICAMENTO 002",
+        //     "MEDTIP" => "M",
+        //     "PREADJ" => 0.7,
+        //     "PREDIST" => 0.79,
+        //     "PREOPE" => 0.69,
+        //     "FECHAMOD" => "20250228",
+        //     "REG_SANIT" => "EN00308",
+        // ]);
+
+
+        $dbase->close();
+
+
+        dd([
+            'numRecords' => $numRecords,
+            'headers' => $headers,
+            'record' => $record,
+            // 'deleteRecord', $deleteRecord,
+        ]);
     }
 
     public function testPdfWriteText()

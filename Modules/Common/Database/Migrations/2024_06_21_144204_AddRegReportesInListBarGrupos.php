@@ -1,0 +1,35 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+use Modules\Common\Models\ListBarGrupo;
+
+class AddRegReportesInListBarGrupos extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        $last = ListBarGrupo::latest('Indice')->first();
+        ListBarGrupo::create([
+            'IdListGrupo' => $last->IdListGrupo+1,
+            'Texto' => 'Reportes',
+            'Clave' => 'RT',
+            'Indice' => ListBarGrupo::latest('Indice')->first()->Indice+1,
+        ]);
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        ListBarGrupo::where('Clave', 'RT')->delete();
+    }
+}
