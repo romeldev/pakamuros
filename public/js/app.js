@@ -230260,15 +230260,7 @@ var render = function render() {
     }, [_vm._v("mdi-eye")])], 1) : _vm._e()], 1)]);
   }), _vm._v(" "), _c("td", {
     staticClass: "text-center"
-  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_c("td", {
-    staticClass: "vertical-text text-center bg-grey",
-    staticStyle: {
-      "font-size": "11px"
-    },
-    attrs: {
-      rowspan: "5"
-    }
-  }, [_vm._v("PERDIDAS INSENSIBLES")]), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
+  }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.OE03)))])], 2), _vm._v(" "), _c("tr", [_vm._m(2), _vm._v(" "), _c("td", [_vm._v("Basales")]), _vm._v(" "), _vm._l(_vm.turno, function (item, index) {
     return _c("td", {
       key: index,
       staticClass: "text-center"
@@ -230570,7 +230562,7 @@ var render = function render() {
     staticClass: "text-center"
   }, [_vm._v(_vm._s(_vm.totalParametro(_vm.form.DIAF)))])], 2), _vm._v(" "), _c("tr", {
     staticClass: "text-center"
-  }, [_vm._m(2), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalEgreso = _vm.totalEgreso) === null || _vm$totalEgreso === void 0 ? void 0 : _vm$totalEgreso.toFixed(2)))])])])])]);
+  }, [_vm._m(3), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$ = _vm.totalesTurno[0]) === null || _vm$totalesTurno$ === void 0 ? void 0 : _vm$totalesTurno$.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$2 = _vm.totalesTurno[1]) === null || _vm$totalesTurno$2 === void 0 ? void 0 : _vm$totalesTurno$2.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalesTurno$3 = _vm.totalesTurno[2]) === null || _vm$totalesTurno$3 === void 0 ? void 0 : _vm$totalesTurno$3.toFixed(2)))]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_vm$totalEgreso = _vm.totalEgreso) === null || _vm$totalEgreso === void 0 ? void 0 : _vm$totalEgreso.toFixed(2)))])])])])]);
 };
 var staticRenderFns = [function () {
   var _vm = this,
@@ -230594,6 +230586,18 @@ var staticRenderFns = [function () {
       rowspan: "3"
     }
   }, [_vm._v("OTROS "), _c("br"), _vm._v(" EGRESOS")]);
+}, function () {
+  var _vm = this,
+    _c = _vm._self._c;
+  return _c("td", {
+    staticClass: "vertical-text text-center bg-grey",
+    staticStyle: {
+      "font-size": "11px"
+    },
+    attrs: {
+      rowspan: "5"
+    }
+  }, [_vm._v("PERDIDAS"), _c("br"), _vm._v("INSENSIBLES")]);
 }, function () {
   var _vm = this,
     _c = _vm._self._c;

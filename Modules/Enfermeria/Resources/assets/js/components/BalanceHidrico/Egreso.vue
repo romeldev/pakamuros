@@ -366,7 +366,7 @@
                 </tr>
 
                 <tr>
-                    <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS INSENSIBLES</td>
+                    <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS<br>INSENSIBLES</td>
                     <td>Basales</td>
                     <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.BAS[index] ?  style : '' ">

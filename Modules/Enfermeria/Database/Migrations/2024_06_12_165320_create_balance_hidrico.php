@@ -23,8 +23,6 @@ class CreateBalanceHidrico extends Migration
             $table->integer('IdUsuarioCierre')->nullable();
             $table->dateTime('FechaApertura');
             $table->dateTime('FechaCierre')->nullable();
-            $table->integer('TotalIngreso')->nullable();
-            $table->integer('TotalEgreso')->nullable();
             
         });
     }
