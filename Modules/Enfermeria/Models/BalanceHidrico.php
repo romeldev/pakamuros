@@ -6,8 +6,6 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\Empleado;
 use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\Servicio;
-use Modules\Enfermeria\Http\Resources\BhDetalleParametroResource;
 
 class BalanceHidrico extends ModelBase {
 
