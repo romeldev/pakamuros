@@ -38,8 +38,9 @@ class NotaEnfermeriaController extends Controller
         }
         // Realizar la consulta a la base de datos para obtener los registros de EnfNotas
         $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
-            ->orderBy('Estado', 'ASC')
-            ->get();
+        ->orderBy('FechaApertura', 'DESC')
+        ->orderBy('Estado', 'ASC')
+        ->get();
         return NotaEnfermeriaResource::collection($data);
     }
 
@@ -60,6 +61,12 @@ class NotaEnfermeriaController extends Controller
     public function show(NotaEnfermeria $notaEnefermeria)
     {
         return new NotaEnfermeriaResource($notaEnefermeria);
+    }
+
+    public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
+        $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+        return response()->json($notaDiag);
+
     }
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)

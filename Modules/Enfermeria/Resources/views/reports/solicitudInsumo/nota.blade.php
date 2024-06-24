@@ -29,10 +29,26 @@
          width: 10%;  /* Establece un ancho menor para Fecha y Hora */
         text-align: center;
         }
-        .fecha, .hora {
-        width: 20%;  /* Establece un ancho menor para Fecha y Hora */
+      
+        .hora {
+        width: 5%; /* Reducir el ancho a 5% para la hora */
         text-align: center;
+
         }
+
+        /* Mantén el ancho de la columna de fecha */
+        .fecha {
+            width: 15%; /* Mantén un ancho más generoso para la fecha */
+            text-align: center;
+
+        }
+
+        .long-cell {
+            width: 20%; 
+            height: 200px; /* Ajusta el ancho al deseado */
+            text-align: left; /* Si prefieres alinear el texto a la izquierda */
+        }
+
         .items-nota {
             width: 80%; /* Establece un ancho mayor para Datos Subjetivos */
             text-align: left;
@@ -76,6 +92,7 @@
             <th>Sexo (M-F)</th>
             <th>Nº HISTORIA CLÍNICA</th>
         </tr> --}}
+
         <tr>
             <th style="text-transform: uppercase;">Apellido Paterno</th>
             <th style="text-transform: uppercase;">Apellido Materno</th>
@@ -84,19 +101,23 @@
             <th style="text-transform: uppercase;">Sexo (M-F)</th>
             <th style="text-transform: uppercase;">Nº HISTORIA CLÍNICA</th>
         </tr>
+    
         <tr>
-            <td class="fecha">{{capitalize($atencion->paciente->ApellidoPaterno)}}</td>
-            <td class="fecha">{{capitalize($atencion->paciente->ApellidoMaterno)}}</td>
-            <td class="fecha">{{capitalize($atencion->paciente->PrimerNombre)}} {{capitalize($atencion->paciente->SegundoNombre)}} {{capitalize($atencion->paciente->TercerNombre)}}</td>
+            <td  style="text-align: center;">{{capitalize($atencion->paciente->ApellidoPaterno)}}</td>
+            <td  style="text-align: center;">{{capitalize($atencion->paciente->ApellidoMaterno)}}</td>
+            <td  style="text-align: center;">{{capitalize($atencion->paciente->PrimerNombre)}} {{capitalize($atencion->paciente->SegundoNombre)}} {{capitalize($atencion->paciente->TercerNombre)}}</td>
             
             
             {{-- <td class="fecha">{{$atencion->paciente->Edad}} - {{$notaenfermeria->FechaApertura}}-{{$atencion->paciente->FechaNacimiento}}</td> --}}
             
-            <td class="fecha">{{$edad}}</td>
+            <td style="text-align: center;">{{$edad}}</td>
 
-            <td class="fecha">{{$sexopaciente->sexo->Descripcion}}</td>
-            <td class="fecha">{{$atencion->paciente->NroHistoriaClinica}}</td>
+            <td style="text-align: center;">{{$sexopaciente->sexo->Descripcion}}</td>
+            <td style="text-align: center;">{{$atencion->paciente->NroHistoriaClinica}}</td>
         </tr>
+    </table>
+    <br>   <br>   <br>   <br>
+    <table> 
         <tr>
             <th class="fecha items-title" style="text-transform: uppercase;">Fecha</th>
             <th class="hora items-title" style="text-transform: uppercase;">Hora</th>
@@ -198,25 +219,26 @@
      
 
 
+    </table>
+    <br><br><br>
 
-
-
+    <table>
         <tr>
             <th class="items-foter items-title" style="text-transform: uppercase;" >Upss</th>
             <th style="text-transform: uppercase;">Servicio </th>
-            <th class="fecha"  style="text-transform: uppercase;">Nº de Cama</th>
+            <th class=""  style="text-transform: uppercase;">Nº de Cama</th>
             <th style="text-transform: uppercase;" >Tipo de seguro</th>
             <th style="text-transform: uppercase;">Nº de seguro</th>
             <th style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
         </tr>
         <tr>
-            <td></td>
-            <td  class="fecha">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
-            <td></td>
-            <td  class="fecha">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Codigo)) : '' }} </td>
-            <td  class="fecha">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Nombre)) : '' }} </td>
+            <td class="long-cell" style="text-align: center;">{{   $servicios !== null ?   ucwords(strtolower($servicios->descripcion)) : '' }}</td>
+            <td  class="long-cell" style="text-align: center;">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
+            <td  style="text-align: center;"></td>
+            <td  style="text-align: center;">{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
+            <td  class="long-cell" style="text-align: center;">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Nombre)) : '' }} </td>
 
-            <td class="fecha">
+            <td class="long-cell" style="text-align: center; vertical-align: top;">
                 {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
             </td>
             

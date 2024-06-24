@@ -10,15 +10,18 @@
                 </v-btn>
             </v-card-title>
             <v-card-text class="pt-3">
+                <!--     @change="validofechaApertura()"  -->
+                <!-- @change="validohora()" -->
+                <!-- :min="today" :max="today" -->
                 <v-row>
                     <v-col cols="12" sm="6">
-                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura" :min="today" :max="today"
-                            @change="validofecha()" style="background-color: white; margin-right: 20px;">
+                        <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
+                        style="background-color: white; margin-right: 20px;"   :disabled="action !='create'">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">
-                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura" @change="validohora()"
-                            style="background-color: white;">
+                        <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
+                            style="background-color: white;" :disabled="action !='create'" >
                         </v-text-field>
                     </v-col>
                     <v-row>
@@ -73,6 +76,8 @@
 <script>
 
 import { mapState } from 'vuex'
+import moment from "moment";
+
 export default {
     data() {
         return {
@@ -246,12 +251,37 @@ export default {
                 // console.log("url",url)
                 // return
                 if (this.action == 'create') {
-                    const { data } = await this.form.submit(method, url)
-                    this.$toast('success', 'Nota del paciente registrado!')
-                    this.$emit('submited', { action: this.action, item: data.data, index: this.index })
- 
-                  
-                    this.close()
+                // Realizar la petición GET
+                        const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
+                        // Imprimir la respuesta completa en la consola
+                        console.log('Respuesta completa:', response.data);
+                        console.log('fecha formulario',this.form.FechaApertura+ ' ' +this.form.HoraApertura) 
+                        console.log('fecha ultima',response.data.FechaApertura)
+                        const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+                        const fechaUltima = moment(response.data.FechaApertura); 
+                        const fechaActual = moment();  // Captura la fecha y hora actual del sistema
+
+                        console.log('fecha formulario', fechaFormulario.format('YYYY-MM-DD HH:mm'));
+                        console.log('fecha ultima', fechaUltima.format('YYYY-MM-DD HH:mm'));
+                        console.log('fecha actual', fechaActual.format('YYYY-MM-DD HH:mm'));
+
+                        // Imprimir solo los datos recibidos
+                        // console.log('Datos recibidos:', response.data);
+                        // Comparar fechas
+                        if (fechaFormulario.isSameOrAfter(fechaUltima) && fechaFormulario.isSameOrBefore(fechaActual)) {
+                            // La fecha del formulario es mayor o igual, proceder con el registro
+                            const { data } = await this.form.submit(method, url);
+                            this.$toast('success', 'Nota del paciente registrada!');
+                            this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                            this.close(); // Cierra el modal o componente
+                        } else {
+                            // La fecha del formulario es menor, mostrar mensaje de error
+                            this.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');
+                            return; // Detiene la ejecución para evitar el registro
+                        }
+                                        
+                    
+                
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
                     // Verifica si IdMedico está presente
@@ -291,12 +321,55 @@ export default {
                 this.saving = false
             }
         },
-        validofecha() {
-            let fechaval = this.form.FechaApertura; //obtengo lo que escribo de la fecha
-            if (fechaval != this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
-                this.form.FechaApertura = this.getTodayDate();
-            };
+        // validofecha() {
+        //     let fechaval = this.form.FechaApertura; //obtengo lo que escribo de la fecha
+        //     if (fechaval != this.getTodayDate()) { //valido que no se ingrese la fecha diferente a la del sistema
+        //         this.form.FechaApertura = this.getTodayDate();
+        //     };
+        // },
+        validofechaApertura() {
+            // Usar Moment.js para manejar fechas
+            if (this.form.HoraApertura !== "") {
+                this.form.HoraApertura = '';
+            }
+
+            // Validar que las fechas no sean nulas o indefinidas
+            // if (!this.form.FechaCierre || !this.form.FechaApertura) {
+            //     console.error("Las fechas de cierre o apertura no están definidas.");
+            //     this.$toast('error', 'Las fechas de cierre y apertura deben estar definidas.');
+            //     return;
+            // }
+
+            let fechaCierre = moment(this.form.FechaCierre, "YYYY-MM-DD");
+            let fechaApertura = moment(this.form.FechaApertura, "YYYY-MM-DD");
+            let fechaSistema = moment().startOf('day'); // Compara solo la fecha sin la hora
+
+            console.log("Fecha de cierre:", fechaCierre.format("YYYY-MM-DD"));
+            console.log("Fecha de apertura:", fechaApertura.format("YYYY-MM-DD"));
+            console.log("Fecha del sistema:", fechaSistema.format("YYYY-MM-DD"));
+
+            // Verificar si las fechas son válidas
+            if (!fechaCierre.isValid() || !fechaApertura.isValid()) {
+                console.error("Las fechas no son válidas.");
+                this.$toast('error', 'Las fechas ingresadas no son válidas.');
+                return;
+            }
+
+            // Comparar fechas sin preocuparse por la hora o la zona horaria
+            if (fechaApertura.isBefore(fechaCierre, 'day')) {
+                this.form.FechaApertura = '';
+                console.log("La fecha de apertura es menor a la fecha de cierre.");
+                this.$toast('error', 'La fecha de apertura debe ser igual o mayor a la fecha del cierre anterior.');
+            } else if (fechaApertura.isAfter(fechaSistema, 'day')) {
+                this.form.FechaApertura = '';
+                console.log("La fecha de apertura es mayor a la fecha del sistema.");
+                this.$toast('error', 'La fecha de apertura no debe ser mayor a la fecha del sistema.');
+            } else {
+                console.log("Las fechas son válidas.");
+            }
         },
+
+
         obtenghoraactual() {
             let ahora = new Date();
             let horas = ahora.getHours();

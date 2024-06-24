@@ -86,7 +86,9 @@
                                         :error-messages="form.errors.get('DescricionDiag')"
                                         style="background-color: white; margin-right: 10px;"></v-text-field>
                                     <v-btn color="primary" v-if="validarbtnvereditar"
-                                        @click="addRegSanitario('analisis')">+ Agregar</v-btn>
+                                        @click="addRegSanitario('analisis')">
+                                        <v-icon left>mdi-plus</v-icon>
+                                        Agregar</v-btn>
                                 </div>
                                 <br>
                                 <div v-for="(item, index) in DescricionDiagList" :key="index"
@@ -94,14 +96,14 @@
                                     <v-text-field v-model="item.descripcion" label="Ingresar" hide-details="auto"
                                         :error="form.errors.has('DescricionDiag')"
                                         :error-messages="form.errors.get('DescricionDiag')"
-                                        style="background-color: white; margin-right: 10px;">
+                                        style="background-color: white; margin-right: 10px;" disabled>
                                     </v-text-field>
-                                    <v-btn @click="editDescripcion('analisis', item)">
+                                    <!-- <v-btn @click="editDescripcion('analisis', item)">
                                         <v-icon>mdi-pencil</v-icon>
-                                    </v-btn>
-                                    <v-btn @click="removeDescripcion('analisis', item)">
-                                        <v-icon>mdi-delete</v-icon>
-                                    </v-btn>
+                                    </v-btn> -->
+                                    <v-btn color="red" @click="removeDescripcion('analisis', item)">
+                                        <v-icon class="white--text">mdi-delete</v-icon>
+                                        <span class="white--text">Eliminar</span></v-btn>
                                 </div>
                             </v-card-text>
                         </v-card>
@@ -116,7 +118,8 @@
                                         :error="form.errors.has('DescripcionPlan')"
                                         :error-messages="form.errors.get('DescripcionPlan')"
                                         style="background-color: white; margin-right: 10px;"></v-text-field>
-                                    <v-btn color="primary" v-if="validarbtnvereditar" @click="addRegSanitario('plan')">+
+                                    <v-btn color="primary" v-if="validarbtnvereditar" @click="addRegSanitario('plan')">
+                                        <v-icon left>mdi-plus</v-icon>
                                         Agregar</v-btn>
                                 </div>
                                 <br>
@@ -125,14 +128,14 @@
                                     <v-text-field v-model="item.descripcion" label="Ingresar" hide-details="auto"
                                         :error="form.errors.has('DescripcionPlan')"
                                         :error-messages="form.errors.get('DescripcionPlan')"
-                                        style="background-color: white; margin-right: 10px;">
+                                        style="background-color: white; margin-right: 10px;" disabled>
                                     </v-text-field>
-                                    <v-btn @click="editDescripcion('plan', item)">
+                                    <!-- <v-btn @click="editDescripcion('plan', item)">
                                         <v-icon>mdi-pencil</v-icon>
-                                    </v-btn>
-                                    <v-btn @click="removeDescripcion('plan', item)">
-                                        <v-icon>mdi-delete</v-icon>
-                                    </v-btn>
+                                    </v-btn> -->
+                                    <v-btn color="red" @click="removeDescripcion('plan', item)">
+                                        <v-icon class="white--text">mdi-delete</v-icon>
+                                        <span class="white--text">Eliminar</span></v-btn>
                                 </div>
                             </v-card-text>
                         </v-card>
@@ -163,7 +166,9 @@
                                         </v-col>
                                     </v-row>
                                     <v-btn color="primary" v-if="validarbtnvereditar"
-                                        @click="addRegSanitario('intervenciones')">+ Agregar</v-btn>
+                                        @click="addRegSanitario('intervenciones')">
+                                        <v-icon left>mdi-plus</v-icon>
+                                        Agregar</v-btn>
                                 </div>
 
                                 <div v-for="(item, index) in DescripcionIntervList" :key="index"
@@ -172,27 +177,27 @@
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Fecha " @change="validofechaInterEdit(index)"
                                                 type="date" :min="minDateApertura" v-model="item.fecha"
-                                                class="fecha-field" style="background-color: white;"></v-text-field>
+                                                class="fecha-field" style="background-color: white;" disabled></v-text-field>
                                         </v-col>
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Hora " type="time" v-model="item.hora"
                                                 hide-details="auto" @change="validarhoraEdit(index)" class="fecha-field"
-                                                style="background-color: white; "></v-text-field>
+                                                style="background-color: white; " disabled></v-text-field>
                                         </v-col>
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Ingresar" hide-details="auto"
                                                 :error="form.errors.has('DescripcionInterv')"
                                                 :error-messages="form.errors.get('DescripcionInterv')"
                                                 v-model="item.descripcion" class="fecha-field"
-                                                style="background-color: white;"></v-text-field>
+                                                style="background-color: white;" disabled></v-text-field>
                                         </v-col>
                                     </v-row>
-                                    <v-btn v-if="validarbtnvereditar" @click="editDescripcion('intervencion', item)">
+                                    <!-- <v-btn v-if="validarbtnvereditar" @click="editDescripcion('intervencion', item)">
                                         <v-icon>mdi-pencil</v-icon>
-                                    </v-btn>
-                                    <v-btn v-if="validarbtnvereditar" @click="removeDescripcion('intervencion', item)">
-                                        <v-icon>mdi-delete</v-icon>
-                                    </v-btn>
+                                    </v-btn> -->
+                                    <v-btn color="red" v-if="validarbtnvereditar" @click="removeDescripcion('intervencion', item)">
+                                        <v-icon class="white--text">mdi-delete</v-icon>
+                                        <span class="white--text">Eliminar</span></v-btn>
                                 </div>
                             </v-card-text>
                         </v-card>
@@ -222,7 +227,9 @@
                                         </v-col>
                                     </v-row>
                                     <v-btn color="primary" v-if="validarbtnvereditar"
-                                        @click="addRegSanitario('evolucion')">+ Agregar</v-btn>
+                                        @click="addRegSanitario('evolucion')"> 
+                                        <v-icon left>mdi-plus</v-icon>
+                                        Agregar</v-btn>
                                 </div>
 
                                 <div v-for="(item, index) in DescripcionEvolList" :key="index"
@@ -231,27 +238,27 @@
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Fecha" type="date" @change="validofechaEvoEdit(index)"
                                                 v-model="item.fecha" :min="minDateApertura"
-                                                style="background-color: white; margin-right: 20px;"></v-text-field>
+                                                style="background-color: white; margin-right: 20px;" disabled></v-text-field>
                                         </v-col>
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Hora " type="time" v-model="item.hora"
                                                 @change="validarhoraEvoEdit(index)" class="fecha-field"
-                                                style="background-color: white;"></v-text-field>
+                                                style="background-color: white;" disabled></v-text-field>
                                         </v-col>
                                         <v-col cols="12" md="4">
                                             <v-text-field label="Ingresar" hide-details="auto"
                                                 :error="form.errors.has('DescripcionEvol')"
                                                 :error-messages="form.errors.get('DescripcionEvol')" class="fecha-field"
                                                 v-model="item.descripcion"
-                                                style="background-color: white;"></v-text-field>
+                                                style="background-color: white;" disabled></v-text-field>
                                         </v-col>
                                     </v-row>
-                                    <v-btn v-if="validarbtnvereditar" @click="editDescripcion('evolucion', item)">
+                                    <!-- <v-btn v-if="validarbtnvereditar" @click="editDescripcion('evolucion', item)">
                                         <v-icon>mdi-pencil</v-icon>
-                                    </v-btn>
-                                    <v-btn v-if="validarbtnvereditar" @click="removeDescripcion('evaluacion', item)">
-                                        <v-icon>mdi-delete</v-icon>
-                                    </v-btn>
+                                    </v-btn> -->
+                                    <v-btn color="red"  v-if="validarbtnvereditar" @click="removeDescripcion('evaluacion', item)">
+                                        <v-icon class="white--text">mdi-delete</v-icon>
+                                        <span class="white--text">Eliminar</span></v-btn>
                                 </div>
                             </v-card-text>
                             <v-card-actions>
@@ -540,6 +547,7 @@ export default {
         validarhora() {
             let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.horaapertura}`, "YYYY-MM-DD HH:mm");
             let fechaIngreso = moment(`${this.form.FechaRegistroInter} ${this.form.horaintervencion}`, "YYYY-MM-DD HH:mm");
+            let fechaActual = moment(); // Obtiene la fecha y hora actual del sistema
 
             if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
                 this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
@@ -551,6 +559,11 @@ export default {
                 this.form.horaintervencion = '';
                 return;
             }
+            if (fechaIngreso.isAfter(fechaActual)) {
+        this.$toast('error', 'La fecha y hora de ingreso no deben ser mayores a la fecha y hora actual.');
+        this.form.horaintervencion = '';
+        return;
+    }
             console.log('Fecha y hora válidas');
             // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
         },
@@ -1077,9 +1090,9 @@ export default {
                         this.$emit('submited', { action: this.action, item: { idnota, txtDatosSubjetivos }, index: this.index });
 
                         // Limpiar el campo DatosSubjetivos en el formulario
-                        this.$nextTick(() => {
-                            this.form.DatosSubjetivos = '';
-                        });
+                        // this.$nextTick(() => {
+                        //     this.form.DatosSubjetivos = '';
+                        // });
                     // alert('Registro actualizado exitosamente');
                 })
                 .catch(error => {
@@ -1101,9 +1114,9 @@ export default {
                         this.$emit('submited', { action: this.action, item: { idnota, txtDatosObjetivos }, index: this.index });
 
                         // Limpiar el campo DatosSubjetivos en el formulario
-                        this.$nextTick(() => {
-                            this.form.DatosObjetivos = '';
-                        });
+                        // this.$nextTick(() => {
+                        //     this.form.DatosObjetivos = '';
+                        // });
                     // alert('Registro actualizado exitosamente');
                 })
                 .catch(error => {
