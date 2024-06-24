@@ -104930,7 +104930,6 @@ function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
   props: {
-    //historial: { type: Array, default: () => []}
     action: {
       type: String
     }
@@ -104984,33 +104983,32 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              ;
-              _context2.prev = 1;
+              _context2.prev = 0;
               params = {
                 IdBhDetalle: item.IdBhDetalle
               };
-              _context2.next = 5;
+              _context2.next = 4;
               return axios.get("/enfermeria/balance-hidrico/detalle-delete", {
                 params: params
               });
-            case 5:
+            case 4:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
               _this2.$emit('detalle', data.data, item.Tipo);
               _this2.dialog = false;
               _this2.$toast('success', 'Registro eliminado');
-              _context2.next = 16;
+              _context2.next = 15;
               break;
-            case 12:
-              _context2.prev = 12;
-              _context2.t0 = _context2["catch"](1);
+            case 11:
+              _context2.prev = 11;
+              _context2.t0 = _context2["catch"](0);
               console.error(_context2.t0.message);
               _this2.$toast('error', 'Ocurrio un error al eliminar registro');
-            case 16:
+            case 15:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[1, 12]]);
+        }, _callee2, null, [[0, 11]]);
       }))();
     }
   }

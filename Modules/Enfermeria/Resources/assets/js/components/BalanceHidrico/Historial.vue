@@ -19,9 +19,6 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <!--template v-slot:[`item.Fecha`]="{ item }" >
-                    {{ item.Fecha | moment('DD/MM/YYYY HH:mm A') }}
-                </template-->
 
                 <template v-slot:[`item.Usuario`]="{ item }" >
                     {{ item.Usuario | capitalize }}
@@ -33,7 +30,6 @@
                     </v-btn>
                 </template>
 
-
             </v-data-table>
         </v-card-text>
       </v-card>
@@ -44,7 +40,6 @@
 
 export default {
     props: {
-        //historial: { type: Array, default: () => []}
         action: { type: String },
     },
 
@@ -69,18 +64,14 @@ export default {
 
             this.dialog = true
             this.historial = data
-
         },
 
         close(){
-
             this.dialog = false
         },
 
         async deleteRegistro(item){
-;
             try {
-
                 const params = {
                     IdBhDetalle: item.IdBhDetalle,
                 }

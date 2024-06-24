@@ -155,8 +155,6 @@ export default {
                 message: null,
             }),
 
-            
-
             meta:{
                 ParametrosIngreso: [],
                 ParametrosEgreso: []
@@ -311,7 +309,6 @@ export default {
         async cerrarBalance(){
 
             try {
-
                 this.saving = true
                 this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
                 const { data } = await this.form.post("/enfermeria/balance-hidrico/cerrar",)
