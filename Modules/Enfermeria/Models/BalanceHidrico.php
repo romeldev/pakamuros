@@ -90,7 +90,6 @@ class BalanceHidrico extends ModelBase {
                           ->first();
     }
 
-
     public function saveData($request)
     {
         $this->IdAtencion = $request->IdAtencion;
