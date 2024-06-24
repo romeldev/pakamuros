@@ -157,7 +157,7 @@
     </tr>
 
     <tr>
-        <td>{{$balanceHidrico->parametro(6)->Descripcion ?? ''}}</td>
+        <td>{{$balanceHidrico->parametro(6)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL01'][$turno] = $balanceHidrico->parametro(6,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL01'][$turno] ?: ''}}</td>
@@ -173,7 +173,7 @@
     </tr>
 
     <tr>
-        <td>{{$balanceHidrico->parametro(7)->Descripcion ?? ''}}</td>
+        <td>{{$balanceHidrico->parametro(7)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL02'][$turno] = $balanceHidrico->parametro(7,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL02'][$turno] ?: ''}}</td>
@@ -189,7 +189,7 @@
     </tr>
 
     <tr>
-        <td>{{$balanceHidrico->parametro(8)->Descripcion ?? ''}}</td>
+        <td>{{$balanceHidrico->parametro(8)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL03'][$turno] = $balanceHidrico->parametro(8,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL03'][$turno] ?: ''}}</td>
@@ -239,7 +239,7 @@
     </tr>
 
     <tr>
-        <td>{{$balanceHidrico->parametro(11)->Descripcion ?? ''}}</td>
+        <td>{{$balanceHidrico->parametro(11)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['HEM01'][$turno] = $balanceHidrico->parametro(11,$turno)->Total?? 0)
             <td>{{ $ingreso['HEM01'][$turno] ?: ''}}</td>
