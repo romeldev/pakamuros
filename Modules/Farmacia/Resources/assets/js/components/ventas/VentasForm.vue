@@ -179,7 +179,7 @@
                             {{ index + 1 }}
                         </template>
                         <template #Nombre="{ item, index }">
-                            <VSearchMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
+                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
                                 :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento" :readonly="readonly || !showFarmBtn"
                                 @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)"
                                 title="Farmacia" hideStockZero :search="isNull(item.IdProducto)" />
@@ -229,9 +229,9 @@ import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
-import VSearchMed from "./VSearchMed.vue";
+import VSelectMed from "./VSelectMed.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSearchMed },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -646,8 +646,9 @@ export default {
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
-                saldo = Number(saldo).toFixed(2);
-                let precio = Number(x.Precio).toFixed(2);
+                let precio = x.Precio;
+                // saldo = Number(saldo).toFixed(2);
+                // let precio = Number(x.Precio).toFixed(2);
                 this.form.Detalles.push({
                     IdProducto: x.IdItem,
                     Codigo: x.Codigo,
