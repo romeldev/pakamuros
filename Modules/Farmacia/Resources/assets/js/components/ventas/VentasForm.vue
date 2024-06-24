@@ -180,9 +180,11 @@
                         </template>
                         <template #Nombre="{ item, index }">
                             <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
-                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento" :readonly="readonly || !showFarmBtn"
-                                @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)"
-                                title="Farmacia" hideStockZero :search="isNull(item.IdProducto)" />
+                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                                :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
+                                @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
+                                :search="isNull(item.IdProducto)" />
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
