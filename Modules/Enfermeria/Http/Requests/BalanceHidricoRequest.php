@@ -3,6 +3,7 @@
 namespace Modules\Enfermeria\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Modules\Enfermeria\Models\BalanceHidrico;
 
 class BalanceHidricoRequest extends FormRequest
 {
@@ -27,7 +28,20 @@ class BalanceHidricoRequest extends FormRequest
             'IdAtencion' => 'required'
         ];
 
+        $count = BalanceHidrico::where('FechaCierre',null)->count();
+        if($count > 0){
+            $rules['message'] = 'required';
+            //$messages['Peso.required'] = 'Existe un Balance sin cerrar';
+        }
+
         return $rules;
+    }
+
+    public function messages()
+    {
+        return [
+            'message.required' => 'Existe al menos un Balance sin cerrar.',
+        ];
     }
 
     public function withValidator($validator)

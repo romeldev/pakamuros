@@ -12,6 +12,7 @@
                 </tr>
             </thead>
             <tbody>
+
                 <tr class="text-center">
                     <td class="vertical-text bg-grey" rowspan="3"> Vía Oral / <br> Enteral</td>
                     <td colspan="2">DIETA</td>
@@ -39,6 +40,7 @@
                     </td>
                     <td>{{ totalParametro(form.DIET) }}</td>  
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="2">HIDRATACIÓN</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -65,6 +67,7 @@
                     </td>
                     <td>{{ totalParametro(form.HIDR) }}</td>  
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="2">TRATAMIENTO</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -147,6 +150,7 @@
                     </td>
                     <td class="text-center">{{ totalParametro(form.DEXT) }}</td>
                 </tr>
+
                 <tr>
                     <td>
                         <input
@@ -181,6 +185,7 @@
                     </td>
                     <td class="text-center">{{ totalParametro(form.SOL01) }}</td>
                 </tr>
+
                 <tr>
                     <td>
                         <input
@@ -251,7 +256,7 @@
                 </tr>
 
                 <tr>
-                    <td rowspan="5" class="vertical-text bg-grey">Hemoderivados</td>
+                    <td rowspan="5" class="vertical-text text-center bg-grey">Hemoderivados</td>
                     <td>Paquete Globular</td>
                     <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.PG[index] ?  style : '' ">
@@ -406,7 +411,7 @@
                             </v-btn>
                         </div>
                     </td>
-                    <td></td> 
+                    <td class="text-center">{{ totalParametro(form.HEM03) }}</td> 
                 </tr>
 
                 <tr class="text-center">
@@ -489,13 +494,15 @@
                     </td>
                     <td>{{ totalParametro(form.H2OX) }}</td> 
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
-                    <td>{{ totalesTurno[0] }}</td>
-                    <td>{{ totalesTurno[1] }}</td>
-                    <td>{{ totalesTurno[2] }}</td> 
-                    <td>{{ totalIngreso }}</td> 
+                    <td>{{ totalesTurno[0]?.toFixed(2) }}</td>
+                    <td>{{ totalesTurno[1]?.toFixed(2) }}</td>
+                    <td>{{ totalesTurno[2]?.toFixed(2) }}</td> 
+                    <td>{{ totalIngreso?.toFixed(2) }}</td> 
                 </tr>
+
             </tbody>
             
         </table>
@@ -548,12 +555,8 @@ export default {
                 HEM03: null,
 
             }),
-
-            detalleAux: null,
             
-            turno: ['M','T','N'],
-            tempValor: '',
-            originalValor: null,  
+            turno: ['M','T','N'], 
             historial: [],
             style: 'd-inline-flex align-center'
         }
@@ -618,12 +621,12 @@ export default {
 
         totalParametro(data){
             let suma = data.reduce((acc, val) => acc + (parseFloat(val) || 0), 0)
-            return suma == 0 ? '' : suma
+            return suma == 0 ? '' : suma.toFixed(2)
         },
 
         async saveValor(valor,index,IdParametro){
             
-            const detalle = this.detalle
+            /*const detalle = this.detalle
             if(valor == '' || valor == 0 ){
 
                 //this.$set(this, 'detalle', [])
@@ -637,7 +640,7 @@ export default {
 
                 return;
 
-            } 
+            } */
 
             try {
                 this.saving = true

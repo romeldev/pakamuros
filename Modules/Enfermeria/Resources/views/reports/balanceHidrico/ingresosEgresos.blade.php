@@ -56,6 +56,7 @@
         <td style="font-size: 1.2rem" colspan="7">INGRESOS</td>
         <td style="font-size: 1.2rem" colspan="6">EGRESOS</td>
     </tr>
+
     <tr class="bg-grey">
         <td colspan="3"></td>
         @foreach ( $turnos as $turno )
@@ -68,6 +69,7 @@
         @endforeach
         <td style="font-size: 1.2rem" >TOTAL</td>
     </tr>
+
     <tr>
         <td class="bg-grey" rowspan="3">Vía Oral / Enteral</td>
         <td colspan="2">DIETA</td>
@@ -84,6 +86,7 @@
         @endforeach
         <td>{{collect($egreso['DIUR'])->sum()}}</td>
     </tr>
+
     <tr>
         <td colspan="2">HIDRATACIÓN</td>
         @foreach ( $turnos as $turno )
@@ -99,6 +102,7 @@
         @endforeach
         <td>{{collect($egreso['DEP'])->sum()}}</td>
     </tr>
+
     <tr>
         <td colspan="2">TRATAMIENTO</td>
         @foreach ( $turnos as $turno )
@@ -114,6 +118,7 @@
         @endforeach
         <td>{{collect($egreso['VOM'])->sum()}}</td>
     </tr>
+
     <tr>
         <td class="bg-grey" rowspan="12">Vía <br>Paren<br>teral</td>
         <td class="bg-grey" rowspan="5">Solu<br>ciones</td>
@@ -131,6 +136,7 @@
         @endforeach
         <td>{{collect($egreso['ASP'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>Dextrosa</td>
         @foreach ( $turnos as $turno )
@@ -147,6 +153,7 @@
         @endforeach
         <td>{{collect($egreso['DRE01'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(6)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -162,6 +169,7 @@
         @endforeach
         <td>{{collect($egreso['DRE02'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(7)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -177,6 +185,7 @@
         @endforeach
         <td>{{collect($egreso['DRE03'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(8)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -192,6 +201,7 @@
         @endforeach
         <td>{{collect($egreso['DRE04'])->sum()}}</td>
     </tr>
+
     <tr>
         <td class="bg-grey" rowspan="5">Hemo<br>de<br>rivados</td>
         <td>Paquete Globular</td>
@@ -209,6 +219,7 @@
         @endforeach
         <td>{{collect($egreso['OE01'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>Plasma Fresco Congelado</td>
         @foreach ( $turnos as $turno )
@@ -224,6 +235,7 @@
         @endforeach
         <td>{{collect($egreso['OE02'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(11)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -239,6 +251,7 @@
         @endforeach
         <td>{{collect($egreso['OE03'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(12)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -255,6 +268,7 @@
         @endforeach
         <td>{{collect($egreso['BAS'])->sum()}}</td>
     </tr>
+
     <tr>
         <td>{{$balanceHidrico->parametro(13)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
@@ -270,6 +284,7 @@
         @endforeach
         <td>{{collect($egreso['FIFE'])->sum()}}</td>
     </tr>
+
     <tr>
         <td colspan="2">TRATAMIENTO</td>
         @foreach ( $turnos as $turno )
@@ -285,6 +300,7 @@
         @endforeach
         <td>{{collect($egreso['TAQP'])->sum()}}</td>
     </tr>
+
     <tr>
         <td colspan="2">NUTRICIÓN</td>
         @foreach ( $turnos as $turno )
@@ -300,6 +316,7 @@
         @endforeach
         <td>{{collect($egreso['VMTRAQ'])->sum()}}</td>
     </tr>
+
     <tr>
         <td colspan="3">AGUA DE OXIDACIÓN</td>
         @foreach ( $turnos as $turno )
@@ -333,6 +350,7 @@
         <td>{{ $egresosT['N'] }}</td>
         <td>{{ $totalE }}</td>
     </tr>
+    
     <tr>
         <td style="height: 20px" colspan="13">BALANCE = {{ $totalI - $totalE}}</td>
     </tr>

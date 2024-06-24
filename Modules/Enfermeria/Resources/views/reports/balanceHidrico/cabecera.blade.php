@@ -1,5 +1,6 @@
 @php
     $atencion = $balanceHidrico->Atencion;
+    $filiacion = $atencion->DatosAdicionales->SisFiliacion;
 @endphp
 <tr class="bg-grey"><!-- 11 -->
     <td class="border-bottom" colspan="2" >APELLIDO PATERNO</td>
@@ -11,9 +12,9 @@
 <tr><!-- 11 -->
     <td class="border-bottom" colspan="2" >{{ $atencion->Paciente->ApellidoPaterno }}</td>
     <td class="border-bottom" colspan="3">{{ $atencion->Paciente->ApellidoMaterno }}</td>
-    <td class="border-bottom" colspan="4">{{ $atencion->Paciente->PrimerNombre }}</td>
+    <td class="border-bottom" colspan="4">{{ $atencion->Paciente->Nombres }}</td>
     <td class="border-bottom">&nbsp;</td>
-    <td class="border-bottom">&nbsp;</td>
+    <td class="border-bottom">{{ $atencion->Paciente->NumeroHistoria }}</td>
 </tr>
 <tr class="bg-grey">
     <td class="text-center border-bottom">UPSS</td>
@@ -27,9 +28,9 @@
     <td class="text-center border-bottom">&nbsp;</td>
     <td class="text-center border-bottom" colspan="2">&nbsp;</td>
     <td class="text-center border-bottom">&nbsp;</td>
-    <td class="text-center border-bottom" colspan="2">&nbsp;</td>
-    <td class="text-center border-bottom" colspan="4">&nbsp;</td>
-    <td class="text-center border-bottom" >&nbsp;</td>
+    <td class="text-center border-bottom" colspan="2">{{ $balanceHidrico->Estancia->Cama->Codigo}}</td>
+    <td class="text-center border-bottom" colspan="4">{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
+    <td class="text-center border-bottom" >{{ $filiacion->CodigoAsegurado }}</td>
 </tr>
 <tr>
     <td class="text-right border-bottom" colspan="6">SIS</td>
@@ -37,7 +38,7 @@
     <td class="text-left border-bottom" colspan="4">OTROS:</td>
 </tr>
 <tr>
-    <td class="text-left border-bottom" colspan="2">Fecha:</td>
-    <td class="text-left border-bottom" colspan="4">Peso:</td>
-    <td class="text-left border-bottom" colspan="5">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO):</td>
+    <td class="text-left border-bottom" colspan="2">Fecha: {{ $balanceHidrico->FechaApertura->format('d/m/Y') }}</td>
+    <td class="text-left border-bottom" colspan="4">Peso: {{ $balanceHidrico->Peso }}</td>
+    <td class="text-left border-bottom" colspan="5">SUPERFICIE CORPORAL(PACIENTE PEDIÁTRICO): {{ $balanceHidrico->Sc }}</td>
 </tr>

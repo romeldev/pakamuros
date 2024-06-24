@@ -5,10 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Balance</title>
-
-    {{-- importar hce.css --}}
     <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}">
-    <!--link href="{{ asset('his/style.css') }}" rel="stylesheet"-->
 
     <style>
         .bn{
@@ -53,7 +50,7 @@
         @include('enfermeria::reports.balanceHidrico.ingresosEgresos')
         
         <tr>
-            <td style="height: 50px" colspan="5">{{ $balanceHidrico->UsuarioApertura->ApellidosNombres}}</td>
+            <td style="height: 50px" colspan="5">{{ $balanceHidrico->UsuarioCierre->ApellidosNombres ?? ''}}</td>
             <td colspan="8"></td>
         </tr>
     </table>

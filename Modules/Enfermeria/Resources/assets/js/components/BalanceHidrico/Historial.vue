@@ -27,7 +27,7 @@
                     {{ item.Usuario | capitalize }}
                 </template>
 
-                <template v-slot:[`item.Delete`]="{ item }" >
+                <template v-slot:[`item.Delete`]="{ item }" v-if="action=='edit'">
                     <v-btn icon small>
                         <v-icon color="error" small @click="deleteRegistro(item)">mdi-delete</v-icon>
                     </v-btn>
@@ -45,6 +45,7 @@
 export default {
     props: {
         //historial: { type: Array, default: () => []}
+        action: { type: String },
     },
 
     data(){

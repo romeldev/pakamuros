@@ -12,6 +12,7 @@
                 </tr>
             </thead>
             <tbody>
+
                 <tr class="text-center">
                     <td colspan="2">DIURESIS</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -38,6 +39,7 @@
                     </td>
                     <td>{{ totalParametro(form.DIUR) }}</td>  
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="2">DEPOSICIÓN</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -64,6 +66,7 @@
                     </td>
                     <td>{{ totalParametro(form.DEP) }}</td>  
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="2">VÓMITO</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -90,6 +93,7 @@
                     </td>
                     <td>{{ totalParametro(form.VOM) }}</td>  
                 </tr>
+
                 <tr class="text-center">
                     <td colspan="2">ASPIRACIÓN</td>
                     <td v-for="(item, index) in turno" :key="index">
@@ -289,7 +293,7 @@
                             </v-btn>
                         </div>
                     </td> 
-                    <td class="text-center">{{ totalParametro(form.OE01) }}</td> 
+                    <td class="text-center">{{ totalParametro(form.OE01)}}</td> 
                 </tr>
 
                 <tr>
@@ -364,7 +368,7 @@
                 <tr>
                     <td style="font-size: 11px;" rowspan="5" class="vertical-text text-center bg-grey">PERDIDAS INSENSIBLES</td>
                     <td>Basales</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.BAS[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.BAS[index]"
@@ -391,7 +395,7 @@
 
                 <tr>
                     <td>Fiebre/Febrícula</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.FIFE[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.FIFE[index]"
@@ -418,7 +422,7 @@
 
                 <tr>
                     <td>Taquipnea</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.TAQP[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.TAQP[index]"
@@ -445,7 +449,7 @@
 
                 <tr>
                     <td>VM/Traqueotomía</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.VMTRAQ[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.VMTRAQ[index]"
@@ -472,7 +476,7 @@
 
                 <tr>
                     <td>Sudoración/Diaforesis</td>
-                    <td v-for="(item, index) in turno" :key="index">
+                    <td v-for="(item, index) in turno" :key="index" class="text-center">
                         <div :class="form.DIAF[index] ?  style : '' ">
                             <v-edit-dialog
                                 :return-value.sync="form.DIAF[index]"
@@ -499,13 +503,12 @@
 
                 <tr class="text-center">
                     <td colspan="2"><strong>TOTAL DE EGRESOS</strong></td>
-                    <td>{{ totalesTurno[0] }}</td>
-                    <td>{{ totalesTurno[1] }}</td>
-                    <td>{{ totalesTurno[2] }}</td> 
-                    <td>{{ totalEgreso }}</td> 
+                    <td>{{ totalesTurno[0]?.toFixed(2) }}</td>
+                    <td>{{ totalesTurno[1]?.toFixed(2) }}</td>
+                    <td>{{ totalesTurno[2]?.toFixed(2) }}</td> 
+                    <td>{{ totalEgreso?.toFixed(2) }}</td> 
                 </tr>
 
-                
             </tbody>
             
         </table>
@@ -559,9 +562,7 @@ export default {
 
             }),
             
-            turno: ['M','T','N'],
-            tempValor: '',
-            originalValor: null,  
+            turno: ['M','T','N'], 
             historial: [],
             style: 'd-inline-flex align-center'
         }
@@ -625,7 +626,7 @@ export default {
 
         totalParametro(data){
             let suma = data.reduce((acc, val) => acc + (parseFloat(val) || 0), 0)
-            return suma == 0 ? '' : suma
+            return suma == 0 ? '' : suma.toFixed(2)
         },
 
         async saveValor(valor,index,IdParametro){
