@@ -27,6 +27,8 @@ class Saldo extends ModelSIGH
         'idAlmacen' => 'integer',
         'idProducto' => 'integer',
         'IdTipoSalidaBienInsumo' => 'integer',
+        'cantidad' => 'integer',
+        'Precio' => 'float'
     ];
 
     public function almacen()
