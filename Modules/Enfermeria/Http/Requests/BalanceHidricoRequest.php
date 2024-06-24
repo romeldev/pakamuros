@@ -31,7 +31,6 @@ class BalanceHidricoRequest extends FormRequest
         $count = BalanceHidrico::where('FechaCierre',null)->count();
         if($count > 0){
             $rules['message'] = 'required';
-            //$messages['Peso.required'] = 'Existe un Balance sin cerrar';
         }
 
         return $rules;
@@ -40,7 +39,7 @@ class BalanceHidricoRequest extends FormRequest
     public function messages()
     {
         return [
-            'message.required' => 'Existe al menos un Balance sin cerrar.',
+            'message.required' => 'Existe al menos un Balance sin cerrar',
         ];
     }
 

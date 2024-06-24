@@ -2,6 +2,7 @@
 
 namespace Modules\Enfermeria\Http\Controllers;
 
+use App\SIGH\Models\Common\Auditoria;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -84,6 +85,7 @@ class BalanceHidricoController extends Controller
         DB::beginTransaction();
         try {
             $data = BhDetalle::find($request->IdBhDetalle);
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $data->IdBhDetalle, $data->getTable(), deviceName(), $data->toArray() );
             $tipo = $data->Parametro->Tipo;
             $IdBalanceHidrico = $data->IdBalanceHidrico;
             $data->delete();
@@ -98,8 +100,9 @@ class BalanceHidricoController extends Controller
 
     public function destroy(BalanceHidrico $balanceHidrico)
     {   
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
+            Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $balanceHidrico->IdBalanceHidrico, $balanceHidrico->getTable(), deviceName(), $balanceHidrico->load('detalle')->toArray() );
             $deleted = $balanceHidrico->delete();
             DB::commit();
             return response()->json(['deleted' => $deleted]);
@@ -111,7 +114,7 @@ class BalanceHidricoController extends Controller
 
     public function cerrarBalance(Request $request){
 
-        DB::connection('sigh')->beginTransaction();
+        DB::beginTransaction();
         try {
             $balance = BalanceHidrico::find($request->IdBalanceHidrico);
             $balance->FechaCierre = now();
