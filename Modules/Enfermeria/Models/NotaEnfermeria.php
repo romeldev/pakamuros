@@ -131,8 +131,8 @@ class NotaEnfermeria extends ModelBase
         $nota->SecEstancia = $secuencia;
         $nota->IdSignoVital = $idSignoVital;
         $nota->IdResponsable = auth()->id();
-        $nota->FechaApertura = $fechahoraapertura;
-        // $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+        // $nota->FechaApertura = $fechahoraapertura;
+        $nota->FechaApertura = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
         $nota->DatosSubjetivos = $request->DatosSubjetivos;
         $nota->DatosObjetivos = $request->DatosObjetivos;
         $nota->Observacion = $request->Observacion;

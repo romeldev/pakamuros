@@ -16,7 +16,7 @@
                 <v-row>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Fecha" type="date" v-model="form.FechaApertura"
-                        style="background-color: white; margin-right: 20px;"   :readonly="action !='create'">
+                        style="background-color: white; margin-right: 20px;"   :disabled="action !='create'">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" sm="6">

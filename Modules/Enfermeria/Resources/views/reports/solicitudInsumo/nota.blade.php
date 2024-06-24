@@ -45,7 +45,7 @@
 
         .long-cell {
             width: 20%; 
-            height: 100px; /* Ajusta el ancho al deseado */
+            height: 200px; /* Ajusta el ancho al deseado */
             text-align: left; /* Si prefieres alinear el texto a la izquierda */
         }
 
@@ -232,13 +232,13 @@
             <th style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
         </tr>
         <tr>
-            <td class="long-cell"></td>
-            <td  class="long-cell">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
-            <td class="long-cell"></td>
-            <td  class="long-cell">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Codigo)) : '' }} </td>
-            <td  class="long-cell">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Nombre)) : '' }} </td>
+            <td class="long-cell" style="text-align: center;">{{   $servicios !== null ?   ucwords(strtolower($servicios->descripcion)) : '' }}</td>
+            <td  class="long-cell" style="text-align: center;">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
+            <td  style="text-align: center;"></td>
+            <td  style="text-align: center;">{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
+            <td  class="long-cell" style="text-align: center;">{{   $atencionEstancia !== null ?   ucwords(strtolower($atencionEstancia->Nombre)) : '' }} </td>
 
-            <td class="long-cell">
+            <td class="long-cell" style="text-align: center; vertical-align: top;">
                 {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
             </td>
             

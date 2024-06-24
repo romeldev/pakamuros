@@ -53,6 +53,20 @@ class NotaReporteController extends Controller
                 ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
                 ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
                 ->first();
+                $servicios = Estancia::select('ts.descripcion')
+                ->join('servicios as s', 'AtencionesEstanciaHospitalaria.IdServicio', '=', 's.IdServicio')
+                ->join('TiposServicio as ts', 's.IdTipoServicio', '=', 'ts.IdTipoServicio')
+                // ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
+                ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
+                ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
+                ->first();
+                $tiposeguro = Estancia::select('ff.descripcion')
+                ->join('Atenciones as ate', 'AtencionesEstanciaHospitalaria.IdAtencion', '=', 'ate.IdAtencion')
+                ->join('FuentesFinanciamiento as ff', 'ate.IdFuenteFinanciamiento', '=', 'ff.IdFuenteFinanciamiento')
+                // ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
+                ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
+                ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
+                ->first();
                 // dd($ups);
                 // $ups = Servicio::with('especialidad')->where('IdEspecialidad', $atencion->IdEspecialidad)
                 // ->with(['especialidad'])
@@ -74,7 +88,7 @@ class NotaReporteController extends Controller
 
                 // dd($notaenfermeria);
 
-                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups'));
+                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro'));
                 // return $view;
                                                 //         if ($request->format == 'html') {
                                                 //             return $view;
