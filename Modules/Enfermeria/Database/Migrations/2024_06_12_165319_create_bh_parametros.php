@@ -79,6 +79,6 @@ class CreateBhParametros extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('BhParametros');
+        Schema::dropIfExists('EnfBhParametros');
     }
 }
