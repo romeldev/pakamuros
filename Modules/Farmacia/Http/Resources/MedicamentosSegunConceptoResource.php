@@ -23,7 +23,7 @@ class MedicamentosSegunConceptoResource extends JsonResource
             'Concentracion' => $this->Concentracion,
             'Presentacion' => $this->Presentacion,
             'FormaFarmaceutica' => $this->FormaFarmaceutica,
-            'IdTipoSalidaBienInsumo' => $this->idTipoSalidaBienInsumo,
+            'IdTipoSalidaBienInsumo' => $this->IdTipoSalidaBienInsumo,
             'TipoSalida' => $this->tipoSalida->tipo,
             'Precio' => $this->precio($TipoPrecioNiN),
         ];
