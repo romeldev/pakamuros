@@ -9,12 +9,13 @@ use Illuminate\Http\Request;
 use App\Exports\CommonExport;
 use Modules\SISPRO\Models\Fua;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use App\SIGH\Models\Common\Atencion;
+
+
 use App\SIGH\Models\Common\Estancia;
 
-
 use App\SIGH\Models\Common\Paciente;
-
 use Modules\Enfermeria\Models\NotaEnfermeria;
 
 
@@ -67,6 +68,13 @@ class NotaReporteController extends Controller
                 ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
                 ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
                 ->first();
+                $numeroseguro = Estancia::select('sis.DocumentoNumero')
+                ->join('AtencionesDatosAdicionales as ada', 'AtencionesEstanciaHospitalaria.IdAtencion', '=', 'ada.IdAtencion')
+                ->join('SIGH_EXTERNA.dbo.SisFiliaciones as sis', 'ada.IdSiaSis', '=', 'sis.idSiasis')
+                ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
+                ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
+                ->first();
+        
                 // dd($ups);
                 // $ups = Servicio::with('especialidad')->where('IdEspecialidad', $atencion->IdEspecialidad)
                 // ->with(['especialidad'])
@@ -88,7 +96,7 @@ class NotaReporteController extends Controller
 
                 // dd($notaenfermeria);
 
-                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro'));
+                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro','numeroseguro'));
                 // return $view;
                                                 //         if ($request->format == 'html') {
                                                 //             return $view;
