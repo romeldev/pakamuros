@@ -1,7 +1,6 @@
 @php
     $turnos = ['M','T','N'];
-    $total = 0;
-
+    
     $ingreso = [
         'DIET' => [],
         'HIDR' => [],
@@ -350,7 +349,7 @@
         <td>{{ $egresosT['N'] }}</td>
         <td>{{ $totalE }}</td>
     </tr>
-    
+
     <tr>
         <td style="height: 20px" colspan="13">BALANCE = {{ $totalI - $totalE}}</td>
     </tr>
