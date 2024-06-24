@@ -1,6 +1,6 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" offset-y :close-on-content-click="false" :close-on-press-espace="true">
+        <v-menu v-model="menu" offset-y :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
                     :background-color="true ? 'blue lighten-5' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
@@ -24,25 +24,27 @@
                     </v-row>
                     <!-- </v-btn> -->
                 </v-list-item>
-                <v-list-item v-for="(item, idx) in items" :key="idx">
-                    <v-row no-gutters align="center" dense @click="clickItem(item, idx)" :ref="`item${idx}`"
-                        :id="`itemId${idx}`" :class="idx == index ? 'row-selected' : ''">
-                        <v-col cols="1">{{ item.Codigo }}</v-col>
-                        <v-col cols="8">{{ item.Nombre }}</v-col>
-                        <v-spacer></v-spacer>
-                        <v-col cols="1">
-                            <v-chip label class="mr-1" :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
-                                {{ item.SaldoFarm }}
-                            </v-chip>
-                        </v-col>
-                        <v-col cols="1">
-                            <v-chip label class="mr-1" :color="item.StockGeneral > 0 ? 'success' : 'error'" small>
-                                {{ item.StockGeneral }}
-                            </v-chip>
-                        </v-col>
-                        <v-col cols="1"> S/.{{ item.Precio }}</v-col>
-                    </v-row>
-                </v-list-item>
+                <v-list-item-group v-model="selectedItem" color="primary">
+                    <v-list-item v-for="(item, idx) in items" :key="idx" :ref="`item${idx}`" :id="`item${idx}`"
+                        :aria-selected="idx == selectedItem">
+                        <v-row no-gutters align="center" dense @click="clickItem(item, idx)">
+                            <v-col cols="1">{{ item.Codigo }}</v-col>
+                            <v-col cols="8">{{ item.Nombre }}</v-col>
+                            <v-spacer></v-spacer>
+                            <v-col cols="1">
+                                <v-chip label class="mr-1" :color="item.SaldoFarm > 0 ? 'success' : 'error'" small>
+                                    {{ item.SaldoFarm }}
+                                </v-chip>
+                            </v-col>
+                            <v-col cols="1">
+                                <v-chip label class="mr-1" :color="item.StockGeneral > 0 ? 'success' : 'error'" small>
+                                    {{ item.StockGeneral }}
+                                </v-chip>
+                            </v-col>
+                            <v-col cols="1"> S/.{{ item.Precio }}</v-col>
+                        </v-row>
+                    </v-list-item>
+                </v-list-item-group>
                 <v-list-item v-if="form.busy">
                     <v-progress-linear indeterminate color="green"></v-progress-linear>
                 </v-list-item>
@@ -70,6 +72,7 @@ export default {
     data: () => ({
         menu: false,
         index: null,
+        selectedItem: null,
         form: new Form({
             search: null,
             page: 1,
@@ -111,37 +114,45 @@ export default {
             }
         },
     },
-    // created() {
-    //     window.addEventListener('keydown', this.handleKeyDown);
-    // },
-    // beforeDestroy() {
-    //     window.removeEventListener('keydown', this.handleKeyDown);
-    // },
+    created() {
+        window.addEventListener('keydown', this.handleKeyDown);
+    },
+    beforeDestroy() {
+        window.removeEventListener('keydown', this.handleKeyDown);
+    },
 
     methods: {
-        // handleKeyDown(event) {
-        //     //press down arrow
-        //     if (event.keyCode === 40 && this.items.length > 0) {
-        //         if (this.index === null) {
-        //             this.index = 0;
-        //             //click first item
-        //             this.$refs[`btnItem${0}`].focus();
-        //         } else {
-        //             this.index = Math.min(this.index + 1, this.items.length - 1);
-        //         }
-        //         event.preventDefault();
-        //     }
-        //     //press up arrow
-        //     if (event.keyCode === 38 && this.items.length > 0) {
-        //         if (this.index === null) {
-        //             this.index = this.items.length - 1;
-        //         } else {
-        //             this.index = Math.max(this.index - 1, 0);
-        //         }
-        //         event.preventDefault();
-        //     }
-        //     console.log(this.index)
-        // },
+        handleKeyDown(event) {
+            //press down arrow
+            if (event.keyCode === 40 && this.items.length > 0) {
+                if (this.selectedItem === null) {
+                    this.selectedItem = 0;
+                } else {
+                    this.selectedItem = Math.min(this.selectedItem + 1, this.items.length - 1);
+                }
+                if (this.selectedItem) {
+                    document.getElementById(`item${this.selectedItem}`).scrollIntoView();
+                }
+                event.preventDefault();
+            }
+            //press up arrow
+            if (event.keyCode === 38 && this.items.length > 0) {
+                if (this.selectedItem === null) {
+                    this.selectedItem = this.items.length - 1;
+                } else {
+                    this.selectedItem = Math.max(this.selectedItem - 1, 0);
+                }
+                if (this.selectedItem) {
+                    document.getElementById(`item${this.selectedItem}`).scrollIntoView();
+                }
+                event.preventDefault();
+            }
+            //enter event
+            if (event.keyCode === 13 && !this.isNull(this.selectedItem)) {
+                this.clickItem(this.items[this.selectedItem], this.selectedItem);
+                event.preventDefault();
+            }
+        },
         visibilityChanged(isVisible, entry) {
             if (isVisible) {
                 this.getRecords(false);
@@ -151,6 +162,7 @@ export default {
         async onSearch() {
             if (!this.search) return;
             this.menu = true
+            this.selectedItem = null;
             this.form.page = 1;
             this.form.search = this.value;
             if (this.isNull(this.value)) {
@@ -191,7 +203,6 @@ export default {
             let params = this.getParameters();
             this.form.get('/buscarV2/catalogo/medicamentos', { params }).then(({ data }) => {
                 this.form.last_page = data.meta.last_page;
-                console.log('last_page', data.meta.last_page)
                 if (data.data.length) {
                     this.items.push(...data.data);
                 }
@@ -200,8 +211,8 @@ export default {
             });
         },
         clickItem(item, idx) {
-            // this.index = idx;
             this.$emit('click:item', item);
+            this.selectedItem = null;
             this.menu = false;
         },
         clear() {
@@ -210,6 +221,7 @@ export default {
         },
         clickClear() {
             this.valueCmp = null;
+            this.selectedItem = null;
             this.$emit('click:clear');
             this.clear();
         },
