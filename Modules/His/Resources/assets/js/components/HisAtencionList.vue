@@ -251,26 +251,6 @@ export default {
       }
     },
 
-    validateForm() {
-
-      this.form.errors.clear();
-      if (this.form.IdMedico == null) {
-        this.form.errors.set("IdMedico", "Seleccione un médico");
-      }
-      if (this.form.IdServicio == null) {
-        this.form.errors.set("IdServicio", "Seleccione un servicio");
-      }
-      if (this.form.Turno == null) {
-        this.form.errors.set("Turno", "Seleccione un turno");
-      }
-      if (this.form.FechaInicio == null || this.form.FechaInicio == "") {
-        this.form.errors.set("FechaInicio", "Seleccione la fecha inicial");
-      }
-      if (this.form.FechaFin == null || this.form.FechaFin == "") {
-        this.form.errors.set("FechaFin", "Seleccione la fecha final");
-      }
-      return this.form.errors.any()==false;
-    },
 
     generaReporte(){
       const params = [
