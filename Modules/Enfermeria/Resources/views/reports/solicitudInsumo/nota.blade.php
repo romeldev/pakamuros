@@ -50,22 +50,28 @@
             text-align: left; /* Si prefieres alinear el texto a la izquierda */
         }
         body {
-            font-family: Arial, sans-serif;
+            font-family: 'Verdana', sans-serif;
             margin: 0;
             padding: 0;
         }
         .datos-generales {
-            font-family: Arial, sans-serif;
+            font-family: 'Verdana', sans-serif;
             margin-bottom: 20px;
-            font-size: 16px;
+            font-size: 16px; /* Reduce font size */
         }
-        .datos-generales th,
-        .datos-generales td {
+        .items-nota {
+            font-family:'Verdana', sans-serif;
+            margin-bottom: 20px;
+            font-size: 16px; /* Reduce font size */
+        }
+        th.datos-generales, th.items-nota {
             text-transform: uppercase;
             font-weight: bold;
             padding: 5px;
-            border: 1px solid black;
-            font-size: 16px;
+            border: 1px solid rgb(90, 88, 88);
+            font-size: 12px; /* Reduce font size */
+            background-color: #c1bcbc; /* Darker gray color */
+            color: rgb(33, 33, 33); /* Optional: White text for better contrast */
         }
         .datos-generales td {
             font-weight: normal;
@@ -89,16 +95,16 @@
             text-align: left;
         };
         
-        .items-nota {
-    border: none;            /* Quita los bordes */
-    text-align: center;      /* Centra el texto */
-    font-size: 24px;         /* Tamaño de fuente más grande */
-    font-weight: bold;       /* Hace el texto en negrita */
-    padding: 0;              /* Elimina el padding */
-    background: none;        /* Quita el fondo */
-    margin: 0;               /* Elimina el margen */
-};
-    </style>
+       /*   .items-nota {
+        border: none;          
+        text-align: center;    
+        font-size: 24px;      
+        font-weight: bold;    
+        padding: 0;              
+        background: none;        
+        margin: 0;            
+      };*/
+     </style>
 </head>
   
 
@@ -168,7 +174,7 @@
     {{-- </table> --}}
     <br>   
     <table> 
-        <tr>
+        <tr >
             <th class="datos-generales" style="text-transform: uppercase;">Fecha</th>
             <th class="datos-generales"style="text-transform: uppercase;">Hora</th>
             <th  class="items-nota" colspan="4" style="text-transform: uppercase;">S (Datos Subjetivos)</th>
@@ -211,7 +217,7 @@
         
         
         <tr>
-            <th cclass="datos-generales" style="text-transform: uppercase;"></th>
+            <th class="datos-generales" style="text-transform: uppercase;"></th>
             <th  class="datos-generales" style="text-transform: uppercase;"></th>
             <th   class="items-nota" colspan="4" style="text-transform: uppercase;">P(Plan de Cuidados)</th>
         </tr>
@@ -274,19 +280,19 @@
 
     <table>
         <tr>
-            <th class="items-foter items-title" style="text-transform: uppercase;" >Upss</th>
-            <th style="text-transform: uppercase;">Servicio </th>
-            <th class=""  style="text-transform: uppercase;">Nº de Cama</th>
-            <th style="text-transform: uppercase;" >Tipo de seguro</th>
-            <th style="text-transform: uppercase;">Nº de seguro</th>
-            <th style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
+            <th class="datos-generales" style="text-transform: uppercase;" >Upss</th>
+            <th class="datos-generales" style="text-transform: uppercase;">Servicio </th>
+            <th class="datos-generales" style="text-transform: uppercase;">Nº de Cama</th>
+            <th class="datos-generales" style="text-transform: uppercase;">Tipo de seguro</th>
+            <th class="datos-generales" style="text-transform: uppercase;">Nº de seguro</th>
+            <th class="datos-generales" style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
         </tr>
         <tr>
-            <td class="long-cell" style="text-align: center;">{{   $servicios !== null ?   ucwords(strtolower($servicios->descripcion)) : '' }}</td>
-            <td  class="long-cell" style="text-align: center;">{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
-            <td  style="text-align: center;"></td>
-            <td  style="text-align: center;">{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
-            <td  class="long-cell" style="text-align: center;">{{   $numeroseguro !== null ?   ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }} </td>
+            <td class="datos-generales" style="text-align: center;" >{{   $servicios !== null ?   ucwords(strtolower($servicios->descripcion)) : '' }}</td>
+            <td class="datos-generales" style="text-align: center;" >{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
+            <td  class="datos-generales" style="text-align: center;" ></td>
+            <td  class="datos-generales" style="text-align: center;" >{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
+            <td  class="datos-generales" style="text-align: center;" >{{   $numeroseguro !== null ?   ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }} </td>
 
             <td class="long-cell" style="text-align: center; vertical-align: top;">
                 {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
@@ -300,9 +306,8 @@
         </tr> --}}
     </table>
     <br><br><br><br> <br><br><br><br> <br><br><br><br><br><br><br><br> <br><br><br><br> <br><br><br><br>
-    <div style="text-align: right;"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
-    <br>
-    <div style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
+    <div class="datos-generales" style="text-align: right;"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
+    <div  class="datos-generales" style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
 
 
 
