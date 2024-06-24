@@ -570,6 +570,7 @@ export default {
         validarhoraEvolucion() {
             let fechaApertura = moment(`${this.form.FechaApertura} ${this.form.horaapertura}`, "YYYY-MM-DD HH:mm");
             let fechaIngreso = moment(`${this.form.FechaRegistroEvol} ${this.form.horaevaluacion}`, "YYYY-MM-DD HH:mm");
+            let fechaActual = moment(); // Obtiene la fecha y hora actual del sistema
 
             if (!fechaApertura.isValid() || !fechaIngreso.isValid()) {
                 this.$toast('error', 'Por favor seleccione las fechas y horas correctamente.');
@@ -581,10 +582,16 @@ export default {
                 this.form.horaevaluacion = '';
                 return;
             }
+            if (fechaIngreso.isAfter(fechaActual)) {
+        this.$toast('error', 'La fecha y hora de ingreso no deben ser mayores a la fecha y hora actual.');
+        this.form.horaevaluacion = '';
+        return;
+    }
             console.log('Fecha y hora válidas');
             // Aquí puedes agregar el resto de tu lógica si las fechas y horas son válidas
-        },
 
+        },
+ 
         obtenghoraactual() {
             let ahora = new Date();
 
