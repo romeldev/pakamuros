@@ -480,7 +480,7 @@ class CommonController extends Controller
                 if (is_numeric($search)) {
                     return $query->where('Codigo', $search);
                 } else {
-                    return $query->where('Nombre', 'like', "%{$search}%");
+                    return $query->where('Nombre', 'like', "{$search}%");
                 }
             })
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
