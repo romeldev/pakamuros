@@ -841,8 +841,6 @@ class Fua extends ModelSISPRO {
             return new FuaDiagnostico($row);
         });
 
-        // dd('saveFuaDiagnosticos', $data, $detalles->toArray());
-
         $this->fuaDiagnosticos()->delete();
         $this->fuaDiagnosticos()->saveMany($detalles);
         // dd('diagnosticos', $this->fuaDiagnosticos->toArray());
