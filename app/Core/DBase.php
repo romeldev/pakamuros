@@ -29,12 +29,12 @@ class DBase
     public function open($mode=2)
     {
         $this->mode = $mode;
-        $this->db = dbase_open($this->path, $mode);
+        $this->db = \dbase_open($this->path, $mode);
     }
 
     public function close() {
         if($this->db) {
-            dbase_close($this->db);
+            \dbase_close($this->db);
         }
     }
 
@@ -42,7 +42,7 @@ class DBase
     {
         if($this->path) {
             // if(!file_exists($this->path)) {
-                $this->db = dbase_create($this->path, $fields, $type);
+                $this->db = \dbase_create($this->path, $fields, $type);
                 $this->mode = self::MODE_READ_WRITE;
             // }else {
                 // throw new \Exception('File already exists');
@@ -55,7 +55,7 @@ class DBase
     public function getHeaders()
     {
         if($this->db) {
-            $this->headers = dbase_get_header_info($this->db);
+            $this->headers = \dbase_get_header_info($this->db);
             $this->headersLoaded = true;
         }
 
@@ -67,12 +67,12 @@ class DBase
         $record = null;
         if($this->db) {
             if($withNames) {
-                $record =  dbase_get_record_with_names($this->db, $index);
+                $record =  \dbase_get_record_with_names($this->db, $index);
                 if(!$deletes) {
                     unset($record['deleted']);
                 }
             }else {
-                $record = dbase_get_record($this->db, $index);
+                $record = \dbase_get_record($this->db, $index);
             }
         }
         return $record;
@@ -81,14 +81,14 @@ class DBase
     public function getNumFields()
     {
         if($this->db){
-            return dbase_numfields($this->db);
+            return \dbase_numfields($this->db);
         }
     }
 
     public function getNumRecords()
     {
         if($this->db){
-            return dbase_numrecords($this->db);
+            return \dbase_numrecords($this->db);
         }
     }
 
@@ -96,7 +96,7 @@ class DBase
     {
         if($this->db && ($this->mode == self::MODE_WRITE || $this->mode == self::MODE_READ_WRITE)) {
             $flattenData = $this->flattenAssociativeRecord($data);
-            return dbase_add_record($this->db, $flattenData);
+            return \dbase_add_record($this->db, $flattenData);
         }else {
             return false;
         }
@@ -105,7 +105,7 @@ class DBase
     public function deleteRecord($index)
     {
         if($this->db && ($this->mode == self::MODE_WRITE || $this->mode == self::MODE_READ_WRITE)) {
-            return dbase_delete_record($this->db, $index);
+            return \dbase_delete_record($this->db, $index);
         }else {
             return false;
         }
