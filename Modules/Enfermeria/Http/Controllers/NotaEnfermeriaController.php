@@ -38,8 +38,9 @@ class NotaEnfermeriaController extends Controller
         }
         // Realizar la consulta a la base de datos para obtener los registros de EnfNotas
         $data = NotaEnfermeria::where('IdAtencion', $request->IdAtencion)
-            ->orderBy('Estado', 'ASC')
-            ->get();
+        ->orderBy('FechaApertura', 'DESC')
+        ->orderBy('Estado', 'ASC')
+        ->get();
         return NotaEnfermeriaResource::collection($data);
     }
 
@@ -60,6 +61,12 @@ class NotaEnfermeriaController extends Controller
     public function show(NotaEnfermeria $notaEnefermeria)
     {
         return new NotaEnfermeriaResource($notaEnefermeria);
+    }
+
+    public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
+        $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+        return response()->json($notaDiag);
+
     }
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)
@@ -119,8 +126,8 @@ class NotaEnfermeriaController extends Controller
         $fechacierre = $fecha . ' ' . $hora; //aqui se concadena la fecha y hora
         $NotaEnfermeria = NotaEnfermeria::where('IdNota', $id)->first();
         $NotaEnfermeria->Estado = 1;
-        // $NotaEnfermeria->FechaCierre = $fechacierre;
-        $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
+        $NotaEnfermeria->FechaCierre = $fechacierre;
+        // $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
         // $NotaEnfermeria->FechaCierre = $fechacierre? Carbon::create($fechacierre->FechaCierre)->format('d/m/Y') : null;
         // $NotaEnfermeria->FechaCierre = $fecha->FechaCierre? Carbon::create($fecha->FechaCierre)->format('d/m/Y') : null;
         $NotaEnfermeria->IdMedico = $idmedico;
@@ -175,8 +182,8 @@ class NotaEnfermeriaController extends Controller
                 date_default_timezone_set('America/Lima');
                 $notaDiagnostico = NotaDiagnostico::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => now(),
-                    'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+                    'FechaRegistro' => now(),
+                    // 'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
                     'Descripcion' => $detalle,
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaDiagnostico->getKey()]);
@@ -207,8 +214,8 @@ class NotaEnfermeriaController extends Controller
             if (empty($idnotaplan)) { // add
                 NotaPlan::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => now(),
-                    'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+                    'FechaRegistro' => now(),
+                    // 'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
                     'Descripcion' => $detalle,
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
@@ -243,8 +250,8 @@ class NotaEnfermeriaController extends Controller
             if (empty($idnotaintervencion)) { // add
                 NotaIntervencion::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => $fechahoraregistro,
-                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+                    'FechaRegistro' => $fechahoraregistro,
+                    // 'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
                     'Descripcion' => $detalle,
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
@@ -280,8 +287,8 @@ class NotaEnfermeriaController extends Controller
                 NotaEvaluacion::create([
                     'IdNota' => $idnota,
                     'Descripcion' => $detalle,
-                    // 'FechaRegistro' => $fechahoraregistro,
-                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+                    'FechaRegistro' => $fechahoraregistro,
+                    // 'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
                 ]);
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
             } else { // edit
@@ -315,8 +322,8 @@ class NotaEnfermeriaController extends Controller
             }
             // Actualizar los detalles de la nota de evaluación
             $notaEvaluacion->Descripcion = $request->descripcion;
-            // $notaEvaluacion->FechaRegistro = $fechahoraapertura;
-            $notaEvaluacion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+            $notaEvaluacion->FechaRegistro = $fechahoraapertura;
+            // $notaEvaluacion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
 
             $notaEvaluacion->save();
             // dd($notaEvaluacion);
@@ -337,8 +344,8 @@ class NotaEnfermeriaController extends Controller
             }
             // Actualizar los detalles de la nota de evaluación
             $notaIntervencion->Descripcion = $request->descripcion;
-            // $notaIntervencion->FechaRegistro = $fechahoraapertura;
-            $notaIntervencion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+            $notaIntervencion->FechaRegistro = $fechahoraapertura;
+            // $notaIntervencion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
 
             $notaIntervencion->save();
             // dd($notaEvaluacion);
