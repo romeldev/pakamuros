@@ -41,9 +41,13 @@ export default {
             if(item.action.indexOf('/') !== -1){
                 console.log('abrir en nueva pagina')
             }else{
-                this.$emit('abrir en un dialogo');
+                this[item.action]()
             }
-        }
+        },
+
+        openFormCatPre() {
+            console.log('openFormCatPre')
+        },
     }
 }
 </script>
