@@ -4,6 +4,14 @@
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
                 {{ title }}
+                <v-chip
+                    v-if="balance"
+                    small
+                    class="ma-2"
+                    color="primary"
+                    >
+                    {{ balance.FechaApertura}}
+                </v-chip>
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -14,8 +22,9 @@
                     <v-col cols="6" class="pb-0">
                         <label><strong>Paciente:</strong></label>
                         {{ Atencion.Paciente.ApellidosNombres }}
+                        
                     </v-col>
-                    <v-col cols="6" class="pb-0">
+                    <v-col cols="6" class="pb-1">
                         <label v-if="balance"><strong>Estancia:</strong></label>
                         {{ balance?.Estancia }}
                     </v-col>
@@ -29,6 +38,7 @@
                             :error="form.errors.has('Peso')"
                             :error-messages="form.errors.get('Peso')"
                         ></v-text-field>
+                        <error-message class="ml-2" :message="this.form.errors.get('message')"></error-message>
                     </v-col>
                     <v-col cols="5" class="pt-0">
                         <v-text-field dense outlined
@@ -82,7 +92,7 @@
                         </v-tab-item>
                     </v-tabs-items>
                     <v-col class="text-center" v-if="info">
-                        <strong>Balance: </strong> {{ totalI - totalE}}
+                        <strong>Balance: </strong> {{ (totalI - totalE).toFixed(2) }}
                     </v-col>
                 </template>
                 
@@ -104,7 +114,8 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <Historial ref="historial" @detalle="detalle" />
+        <Historial ref="historial" 
+                    :action="action" />
     </v-dialog>
 </template>
 
@@ -141,9 +152,8 @@ export default {
                 Sc: null,
                 IdAtencion: null,
                 IdBalanceHidrico: null,
+                message: null,
             }),
-
-            
 
             meta:{
                 ParametrosIngreso: [],
@@ -299,7 +309,6 @@ export default {
         async cerrarBalance(){
 
             try {
-
                 this.saving = true
                 this.form.IdBalanceHidrico = this.balance.IdBalanceHidrico
                 const { data } = await this.form.post("/enfermeria/balance-hidrico/cerrar",)

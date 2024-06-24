@@ -157,7 +157,6 @@ export default {
         },
 
         generaHoja(item){
-
             const url = `/enfermeria/balance-hidrico/${item.IdBalanceHidrico}/hoja-balance`
             window.open(url, '_blank');
         }

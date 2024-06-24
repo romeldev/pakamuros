@@ -30,16 +30,5 @@ export default {
         ResourceList,
     },
 
-    mounted(){
-        //console.log('idatencion::'+JSON.stringify(this.Atencion));
-        
-    },
-
-    
-    /*computed: {
-        ...mapState({
-            atencion: (state) => state.enfermeria.atencion.atencion,
-        }),
-    },*/
 }
 </script>
