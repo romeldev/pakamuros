@@ -62,7 +62,6 @@ class Person extends ModelBase
 
         } else {
             $resp = (object)ServicePersonData::ruc( $number);
-            dd($resp->status);
             if (!$resp || !$resp->status) throw new \Exception(json_encode($resp));
             if (!$resp->status) throw new \Exception("No se encontró información para el RUC ingresado.");
             $resp = (object)$resp->data;
