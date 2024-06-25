@@ -179,8 +179,8 @@
                             {{ index + 1 }}
                         </template>
                         <template #Nombre="{ item, index }">
-                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen" :top="isTop"
-                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
+                                :top="isTop" :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
@@ -438,6 +438,7 @@ export default {
         },
         async submit() {
             try {
+                if (!this.validateForm()) return;
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                 if (this.action === 'create') {
@@ -761,6 +762,18 @@ export default {
             this.$emit("removed", rm[0]);
             this.calcTotal();
         },
+        validateForm() {
+            this.form.errors.clear();
+            this.form.Detalles.forEach((element, idx) => {
+                if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
+                    this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe ingresar una cantidad valida");
+                }
+                if (this.isNull(element.IdProducto)) {
+                    this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe selecionar un producto");
+                }
+            })
+            return !this.form.errors.any();
+        }
     },
 }
 </script>
