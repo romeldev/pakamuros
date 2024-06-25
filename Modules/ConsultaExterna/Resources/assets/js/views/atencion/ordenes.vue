@@ -58,7 +58,7 @@
             />
         </v-col>
         <!-- Otras Actividades para His -->
-        <v-col cols="12">
+        <!--v-col cols="12">
             <OtrasActividades ref="OtrasActividades"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
@@ -70,7 +70,7 @@
                 :readMode="readonly"
                 :SubClasificacionesDx="SubClasificacionesDx"
             />
-        </v-col>
+        </v-col-->
     </v-row>
 </template>
 
@@ -80,7 +80,7 @@ import Recetas from '../../components/Receta/Index.vue'
 import ApoyoDx from '../../components/ApoyoDx/Index.vue'
 import SolicitudesProcedimientos from '@moduleCommon/components/SolicitudProcedimiento/Index.vue'
 import OrdenTerapias from '@moduleReh/components/OrdenTerapia/Index.vue'
-import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
+//import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
 
 export default {
     components: {
@@ -88,7 +88,7 @@ export default {
         ApoyoDx,
         SolicitudesProcedimientos,
         OrdenTerapias,
-        OtrasActividades
+        //OtrasActividades
     },
 
     data() {

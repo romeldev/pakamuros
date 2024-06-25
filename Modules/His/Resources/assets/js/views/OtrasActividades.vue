@@ -12,11 +12,11 @@
             :items="items"
             :Diagnosticos="Diagnosticos"
             :loading="loading"
-            v-if="Diagnosticos.length == 0"
+            
         />
     </div>
 </template>
-
+<!-- v-if="Diagnosticos.length == 0" -->
 <script>
 
 import ResourceForm from '../components/OtrasActividades/OtrasActividadesForm.vue'

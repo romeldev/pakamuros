@@ -82,6 +82,7 @@ export default {
             apiResource:  '/his/otra-actividad',
 
             headers: [
+                { text: 'Código', value: 'Codigo' },
                 { text: 'Actividad', value: 'Actividad' },
                 { text: 'Tipo Dx', value: 'SubClasificacionDx' },
                 { text: 'Lab 1', value: 'HisLab.Valor' },

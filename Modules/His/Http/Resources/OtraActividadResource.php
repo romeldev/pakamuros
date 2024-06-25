@@ -18,6 +18,7 @@ class OtraActividadResource extends JsonResource
             'Id'            => $this->Id,
             'IdAtencion'    => $this->IdAtencion,
             'IdProducto'    => $this->IdProducto,
+            'Codigo'        => $this->Producto->Codigo,
             'IdSubclasificacionDx' => $this->IdSubclasificacionDx,
             'Actividad'      => $this->Producto->Nombre,
 
