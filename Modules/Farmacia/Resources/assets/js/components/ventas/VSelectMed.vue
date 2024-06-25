@@ -1,6 +1,6 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" offset-y :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
+        <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
                     :background-color="true ? 'blue lighten-5' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
@@ -67,6 +67,7 @@ export default {
         readonly: { type: Boolean, default: false },
         value: { type: String, default: null },
         search: { type: Boolean, default: false },
+        top: { type: Boolean, default: false },
     },
 
     data: () => ({

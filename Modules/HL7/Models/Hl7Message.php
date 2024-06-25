@@ -188,14 +188,15 @@ class Hl7Message extends ModelBase
     {
         $segments = [];
         foreach ($recetaServ->detalles as $key => $row) {
+            if (!$recetaServ->puntoCarga->HL7Type) throw new \Exception("PUNTO DE CARGA NO TIENE HL7 TYPE");
             $obr = new Segment('OBR');
             $obr->setField(1, $id);
             $obr->setField(2, $row->idReceta);
-            $obr->setField(3, $ate->idItem);
+            $obr->setField(3, $row->idReceta.'_'.$row->idItem);
             $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
             $obr->setField(4, $srvId);
             $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
-            $obr->setField(24, 'DX');
+            $obr->setField(24, $recetaServ->puntoCarga->HL7Type);
             $obr->setField(27, Self::defaultQuantityTiming());
             $segments[] = $obr;
         }
