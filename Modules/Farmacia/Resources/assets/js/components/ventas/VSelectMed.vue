@@ -1,6 +1,6 @@
 <template>
     <div class="text-center">
-        <v-menu v-model="menu" offset-y :top="top" :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
+        <v-menu v-model="menu" offset-y top :close-on-content-click="false" :close-on-press-espace="true" ref="menu">
             <template v-slot:activator="{ on, attrs }">
                 <v-text-field v-model="valueCmp" class="rm-inputline" hide-details="auto" dense focused ref="prodRef"
                     :background-color="true ? 'blue lighten-5' : 'error lighten-4'" :readonly="readonly" v-bind="attrs">
@@ -241,7 +241,7 @@ export default {
 } */
 
 .scrollable-list {
-    max-height: 300px;
+    height: 300px;
     /* Ajusta esta altura según tus necesidades */
     overflow-y: auto;
 }

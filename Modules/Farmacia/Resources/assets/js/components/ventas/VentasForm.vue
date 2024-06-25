@@ -217,7 +217,7 @@
             <v-row justify="end" dense>
                 <v-col md="1" cols="12" class="text-right">
                     <v-text-field v-model="form.Total" outlined dense hide-details="auto" label="total"
-                        background-color="blue lighten-4" v-observe-visibility="visibilityChanged">
+                        background-color="blue lighten-4">
                     </v-text-field>
                 </v-col>
             </v-row>
@@ -242,7 +242,6 @@ export default {
         apiUrl: "/farmacia/venta",
         srv_id: null,
         meta: [],
-        isTop: false,
         form: new Form({
             Despachado: false,
             MovNumero: null,
@@ -376,9 +375,6 @@ export default {
         ...mapActions({
             fetchCommon: "archivo/config/FETCH_TO_COMMON",
         }),
-        visibilityChanged(isVisible, entry) {
-            this.isTop = !isVisible;
-        },
         handleKeyDown(event) {
             //press F10
             if (event.keyCode === 121 && this.showFarmBtn) {
@@ -439,7 +435,6 @@ export default {
             this.clearForm();
             this.dialog = false;
             this.tab = 'tab-1';
-            this.isTop = false;
         },
         async submit() {
             try {
