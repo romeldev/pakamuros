@@ -18,7 +18,7 @@ class DatosCabeceraResource extends JsonResource
             $codigoCIE10    = $dxIngreso->diagnostico->CodigoCIE2004 ?? '';
             $dxNombre       = $dxIngreso->diagnostico->Descripcion ?? ''; 
 
-            $dxEgreso           = $this->atencionDiagnosticosEgreso()->firt() ?? null;
+            $dxEgreso           = $this->atencionDiagnosticosEgreso()->first() ?? null;
             $codigoEgresoCIE10  = $dxEgreso->diagnostico->CodigoCIE2004 ?? '';
             $dxEgresoNombre     = $dxEgreso->diagnostico->Descripcion ?? ''; 
         } else {
