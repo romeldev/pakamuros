@@ -20,8 +20,8 @@ use Illuminate\Support\Facades\Route;
 
 
 Route::prefix('hl7')->group(function () {
-    Route::get('/adt', 'HL7Controller@index');
-    Route::post('/hl7', 'HL7Controller@store');
+    Route::post('receive', 'HL7Controller@receive');
+    // Route::post('/hl7', 'HL7Controller@store');
     Route::post('/hl7/test', 'HL7Controller@test');
 });
 

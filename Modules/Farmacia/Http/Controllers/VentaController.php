@@ -14,6 +14,9 @@ use Modules\Farmacia\Http\Requests\VentaStoreRequest;
 use Modules\Farmacia\Http\Resources\Venta\VentaListResource;
 use Modules\Farmacia\Http\Resources\Venta\VentaShowResource;
 use Modules\Farmacia\Models\FarmPreVenta;
+use App\Models\Auditoria;
+use App\Exports\CommonExport;
+use Carbon\Carbon;
 
 class VentaController extends Controller
 {
@@ -27,6 +30,19 @@ class VentaController extends Controller
     {
         $query = $this->getData($request);
         return VentaListResource::collection($query->paginate($request->per_page));
+    }
+
+    public function export(Request $request, $type)
+    {
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $data = $this->getData($request)->get();
+        $resources = [];
+        // dd($data, $request->all());
+        $resources['records'] = VentaListResource::collection($data)->toArray($request);
+        Auditoria::Registrar(auth()->user()->IdEmpleado, 'farmMovimientoVentas', 'EXCEL', '');
+
+        return (new CommonExport())->resources($resources, 'farmacia::reports.venta.ventaExcel')->download('Ventas farmacia' . Carbon::now() . '.xlsx');
     }
 
     public function show(Venta $venta)
@@ -111,7 +127,6 @@ class VentaController extends Controller
 
     }
 
-
     private function getData($request): \Illuminate\Database\Eloquent\Builder
     {
         ini_set('memory_limit', '-1');
@@ -123,6 +138,7 @@ class VentaController extends Controller
         ])->OrderBy('movNumero', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
+        isset($request->movimiento) && $query->where('movNumero', $request->movimiento);
         isset($request->idFuenteFinanciamiento) && $query->where('idFuenteFinanciamiento', $request->idFuenteFinanciamiento);
         isset($request->fechaInicio) && $query->whereHas('movimiento', function ($q) use ($request) {
             $q->whereDate('fechaCreacion', '>=', $request->fechaInicio);

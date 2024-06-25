@@ -385,12 +385,15 @@ class CommonController extends Controller
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Nombre', 'like', "%$value%")
+                    $q->where('Nombre', 'like', "$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
             })
             ->when($request->Codigo, function ($q, $value) {
                 return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }

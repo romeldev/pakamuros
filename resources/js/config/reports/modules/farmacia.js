@@ -102,5 +102,12 @@ export default {
             clave: "id_saldos",
             color: "error",
         },
+        {
+            icon: "mdi-file-document",
+            title: "Productos Vencidos",
+            to: { name: "farmacia.reporte.producto_vencido" },
+            clave: "ID_ProductosporVencer",
+            color: "error",
+        },
     ],
 };
