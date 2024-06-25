@@ -3,6 +3,7 @@
 namespace Modules\Facturacion\Http\Controllers;
 
 use App\Models\Atencion;
+use App\Services\Procedure;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\HistoriaSolicitada;
@@ -16,10 +17,7 @@ use Modules\Facturacion\Models\FacturacionCuentaAtencion;
 
 class AltaAdministrativaController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     protected $util;
     public function __construct()
     {
@@ -73,47 +71,41 @@ class AltaAdministrativaController extends Controller
 
         $this->facturacionCuentaPagada($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
 
     public function pendientePagoSeguros($cuenta){
 
         $this->facturacionCuentasAtencionPendientePagoSeguro($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
 
     public function abrirCuenta($cuenta){
 
         $this->facturacionCuentasAtencionAbrir($cuenta);
-        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
 
     public function cerrarCuenta($cuenta){
 
         $this->facturacionCuentasAtencionCerrar($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
 
     public function anularCuenta($cuenta){
 
         $this->facturacionCuentasAtencionAnulada($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-        //$this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
 
     public function cuentaGarante($cuenta){
 
         $this->facturacionCuentasAtencionAltaConDeudaYGarante($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-       // $this->util->facturacionCuentasAtencionPtosEliminarXcuenta($cuenta);
-        //$this->util->actualizarPuntosCarga($cuenta);
+
     }
     
 

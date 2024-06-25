@@ -22,14 +22,12 @@ class UtilAltaAdministrativa extends Controller
         $tipoFinanciamiento = $atencion->tipoFinanciamiento;
 
         if($tipoFinanciamiento->GeneraPago == 1){
-
             $factServicios = Procedure::FacturacionServicioPagosPorCuentaTodos($cuenta);
             $this->ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
             $factBienes = Procedure::FacturacionBienesPagosSeleccionarPorCuentaTodosOconexion($cuenta);
             $this->ptosActualizar($cuenta,$factBienes,'FARMACIA',$tipoFinanciamiento);
 
         }else {
-
             $factServicios = $this->facturacionServicioFinanciamientosConsultarXIdCuentaAtencion($cuenta); 
             $this->ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
             $factBienes = Procedure::FacturacionfarmMovimientoVentasConsultarXIdCuentaAtencion($cuenta);
@@ -59,7 +57,6 @@ class UtilAltaAdministrativa extends Controller
         $parametro = Parametros::findOrFail(1);
         $parametro->ValorInt = $cuenta;
         $parametro->save();
-
         FacturacionCuentaAtencionPto::where('idCuentaAtencion',$cuenta)->delete();
 
     }
@@ -81,19 +78,15 @@ class UtilAltaAdministrativa extends Controller
 
         $puntoCarga = [];
         if ($tipoFinanciamiento->GeneraPago != 1  && $filtro == 'FARMACIA') {
-
             $total = 0;
             foreach ($data as $data) {
                 if ($data->TotalFinanciado > 0 && $data->IdTipoFinanciamiento == $tipoFinanciamiento->IdTipoFinanciamiento) {
                     $total += $data->TotalFinanciado;
                 }                   
             }
-
             $puntoCarga[PuntoCarga::FARMACIA] = $total;
-
         }
         else{
-
             foreach ($data as  $data) {
 
                 if($filtro == 'SERVICIO'){
@@ -111,11 +104,9 @@ class UtilAltaAdministrativa extends Controller
                 $puntoCarga[$idPuntoCarga] += $totalPagar;
                 
             }
-
         }
         
         foreach ($puntoCarga as $idpuntocarga => $total) {
-            
             FacturacionCuentaAtencionPto::create([
                 'idCuentaAtencion'      => $cuenta,
                 'idPuntoCarga'          => $idpuntocarga,
@@ -136,35 +127,27 @@ class UtilAltaAdministrativa extends Controller
                 if($comprobante->IdEstadoComprobante != 4) continue;
                 $resultados = DB::connection('sigh')->select('EXEC FacturacionServiciosPagosSeleccionarPorIdComprobantePago ?', array($comprobante->IdComprobantePago));
                 foreach ($resultados as $result) {
-
                     $punto = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$result->IdCuentaAtencion)
                                                             ->where('idPuntoCarga',$result->IdPuntoCarga)
                                                             ->first();
                     if($punto){
-
                         $punto->TotalPagos =  floatval($punto->TotalPagos) + floatval($result->Total);
                         $punto->save();
-
                     }else{
-
                         FacturacionCuentaAtencionPto::create([
                             'idCuentaAtencion' => $result->IdCuentaAtencion,
                             'idPuntoCarga'      => $result->IdPuntoCarga,
                             'TotalPagos'        => floatval($result->Total)
                         ]);
-
                     }
-                    
                 }
             }
             else{
-
                 $punto = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$comprobante->IdCuentaAtencion)
                                                         ->where('idPuntoCarga',PuntoCarga::FARMACIA)->first();
 
                 $punto->TotalPagos =  floatval($punto->TotalPagos) + floatval($comprobante->Total);
                 $punto->save();
-
             }
             
         }
@@ -180,15 +163,11 @@ class UtilAltaAdministrativa extends Controller
         $facturacion = FacturacionCuentaAtencion::find($cuenta);
         
         if($generaPago == 1 ){
-
             $facturacion->TotalPagado   = $pagado;
             $facturacion->TotalPorPagar = $consumo;
-
         }else{
-
             $facturacion->TotalAsegurado = $consumo;
             $facturacion->TotalPorPagar = $consumo;
-
         }
 
         $facturacion->save();
