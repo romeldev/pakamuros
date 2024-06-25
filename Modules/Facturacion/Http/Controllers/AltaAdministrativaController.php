@@ -2,13 +2,10 @@
 
 namespace Modules\Facturacion\Http\Controllers;
 
-use App\Models\Atencion;
-use App\Services\Procedure;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cita;
 use App\SIGH\Models\Common\HistoriaSolicitada;
 use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -68,44 +65,32 @@ class AltaAdministrativaController extends Controller
     }
 
     public function cuentaPagada($cuenta){
-
         $this->facturacionCuentaPagada($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-
     }
 
     public function pendientePagoSeguros($cuenta){
-
         $this->facturacionCuentasAtencionPendientePagoSeguro($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-
     }
 
     public function abrirCuenta($cuenta){
-
         $this->facturacionCuentasAtencionAbrir($cuenta);
-
     }
 
     public function cerrarCuenta($cuenta){
-
         $this->facturacionCuentasAtencionCerrar($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-
     }
 
     public function anularCuenta($cuenta){
-
         $this->facturacionCuentasAtencionAnulada($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-
     }
 
     public function cuentaGarante($cuenta){
-
         $this->facturacionCuentasAtencionAltaConDeudaYGarante($cuenta);
         $this->util->camasActualizarXIdPaciente($cuenta);
-
     }
     
 
