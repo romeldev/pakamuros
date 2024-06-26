@@ -156,7 +156,7 @@ class DocumentController extends Controller
                 if (!$ordenSrv) {
                     throw new \Exception("No existe una orden con el numero ingresado", 1);
                 }
-                if ($ordenSrv->servicioPago->idComprobantePago && !$ordenSrv->servicioPago->PorPagar) {
+                if ($ordenSrv->servicioPago->idComprobantePago && !$ordenSrv->PorPagar) {
                     $comprobante = $ordenSrv->servicioPago->comprobantePago;
                     throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
                 }
