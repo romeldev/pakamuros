@@ -22,6 +22,10 @@ class HL7Controller extends Controller
         // return $obr->toString();
     }
 
+    public function show(Hl7Message $hl7){
+        return response()->json(HL7Resource::make($hl7));
+    }
+
     public function send(Request $request)
     {
         $validator = Validator::make($request->all(), [
@@ -63,18 +67,22 @@ class HL7Controller extends Controller
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
-        $msg = new Message($request->message);
-        $msh = $msg->getFirstSegmentInstance('MSH');
-        $type = $msh->getField(9);
-        $type = $msh->getField(9);
-        $hl7 = new Hl7Message([
-            'Type' => $type[0],
-            'Event' => $type[1],
-            'OriAddress' => $request->address,
-            'Message' => $request->message,
-        ]);
-        $msgType = $hl7->Type;
-        $respType = "ACK^$msgType[1]";
+        $hl7 = Hl7Message::where('Message', $request->message)->first();
+        if (!$hl7) {
+            $msg = new Message($request->message);
+            $msh = $msg->getFirstSegmentInstance('MSH');
+            $type = $msh->getField(9);
+            $type = $msh->getField(9);
+            $hl7 = new Hl7Message([
+                'Type' => $type[0],
+                'Event' => $type[1],
+                'OriAddress' => $request->address,
+                'Message' => $request->message,
+            ]);
+            $msgType = $hl7->Type;
+            $respType = "ACK^$msgType[1]";
+        }
+
         $ack = $hl7->generateACKOk($respType)->toString();
         $hl7->MessageResponse = $ack;
         $hl7->save();

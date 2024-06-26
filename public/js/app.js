@@ -117371,9 +117371,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       return this.isCreate && this.form.IdAlmacenDestino && this.form.IdTipoConcepto && !(!this.isNull(this.form.CuentaInfo) || !this.isNull(this.form.IdComprobantePago));
     }
   }),
-  created: function created() {
-    this.getResources();
-  },
+  created: function created() {},
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
   })), {}, {
@@ -117413,14 +117411,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.form.IdAlmacenDestino = _this3.idFarmNIFDefault;
               _this3.action = action;
               _this3.dialog = true;
+              _context.next = 7;
+              return _this3.getResources();
+            case 7:
               if (!data) {
-                _context.next = 9;
+                _context.next = 11;
                 break;
               }
               _this3.form.fillMatch(data);
-              _context.next = 9;
+              _context.next = 11;
               return _this3.find(data.MovNumero);
-            case 9:
+            case 11:
             case "end":
               return _context.stop();
           }
@@ -117565,36 +117566,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              if (!_this6.metaLoaded) {
-                _context5.next = 2;
-                break;
-              }
-              return _context5.abrupt("return");
-            case 2:
-              _context5.prev = 2;
+              _context5.prev = 0;
               _this6.form.busy = true;
-              _context5.next = 6;
+              _context5.next = 4;
               return _this6.fetchCommon('CRUDAlmacenNotaIngreso');
-            case 6:
+            case 4:
               _yield$_this6$fetchCo = _context5.sent;
               data = _yield$_this6$fetchCo.data;
               _this6.meta = data;
-              _this6.metaLoaded = true;
-              _context5.next = 15;
+              _context5.next = 12;
               break;
+            case 9:
+              _context5.prev = 9;
+              _context5.t0 = _context5["catch"](0);
+              _this6.$toast2('error', _context5.t0);
             case 12:
               _context5.prev = 12;
-              _context5.t0 = _context5["catch"](2);
-              _this6.$toast2('error', _context5.t0);
-            case 15:
-              _context5.prev = 15;
               _this6.form.busy = false;
-              return _context5.finish(15);
-            case 18:
+              return _context5.finish(12);
+            case 15:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[2, 12, 15, 18]]);
+        }, _callee5, null, [[0, 9, 12, 15]]);
       }))();
     },
     fetchProveedor: function fetchProveedor() {
@@ -119659,7 +119653,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     }
   }),
   created: function created() {
-    this.getResources();
+    // this.getResources();
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
     fetchCommon: "farmacia/maestras/FETCH_TO_COMMON"
@@ -119688,14 +119682,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.form.IdAlmacenOrigen = _this3.idFarmNSFDefault;
               _this3.action = action;
               _this3.dialog = true;
+              _context.next = 7;
+              return _this3.getResources();
+            case 7:
               if (!data) {
-                _context.next = 9;
+                _context.next = 11;
                 break;
               }
               _this3.form.fillMatch(data);
-              _context.next = 9;
+              _context.next = 11;
               return _this3.find(data.MovNumero);
-            case 9:
+            case 11:
             case "end":
               return _context.stop();
           }
@@ -119841,36 +119838,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              if (!_this6.metaLoaded) {
-                _context5.next = 2;
-                break;
-              }
-              return _context5.abrupt("return");
-            case 2:
-              _context5.prev = 2;
+              _context5.prev = 0;
               _this6.form.busy = true;
-              _context5.next = 6;
+              _context5.next = 4;
               return _this6.fetchCommon('CRUDAlmacenNotaSalida');
-            case 6:
+            case 4:
               _yield$_this6$fetchCo = _context5.sent;
               data = _yield$_this6$fetchCo.data;
               _this6.meta = data;
-              _this6.metaLoaded = true;
-              _context5.next = 15;
+              _context5.next = 12;
               break;
+            case 9:
+              _context5.prev = 9;
+              _context5.t0 = _context5["catch"](0);
+              _this6.$toast2('error', _context5.t0);
             case 12:
               _context5.prev = 12;
-              _context5.t0 = _context5["catch"](2);
-              _this6.$toast2('error', _context5.t0);
-            case 15:
-              _context5.prev = 15;
               _this6.form.busy = false;
-              return _context5.finish(15);
-            case 18:
+              return _context5.finish(12);
+            case 15:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[2, 12, 15, 18]]);
+        }, _callee5, null, [[0, 9, 12, 15]]);
       }))();
     },
     findMovVentaDetallesPorCuenta: function findMovVentaDetallesPorCuenta() {
@@ -146987,6 +146977,11 @@ __webpack_require__.r(__webpack_exports__);
       icon: 'mdi-pill',
       title: 'DIAGNÓSTICOS',
       headers: [{
+        text: 'Ordenar',
+        value: 'Sort',
+        width: 100,
+        align: 'center'
+      }, {
         text: 'Numero',
         value: 'NumeroDx',
         width: 100,
@@ -147021,6 +147016,25 @@ __webpack_require__.r(__webpack_exports__);
     removeItem: function removeItem(item, index) {
       // const index = this.items.findIndex(x => x.CodigoDx == item.CodigoDx)
       this.items.splice(index, 1);
+    },
+    moveItem: function moveItem(action, item, index) {
+      // action: up | down
+      // console.log('moveItem', action, item, index, this.items)
+
+      if (action === 'up' && index > 0) {
+        // Move item up
+        this.form.Diagnosticos.splice(index - 1, 0, item);
+        this.form.Diagnosticos.splice(index + 1, 1);
+      } else if (action === 'down' && index < this.items.length - 1) {
+        // Move item down
+        this.form.Diagnosticos.splice(index + 2, 0, item);
+        this.form.Diagnosticos.splice(index, 1);
+      }
+
+      // calcular nuevo orden dx
+      this.form.Diagnosticos.forEach(function (dx, key) {
+        dx.NumeroDx = key + 1;
+      });
     }
   }
 });
@@ -147642,7 +147656,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         BuscarPor: 'NroCuenta',
         BuscarTexto: null,
         // BuscarPor: 'IdFua',
-        // BuscarTexto: 64823,
+        // BuscarTexto: '766106',
         FechaInicio: null,
         FechaFin: this.$moment().format('YYYY-MM-DD'),
         Estado: null,
@@ -153935,6 +153949,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loading: false,
       dialog: true,
       form: new Form({
+        IdPrinterTicket: null,
         PrintName: null,
         Url: null
       })
@@ -153958,12 +153973,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   }),
   watch: {
     'config.open': function configOpen(open) {
+      var _this2 = this;
       if (open) {
         this.clear();
-        this.form.PrintName = this.config.printName;
+        var printer = this.printers.find(function (p) {
+          return p.Nombre === _this2.config.printName;
+        });
+        var printerStorage = this.printerStorage();
+        var id = localStorage.getItem('printserver.Id');
+        if (printer && this.isNull(id)) {
+          this.form.PrintName = printer.Nombre;
+          this.form.IdPrinterTicket = printer.IdImpresora;
+        }
+        if (printerStorage) {
+          this.form.PrintName = printerStorage.Nombre;
+          this.form.IdPrinterTicket = printerStorage.IdImpresora;
+        }
         this.form.Url = this.config.url;
       } else {
         this.clear();
+      }
+    },
+    'form.IdPrinterTicket': function formIdPrinterTicket(value) {
+      var printer = this.printers.find(function (p) {
+        return p.IdImpresora === value;
+      });
+      if (printer) {
+        this.form.PrintName = printer.Nombre;
+        this.form.IdPrinterTicket = printer.IdImpresora;
       }
     }
   },
@@ -153975,9 +154012,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.clear();
       this.form.reset();
     },
+    changePrinter: function changePrinter() {
+      localStorage.setItem('printserver.Id', this.form.IdPrinterTicket);
+    },
+    printerStorage: function printerStorage() {
+      var id = localStorage.getItem('printserver.Id');
+      if (this.isNull(id)) return null;
+      var printer = this.printers.find(function (p) {
+        return p.IdImpresora == id;
+      });
+      return printer;
+    },
     onPrint: function onPrint() {
       var _arguments = arguments,
-        _this2 = this;
+        _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var directPrinting, state, resp, data;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
@@ -153989,15 +154037,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _context.next = 6;
                 break;
               }
-              window.open(_this2.form.Url, '_blank');
-              _this2.close();
+              window.open(_this3.form.Url, '_blank');
+              _this3.close();
               return _context.abrupt("return", true);
             case 6:
               _context.prev = 6;
-              _this2.loading = true;
+              _this3.loading = true;
               // const { data } = await this.form.post('/api/printserver/print')
               _context.next = 10;
-              return _this2.sendToPrintOne(_this2.form.data());
+              return _this3.sendToPrintOne(_this3.form.data());
             case 10:
               resp = _context.sent;
               _context.next = 13;
@@ -154006,23 +154054,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               data = _context.sent;
               data.printed = data.success;
               if (data.printed) {
-                _this2.$toast('success', 'Ficha impresa!');
-                _this2.close();
+                _this3.$toast('success', 'Ficha impresa!');
+                _this3.close();
               } else {
                 state = false;
-                _this2.$toast('error', 'No se pudo imprimir la ficha');
+                _this3.$toast('error', 'No se pudo imprimir la ficha');
               }
               _context.next = 22;
               break;
             case 18:
               _context.prev = 18;
               _context.t0 = _context["catch"](6);
-              _this2.$store.dispatch('SHOW_ERROR', _context.t0);
+              _this3.$store.dispatch('SHOW_ERROR', _context.t0);
               state = false;
               //this.$toast('error', error.message)
             case 22:
               _context.prev = 22;
-              _this2.loading = false;
+              _this3.loading = false;
               return _context.finish(22);
             case 25:
               return _context.abrupt("return", state);
@@ -154034,40 +154082,40 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     directPrinting: function directPrinting(data) {
-      var _this3 = this;
+      var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var itemPrinter, res;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this3.clear();
-              itemPrinter = _this3.printers.find(function (p) {
+              _this4.clear();
+              itemPrinter = _this4.printers.find(function (p) {
                 return p.Nombre === data.printName;
               });
               if (itemPrinter !== null && itemPrinter !== void 0 && itemPrinter.Online) {
                 _context2.next = 6;
                 break;
               }
-              _this3.$store.dispatch('printserver/open', data);
+              _this4.$store.dispatch('printserver/open', data);
               return _context2.abrupt("return", false);
             case 6:
-              _this3.form.PrintName = data.printName;
-              _this3.form.Url = data.url;
+              _this4.form.PrintName = data.printName;
+              _this4.form.Url = data.url;
               _context2.next = 10;
-              return _this3.onPrint(true);
+              return _this4.onPrint(true);
             case 10:
               res = _context2.sent;
-              _this3.clear();
+              _this4.clear();
               if (!res) {
-                _this3.$store.dispatch('printserver/open', data);
+                _this4.$store.dispatch('printserver/open', data);
               }
               return _context2.abrupt("return", res);
             case 16:
               _context2.prev = 16;
               _context2.t0 = _context2["catch"](0);
-              _this3.clear();
-              _this3.$store.dispatch('printserver/open', data);
+              _this4.clear();
+              _this4.$store.dispatch('printserver/open', data);
               return _context2.abrupt("return", false);
             case 21:
             case "end":
@@ -283779,16 +283827,41 @@ var render = function render() {
       height: "300px"
     },
     scopedSlots: _vm._u([{
-      key: "item.Fecha",
+      key: "item.Sort",
       fn: function fn(_ref) {
-        var item = _ref.item;
+        var item = _ref.item,
+          index = _ref.index;
+        return [_c("v-icon", {
+          attrs: {
+            disabled: index == 0
+          },
+          on: {
+            click: function click($event) {
+              return _vm.moveItem("up", item, index);
+            }
+          }
+        }, [_vm._v("mdi-arrow-up-thin")]), _vm._v(" "), _c("v-icon", {
+          attrs: {
+            disabled: index + 1 >= _vm.items.length
+          },
+          on: {
+            click: function click($event) {
+              return _vm.moveItem("down", item, index);
+            }
+          }
+        }, [_vm._v("mdi-arrow-down-thin")])];
+      }
+    }, {
+      key: "item.Fecha",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.Fecha, "DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "item.Actions",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
+      fn: function fn(_ref3) {
+        var item = _ref3.item,
+          index = _ref3.index;
         return [!_vm.readonly ? _c("v-btn", {
           attrs: {
             small: "",
@@ -292686,33 +292759,37 @@ var render = function render() {
     attrs: {
       cols: "12"
     }
-  }, [_c("v-text-field", {
+  }, [_c("v-autocomplete", {
     attrs: {
       dense: "",
       outlined: "",
+      items: _vm.printers,
       label: "Impresora",
       "hide-details": "auto",
-      error: _vm.form.errors.has("PrintName"),
-      "error-messages": _vm.form.errors.get("PrintName")
+      error: _vm.form.errors.has("IdPrinterTicket"),
+      "error-messages": _vm.form.errors.get("IdPrinterTicket")
+    },
+    on: {
+      change: _vm.changePrinter
     },
     scopedSlots: _vm._u([{
-      key: "append",
-      fn: function fn() {
-        return [_c("v-chip", {
+      key: "item",
+      fn: function fn(_ref) {
+        var item = _ref.item;
+        return [_c("v-list-item-content", [_c("v-list-item-title", [_vm._v(_vm._s(item.Nombre))]), _vm._v(" "), _c("v-list-item-subtitle", [_vm._v(_vm._s(item.Conexion))])], 1), _vm._v(" "), _c("v-list-item-action", [_c("v-chip", {
           attrs: {
             "x-small": "",
-            color: _vm.printer.Online ? "success" : "error"
+            color: item.Online ? "success" : "error"
           }
-        }, [_vm._v("\n                                " + _vm._s(_vm.printer.OnlineStatus) + "\n                            ")])];
-      },
-      proxy: true
-    }], null, false, 3239102791),
+        }, [_vm._v("\n                                    " + _vm._s(item.OnlineStatus) + "\n                                ")])], 1)];
+      }
+    }], null, false, 1888932190),
     model: {
-      value: _vm.form.PrintName,
+      value: _vm.form.IdPrinterTicket,
       callback: function callback($$v) {
-        _vm.$set(_vm.form, "PrintName", $$v);
+        _vm.$set(_vm.form, "IdPrinterTicket", $$v);
       },
-      expression: "form.PrintName"
+      expression: "form.IdPrinterTicket"
     }
   })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
