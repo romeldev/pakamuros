@@ -558215,33 +558215,36 @@ __webpack_require__.r(__webpack_exports__);
 __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-file-document",
-  clave: "CONSULTA EXTERNA",
+  clave: "HIS",
   title: "His Programas",
   color: "",
   items: [{
     icon: "mdi-file-document-multiple",
     title: "Hisear Atenciones",
     to: {
-      name: "externa.reportes.hisConfig"
+      name: "his.reportes.config"
     },
-    clave: "ID_ImprimeFormatoHIS",
+    //to: { name: "externa.reportes.hisConfig"},
+    clave: "ID_HIS_PROGRAMAS",
     color: ""
   }, {
     icon: "mdi-file-document-multiple",
     title: "Atenciones Hiseadas",
     //to: { name: "his.atenciones"},
     to: {
-      name: "externa.reportes.his.atenciones"
+      name: "his.reportes.atenciones"
     },
-    clave: "ID_ImprimeFormatoHIS",
+    //to: { name: "externa.reportes.his.atenciones"},
+    clave: "ID_HIS_PROGRAMAS",
     color: ""
   }, {
     icon: "mdi-file-document",
     title: "Imprime Formato HIS",
     to: {
-      name: "externa.reportes.his2"
+      name: "his.reportes"
     },
-    clave: "ID_ImprimeFormatoHIS",
+    //to: { name: "externa.reportes.his2"},
+    clave: "ID_HIS_PROGRAMAS",
     color: ""
   }]
 });
