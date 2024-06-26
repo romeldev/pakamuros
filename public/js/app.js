@@ -123162,6 +123162,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     search: {
       type: Boolean,
       "default": false
+    },
+    top: {
+      type: Boolean,
+      "default": false
     }
   },
   data: function data() {
@@ -123738,76 +123742,82 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              if (!(_this4.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))) {
+              if (_this4.validateForm()) {
                 _context3.next = 3;
                 break;
               }
               return _context3.abrupt("return");
             case 3:
-              if (!(_this4.action === 'create')) {
-                _context3.next = 14;
+              if (!(_this4.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))) {
+                _context3.next = 5;
                 break;
               }
-              _context3.next = 6;
+              return _context3.abrupt("return");
+            case 5:
+              if (!(_this4.action === 'create')) {
+                _context3.next = 16;
+                break;
+              }
+              _context3.next = 8;
               return _this4.form.post(_this4.apiUrl);
-            case 6:
+            case 8:
               _yield$_this4$form$po = _context3.sent;
               data = _yield$_this4$form$po.data;
               if (!(_this4.form.TipoVenta == 'P')) {
-                _context3.next = 11;
+                _context3.next = 13;
                 break;
               }
-              _context3.next = 11;
+              _context3.next = 13;
               return _this4.$refs.info.open(data);
-            case 11:
+            case 13:
               _this4.$emit("event:success", data, _this4.action);
-              _context3.next = 31;
+              _context3.next = 33;
               break;
-            case 14:
+            case 16:
               if (!(_this4.action === 'delete')) {
-                _context3.next = 22;
+                _context3.next = 24;
                 break;
               }
-              _context3.next = 17;
+              _context3.next = 19;
               return _this4.form["delete"](_this4.apiUrl + '/' + _this4.form.MovNumero);
-            case 17:
+            case 19:
               _yield$_this4$form$de = _context3.sent;
               _data = _yield$_this4$form$de.data;
               _this4.$emit("event:success", _data, _this4.action);
-              _context3.next = 31;
+              _context3.next = 33;
               break;
-            case 22:
+            case 24:
               if (!(_this4.action === 'edit')) {
-                _context3.next = 31;
+                _context3.next = 33;
                 break;
               }
-              _context3.next = 25;
+              _context3.next = 27;
               return _this4.form.put('/farmacia/preventa/' + _this4.form.IdPreVenta);
-            case 25:
+            case 27:
               _yield$_this4$form$pu = _context3.sent;
               _data2 = _yield$_this4$form$pu.data;
               if (!(_this4.form.TipoVenta == 'P')) {
-                _context3.next = 30;
+                _context3.next = 32;
                 break;
               }
-              _context3.next = 30;
+              _context3.next = 32;
               return _this4.$refs.info.open(_data2);
-            case 30:
+            case 32:
               _this4.$emit("event:success", _data2, _this4.action);
-            case 31:
+            case 33:
               _this4.$toast('success', "Operación realizada con éxito");
               _this4.closeForm();
-              _context3.next = 38;
+              _context3.next = 40;
               break;
-            case 35:
-              _context3.prev = 35;
+            case 37:
+              _context3.prev = 37;
               _context3.t0 = _context3["catch"](0);
               _this4.$toast2('error', _context3.t0);
-            case 38:
+            case 40:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 35]]);
+        }, _callee3, null, [[0, 37]]);
       }))();
     },
     getResources: function getResources() {
@@ -124252,6 +124262,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.errors.clear("Detalles.".concat(rm[0].idx_xyz, ".Cantidad"));
       this.$emit("removed", rm[0]);
       this.calcTotal();
+    },
+    validateForm: function validateForm() {
+      var _this15 = this;
+      this.form.errors.clear();
+      this.form.Detalles.forEach(function (element, idx) {
+        if (_this15.isNull(element.Cantidad) || element.Cantidad == 0) {
+          _this15.form.errors.set("Detalles.".concat(idx, ".Cantidad"), "Debe ingresar una cantidad valida");
+        }
+        if (_this15.isNull(element.IdProducto)) {
+          _this15.form.errors.set("Detalles.".concat(idx, ".Cantidad"), "Debe selecionar un producto");
+        }
+      });
+      return !this.form.errors.any();
     }
   })
 });
@@ -241599,6 +241622,7 @@ var render = function render() {
     ref: "menu",
     attrs: {
       "offset-y": "",
+      top: "",
       "close-on-content-click": false,
       "close-on-press-espace": true
     },
@@ -251735,6 +251759,7 @@ var render = function render() {
     ref: "menu",
     attrs: {
       "offset-y": "",
+      top: "",
       "close-on-content-click": false,
       "close-on-press-espace": true
     },
@@ -252547,6 +252572,7 @@ var render = function render() {
                 ref: "prodRef".concat(index),
                 attrs: {
                   IdFarmacia: _vm.form.IdAlmacen,
+                  top: _vm.isTop,
                   IdPuntoCarga: 5,
                   IdTipoFinanciamiento: _vm.form.IdTipoFinanciamiento,
                   readonly: _vm.readonly || !_vm.showFarmBtn,
@@ -341280,7 +341306,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\r\n/* .rm-inputline>>> ::before,\r\n::after {\r\n    content: none !important;\r\n}\r\n\r\n.rm-inputline>>>.v-input__slot::after {\r\n    content: none !important;\r\n} */\n.scrollable-list[data-v-5dbaf86e] {\r\n    max-height: 300px;\r\n    /* Ajusta esta altura según tus necesidades */\r\n    overflow-y: auto;\n}\n.row-selected[data-v-5dbaf86e] {\r\n    background-color: #06bffd;\n}\r\n", ""]);
+exports.push([module.i, "\r\n/* .rm-inputline>>> ::before,\r\n::after {\r\n    content: none !important;\r\n}\r\n\r\n.rm-inputline>>>.v-input__slot::after {\r\n    content: none !important;\r\n} */\n.scrollable-list[data-v-5dbaf86e] {\r\n    height: 300px;\r\n    /* Ajusta esta altura según tus necesidades */\r\n    overflow-y: auto;\n}\n.row-selected[data-v-5dbaf86e] {\r\n    background-color: #06bffd;\n}\r\n", ""]);
 
 // exports
 
@@ -341660,7 +341686,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\r\n/* .rm-inputline>>> ::before,\r\n::after {\r\n    content: none !important;\r\n}\r\n\r\n.rm-inputline>>>.v-input__slot::after {\r\n    content: none !important;\r\n} */\n.scrollable-list[data-v-ee313074] {\r\n    max-height: 300px;\r\n    /* Ajusta esta altura según tus necesidades */\r\n    overflow-y: auto;\n}\n.row-selected[data-v-ee313074] {\r\n    background-color: #06bffd;\n}\r\n", ""]);
+exports.push([module.i, "\r\n/* .rm-inputline>>> ::before,\r\n::after {\r\n    content: none !important;\r\n}\r\n\r\n.rm-inputline>>>.v-input__slot::after {\r\n    content: none !important;\r\n} */\n.scrollable-list[data-v-ee313074] {\r\n    height: 300px;\r\n    /* Ajusta esta altura según tus necesidades */\r\n    overflow-y: auto;\n}\n.row-selected[data-v-ee313074] {\r\n    background-color: #06bffd;\n}\r\n", ""]);
 
 // exports
 
