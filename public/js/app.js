@@ -41494,6 +41494,33 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./Modules/His/Resources/assets/js/routes.js":
+/*!***************************************************!*\
+  !*** ./Modules/His/Resources/assets/js/routes.js ***!
+  \***************************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony default export */ __webpack_exports__["default"] = ([{
+  path: "/spa/his/reportes/his-reporte",
+  name: "his.reportes",
+  component: __webpack_require__(/*! @moduleHis/views/reportes/his.vue */ "./Modules/His/Resources/assets/js/views/reportes/his.vue")["default"]
+}, {
+  // armar his
+  path: "/spa/his/reportes/his-config",
+  name: "his.reportes.config",
+  component: __webpack_require__(/*! @moduleHis/views/HisConfig.vue */ "./Modules/His/Resources/assets/js/views/HisConfig.vue")["default"]
+}, {
+  // atenciones hiseadas
+  path: "/spa/his/reportes/his-atenciones",
+  name: "his.reportes.atenciones",
+  component: __webpack_require__(/*! @moduleHis/views/HisAtenciones.vue */ "./Modules/His/Resources/assets/js/views/HisAtenciones.vue")["default"]
+}]);
+
+/***/ }),
+
 /***/ "./Modules/His/Resources/assets/js/views/HisAtenciones.vue":
 /*!*****************************************************************!*\
   !*** ./Modules/His/Resources/assets/js/views/HisAtenciones.vue ***!
@@ -558224,17 +558251,14 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "his.reportes.config"
     },
-    //to: { name: "externa.reportes.hisConfig"},
     clave: "ID_HIS_PROGRAMAS",
     color: ""
   }, {
     icon: "mdi-file-document-multiple",
     title: "Atenciones Hiseadas",
-    //to: { name: "his.atenciones"},
     to: {
       name: "his.reportes.atenciones"
     },
-    //to: { name: "externa.reportes.his.atenciones"},
     clave: "ID_HIS_PROGRAMAS",
     color: ""
   }, {
@@ -558243,7 +558267,6 @@ __webpack_require__.r(__webpack_exports__);
     to: {
       name: "his.reportes"
     },
-    //to: { name: "externa.reportes.his2"},
     clave: "ID_HIS_PROGRAMAS",
     color: ""
   }]
@@ -562386,6 +562409,7 @@ var map = {
 	"./estadistica.js": "./resources/js/routes/modules/estadistica.js",
 	"./farmacia.js": "./resources/js/routes/modules/farmacia.js",
 	"./general.js": "./resources/js/routes/modules/general.js",
+	"./his.js": "./resources/js/routes/modules/his.js",
 	"./historiaclinica.js": "./resources/js/routes/modules/historiaclinica.js",
 	"./hl7.js": "./resources/js/routes/modules/hl7.js",
 	"./home.js": "./resources/js/routes/modules/home.js",
@@ -562712,6 +562736,27 @@ function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToAr
 function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
 
 /* harmony default export */ __webpack_exports__["default"] = (_toConsumableArray(_moduleGeneral_routes__WEBPACK_IMPORTED_MODULE_0__["default"]));
+
+/***/ }),
+
+/***/ "./resources/js/routes/modules/his.js":
+/*!********************************************!*\
+  !*** ./resources/js/routes/modules/his.js ***!
+  \********************************************/
+/*! exports provided: default */
+/***/ (function(module, __webpack_exports__, __webpack_require__) {
+
+"use strict";
+__webpack_require__.r(__webpack_exports__);
+/* harmony import */ var _moduleHis_routes__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! @moduleHis/routes */ "./Modules/His/Resources/assets/js/routes.js");
+function _toConsumableArray(arr) { return _arrayWithoutHoles(arr) || _iterableToArray(arr) || _unsupportedIterableToArray(arr) || _nonIterableSpread(); }
+function _nonIterableSpread() { throw new TypeError("Invalid attempt to spread non-iterable instance.\nIn order to be iterable, non-array objects must have a [Symbol.iterator]() method."); }
+function _unsupportedIterableToArray(o, minLen) { if (!o) return; if (typeof o === "string") return _arrayLikeToArray(o, minLen); var n = Object.prototype.toString.call(o).slice(8, -1); if (n === "Object" && o.constructor) n = o.constructor.name; if (n === "Map" || n === "Set") return Array.from(o); if (n === "Arguments" || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n)) return _arrayLikeToArray(o, minLen); }
+function _iterableToArray(iter) { if (typeof Symbol !== "undefined" && iter[Symbol.iterator] != null || iter["@@iterator"] != null) return Array.from(iter); }
+function _arrayWithoutHoles(arr) { if (Array.isArray(arr)) return _arrayLikeToArray(arr); }
+function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len = arr.length; for (var i = 0, arr2 = new Array(len); i < len; i++) arr2[i] = arr[i]; return arr2; }
+
+/* harmony default export */ __webpack_exports__["default"] = (_toConsumableArray(_moduleHis_routes__WEBPACK_IMPORTED_MODULE_0__["default"]));
 
 /***/ }),
 
