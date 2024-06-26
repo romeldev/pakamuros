@@ -94,6 +94,7 @@ export default {
         items: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
+        GeneraHis: { type: Boolean },
     },
 
     data() {
@@ -106,7 +107,7 @@ export default {
 
             }),
 
-            headers: [
+            /*headers: [
                 { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
                 { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
                 { text: 'Descripcion', value: 'Diagnostico' },
@@ -116,7 +117,8 @@ export default {
                 { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
                 
                 { text: '', value: 'actions', width: 100, align: 'center' },
-            ],
+            ],*/
+            
 
             deleting: -1,
 
@@ -138,6 +140,29 @@ export default {
 
             // retornar solo registros unicos por CodigoSIS
             return duplicados.filter((x, index, self) => self.findIndex(y => y.CodigoSis==x.CodigoSis) === index)
+        },
+
+        headers() {
+            const headers = [
+                { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
+                { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
+                { text: 'Descripcion', value: 'Diagnostico' },
+                { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+            ];
+
+            if (this.GeneraHis) {
+                headers.push(
+                    { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+                    { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+                    { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' }
+                );
+            }
+
+            headers.push(
+                { text: '', value: 'actions', width: 100, align: 'center' }
+            );
+
+            return headers;
         }
     },
 

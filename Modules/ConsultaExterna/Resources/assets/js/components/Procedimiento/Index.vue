@@ -8,7 +8,7 @@
             :diagnosticos="diagnosticos"
             :IdClasificacionDx="IdClasificacionDx"
             :SubClasificacionesDx="SubClasificacionesDx"
-          
+            :GeneraHis="GeneraHis"
             class="pa-3"
         />
         <ResourceList ref="resourceList"
@@ -35,7 +35,8 @@ export default {
         items: { type: Array, default: () => [] },
         diagnosticos: { type: Array, default: () => [] },      
         atencion:{type:Object,default:()=>{}},
-        IdClasificacionDx: { type: Number },  
+        IdClasificacionDx: { type: Number },
+        GeneraHis: { type: Boolean },  
     },
 
     components: {

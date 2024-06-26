@@ -8,6 +8,7 @@
             :items="diagnosticos"
             :IdFuenteFinanciamiento="atencion.IdFuenteFinanciamiento"
             :OtrasActividades="OtrasActividades"
+            :GeneraHis="atencion.GeneraHis"
         />
     </div>
 </template>

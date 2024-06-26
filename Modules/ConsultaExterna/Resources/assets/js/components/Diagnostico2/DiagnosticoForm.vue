@@ -40,7 +40,7 @@
                     </v-col>
 
                     <!-- campo lab -->
-                    <v-col cols="12">
+                    <v-col cols="12" v-if="GeneraHis">
                         <v-autocomplete dense outlined clearable
                             :loading="loadingMeta"
                             :items="meta.hisLab"
@@ -55,7 +55,7 @@
                     </v-col>
 
                     <!-- campo lab2 -->
-                    <v-col cols="12">
+                    <v-col cols="12" v-if="GeneraHis">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
@@ -69,7 +69,7 @@
                     </v-col>
 
                     <!-- campo lab3 -->
-                    <v-col cols="12">
+                    <v-col cols="12" v-if="GeneraHis">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
@@ -141,6 +141,7 @@ export default {
         SubClasificacionesDx: { type: Array, default: () => [] },
         items: { type: Array, default: () => [] },
         OtrasActividades: { type: Array, default: () => [] },
+        GeneraHis: { type: Boolean },
     },
 
     components: {
@@ -214,6 +215,7 @@ export default {
 
     mounted(){
         this.getMeta();
+        console.log('generaHis::'+this.GeneraHis);
     },
 
     methods: {
@@ -257,13 +259,13 @@ export default {
 
         async onSubmit() {
 
-            /*if(this.OtrasActividades.length > 0){
+            if(this.OtrasActividades.length > 0){
                 this.$store.dispatch("SWAL_MESSAGE", {
                     title: "",
                     message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico, esas actividades deberán ser registradas en los procedimientos',
                     });
                 return false;
-            }*/
+            }
 
             this.form.IdAtencion = this.IdAtencion
             this.form.IdClasificacionDx = this.IdClasificacionDx

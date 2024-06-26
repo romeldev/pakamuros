@@ -9,24 +9,11 @@
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="procedimientos"
                 :atencion="atencion"
-                :IdClasificacionDx="1"            
+                :IdClasificacionDx="1"
+                :GeneraHis="atencion.GeneraHis"            
             />
         </v-col>
 
-        <!-- Otras Actividades para His -->
-        <v-col cols="12">
-            <OtrasActividades ref="OtrasActividades"
-                :IdAtencion="atencion.IdAtencion"
-                :IdPaciente="atencion.IdPaciente"
-                :IdServicio="atencion.IdServicioIngreso"
-                :IdMedico="atencion.IdMedicoIngreso"
-                :items="OtrasActividades"
-                :Diagnosticos="diagnosticos"
-                :readMode="!ateCeEditable"
-                :SubClasificacionesDx="SubClasificacionesDx"
-            />
-        </v-col>
-        
     </v-row>
 </template>
 
@@ -34,12 +21,10 @@
 
 import { mapState } from 'vuex'
 import Procedimientos from '../../components/Procedimiento/Index.vue'
-import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
 
 export default {
     components: {
         Procedimientos,
-        OtrasActividades
     },
 
     computed: {
@@ -48,9 +33,6 @@ export default {
             diagnosticos: (state) => state.externa.atencion.diagnosticos,
             procedimientos: (state) => state.externa.atencion.procedimientos,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
-            SubClasificacionesDx: state => state.repo.maestras.subclasificacionesDx, // agregado
-            OtrasActividades: state => state.externa.atencion.otrasActividades, //agregado
-
             
         }),
     },

@@ -91426,6 +91426,9 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       "default": function _default() {
         return [];
       }
+    },
+    GeneraHis: {
+      type: Boolean
     }
   },
   components: {
@@ -91491,6 +91494,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   mounted: function mounted() {
     this.getMeta();
+    console.log('generaHis::' + this.GeneraHis);
   },
   methods: {
     changeDiagnostico: function changeDiagnostico(data) {
@@ -91536,24 +91540,26 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              /*if(this.OtrasActividades.length > 0){
-                  this.$store.dispatch("SWAL_MESSAGE", {
-                      title: "",
-                      message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico, esas actividades deberán ser registradas en los procedimientos',
-                      });
-                  return false;
-              }*/
-
+              if (!(_this3.OtrasActividades.length > 0)) {
+                _context.next = 3;
+                break;
+              }
+              _this3.$store.dispatch("SWAL_MESSAGE", {
+                title: "",
+                message: 'La atención tiene registrada actividades His, si va a registrar Diagnóstico, esas actividades deberán ser registradas en los procedimientos'
+              });
+              return _context.abrupt("return", false);
+            case 3:
               _this3.form.IdAtencion = _this3.IdAtencion;
               _this3.form.IdClasificacionDx = _this3.IdClasificacionDx;
-              _context.prev = 2;
+              _context.prev = 5;
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "".concat(_this3.apiResource) : "".concat(_this3.apiResource, "/").concat(_this3.form.IdAtencionDiagnostico);
-              _context.next = 9;
+              _context.next = 12;
               return _this3.form.submit(method, url);
-            case 9:
+            case 12:
               _yield$_this3$form$su = _context.sent;
               data = _yield$_this3$form$su.data;
               // return
@@ -91577,21 +91583,21 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
                 });
               }
               _this3.close();
-              _context.next = 18;
+              _context.next = 21;
               break;
-            case 15:
-              _context.prev = 15;
-              _context.t0 = _context["catch"](2);
-              _this3.$toast('error', _context.t0.message);
             case 18:
               _context.prev = 18;
-              _this3.saving = false;
-              return _context.finish(18);
+              _context.t0 = _context["catch"](5);
+              _this3.$toast('error', _context.t0.message);
             case 21:
+              _context.prev = 21;
+              _this3.saving = false;
+              return _context.finish(21);
+            case 24:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[2, 15, 18, 21]]);
+        }, _callee, null, [[5, 18, 21, 24]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -91671,6 +91677,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    GeneraHis: {
+      type: Boolean
     }
   },
   data: function data() {
@@ -91679,45 +91688,18 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       title: 'DIAGNÓSTICOS',
       loading: false,
       form: new Form({}),
-      headers: [{
-        text: 'Codigo',
-        value: 'Codigo',
-        align: 'center',
-        width: 100
-      }, {
-        text: 'Codigo SIS',
-        value: 'CodigoSis',
-        align: 'center',
-        width: 100
-      }, {
-        text: 'Descripcion',
-        value: 'Diagnostico'
-      }, {
-        text: 'Tipo Dx',
-        value: 'IdSubClasificacionDx',
-        width: 120,
-        align: 'center'
-      }, {
-        text: 'Lab 1',
-        value: 'HisLab.Valor',
-        width: 80,
-        align: 'center'
-      }, {
-        text: 'Lab 2',
-        value: 'HisLab2.Valor',
-        width: 80,
-        align: 'center'
-      }, {
-        text: 'Lab 3',
-        value: 'HisLab3.Valor',
-        width: 80,
-        align: 'center'
-      }, {
-        text: '',
-        value: 'actions',
-        width: 100,
-        align: 'center'
-      }],
+      /*headers: [
+          { text: 'Codigo', value: 'Codigo', align: 'center', width: 100 },
+          { text: 'Codigo SIS', value: 'CodigoSis', align: 'center', width: 100 },
+          { text: 'Descripcion', value: 'Diagnostico' },
+          { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
+          { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
+          { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
+          { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' },
+          
+          { text: '', value: 'actions', width: 100, align: 'center' },
+      ],*/
+
       deleting: -1,
       updating: []
     };
@@ -91744,6 +91726,52 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           return y.CodigoSis == x.CodigoSis;
         }) === index;
       });
+    },
+    headers: function headers() {
+      var headers = [{
+        text: 'Codigo',
+        value: 'Codigo',
+        align: 'center',
+        width: 100
+      }, {
+        text: 'Codigo SIS',
+        value: 'CodigoSis',
+        align: 'center',
+        width: 100
+      }, {
+        text: 'Descripcion',
+        value: 'Diagnostico'
+      }, {
+        text: 'Tipo Dx',
+        value: 'IdSubClasificacionDx',
+        width: 120,
+        align: 'center'
+      }];
+      if (this.GeneraHis) {
+        headers.push({
+          text: 'Lab 1',
+          value: 'HisLab.Valor',
+          width: 80,
+          align: 'center'
+        }, {
+          text: 'Lab 2',
+          value: 'HisLab2.Valor',
+          width: 80,
+          align: 'center'
+        }, {
+          text: 'Lab 3',
+          value: 'HisLab3.Valor',
+          width: 80,
+          align: 'center'
+        });
+      }
+      headers.push({
+        text: '',
+        value: 'actions',
+        width: 100,
+        align: 'center'
+      });
+      return headers;
     }
   },
   methods: {
@@ -91954,6 +91982,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       "default": function _default() {
         return [];
       }
+    },
+    GeneraHis: {
+      type: Boolean
     }
   },
   components: {
@@ -93237,6 +93268,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     IdClasificacionDx: {
       type: Number
+    },
+    GeneraHis: {
+      type: Boolean
     }
   },
   components: {
@@ -93289,6 +93323,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       "default": function _default() {
         return [];
       }
+    },
+    GeneraHis: {
+      type: Boolean
     }
   },
   components: {
@@ -95774,6 +95811,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _components_ApoyoDx_Index_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../../components/ApoyoDx/Index.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/ApoyoDx/Index.vue");
 /* harmony import */ var _moduleCommon_components_SolicitudProcedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! @moduleCommon/components/SolicitudProcedimiento/Index.vue */ "./Modules/Common/Resources/assets/js/components/SolicitudProcedimiento/Index.vue");
 /* harmony import */ var _moduleReh_components_OrdenTerapia_Index_vue__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! @moduleReh/components/OrdenTerapia/Index.vue */ "./Modules/Rehabilitacion/Resources/assets/js/components/OrdenTerapia/Index.vue");
+/* harmony import */ var _moduleHis_views_OtrasActividades_vue__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(/*! @moduleHis/views/OtrasActividades.vue */ "./Modules/His/Resources/assets/js/views/OtrasActividades.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -95785,15 +95823,14 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 
 
 
-//import OtrasActividades from '@moduleHis/views/OtrasActividades.vue'
 
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
     Recetas: _components_Receta_Index_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
     ApoyoDx: _components_ApoyoDx_Index_vue__WEBPACK_IMPORTED_MODULE_2__["default"],
     SolicitudesProcedimientos: _moduleCommon_components_SolicitudProcedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_3__["default"],
-    OrdenTerapias: _moduleReh_components_OrdenTerapia_Index_vue__WEBPACK_IMPORTED_MODULE_4__["default"]
-    //OtrasActividades
+    OrdenTerapias: _moduleReh_components_OrdenTerapia_Index_vue__WEBPACK_IMPORTED_MODULE_4__["default"],
+    OtrasActividades: _moduleHis_views_OtrasActividades_vue__WEBPACK_IMPORTED_MODULE_5__["default"]
   },
   data: function data() {
     return {};
@@ -95907,7 +95944,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var vuex__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! vuex */ "./node_modules/vuex/dist/vuex.esm.js");
 /* harmony import */ var _components_Procedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../../components/Procedimiento/Index.vue */ "./Modules/ConsultaExterna/Resources/assets/js/components/Procedimiento/Index.vue");
-/* harmony import */ var _moduleHis_views_OtrasActividades_vue__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! @moduleHis/views/OtrasActividades.vue */ "./Modules/His/Resources/assets/js/views/OtrasActividades.vue");
 function _typeof(o) { "@babel/helpers - typeof"; return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function (o) { return typeof o; } : function (o) { return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o; }, _typeof(o); }
 function ownKeys(e, r) { var t = Object.keys(e); if (Object.getOwnPropertySymbols) { var o = Object.getOwnPropertySymbols(e); r && (o = o.filter(function (r) { return Object.getOwnPropertyDescriptor(e, r).enumerable; })), t.push.apply(t, o); } return t; }
 function _objectSpread(e) { for (var r = 1; r < arguments.length; r++) { var t = null != arguments[r] ? arguments[r] : {}; r % 2 ? ownKeys(Object(t), !0).forEach(function (r) { _defineProperty(e, r, t[r]); }) : Object.getOwnPropertyDescriptors ? Object.defineProperties(e, Object.getOwnPropertyDescriptors(t)) : ownKeys(Object(t)).forEach(function (r) { Object.defineProperty(e, r, Object.getOwnPropertyDescriptor(t, r)); }); } return e; }
@@ -95916,11 +95952,9 @@ function _toPropertyKey(arg) { var key = _toPrimitive(arg, "string"); return _ty
 function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input === null) return input; var prim = input[Symbol.toPrimitive]; if (prim !== undefined) { var res = prim.call(input, hint || "default"); if (_typeof(res) !== "object") return res; throw new TypeError("@@toPrimitive must return a primitive value."); } return (hint === "string" ? String : Number)(input); }
 
 
-
 /* harmony default export */ __webpack_exports__["default"] = ({
   components: {
-    Procedimientos: _components_Procedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_1__["default"],
-    OtrasActividades: _moduleHis_views_OtrasActividades_vue__WEBPACK_IMPORTED_MODULE_2__["default"]
+    Procedimientos: _components_Procedimiento_Index_vue__WEBPACK_IMPORTED_MODULE_1__["default"]
   },
   computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     atencion: function atencion(state) {
@@ -95934,14 +95968,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     atencionFechaExacta: function atencionFechaExacta(state) {
       return state.system.config.AtencionCeFechaExacta == '1';
-    },
-    SubClasificacionesDx: function SubClasificacionesDx(state) {
-      return state.repo.maestras.subclasificacionesDx;
-    },
-    // agregado
-    OtrasActividades: function OtrasActividades(state) {
-      return state.externa.atencion.otrasActividades;
-    } //agregado
+    }
   }))
 });
 
@@ -216680,7 +216707,7 @@ var render = function render() {
       },
       expression: "form.IdSubClasificacionDx"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -216704,7 +216731,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -216727,7 +216754,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab2"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -216750,7 +216777,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab3"
     }
-  })], 1), _vm._v(" "), _vm.form.errors.any() ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.form.errors.any() ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -217026,7 +217053,8 @@ var render = function render() {
       SubClasificacionesDx: _vm.SubClasificacionesDx,
       IdFuenteFinanciamiento: _vm.IdFuenteFinanciamiento,
       items: _vm.items,
-      OtrasActividades: _vm.OtrasActividades
+      OtrasActividades: _vm.OtrasActividades,
+      GeneraHis: _vm.GeneraHis
     },
     on: {
       submited: function submited($event) {
@@ -217040,7 +217068,8 @@ var render = function render() {
       IdClasificacionDx: _vm.IdClasificacionDx,
       SubClasificacionesDx: _vm.SubClasificacionesDx,
       IdAtencion: _vm.IdAtencion,
-      items: _vm.items
+      items: _vm.items,
+      GeneraHis: _vm.GeneraHis
     },
     on: {
       "click:crud": function clickCrud($event) {
@@ -218640,7 +218669,8 @@ var render = function render() {
       IdPuntoCarga: _vm.IdPuntoCarga,
       diagnosticos: _vm.diagnosticos,
       IdClasificacionDx: _vm.IdClasificacionDx,
-      SubClasificacionesDx: _vm.SubClasificacionesDx
+      SubClasificacionesDx: _vm.SubClasificacionesDx,
+      GeneraHis: _vm.GeneraHis
     },
     on: {
       submited: function submited($event) {
@@ -218767,7 +218797,7 @@ var render = function render() {
       },
       expression: "form.IdDiagnostico"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "2"
@@ -218791,10 +218821,10 @@ var render = function render() {
       },
       expression: "form.IdSubclasificacionDx"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "2"
+      sm: _vm.GeneraHis ? 2 : 3
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -218817,7 +218847,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: "2"
+      sm: _vm.GeneraHis ? 2 : 3
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -218837,7 +218867,7 @@ var render = function render() {
       },
       expression: "form.CantidadEjecutada"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -218860,7 +218890,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -218883,7 +218913,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab2"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -218906,7 +218936,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab3"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -221079,7 +221109,8 @@ var render = function render() {
       IdClasificacionDx: 1,
       items: _vm.diagnosticos,
       IdFuenteFinanciamiento: _vm.atencion.IdFuenteFinanciamiento,
-      OtrasActividades: _vm.OtrasActividades
+      OtrasActividades: _vm.OtrasActividades,
+      GeneraHis: _vm.atencion.GeneraHis
     }
   })], 1);
 };
@@ -221451,7 +221482,24 @@ var render = function render() {
       Diagnosticos: _vm.diagnosticos,
       readMode: _vm.readonly
     }
-  })], 1)], 1);
+  })], 1), _vm._v(" "), _vm.diagnosticos.length === 0 ? _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("OtrasActividades", {
+    ref: "OtrasActividades",
+    attrs: {
+      readonly: _vm.readonly,
+      IdAtencion: _vm.atencion.IdAtencion,
+      IdPaciente: _vm.atencion.IdPaciente,
+      IdServicio: _vm.atencion.IdServicioIngreso,
+      IdMedico: _vm.atencion.IdMedicoIngreso,
+      items: _vm.OtrasActividades,
+      Diagnosticos: _vm.diagnosticos,
+      readMode: _vm.readonly,
+      SubClasificacionesDx: _vm.SubClasificacionesDx
+    }
+  })], 1) : _vm._e()], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -221518,23 +221566,8 @@ var render = function render() {
       IdPuntoCarga: _vm.atencion.IdPuntoCargaSI,
       items: _vm.procedimientos,
       atencion: _vm.atencion,
-      IdClasificacionDx: 1
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("OtrasActividades", {
-    ref: "OtrasActividades",
-    attrs: {
-      IdAtencion: _vm.atencion.IdAtencion,
-      IdPaciente: _vm.atencion.IdPaciente,
-      IdServicio: _vm.atencion.IdServicioIngreso,
-      IdMedico: _vm.atencion.IdMedicoIngreso,
-      items: _vm.OtrasActividades,
-      Diagnosticos: _vm.diagnosticos,
-      readMode: !_vm.ateCeEditable,
-      SubClasificacionesDx: _vm.SubClasificacionesDx
+      IdClasificacionDx: 1,
+      GeneraHis: _vm.atencion.GeneraHis
     }
   })], 1)], 1);
 };
@@ -256674,6 +256707,27 @@ var render = function render() {
         _vm.$set(_vm.form, "GeneraOrden", $$v);
       },
       expression: "form.GeneraOrden"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    staticClass: "py-0",
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-checkbox", {
+    staticClass: "custom-checkbox",
+    attrs: {
+      dense: "",
+      label: "Usa His de Programas",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("HisProgramas"),
+      "error-messages": _vm.form.errors.get("HisProgramas")
+    },
+    model: {
+      value: _vm.form.HisProgramas,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "HisProgramas", $$v);
+      },
+      expression: "form.HisProgramas"
     }
   })], 1)], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
     attrs: {

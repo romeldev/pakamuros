@@ -190,6 +190,7 @@ export default {
 
         async onSubmit() {
             try {
+
                 this.saving = true
                 this.form.clear()
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
