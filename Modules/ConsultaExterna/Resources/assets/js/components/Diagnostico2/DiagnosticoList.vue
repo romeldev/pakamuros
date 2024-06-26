@@ -58,7 +58,7 @@
                     </template>
                     <template v-slot:[`item.actions`]="{ item }" >
                         <v-btn icon small
-                            v-if="!readonly"
+                            v-if="!readonly && HisProgramas"
                             @click="clickCrud('edit', item)"
                         >
                             <v-icon small>mdi-pencil</v-icon>
@@ -94,7 +94,7 @@ export default {
         items: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
-        GeneraHis: { type: Boolean },
+        HisProgramas: { type: Boolean },
     },
 
     data() {
@@ -149,19 +149,16 @@ export default {
                 { text: 'Descripcion', value: 'Diagnostico' },
                 { text: 'Tipo Dx', value: 'IdSubClasificacionDx', width: 120, align: 'center' },
             ];
-
-            if (this.GeneraHis) {
+            if (this.HisProgramas) {
                 headers.push(
                     { text: 'Lab 1', value: 'HisLab.Valor', width: 80, align: 'center' },
                     { text: 'Lab 2', value: 'HisLab2.Valor', width: 80, align: 'center' },
                     { text: 'Lab 3', value: 'HisLab3.Valor', width: 80, align: 'center' }
                 );
             }
-
             headers.push(
                 { text: '', value: 'actions', width: 100, align: 'center' }
             );
-
             return headers;
         }
     },

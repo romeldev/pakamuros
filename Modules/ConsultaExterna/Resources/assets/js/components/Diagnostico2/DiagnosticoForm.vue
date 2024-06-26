@@ -40,7 +40,7 @@
                     </v-col>
 
                     <!-- campo lab -->
-                    <v-col cols="12" v-if="GeneraHis">
+                    <v-col cols="12" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :loading="loadingMeta"
                             :items="meta.hisLab"
@@ -55,7 +55,7 @@
                     </v-col>
 
                     <!-- campo lab2 -->
-                    <v-col cols="12" v-if="GeneraHis">
+                    <v-col cols="12" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
@@ -69,7 +69,7 @@
                     </v-col>
 
                     <!-- campo lab3 -->
-                    <v-col cols="12" v-if="GeneraHis">
+                    <v-col cols="12" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
@@ -141,7 +141,7 @@ export default {
         SubClasificacionesDx: { type: Array, default: () => [] },
         items: { type: Array, default: () => [] },
         OtrasActividades: { type: Array, default: () => [] },
-        GeneraHis: { type: Boolean },
+        HisProgramas: { type: Boolean },
     },
 
     components: {

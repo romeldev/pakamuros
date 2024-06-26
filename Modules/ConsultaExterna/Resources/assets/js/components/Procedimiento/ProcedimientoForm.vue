@@ -31,7 +31,7 @@
                     </v-col>
 
                     <!-- tipo diagnostico -->
-                    <v-col cols="12" v-if="GeneraHis" sm="2">
+                    <v-col cols="12" v-if="HisProgramas" sm="2">
                         <v-select dense outlined 
                             :items="SubClasificacionesDx.filter(x => x.IdClasificacionDx==IdClasificacionDx)" 
                             label="Tipo"
@@ -43,7 +43,7 @@
                     </v-col>
 
                     <!-- CantidadSolicitada -->
-                    <v-col cols="12" :sm="GeneraHis ? 2 : 3">
+                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Solicitada"
                             v-model="form.CantidadSolicitada" hide-details="auto"
                             :error="form.errors.has('CantidadSolicitada')"
@@ -51,14 +51,14 @@
                     </v-col>
 
                     <!-- CantidadEjecutada -->
-                    <v-col cols="12" :sm="GeneraHis ? 2 : 3">
+                    <v-col cols="12" :sm="HisProgramas ? 2 : 3">
                         <v-text-field dense outlined type="number" min="1" label="Cant.Ejecutada"
                             v-model="form.CantidadEjecutada" hide-details="auto"
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
                      <!-- campo lab 1 -->
-                     <v-col cols="12" sm="4" v-if="GeneraHis">
+                     <v-col cols="12" sm="4" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 1"
@@ -71,7 +71,7 @@
                     </v-col>
 
                     <!-- campo lab 2 -->
-                    <v-col cols="12" sm="4" v-if="GeneraHis">
+                    <v-col cols="12" sm="4" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 2"
@@ -84,7 +84,7 @@
                     </v-col>
 
                     <!-- campo lab 3 -->
-                    <v-col cols="12" sm="4" v-if="GeneraHis">
+                    <v-col cols="12" sm="4" v-if="HisProgramas">
                         <v-autocomplete dense outlined clearable
                             :items="meta.hisLab"
                             label="Lab 3"
@@ -136,7 +136,7 @@ export default {
         diagnosticos: { type: Array, default: () => [] },
         IdClasificacionDx: { type: Number },
         SubClasificacionesDx: { type: Array, default: () => [] },
-        GeneraHis: { type: Boolean },
+        HisProgramas: { type: Boolean },
     },
 
     components: {

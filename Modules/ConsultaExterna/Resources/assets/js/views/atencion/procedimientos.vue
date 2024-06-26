@@ -10,7 +10,7 @@
                 :items="procedimientos"
                 :atencion="atencion"
                 :IdClasificacionDx="1"
-                :GeneraHis="atencion.GeneraHis"            
+                :HisProgramas="atencion.HisProgramas"            
             />
         </v-col>
 

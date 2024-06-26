@@ -152,7 +152,7 @@ class AtencionShowResource extends JsonResource
 
             //OTRAS ACTIVIDADES HIS
             'OtrasActividades' => OtraActividadResource::collection($this->OtrasActividades),
-            'GeneraHis'=> false,
+            'HisProgramas'=> $this->ServicioIngreso->HisProgramas,
         ];
     }
 }

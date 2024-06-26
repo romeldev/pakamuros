@@ -91427,7 +91427,7 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         return [];
       }
     },
-    GeneraHis: {
+    HisProgramas: {
       type: Boolean
     }
   },
@@ -91678,7 +91678,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return [];
       }
     },
-    GeneraHis: {
+    HisProgramas: {
       type: Boolean
     }
   },
@@ -91747,7 +91747,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         width: 120,
         align: 'center'
       }];
-      if (this.GeneraHis) {
+      if (this.HisProgramas) {
         headers.push({
           text: 'Lab 1',
           value: 'HisLab.Valor',
@@ -91983,7 +91983,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return [];
       }
     },
-    GeneraHis: {
+    HisProgramas: {
       type: Boolean
     }
   },
@@ -93269,7 +93269,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     IdClasificacionDx: {
       type: Number
     },
-    GeneraHis: {
+    HisProgramas: {
       type: Boolean
     }
   },
@@ -93324,7 +93324,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return [];
       }
     },
-    GeneraHis: {
+    HisProgramas: {
       type: Boolean
     }
   },
@@ -126277,7 +126277,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         SincronizaLab: null,
         ServiciosSis: [],
         GeneraFuaEnBuzon: false,
-        GeneraOrden: false
+        GeneraOrden: false,
+        HisProgramas: false
       }),
       meta: {
         servicios: [],
@@ -216730,7 +216731,7 @@ var render = function render() {
       },
       expression: "form.IdSubClasificacionDx"
     }
-  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -216754,7 +216755,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -216777,7 +216778,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab2"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -217006,7 +217007,7 @@ var render = function render() {
       key: "item.actions",
       fn: function fn(_ref4) {
         var item = _ref4.item;
-        return [!_vm.readonly ? _c("v-btn", {
+        return [!_vm.readonly && _vm.HisProgramas ? _c("v-btn", {
           attrs: {
             icon: "",
             small: ""
@@ -217077,7 +217078,7 @@ var render = function render() {
       IdFuenteFinanciamiento: _vm.IdFuenteFinanciamiento,
       items: _vm.items,
       OtrasActividades: _vm.OtrasActividades,
-      GeneraHis: _vm.GeneraHis
+      HisProgramas: _vm.HisProgramas
     },
     on: {
       submited: function submited($event) {
@@ -217092,7 +217093,7 @@ var render = function render() {
       SubClasificacionesDx: _vm.SubClasificacionesDx,
       IdAtencion: _vm.IdAtencion,
       items: _vm.items,
-      GeneraHis: _vm.GeneraHis
+      HisProgramas: _vm.HisProgramas
     },
     on: {
       "click:crud": function clickCrud($event) {
@@ -218693,7 +218694,7 @@ var render = function render() {
       diagnosticos: _vm.diagnosticos,
       IdClasificacionDx: _vm.IdClasificacionDx,
       SubClasificacionesDx: _vm.SubClasificacionesDx,
-      GeneraHis: _vm.GeneraHis
+      HisProgramas: _vm.HisProgramas
     },
     on: {
       submited: function submited($event) {
@@ -218820,7 +218821,7 @@ var render = function render() {
       },
       expression: "form.IdDiagnostico"
     }
-  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "2"
@@ -218847,7 +218848,7 @@ var render = function render() {
   })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: _vm.GeneraHis ? 2 : 3
+      sm: _vm.HisProgramas ? 2 : 3
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -218870,7 +218871,7 @@ var render = function render() {
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
-      sm: _vm.GeneraHis ? 2 : 3
+      sm: _vm.HisProgramas ? 2 : 3
     }
   }, [_c("v-text-field", {
     attrs: {
@@ -218890,7 +218891,7 @@ var render = function render() {
       },
       expression: "form.CantidadEjecutada"
     }
-  })], 1), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -218913,7 +218914,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -218936,7 +218937,7 @@ var render = function render() {
       },
       expression: "form.IdHisLab2"
     }
-  })], 1) : _vm._e(), _vm._v(" "), _vm.GeneraHis ? _c("v-col", {
+  })], 1) : _vm._e(), _vm._v(" "), _vm.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12",
       sm: "4"
@@ -221133,7 +221134,7 @@ var render = function render() {
       items: _vm.diagnosticos,
       IdFuenteFinanciamiento: _vm.atencion.IdFuenteFinanciamiento,
       OtrasActividades: _vm.OtrasActividades,
-      GeneraHis: _vm.atencion.GeneraHis
+      HisProgramas: _vm.atencion.HisProgramas
     }
   })], 1);
 };
@@ -221590,7 +221591,7 @@ var render = function render() {
       items: _vm.procedimientos,
       atencion: _vm.atencion,
       IdClasificacionDx: 1,
-      GeneraHis: _vm.atencion.GeneraHis
+      HisProgramas: _vm.atencion.HisProgramas
     }
   })], 1)], 1);
 };
@@ -558139,7 +558140,7 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony default export */ __webpack_exports__["default"] = ({
   icon: "mdi-file-document",
   clave: "CONSULTA EXTERNA",
-  title: "His",
+  title: "His Programas",
   color: "",
   items: [{
     icon: "mdi-file-document-multiple",

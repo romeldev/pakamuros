@@ -79,6 +79,7 @@ class Consultorio  extends ModelSIGH
         'TiempoPromedioAtencion' => 'integer',
         'SincronizaLab'=>'boolean',
         'GeneraFuaEnBuzon'=>'boolean',
+        'HisProgramas' => 'boolean',
     ];
 
     public function scopeDisplaySelect($builder)
@@ -145,6 +146,7 @@ class Consultorio  extends ModelSIGH
         $this->GeneraFuaEnBuzon = $request->GeneraFuaEnBuzon;
         $this->SincronizaLab=$request->SincronizaLab;
         $this->GeneraOrden = $request->GeneraOrden;
+        $this->HisProgramas = $request->HisProgramas;
 
         $this->save();
 

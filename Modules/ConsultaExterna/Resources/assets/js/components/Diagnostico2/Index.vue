@@ -8,7 +8,7 @@
             :IdFuenteFinanciamiento="IdFuenteFinanciamiento"
             :items="items"
             :OtrasActividades="OtrasActividades"
-            :GeneraHis="GeneraHis"
+            :HisProgramas="HisProgramas"
         />
         <ResourceList ref="resourceList"
             :readonly="readonly"
@@ -17,7 +17,7 @@
             :SubClasificacionesDx="SubClasificacionesDx"
             :IdAtencion="IdAtencion"
             :items="items"
-            :GeneraHis="GeneraHis"
+            :HisProgramas="HisProgramas"
         />
     </div>
 </template>
@@ -36,7 +36,7 @@ export default {
         IdFuenteFinanciamiento: { type: Number },
         items: { type: Array, default: () => [] },
         OtrasActividades: { type: Array, default: () => [] },
-        GeneraHis: { type: Boolean },
+        HisProgramas: { type: Boolean },
     },
 
     components: {

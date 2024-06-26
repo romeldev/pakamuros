@@ -1,7 +1,7 @@
 export default {
     icon: "mdi-file-document",
     clave: "CONSULTA EXTERNA",
-    title: "His",
+    title: "His Programas",
     color: "",
     items: [
         {

@@ -462,6 +462,7 @@ export default {
                 ServiciosSis: [],
                 GeneraFuaEnBuzon: false,
                 GeneraOrden: false,
+                HisProgramas: false,
             }),
 
             meta: {
