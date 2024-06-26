@@ -37,4 +37,27 @@ class ReporteHospiEmergenciaController extends Controller
         return Excel::download(new HospiEmergenciaExport($data), "PRODUCCIÓN-{$year}-{$month}.xlsx");
 
     }
+    // public function exportarexcel(Request $request)
+    // {
+    //     $year = (int) $request->periodo;  // Cast a entero
+    //     $month = (int) $request->periodo;  // Cast a entero
+ 
+ 
+    //     // $dt = new Carbon($request->fecha . "-01");
+    //     // $day = $dt->day;
+    //     // $month = $dt->month;
+    //     // $year = $dt->year;
+    //     setlocale(LC_ALL, 'es_ES');
+ 
+    //     $raw = DB::connection('sigh')->table('REPORTEEMERGENCIAS3')
+    //     ->whereRaw("YEAR(CONVERT(DATE, FECEGR, 103)) = ?", [$year])
+    //     ->whereRaw("YEAR(CONVERT(DATE, FECEGR, 103)) = ?", [$month])
+      
+    //     ->get();
+    //     $data = collect($raw);
+   
+
+    //     return Excel::download(new HospiEmergenciaExport($data), "PRODUCCIÓN-{$year}-{$month}.xlsx");
+
+    // }
 }
