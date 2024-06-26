@@ -55,19 +55,17 @@
                         readonly
                     >
                         <template #append>
-                                <v-icon @click="onToken('copy')" v-if="!!form.pkc_token_value" title="Copiar">mdi-content-copy</v-icon>
-                                <v-icon @click="onToken('regenerate')" v-if="!!form.pkc_token_value" title="Regenerar">mdi-reload</v-icon>
-                                <v-icon @click="onToken('generate')" v-if="!form.pkc_token_value" title="Generar">mdi-auto-fix</v-icon>
+                                <v-icon @click="onCopy('copy')" v-if="!!form.pkc_token_value" title="Copiar">mdi-content-copy</v-icon>
+                                <v-icon :loading="generatingToken" @click="onGenerateToken()" v-if="!!form.pkc_token_value" title="Regenerar">mdi-reload</v-icon>
+                                <v-icon :loading="generatingToken" @click="onGenerateToken()" v-if="!form.pkc_token_value" title="Generar">mdi-auto-fix</v-icon>
                         </template>
                     </v-text-field>
                 </v-col>
 
                 <v-col cols="12" class="d-flex">
                     <v-spacer></v-spacer>
-                    <v-btn text color="primary" @click="onSavePkc()" :loading="savingPkc">Guardar</v-btn>
+                    <v-btn text color="primary" @click="onSaveConfigPkc()" :loading="savingPkc">Guardar</v-btn>
                 </v-col>
-                
-                
             </v-row>
 
 
@@ -183,6 +181,7 @@ export default {
 
 
             savingPkc: false,
+            generatingToken: false,
         }
     },
 
@@ -191,6 +190,7 @@ export default {
             deep: true,
             immediate: true,
             handler: function (val) {
+                console.log('watch', val)
                 if(Object.keys(val).length > 0){
                     this.form.fill(val)
                 }
@@ -199,14 +199,12 @@ export default {
     },
 
     methods: {
-        async onSavePkc() {
+        async onSaveConfigPkc() {
             try {
                 this.savingPkc = true;
-
-                const { data } = await this.form.put(`/interop/config-pkc`);
+                const { data } = await this.form.put(`/interop/config/pkc`);
                 this.$emit('input', data.data);
-                this.$toast('success', 'Conexion PKCENTER guardada!')
-
+                this.$toast('success', 'Configuración PKCENTER guardada!')
             } catch (error) {
                 this.$toast('error', 'Ocurrió un error al guardar la configuración');
             } finally {
@@ -249,10 +247,20 @@ export default {
             }
         },
 
-        async onToken(action)
-        {
+        async onToken(action){
             console.log('onToken', action)
-        }
+        },
+
+        async onGenerateToken(){
+            try {
+                this.generatingToken = true;
+                const { data } = await axios.put(`/interop/config/generate-token`);
+            } catch (error) {
+                this.$toast('error', 'Ocurrió un error al cargar al generar el token');
+            } finally {
+                this.generatingToken = false;
+            }
+        },
     },
 }
 </script>

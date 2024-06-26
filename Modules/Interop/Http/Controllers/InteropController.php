@@ -2,16 +2,28 @@
 
 namespace Modules\Interop\Http\Controllers;
 
+use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\Interop\Http\Requests\InteropRequest;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Models\Establecimiento;
+use Modules\Interop\Http\Requests\InteropConfigPkcRequest;
 use Modules\Interop\Http\Resources\InteropResource;
 use Modules\Interop\Models\Interop;
-use Illuminate\Support\Facades\DB;
-use Modules\Interop\Http\Requests\InteropConfigPkcRequest;
 
 class InteropController extends Controller
 {
+    public function test(Request $request)
+    {
+        $estab = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
+
+        return response()->json([
+            'status' => 'success',
+            'message' => 'Conexión exitosa al establecimiento de salud ' . $estab->Nombre.' ('.$estab->Codigo.')',
+            'data' => $request->all(),
+        ]);
+    }
+
     public function saveConfigPkc(InteropConfigPkcRequest $request)
     {
         $interop = Interop::firstOrNew();
@@ -28,40 +40,14 @@ class InteropController extends Controller
         }
     }
 
-    public function saveConfig(InteropRequest $request)
+    public function generateToken(Request $request)
     {
-        DB::beginTransaction();
-        try {
-            $interop = (new Interop())->saveData($request);
-            // return new InteropResource($interop);
-            DB::commit();
-            return new InteropResource($interop);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+        $interop = Interop::firstOrNew();
 
-    public function updateConfig(InteropRequest $request, Interop $interop)
-    {
-        DB::beginTransaction();
-        try {
-            $interop->saveData($request);
-            // return new InteropResource($interop);
-            DB::commit();
-            return new InteropResource($interop);
-        } catch (\Exception $e) {
-            DB::rollBack();
-            return response()->json($e->getMessage(), 500);
-        }
-    }
+        $res = $interop->generateToken();
 
-    public function showClientCredential(Interop $interop)
-    {
-        return response()->json(['data' => [
-            'client_id' => $interop->oauthClient->id,
-            'client_secret' => $interop->oauthClient->secret,
-            'grant_type' => 'client_credentials',
-        ]]);
+        dd('finalizado', $res);
+
+        return new InteropResource($interop);
     }
 }

@@ -1,6 +1,8 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Modules\Interop\Http\Controllers\InteropController;
+use Modules\Maestro\Http\Controllers\MaestroController;
 
 /*
 |--------------------------------------------------------------------------
@@ -19,7 +21,11 @@ DB::listen(function($e){
 
 Route::get('logs', [\Rap2hpoutre\LaravelLogViewer\LogViewerController::class, 'index'])->middleware('watch.logs');
 
-Route::get('/test', 'TestController@index');
+// Route::get('/test', '\Modules\Interop\Http\Controllers\InteropController@test');
+// Route::get('/test', [MaestroController::class, 'index']);
+Route::get('/test', [InteropController::class, 'test']);
+
+
 Route::get('/dev', 'TestController@index');
 
 Route::view('fua', 'consultaexterna::fua');

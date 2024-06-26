@@ -574,3 +574,8 @@ function writeHtml($value)
 {
     return nl2br($value ?? '');
 }
+
+function isIp($value)
+{
+    return filter_var($value, FILTER_VALIDATE_IP) ? true : false;
+}

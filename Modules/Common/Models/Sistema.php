@@ -3,6 +3,7 @@ namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
 use Illuminate\Support\Facades\Storage;
+use Modules\Interop\Models\Interop;
 
 class Sistema extends ModelSIGH {
 
@@ -18,6 +19,10 @@ class Sistema extends ModelSIGH {
         $this->parametros = Parametro::all();
     }
 
+    public function getInterop()
+    {
+        return Interop::firstOrNew();
+    }
 
     public function getValue($key)
     {

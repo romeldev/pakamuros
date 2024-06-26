@@ -29,5 +29,6 @@
     "Odonto": true,
     "OpenClinic": true,
     "HL7": true,
-    "Reporte": true
+    "Reporte": true,
+    "Interop": true
 }

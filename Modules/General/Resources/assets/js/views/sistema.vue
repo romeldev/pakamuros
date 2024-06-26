@@ -1,6 +1,9 @@
 <template>
     <v-row class="pa-3">
         <v-col cols="12" sm="6">
+            <ConfigInterop :data-form="form.Interop" @input="updateInterop"/>
+        </v-col>
+        <v-col cols="12" sm="6">
             <General :data-form="form.General" @update="updateGeneral"/>
         </v-col>
         <v-col cols="12" sm="6">
@@ -46,6 +49,7 @@ import Refcon from '../components/Sistema/Refcon.vue'
 import PkCenter from '../components/Sistema/PkCenter.vue'
 import Arfsis from '../components/Sistema/Arfsis.vue'
 import SystemUpdate from '../components/Sistema/SystemUpdate.vue'
+import ConfigInterop from '../components/Sistema/ConfigInterop.vue'
 
 export default {
     components: {
@@ -60,6 +64,7 @@ export default {
         PkCenter,
         Arfsis,
         SystemUpdate,
+        ConfigInterop,
     },
 
     data() {
@@ -74,6 +79,7 @@ export default {
                 Refcon: {},
                 PkCenter: {},
                 Arfsis: {},
+                Interop: {},
             })
         }
     },
@@ -117,6 +123,10 @@ export default {
 
         updateArfsis(data) {
             this.form.Arfsis = data
+        },
+
+        updateInterop(data) {
+            this.form.Interop = data
         },
 
         async getData() {

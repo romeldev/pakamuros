@@ -3,6 +3,7 @@
 namespace Modules\Common\Http\Resources;
 
 use Illuminate\Http\Resources\Json\JsonResource;
+use Modules\Interop\Http\Resources\InteropResource;
 
 class SistemaResource extends JsonResource
 {
@@ -24,6 +25,8 @@ class SistemaResource extends JsonResource
             'Refcon' => $this->Refcon,
             'PkCenter' => $this->PkCenter,
             'Arfsis' => $this->Arfsis,
+
+            'Interop' => new InteropResource($this->getInterop()),
         ];
     }
 }
