@@ -7,6 +7,8 @@ const mixin = {
 
         ...mapState({
             atencionCe: state => state.externa.atencion.atencion,
+            consultaCe: (state) => state.externa.atencion.consulta,
+            triajeCe: (state) => state.externa.atencion.atencion.Triaje,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
 
 
@@ -28,13 +30,11 @@ const mixin = {
             // Validar que el fua sea editable (Abierto y Observado)
             const fuaEditable = atencion.IdFua? [1, 5].includes(atencion.IdEstadoFua): true
 
-            // return {
-            //     esDiaAtencion,
-            //     esMedicoAtencion,
-            //     fuaEditable,
-            // }
-
             return esDiaAtencion && esMedicoAtencion && fuaEditable
+        },
+
+        pacienteEsGestante(){
+            return this.triajeCe.CondicionMaterna == 1
         },
 
         ateEmTieneAlta() {
@@ -75,7 +75,7 @@ const mixin = {
 
     methods: {
 
-        
+
 
         $showDoc(id) {
             window.open(`/firma/docs/${id}`, '_blank')

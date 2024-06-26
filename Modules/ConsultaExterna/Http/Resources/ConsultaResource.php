@@ -28,30 +28,23 @@ class ConsultaResource extends JsonResource
             ],
 
             'Anamnesis' => [
-                'MotivoConsulta' => $anamnesis->MotivoConsulta?? null,
-                'TiempoEnfermedad' => $anamnesis->TiempoEnfermedad?? null,
-                'Relato' => $anamnesis->Relato?? null,
+                'MotivoConsulta' => $anamnesis->MotivoConsulta ?? null,
+                'TiempoEnfermedad' => $anamnesis->TiempoEnfermedad ?? null,
+                'Relato' => $anamnesis->Relato ?? null,
             ],
 
             'EF' => [
-                'General' => $examenFisico->General?? null,
-                'Cardiovascular' => $examenFisico->Cardiovascular?? null,
-                'Neurologico' => $examenFisico->Neurologico?? null,
-                'Locomotor' => $examenFisico->Locomotor?? null,
-                'Respiratorio' => $examenFisico->Respiratorio?? null,
-                'Abdomen' => $examenFisico->Abdomen?? null,
-                'Genitourinario' => $examenFisico->Genitourinario?? null,
-                'Otros' => $examenFisico->Otros?? null,
+                'General' => $examenFisico->General ?? null,
+                'Cardiovascular' => $examenFisico->Cardiovascular ?? null,
+                'Neurologico' => $examenFisico->Neurologico ?? null,
+                'Locomotor' => $examenFisico->Locomotor ?? null,
+                'Respiratorio' => $examenFisico->Respiratorio ?? null,
+                'Abdomen' => $examenFisico->Abdomen ?? null,
+                'Genitourinario' => $examenFisico->Genitourinario ?? null,
+                'Otros' => $examenFisico->Otros ?? null,
             ],
 
-            'Gestante' => [
-                'AlturaUterina' => $this->AlturaUterina,
-                'IdCondicionMaterna' => $this->idCondicionMaterna,
-                'FechaParto' => $this->FechaParto ? $this->FechaParto->format('Y-m-d') : null,
-                'FechaProbableParto' => $this->FechaProbableParto ? $this->FechaProbableParto->format('Y-m-d') : null,
-                'EdadGestacionalSemanas' => $this->EdadGestacionalSemanas,
-                'EdadGestacionalDias' => $this->EdadGestacionalDias,
-            ]
+            'Gestante' => $this->getGestanteObject(),
         ];
     }
 
@@ -59,11 +52,11 @@ class ConsultaResource extends JsonResource
     {
         $data = $this->AtencionCe->CitaMotivo;
         $data = json_decode($data);
-        if($data==null) {
+        if ($data == null) {
             return (object) [
                 'MotivoConsulta' => $this->AtencionCe->CitaMotivo
             ];
-        }else {
+        } else {
             return $data;
         }
     }
@@ -72,12 +65,26 @@ class ConsultaResource extends JsonResource
     {
         $data = $this->AtencionCe->CitaExamenClinico;
         $data = json_decode($data);
-        if($data==null) {
+        if ($data == null) {
             return (object) [
                 'Otros' => $this->AtencionCe->CitaExamenClinico
             ];
-        }else {
+        } else {
             return $data;
         }
+    }
+
+    private function getGestanteObject()
+    {
+        $paciente = $this->Paciente;
+        return [
+            'AlturaUterina' => $this->AlturaUterina,
+            'IdCondicionMaterna' => $this->idCondicionMaterna ?? $paciente->IdCondicionMaterna,
+            'FechaParto' => optional($this->FechaParto)->format('Y-m-d'),
+            'FechaUltimaMenstruacion' => optional($this->FechaUltimaMenstruacion)->format('Y-m-d') ?? optional($paciente->FechaUltimaMenstruacion)->format('Y-m-d'),
+            'FechaProbableParto' => optional($this->FechaProbableParto)->format('Y-m-d') ?? optional($paciente->FechaProbableParto)->format('Y-m-d'),
+            'EdadGestacionalSemanas' => $this->EdadGestacionalSemanas ?? $paciente->EdadGestacionalSemanas,
+            'EdadGestacionalDias' => $this->EdadGestacionalDias ?? $paciente->EdadGestacionalDias,
+        ];
     }
 }

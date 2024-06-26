@@ -14,7 +14,7 @@
     <table width="100%">
         <thead>
             <tr>
-                <th colspan="32" align="center"><strong>{{$tipoServicio == 'H' ? 'HOSPITALIZACIÓN' : 'EMERGENCIA'}} INGRESOS  [ DESDE :{{$fechaInicio}} HASTA : {{$fechaFin}} ]</strong></th>
+                <th colspan="32" align="center"><strong>{{$tipoServicio == 'H' ? 'HOSPITALIZACIÓN' : 'EMERGENCIA'}} {{ $filtro == 'I' ? 'INGRESOS' : 'EGRESOS'}}  [ DESDE :{{$fechaInicio}} HASTA : {{$fechaFin}} ]</strong></th>
             </tr>
             <tr>
                <th colspan="31"></th>

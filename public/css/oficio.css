@@ -21,7 +21,11 @@ td {
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 .text-bold { font-weight: bold; }
+<<<<<<< HEAD
 
+=======
+.text-cursive { font-style: italic;  }
+>>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
 
 .table {
     width: 100%;
@@ -47,4 +51,11 @@ td {
     /* list-style-type: none; */
     margin: 0;
     padding-left: 20px;
+<<<<<<< HEAD
+=======
+}
+
+.line {
+    border-top: 1px solid #000000;
+>>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
 }

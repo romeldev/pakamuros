@@ -47,6 +47,8 @@ class AtencionShowResource extends JsonResource
             'RecienNacido' => $this->DatosAdicionales->RecienNacido,
             'NombreAcompaniante' => $this->DatosAdicionales->NombreAcompaniante,
             'EdadText' => $this->EdadText,
+            'IdRecetaV'=> $this->IdRecetaV,
+            'IdAtencionV'=>$this->IdAtencionV,
 
             // FINANCIAMIENTO
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -66,6 +68,9 @@ class AtencionShowResource extends JsonResource
             'EsObservacionEmergencia' => $this->ServicioIngreso->EsObservacionEmergencia,
             'UsaFUA' => $this->ServicioIngreso->UsaFUA,
             'UsaGalenHos' => $this->ServicioIngreso->UsaGalenHos,
+            'UsaModuloMaterno' => $this->ServicioIngreso->UsaModuloMaterno,
+            'UsaModuloOdontologico' => $this->ServicioIngreso->UsaModuloOdontologico,
+            'RegistraCondicionMaterna' => $this->ServicioIngreso->RegistraCondicionMaterna,
             'TieneDatosAdicionales' => $this->DatosAdicionales->idAtencion != null,
             'CodigoPrestacionSISFUA' => $this->SisFua->FuaCodigoPrestacion ?? null,
             'CodigoPrestacionServicio' => $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion ?? null,
@@ -91,6 +96,7 @@ class AtencionShowResource extends JsonResource
             'TipoServicioAbreviatura' => $this->TipoServicio->Abreviatura,
             'Origen' => $this->origen->Descripcion,
             'ServicioIngreso' => $this->ServicioIngreso->Nombre,
+            'SincronizaLab'=>$this->ServicioIngreso->SincronizaLab,
             'MedicoIngreso' => needle($this->medicoIngreso->empleado)->ApellidosNombres,
             'Gravedad' => $this->gravedad->Descripcion,
             'EstablecimientoOrigen' => $this->DatosAdicionales->EstablecimientoOrigen->Nombre,
@@ -103,6 +109,7 @@ class AtencionShowResource extends JsonResource
 
             'EstadoCuenta' => $this->Cuenta->Estado->Descripcion,
             'EstadoCuentaColor' => $this->Cuenta->Estado->Color,
+
 
             'Paciente' => new PacienteShowResource($this->Paciente),
 

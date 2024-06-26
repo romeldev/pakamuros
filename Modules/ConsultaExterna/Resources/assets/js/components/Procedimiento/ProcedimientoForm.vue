@@ -7,7 +7,7 @@
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
-                </v-btn>
+                </v-btn>                
             </v-card-title>
             <v-card-text>
                 <v-row class="mt-1">
@@ -42,6 +42,15 @@
                             :error="form.errors.has('CantidadEjecutada')"
                             :error-messages="form.errors.get('CantidadEjecutada')"></v-text-field>
                     </v-col>
+
+                    <!-- Resultado -->
+                    <v-col cols="12">
+                        <v-text-field dense outlined type="text" min="1" label="Resultado"
+                            v-model="form.Resultado" hide-details="auto" maxlength="50"
+                            :error="form.errors.has('Resultado')"
+                            :error-messages="form.errors.get('Resultado')"></v-text-field>
+                    </v-col>
+
 
                     <!-- Observacion -->
                     <v-col cols="12">
@@ -97,6 +106,7 @@ export default {
                 CantidadEjecutada: null,
                 Observacion: null,
                 IdEvolucion: null,
+                Resultado:null,
             }),
 
             action: null,

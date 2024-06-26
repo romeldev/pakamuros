@@ -10,16 +10,17 @@ use App\SIGH\Models\Maestra\Edad;
 use App\SIGH\Negocios\ReglasComunes;
 use App\SIGH\Models\Maestra\Gravedad;
 use App\SIGH\Models\Maestra\TipoAlta;
-use Modules\Emergencia\Models\Triaje;
-use Modules\Refcon\Models\Referencia;
 use App\SIGH\Models\Enfermeria\Visita;
 use Modules\Caja\Models\FactOrdenBien;
 use Modules\SISPRO\Models\FuaAtencion;
 use App\SIGH\Models\SIS\SISFuaAtencion;
 use Modules\Common\Models\AtencionFile;
 use Modules\Common\Models\Interconsulta;
-use App\SIGH\Models\Maestra\EstadoCuenta;
-use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Common\Models\SolicitudProcedimiento;
+use Modules\ConsultaExterna\Models\AdmisionDiagnostico;
+use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
+use Modules\Emergencia\Models\HistoriaEmergencia;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Farmacia\Models\FarmPreVenta;
 use App\SIGH\Models\Maestra\CondicionAlta;
 use App\SIGH\Models\Facturacion\PuntoCarga;
@@ -38,14 +39,9 @@ use Modules\Rehabilitacion\Models\OrdenTerapia;
 use App\SIGH\Models\Facturacion\CatalogoServicio;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
 use App\SIGH\Models\Maestra\FuenteFinanciamiento;
-use Modules\Common\Models\SolicitudProcedimiento;
-use Modules\Emergencia\Models\HistoriaEmergencia;
-use App\Models\Admision\FacturacionCuentaAtencion;
 use Modules\ConsultaExterna\Models\AtencionMaterna;
 use Modules\SISPRO\Models\Maestra\CondicionMaterna;
 use Modules\ArchivoClinico\Models\SolicitudHistoria;
-use Modules\Common\Models\SolicitudProcedimientoCab;
-use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
 use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use Modules\Refcon\Models\Solicitud as SolicitudRefcon;
 use Awobaz\Compoships\Database\Eloquent\Relations\HasOne;
@@ -109,6 +105,8 @@ class Atencion extends ModelSIGH
         'AlturaUterina',
         'EdadGestacionalSemanas',
         'EdadGestacionalDias',
+        'CondicionMaterna',
+        'OrdenExterna',
 
         // (new)
         'IdFua',
@@ -117,6 +115,7 @@ class Atencion extends ModelSIGH
     protected $casts = [
         'FechaIngreso' => 'date',
         'FechaEgreso' => 'date',
+        'FechaUltimaMenstruacion' => 'date',
         'FechaProbableParto' => 'date',
         'FechaParto' => 'date',
         'FechaEgresoAdministrativo' => 'date',
@@ -155,6 +154,8 @@ class Atencion extends ModelSIGH
         'EdadGestacionalSemanas' => 'integer',
         'EdadGestacionalDias' => 'integer',
         'AlturaUterina' => 'float',
+        'CondicionMaterna' => 'integer',
+        'OrdenExterna' => 'boolean',
     ];
 
     protected $appends = [
@@ -322,6 +323,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(AtencionProcedimiento::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function admisionProcedimientos()
+    {
+        return $this->hasMany(AdmisionProcedimiento::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function ordenesTerapias()
     {
         return $this->hasMany(OrdenTerapia::class, 'IdAtencion', 'IdAtencion');
@@ -350,7 +356,6 @@ class Atencion extends ModelSIGH
     {
         return $this->hasOne(AtencionMotivoEliminarAlta::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
-
 
     public function movimientoHistoriaClinia()
     {
@@ -537,6 +542,11 @@ class Atencion extends ModelSIGH
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion');
     }
 
+    public function admisionDiagnosticos(): HasMany
+    {
+        return $this->hasMany(AdmisionDiagnostico::class, 'IdAtencion', 'IdAtencion');
+    }
+
     public function atencionDiagnosticosIngreso(): HasMany
     {
         return $this->hasMany(AtencionDiagnostico::class, 'IdAtencion', 'IdAtencion')->where('IdClasificacionDx', ClasificacionDx::INGRESO_HOSPITALIZACION_EMERGENCIA);
@@ -617,6 +627,11 @@ class Atencion extends ModelSIGH
     public function sisFua()
     {
         return $this->belongsTo(SISFuaAtencion::class, 'idCuentaAtencion', 'IdCuentaAtencion')->withDefault();
+    }
+
+    public function atencionV()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencionV', 'IdAtencion')->withDefault();
     }
 
     // Interconsultas
@@ -1076,7 +1091,12 @@ class Atencion extends ModelSIGH
         $this->EdadGestacionalDias = $request['Gestante.EdadGestacionalDias'] ?? null;
         $this->FechaParto = $request['Gestante.FechaParto'] ? Carbon::parse($request['Gestante.FechaParto'])->format('d-m-Y') : null;
         $this->FechaProbableParto = $request['Gestante.FechaProbableParto'] ? Carbon::parse($request['Gestante.FechaProbableParto'])->format('d-m-Y') : null;
+        $this->FechaUltimaMenstruacion = $request['Gestante.FechaUltimaMenstruacion'] ? Carbon::parse($request['Gestante.FechaUltimaMenstruacion'])->format('d-m-Y') : null;
         $this->save();
+        $this->Paciente->IdCondicionMaterna = $this->idCondicionMaterna;
+        $this->Paciente->FechaUltimaMenstruacion = optional($this->FechaUltimaMenstruacion)->format('d-m-Y');
+        $this->Paciente->FechaProbableParto = optional($this->FechaProbableParto)->format('d-m-Y');
+        $this->Paciente->save();
 
         // GUARDAR ANTECEDENTES
         $this->Paciente->DatosAdicionales->antecedentes = $request['Antecedentes.Otros'] ?? null;

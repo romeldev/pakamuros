@@ -40,6 +40,8 @@ mix.webpackConfig({
             '@moduleProg':path.resolve(__dirname, 'Modules/Programacion/Resources/assets/js'),
             '@moduleRefcon':path.resolve(__dirname, 'Modules/Refcon/Resources/assets/js'),
             '@moduleOdonto':path.resolve(__dirname, 'Modules/Odonto/Resources/assets/js'),
+            '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
+            '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }
@@ -50,8 +52,8 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/sass/svg_styles.css', 'public/css')
     .copy('resources/img', 'public/img')
+    .copy('resources/logo', 'public/logo')
     .copy('resources/sass/oficio.css', 'public/css/oficio.css')
-    .copy('resources/sass/ticket.css', 'public/css/ticket.css')
     .copy('resources/build', 'public/build')
     ;
 

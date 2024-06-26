@@ -13,6 +13,7 @@ use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
 use Modules\Facturacion\Models\PuntoCarga;
+use Modules\Facturacion\Models\PuntoCarga;
 
 class SelectController extends Controller
 {
@@ -55,16 +56,15 @@ class SelectController extends Controller
 
     public function procedimientos(Request $request)
     {
+        $IdPuntoCarga = $request->IdPuntoCarga;
         if ($request->findId) {
             $data = CatalogoServicio::find($request->findId);
             return new ProcedimientosResource($data);
         }
 
-        $IdPuntoCarga = $request->IdPuntoCarga;
-
-        if($IdPuntoCarga == 0 && $request->IdServicio) {
-            $punto = PuntoCarga::where('idServicio', $request->IdServicio)->first();
-            $IdPuntoCarga = $punto? $punto->IdPuntoCarga : 0;
+        if($request->IdServicioIngreso){ // viene de Admisión (cita)
+            $puntoCarga = PuntoCarga::where('idServicio',$request->IdServicioIngreso)->first();
+            $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
         $data = CatalogoServicio::query()
