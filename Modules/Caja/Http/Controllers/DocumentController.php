@@ -148,6 +148,7 @@ class DocumentController extends Controller
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
                 $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')
+                // ->PendientePago()
                     ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                         $q->where('idOrdenPago', $IdOrdenPago);
                     })
@@ -157,7 +158,9 @@ class DocumentController extends Controller
                 }
                 if ($ordenSrv->servicioPago->idComprobantePago && !($ordenSrv->servicioPago->IdEstadoFacturacion == 1 || $ordenSrv->servicioPago->IdEstadoFacturacion == 16)) {
                     $comprobante = $ordenSrv->servicioPago->comprobantePago;
-                    throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
+                    if ($comprobante && $comprobante->IdEstadoComprobante == 4) {
+                        throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
+                    }
                 }
                 //FactOrdenServicioPagosModificar
                 $srvPago = $ordenSrv->servicioPago;
