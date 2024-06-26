@@ -215,7 +215,6 @@ export default {
 
     mounted(){
         this.getMeta();
-        console.log('generaHis::'+this.GeneraHis);
     },
 
     methods: {

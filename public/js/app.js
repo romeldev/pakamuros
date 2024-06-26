@@ -91494,7 +91494,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
   },
   mounted: function mounted() {
     this.getMeta();
-    console.log('generaHis::' + this.GeneraHis);
   },
   methods: {
     changeDiagnostico: function changeDiagnostico(data) {
