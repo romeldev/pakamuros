@@ -1,0 +1,13 @@
+{
+    "name": "Interop",
+    "alias": "interop",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Interop\\Providers\\InteropServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}
