@@ -33,11 +33,9 @@ const mixin = {
             return esDiaAtencion && esMedicoAtencion && fuaEditable
         },
 
-<<<<<<< HEAD
         ateEmTieneAlta() {
             return !!this.altaEm?.Fecha
         },
-
 
         evoEmEditable() {
 
@@ -67,10 +65,6 @@ const mixin = {
             }else {
                 return IdEvolucion==IdUltimaEvolucion && IdMedicoEvolucion == IdMedicoUsuario
             }
-=======
-        pacienteEsGestante(){
-            return this.triajeCe.CondicionMaterna == 1
->>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
         }
     },
 

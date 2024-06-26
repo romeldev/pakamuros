@@ -1,21 +1,8 @@
 {
-<<<<<<< HEAD
-<<<<<<< HEAD
-    "/js/app.js": "/js/app.js?id=9ed050acc6bbaf260c83",
-    "/css/app.css": "/css/app.css?id=9286f4d45bdb0fe2a8b6",
-=======
-    "/js/app.js": "/js/app.js?id=949c8708eed2a10fb2ce",
-    "/css/app.css": "/css/app.css?id=d6689f1c6f65f331a67e",
->>>>>>> 037656c8a2a18b7543020f823e2dcf6e85599cc6
-    "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
-    "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
-    "/css/oficio.css": "/css/oficio.css?id=4b8df5606bf509ec87fa",
-    "/css/ticket.css": "/css/ticket.css?id=d41d8cd98f00b204e980"
-=======
-    "/js/app.js": "/js/app.js?id=bf8bf7bcfa57742f65ae",
+    "/js/app.js": "/js/app.js?id=e8a5ee128ad42786c520",
     "/css/app.css": "/css/app.css?id=8928489a6cba09a13899",
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
     "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
-    "/css/oficio.css": "/css/oficio.css?id=3427f40cebb645bbc036"
->>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
+    "/css/oficio.css": "/css/oficio.css?id=f14e020544c926a4b910",
+    "/css/ticket.css": "/css/ticket.css?id=d41d8cd98f00b204e980"
 }

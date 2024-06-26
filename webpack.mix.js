@@ -52,14 +52,11 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/sass/style_pdf_print.css', 'public/css')
     .copy('resources/sass/svg_styles.css', 'public/css')
     .copy('resources/img', 'public/img')
-<<<<<<< HEAD
     .copy('resources/sass/oficio.css', 'public/css/oficio.css')
     .copy('resources/sass/ticket.css', 'public/css/ticket.css')
-=======
     .copy('resources/logo', 'public/logo')
     .copy('resources/sass/oficio.css', 'public/css/oficio.css')
     .copy('resources/build', 'public/build')
->>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
     ;
 
     mix.version();
