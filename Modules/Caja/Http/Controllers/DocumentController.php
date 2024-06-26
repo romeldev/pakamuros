@@ -147,11 +147,18 @@ class DocumentController extends Controller
                 $factControl->save();
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
-                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')->pendientePago()
+                $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')
                     ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                         $q->where('idOrdenPago', $IdOrdenPago);
                     })
                     ->orderByDesc('FechaCreacion')->first();
+                if (!$ordenSrv) {
+                    throw new \Exception("No existe una orden con el numero ingresado", 1);
+                }
+                if ($ordenSrv->servicioPago->idComprobantePago && !($ordenSrv->servicioPago->IdEstadoFacturacion == 1 || $ordenSrv->servicioPago->IdEstadoFacturacion == 16)) {
+                    $comprobante = $ordenSrv->servicioPago->comprobantePago;
+                    throw new \Exception("La orden tienen un comprobante activo ($comprobante->ComprobanteFMT)", 1);
+                }
                 //FactOrdenServicioPagosModificar
                 $srvPago = $ordenSrv->servicioPago;
                 $srvPago->idComprobantePago = $comprobante->IdComprobantePago;
