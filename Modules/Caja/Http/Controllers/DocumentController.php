@@ -148,11 +148,12 @@ class DocumentController extends Controller
             } elseif ($request->IdOrdenPago) {
                 $IdOrdenPago = $request->IdOrdenPago;
                 $ordenSrv = FactOrdenServicio::with('servicioPago.pagos', 'paciente', 'atencion')
-                // ->PendientePago()
+                    // ->PendientePago()
                     ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                         $q->where('idOrdenPago', $IdOrdenPago);
                     })
-                    ->orderByDesc('FechaCreacion')->first();
+                    ->orderByDesc('FechaCreacion')
+                    ->first();
                 if (!$ordenSrv) {
                     throw new \Exception("No existe una orden con el numero ingresado", 1);
                 }
