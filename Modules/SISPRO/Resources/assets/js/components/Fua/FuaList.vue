@@ -227,9 +227,9 @@ export default {
             form: new Form({
                 IdCuenta: null,
                 BuscarPor: 'NroCuenta',
-                // BuscarTexto: null,
+                BuscarTexto: null,
                 // BuscarPor: 'IdFua',
-                BuscarTexto: '766106',
+                // BuscarTexto: '766106',
                 FechaInicio: null,
                 FechaFin: this.$moment().format('YYYY-MM-DD'),
                 Estado: null,
