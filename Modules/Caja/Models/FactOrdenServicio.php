@@ -37,8 +37,8 @@ class FactOrdenServicio extends ModelSIGH
         return $query->whereHas('servicioPago', function ($q) {
             $q->whereNull('idComprobantePago')
                 ->where(function ($q) {
-                    $q->where('IdEstadoFacturacion', 1)
-                        ->orWhere('IdEstadoFacturacion', 16);
+                    $q->whereIn('IdEstadoFacturacion', [3, 6, 9, 15, 16]);
+                    // ->orWhere('IdEstadoFacturacion', 16);
                 });
         });
     }
