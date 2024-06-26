@@ -10,9 +10,8 @@ use App\SIGH\Models\Maestra\TipoEmpleado;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Modules\Maestro\Models\TipoSexo;
-use Tymon\JWTAuth\Contracts\JWTSubject;
 
-class Empleado extends ModelSIGH implements JWTSubject
+class Empleado extends ModelSIGH
 {
     protected $table = 'Empleados';
 
@@ -86,16 +85,6 @@ class Empleado extends ModelSIGH implements JWTSubject
 
         'IdTipoSexo' => 'integer',
     ];
-
-    public function getJWTIdentifier()
-    {
-        return $this->getKey();
-    }
-
-    public function getJWTCustomClaims()
-    {
-        return [];
-    }
 
     public function scopeDisplaySelect($builder)
     {
