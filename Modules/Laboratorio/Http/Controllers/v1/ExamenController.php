@@ -37,12 +37,31 @@ class ExamenController extends Controller
         return ExamenResource::make($examen);
     }
 
+    public function rmValidar(Examen $examen){
+        $examen->IdEmpleadoValido = null;
+        $examen->FechaValidacion = null;
+        $examen->HoraValidacion = null;
+        $examen->save();
+        auditStore($examen, 'RmValidar', null,  json_encode(['clave_e' => $examen->clave_e]));
+        $examen->orden->updateEstado();
+        return ExamenResource::make($examen);
+    }
+
     public function verificar(Examen $examen){
         $examen->IdEmpleadoVerifico = auth()->id();
         $date = Carbon::now();
         $examen->FechaVerificacion = $date->format('Y-m-d');
         $examen->save();
         auditStore($examen, 'Verificar', null,  json_encode(['clave_e' => $examen->clave_e]));
+        $examen->orden->updateEstado();
+        return ExamenResource::make($examen);
+    }
+
+    public function rmVerificar(Examen $examen){
+        $examen->IdEmpleadoVerifico = null;
+        $examen->FechaVerificacion = null;
+        $examen->save();
+        auditStore($examen, 'RmVerificar', null,  json_encode(['clave_e' => $examen->clave_e]));
         $examen->orden->updateEstado();
         return ExamenResource::make($examen);
     }

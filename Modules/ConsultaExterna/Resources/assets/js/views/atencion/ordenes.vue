@@ -10,6 +10,7 @@
                 :IdServicio="atencion.IdServicioIngreso"
                 :items="recetasFarm"
                 :IdFarmacia="8"
+                :enablePrescriptor="enablePrescriptor"
             />
         </v-col>
         <!-- ApoyoDx -->
@@ -25,14 +26,23 @@
         </v-col>
         <!-- SolicitudesProcedimientos -->
         <v-col cols="12">
-            <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
+            <v-card outlined>
+                <v-card-subtitle class="warning--text py-2">
+                    <v-icon color="warning" class="mr-2">mdi-alert</v-icon>
+                    <b>SOLICITUDES DE OTROS PROCEDIMIENTOS (No se agregan al FUA de la atención actual)</b>
+                </v-card-subtitle>
+                <v-card-text class="warning--text pb-0">
+                    Esta opción ya no se encuentra disponible. Usar la opcion de "SOLICITUDES - APOYO DX Y PROCEDIMIENTOS"
+                </v-card-text>
+            </v-card>
+            <!-- <SolicitudesProcedimientos ref="SolicitudesProcedimientos"
                 :readonly="readonly"
                 :IdCuenta="atencion.IdCuenta"
                 :diagnosticos="diagnosticos"
                 :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
                 :IdPuntoCarga="atencion.IdPuntoCargaSI"
                 :items="solicitudesProcedimientos"
-            />
+            /> -->
         </v-col>
         <!-- OrdenTerapias -->
         <v-col cols="12">
@@ -80,10 +90,16 @@ export default {
             solicitudesProcedimientos: (state) => state.externa.atencion.solicitudesProcedimientos,
             ordenesTerapias: (state) => state.externa.atencion.ordenesTerapias,
             atencionFechaExacta: (state) => state.system.config.AtencionCeFechaExacta=='1',
+            servicios: (state) => state.repo.maestras.servicios,
         }),
 
         readonly() {
             return !this.ateCeEditable
+        },
+
+        enablePrescriptor() {
+            const servicio = this.servicios.find(x => x.IdServicio == this.atencion.IdServicioIngreso)
+            return servicio?.GeneraFuaEnBuzon===true
         },
     },
 }

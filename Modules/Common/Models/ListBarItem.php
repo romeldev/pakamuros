@@ -104,6 +104,12 @@ class ListBarItem extends ModelSIGH
 
     public static function generate($IdGrupo, $Clave, $Texto)
     {
+        if(!is_numeric($IdGrupo)) {
+            $grupo = ListBarGrupo::where('Clave', $IdGrupo)->first();
+            if($grupo==null) throw new \Exception("Error: no se encontró el grupo con clave $IdGrupo");
+            $IdGrupo = $grupo->IdListGrupo;
+        }
+
         $lastItem = ListBarItem::orderBy('Indice', 'desc')
             ->where('IdListGrupo', $IdGrupo)
             ->first();
@@ -124,6 +130,12 @@ class ListBarItem extends ModelSIGH
 
     public static function remove($IdGrupo, $Clave)
     {
+        if(!is_numeric($IdGrupo)) {
+            $grupo = ListBarGrupo::where('Clave', $IdGrupo)->first();
+            if($grupo==null) throw new \Exception("Error: no se encontró el grupo con clave $IdGrupo");
+            $IdGrupo = $grupo->IdListGrupo;
+        }
+
         // validar si esta enlazado a roles
         $listBarItem = ListBarItem::where([
             'IdListGrupo' => $IdGrupo,

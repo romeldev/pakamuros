@@ -10,6 +10,8 @@
         hide-details="auto"
         :error="error"
         :error-messages="errorMessages"
+        @change="$emit('change', $event)"
+        :return-object="returnObject"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -43,9 +45,11 @@ export default {
         value: { type: undefined },
         error: { type: Boolean },
         errorMessages: { type: Array },
+        returnObject: { type: Boolean },
 
         IdPuntoCarga: { type: Number },
         IdTipoFinanciamiento: { type: Number },
+        IdServicioIngreso: { type: Number},
     },
 
     data() {
@@ -110,6 +114,7 @@ export default {
                     page: this.page,
                     IdTipoFinanciamiento: this.IdTipoFinanciamiento,
                     IdPuntoCarga: this.IdPuntoCarga,
+                    IdServicioIngreso: this.IdServicioIngreso,
                 }
                 const {data} = await axios.get('/common/select/procedimientos', {params})
                 this.items = data.data.map(item => ({

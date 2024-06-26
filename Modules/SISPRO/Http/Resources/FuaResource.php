@@ -33,6 +33,10 @@ class FuaResource extends JsonResource
             'Servicio' => $this->Servicio->Descripcion,
 
             'Cuentas' => $this->Atenciones->pluck('IdCuenta'),
+
+
+            'IdAtencion' => $this->IdAtencion,
+            'Responsable' => $this->FuaResponsable->Empleado->ApellidosNombres,
         ];
     }
 }

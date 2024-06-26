@@ -23,10 +23,12 @@ use Modules\ConsultaExterna\Http\Requests\EgresoRequest;
 use Modules\ConsultaExterna\Http\Requests\OdontoEvaluacionRequest;
 use Modules\ConsultaExterna\Http\Resources\AtencionConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionHistorialResource;
+use Modules\ConsultaExterna\Http\Resources\AtencionProcedimientoResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 use Modules\ConsultaExterna\Http\Resources\AtencionResource;
 use Modules\ConsultaExterna\Http\Resources\ConsultaResource;
 use Modules\ConsultaExterna\Http\Resources\EgresoResource;
+
 use Modules\Odonto\Http\Resources\EvaluacionShowResource as OdontoEvaluacionResource;
 use Modules\Facturacion\Models\OrdenServicioPago;
 
@@ -36,7 +38,7 @@ class AtencionController extends Controller
     {
         $empleado = Empleado::find(auth()->id());
         $IdMedico = $empleado->Medico->IdMedico ?? 0;
-
+    
         $query = Atencion::with([
             'FuenteFinanciamiento',
             'ServicioIngreso',
@@ -151,6 +153,8 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
             'odontoEvaluaciones',
+
+            
         ]);
 
         return new AtencionShowResource($atencion);
@@ -316,5 +320,100 @@ class AtencionController extends Controller
             DB::rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function updateSincronizaLab(Request $request, Atencion $atencion){
+        
+        $query="select  ol.IdOrdenLaboratorio, ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta,	e.IdExamen, 
+        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion, 	ep.codigo, s.IdProducto, cf.MuestraResultado, 
+        STUFF(( SELECT  ' / ' + p.Resultado
+                FROM sisjaen..Pruebas p inner join
+                     sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
+                WHERE p.IdExamen = e.IdExamen and cf.Estado=1
+                order by  cf.OrdenFua  asc
+                FOR XML PATH('')), 1, 3, '') AS Resultado 
+    
+    from 
+        SISJAEN..OrdenesLaboratorio ol inner join 
+        sisjaen..Examenes e on ol.IdOrdenLaboratorio=e.IdOrdenLaboratorio inner join 
+        sisjaen..ExamenPlantillas ep on ep.IdExamenPlantilla=e.clave_e inner join
+        sigh..FactCatalogoServicios s on s.Codigo  COLLATE Modern_Spanish_CI_AS =ep.codigo  COLLATE Modern_Spanish_CI_AS inner join
+        sisjaen..Pruebas p on p.IdExamen=e.IdExamen inner join
+        sisjaen..CargaFua cf on cf.IdExamenPlantilla=ep.IdExamenPlantilla and cf.IdPrueba=p.clave_p
+        
+    where
+        ol.IdReceta=? or ol.id_atencion=?
+    GROUP BY 
+        ol.IdOrdenLaboratorio,	ol.TipoReferencia, ol.id_atencion,	ol.CodigoReferencia, 	ol.NroHistoriaClinica, 	ol.NroDocumento, ol.IdReceta, 	e.IdExamen, 
+        e.Descripcion, 	ep.IdExamenPlantilla, 	ep.Descripcion,  ep.codigo,s.idproducto,cf.MuestraResultado";
+
+        DB::beginTransaction();
+        try{
+            $resultados=DB::select($query,[$request->IdRecetaV, $request->IdAtencion]);
+            
+            
+            foreach ($atencion->procedimientos as $procedimiento) {
+                $ejecuciones =0;
+                $ultima=-1;          
+                foreach($resultados as $resultado){
+                    $hayResultado=false;
+                       if($procedimiento->IdProducto==$resultado->IdProducto ){
+                          if($resultado->Resultado !==null){
+                              $ejecuciones++;                                  
+                              $hayResultado=true;
+                          } else{
+                            $hayResultado=false;
+                          }
+
+                          if($hayResultado && $resultado->IdExamen>$ultima){
+                            $ultima=$resultado->IdExamen;
+                            if($resultado->MuestraResultado !== null){
+                                $procedimiento->Resultado=$resultado->Resultado;
+                            }
+                          }                         
+                       }
+                }
+                $procedimiento->CantidadEjecutada=$ejecuciones;
+                $procedimiento->save();
+           }           
+          DB::commit();
+          return AtencionProcedimientoResource::collection($atencion->procedimientos);
+          
+        }catch (\Exception $e) {
+            DB::rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function historia(Request $request, Atencion $atencion)
+    {
+        $viewHeader = view('reports.common.header-oficio')->render();
+
+        $atencion->load([
+            'Diagnosticos.SubClasificacionDx',
+            'Diagnosticos.Diagnostico',
+            'Procedimientos.Producto',
+            'RecetasServ.Detalles.Item',
+            'RecetasFarm.Detalles.Item',
+            'AtencionInterconsultas.EspecialidadSolicitada',
+            'AtencionInterconsultas.MotivoInterconsulta',
+            'AtencionInterconsultas.InterconsultaDiagnosticos.Diagnostico',
+        ]);
+
+        // dd($atencion->toArray());
+
+        $view = view('consultaexterna::reports.historia', compact('atencion'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '10mm');
+        $pdf->setOption('margin-right', '10mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoIngreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', $viewHeader);
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+
     }
 }

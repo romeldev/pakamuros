@@ -128,7 +128,8 @@
                         <template #TipoSalidaBienInsumo="{ item }">
                             <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
                                 :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
-                                :readonly="disableDetails || readonly">
+                                :readonly="disableDetails || readonly"
+                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.IdTipoSalidaBienInsumo`)">
                             </v-select>
                         </template>
 
@@ -161,7 +162,7 @@
                         </template>
 
                         <template #actions="{ item }">
-                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
@@ -186,7 +187,7 @@ export default {
         BuscarMedicamento
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE SALIDA FARMACIA",
+        title: "FORMULARIO NOTA DE SALIDA ALMACEN",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/almacen/nota/salida",
@@ -291,7 +292,7 @@ export default {
         }
     },
     created() {
-        this.getResources();
+        // this.getResources();
     },
     methods: {
         ...mapActions({
@@ -312,6 +313,7 @@ export default {
             this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -336,7 +338,8 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -372,12 +375,10 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDAlmacenNotaSalida');
                 this.meta = data;
-                this.metaLoaded = true;
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -461,7 +462,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_NSF", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NS", value);
             }
             this.form.IdAlmacenOrigen = value;
         },
@@ -476,7 +477,6 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();

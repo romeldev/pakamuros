@@ -49,9 +49,10 @@ class TriajeRequest extends FormRequest
             'SatO2' => ['required', 'numeric' ],
             'FrecCardiaca' => [ 'nullable', 'numeric' ],
             'FrecRespiratoria' => ['required', 'numeric' ],
+            'CondicionMaterna' => ['required', 'integer' ],
+           // 'CondicionMaterna' => 'required|integer',
 
             'Fecha' =>'required|date|date_equals:'.$now,
-
             'Presion' => 'nullable|regex:/^\d{1,3}\/\d{1,3}$/',
         ];
 
@@ -65,6 +66,12 @@ class TriajeRequest extends FormRequest
         if($esNuevo && $atencion && $atencion->idFuenteFinanciamiento== FuenteFinanciamiento::SIS){
             $rules['Filiacion.IdSiaSis'] = 'required';
             $rules['Filiacion.FechaCaducidad'] = 'nullable|date|after_or_equal:'.$now;
+        }
+
+        if($atencion->Edad >= 12) {
+            $rules['Pab'] = 'nullable|integer|gte:30';
+        }else {
+            $rules['Pab'] = 'nullable|integer|gte:30';
         }
 
         return $rules;

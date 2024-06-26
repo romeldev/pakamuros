@@ -14,6 +14,7 @@ class ConsultorioController extends Controller
     public function index(Request $request)
     {
         $data = Consultorio::query()
+
             ->with(['Servicio', 'PuntoCarga'])
             ->when($request->Codigo, function($q, $value){
                 $q->where("Codigo", "like", "%{$value}%");
@@ -26,7 +27,8 @@ class ConsultorioController extends Controller
             })
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage?? 10);
-
+     
+        //dd($data->toSql());
         return ConsultorioResource::collection($data);
     }
 
