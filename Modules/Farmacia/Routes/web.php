@@ -3,6 +3,7 @@
 use Illuminate\Support\Facades\Route;
 
 Route::group(['prefix' => 'farmacia'], function () {
+    Route::get('fix-saldos', 'CommonController@fixSaldos');
     Route::get('common', 'CommonController@index');
 
     Route::group(['prefix' => 'reporte'], function () {

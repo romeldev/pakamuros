@@ -36,6 +36,7 @@ use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
+use Modules\Farmacia\Models\Saldo;
 
 class CommonController extends Controller
 {
@@ -693,11 +694,36 @@ class CommonController extends Controller
         }
     }
 
-    public function reportRecetasDiarias($request){
+    public function reportRecetasDiarias($request)
+    {
         $meta['farmacias'] = FarmAlmacen::OnlyFarm()->DisplaySelect();
         $meta['estados'] = RecetaEstado::DisplaySelect();
         $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
+    }
+
+    public function fixSaldos()
+    {
+        $saldos = Saldo::whereHas('detallado', function ($query) {
+            $query->where('Cantidad', '<', 0);
+            // ->havingRaw("SUM(Cantidad) = 0");
+        })
+            ->with(['detallado' => function ($query) {
+                $query->where('Cantidad', '<>', 0);
+            }])
+            ->where('cantidad', 0)
+            ->get();
+        $filters = $saldos->filter(function ($item) {
+            return $item->detallado->sum('Cantidad') == 0;
+        });
+        DD($filters);
+        $filters->each(function ($item) {
+            $item->detallado->each(function ($det){
+                $det->Cantidad = 0;
+                $det->save();
+            });
+        });
+        dd($filters->toArray());
     }
 }
