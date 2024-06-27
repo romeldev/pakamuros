@@ -107,7 +107,7 @@ class AdmisionController extends Controller
 
         $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
         try {
-            if ($request->action=='abrir') {
+            if ($request->action == 'abrir') {
                 $existe = CuposTemp::where('IdProgramacion',$request->IdProgramacion)
                                         ->where('Fecha',$request->Fecha)
                                         ->where('HoraInicio',$request->HoraInicio)
@@ -137,15 +137,8 @@ class AdmisionController extends Controller
                             ->where('HoraFin',$horaFin)
                             ->where('IdEmpleado',$idEmpleado)
                             ->first();
-                            
+
         if($cupo) $cupo->delete();
-       /* return DB::connection('sigh')->table('CuposTemp')
-                                    ->where('IdProgramacion', $idProgramacion)
-                                    ->where('Fecha',$fecha)
-                                    ->where('HoraInicio',$horaInicio)
-                                    ->where('HoraFin',$horaFin)
-                                    ->where('IdEmpleado',$idEmpleado)
-                                    ->delete();*/
     }
 
     public function listarRecetaVinculada(RecetaVinculadaRequest $request){
