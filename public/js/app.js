@@ -90265,9 +90265,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       medicos: [],
       meta: {
         especialidades: []
-        //upsOptions:[],
       },
-
       headers: [{
         text: "Fecha",
         value: "Fecha"

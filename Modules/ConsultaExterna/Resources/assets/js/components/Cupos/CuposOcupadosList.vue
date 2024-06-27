@@ -56,9 +56,6 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <!--template v-slot:[`item.Fecha`]="{ item }">
-                    {{ $moment(item.Fecha).format('DD/MM/YYYY') }}
-                </template-->
 
                 <template v-slot:[`item.medico`]="{ item }">
                     {{ item.medico | capitalize }}
@@ -115,7 +112,6 @@ export default {
             medicos: [],
             meta: {
                 especialidades: [],
-                //upsOptions:[],
             },
 
             headers: [
