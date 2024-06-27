@@ -30,6 +30,8 @@ class TriajeResource extends JsonResource
             'TriajePulso' => $this->TriajePulso,
             'TriajeFrecRespiratoria' => $this->TriajeFrecRespiratoria,
             'TriajeFrecCardiaca' => $this->TriajeFrecCardiaca,
+            'TriajePab' => $this->TriajePab,
+            'CondicionMaterna' => $this->CondicionMaterna,
             'TriajeOrigen' => $this->TriajeOrigen,
 
             // RELACIONES

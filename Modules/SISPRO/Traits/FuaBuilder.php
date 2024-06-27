@@ -25,6 +25,7 @@ use Modules\SISPRO\Models\Maestra\Insumo;
 use Modules\SISPRO\Models\Maestra\Medicamento;
 use Modules\SISPRO\Models\Maestra\ModalidadAtencion;
 use Modules\SISPRO\Models\Maestra\TipoAtencion;
+use Modules\SISPRO\Models\Rc\Rc24;
 
 trait FuaBuilder
 {
@@ -135,6 +136,8 @@ trait FuaBuilder
 
         $this->Manual = $consultorio->GeneraFuaEnCita?? false;
 
+        // verificar si tiene una cuenta vinculate
+        $this->FuaVinculado = $this->calFuaFinculado();
 
         $this->setRelation('Atenciones', Atencion::where('IdAtencion', $this->IdAtencion)->get());
 
@@ -193,7 +196,6 @@ trait FuaBuilder
             // $cpt = Cpt::firstWhere('Codigo', trim($detalle->Item->Codigo));
             // $cpms = Cpms::firstWhere('Codigo', $detalle->Item->Codigo);
             // dd($detalle->Item->Codigo, $cpms->toArray(), $cpt->toArray(), $detalle->toArray());
-
             $responsable = $detalle->Receta->Medico->Empleado;
 
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
@@ -228,11 +230,10 @@ trait FuaBuilder
         {
             $precio = $procedimiento->Producto->Precios()->where('IdTipoFinanciamiento', TipoFinanciamiento::SIS)->first();
 
-            $responsable = $this->Atencion->MedicoIngreso->Empleado;
+            $responsable = $this->IdResponsableFinal? $this->ResponsableFinal: $this->Atencion->MedicoIngreso->Empleado;
+
             $IdTipoPersonal = $responsable->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
-
-
 
             $x = new FuaProcedimiento([
                 'Codigo' => $procedimiento->Producto->CodigoCpt,
@@ -248,7 +249,7 @@ trait FuaBuilder
                 'Resultado' => null,
                 // 'IdTipoDocProf' => $responsable->idTipoDocumento,
                 'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
-                'NroDocProf' => trim($responsable->DNI),
+                'NroDocProf' => $responsable->NroDocumento,
 
                 'IdTipoPersonal' => $IdTipoPersonal,
                 'IdEspecialidad' => null
@@ -256,8 +257,6 @@ trait FuaBuilder
 
             $fuaProcedimientos->push($x);
         }
-
-
 
         // dd('fuaProcedimientos', $fuaProcedimientos->toArray());
         $this->setRelation('FuaProcedimientos', $fuaProcedimientos);
@@ -274,21 +273,22 @@ trait FuaBuilder
         $this->setRelation('FuaSmis', $fuaSmis);
 
         // RESPONSABLE
-        $medicoResponsable = $this->calMedicoResponsable();
-
         $fuaResponsable = new FuaResponsable();
-        if($medicoResponsable){
-            $empleado = $medicoResponsable->Empleado;
+        $empleado = $this->calEmpleadoResponsable();
+
+        if($empleado){
+
+            $empleado = $this->IdResponsableFinal? $this->ResponsableFinal: $empleado;
 
             $IdTipoPersonal = $empleado->TipoEmpleado->TipoEmpleadoSIS;
             $IdTipoPersonal = $IdTipoPersonal? str_pad($IdTipoPersonal, 2, '0', STR_PAD_LEFT): null;
 
-            $IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+            $IdEspecialidad = $empleado->Medico->Especialidad->IdEspecialidadSis;
 
             $esEgresado = FuaResponsable::NO_EGRESADO;
 
             if($IdEspecialidad) {
-                $esEgresado = $medicoResponsable->rne? FuaResponsable::NO_EGRESADO: FuaResponsable::EGRESADO;
+                $esEgresado = $empleado->Medico->rne? FuaResponsable::NO_EGRESADO: FuaResponsable::EGRESADO;
             }
 
             $fuaResponsable->IdEmpleado = $empleado->IdEmpleado;
@@ -296,17 +296,27 @@ trait FuaBuilder
             // $fuaResponsable->NumeroDocumento = trim($empleado->DNI);
             $fuaResponsable->NumeroDocumento = trim($empleado->NroDocumento);
             $fuaResponsable->IdTipoPersonal = $IdTipoPersonal;
-            $fuaResponsable->IdEspecialidad = $medicoResponsable->Especialidad->IdEspecialidadSis;
+            $fuaResponsable->IdEspecialidad = $IdEspecialidad;
             $fuaResponsable->EsEgresado = $esEgresado; // 0=Egresado, 1=No Egresado
-            $fuaResponsable->Colegiatura = $medicoResponsable->Colegiatura;
-            $fuaResponsable->Rne = $medicoResponsable->rne;
+            $fuaResponsable->Colegiatura = $empleado->Medico->Colegiatura;
+            $fuaResponsable->Rne = $empleado->Medico->rne;
         }
         // dd('fuaResponsable', $fuaResponsable->toArray());
-
         $this->setRelation('FuaResponsable', $fuaResponsable);
 
         // dd('fua', $this->toArray());
         return $this;
+    }
+
+
+    public function calFuaFinculado()
+    {
+        if($this->Atencion->IdAtencionV){
+            $fuaV = $this->Atencion->AtencionV->Fua;
+            return $fuaV->NroFormato;
+        }else {
+            return null;
+        }
     }
 
     public function calCodigoUps()
@@ -405,11 +415,20 @@ trait FuaBuilder
 
     public function calRecetaDetallesServ()
     {
+        $detalles = collect([]);
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
             $detalles = $this->Atencion->RecetasServ->flatMap(function ($recetasServ) {
                 return $recetasServ->Detalles;
             });
-            return $detalles;
+
+            // Verificar si alguno de los codigos de prestacion de la atencion estan en el array ['056', '906', '908']
+            $atencionCodigosPrestacion = $this->Atencion->ServicioIngreso->CodigosPrestacionales->pluck('FuaCodigoPrestacion')->toArray();
+            $aplicaRC24 = count(array_intersect($atencionCodigosPrestacion, ['056', '906', '908'])) > 0;
+
+            if($aplicaRC24) { // Filtrar solo los detalles cuyo  procedimientos que se encuentren en la RC24;
+                $codigosPermitidos = Rc24::get()->pluck('CodigoCpms')->toArray();
+                $detalles = $detalles->whereIn('Item.Codigo', $codigosPermitidos)->values();
+            }
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
@@ -418,12 +437,13 @@ trait FuaBuilder
             $detalles = $this->EvolucionRecetasServ->flatMap(function ($evolucionRecetaServ) {
                 return $evolucionRecetaServ->Detalles;
             });
-            return $detalles;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             dd('calRecetaDetallesServ hosp');
         }
+
+        return $detalles;
     }
 
     public function calSmis()
@@ -450,6 +470,13 @@ trait FuaBuilder
                 $data[] = [
                     'Codigo' => '301',
                     'Resultado' => $this->Atencion->TriajeCe->TriajePresion
+                ];
+            }
+
+            if(trim($this->Atencion->TriajeCe->TriajePab)!==''){
+                $data[] = [
+                    'Codigo' => '015',
+                    'Resultado' => $this->Atencion->TriajeCe->TriajePab
                 ];
             }
 
@@ -501,11 +528,11 @@ trait FuaBuilder
         }
     }
 
-    public function calMedicoResponsable()
+    public function calEmpleadoResponsable()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
             $medico = Medico::find($this->Atencion->IdMedicoIngreso);
-            return $medico;
+            return $medico->Empleado;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {

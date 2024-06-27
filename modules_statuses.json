@@ -27,5 +27,7 @@
     "Refcon": true,
     "Programacion": true,
     "Odonto": true,
-    "OpenClinic": true
+    "OpenClinic": true,
+    "HL7": true,
+    "Reporte": true
 }

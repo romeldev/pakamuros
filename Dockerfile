@@ -69,6 +69,11 @@ RUN service apache2 restart
 RUN mkdir /var/www/html/pakamuros
 WORKDIR /var/www/html/pakamuros
 
+# Instalar Net Tools
+RUN apt-get update -qq && \
+    apt-get install -qq -y net-tools
+
+
 CMD bash -c "composer install && \
             cp ./bin/sqljdbc41.jar ./vendor/geekcom/phpjasper/bin/jasperstarter/jdbc/ && \
             chmod -R 777 ./vendor && chmod -R +x ./bin && \

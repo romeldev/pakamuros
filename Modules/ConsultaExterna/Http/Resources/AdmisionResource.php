@@ -2,7 +2,6 @@
 
 namespace Modules\ConsultaExterna\Http\Resources;
 
-use App\SIGH\Models\Maestra\Establecimiento;
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Modules\Emergencia\Http\Resources\PacienteResource;
@@ -25,12 +24,16 @@ class AdmisionResource extends JsonResource
             'IdOrigenAtencion' => $this->IdOrigenAtencion,
             'IdEspecialidad' => $this->IdEspecialidadMedico,
             'IdServicioIngreso' => $this->IdServicioIngreso,
+            'SincronizaLab' => $this->ServicioIngreso->SincronizaLab,
             'IdMedicoIngreso' => $this->IdMedicoIngreso,
             'FechaIngreso' => $this->FechaIngreso,
             'HoraInicio' => $this->Cita->HoraInicio,
             'HoraFin' => $this->Cita->HoraFin,
             'IdTipoEdad' => $this->IdTipoEdad,
             'Edad' => $this->Edad,
+            'IdRecetaV' => $this->IdRecetaV,
+            'GeneraOrden' => $this->ServicioIngreso->GeneraOrden,
+            
 
             // Financiamiento:
             'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
@@ -60,8 +63,14 @@ class AdmisionResource extends JsonResource
             'IdEstadoCita' => $this->Cita->IdEstadoCita,
             'IdProductoCita' => $this->Cita->IdProducto,
             'IdCita' => $this->Cita->IdCita,
+            'IdEmpleadoPrueba' => $this->Cita->IdEmpleadoPrueba,
+            'EsPrograma' => $this->Cita->EsPrograma,
 
             'IdFua' => $this->Fua->IdFua,
+
+            'Diagnosticos' => $this->OrdenExterna ? AdmisionDiagnosticoResource::collection($this->AdmisionDiagnosticos) : [],
+            'Procedimientos' => $this->OrdenExterna ? AdmisionProcedimientoResource::collection($this->AdmisionProcedimientos) : [],
+            'OrdenExterna' => $this->OrdenExterna,
         ];
     }
 

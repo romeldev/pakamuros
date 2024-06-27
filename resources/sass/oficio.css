@@ -21,6 +21,73 @@ td {
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 .text-bold { font-weight: bold; }
+<<<<<<< HEAD
+.text-cursive { font-style: italic;  }
+=======
+<<<<<<< HEAD
+
+=======
+.text-cursive { font-style: italic;  }
+>>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
+>>>>>>> 16f0e751ec25e7f10e4761e52fcd1da0bf78e51c
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+
+.table tr, .table td {
+    padding: 5px;
+}
+
+
+.table-condensed tr, .table-condensed td {
+    padding: 0px !important;
+}
+
+
+.table-border td, .table-border th {
+    border: 1px solid #b7b7b7;
+}
+
+.list {
+    /* list-style-type: none; */
+    margin: 0;
+    padding-left: 20px;
+<<<<<<< HEAD
+=======
+<<<<<<< HEAD
+=======
+>>>>>>> 16f0e751ec25e7f10e4761e52fcd1da0bf78e51c
+}
+
+.line {
+    border-top: 1px solid #000000;
+<<<<<<< HEAD
+}body {
+    background-color: white;
+    color: black;
+
+    font-size: 12px;
+
+    font-family: "Verdana"  ;
+}
+
+.h3 {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+td {
+    vertical-align: top;
+}
+
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; }
+.text-bold { font-weight: bold; }
 
 
 .table {
@@ -47,4 +114,7 @@ td {
     /* list-style-type: none; */
     margin: 0;
     padding-left: 20px;
+=======
+>>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
+>>>>>>> 16f0e751ec25e7f10e4761e52fcd1da0bf78e51c
 }

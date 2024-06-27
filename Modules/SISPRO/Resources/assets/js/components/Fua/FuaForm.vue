@@ -35,14 +35,16 @@
                                 ></v-text-field>
                             </v-col>
                             <v-col cols="12" sm="6" md="7">
-                                <v-autocomplete dense outlined
-                                    :items="meta.mServicios"
+                                <v-select dense outlined
+                                    :items="_codigosPrestacionales"
                                     label="Cod. Prestacion"
                                     v-model="form.CodigoPrestacion"
                                     hide-details="auto"
                                     :error="form.errors.has('CodigoPrestacion')"
                                     :error-messages="form.errors.get('CodigoPrestacion')"
-                                ></v-autocomplete>
+                                    :loading="loadingCodigosPrestacionales"
+                                    :readonly="readonly"
+                                ></v-select>
                             </v-col>
 
                             <v-col cols="12" sm="3" md="3">
@@ -53,6 +55,7 @@
                                     hide-details="auto"
                                     :error="form.errors.has('IdEstado')"
                                     :error-messages="form.errors.get('IdEstado')"
+                                    :readonly="readonly"
                                 >
                                     <template #prepend v-if="form.IdFua && form.IdEstado==5">
                                         <v-icon @click="openFuaObservaciones()" :color="form.Observaciones.length? 'warning': null">mdi-alert</v-icon>
@@ -111,6 +114,7 @@
                                 <FuaCabecera ref="FuaCabecera"
                                     :form="form"
                                     :meta="meta"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                             <!-- <v-tab-item>
@@ -168,6 +172,7 @@
                             <v-tab-item>
                                 <FuaObservacion
                                     :form="form"
+                                    :readonly="readonly"
                                 />
                             </v-tab-item>
                         </v-tabs-items>
@@ -196,6 +201,8 @@
                     <v-icon>mdi-file-pdf-box</v-icon>
                     HISTORIA
                 </v-btn>
+                RF: {{ form.IdResponsableFinal }}
+
                 <v-spacer></v-spacer>
                 <v-btn color="error"
                     @click="onSubmit()"
@@ -215,6 +222,13 @@
                     v-if="action === 'create'"
                     :disabled="loading"
                 >Guardar</v-btn>
+    
+                <v-chip label dark
+                    color="#00609A"
+                    v-if="action === 'preview'"
+                >
+                    Solo vista previa
+                </v-chip>
             </v-card-actions>
         </v-card>
 
@@ -239,11 +253,6 @@ import FuaObservaciones from './FuaObservaciones.vue'
 import FuaObservacion from './FuaObservacion.vue'
 
 export default {
-    props: {
-        readMode: { type: Boolean, default: false },
-        Diagnosticos: { type: Array, default: () => [] },
-    },
-
     components: {
         FuaCabecera,
         FuaDiagnosticos,
@@ -376,6 +385,11 @@ export default {
                 Manual: false,
                 Observaciones: [],
                 Observacion: null,
+
+
+                CodigoAutorizacion: null,
+                FuaVinculado: null,
+                IdResponsableFinal: null,
             }),
 
             meta: {
@@ -403,6 +417,9 @@ export default {
             loadedMeda: false,
 
             action: 'create',
+
+            loadingCodigosPrestacionales: false,
+            codigosPrestacionales: [],
         }
     },
 
@@ -417,6 +434,18 @@ export default {
             }else {
                 return 'AUTO'
             }
+        },
+
+        _codigosPrestacionales() {
+            if (this.form.IdAtenciones.length) {
+                return this.codigosPrestacionales
+            }else {
+                return this.meta.mServicios
+            }
+        },
+
+        readonly() {
+            return ['show', 'delete', 'preview'].includes(this.action)
         },
 
         allErrors() {
@@ -466,12 +495,14 @@ export default {
 
             if(!this.loadedMeta) this.getMeta()
 
-            if(action=='create'){
-                console.error('manejar solo la primera atencion', item.IdAtenciones)
-                this.buildItem(item.IdAtenciones)
+            if(action=='create' || action=='preview'){
+                // console.error('manejar solo la primera atencion', item.IdAtenciones)
+                await this.buildItem(item.IdAtenciones, payload?.IdResponsableFinal)
             }else {
-                this.getItem(item.IdFua)
+                await this.getItem(item.IdFua)
             }
+
+            this.getCodigosPrestacionalesPorAtencion()
         },
 
         close(){
@@ -480,9 +511,10 @@ export default {
             this.item = null
             this.index = null
             this.dialog = false
+            this.codigosPrestacionales = []
         },
 
-         async getMeta() {
+        async getMeta() {
             try {
                 this.loadingMeta = true
                 const params = {
@@ -499,11 +531,12 @@ export default {
             }
         },
 
-        async buildItem(IdAtenciones){
+        async buildItem(IdAtenciones, IdResponsableFinal){
             try {
                 this.loading = true
                 const params = {
-                    IdAtenciones
+                    IdAtenciones,
+                    IdResponsableFinal,
                 }
                 const {data} = await this.form.get(`/sis/fuas/build/data`, {params})
                 this.fillItem(data.data)
@@ -521,6 +554,9 @@ export default {
                 this.loading = true
                 const {data} = await axios.get(`${this.apiResource}/${IdFua}`)
                 this.fillItem(data.data)
+
+
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Error al obtener los datos de la atencion')
@@ -569,6 +605,24 @@ export default {
                 }
             } finally {
                 this.saving = false
+            }
+        },
+
+
+        async getCodigosPrestacionalesPorAtencion() {
+            try {
+                this.loadingCodigosPrestacionales = true
+                const params = {
+                    service: 'getCodigosPrestacionalesPorAtencion',
+                    IdAtenciones: this.form.IdAtenciones
+                }
+                const {data} = await axios.get(`/sis/common`, {params})
+                this.codigosPrestacionales = data
+            } catch (error) {
+                console.error(error.message)
+                this.$toast('error', 'Error al obtener los datos meta')
+            } finally {
+                this.loadingCodigosPrestacionales = false
             }
         },
 

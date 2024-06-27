@@ -126,6 +126,18 @@
                                     suffix="ppm"
                                 ></v-text-field>
                             </v-col>
+                            <!-- Pab -->
+                            <v-col cols="12" sm="6">
+                                <v-text-field dense
+                                    type="tel"
+                                    label="PAB"
+                                    v-model="form.Pab"
+                                    hide-details="auto"
+                                    :error="form.errors.has('Pab')"
+                                    :error-messages="form.errors.get('Pab')"
+                                    suffix="cm"
+                                ></v-text-field>
+                            </v-col>
                             <!-- FechaCreacion -->
                             <v-col cols="12" sm="6">
                                 <v-text-field dense
@@ -199,6 +211,7 @@ export default {
                 PresionSistolica: null,
                 PresionDiastolica: null,
                 FechaCreacion: null,
+                Pab: null,
             }),
 
             meta: {

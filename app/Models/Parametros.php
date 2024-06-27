@@ -19,4 +19,11 @@ class Parametros extends ModelSIGH
     {
         return $query->whereIn('IdParametro', $parametros)->get();
     }
+
+    public static function findKey($key)
+    {
+        $parts = explode('.', $key);
+        $param = Parametros::where('Tipo', $parts[0])->where('Codigo', $parts[1])->first();
+        return $param? $param->ValorTexto: null;
+    }
 }

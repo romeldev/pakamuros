@@ -71,7 +71,7 @@
                             'input-cell': true,
                             'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
                         }"
-                        :readonly="false"
+                        :readonly="readonly"
                     />
                 </template>
                 <template v-slot:[`item.CantidadPrescrita`]="{ item, index }" >

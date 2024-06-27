@@ -6,9 +6,11 @@ export default {
         IdFarmVenta: null,
         IdFarmNIF: null,
         IdFarmNSF: null,
+        IdFarmNS: null,
         IdFarmNI: null,
         IdFarmIntervSan: null,
         IdFarmDonacion: null,
+        ShowProductoVencido: true,
     }),
     mutations: {
         SET_MAESTRAS(state, value) {
@@ -23,6 +25,9 @@ export default {
         SET_ID_FARM_NSF(state, value) {
             state.IdFarmNSF = value;
         },
+        SET_ID_FARM_NS(state, value) {
+            state.IdFarmNS = value;
+        },
         SET_ID_FARM_NI(state, value) {
             state.IdFarmNI = value;
         },
@@ -35,6 +40,9 @@ export default {
         RESET(state) {
             state.meta = new Object();
         },
+        SET_SHOW_PRODUCTO_VENCIDO(state, value) {
+            state.ShowProductoVencido = value;
+        }
     },
     actions: {
         FETCH_TO_COMMON: async ({ dispatch }, values) => {

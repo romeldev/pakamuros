@@ -1,5 +1,6 @@
 <template>
-    <v-dialog v-model="dialog" scrollable persistent :max-width="dialogWidth" :fullscreen="fullscreen">
+    <v-dialog v-model="dialog" scrollable persistent :max-width="dialogWidth"
+        :fullscreen="fullscreen || $vuetify.breakpoint.smAndDown">
         <v-card :loading="loading">
             <slot name="title">
                 <v-card-title class="pb-0">

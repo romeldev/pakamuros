@@ -5,6 +5,7 @@ namespace Modules\Common\Http\Controllers;
 use App\Classes\RENIEC;
 use App\Models\Atencion;
 use App\Models\Paciente;
+// use App\Models\Servicio;
 use App\Models\TipoSexo;
 use App\Models\Auditoria;
 use App\Models\Diagnostico;
@@ -48,8 +49,8 @@ use App\Http\Resources\CAtencionResource;
 use App\Models\Farmacia\FarmTipoConcepto;
 use App\SIGH\Models\Maestra\Departamento;
 use App\SIGH\Models\Maestra\DocIdentidad;
-use App\SIGH\Models\Maestra\TipoEmpleado;
 
+use App\SIGH\Models\Maestra\TipoEmpleado;
 use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Support\Facades\Validator;
 use App\SIGH\Models\Maestra\TipoDestacado;
@@ -82,6 +83,7 @@ use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\Models\Configuracion\FactCatalogoServicios;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Modules\Facturacion\Models\PartidaPresupuestal;
+use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
 use Modules\Common\Http\Resources\AtencionShowResource;
@@ -103,12 +105,14 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
+
     public function index(Request $request)
     {
         $func = $request->service;
@@ -381,9 +385,15 @@ class CommonController extends Controller
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Nombre', 'like', "%$value%")
+                    $q->where('Nombre', 'like', "$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
@@ -971,6 +981,13 @@ class CommonController extends Controller
         $data['empleados'] = Empleado::displaySelect();
 
         return response()->json(['data' => $data]);
+    }
+
+    public function metaIndicadores($request)
+    {
+        $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
+
+        return response()->json($data);
     }
 
     private function getMetaEnfermeroForm(Request $request)

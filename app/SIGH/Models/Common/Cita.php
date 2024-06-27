@@ -31,6 +31,7 @@ class Cita extends ModelSIGH {
         'HoraSolicitud',
         'EsCitaAdicional',
         'FechaReferencia',
+        'IdEmpleadoPrueba'
     ];
 
     protected $casts = [
@@ -42,6 +43,7 @@ class Cita extends ModelSIGH {
         'IdAtencion' => 'integer',
         'IdMedico' => 'integer',
         'IdEspecialidad' => 'integer',
+        'IdEmpleadoPrueba' => 'integer',
         'IdServicio' => 'integer',
         'IdProgramacion' => 'integer',
         'IdProducto' => 'integer',

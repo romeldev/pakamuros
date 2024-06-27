@@ -39,7 +39,7 @@ class DocumentController extends Controller
         if ((float)$request->Total == 0 && !$esExonerado) {
             throw new \Exception("No se puede registrar un comprobante con total igual a 0");
         }
-        if ((float)$request->Total < 0 ) {
+        if ((float)$request->Total < 0) {
             throw new \Exception("No se puede registrar un comprobante con total menor a 0");
         }
         $serie = $request->NroSerie;
@@ -103,8 +103,11 @@ class DocumentController extends Controller
                 $farMov->save();
                 /* DETALLES */
                 $prod_ids = array_column($detalles, 'IdProducto');
-                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)->whereAlmacen($request->idFarmacia)
-                    ->WhereHasSaldo()->lockForUpdate()->get();
+                $all_saldos = SaldoDetallado::whereProductoIn($prod_ids)
+                    ->whereAlmacen($request->idFarmacia)
+                    // ->WhereHasSaldo()
+                    ->lockForUpdate()
+                    ->get();
                 foreach ($detalles as &$detalle) {
                     //find saldos
                     $saldos = $all_saldos->where('idProducto', $detalle['IdProducto']);
@@ -246,9 +249,10 @@ class DocumentController extends Controller
             $saldos = $detalle['saldos'];
             $stock_total = $saldos->sum('Cantidad');
             if ($stock_total < $detalle['Cantidad']) {
-                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}");
+                throw new \Exception("No hay suficiente stock del producto {$detalle['Codigo']}, stock actual {$stock_total}");
             }
             $cantOriginal = $detalle['Cantidad'];
+            $saldos = $saldos->where("Cantidad", ">", 0);
             foreach ($saldos as $saldo) {
                 $fechaVenc = $saldo->FechaVencimiento->format('d-m-Y H:i:s');
                 $farmMovDet = new FarmMovimientoDetalle();
