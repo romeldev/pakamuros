@@ -13,7 +13,6 @@ use Modules\Common\Http\Resources\Select\EstablecimientoNoMinsaResource;
 use Modules\Common\Http\Resources\Select\EstablecimientoResource;
 use Modules\Common\Http\Resources\Select\ProcedimientosResource;
 use Modules\Facturacion\Models\PuntoCarga;
-use Modules\Facturacion\Models\PuntoCarga;
 
 class SelectController extends Controller
 {

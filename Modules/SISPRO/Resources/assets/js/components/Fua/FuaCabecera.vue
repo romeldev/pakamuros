@@ -298,7 +298,7 @@
                                 :error="form.errors.has('CodigoUps')"
                                 :error-messages="form.errors.get('CodigoUps')"
                                 :readonly="readonly"
-                            ></v-select>
+                            ></v-autocomplete>
                         </v-col>
                         <!-- CodigoAutorizacion -->
                         <v-col cols="6">

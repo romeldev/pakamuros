@@ -51,6 +51,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\HasMany;
 use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
+use App\SIGH\Models\Maestra\TipoServicio;
 
 class Atencion extends ModelSIGH
 {
@@ -683,7 +684,9 @@ class Atencion extends ModelSIGH
 
     public function estanciaActual()
     {
-        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')->latest('Secuencia')->withDefault();
+        return $this->hasOne(Estancia::class, 'IdAtencion', 'IdAtencion')
+            ->latest('Secuencia')
+            ->withDefault();
     }
 
     public function atencionMaterna()

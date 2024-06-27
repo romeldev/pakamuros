@@ -7,13 +7,6 @@ use App\Models\HistoriaClinica\HistoriaClinica;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Parametro;
-<<<<<<< HEAD
-=======
-use App\SIGH\Models\Common\Receta;
-use App\SIGH\Models\Common\RecetaDetalle;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
-use App\SIGH\Models\Maestra\SubClasificacionDx;
->>>>>>> e6163d6747a8cddc096bbb95f2fe2a5f28d7b582
 use App\SIGH\Models\Maestra\TipoReferencia;
 use Carbon\Carbon;
 use Modules\Common\Models\Consultorio;
