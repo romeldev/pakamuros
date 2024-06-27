@@ -162,11 +162,10 @@ class CitaController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-            // verificar si transferencia no se cruza con otras citas
+
             if($this->verificarCruceCita($cupo, $cita)) 
                 return response()->json(['message' => 'Ya tiene cita que se cruza con este horario']);
 
-            // que no tenga mas de una cita en el mismo servicio
             if($this->validarCitaUnicaEnElDia($cupo, $cita))
                 return response()->json(['message' => 'El paciente ya tiene una cita para el servicio en este día']); 
 
