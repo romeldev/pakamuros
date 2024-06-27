@@ -23,6 +23,7 @@ use Modules\ConsultaExterna\Http\Resources\BuscarCitaResource;
 use Modules\ConsultaExterna\Http\Resources\RecetaVinculadaResource;
 use Modules\ConsultaExterna\Models\Admision;
 use Modules\ConsultaExterna\Models\AdmisionProcedimiento;
+use Modules\ConsultaExterna\Models\CuposTemp;
 use Modules\Laboratorio\Models\v1\Orden;
 use Modules\SISPRO\Models\Rc\Rc24;
 
@@ -105,34 +106,20 @@ class AdmisionController extends Controller
     public function eventoCita(Request $request){
 
         $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
-        $data = $request->formData;
         try {
-            if ($data['action']=='abrir') {
-                $existe = DB::connection('sigh')->table('CuposTemp')
-                                        ->where('IdProgramacion',$data['IdProgramacion'])
-                                        ->where('Fecha',$data['Fecha'])
-                                        ->where('HoraInicio',$data['HoraInicio'])
-                                        ->where('HoraFin',$data['HoraFin'])
+            if ($request->action=='abrir') {
+                $existe = CuposTemp::where('IdProgramacion',$request->IdProgramacion)
+                                        ->where('Fecha',$request->Fecha)
+                                        ->where('HoraInicio',$request->HoraInicio)
+                                        ->where('HoraFin',$request->HoraFin)
                                         ->first();
-                if ($existe) {
-                    return response(['message' => false]);
-                }
+                if ($existe) return response(['message' => false]);
 
-                DB::connection('sigh')->table('CuposTemp')->insert([
-                    'IdProgramacion'    => $data['IdProgramacion'],
-                    'Fecha'             => $data['Fecha'],
-                    'HoraInicio'        => $data['HoraInicio'],
-                    'HoraFin'           => $data['HoraFin'],
-                    'IdEmpleado'        => $request->user()->id,
-                    'NombreEmpleado'    => $nombreEmpleado,
-                    'FechaRegistro'    => now()->format('Y-m-d'),
-                    'HoraRegistro'     => now()->format('H:i'),
-                ]);
-
-            }else if($data['action']=='cerrar'){
-                $this->deleteCupoOcupado($data['IdProgramacion'],$data['Fecha'],$data['HoraInicio'],$data['HoraFin'],$request->user()->id);
+                (new CuposTemp())->saveData($request);
+            }else if($request->action == 'cerrar'){
+                $this->deleteCupoOcupado($request->IdProgramacion ,$request->Fecha, $request->HoraInicio, $request->HoraFin, userId());
             }
-            event(new CupoEvent($data,$request->user()->id,$nombreEmpleado));
+            event(new CupoEvent($request, userId(),$nombreEmpleado));
             DB::connection('sigh')->commit();
             return response(['message' => true]);
         }catch (\Exception $e) {
@@ -143,13 +130,22 @@ class AdmisionController extends Controller
     }
 
     public function deleteCupoOcupado($idProgramacion, $fecha, $horaInicio, $horaFin, $idEmpleado){
-        return DB::connection('sigh')->table('CuposTemp')
+
+        $cupo = CuposTemp::where('IdProgramacion', $idProgramacion)
+                            ->where('Fecha',$fecha)
+                            ->where('HoraInicio',$horaInicio)
+                            ->where('HoraFin',$horaFin)
+                            ->where('IdEmpleado',$idEmpleado)
+                            ->first();
+                            
+        if($cupo) $cupo->delete();
+       /* return DB::connection('sigh')->table('CuposTemp')
                                     ->where('IdProgramacion', $idProgramacion)
                                     ->where('Fecha',$fecha)
                                     ->where('HoraInicio',$horaInicio)
                                     ->where('HoraFin',$horaFin)
                                     ->where('IdEmpleado',$idEmpleado)
-                                    ->delete();
+                                    ->delete();*/
     }
 
     public function listarRecetaVinculada(RecetaVinculadaRequest $request){

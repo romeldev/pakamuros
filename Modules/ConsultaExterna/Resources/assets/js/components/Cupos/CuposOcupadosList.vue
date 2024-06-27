@@ -56,9 +56,9 @@
             <v-data-table :headers="headers" :items="items" :loading="loading" disable-sort disable-filtering
                 hide-default-footer :items-per-page="itemsPerPage" mobile-breakpoint="0" density="compact">
 
-                <template v-slot:[`item.Fecha`]="{ item }">
+                <!--template v-slot:[`item.Fecha`]="{ item }">
                     {{ $moment(item.Fecha).format('DD/MM/YYYY') }}
-                </template>
+                </template-->
 
                 <template v-slot:[`item.medico`]="{ item }">
                     {{ item.medico | capitalize }}
@@ -69,7 +69,7 @@
                 </template>
 
                 <template v-slot:[`item.FechaRegistro`]="{ item }">
-                    {{ $moment(item.FechaRegistro+" "+item.HoraRegistro).format('DD/MM/YYYY HH:mm') }}
+                    {{ item.FechaRegistro+" "+item.HoraRegistro }}
                 </template>
 
                 <template v-slot:[`item.GeneraOrdenMedica`]="{ item }">
@@ -190,9 +190,9 @@ export default {
           params,
         });
 
-        this.items = data.data.data;
-        this.totalItems = data.data.total;
-        this.pageCount = data.data.last_page;
+        this.items = data.data
+        this.totalItems = data.meta.total
+        this.pageCount = data.meta.last_page;
 
       } catch (error) {
         this.loading = false;
