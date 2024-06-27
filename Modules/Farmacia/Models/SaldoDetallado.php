@@ -145,7 +145,7 @@ class SaldoDetallado extends ModelSIGH
 
     public function registroSanitarioView()
     {
-        return $this->hasOne(RegistroSanitarioView::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
+        return $this->hasOne(RegistroSanitarioView::class, ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
     }
 
     public function saldoCab()
