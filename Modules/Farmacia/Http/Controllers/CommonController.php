@@ -34,6 +34,8 @@ use Modules\Farmacia\Http\Resources\MedicamentosResource;
 use Modules\Farmacia\Http\Resources\RelModConceptoResource;
 use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
+use App\Models\Farmacia\FarmAlmacen;
+use App\Models\Servicio;
 
 class CommonController extends Controller
 {
@@ -189,7 +191,7 @@ class CommonController extends Controller
             // 'Destino',
             'TipoSalida',
             // 'BienesFinanciados',
-            'Devoluciones.Detalles',
+            // 'Devoluciones.Detalles',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
@@ -314,7 +316,7 @@ class CommonController extends Controller
     public function medicamentosNsFarm(Request $request)
     {
         $data = \Modules\Farmacia\Models\SaldoDetallado::query()
-            ->select('farmSaldoDetallado.*','FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
+            ->select('farmSaldoDetallado.*', 'FactCatalogoBienesInsumos.Nombre', 'FactCatalogoBienesInsumos.Codigo')
             ->join('FactCatalogoBienesInsumos', 'farmSaldoDetallado.idProducto', '=', 'FactCatalogoBienesInsumos.idProducto')
             ->where('Cantidad', '>', 0)
             ->where('idAlmacen', $request->idAlmacen)
@@ -426,7 +428,7 @@ class CommonController extends Controller
 
     public function getListKardex()
     {
-        $meta['almacenes'] = Almacen::where('idEstado', 1)->DisplaySelect();
+        $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -478,7 +480,7 @@ class CommonController extends Controller
                 if (is_numeric($search)) {
                     return $query->where('Codigo', $search);
                 } else {
-                    return $query->where('Nombre', 'like', "%{$search}%");
+                    return $query->where('Nombre', 'like', "{$search}%");
                 }
             })
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
@@ -689,5 +691,13 @@ class CommonController extends Controller
                 'message' => 'Error al procesar la solicitud: ' . $e->getMessage(),
             ], 500);
         }
+    }
+
+    public function reportRecetasDiarias($request){
+        $meta['farmacias'] = FarmAlmacen::OnlyFarm()->DisplaySelect();
+        $meta['estados'] = RecetaEstado::DisplaySelect();
+        $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
+        $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
+        return response()->json($meta);
     }
 }

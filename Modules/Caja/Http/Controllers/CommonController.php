@@ -298,31 +298,7 @@ class CommonController extends Controller
         if ($type == 1 || $type == 6) {
             $person = Person::where('number', $number)->whereType($type)->first();
             if (!$person) {
-                $type_str = $type == 1 ? 'dni' : 'ruc';
-                if ($type_str == 'dni') {
-                    $srv_res = WsReniecMQ::basicToPerson($number);
-                } else {
-                    $srv_res = (object)ServicePersonData::ruc( $number);
-                }
-                if ($srv_res->success) {
-                    $data = (object)$srv_res->data;
-                    $person = new Person();
-                    $person->identity_document_type_id = $type;
-                    $person->number = $number;
-                    $trn_name = $data->nombre_completo ?? $data->nombre_o_razon_social;
-                    $person->name = str_replace(',', '', $trn_name);
-                    $person->department_id = $data->ubigeo[0] ?? 0;
-                    $person->province_id = $data->ubigeo[1] ?? 0;
-                    $person->district_id = $data->ubigeo[2] ?? 0;
-                    $person->address = $data->direccion ?? "";
-                    $person->full_address = $data->direccion_completa ?? "";
-                    $person->condition = $data->condicion ?? 'HABIDO';
-                    $person->state = $data->estado ?? 'ACTIVO';
-                    $person->save();
-                    $person->updateProveedor();
-                } else {
-                    throw new \Exception($srv_res->message);
-                }
+                $person = \Modules\Caja\Models\Person::findOrFetch($type, $number);
             }
             return response()->json($person);
         } else {

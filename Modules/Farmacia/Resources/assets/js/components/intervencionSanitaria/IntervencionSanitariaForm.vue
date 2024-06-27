@@ -1,6 +1,6 @@
 <template>
-    <CDataForm dialogWidth="70rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
-        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit">
+    <CDataForm dialogWidth="80rem" :title="title" :loading="form.busy" :saving="form.busy" :showReqMssg="false"
+        :dialog="dialog" :action="action" @click:close="closeForm()" @click:submit="submit" fullscreen>
         <template #title.prepend>
             <span class="headline">
                 <v-icon left> {{ icon }} </v-icon> {{ title }}
@@ -120,8 +120,13 @@
                                 <template #nro="{ index }">
                                     {{ index + 1 }}
                                 </template>
-                                <template #Nombre="{ item }">
-                                    <span>{{ item.Nombre }}</span>
+                                <template #Nombre="{ item, index }">
+                                    <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`"
+                                        :IdFarmacia="form.IdAlmacen" :IdPuntoCarga="5" :IdTipoFinanciamiento="1"
+                                        :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
+                                        @click:clear="clearDetail(index)" hideStockZero
+                                        :search="isNull(item.IdProducto)" />
+                                    <!-- <span>{{ item.Nombre }}</span> -->
                                     <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                                 </template>
                                 <template #FechaVencimiento="{ item }">
@@ -130,10 +135,12 @@
                                         :readonly="readonly" type="date">
                                     </v-text-field>
                                 </template>
-                                <template #Cantidad="{ item }">
-                                    <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                        append-icon="" background-color="blue lighten-5" v-model="item.Cantidad"
-                                        @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
+                                <template #Cantidad="{ item, index }">
+                                    <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`"
+                                        hide-details="auto" class="rm-inputline" append-icon=""
+                                        background-color="blue lighten-5" v-model="item.Cantidad"
+                                        @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
+                                        :readonly="readonly || disabled.Detalles">
                                     </v-text-field>
                                 </template>
                                 <template #actions="{ item }">
@@ -142,6 +149,7 @@
                                     </v-btn>
                                 </template>
                             </CSlimDataTable>
+                            <small v-if="showFarmBtn" class="primary--text">(F10)AGREGAR</small>
                         </v-col>
                     </v-row>
                 </v-tab-item>
@@ -155,8 +163,9 @@ import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import { mapActions, mapState } from "vuex";
 import moment from "moment";
+import VSelectMed from "./VSelectMed.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico },
+    components: { BuscadorServMed, BuscarDiagnostico, VSelectMed },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO INTERVENCIÓN SANITARIA",
@@ -195,7 +204,7 @@ export default {
     computed: {
         ...mapState({
             config: state => state.farmacia.maestras.meta.config || [],
-            idFarmIntevSanDefault: state => state.farmacia.maestras.IdFarmIntevSan,
+            idFarmIntevSanDefault: state => state.farmacia.maestras.IdFarmIntervSan,
             almacenesCmp: state => state.farmacia.maestras.meta.almacenes || [],
         }),
         almacenes() {
@@ -249,10 +258,66 @@ export default {
     mounted() {
         this.getResources();
     },
+    created() {
+        window.addEventListener('keydown', this.handleKeyDown);
+    },
+    beforeDestroy() {
+        window.removeEventListener('keydown', this.handleKeyDown);
+    },
     methods: {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        handleKeyDown(event) {
+            //press F10
+            if (event.keyCode === 121 && this.showFarmBtn) {
+                this.addCleanDetail();
+                event.preventDefault()
+                // event.stopPropagation()
+            }
+        },
+        async addCleanDetail() {
+            if (!this.showFarmBtn) return;
+            let total = this.form.Detalles.length;
+            this.form.Detalles.push({
+                nro: total + 1,
+                IdProducto: null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: null,
+                Total: 0,
+            });
+            this.focusDetail(total);
+        },
+        async focusDetail(index) {
+            await this.$nextTick();
+            this.$refs[`prodRef${index}`].focus();
+            this.form.Detalles[index].Nombre = null;
+        },
+        handleDetail(item, idx) {
+            Object.assign(this.form.Detalles[idx], item);
+            this.$refs[`cantRef${idx}`].focus();
+        },
+        clearDetail(idx) {
+            let temp = {
+                nro: this.form.Detalles[idx].nro,
+                IdProducto: null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: 0,
+                Total: 0,
+                _Saldos: [],
+                _SaldosFarm: [],
+            };
+            //replace
+            Object.assign(this.form.Detalles[idx], temp);
+        },
         clearForm() {
             this.form.reset();
             this.form.clear();

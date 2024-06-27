@@ -23,8 +23,7 @@ export function guardPermissions(to, from, next) {
         let guardType = (guardMod) ? 'CAN' : (guardRep) ? 'REPORT' : (guardCustom) ? guardCustom.guard : 'CAN';
         let guard = guardMod || guardRep || guardCustom;
 
-        // console.log(guard)
-        // console.log('permiso', (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C')))
+        // console.log('permiso', guard.clave, guardType, PERMISSIONS[guardType](guard.clave, 'C'))
 
         if (!guard || (guard.clave && !PERMISSIONS[guardType](guard.clave, 'C'))) {
             next({ name: 'unauthorized' });

@@ -259,6 +259,7 @@ export default {
             if (!this.form.IdAlmacenOrigen) return [];
             if (!this.meta['conceptos']) return [];
             let almacen = this.almacenes.find(x => x.value === this.form.IdAlmacenOrigen);
+            if (!almacen) return [];
             return this.meta['conceptos'].filter(x => x.TipoMov === 'S'
                 && x.TipoAlmacen === almacen.TipoAlmacen
                 && x.TipoSuministro === almacen.TipoSuministro
@@ -477,7 +478,6 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();

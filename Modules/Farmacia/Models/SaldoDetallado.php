@@ -92,7 +92,7 @@ class SaldoDetallado extends ModelSIGH
         return $query->whereProducto($idProducto)
             ->whereAlmacen($idAlmacen)
             ->WhereLote($lote)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->whereDate('FechaVencimiento', $fVencimiento)
             ->when($param347, function ($query) use ($idTipoSalida) {
@@ -104,7 +104,7 @@ class SaldoDetallado extends ModelSIGH
     {
         $param347 = Parametros::where('IdParametro', 347)->first();
         return $query->whereProductoIn($idsProducto)->whereAlmacen($idAlmacen)
-            ->whereHasSaldo()
+            // ->whereHasSaldo()
             ->whereHasSaldoCab()
             ->when($param347->ValorTexto !== 'S', function ($query) use ($idTipoSalida) {
                 return $query->where("IdTipoSalidaBienInsumo", $idTipoSalida);
@@ -157,5 +157,9 @@ class SaldoDetallado extends ModelSIGH
     {
         return $this->belongsTo(DetalleInventario::class, "FechaVencimiento", "FechaVencimiento");
     }
-    
+
+    public function almacen(){
+        return $this->belongsTo(Almacen::class, 'idAlmacen', 'idAlmacen');
+    }
+
 }

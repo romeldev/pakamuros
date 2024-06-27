@@ -1,0 +1,76 @@
+<?php
+
+namespace Modules\HL7\Models;
+
+use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\Paciente;
+use Aranyasen\HL7\Message;
+
+class ORM extends Hl7Message
+{
+
+    public static function build(int $idCuenta, int $idReceta, int $idItem, $event = 'O01', bool $regenerar = false, $address = '192.168.13.11:50072'): Hl7Message
+    {
+
+        $orm = ORM::whereRecetaItem($idReceta, $idItem)->Activo()->first();
+        if ($orm && !$regenerar) return $orm;
+        if ($orm && $regenerar) {
+            $orm->Estado = false;
+            $orm->save();
+        };
+        $ate = Atencion::where('IdCuentaAtencion', $idCuenta)->first();
+        if (!$ate)  throw new \Exception("Atención no encontrada");
+
+        $recetasServ = $ate->recetasServ()
+            ->with(['detalles' => function ($query) use ($idItem) {
+                $query->where('idItem', $idItem);
+            }])
+            ->whereHas('detalles', function ($query) use ($idItem) {
+                $query->where('idItem', $idItem);
+            })
+            ->where('idReceta', $idReceta)
+            ->get();
+        $obrSegments = [];
+        foreach ($recetasServ as $key => $receta) {
+            $temps = self::buildOBR($key + 1, $ate, $receta);
+            foreach ($temps as $key => $row) {
+                $obrSegments[] = $row;
+            }
+        }
+
+        $hl7Msg = Hl7Message::create([
+            'Type' => "ORM",
+            "Event" => $event,
+            'DestAddress' => $address,
+            'IdCuenta' => $idCuenta,
+            'IdReceta' => $idReceta,
+            'IdItem' => $idItem,
+            'FillerOrderNumber' => "$idReceta" . "$idItem"
+        ]);
+
+        $pac = $ate->paciente;
+        // INIT HL7 MESSAGE
+        $conf['SEGMENT_SEPARATOR'] = "\r";
+        $msg = new Message(null, $conf);
+        //BUILD SEGMENTS
+        $msh = self::buildMSH("ORM^$event", $hl7Msg->idValue());
+        $msg->addSegment($msh);
+
+        $pid = self::buildPID($pac);
+        $msg->addSegment($pid);
+
+        $pv1 = self::buildPV1($ate);
+        $msg->addSegment($pv1);
+
+        $ocr = self::buildORC($ate);
+        $msg->addSegment($ocr);
+
+        foreach ($obrSegments as $key => $row) {
+            $msg->addSegment($row);
+        }
+
+        $hl7Msg->saveMessage($msg);
+
+        return $hl7Msg;
+    }
+}

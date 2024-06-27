@@ -1,10 +1,10 @@
 @extends('layouts.ticket.ticketGenerico')
 
-@section('documento','NOTA DE INGRESO')
+@section('documento', 'NOTA DE INGRESO')
 @section('infoDocumento')
     <div>{{ $ingreso->movimiento->tipoConcepto->Concepto }}</div>
 @endsection
-@section('cupo', 'N° '.$ingreso->MovNumero)
+@section('cupo', 'N° ' . $ingreso->MovNumero)
 
 @section('cuerpo')
     <div style="margin-bottom: 4px">
@@ -14,20 +14,20 @@
         </div>
         <div>
             Fecha Movimiento:
-            {{ $ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A')  }}
+            {{ $ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A') }}
         </div>
         <div>
             Almacén Origen:
-            {{ '(' . $ingreso->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($ingreso->movimiento->origen->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+            {{ '(' . $ingreso->movimiento->origen->codigoSISMED . ') ' . ucwords(mb_convert_case($ingreso->movimiento->origen->descripcion, MB_CASE_LOWER, 'UTF-8')) }}
         </div>
         <div>
             Almacén Destino:
-            {{ '(' . $ingreso->movimiento->destino->codigoSISMED . ') ' . ucwords(mb_convert_case($ingreso->movimiento->destino->descripcion, MB_CASE_LOWER, "UTF-8")) }}
+            {{ '(' . $ingreso->movimiento->destino->codigoSISMED . ') ' . ucwords(mb_convert_case($ingreso->movimiento->destino->descripcion, MB_CASE_LOWER, 'UTF-8')) }}
         </div>
         @if ($ingreso->paciente)
             <div>
                 Paciente:
-                {{ implode(' ', [$ingreso->paciente->NroHistoriaClinica, ucwords(mb_convert_case($ingreso->paciente->FullName, MB_CASE_LOWER, "UTF-8"))]) }}
+                {{ implode(' ', [$ingreso->paciente->NroHistoriaClinica, ucwords(mb_convert_case($ingreso->paciente->FullName, MB_CASE_LOWER, 'UTF-8'))]) }}
             </div>
         @endif
         @if ($ingreso->atencion->exists)
@@ -36,6 +36,10 @@
                 {{ $ingreso->atencion->IdCuentaAtencion . ' - ' . $ingreso->atencion->InfoText }}
             </div>
         @endif
+        <div>
+            OBSERVACIONES:
+            {{ $ingreso->movimiento->Observaciones }}
+        </div>
 
     </div>
 
@@ -75,8 +79,9 @@
 @endsection
 
 <!-- DATOS IMPRESION -->
-@section('creadoPor','Creado Por: '.ucwords(mb_convert_case($ingreso->movimiento->empleado->FullName,MB_CASE_LOWER, "UTF-8")))
-@section('fechaCrea',$ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A'))
-@section('impresoPor','Impreso Por: '.ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',MB_CASE_LOWER, "UTF-8")))
-@section('fechaImpreso',now()->format('d/m/Y h:i A'))
-
+@section('creadoPor', 'Creado Por: ' . ucwords(mb_convert_case($ingreso->movimiento->empleado->FullName, MB_CASE_LOWER,
+    'UTF-8')))
+@section('fechaCrea', $ingreso->movimiento->fechaCreacion->format('d/m/Y h:i A'))
+@section('impresoPor', 'Impreso Por: ' . ucwords(mb_convert_case(getUserAuth()->ApellidosNombres ?? 'Desconocido',
+    MB_CASE_LOWER, 'UTF-8')))
+@section('fechaImpreso', now()->format('d/m/Y h:i A'))

@@ -97,10 +97,7 @@
                         :readonly="readonly || disable.DetallesCant" :perPage="-1">
 
                         <template #DocumentoNumero="{ item }">
-                            <span style="font-size: 0.7rem;">{{ item.DocumentoNumero }}</span>
-                        </template>
-
-                        <template #FechaDocumento="{ item }">
+                            <span style="font-size: 0.7rem;">{{ item.DocumentoNumero }}</span><br>
                             <span style="font-size: 0.7rem;">{{ item.FechaDocumento }}</span>
                         </template>
 
@@ -119,6 +116,17 @@
                                 </strong> {{ item.Nombre }}
                             </span><br>
                             <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <!-- <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`"
+                                :IdFarmacia="form.IdAlmacenOrigen" top :tipoPrecioNiNs="form.TipoPrecioNiNs"
+                                :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
+                                @click:clear="clearDetail(index)" hideStockZero :search="isNull(item.IdProducto)">
+                                <template #prepend>
+                                    <strong class="primary--text">
+                                        ({{ item.Item ?? index + 1 }})
+                                    </strong>
+                                </template>
+        </VSelectMed><br> -->
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                             <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                 :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                 v-model="item.Nombre">
@@ -128,7 +136,8 @@
                         <template #TipoSalidaBienInsumo="{ item }">
                             <v-select dense hide-details="auto" class="rm-inputline" :background-color="detailsColor"
                                 :items="meta['tiposSalida'] || []" v-model="item.IdTipoSalidaBienInsumo"
-                                :readonly="disableDetails || readonly">
+                                :readonly="disableDetails || readonly"
+                                :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.IdTipoSalidaBienInsumo`)">
                             </v-select>
                         </template>
 
@@ -161,7 +170,7 @@
                         </template>
 
                         <template #actions="{ item }">
-                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly">
+                            <v-btn icon @click="removeDetail(item.idx_xyz)" x-small :disable="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-delete</v-icon>
                             </v-btn>
                         </template>
@@ -181,12 +190,14 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import VSelectMed from "./VSelectMed.vue";
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento,
+        VSelectMed
     },
     data: () => ({
-        title: "FORMULARIO NOTA DE SALIDA FARMACIA",
+        title: "FORMULARIO NOTA DE SALIDA ALMACEN",
         dialog: false,
         action: "create",
         apiUrl: "/farmacia/almacen/nota/salida",
@@ -231,9 +242,8 @@ export default {
         }),
         respHeaders() {
             let headers = [
-                { text: "N° Doc.", value: "DocumentoNumero", sortable: false, "width": "5rem" },
-                { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
-                { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
+                { text: "N° Doc.", value: "DocumentoNumero", sortable: false },
+                { text: "Farmacia", value: "AlmacenOrigen", sortable: false },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
                 { text: "Nombre Producto", value: "Nombre", sortable: false },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
@@ -246,6 +256,7 @@ export default {
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "24px" }
             ];
+
             if (this.action !== 'create') {
                 return headers.filter(x => !['FechaDocumento', 'AlmacenOrigen', 'actions'].includes(x.value));
             }
@@ -290,13 +301,66 @@ export default {
             return this.isCreate && this.form.IdAlmacenOrigen && this.form.IdTipoConcepto
         }
     },
-    created() {
-        this.getResources();
-    },
+    // created() {
+    //     window.addEventListener('keydown', this.handleKeyDown);
+    // },
+    // beforeDestroy() {
+    //     window.removeEventListener('keydown', this.handleKeyDown);
+    // },
     methods: {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        handleKeyDown(event) {
+            //press F10
+            if (event.keyCode === 121 && this.showFarmBtn) {
+                this.addCleanDetail();
+                event.preventDefault()
+                // event.stopPropagation()
+            }
+        },
+        async addCleanDetail() {
+            if (!this.showFarmBtn) return;
+            let total = this.form.Detalles.length;
+            this.form.Detalles.push({
+                nro: total + 1,
+                IdProducto: null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: null,
+                Total: 0,
+            });
+            this.focusDetail(total);
+        },
+        async focusDetail(index) {
+            await this.$nextTick();
+            this.$refs[`prodRef${index}`].focus();
+            this.form.Detalles[index].Nombre = null;
+        },
+        handleDetail(item, idx) {
+            Object.assign(this.form.Detalles[idx], item);
+            this.$refs[`cantRef${idx}`].focus();
+        },
+        clearDetail(idx) {
+            let temp = {
+                nro: this.form.Detalles[idx].nro,
+                IdProducto: null,
+                Codigo: null,
+                Nombre: null,
+                Precio: 0,
+                SaldoFarm: 0,
+                StockGeneral: 0,
+                Cantidad: 0,
+                Total: 0,
+                _Saldos: [],
+                _SaldosFarm: [],
+            };
+            //replace
+            Object.assign(this.form.Detalles[idx], temp);
+        },
         closeForm() {
             this.clearForm();
             this.dialog = false;
@@ -312,6 +376,7 @@ export default {
             this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -336,7 +401,8 @@ export default {
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
             let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
-            if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
+            IdTipoSalidaBienInsumo = IdTipoSalidaBienInsumo == 0 ? null : IdTipoSalidaBienInsumo;
+            // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
                 Nombre: item.Descripcion,
@@ -372,12 +438,10 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDAlmacenNotaSalida');
                 this.meta = data;
-                this.metaLoaded = true;
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -461,7 +525,7 @@ export default {
         changeAlmacen(value) {
             this.clearForm();
             if (value) {
-                this.$store.commit("farmacia/maestras/SET_ID_FARM_NSF", value);
+                this.$store.commit("farmacia/maestras/SET_ID_FARM_NS", value);
             }
             this.form.IdAlmacenOrigen = value;
         },
@@ -476,7 +540,6 @@ export default {
             if (!this.form.IdTipoConcepto) return;
             if (!this.concepto) return;
             let item = this.concepto;
-            console.log(item);
             this.disable.Detalles = false;
             this.form.DocumentoIdTipo = item.DocumentoId;
             await this.getAlmacenesByConcept();

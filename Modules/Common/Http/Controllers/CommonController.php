@@ -105,13 +105,14 @@ use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
+use Modules\Common\Models\RptIndicador;
 use Modules\Facturacion\Models\FuenteFinanciamiento as ModelsFuenteFinanciamiento;
 
 // use Modules\ConsultaExterna\Http\Resources\AtencionShowResource;
 
 class CommonController extends Controller
 {
-    
+
     public function index(Request $request)
     {
         $func = $request->service;
@@ -384,9 +385,15 @@ class CommonController extends Controller
             ->when($request->Parametro, function ($q, $value) {
                 $value = trim($value);
                 return $q->where(function ($q) use ($value) {
-                    $q->where('Nombre', 'like', "%$value%")
+                    $q->where('Nombre', 'like', "$value%")
                         ->orWhere('Codigo', 'like', "%$value%");
                 });
+            })
+            ->when($request->Codigo, function ($q, $value) {
+                return $q->where('Codigo', trim($value));
+            })
+            ->when($request->withMov, function ($q, $value) {
+                return $q->whereHas('movimientosDetalles');
             });
         return InsumosResource::collection($insumos->paginate($request->per_page));
     }
@@ -974,5 +981,12 @@ class CommonController extends Controller
         $data['empleados'] = Empleado::displaySelect();
 
         return response()->json(['data' => $data]);
+    }
+
+    public function metaIndicadores($request)
+    {
+        $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
+
+        return response()->json($data);
     }
 }
