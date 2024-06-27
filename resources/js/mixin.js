@@ -41,7 +41,6 @@ const mixin = {
             return !!this.altaEm?.Fecha
         },
 
-
         evoEmEditable() {
 
             const ultimaEvolucion = this.evolucionesEm[0] || null
