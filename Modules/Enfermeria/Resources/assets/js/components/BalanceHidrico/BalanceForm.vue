@@ -115,7 +115,8 @@
             </v-card-actions>
         </v-card>
         <Historial ref="historial" 
-                    :action="action" />
+                    :action="action"
+                    @detalle="detalle" />
     </v-dialog>
 </template>
 

@@ -99,7 +99,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdBalanceHidrico' },
-                { text: 'Upss', value: '' },
+                //{ text: 'Upss', value: '' },
                 { text: 'Estancia', value: 'Estancia' },
                 { text: 'Usuario Apertura', value: 'UsuarioApertura' },
                 { text: 'Usuario Cierre', value: 'UsuarioCierre' },
