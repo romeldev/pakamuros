@@ -125,7 +125,9 @@ export default {
         },
 
         handleSignoVitalForm({action, item}) {
-
+            if(action=='create') {
+                this.items.unshift(item)
+            }
         },
 
         open(IdAtencion){
