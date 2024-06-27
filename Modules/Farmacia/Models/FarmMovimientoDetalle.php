@@ -124,7 +124,7 @@ class FarmMovimientoDetalle extends ModelSIGH
         $farmMovDet->Precio           = $data['Precio'];
         $farmMovDet->Total            = $data['Total'];
         $farmMovDet->RegistroSanitario = $data['RegistroSanitario'];
-        $farmMovDet->DocumentoNumero = optional($data)->DocumentoNumero;
+        $farmMovDet->DocumentoNumero = needle($data)->DocumentoNumero;
         $farmMovDet->Item            = $data['Item'];
         $farmMovDet->save();
         $fechaVencimiento = Carbon::parse($data['FechaVencimiento']);
