@@ -223,33 +223,31 @@ class MovimientoHCController extends Controller
 
     public function store(Request $request)
     {   
+        //dd($request->all());
         $formData = $request->input('formData');
         $generaHistoriaSolicitada = array(4,5,6,8,10); // IdMotivo que va a generar registro de historia solicitada
         $idMotivo = intval($formData['IdMotivo']);
         DB::connection('sigh')->beginTransaction();
         
         try {
-            $grupoMovimiento = $this->parametroGrupoMovimiento();
             $cant = 0;
             $historiaSolicitada = null;
             $parametro = Parametro::find(9);
             foreach ($request->input('elementos') as $data) {
-                if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($formData, $data);
-                $movimiento = MovimientoHistoria::create([
+                $datos = (Object)[
                     'IdPaciente' => $data['paciente_id'],
-                    'FechaMovimiento'=> Carbon::now(),
-                    'IdMotivo'  => $formData['IdMotivo'],
-                    'Observacion' => isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
-                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo
+                    'IdMotivo' =>   $formData['IdMotivo'],
+                    'Observacion'=> isset($data['observacionItem']) ? $data['observacionItem'] :  $formData['Observacion'],
+                    'IdServicioOrigen' => isset($data['ultimoMovimiento']) ? $data['ultimoMovimiento']['IdServicioDestino'] : $parametro->ValorInt, //48 si no tiene ultimo movimiento se asigna archivo  
                     'IdServicioDestino' => $data['servicio_id'],
-                    'IdEmpleadoArchivo' => auth()->user()->IdEmpleado,
                     'IdEmpleadoTransporte' => $formData['IdEmpleadoTransporte'],
                     'IdEmpleadoRecepcion' => $formData['IdEmpleadoRecepcion'],
-                    'IdGrupoMovimiento' => $grupoMovimiento,
                     'IdAtencion' => isset($data['atencion_id']) ? $data['atencion_id'] : null,
+                ];
+                if(in_array($idMotivo, $generaHistoriaSolicitada)) $historiaSolicitada = $this->historiaSolicitadaAgregar($datos);
 
-                ]);
-                
+                $movimiento = (new MovimientoHistoria)->saveData($datos);
+
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
                     $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];
                     HistoriaSolicitada::find($idHistoriaSolicitud)->update([
@@ -313,34 +311,21 @@ class MovimientoHCController extends Controller
         }
     }
 
-    public function parametroGrupoMovimiento(){
-        $parametro = Parametros::where('Tipo','Correlativo')
-                    ->where('Codigo','AGRUP_MOV_HC')
-                    ->first();
-
-        $grupoMovimiento = $parametro->ValorInt +1;
-        DB::connection('sigh')->table('Parametros')
-                            ->where('IdParametro',$parametro->IdParametro)
-                            ->update(['ValorInt' => $grupoMovimiento]);
-        
-        return $grupoMovimiento;
-    }
-
-    public function historiaSolicitadaAgregar($formData, $historia){
+    public function historiaSolicitadaAgregar($data){
 
         $fecha = Carbon::now();
         $hora = Carbon::now()->format('H:i');
         return HistoriaSolicitada::create([
-            'IdMotivo'          => $formData['IdMotivo'],
+            'IdMotivo'          => $data->IdMotivo,
             'HoraRequerida'     => $hora,
             'FechaRequerida'    => $fecha,
             'HoraSolicitud'     => $hora,
             'FechaSolicitud'    => $fecha,
-            'IdPaciente'        => $historia['paciente_id'],
-            'IdEmpleadoSolicita'=> auth()->user()->IdEmpleado,
+            'IdPaciente'        => $data->IdPaciente,
+            'IdEmpleadoSolicita'=> userId(),
             'IdMovimiento'      => null,
-            'IdServicio'        => $historia['servicio_id'],
-            'IdAtencion'        => isset($historia['atencion_id']) ? $historia['atencion_id'] : null
+            'IdServicio'        => $data->IdServicioDestino,
+            'IdAtencion'        => $data->IdAtencion
         ]);
 
     }
