@@ -1,50 +1,55 @@
 <template>
-    <v-dialog v-model="dialog">
+    <v-dialog v-model="dialog" width="50rem" persistent>
         <v-card>
-            <v-card-title>EJECUTAR REGENERACIÓN DE FARMACIA</v-card-title>
+            <v-card-title>EJECUTAR REGENERACIÓN DE FARMACIA
+                <v-btn elevation="0" x-small @click="closeForm" :disabled="form.busy" color="error" title="Cerrar" fab
+                    absolute right>
+                    <v-icon color="white">mdi-close</v-icon>
+                </v-btn>
+            </v-card-title>
             <v-card-text>
-                <v-row>
-                    <v-col cols="12" md="6">
-                        <v-row dense class="pa-3">
-                            <v-col cols="12">
-                                <v-autocomplete label="Farmacia" :items="meta['farmacias']" v-model="form.IdAlmacenes"
-                                    multiple :loading="form.busy" hide-details="auto" dense outlined clearable
-                                    :error-messages="form.errors.get('IdAlmacenes')">
-                                    <template v-slot:prepend-item>
-                                        <v-list-item ripple @mousedown.prevent @click="toggle">
-                                            <v-list-item-action>
-                                                <v-icon :color="form.IdAlmacenes.length > 0 ? 'indigo darken-4' : ''">
-                                                    {{ icon }}
-                                                </v-icon>
-                                            </v-list-item-action>
-                                            <v-list-item-content>
-                                                <v-list-item-title>
-                                                    SELECCIONAR TODO
-                                                </v-list-item-title>
-                                            </v-list-item-content>
-                                        </v-list-item>
-                                        <v-divider class="mt-2"></v-divider>
-                                    </template>
-                                </v-autocomplete>
-                            </v-col>
-                            <v-col cols="12">
-                                <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify"
-                                    :hint="form.Insumo" persistent-hint :loading="form.busy"
-                                    @keydown.enter="findCodigo()" @click:append="$refs.seleccionfarmref.openModal()"
-                                    :error-messages="form.errors.get('codigo')" v-model="form.Codigo"
-                                    label="Codigo Insumo">
-                                </v-text-field>
-                            </v-col>
-                            <v-col cols="12">
-                                <v-btn block @click="initProcess" color="primary" :loading="form.busy">
-                                    INICIAR REGENERACIÓN
-                                </v-btn>
-                            </v-col>
-                        </v-row>
+                <v-row dense class="pa-3">
+                    <v-alert type="warning" border="left" outlined prominent>
+                        <span>
+                            <strong>ADVERTENCIA!!!</strong>
+                        </span> <br>
+                        <span>
+                            Una vez iniciado el proceso, este no debe ser detenido ni se debe actualizar la
+                            pagina
+                        </span>
+                    </v-alert>
+                    <v-col cols="12">
+                        <v-autocomplete label="Farmacia" :items="meta['farmacias']" v-model="form.IdAlmacenes" multiple
+                            :loading="form.busy" hide-details="auto" dense outlined clearable
+                            :error-messages="form.errors.get('IdAlmacenes')">
+                            <template v-slot:prepend-item>
+                                <v-list-item ripple @mousedown.prevent @click="toggle">
+                                    <v-list-item-action>
+                                        <v-icon :color="form.IdAlmacenes.length > 0 ? 'indigo darken-4' : ''">
+                                            {{ icon }}
+                                        </v-icon>
+                                    </v-list-item-action>
+                                    <v-list-item-content>
+                                        <v-list-item-title>
+                                            SELECCIONAR TODO
+                                        </v-list-item-title>
+                                    </v-list-item-content>
+                                </v-list-item>
+                                <v-divider class="mt-2"></v-divider>
+                            </template>
+                        </v-autocomplete>
                     </v-col>
-                    <v-col cols="12" md="6" class="text-center">
-                        <v-progress-circular :size="100" color="teal" indeterminate v-if="form.busy">
-                        </v-progress-circular>
+                    <v-col cols="12">
+                        <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify" :hint="form.Insumo"
+                            persistent-hint :loading="form.busy" @keydown.enter="findCodigo()"
+                            @click:append="$refs.seleccionfarmref.openModal()"
+                            :error-messages="form.errors.get('codigo')" v-model="form.Codigo" label="Codigo Insumo">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12">
+                        <v-btn block @click="initProcess" color="primary" :loading="form.busy">
+                            INICIAR REGENERACIÓN
+                        </v-btn>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -102,7 +107,7 @@ export default {
         },
         closeForm() {
             this.form.reset();
-            this.getData();
+            this.dialog = false;
         },
         async getResources() {
             try {
@@ -116,7 +121,6 @@ export default {
             }
         },
         async initProcess(reset = true) {
-            console.log(this.validateForm());
             if (!this.validateForm()) return;
             try {
                 this.form.busy = true;
@@ -145,7 +149,7 @@ export default {
         validateForm() {
             this.form.errors.clear();
             if (this.form.IdAlmacenes.length == 0) {
-                this.form.errors.set('IdAlmacen', 'Seleccione una farmacia');
+                this.form.errors.set('IdAlmacenes', 'Seleccione al menos una farmacia');
             }
             return !this.form.errors.any();
         },

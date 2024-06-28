@@ -9,6 +9,7 @@ use Illuminate\Routing\Controller;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Resources\RegeneracionResource;
+use Modules\Farmacia\Jobs\RegenerarSaldoJob;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
 use Modules\Farmacia\Models\Regeneracion;
 use Modules\Farmacia\Models\Saldo;
@@ -34,7 +35,6 @@ class RegenerarController extends Controller
             'IdAlmacenes' => 'required|array|min:1',
             'Codigo' => 'nullable',
         ]);
-        $d_init = Carbon::now();
         $IdAlmacenes = $request->IdAlmacenes;
         $Codigo = $request->Codigo;
         $IdProducto = null;
@@ -43,15 +43,14 @@ class RegenerarController extends Controller
             if (!$temp) throw new \Exception("Codigo no valido");
             $IdProducto = $temp->IdProducto;
         }
-        DD($IdAlmacenes);
+        // dd($IdAlmacenes, $IdProducto);
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
+            // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
+            //     ->onQueue('default');
             $this->regenerarSaldos($IdAlmacen, $IdProducto);
         }
 
-        $diff = $d_init->diff(Carbon::now());
-        $time = $diff->i + ($diff->h * 60);
-
-        return response()->json("Ok $time");
+        return response()->json("Ok");
     }
 
     private function regenerarSaldos(int $IdAlmacen, $IdProducto)
