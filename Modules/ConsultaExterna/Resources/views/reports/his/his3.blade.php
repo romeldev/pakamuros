@@ -102,7 +102,7 @@
         }
 
 
-        $descripLimit = 130;//50;
+        $descripLimit = 50;
 
 
     @endphp
@@ -139,7 +139,6 @@
                 '_CondicionE' => $CondicionE,
                 '_detalles' => $_detalles->values(),
                 'breakPage' => $blockCounter==13,
-                //'_atencion'  => $atencionx, 
             ])
         @else
             @include('consultaexterna::reports.his.block', [
