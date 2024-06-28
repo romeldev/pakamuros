@@ -70,6 +70,11 @@ class SaldoDetallado extends ModelSIGH
         });
     }
 
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('FechaVencimiento', 'asc');
+    }
+
     /**
      * DevuelveDetalleProductosConLotes
      * @param  int  $idsProducto
