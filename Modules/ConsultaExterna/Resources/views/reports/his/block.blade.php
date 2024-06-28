@@ -29,13 +29,11 @@
 
     $breakPage = $breakPage?? false;
 
-    $_atencion = $_atencion?? '';
-    //dd($atencion);
 @endphp
 
 <tr class="{{ $breakPage? 'break-page': '' }}" >
     <td class="nb">&nbsp;</td>
-    <td colspan="10" class="text-left">NOMBRE Y APELLIDOS: {{ $_ApellidosNombres }} </td>
+    <td colspan="10" class="text-left">NOMBRE Y APELLIDOS: {{ $_ApellidosNombres }}</td>
     {{-- <td>03</td> --}}
     {{-- <td>04</td> --}}
     {{-- <td>05</td> --}}
@@ -67,23 +65,23 @@
 <tr>
     <?php $detalle = $_detalles->get(0); ?>
     <td class="nb">&nbsp;</td>
-    <td colspan="2" rowspan="3">{{ $Dia }}</td>
+    <td colspan="2" rowspan="6">{{ $Dia }}</td>
     {{-- <td>03</td> --}}
-    <td colspan="2" rowspan="1">{{ $_NroDocumento}}</td>
+    <td colspan="2" rowspan="2">{{ $_NroDocumento}}</td>
     {{-- <td>05</td> --}}
-    <td colspan="2" rowspan="2">{{ $_Financiamiento}}</td>
+    <td colspan="2" rowspan="3">{{ $_Financiamiento}}</td>
     {{-- <td>07</td> --}}
-    <td rowspan="2">{{ $_DistritoProcedencia }}</td>
-    <td rowspan="3">{{ $_Edad }}</td>
-    <td rowspan="1">{{ $_TipoEdad=='A'? 'A': '' }}</td>
-    <td rowspan="1">{{ $_TipoSexo==1? 'M': '' }}</td>
+    <td rowspan="3">{{ $_DistritoProcedencia }}</td>
+    <td rowspan="6">{{ $_Edad }}</td>
+    <td rowspan="2">{{ $_TipoEdad=='A'? 'A': '' }}</td>
+    <td rowspan="3">{{ $_TipoSexo==1? 'M': '' }}</td>
     <td colspan="2" rowspan="2" class="dark">PC</td>
     {{-- <td>13</td> --}}
     <td rowspan="2">{{ $_PC }}</td>
-    <td rowspan="1" class="dark">PESO</td>
-    <td rowspan="1">{{ $_Peso  }}</td>
-    <td rowspan="1">{{ $_CondicionE==1? 'N': ''  }}</td>
-    <td rowspan="1">{{ $_CondicionS==1? 'N': ''  }}</td>
+    <td rowspan="2" class="dark">PESO</td>
+    <td rowspan="2">{{ $_Peso  }}</td>
+    <td rowspan="2">{{ $_CondicionE==1? 'N': ''  }}</td>
+    <td rowspan="2">{{ $_CondicionS==1? 'N': ''  }}</td>
     <td colspan="3" class="text-left">
         <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
@@ -98,12 +96,10 @@
     <td>{{ $detalle? $detalle->Lab2: '' }}</td>
     <td>{{ $detalle? $detalle->Lab3: '' }}</td>
     <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
-    
 </tr>
 <tr>
     <?php $detalle = $_detalles->get(1); ?>
     <td class="nb">&nbsp;</td>
-    <td colspan="2" rowspan="1">{{ $_NroHistoria}}</td>
     {{-- <td colspan="2">{{ $Dia }}</td> --}}
     {{-- <td>03</td> --}}
     {{-- <td colspan="2">{{ $_NroDocumento}}</td> --}}
@@ -114,12 +110,6 @@
     {{-- <td>{{ $_Edad }}</td> --}}
     {{-- <td>{{ $_TipoEdad=='A'? 'A': '' }}</td> --}}
     {{-- <td>{{ $_TipoSexo==1? 'M': '' }}</td> --}}
-    <td rowspan="1">{{ $_TipoEdad=='M'? 'M': '' }}</td>
-    <td rowspan="2">{{ $_TipoSexo==2? 'F': '' }}</td>
-    <td rowspan="1" class="dark">TALLA</td>
-    <td rowspan="1">{{ $_Talla  }}</td>
-    <td rowspan="1">{{ $_CondicionE==3? 'C': ''  }}</td>
-    <td rowspan="1">{{ $_CondicionS==3? 'C': ''  }}</td>
     {{-- <td colspan="2">PC</td> --}}
     {{-- <td>13</td> --}}
     {{-- <td>{{ $_PC }}</td> --}}
@@ -130,8 +120,7 @@
     <td colspan="3" class="text-left">
         <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
-
-        </span> 
+        </span>
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
@@ -148,29 +137,130 @@
     <td class="nb">&nbsp;</td>
     {{-- <td colspan="2">{{ $Dia }}</td> --}}
     {{-- <td>03</td> --}}
-    <td colspan="2" rowspan="1">{{ $_Gestante }}</td>
-    <td colspan="2" rowspan="1">{{ $_Etnia }}</td>
-    <td rowspan="1">{{ $_CentroPoblado }}</td>
-    <td rowspan="1">{{ $_TipoEdad=='D'? 'D': '' }}</td>
+    <td colspan="2" rowspan="2">{{ $_NroHistoria}}</td>
     {{-- <td>05</td> --}}
     {{-- <td colspan="2">{{ $_Financiamiento}}</td> --}}
     {{-- <td>07</td> --}}
     {{-- <td>{{ $_DistritoProcedencia }}</td> --}}
     {{-- <td>{{ $_Edad }}</td> --}}
+    <td rowspan="2">{{ $_TipoEdad=='M'? 'M': '' }}</td>
     {{-- <td>{{ $_TipoSexo==1? 'M': '' }}</td> --}}
-    <td colspan="2" rowspan="1" class="dark">Pab</td>
+    <td colspan="2" rowspan="2" class="dark">Pab</td>
     {{-- <td>13</td> --}}
-    <td rowspan="1">{{ $_Pab  }}</td>
-    <td rowspan="1" class="dark">Hb</td>
-    <td rowspan="1">{{ $_Hb }}</td>
-    <td rowspan="1">{{ $_CondicionE==2? 'R': '' }}</td>
-    <td rowspan="1">{{ $_CondicionS==2? 'R': '' }}</td>
-
+    <td rowspan="2">{{ $_Pab  }}</td>
+    <td rowspan="2" class="dark">TALLA</td>
+    <td rowspan="2">{{ $_Talla  }}</td>
+    <td rowspan="2">{{ $_CondicionE==3? 'C': ''  }}</td>
+    <td rowspan="2">{{ $_CondicionS==3? 'C': ''  }}</td>
     <td colspan="3" class="text-left">
         <span class="dx-descrip">
             {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
         </span>
-        
+    </td>
+    {{-- <td>20</td> --}}
+    {{-- <td>21</td> --}}
+    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
+</tr>
+<tr>
+    <?php $detalle = $_detalles->get(3); ?>
+    <td class="nb">&nbsp;</td>
+    {{-- <td colspan="2">{{ $Dia }}</td> --}}
+    {{-- <td>03</td> --}}
+    {{-- <td colspan="2">{{ $_NroHistoria}}</td> --}}
+    {{-- <td>05</td> --}}
+    <td colspan="2" rowspan="3">{{ $_Etnia }}</td>
+    {{-- <td>07</td> --}}
+    <td rowspan="3">{{ $_CentroPoblado }}</td>
+    {{-- <td>{{ $_Edad }}</td> --}}
+    {{-- <td>{{ $_TipoEdad=='M'? 'M': '' }}</td> --}}
+    <td rowspan="3">{{ $_TipoSexo==2? 'F': '' }}</td>
+    {{-- <td colspan="2">Pab</td> --}}
+    {{-- <td>13</td> --}}
+    {{-- <td>{{ $_Pab  }}</td> --}}
+    {{-- <td>TALLA</td> --}}
+    {{-- <td>{{ $_Talla  }}</td> --}}
+    {{-- <td>{{ $_CondicionE==1? 'C': ''  }}</td> --}}
+    {{-- <td>{{ $_CondicionS==1? 'C': ''  }}</td> --}}
+    <td colspan="3" class="text-left">
+        <span class="dx-descrip">
+            {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
+        </span>
+    </td>
+    {{-- <td>20</td> --}}
+    {{-- <td>21</td> --}}
+    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
+</tr>
+<tr>
+    <?php $detalle = $_detalles->get(4); ?>
+    <td class="nb">&nbsp;</td>
+    {{-- <td colspan="2">{{ $Dia }}</td> --}}
+    {{-- <td>03</td> --}}
+    <td colspan="2" rowspan="2">{{ $_Gestante }}</td>
+    {{-- <td>05</td> --}}
+    {{-- <td colspan="2">{{ $_Etnia }}</td> --}}
+    {{-- <td>07</td> --}}
+    {{-- <td>{{ $_CentroPoblado }}</td> --}}
+    {{-- <td>{{ $_Edad }}</td> --}}
+    <td rowspan="2">{{ $_TipoEdad=='D'? 'D': '' }}</td>
+    {{-- <td>{{ $_TipoSexo==2? 'F': '' }}</td> --}}
+    <td colspan="2" rowspan="2" class="dark">P_Pa</td>
+    {{-- <td>13</td> --}}
+    <td rowspan="2">{{ $_P_Pa  }}</td>
+    <td rowspan="2" class="dark">Hb</td>
+    <td rowspan="2">{{ $_Hb }}</td>
+    <td rowspan="2">{{ $_CondicionE==2? 'R': '' }}</td>
+    <td rowspan="2">{{ $_CondicionS==2? 'R': '' }}</td>
+    <td colspan="3" class="text-left">
+        <span class="dx-descrip">
+            {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
+        </span>
+    </td>
+    {{-- <td>20</td> --}}
+    {{-- <td>21</td> --}}
+    <td>{{ $detalle? $detalle->TipoP: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoD: '' }}</td>
+    <td>{{ $detalle? $detalle->TipoR: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab1: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab2: '' }}</td>
+    <td>{{ $detalle? $detalle->Lab3: '' }}</td>
+    <td class="dark">{{ $detalle? $detalle->Codigo: '' }}</td>
+</tr>
+<tr>
+    <?php $detalle = $_detalles->get(5); ?>
+    <td class="nb">&nbsp;</td>
+    {{-- <td colspan="2">{{ $Dia }}</td> --}}
+    {{-- <td>03</td> --}}
+    {{-- <td colspan="2">{{ $_Gestante }}</td> --}}
+    {{-- <td>05</td> --}}
+    {{-- <td colspan="2">{{ $_Etnia }}</td> --}}
+    {{-- <td>07</td> --}}
+    {{-- <td>{{ $_CentroPoblado }}</td> --}}
+    {{-- <td>{{ $_Edad }}</td> --}}
+    {{-- <td>{{ $_TipoEdad=='D'? 'D': '' }}</td> --}}
+    {{-- <td>{{ $_TipoSexo==2? 'F': '' }}</td> --}}
+    {{-- <td colspan="2">P_Pa</td> --}}
+    {{-- <td>13</td> --}}
+    {{-- <td>{{ $_P_Pa  }}</td> --}}
+    {{-- <td>Hb</td> --}}
+    {{-- <td>{{ $_Hb }}</td> --}}
+    {{-- <td>{{ $_CondicionE==1? 'R': ''  }}</td> --}}
+    {{-- <td>{{ $_CondicionS==1? 'R': ''  }}</td> --}}
+    <td colspan="3" class="text-left">
+        <span class="dx-descrip">
+            {{ strLimit($detalle? $detalle->Orden.'. '.$detalle->Descripcion: '', $descripLimit) }}
+        </span>
     </td>
     {{-- <td>20</td> --}}
     {{-- <td>21</td> --}}
