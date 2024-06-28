@@ -1,7 +1,7 @@
 <template>
     <div class="ma-3">
         <List @click:crud="(act, data) => $refs.formRef?.openForm(act, data)" ref="listRef" />
-        <Form ref="formRef" @event:success="$refs.listRef?.getItems(false)" />
+        <Form ref="formRef" @event:success="$refs.listRef?.getData(false)" />
     </div>
 </template>
 
