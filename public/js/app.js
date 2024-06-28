@@ -184168,7 +184168,7 @@ var render = function render() {
     }
   }, [_c("v-text-field", {
     attrs: {
-      label: "Financiamineto",
+      label: "Financiamiento",
       "hide-details": "auto",
       dense: "",
       outlined: "",
