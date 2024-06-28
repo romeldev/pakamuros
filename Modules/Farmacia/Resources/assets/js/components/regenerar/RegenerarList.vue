@@ -62,6 +62,8 @@ export default {
             { text: 'Almacen', value: 'Almacen' },
             { text: 'Estado', value: 'Estado' },
             { text: 'Usuario', value: 'Usuario' },
+            { text: 'Producto', value: 'Producto' },
+            { text: 'Codigo', value: 'Codigo' },
             { text: 'FechaInicio', value: 'FechaInicio' },
             { text: 'FechaFin', value: 'FechaFin' },
         ],
