@@ -301,12 +301,12 @@ export default {
             return this.isCreate && this.form.IdAlmacenOrigen && this.form.IdTipoConcepto
         }
     },
-    created() {
-        window.addEventListener('keydown', this.handleKeyDown);
-    },
-    beforeDestroy() {
-        window.removeEventListener('keydown', this.handleKeyDown);
-    },
+    // created() {
+    //     window.addEventListener('keydown', this.handleKeyDown);
+    // },
+    // beforeDestroy() {
+    //     window.removeEventListener('keydown', this.handleKeyDown);
+    // },
     methods: {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",

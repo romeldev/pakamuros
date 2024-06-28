@@ -41,30 +41,31 @@ class ArchiveroHCController extends Controller
                                     ->select('IdEmpleado')
                                     ->groupBy('IdEmpleado')
                                     ->paginate($request->itemsPerPage);
+
         return ArchiveroHcResource::collection($data);
     }
 
-    public function archiveroServiciosPaginate(Request $request){
-        if ($request->IdEmpleado) {
-            $data = ArchiveroServicio::with(['servicio:IdServicio,Nombre'])
-                                            ->where('IdEmpleado','=',$request->IdEmpleado)
-                                            ->when($request->NombreServicio, function($q,$value){
-                                                $q->whereHas('servicio',function($q) use($value){
-                                                    $q->where('Nombre','LIKE',"%$value%");
-                                                });
-                                            })
-                                            ->orderBy('IdArchivero','desc')
-                                            ->paginate($request->itemsPerPage);   
-        }else $data = [];
+    public function archiveroServicios(Request $request){
+
+        $data = ArchiveroServicio::with(['servicio:IdServicio,Nombre'])
+                                        ->where('IdEmpleado','=',$request->IdEmpleado)
+                                        ->when($request->NombreServicio, function($q,$value){
+                                            $q->whereHas('servicio',function($q) use($value){
+                                                $q->where('Nombre','LIKE',"%$value%");
+                                            });
+                                        })
+                                        ->orderBy('IdArchivero','desc')
+                                        ->paginate($request->itemsPerPage);
+
         return ArchiveroServicioResource::collection($data);
     }
 
-    public function archiveroServicios(Request $request){
-        if ($request->IdEmpleado) {
-            $data = ArchiveroServicio::where('IdEmpleado','=',$request->IdEmpleado)
-                                        ->select('IdServicio')
-                                        ->get(); 
-        }else $data = [];
+    public function archiveroServiciosAll(Request $request){
+
+        $data = ArchiveroServicio::where('IdEmpleado','=',$request->IdEmpleado)
+                                    ->select('IdServicio')
+                                    ->get(); 
+
         return response()->json($data);
     }
 
@@ -132,6 +133,10 @@ class ArchiveroHCController extends Controller
 
     public function destroy(Request $request)
     {   
+<<<<<<< HEAD
+=======
+
+>>>>>>> 86150cd989543e5129fca929b661e33d62432c0e
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->deleteArchivero) {

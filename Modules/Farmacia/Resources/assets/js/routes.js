@@ -51,6 +51,11 @@ export default [
         component: require('@moduleFarm/views/FarmaciaView.vue').default,
     },
     {
+        path: "/spa/farmacia/regenerar",
+        name: "farmacia.regenerar",
+        component: require('@moduleFarm/views/RegenerarView.vue').default,
+    },
+    {
         path: "/spa/farmacia/reporte",
         component: require('@moduleFarm/views/ReportsView.vue').default,
         children: [

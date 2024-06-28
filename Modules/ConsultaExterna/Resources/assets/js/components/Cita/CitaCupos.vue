@@ -239,20 +239,20 @@ export default {
         },
         displayEvent(data) {
 
-            if(this.programacion?.['IdProgramacion'] == data['cita']['IdProgramacion']){
-                if(data['cita']['EsCitaAdicional']){
-                    this.$emit('updateCupo',data['cita'],data['action'])
+            if(this.programacion?.IdProgramacion == data.cita.IdProgramacion){
+                if(data.cita.EsCitaAdicional){
+                    this.$emit('updateCupo', data.cita, data.action)
                     return false;
                 }
-                if(data['action']=='create'){
-                    const index = this.citas.findIndex(x => x.IdProgramacion==data['cita']['IdProgramacion'] && x.Fecha==data['cita']['Fecha'] && x.HoraInicio==data['cita']['HoraInicio'] && x.HoraFin==data['cita']['HoraFin'])
+                if(data.action == 'create'){
+                    const index = this.citas.findIndex(x => x.IdProgramacion==data.cita.IdProgramacion && x.Fecha==data.cita.Fecha && x.HoraInicio==data.cita.HoraInicio && x.HoraFin==data.cita.HoraFin)
                     if(index >= 0)this.citas.splice(index, 1)
-                    this.citas.push(data['cita'])
-                }else if(data['action']=='delete'){
-                    const indexDelete = this.citas.findIndex(x => x.IdCita==data['cita']['IdCita'])
+                    this.citas.push(data.cita)
+                }else if(data.action == 'delete'){
+                    const indexDelete = this.citas.findIndex(x => x.IdCita==data.cita.IdCita)
                     if(indexDelete >= 0)this.citas.splice(indexDelete, 1)
                 }
-                this.$emit('updateCupo',data['cita'],data['action'])
+                this.$emit('updateCupo',data.cita, data.action)
             }  
         },
         cupoSocket() {
@@ -260,21 +260,22 @@ export default {
                 this.displayEventCupo(e);
             });
         },
-        displayEventCupo(data) {
-            if(this.programacion?.['IdProgramacion'] == data['data']['IdProgramacion']){
-                const action = data['data']['action'] // verifica action del modal
-                if (action=='abrir') {
-                    data['data']['Ocupado'] = '1'
-                    data['data']['NombreEmpleado'] = data['nombreEmpleado']
-                    this.citas.push(data['data'])
+        displayEventCupo(event) {
+
+            const data = event.data
+            if(this.programacion?.IdProgramacion == data.IdProgramacion){
+                const action = data.action // verifica action del modal
+                if (action == 'abrir') {
+                    data.Ocupado = '1'
+                    data.NombreEmpleado = event.nombreEmpleado
+                    this.citas.push(data)
                 }else if(action == 'cerrar'){
                     // eliminamos cupo que se encuentra en las citas
-                    const index = this.citas.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
+                    const index = this.citas.findIndex(x => x.IdProgramacion==data.IdProgramacion && x.Fecha==this.$moment(data.Fecha).format('YYYY-MM-DD') && x.HoraInicio==data.HoraInicio && x.HoraFin==data.HoraFin)
                     index >= 0 ? this.citas.splice(index, 1) : ''
                     // eliminamos cupo de la lista de cupos
-                    const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data['data']['IdProgramacion'] && x.Fecha==data['data']['Fecha'] && x.HoraInicio==data['data']['HoraInicio'] && x.HoraFin==data['data']['HoraFin'])
-                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''
-                    
+                    const index2 = this.ocupados.findIndex(x => x.IdProgramacion==data.IdProgramacion && x.Fecha==this.$moment(data.Fecha).format('YYYY-MM-DD') && x.HoraInicio==data.HoraInicio && x.HoraFin==data.HoraFin)
+                    index2 >= 0 ? this.ocupados.splice(index2, 1) : ''                    
                 }
             }   
         },
@@ -328,7 +329,7 @@ export default {
         async lanzarEvento(item,action){
             try {
                 const data = await axios.post(`/externa/admisiones/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action 
                 })
                 if(data.data.message){
                     return true
