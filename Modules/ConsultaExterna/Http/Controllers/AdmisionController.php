@@ -105,6 +105,7 @@ class AdmisionController extends Controller
 
     public function eventoCita(Request $request){
 
+        DB::connection('sigh')->beginTransaction();
         $nombreEmpleado = $request->user()->ApellidoPaterno.' '.$request->user()->Nombres;
         try {
             if ($request->action == 'abrir') {
