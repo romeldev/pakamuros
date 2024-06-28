@@ -113,4 +113,11 @@ Route::group(['prefix' => 'farmacia'], function () {
     //donacion
     Route::apiResource('donacion', 'DonacionController')->only(['index', 'store', 'show', 'destroy'])->parameters(['donacion' => 'donacion']);
     Route::get('donacion/{salida}/{formato}', 'DonacionController@export');
+    //herramientas
+
+    Route::group(['prefix' => 'tools'], function () {
+        Route::get('regenerar', 'RegenerarController@index');
+        Route::post('regenerar', 'RegenerarController@store');
+        Route::get('fix-saldos', 'ToolsController@fixSaldos');
+    });
 });

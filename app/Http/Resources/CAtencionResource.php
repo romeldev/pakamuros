@@ -19,6 +19,7 @@ class CAtencionResource extends JsonResource
         $medico = needle($this->medico);
         $fuenteFinaciamiento = needle($this->fuenteFinanciamiento_sgh);
         $datosAdicionales = needle($this->datosAdicionales);
+        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
         return [
             'IdAtencion'              => $this->IdAtencion,
             'IdCuentaAtencion'        => $this->IdCuentaAtencion,
@@ -37,6 +38,8 @@ class CAtencionResource extends JsonResource
             'estadoCuentaText'        => $this->estadoCuentaText,
             'id_estado_cuenta'        => $this->facturacionCuentasAtencion->IdEstado,
             //SIS FILIACION
+            'IdServicioActual' => $ServicioActual->IdServicio,
+            'ServicioActual' => $ServicioActual->Nombre,
             'IdSiaSis'                => $datosAdicionales->IdSiaSis,
             'seguroSis'               => new CBasicSeguroSisResource($datosAdicionales->SeguroSis),
         ];

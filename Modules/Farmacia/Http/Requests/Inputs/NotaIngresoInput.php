@@ -28,7 +28,7 @@ class NotaIngresoInput
             // $allSaldos = SaldoDetallado::WhereIsInput($inputs['IdAlmacenDestino'], $prodIds,  $idTipoSalida)->lockForUpdate()->get();
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
+                $saldos = SaldoDetallado::WhereIsInputLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $detalle['IdTipoSalidaBienInsumo'])->Ordered()->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
             }
             $inputs['Detalles'] = $detalles;
@@ -36,7 +36,7 @@ class NotaIngresoInput
         if ($method === 'DELETE') {
             foreach ($detalles as &$detalle) {
                 //find saldos
-                $saldos = SaldoDetallado::WhereFarmPuedeDispensarLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo'])->lockForUpdate()->get();
+                $saldos = SaldoDetallado::WhereFarmPuedeDispensarLote($inputs['IdAlmacenDestino'], $detalle['IdProducto'],  $detalle['Lote'], $detalle['FechaVencimiento'],  $param347,  $detalle['IdTipoSalidaBienInsumo'])->Ordered()->lockForUpdate()->get();
                 $detalle['DBSaldos'] = $saldos;
             }
             $inputs['Detalles'] = $detalles;
