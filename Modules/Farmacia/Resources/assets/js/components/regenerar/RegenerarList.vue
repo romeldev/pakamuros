@@ -4,6 +4,11 @@
             <v-icon left>{{ icon }}</v-icon>
             <b class="mt-1">{{ title }}</b>
             <v-spacer></v-spacer>
+
+            <v-btn color="primary" small outlined @click="$emit('click:crud')">
+                <v-icon left>mdi-plus</v-icon>
+                Nuevo
+            </v-btn>
         </v-card-title>
         <v-divider class="ma-0"></v-divider>
         <v-card-text>
@@ -57,9 +62,6 @@ export default {
         title: "FARMACIA-REGENERAR-SALDOS",
         icon: "mdi-swap-vertical",
         items: [],
-        saldoIni: 0,
-        ingresos: 0,
-        salidas: 0,
         form: new Form({
             IdAlmacenes: [],
             Codigo: null,

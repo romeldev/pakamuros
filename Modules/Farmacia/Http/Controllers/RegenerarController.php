@@ -43,6 +43,7 @@ class RegenerarController extends Controller
             if (!$temp) throw new \Exception("Codigo no valido");
             $IdProducto = $temp->IdProducto;
         }
+        DD($IdAlmacenes);
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
             $this->regenerarSaldos($IdAlmacen, $IdProducto);
         }
@@ -123,6 +124,7 @@ class RegenerarController extends Controller
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoCab) {
+                        //NO EXISTE
                         $saldoCab = Saldo::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
@@ -149,13 +151,14 @@ class RegenerarController extends Controller
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
+                        //NO EXISTE
                         $saldoDet = SaldoDetallado::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
                             'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
                             'Lote' => $ingreso->Lote,
                             'FechaVencimiento' => $ingreso->FechaVencimiento->format('d-m-Y'),
-                            'Cantidad' => 0 - $ingreso->Cantidad,
+                            'Cantidad' => $ingreso->Cantidad,
                             'Precio' => $ingreso->Precio,
                             'RegistroSanitario' => $ingreso->RegistroSanitario,
                         ]);
@@ -188,11 +191,12 @@ class RegenerarController extends Controller
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoCab) {
+                        //NO EXISTE
                         $saldoCab = Saldo::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
                             'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
-                            'cantidad' => $salida->Cantidad,
+                            'cantidad' => 0 - $salida->Cantidad,
                             'Precio' => $salida->Precio,
                         ]);
                     } else {
@@ -214,13 +218,14 @@ class RegenerarController extends Controller
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
+                        //NO EXISTE
                         $saldoDet = SaldoDetallado::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
                             'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
                             'Lote' => $salida->Lote,
                             'FechaVencimiento' => $salida->FechaVencimiento->format('d-m-Y'),
-                            'Cantidad' => $salida->Cantidad,
+                            'Cantidad' => 0 - $salida->Cantidad,
                             'Precio' => $salida->Precio,
                             'RegistroSanitario' => $salida->RegistroSanitario,
                         ]);
