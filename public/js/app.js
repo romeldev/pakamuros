@@ -114427,6 +114427,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         lote: null,
         codigo: null,
         Insumo: null,
+        IdTipoSalida: null,
         fechaInicio: moment__WEBPACK_IMPORTED_MODULE_0___default()().startOf('month').format('YYYY-MM-DD'),
         fechaFin: moment__WEBPACK_IMPORTED_MODULE_0___default()().format('YYYY-MM-DD')
       }),
@@ -114594,6 +114595,10 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.errors.clear();
       if (this.isNull(this.form.almacenId, true)) {
         this.form.errors.set('almacenId', 'Seleccione una farmacia');
+        valid = false;
+      }
+      if (this.isNull(this.form.IdTipoSalida, true)) {
+        this.form.errors.set('IdTipoSalida', 'Seleccione un TipoSalida de Insumo');
         valid = false;
       }
       if (this.isNull(this.form.codigo, true)) {
@@ -133779,7 +133784,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.atencion.innerAssignForm(atencion);
       this.form.IdTipoSeguro = atencion.IdFuenteFinanciamiento;
       this.form.id_atencion = atencion.IdCuentaAtencion;
-      this.form.IdServicio = atencion.IdServicioIngreso;
+      this.form.IdServicio = atencion.IdServicioActual;
       //this.form.IdProcedencia = atencion.IdTipoServicio;
       this.form.Edad = atencion.EdadText;
       this.buscarOrdenesPrevias(this.automaticSearchOrdenPrevias);
@@ -240722,6 +240727,27 @@ var render = function render() {
     }
   })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
+      md: "2"
+    }
+  }, [_c("v-autocomplete", {
+    attrs: {
+      label: "TipoSalida",
+      items: _vm.meta["TiposSalidas"],
+      loading: _vm.form.busy,
+      "hide-details": "auto",
+      dense: "",
+      outlined: "",
+      "error-messages": _vm.form.errors.get("IdTipoSalida")
+    },
+    model: {
+      value: _vm.form.IdTipoSalida,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "IdTipoSalida", $$v);
+      },
+      expression: "form.IdTipoSalida"
+    }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
       cols: "12",
       md: "2"
     }
@@ -294855,7 +294881,7 @@ var render = function render() {
         fn: function fn(_ref) {
           var item = _ref.item;
           return [_vm._t(head.value, function () {
-            return [_vm._v(_vm._s(item[head.value]))];
+            return [_vm._v("\n                            " + _vm._s(item[head.value]) + "\n                        ")];
           }, {
             item: item
           })];
@@ -294877,9 +294903,15 @@ var render = function render() {
         })];
       }
     }, {
-      key: "item.actions",
+      key: "item.servicioIngresoText",
       fn: function fn(_ref3) {
         var item = _ref3.item;
+        return [_vm._v("\n                        " + _vm._s(item.ServicioActual ? item.ServicioActual : item.servicioIngresoText) + "\n                    ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref4) {
+        var item = _ref4.item;
         return [_c("v-btn", {
           attrs: {
             color: "primary",

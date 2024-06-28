@@ -36,7 +36,11 @@ use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Models\FarmMovimientoDetalle;
 use Modules\Farmacia\Models\Saldo;
+use Modules\Farmacia\Models\SaldoDetallado;
 
 class CommonController extends Controller
 {
@@ -430,6 +434,7 @@ class CommonController extends Controller
     public function getListKardex()
     {
         $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
+        $meta['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -703,7 +708,193 @@ class CommonController extends Controller
         return response()->json($meta);
     }
 
-    public function fixSaldos()
+    public function fixSaldos(Request $request)
+    {
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $d_init = Carbon::now();
+
+        $idAlmacenes = DB::connection('sigh')
+            ->table('farmMovimiento')
+            ->where('MovTipo', 'E')
+            ->where('idAlmacenDestino', '<>', 0)
+            ->where('idAlmacenDestino',  8)
+            ->selectRaw('DISTINCT idAlmacenDestino')
+            ->pluck('idAlmacenDestino');
+
+        foreach ($idAlmacenes as $key => $idAlmacen) {
+            $productos = DB::connection('sigh')
+                ->table('farmMovimientoDetalle as FMD')
+                ->join('farmMovimiento AS FM', function ($join) {
+                    $join->on('FMD.MovNumero', '=', 'FM.movNumero');
+                    $join->on('FMD.MovTipo', '=', 'FM.movTipo');
+                })
+                ->where('FM.idAlmacenDestino', $idAlmacen)
+                // ->where('FMD.idProducto', 12807)
+                ->selectRaw('FMD.idProducto, FMD.IdTipoSalidaBienInsumo')
+                ->groupByRaw("FMD.idProducto, FMD.IdTipoSalidaBienInsumo")
+                ->get();
+
+            foreach ($productos as $key => $producto) {
+                $producto = (array) $producto;
+                // dd($producto, $idAlmacen);
+                //DESTROY SALDO
+                Saldo::where('idAlmacen', $idAlmacen)
+                    ->where('idProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->lockForUpdate()
+                    ->delete();
+                SaldoDetallado::where('idAlmacen', $idAlmacen)
+                    ->where('idProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->lockForUpdate()
+                    ->delete();
+
+
+                //CREATE SALDO
+                $ingresos = FarmMovimientoDetalle::where('idProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->whereHas('movimiento', function ($query) use ($idAlmacen) {
+                        $query
+                            ->where('idEstadoMovimiento', 1)
+                            ->where('idAlmacenDestino', $idAlmacen)
+                            ->where('MovTipo', 'E');
+                    })
+                    ->orderBy('MovNumero', 'desc')
+                    ->get();
+                // dd($ingresos->toArray(), $producto['idProducto'], $producto['IdTipoSalidaBienInsumo'], $idAlmacen);
+                foreach ($ingresos as $ingreso) {
+                    $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
+                        ->where('idProducto', $producto['idProducto'])
+                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                        ->lockForUpdate()
+                        ->first();
+                    if (!$saldoCab) {
+                        $saldoCab = Saldo::create([
+                            'idAlmacen' => $idAlmacen,
+                            'idProducto' => $producto['idProducto'],
+                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                            'cantidad' => $ingreso->Cantidad,
+                            'Precio' => $ingreso->Precio,
+                        ]);
+                    } else {
+                        Saldo::where('idAlmacen', $idAlmacen)
+                            ->where('idProducto', $producto['idProducto'])
+                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                            ->lockForUpdate()
+                            ->update([
+                                'cantidad' => $saldoCab->cantidad + $ingreso->Cantidad,
+                                'Precio' => $ingreso->Precio,
+                            ]);
+                    }
+                    //SALDO DET
+                    $saldoDet = SaldoDetallado::where('idAlmacen', $idAlmacen)
+                        ->where('idProducto', $producto['idProducto'])
+                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                        ->where('Lote', $ingreso->Lote)
+                        // ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
+                        ->lockForUpdate()
+                        ->first();
+                    if (!$saldoDet) {
+                        $saldoDet = SaldoDetallado::create([
+                            'idAlmacen' => $idAlmacen,
+                            'idProducto' => $producto['idProducto'],
+                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                            'Lote' => $ingreso->Lote,
+                            'FechaVencimiento' => $ingreso->FechaVencimiento->format('d-m-Y'),
+                            'Cantidad' => $ingreso->Cantidad,
+                            'Precio' => $ingreso->Precio,
+                            'RegistroSanitario' => $ingreso->RegistroSanitario,
+                        ]);
+                    } else {
+                        SaldoDetallado::where('idAlmacen', $idAlmacen)
+                            ->where('idProducto', $producto['idProducto'])
+                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                            ->where('Lote', $ingreso->Lote)
+                            // ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
+                            ->lockForUpdate()
+                            ->update([
+                                'Cantidad' => $saldoDet->Cantidad + $ingreso->Cantidad,
+                                'Precio' => $ingreso->Precio,
+                            ]);
+                    }
+                }
+                $salidas = FarmMovimientoDetalle::where('idProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->whereHas('movimiento', function ($query) use ($idAlmacen) {
+                        $query->where('idEstadoMovimiento', 1)
+                            ->where('idAlmacenOrigen', $idAlmacen)
+                            ->where('MovTipo', 'S');
+                    })
+                    ->get();
+                foreach ($salidas as $salida) {
+                    $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
+                        ->where('idProducto', $producto['idProducto'])
+                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                        ->lockForUpdate()
+                        ->first();
+                    if (!$saldoCab) {
+                        $saldoCab = Saldo::create([
+                            'idAlmacen' => $idAlmacen,
+                            'idProducto' => $producto['idProducto'],
+                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                            'cantidad' => $salida->Cantidad,
+                            'Precio' => $salida->Precio,
+                        ]);
+                    } else {
+                        Saldo::where('idAlmacen', $idAlmacen)
+                            ->where('idProducto', $producto['idProducto'])
+                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                            ->lockForUpdate()
+                            ->update([
+                                'cantidad' => $saldoCab->cantidad - $salida->Cantidad,
+                                'Precio' => $salida->Precio,
+                            ]);
+                    }
+                    //SALDO DET
+                    $saldoDet = SaldoDetallado::where('idAlmacen', $idAlmacen)
+                        ->where('idProducto', $producto['idProducto'])
+                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                        ->where('Lote', $salida->Lote)
+                        // ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
+                        ->lockForUpdate()
+                        ->first();
+                    if (!$saldoDet) {
+                        $saldoDet = SaldoDetallado::create([
+                            'idAlmacen' => $idAlmacen,
+                            'idProducto' => $producto['idProducto'],
+                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                            'Lote' => $salida->Lote,
+                            'FechaVencimiento' => $salida->FechaVencimiento->format('d-m-Y'),
+                            'Cantidad' => $salida->Cantidad,
+                            'Precio' => $salida->Precio,
+                            'RegistroSanitario' => $salida->RegistroSanitario,
+                        ]);
+                    } else {
+                        SaldoDetallado::where('idAlmacen', $idAlmacen)
+                            ->where('idProducto', $producto['idProducto'])
+                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                            ->where('Lote', $salida->Lote)
+                            // ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
+                            ->lockForUpdate()
+                            ->update([
+                                'Cantidad' => $saldoDet->Cantidad - $salida->Cantidad,
+                                'Precio' => $salida->Precio,
+                            ]);
+                    }
+                }
+                // dd($ingresos->sum('Cantidad'), $salidas->sum('Cantidad'));
+                // dd($ingresos->toArray(), $salidas->toArray());
+            }
+
+            $diff = $d_init->diff(Carbon::now());
+            $time = $diff->i + ($diff->h * 60);
+            dd(count($productos), $time);
+        }
+    }
+
+    public function fixSaldos2()
     {
         $saldos = Saldo::whereHas('detallado', function ($query) {
             $query->where('Cantidad', '<', 0);
@@ -718,12 +909,12 @@ class CommonController extends Controller
             return $item->detallado->sum('Cantidad') == 0;
         });
         DD($filters);
-        $filters->each(function ($item) {
-            $item->detallado->each(function ($det){
-                $det->Cantidad = 0;
-                $det->save();
-            });
-        });
+        // $filters->each(function ($item) {
+        //     $item->detallado->each(function ($det){
+        //         $det->Cantidad = 0;
+        //         $det->save();
+        //     });
+        // });
         dd($filters->toArray());
     }
 }
