@@ -18,10 +18,8 @@ class KardexController extends Controller
         ini_set('max_execution_time', 0);
         $filtros = $request->all();
         $query = $this->getData($filtros);
-        $query->where('FM.MovTipo', 'E');
+        // $query->where('FM.MovTipo', 'E');
         $data = $query->get();
-        // dd($data->toArray());
-        //get previos
         $prevFilter = $filtros;
         $prevFilter['fechaFin'] = Carbon::parse($filtros['fechaInicio'])->subDay()->format('Y-m-d');
         unset($prevFilter['fechaInicio']);

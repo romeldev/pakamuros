@@ -171,10 +171,6 @@ export default {
                 this.form.errors.set('almacenId', 'Seleccione una farmacia');
                 valid = false;
             }
-            if (this.isNull(this.form.IdTipoSalida, true)) {
-                this.form.errors.set('IdTipoSalida', 'Seleccione un TipoSalida de Insumo');
-                valid = false;
-            }
             if (this.isNull(this.form.codigo, true)) {
                 this.form.errors.set('codigo', 'Seleccione un insumo');
                 valid = false;
