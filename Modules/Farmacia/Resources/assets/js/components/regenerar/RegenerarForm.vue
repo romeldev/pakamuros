@@ -53,6 +53,8 @@
                     </v-col>
                 </v-row>
             </v-card-text>
+            <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)" withMov>
+            </CModalFarmInsumo>
         </v-card>
     </v-dialog>
 </template>
