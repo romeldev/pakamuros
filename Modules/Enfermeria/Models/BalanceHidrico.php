@@ -72,20 +72,10 @@ class BalanceHidrico extends ModelBase {
 
     public function getParametroSumAttribute()
     {
-        $data =  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
+        return  BhDetalle::where('IdBalanceHidrico', $this->IdBalanceHidrico)
                         ->selectRaw('IdBalanceHidrico, IdParametro, Descripcion, Turno, SUM(Valor) as Total')
-                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno');
-                        //->get();
-        return $data;
-    }
-
-    public function parametro($idParametro, $turno= null)
-    {   
-        return $this->ParametroSum->where('IdParametro', $idParametro)
-                          ->when($turno, function($q) use ($turno) {
-                              $q->where('Turno', $turno);
-                          })
-                          ->first();
+                        ->groupBy('IdBalanceHidrico', 'IdParametro', 'Descripcion', 'Turno')
+                        ->get();
     }
 
     public function saveData($request)
