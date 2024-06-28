@@ -65622,7 +65622,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdMotivo: 1,
         hc: null,
         operadorFiltro: '=',
-        //servicio_origen: null,
         servicio_destino: null,
         fecha: Moment().format("YYYY-MM-DD"),
         fecha_hasta: Moment().format("YYYY-MM-DD"),
@@ -65868,7 +65867,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     handleInputHc: function handleInputHc() {
       this.form.servicio_destino = null;
-      //this.form.servicio_origen   = null
       this.origen = null;
     },
     addTransferenciaServicios: function addTransferenciaServicios() {
@@ -65887,12 +65885,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       };
       // validamos el ingreso de datos
       if (!this.form.hc || !this.origen) {
-        this.hcmsg = true; //'Seleccione Historia Clínica'
+        this.hcmsg = true;
         this.$toast("info", 'Seleccione Historia Clínica');
         return false;
       }
       if (!this.form.servicio_destino) {
-        this.servicioDestinomsg = true; //'Seleccione Servicio de Destino'
+        this.servicioDestinomsg = true;
         this.$toast("info", 'Seleccione Servicio de Destino');
         return false;
       }
@@ -65920,10 +65918,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.clearTransferencia();
     },
     clearTransferencia: function clearTransferencia() {
-      // limpiamos formularios
       this.form.servicio_destino = null;
       this.origen = null;
-      //this.form.servicio_origen   = null
       this.form.hc = null;
       this.hcmsg = null;
       this.servicioDestinomsg = null;
@@ -65953,21 +65949,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this4.meta = data;
               _this4.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
               _this4.loadedMeta = true;
-              _context3.next = 14;
+              console.log('meta::' + JSON.stringify(_this4.meta));
+              _context3.next = 15;
               break;
-            case 11:
-              _context3.prev = 11;
+            case 12:
+              _context3.prev = 12;
               _context3.t0 = _context3["catch"](0);
               _this4.$toast("error", _context3.t0.message);
-            case 14:
-              _context3.prev = 14;
+            case 15:
+              _context3.prev = 15;
               _this4.loadingMeta = false;
-              return _context3.finish(14);
-            case 17:
+              return _context3.finish(15);
+            case 18:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 11, 14, 17]]);
+        }, _callee3, null, [[0, 12, 15, 18]]);
       }))();
     },
     getDataCitasAsignadas: function getDataCitasAsignadas() {
@@ -65999,7 +65996,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 break;
               }
               // si es transferencia de servicios
-              //this.form.servicio_origen = null
               _this5.origen = null;
               _context4.next = 14;
               return _this5.form.get("/archivoclinico/hc-last?hc=" + _this5.form.hc);
@@ -66007,13 +66003,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _yield$_this5$form$ge2 = _context4.sent;
               _data3 = _yield$_this5$form$ge2.data;
               if (_data3) {
-                //this.form.servicio_origen = data.ultimo_movimiento?.destino.IdServicio ?? this.IdServicioArchivo // si no hay ultimo movimiento se le asigna archivo
                 _this5.origen = (_data3$ultimo_movimie = (_data3$ultimo_movimie2 = _data3.ultimo_movimiento) === null || _data3$ultimo_movimie2 === void 0 || (_data3$ultimo_movimie2 = _data3$ultimo_movimie2.destino) === null || _data3$ultimo_movimie2 === void 0 ? void 0 : _data3$ultimo_movimie2.Nombre) !== null && _data3$ultimo_movimie !== void 0 ? _data3$ultimo_movimie : 'ARCHIVO CLÍNICO';
                 _this5.transferencia = _data3;
               } else _this5.$toast("info", 'Historia clínica no existe!!');
               return _context4.abrupt("return", false);
             case 18:
-              //this.items = [];
               _this5.loading = true;
               _context4.next = 21;
               return _this5.form.get(_this5.ApiFilter[_this5.form.IdMotivo], {
@@ -182937,7 +182931,7 @@ var render = function render() {
       outlined: "",
       clearable: "",
       loading: _vm.loadingMeta,
-      items: _vm.meta.servicio,
+      items: _vm.meta.servicios,
       type: "search",
       label: "Servicio Destino",
       placeholder: "Servicio Destino",

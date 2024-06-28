@@ -210,8 +210,7 @@ class MovimientoHCController extends Controller
         $this->validate($request, [
             'hc'                => 'required',
             'servicio_destino'  => 'required'
-        ]);
-        
+        ]);       
         $data = Paciente::with(['ultimoMovimiento:IdMovimiento,IdPaciente,IdServicioDestino',
                                 'ultimoMovimiento.destino:IdServicio,Nombre'])
                                 ->where('NroHistoriaClinica', '=', $request->hc)
@@ -223,7 +222,6 @@ class MovimientoHCController extends Controller
 
     public function store(Request $request)
     {   
-        //dd($request->all());
         $formData = $request->input('formData');
         $generaHistoriaSolicitada = array(4,5,6,8,10); // IdMotivo que va a generar registro de historia solicitada
         $idMotivo = intval($formData['IdMotivo']);
@@ -249,8 +247,8 @@ class MovimientoHCController extends Controller
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    $idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada['IdHistoriaSolicitada'] : $data['idHistoriaSolicitada'];
-                    HistoriaSolicitada::find($idHistoriaSolicitud)->update([
+                    //$idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada->IdHistoriaSolicitada : $data['idHistoriaSolicitada'];
+                    HistoriaSolicitada::find($historiaSolicitada->IdHistoriaSolicitada)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);
                 }
@@ -273,7 +271,6 @@ class MovimientoHCController extends Controller
 
         DB::connection('sigh')->beginTransaction();
         try {
-
             $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray() );
             $movimiento->IdEmpleadoTransporte = $request->IdEmpleadoTransporte;
@@ -294,12 +291,10 @@ class MovimientoHCController extends Controller
     {   
         DB::connection('sigh')->beginTransaction();
         try {
-
             HistoriaSolicitada::where('IdMovimiento',$request->IdMovimiento)
                                 ->update([
                                     'IdMovimiento' => null
                                 ]);
-
             $movimiento = MovimientoHistoria::find($request->IdMovimiento);
             $deleted = MovimientoHistoria::find($request->IdMovimiento)->delete();
             Auditoria::Agregar( auth()->id(), Auditoria::ELIMINAR, $movimiento->IdMovimiento, $movimiento->getTable(), deviceName(), $movimiento->toArray());                    
