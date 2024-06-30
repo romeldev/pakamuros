@@ -53,22 +53,22 @@ class RegenerarController extends Controller
         return response()->json("Ok");
     }
 
-    private function regenerarSaldos(int $IdAlmacen, $IdProducto)
+    private function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)
     {
-        $process = Regeneracion::where('IdAlmacen', $IdAlmacen)->where('Procesando', 1)->first();
+        $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)->where('Procesando', 1)->first();
         if ($process) throw new \Exception("Almacen se encuentra procesando");
 
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
 
-        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacen, 'IdProducto' => $IdProducto, 'IdEmpleado' => auth()->id()]);
+        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => auth()->id()]);
 
         $idAlmacenes = DB::connection('sigh')
             ->table('farmMovimiento')
             ->where('MovTipo', 'E')
             // ->where('idAlmacenDestino', '<>', 0)
-            ->where('idAlmacenDestino', '=', $IdAlmacen)
+            ->where('idAlmacenDestino', '=', $IdAlmacenTarget)
             ->selectRaw('DISTINCT idAlmacenDestino')
             ->pluck('idAlmacenDestino');
         //fixed 6-155-211
@@ -146,7 +146,7 @@ class RegenerarController extends Controller
                         ->where('idProducto', $producto['idProducto'])
                         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                         ->where('Lote', $ingreso->Lote)
-                        // ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
+                        ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
@@ -166,7 +166,7 @@ class RegenerarController extends Controller
                             ->where('idProducto', $producto['idProducto'])
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                             ->where('Lote', $ingreso->Lote)
-                            // ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
+                            ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
                             ->lockForUpdate()
                             ->update([
                                 'Cantidad' => $saldoDet->Cantidad + $ingreso->Cantidad,
@@ -213,7 +213,7 @@ class RegenerarController extends Controller
                         ->where('idProducto', $producto['idProducto'])
                         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                         ->where('Lote', $salida->Lote)
-                        // ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
+                        ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
                         ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
@@ -233,7 +233,7 @@ class RegenerarController extends Controller
                             ->where('idProducto', $producto['idProducto'])
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                             ->where('Lote', $salida->Lote)
-                            // ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
+                            ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
                             ->lockForUpdate()
                             ->update([
                                 'Cantidad' => $saldoDet->Cantidad - $salida->Cantidad,
@@ -241,6 +241,7 @@ class RegenerarController extends Controller
                             ]);
                     }
                 }
+                // dd($ingresos->sum('Cantidad'), $salidas->sum('Cantidad'));
             }
 
             $registro->Procesando = false;
