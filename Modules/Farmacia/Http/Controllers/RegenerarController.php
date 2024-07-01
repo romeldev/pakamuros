@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Events\RegenerarEvent;
 use Modules\Farmacia\Http\Resources\RegeneracionResource;
 use Modules\Farmacia\Jobs\RegenerarSaldoJob;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
@@ -62,9 +63,10 @@ class RegenerarController extends Controller
         $data = $query->get();
         $init = count($data);
         $end = count($query->get());
+        $IdEmpleado = auth()->id();
         foreach ($data as $row) {
             // dd($row);
-            $this->regenerarSaldos($row->idAlmacen, $row->idProducto);
+            $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
         };
         dd($init, $end);
         // dd($data);
@@ -80,6 +82,7 @@ class RegenerarController extends Controller
         ini_set('max_execution_time', 0);
 
         $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => $IdEmpleado]);
+        event(new RegenerarEvent($registro, 'C'));
 
         $idAlmacenes = DB::connection('sigh')
             ->table('farmMovimiento')
@@ -263,6 +266,7 @@ class RegenerarController extends Controller
 
             $registro->Procesando = false;
             $registro->save();
+            event(new RegenerarEvent($registro, 'A'));
             return $registro;
         }
     }
