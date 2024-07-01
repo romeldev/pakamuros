@@ -20,7 +20,7 @@ class RegenerarSaldoJob implements ShouldQueue
 
     private int $IdAlmacen;
     private $IdProducto;
-    private $IdEmpleado;
+    private int $IdEmpleado;
     public $tries = 1;
 
     /**
