@@ -63,11 +63,17 @@ class NotaEnfermeriaController extends Controller
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
 
+    // public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
+    //     $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+    //     return response()->json($notaDiag);
+
+    // }
     public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
-        $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+        $notaDiag = NotaEnfermeria::orderBy('FechaCierre','desc')->first();
         return response()->json($notaDiag);
 
     }
+
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)
     {

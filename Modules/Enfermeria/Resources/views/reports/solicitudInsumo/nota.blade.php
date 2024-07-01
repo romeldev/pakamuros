@@ -294,7 +294,7 @@
             <td  class="datos-generales" style="text-align: center;" >{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
             <td  class="datos-generales" style="text-align: center;" >{{   $numeroseguro !== null ?   ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }} </td>
 
-            <td class="long-cell" style="text-align: center; vertical-align: top;">
+            <td class="long-cell" style="text-align: center; vertical-align: bottom;">
                 {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
             </td>
             
@@ -305,12 +305,13 @@
             </td>
         </tr> --}}
     </table>
-    <br><br><br><br> <br><br><br><br> <br><br><br><br><br><br><br><br> <br><br><br><br> <br><br><br><br>
-    <div class="datos-generales" style="text-align: right;"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
-    <div  class="datos-generales" style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
+
 
 
 
 
 </body>
+<br><br><br><br> <br><br><br><br> <br><br><br><br><br><br><br><br> <br><br><br><br> <br><br><br><br>
+<div class="datos-generales" style="text-align: right;"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
+<div  class="datos-generales" style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
 </html>

@@ -28,7 +28,7 @@ class NotaReporteController extends Controller
  
                 $notaenfermeria = NotaEnfermeria::where('IdNota', $id)
                 ->select('EnfNotas.*', 'e.ApellidoPaterno', 'e.ApellidoMaterno', 'e.Nombres')
-                ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'EnfNotas.IdMedico')
+                ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'EnfNotas.IdResponsable')
                 ->with(['notasEvaluacion', 'notasIntervencion', 'notasDiagnosticos', 'notasPlanes'])
                 ->first();
 

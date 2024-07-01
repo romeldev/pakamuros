@@ -205,7 +205,7 @@
                     <div id="tab6" class="tab-pane fade">
                         <v-card class="pa-3">
                             <v-icon class="mr-2 font-weight-bold">mdi-file-edit-outline</v-icon>
-                            <span class="font-weight-bold">E (EVALUACIÓN DE LAS INTERVENCIONES EJECUTADAS)</span>
+                            <span class="font-weight-bold">E (EVOLUCIÓN DE LAS INTERVENCIONES EJECUTADAS)</span>
                             <v-card-text>
                                 <div class="reg-sanitario-item">
                                     <v-row>
