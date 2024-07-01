@@ -116,7 +116,7 @@
         </v-card>
         <Historial ref="historial" 
                     :action="action"
-                    @detalle="detalle" />
+                    />
     </v-dialog>
 </template>
 
@@ -241,7 +241,7 @@ export default {
             }
         },
 
-        detalle(detalle, tipo){
+        /*detalle(detalle, tipo){
 
             if (tipo == 'I') {
                 this.$set(this, 'detalleIngreso', detalle)
@@ -249,12 +249,12 @@ export default {
             else{
                 this.$set(this, 'detalleEgreso', detalle)
             } 
-        },
+        },*/
 
-        updateDetalle(newBalance, tipo) {
+        updateDetalle(newDetalle, tipo) {
 
-            if(tipo == 'I') this.$set(this, 'detalleIngreso', newBalance)
-            else this.$set(this, 'detalleEgreso', newBalance)
+            if(tipo == 'I') this.$set(this, 'detalleIngreso', newDetalle)
+            else this.$set(this, 'detalleEgreso', newDetalle)
 
         },
 
