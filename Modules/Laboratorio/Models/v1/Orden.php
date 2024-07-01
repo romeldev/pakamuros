@@ -351,7 +351,7 @@ class Orden extends ModelBase
             $orden->EsPrograma = $EsPrograma;
             $orden->id_atencion = $IdCuenta;
             $orden->empleado_id = auth()->id();
-            $orden->IdReceta = $esExterna && $ordenMed ? $IdOrden : null;
+            $orden->IdReceta = !$esExterna && $ordenMed ? $IdOrden : null;
             $orden->EstadoImpresion = 'No Impreso';
             $orden->save();
             if ($cuenta->OrdenExterna) {
