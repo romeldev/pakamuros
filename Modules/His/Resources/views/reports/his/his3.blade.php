@@ -93,6 +93,89 @@
             $counter++;
         } ///
 
+        foreach ($his->Procedimientos as $key => $procedimiento) {
+
+//$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+$tipoDx = $procedimiento->TipoDx;
+
+$item = (object) [
+    'Orden' => $procedimiento->Orden,
+    'Descripcion'   => $procedimiento->Producto->Nombre,
+    'TipoP'         => $tipoDx =='P'? 'X' : '',
+    'TipoD'         => $tipoDx =='D'? 'X': '',
+    'TipoR'         => $tipoDx =='R'? 'X': '',
+    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
+    'Codigo'        => $procedimiento->Producto->Codigo,
+];
+$detalles->push($item);
+$counter++;
+} ///
+
+foreach ($his->Procedimientos as $key => $procedimiento) {
+
+//$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+$tipoDx = $procedimiento->TipoDx;
+
+$item = (object) [
+    'Orden' => $procedimiento->Orden,
+    'Descripcion'   => $procedimiento->Producto->Nombre,
+    'TipoP'         => $tipoDx =='P'? 'X' : '',
+    'TipoD'         => $tipoDx =='D'? 'X': '',
+    'TipoR'         => $tipoDx =='R'? 'X': '',
+    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
+    'Codigo'        => $procedimiento->Producto->Codigo,
+];
+$detalles->push($item);
+$counter++;
+} ///
+
+foreach ($his->Procedimientos as $key => $procedimiento) {
+
+//$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+$tipoDx = $procedimiento->TipoDx;
+
+$item = (object) [
+    'Orden' => $procedimiento->Orden,
+    'Descripcion'   => $procedimiento->Producto->Nombre,
+    'TipoP'         => $tipoDx =='P'? 'X' : '',
+    'TipoD'         => $tipoDx =='D'? 'X': '',
+    'TipoR'         => $tipoDx =='R'? 'X': '',
+    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
+    'Codigo'        => $procedimiento->Producto->Codigo,
+];
+$detalles->push($item);
+$counter++;
+} ///
+
+foreach ($his->Procedimientos as $key => $procedimiento) {
+
+//$diagnostico = buscarDX($atencion->AtencionDiagnosticos, $procedimiento->IdDiagnostico);
+$tipoDx = $procedimiento->TipoDx;
+
+$item = (object) [
+    'Orden' => $procedimiento->Orden,
+    'Descripcion'   => $procedimiento->Producto->Nombre,
+    'TipoP'         => $tipoDx =='P'? 'X' : '',
+    'TipoD'         => $tipoDx =='D'? 'X': '',
+    'TipoR'         => $tipoDx =='R'? 'X': '',
+    'Lab1'          => $procedimiento->HisLab->Valor ?? '',
+    'Lab2'          => $procedimiento->HisLab2->Valor ?? '',
+    'Lab3'          => $procedimiento->HisLab3->Valor ?? '',
+    'Codigo'        => $procedimiento->Producto->Codigo,
+];
+$detalles->push($item);
+$counter++;
+} ///
+
+
+
+
         $detalles = $detalles->sortBy('Orden');
         $descripLimit = 50;
 
