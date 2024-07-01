@@ -58,6 +58,7 @@ class HojaGrafica extends Atencion {
         $this->load(['RegistrosSv', 'RegistrosE24.Detalles']);
         // ultima fecha de toma de signos vitales
 
+        
         $fechaInicio = $this->RegistrosSv->min('Fecha');
         $fechaFin = $this->RegistrosSv->max('Fecha');
 
@@ -67,7 +68,12 @@ class HojaGrafica extends Atencion {
         $nroHoja = 0;
         $indexHoja = 0;
 
-        while($fecha->lte($fechaFin))
+        // dd($fechaInicio->format('Y-m-d H:i'), $fechaFin->format('Y-m-d H:i'));
+
+        $count = [];
+
+        // while($fecha->lte($fechaFin))
+        while($fecha->copy()->startOfDay()->lte($fechaFin->copy()->startOfDay()))
         {
             if(!isset($hojas[$nroHoja]['FechaInicio'])){
                 // calcular inicio y fin de la hoja
@@ -88,8 +94,12 @@ class HojaGrafica extends Atencion {
                 $indexHoja = 0;
             }
 
+            // $count[] = $fecha->format('Y-m-d H:i:s').' <= '.$fechaFin->format('Y-m-d H:i:s');
+
             $fecha->addDay();
         }
+
+        // dd($count, $hojas[0]['SignosVitales']);
 
         return $hojas;
     }
@@ -126,8 +136,6 @@ class HojaGrafica extends Atencion {
             $hojas[$nroHoja]['Egresos24'] = $pesosTallas[$fecha->format('Y-m-d')] = $this->calPesosTallasPorDia($fecha, $this->RegistrosSv);
             $hojas[$nroHoja]['PesosTallas'] = $egresos24[$fecha->format('Y-m-d')] = $this->calEgresos24PorDia($fecha, $this->RegistrosE24);
             $hojas[$nroHoja]['SignosVitales'] = $signosVitales[$fecha->format('Y-m-d')] = $this->calSignosVitalesPorDia($fecha, $this->RegistrosSv);
-
-            dd($hojas);
 
             $fecha->addDay();
         }

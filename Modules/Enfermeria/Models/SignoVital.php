@@ -28,12 +28,14 @@ class SignoVital extends ModelBase {
         'Fr',
         'Fecha',
         'IdUsuario',
+        'FechaCreacion',
     ];
 
     protected $casts = [
         'IdAtencion' => 'integer',
         'IdUsuario' => 'integer',
         'Fecha' => 'datetime',
+        'FechaCreacion' => 'datetime',
     ];
 
     public function atencion()
@@ -77,9 +79,10 @@ class SignoVital extends ModelBase {
     {
         if(!$this->IdSignoVital){
             $this->IdAtencion = $request->IdAtencion;
-            $this->Fecha = now();
             $this->IdUsuario = auth()->id();
+            $this->FechaCreacion = now();
         }
+        $this->Fecha = $request->Fecha;
         $this->Presion = $request->PresionSistolica.'/'.$request->PresionDiastolica;
         $this->Temp = $request->Temp;
         $this->Peso = $request->Peso;

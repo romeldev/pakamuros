@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="480" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
+    <v-dialog v-model="dialog" width="600" scrollable persistent :fullscreen="$vuetify.breakpoint.xsOnly">
         <v-card :loading="loading">
             <v-card-title>
                 <v-icon left v-if="icon">{{icon}}</v-icon>
@@ -117,6 +117,17 @@
                             suffix="cm"
                         ></v-text-field>
                     </v-col>
+                    <!-- Fecha -->
+                    <v-col cols="12" sm="6">
+                        <v-text-field dense outlined
+                            type="datetime-local"
+                            label="Fecha"
+                            v-model="form.Fecha"
+                            hide-details="auto"
+                            :error="form.errors.has('Fecha')"
+                            :error-messages="form.errors.get('Fecha')"
+                        ></v-text-field>
+                    </v-col>
                 </v-row>
             </v-card-text>
             <v-card-actions>
@@ -170,6 +181,7 @@ export default {
                 Fr: null,
                 PresionSistolica: null,
                 PresionDiastolica: null,
+                Fecha: null,
             }),
 
             index: null,
@@ -239,7 +251,6 @@ export default {
         vnSAT() { return this.getValorNormal(this.SAT) },
         vnPulso() { return this.getValorNormal(this.PULSO) },
         vnTemp() { return this.getValorNormal(this.TEMP) },
-
     },
 
     methods: {
@@ -280,8 +291,11 @@ export default {
                 this.form.Peso = item.Peso
                 this.form.Talla = item.Talla
                 this.form.Sato2 = item.Sato2
+                this.form.Fecha = this.$moment().format('YYYY-MM-DDTHH:mm')
             }else{
-                this.form.fill(JSON.parse(JSON.stringify(item)))
+                const itemTmp = JSON.parse(JSON.stringify(item))
+                itemTmp.Fecha = this.$moment(itemTmp.Fecha).format('YYYY-MM-DDTHH:mm')
+                this.form.fill(itemTmp)
             }
         },
 

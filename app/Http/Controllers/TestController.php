@@ -29,7 +29,9 @@ class TestController extends Controller
         //     ->has('Estancias', '>', 2)
         //     ->first();
         // dd($atenciones->toArray());
-        $this->generarSignosVitalesYEgresos24();
+        // $this->generarSignosVitalesYEgresos24();
+
+        dd('test...');
     }
 
     function generaSignosVitales($IdAtencion, $Fecha)
