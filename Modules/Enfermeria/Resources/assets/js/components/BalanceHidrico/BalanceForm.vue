@@ -114,9 +114,11 @@
                 >Eliminar</v-btn>
             </v-card-actions>
         </v-card>
-        <Historial ref="historial" 
-                    :action="action"
-                    />
+        <Historial 
+            ref="historial" 
+            :action="action"
+            @update:detalle="updateDetalle"
+         />
     </v-dialog>
 </template>
 
@@ -240,16 +242,6 @@ export default {
                 this.loading = false
             }
         },
-
-        /*detalle(detalle, tipo){
-
-            if (tipo == 'I') {
-                this.$set(this, 'detalleIngreso', detalle)
-            }
-            else{
-                this.$set(this, 'detalleEgreso', detalle)
-            } 
-        },*/
 
         updateDetalle(newDetalle, tipo) {
 

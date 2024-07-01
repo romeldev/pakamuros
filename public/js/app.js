@@ -107784,14 +107784,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee3, null, [[0, 11, 15, 19]]);
       }))();
     },
-    /*detalle(detalle, tipo){
-          if (tipo == 'I') {
-            this.$set(this, 'detalleIngreso', detalle)
-        }
-        else{
-            this.$set(this, 'detalleEgreso', detalle)
-        } 
-    },*/
     updateDetalle: function updateDetalle(newDetalle, tipo) {
       if (tipo == 'I') this.$set(this, 'detalleIngreso', newDetalle);else this.$set(this, 'detalleEgreso', newDetalle);
     },
@@ -108156,8 +108148,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         if (newVal.length > 0) {
           this.poblarDatos(newVal);
         }
-      },
-      deep: true
+      } //deep: true,
     }
   },
   computed: {
@@ -108376,7 +108367,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 4:
               _yield$axios$get = _context2.sent;
               data = _yield$axios$get.data;
-              _this2.$emit('detalle', data.data, item.Tipo);
+              _this2.$emit('update:detalle', data.data, item.Tipo);
               _this2.dialog = false;
               _this2.$toast('success', 'Registro eliminado');
               _context2.next = 15;
@@ -108512,8 +108503,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         if (newVal.length > 0) {
           this.poblarDatos(newVal);
         }
-      },
-      deep: true
+      } //deep: true,
     }
   },
   computed: {
@@ -238506,6 +238496,9 @@ var render = function render() {
     ref: "historial",
     attrs: {
       action: _vm.action
+    },
+    on: {
+      "update:detalle": _vm.updateDetalle
     }
   })], 1);
 };

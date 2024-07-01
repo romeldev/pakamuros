@@ -583,7 +583,7 @@ export default {
                     this.poblarDatos(newVal);
                 }
             },
-            deep: true,
+            //deep: true,
         },
     },
 
