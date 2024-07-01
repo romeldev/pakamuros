@@ -28,6 +28,11 @@
                             :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
                         </v-text-field>
                     </v-col>
+                    <v-col md="2">
+                        <v-autocomplete label="Tipo Salida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
+                            hide-details="auto" dense outlined clearable :error-messages="form.errors.get('IdTipoSalida')">
+                        </v-autocomplete>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <v-checkbox dense label="Solo Negativos" hide-details="auto" class="fix-check-lbl"
                             v-model="form.negativos">
@@ -77,6 +82,7 @@ export default {
         form: new Form({
             almacenId: null,
             codigo: null,
+            IdTipoSalida: null,
             negativos: false,
         }),
         meta: [],
