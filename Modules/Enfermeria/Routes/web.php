@@ -18,6 +18,16 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
         'notas-enfermeria' => 'notaEnfermeria'
     ]);
+
+    Route::get('/index', 'CamasController@index');
+    Route::get('/show/{id}', 'CamasController@show');
+    Route::post('/store', 'CamasController@store');
+    Route::post('/update/{id}', 'CamasController@update');
+    Route::post('/destroy/{id}', 'CamasController@destroy');
+    Route::get('/modal_data', 'CamasController@modal_data');
+    Route::get('/list/{IdServicioPropietario}', 'CamasController@listado');
+
+
     Route::get('nota/pdf/{id}', 'NotaReporteController@pdf');
 
 
@@ -45,14 +55,6 @@ Route::prefix('enfermeria')->group(function() {
     Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
     Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
   
-    
-
-    
-
-
-
-
-
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'

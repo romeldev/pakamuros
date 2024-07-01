@@ -101,7 +101,7 @@
                 <v-spacer></v-spacer>
                 <v-btn
                     color="primary"
-                    @click="cerrarBalanceConfir()"
+                    @click="confirmar()"
                     :loading="saving"
                     v-if="action == 'edit' && info"
                 >Cerrar Balance</v-btn>
@@ -307,7 +307,7 @@ export default {
             }
         },
 
-        cerrarBalanceConfir(){
+        confirmar(){
             const message = `¿Desea continuar?`
                 this.$store.dispatch("SHOW_CONFIRM", {
                     title: "",

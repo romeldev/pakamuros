@@ -23,7 +23,9 @@ class CommonController extends Controller
         $atencion = \App\Models\Atencion::where('IdCuentaAtencion', $request->IdCuenta)
             ->with([
                 'RecetasServ' => function ($query) {
-                    $query->where('IdPuntoCarga', 21);
+                    $query->whereHas('puntoCarga', function ($query) {
+                        $query->whereNotNull('HL7Type');
+                    });
                 },
             ])
             ->first();

@@ -21,6 +21,10 @@
                
                      {{ formatFecha(item.FechaApertura)  }}
                 </template>
+                <template v-slot:[`item.FechaCierre`]="{ item }">
+               
+                    {{ formatFecha(item.FechaCierre)  }}
+               </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
                     <v-menu offset-y>
@@ -96,9 +100,10 @@ export default {
             controlestadoabierto: null,
             controlestadocerrado: null,
             headers: [
-                { text: 'Fecha', value: 'FechaApertura' },
+                { text: 'Fecha Apertura', value: 'FechaApertura' },
                 { text: 'Responsable', value: 'IdResponsable' },
                 { text: 'Estado', value: 'Estado' },
+                { text: 'Fecha Cierre', value: 'FechaCierre' },
                 { text: '', value: 'actions' },
             ],
             items: [],
@@ -113,7 +118,15 @@ export default {
         console.log('66666--->')
     },
     methods: {
+        // formatFecha(fecha) {
+        //     console.log("hola fecha");
+        //     return moment(fecha).format('DD/MM/YYYY HH:mm');
+        // },
         formatFecha(fecha) {
+            if (!fecha) {
+                return ''; // Retorna una cadena vacía si la fecha es null o undefined
+            }
+
             console.log("hola fecha");
             return moment(fecha).format('DD/MM/YYYY HH:mm');
         },
