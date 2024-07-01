@@ -24,6 +24,11 @@ class HL7Resource extends JsonResource
             'IdCuenta' => $this->IdCuenta,
             'IdReceta' => $this->IdReceta,
             'IdItem' => $this->IdItem,
+            'FillerOrderNumber' => $this->FillerOrderNumber,
+            'IdMessageParent' => $this->IdMessageParent,
+            'Procesado' => $this->Procesado,
+            'Response' => $this->hl7Response,
+            'Response' => $this->hl7Response->idValue() ? HL7Resource::make($this->hl7Response) : null,
         ];
     }
 }

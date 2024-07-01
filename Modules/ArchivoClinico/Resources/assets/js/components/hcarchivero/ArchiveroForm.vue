@@ -253,7 +253,7 @@ export default {
           ...this.form,
         }
         const { data } = await this.form.post(this.apiResource, {params});
-        if (this.form.check) {
+        if (this.form.check) { // si se usó el check Todos
           data.forEach(element => {
             this.archiveroServicios.push({"IdServicio":element.IdServicio})
           });
@@ -275,10 +275,10 @@ export default {
     },
 
     async deleteServicio(IdArchivero, IdServicio){
-      this.form.deleteArchivero       = false // importante sino va a borrar todos los registros del archivero
+      this.form.deleteArchivero       = false // importante, sino va a borrar todos los registros del archivero
       this.form.IdArchivero           = IdArchivero
       const url                       = `${this.apiResource}/${IdArchivero}`
-      const data                      = await this.form.submit('DELETE', url)
+      await this.form.submit('DELETE', url)
                                       // eliminno de la lista de servicios
       const index                     = this.items.findIndex(x => x.IdArchivero==IdArchivero)
       this.items.splice(index, 1)
@@ -286,7 +286,7 @@ export default {
       const index2                    = this.archiveroServicios.findIndex(x => x.IdServicio==IdServicio)
       this.archiveroServicios.splice(index2, 1)
       this.$toast('info',`Servicio eliminado!!`);
-      if (this.items.length ==  0) { // se asigna como action delete
+      if (this.items.length ==  0) { // se asigna como action delete y se elimina al archivero
         if(this.pageCount != 1){ // si tiene mas de una página, se vuelve a cargar la data
           this.getData()
           return false
@@ -328,7 +328,7 @@ export default {
       this.empleados = data;
     },
 
-    async getData(resetPage=true) {
+    async getData(resetPage=true) { // servicios paginado
       if(resetPage) this.page = 1
       try {
         this.loading = true;
@@ -352,13 +352,13 @@ export default {
         this.loading = false;
       }
     },
-    async serviciosAsignados() {
+    async serviciosAsignados() { // servicios sin paginar para filtrar que no se muestren en el select
         try {
           this.loadingMeta = true;
           const params = {
             'IdEmpleado': this.form.IdEmpleado,
           };
-          const { data } = await this.form.get("/archivoclinico/servicios", {
+          const { data } = await this.form.get("/archivoclinico/archivero-servicio-all", {
             params,
           });
           this.archiveroServicios = data;

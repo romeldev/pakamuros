@@ -25,6 +25,12 @@
                         :error-messages="form.errors.get('almacenId')">
                     </v-autocomplete>
                 </v-col>
+                <v-col md="2">
+                    <v-autocomplete label="TipoSalida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
+                        :loading="form.busy" hide-details="auto" dense outlined
+                        :error-messages="form.errors.get('IdTipoSalida')">
+                    </v-autocomplete>
+                </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field label="Lote" v-model="form.lote" hide-details="auto" dense outlined clearable
                         :loading="form.busy" @keydown.enter="getData()">
@@ -78,6 +84,7 @@ export default {
             lote: null,
             codigo: null,
             Insumo: null,
+            IdTipoSalida: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),

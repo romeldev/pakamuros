@@ -1,0 +1,156 @@
+<template>
+    <v-dialog v-model="dialog">
+        <v-card>
+            <v-card-title>EJECUTAR REGENERACIÓN DE FARMACIA</v-card-title>
+            <v-card-text>
+                <v-row>
+                    <v-col cols="12" md="6">
+                        <v-row dense class="pa-3">
+                            <v-col cols="12">
+                                <v-autocomplete label="Farmacia" :items="meta['farmacias']" v-model="form.IdAlmacenes"
+                                    multiple :loading="form.busy" hide-details="auto" dense outlined clearable
+                                    :error-messages="form.errors.get('IdAlmacenes')">
+                                    <template v-slot:prepend-item>
+                                        <v-list-item ripple @mousedown.prevent @click="toggle">
+                                            <v-list-item-action>
+                                                <v-icon :color="form.IdAlmacenes.length > 0 ? 'indigo darken-4' : ''">
+                                                    {{ icon }}
+                                                </v-icon>
+                                            </v-list-item-action>
+                                            <v-list-item-content>
+                                                <v-list-item-title>
+                                                    SELECCIONAR TODO
+                                                </v-list-item-title>
+                                            </v-list-item-content>
+                                        </v-list-item>
+                                        <v-divider class="mt-2"></v-divider>
+                                    </template>
+                                </v-autocomplete>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify"
+                                    :hint="form.Insumo" persistent-hint :loading="form.busy"
+                                    @keydown.enter="findCodigo()" @click:append="$refs.seleccionfarmref.openModal()"
+                                    :error-messages="form.errors.get('codigo')" v-model="form.Codigo"
+                                    label="Codigo Insumo">
+                                </v-text-field>
+                            </v-col>
+                            <v-col cols="12">
+                                <v-btn block @click="initProcess" color="primary" :loading="form.busy">
+                                    INICIAR REGENERACIÓN
+                                </v-btn>
+                            </v-col>
+                        </v-row>
+                    </v-col>
+                    <v-col cols="12" md="6" class="text-center">
+                        <v-progress-circular :size="100" color="teal" indeterminate v-if="form.busy">
+                        </v-progress-circular>
+                    </v-col>
+                </v-row>
+            </v-card-text>
+        </v-card>
+    </v-dialog>
+</template>
+
+<script>
+import { mapState, mapActions } from "vuex";
+export default {
+    data: () => ({
+        apiUrl: "/farmacia/tools/regenerar",
+        dialog: false,
+        meta: [],
+        form: new Form({
+            IdAlmacenes: [],
+            Codigo: null,
+            Insumo: null,
+        }),
+    }),
+    computed: {
+        selectedAll() {
+            return this.form.IdAlmacenes.length === this.meta['farmacias']?.length;
+        },
+        selectedSome() {
+            return this.form.IdAlmacenes.length > 0 && !this.selectedAll
+        },
+
+        icon() {
+            if (this.selectedAll) return 'mdi-close-box'
+            if (this.selectedSome) return 'mdi-minus-box'
+            return 'mdi-checkbox-blank-outline'
+        },
+    },
+    methods: {
+        ...mapActions({
+            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
+        }),
+        toggle() {
+            this.$nextTick(() => {
+                if (this.selectedAll) {
+                    this.form.IdAlmacenes = []
+                } else {
+                    this.form.IdAlmacenes = this.meta['farmacias']?.map((x) => x.value).slice()
+                }
+            })
+        },
+        clearForm() {
+            this.form.reset();
+            this.getData();
+        },
+        openForm() {
+            this.dialog = true;
+            this.getResources();
+        },
+        closeForm() {
+            this.form.reset();
+            this.getData();
+        },
+        async getResources() {
+            try {
+                this.form.busy = true;
+                let { data } = await this.fetchCommon('listRegenerar');
+                this.meta = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async initProcess(reset = true) {
+            console.log(this.validateForm());
+            if (!this.validateForm()) return;
+            try {
+                this.form.busy = true;
+                let { data } = await this.form.post(this.apiUrl);
+                this.$toast2('success', 'Proceso realizado exitosamente');
+                this.$emit('event:success');
+                this.closeForm();
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async findCodigo() {
+            this.form.Insumo = null;
+            let codigo = this.form.Codigo;
+            if (!codigo) return;
+            this.$refs.seleccionfarmref.filters.Codigo = codigo;
+            await this.$refs.seleccionfarmref.getRecordsByFilter(true);
+            await this.getData();
+        },
+        selectedInsumo(item) {
+            this.form.Codigo = item.Codigo;
+            this.form.Insumo = item.Nombre;
+        },
+        validateForm() {
+            this.form.errors.clear();
+            if (this.form.IdAlmacenes.length == 0) {
+                this.form.errors.set('IdAlmacen', 'Seleccione una farmacia');
+            }
+            return !this.form.errors.any();
+        },
+    }
+}
+</script>
+
+<style></style>

@@ -22,7 +22,8 @@ class HL7Controller extends Controller
         // return $obr->toString();
     }
 
-    public function show(Hl7Message $hl7){
+    public function show(Hl7Message $hl7)
+    {
         return response()->json(HL7Resource::make($hl7));
     }
 
@@ -48,13 +49,15 @@ class HL7Controller extends Controller
     public function store(Request $request)
     {
         $validator = Validator::make($request->all(), [
-            'IdCuenta' => 'required',
-            'IdItem'  => 'required',
-            'IdReceta' => 'required',
+            'IdCuenta' => 'required|integer',
+            'IdItem'  => 'required|integer',
+            'IdReceta' => 'required|integer',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-        $data = ORM::build($request->IdCuenta, $request->IdReceta, $request->IdItem);
-        return response()->json(HL7Resource::make($data));
+        $IdItem = $request->IdItem;
+        $IdReceta = $request->IdReceta;
+        $orm = ORM::build($request->IdCuenta, $IdReceta, $IdItem);
+        return response()->json(HL7Resource::make($orm));
     }
 
     public function receive(Request $request)
@@ -68,8 +71,8 @@ class HL7Controller extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
 
         $hl7 = Hl7Message::where('Message', $request->message)->first();
+        $msg = new Message($request->message);
         if (!$hl7) {
-            $msg = new Message($request->message);
             $msh = $msg->getFirstSegmentInstance('MSH');
             $type = $msh->getField(9);
             $type = $msh->getField(9);
@@ -79,8 +82,17 @@ class HL7Controller extends Controller
                 'OriAddress' => $request->address,
                 'Message' => $request->message,
             ]);
-            $msgType = $hl7->Type;
-            $respType = "ACK^$msgType[1]";
+        }
+        $msgType = $hl7->MsgType;
+        $respType = "ACK^$msgType[1]";
+        //check if is response
+        $obr = $msg->getFirstSegmentInstance('OBR');
+        if ($msgType[0] == 'ORU' &&  $obr) {
+            $fillerOrderNumber = $obr->getField(2);
+            $parent = Hl7Message::where('FillerOrderNumber', $fillerOrderNumber)->first();
+            if ($parent) {
+                $hl7->IdMessageParent = $parent->IdMessage;
+            }
         }
 
         $ack = $hl7->generateACKOk($respType)->toString();

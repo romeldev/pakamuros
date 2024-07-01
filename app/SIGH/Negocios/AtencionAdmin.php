@@ -487,6 +487,7 @@ class AtencionAdmin extends Atencion {
     {
         $signoVital = new SignoVital();
         $signoVital->IdAtencion = $this->IdAtencion;
+        $signoVital->FechaCreacion = $sv->FechaCreacion;
         $signoVital->Fecha = $sv->FechaCreacion;
         $signoVital->IdUsuario = $sv->IdUsuario;
         $signoVital->Presion = $sv->Presion;

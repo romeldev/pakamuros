@@ -4,9 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
+            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
-            </v-btn>
+            </v-btn> -->
 
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"
@@ -20,7 +20,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_sortedItems"
                 disable-filtering
                 disable-sort
                 :loading="loading"
@@ -46,13 +46,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('edit', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item, index )" v-if="!readMode" :disabled="item.IdUsuario != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -90,7 +90,7 @@ export default {
 
             headers: [
                 { text: 'ID', value: 'IdSignoVital' },
-                { text: 'Fecha', value: 'Fecha' },
+                { text: 'F.Registro', value: 'Fecha' },
                 { text: 'Temp', value: 'Temp' },
                 { text: 'Presion', value: 'Presion' },
                 { text: 'Pulso', value: 'Pulso' },
@@ -118,6 +118,14 @@ export default {
         // this.$nextTick(() => {
         //     this.$refs.SignosVitalesGrafica.open()
         // })
+
+
+    },
+
+    computed: {
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.Fecha) - new Date(a.Fecha));
+        }
     },
 
     methods: {

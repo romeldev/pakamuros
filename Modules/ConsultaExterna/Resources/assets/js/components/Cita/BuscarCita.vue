@@ -198,12 +198,15 @@ export default {
         async lanzarEvento(item,action){
             try {
                 await axios.post(`/externa/admisiones/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action
                 })
                 this.estadoModal = true
             } catch (error) {
                 console.error(error)
-                this.$toast('info', 'Cupo Ocupado!!')
+                this.$toast("error", error.message);
+                if (error.response && error.response.status == 419) {
+                    window.location.reload(true);
+                }           
             }
         },
 
@@ -242,9 +245,7 @@ export default {
                 this.items = data.data
 
                 this.pageCount = data.data.length==0? 0: data.meta.last_page
-                /*if (this.items.length == 1) {
-                    this.onSelect(this.items[0])
-                }*/
+
             } catch (error) {
                 console.error(error.message)
                 this.$toast('error', 'Ocurrió un error al obtener los datos')

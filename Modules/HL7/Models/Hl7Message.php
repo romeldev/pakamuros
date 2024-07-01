@@ -16,7 +16,7 @@ use Modules\Common\Models\Parametro;
 
 class Hl7Message extends ModelBase
 {
-    protected $table = "HL7Messages";
+    protected $table = "SISJAEN.dbo.HL7Messages";
     protected $primaryKey = 'IdMessage';
 
     protected $fillable = [
@@ -29,10 +29,35 @@ class Hl7Message extends ModelBase
         'IdCuenta',
         'IdReceta',
         'IdItem',
+        'FillerOrderNumber',
+        'IdMessageParent',
+        'Estado',
         'Procesado',
     ];
 
-    public function getTypeAttribute()
+    protected $casts = [
+        'IdCuenta' => 'integer',
+        'IdReceta' => 'integer',
+        'IdItem' => 'integer',
+        'FillerOrderNumber' => 'integer',
+        'IdMessageParent' => 'integer',
+        'Estado' => 'boolean',
+        'Procesado' => 'boolean',
+    ];
+
+    public function scopeActivo($query){
+        return $query->where('Estado', 1);
+    }
+
+    public function scopeWhereRecetaItem($query, $idReceta, $idItem){
+        return $query->where('FillerOrderNumber', "$idReceta"."$idItem");
+    }
+
+    public function hl7Response(){
+        return $this->hasOne(Hl7Message::class, 'IdMessageParent', 'IdMessage')->withDefault();
+    }
+
+    public function getMsgTypeAttribute()
     {
         $msg = new Message($this->Message);
         $msh = $msg->getFirstSegmentInstance('MSH');
@@ -192,7 +217,7 @@ class Hl7Message extends ModelBase
             $obr = new Segment('OBR');
             $obr->setField(1, $id);
             $obr->setField(2, $row->idReceta);
-            $obr->setField(3, $row->idReceta.'_'.$row->idItem);
+            $obr->setField(3, "$row->idReceta$row->idItem");
             $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
             $obr->setField(4, $srvId);
             $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
