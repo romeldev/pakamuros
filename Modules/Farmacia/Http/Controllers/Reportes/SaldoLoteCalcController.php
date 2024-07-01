@@ -43,9 +43,10 @@ class SaldoLoteCalcController extends Controller
         ini_set('memory_limit', '-1');
         $query =  DB::connection('sigh')
             ->table('SaldoCalcView')
-            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen')
+            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen','TIPO.tipo as TipoSalida')
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'SaldoCalcView.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmAlmacen as ALM', 'SaldoCalcView.IdAlmacen', '=', 'ALM.idAlmacen')
+            ->leftJoin('farmTipoSalidaBienInsumo as TIPO', 'SaldoCalcView.idTipoSalidaBienInsumo', '=', 'TIPO.IdTipoSalidaBienInsumo')
             ->orderBy('ALM.descripcion', 'ASC')
             ->orderBy('INS.Nombre', 'ASC')
             ->orderBy('SaldoCalcView.Lote', 'ASC');

@@ -17,5 +17,11 @@ class SaldoCalcView extends ModelSIGH
         'Egreso' => 'float',
         'idProducto' => 'int',
         'IdAlmacen' => 'int',
+        'IdTipoSalidaBienInsumo' => 'int'
     ];
+
+    public function tipoSalida()
+    {
+        return $this->belongsTo(TipoSalidaBienInsumo::class, 'IdTipoSalidaBienInsumo', 'idTipoSalidaBienInsumo')->withDefault();
+    }
 }

@@ -85,6 +85,7 @@ export default {
             { text: 'Codigo', value: 'Codigo' },
             { text: 'Insumo', value: 'Insumo' },
             { text: 'Lote', value: 'Lote' },
+            { text: 'TipoSalida', value: 'TipoSalida' },
             { text: 'Ingreso', value: 'Ingreso' },
             { text: 'Egreso', value: 'Egreso' },
             { text: 'Saldo', value: 'Saldo' },
