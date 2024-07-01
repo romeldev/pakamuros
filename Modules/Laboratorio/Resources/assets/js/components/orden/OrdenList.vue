@@ -59,22 +59,6 @@
                     </v-chip>
                 </template>
                 <template #Areas="{ item }">
-                    <!-- <div :set="areasGroups = item.Areas.divide()">
-                        <table width="100%">
-                            <tr>
-                                <td v-for="(group, g) in areasGroups" :key="g"
-                                    :width="areasGroups.length > 1 ? '50%' : '100%'" class="align-top">
-                                    <table>
-                                        <tr v-for="(row, r) in group" :key="r">
-                                            <td>
-                                                <span style="font-size: 0.6rem" class="py-0 my-0">{{ row.Nombre }}</span>
-                                            </td>
-                                        </tr>
-                                    </table>
-                                </td>
-                            </tr>
-                        </table>
-                    </div> -->
                     <ul class="p-0 m-0">
                         <li v-for="(area, i) in item.Areas" :key="i" class="p-0 m-0 font-weight-bold">
                             <span style="font-size: 0.6rem" class="py-0 my-0">{{ area.Nombre }}</span>
@@ -121,6 +105,11 @@
                                     <v-icon color="success" left> mdi-file-document </v-icon>
                                     Visualizar Reporte</v-list-item-title>
                             </v-list-item>
+                            <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)" @click="addPay(item)">
+                                <v-list-item-title class="warning--text">
+                                    <v-icon color="warning" left> mdi-currency-usd </v-icon>
+                                    Asociar Pago</v-list-item-title>
+                            </v-list-item>
                             <v-list-item @click="downloadInformePaciente(item)" v-if="puedeImprimir">
                                 <v-list-item-title class="red--text">
                                     <v-icon color="red" left> mdi-file-document </v-icon>
@@ -158,6 +147,7 @@
         <DialogCustomReports :parametro="idOrdenSelected" :lista="customViews" :showDialog.sync="reportByCustomView" />
         <FormPersonaRecogio :showModal.sync="showFormPersonaRecoge" :ordenId="idOrdenSelected" />
         <PDFDialog ref="pdfDialog"></PDFDialog>
+        <ModalAsociarPago ref="asociarPago" />
     </v-card>
 </template>
 
@@ -166,6 +156,7 @@ import ModalEditarExamenes from "./ModalEditarExamenes.vue";
 import DialogTipoReporte from "./DialogTipoReporte.vue";
 import DialogCustomReports from "./DialogCustomReports";
 import FormPersonaRecogio from "./FormPersonaRecogio";
+import ModalAsociarPago from "./ModalAsociarPago";
 import moment from 'moment';
 import { mapState, mapActions } from "vuex";
 export default {
@@ -174,6 +165,7 @@ export default {
         DialogTipoReporte,
         DialogCustomReports,
         FormPersonaRecogio,
+        ModalAsociarPago,
     },
     data: () => ({
         title: "ORDENES-LAB",
@@ -270,6 +262,10 @@ export default {
             });
         },
         ingresarResultados(item) {
+            if (item.TipoReferencia == 'N° Boleta' && this.isNull(item.CodigoReferencia)) {
+                this.$refs.asociarPago.openModal(item);
+                return;
+            }
             this.$router.push({
                 name: "laboratorio.orden.resultados",
                 params: { IdOrden: item.IdOrdenLaboratorio, },
@@ -483,6 +479,9 @@ export default {
                 match = match && item.IdReceta == filter.IdReceta;
             }
             return match;
+        },
+        addPay(item) {
+            this.$refs.asociarPago.openModal(item);
         }
     },
 };

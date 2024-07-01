@@ -1,6 +1,7 @@
 <?php
 namespace App\Http\Controllers;
 
+use App\Core\DBase;
 use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -14,6 +15,7 @@ use Modules\Enfermeria\Models\SignoVital;
 use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
+use Modules\SISPRO\Models\Fua;
 use Modules\SISPRO\Models\Paquete;
 
 class TestController extends Controller
@@ -231,24 +233,6 @@ class TestController extends Controller
     }
 
 
-    function findThirdOccurrence($text, $character) {
-        $count = 0;
-        $position = -1;
-        
-        // Iterar sobre el texto
-        for ($i = 0; $i < strlen($text); $i++) {
-            // Si encontramos el carácter
-            if ($text[$i] == $character) {
-                $count++; // Incrementamos el contador
-                // Si es la tercera aparición, almacenamos la posición y salimos del bucle
-                if ($count == 3) {
-                    $position = $i;
-                    break;
-                }
-            }
-        }
-        return $position;
-    }
 
     public function seed()
     {

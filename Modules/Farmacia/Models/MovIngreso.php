@@ -49,7 +49,8 @@ class MovIngreso extends FarmMovimiento
             $saldos = $detallesWithSaldos->where('IdProducto', $detalle->idProducto)->first();
             $saldos = $saldos['DBSaldos'];
             $fechaMinDespacho = Carbon::now()->addDays($param220);
-            $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento);
+            $saldos = $saldos->where('Lote', $detalle->Lote)->where('FechaVencimiento', $detalle->FechaVencimiento)
+                ->where("Cantidad", ">", 0);
             $saldosPorVencer = $saldos->where('FechaVencimiento', '<=', $fechaMinDespacho->format('Y-m-d'));
             if ($saldosPorVencer->count() != 0) {
                 throw new \Exception("Stock del producto {$detalle->bien->Codigo} está vencido o por vencer");

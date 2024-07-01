@@ -6,15 +6,6 @@
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Balance</title>
     <link rel="stylesheet" href="{{ asset('balanceH/style.css') }}">
-
-    <style>
-        .bn{
-            border: none; 
-        }
-        .bg-grey {
-            background: rgb(188, 188, 188);
-        }
-    </style>
 </head>
 <body>
     

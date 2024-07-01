@@ -1,13 +1,8 @@
 <template>
-    <v-dialog
-        v-model="dialog"
-        scrollable width="600"
-        persistent
-        :fullscreen="$vuetify.breakpoint.smAndDown"
-    >
+    <v-dialog v-model="dialog" scrollable width="600" persistent :fullscreen="$vuetify.breakpoint.smAndDown">
         <v-card outlined>
             <v-card-title>
-                <v-icon left>{{icon}}</v-icon>
+                <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
@@ -18,82 +13,53 @@
                 <v-row>
                     <!-- FechaSolicitud -->
                     <v-col cols="12">
-                        <v-text-field dense outlined
-                            type="datetime-local"
-                            label="Fecha Solicitud"
-                            v-model="form.FechaSolicitud"
-                            hide-details="auto"
-                            :error="form.errors.has('FechaSolicitud')"
-                            :error-messages="form.errors.get('FechaSolicitud')"
-                        ></v-text-field>
+                        <v-text-field dense outlined type="datetime-local" label="Fecha Solicitud"
+                            v-model="form.FechaSolicitud" hide-details="auto" :error="form.errors.has('FechaSolicitud')"
+                            :error-messages="form.errors.get('FechaSolicitud')"></v-text-field>
                     </v-col>
 
                     <!-- IdEspecialidadSolicitada -->
                     <v-col cols="12">
-                        <v-autocomplete dense outlined
-                            :items="especialidades"
-                            label="Especialidad Solicitada"
-                            v-model="form.IdEspecialidadSolicitada"
-                            hide-details="auto"
+                        <v-autocomplete dense outlined :items="especialidades" label="Especialidad Solicitada"
+                            v-model="form.IdEspecialidadSolicitada" hide-details="auto"
                             :error="form.errors.has('IdEspecialidadSolicitada')"
-                            :error-messages="form.errors.get('IdEspecialidadSolicitada')"
-                        ></v-autocomplete>
+                            :error-messages="form.errors.get('IdEspecialidadSolicitada')"></v-autocomplete>
                     </v-col>
 
                     <!-- IdMotivoInterconsulta -->
                     <v-col cols="12">
-                        <v-select dense outlined
-                            :items="meta.motivosInterconsulta"
-                            label="Motivo de Interconsulta"
-                            v-model="form.IdMotivoInterconsulta"
-                            hide-details="auto"
+                        <v-select dense outlined :items="meta.motivosInterconsulta" label="Motivo de Interconsulta"
+                            v-model="form.IdMotivoInterconsulta" hide-details="auto"
                             :error="form.errors.has('IdMotivoInterconsulta')"
-                            :error-messages="form.errors.get('IdMotivoInterconsulta')"
-                        ></v-select>
+                            :error-messages="form.errors.get('IdMotivoInterconsulta')"></v-select>
                     </v-col>
 
                     <!-- Resumen -->
                     <v-col cols="12">
-                        <v-textarea dense rows="3" outlined
-                            label="Resumen"
-                            v-model="form.Resumen"
-                            hide-details="auto"
+                        <v-textarea dense rows="3" outlined label="Resumen" v-model="form.Resumen" hide-details="auto"
                             :error="form.errors.has('Resumen')"
-                            :error-messages="form.errors.get('Resumen')"
-                        ></v-textarea>
+                            :error-messages="form.errors.get('Resumen')"></v-textarea>
                     </v-col>
 
                     <v-col cols="12">
-                           <v-card outlined>
-                                <v-card-text>
-                                    <v-select dense outlined
-                                        :items="diagnosticos"
-                                        item-value="IdDiagnostico"
-                                        :item-text="x => `${x.Codigo} - ${x.Diagnostico}`"
-                                        placeholder="Buscar"
-                                        hide-details="auto"
-                                        return-object
-                                        ref="SelectDx"
-                                        @change="hanldeSelectDx"
-                                    ></v-select>
-                                </v-card-text>
+                        <v-card outlined>
+                            <v-card-text>
+                                <v-select dense outlined :items="diagnosticos" item-value="IdDiagnostico"
+                                    :item-text="x => `${x.Codigo} - ${x.Diagnostico}`" placeholder="Buscar"
+                                    hide-details="auto" return-object ref="SelectDx"
+                                    @change="hanldeSelectDx"></v-select>
+                            </v-card-text>
 
-                                <v-data-table dense
-                                    :headers="dxHeaders"
-                                    :items="form.Diagnosticos.filter(x => x.Tipo==1)"
-                                    disable-filtering
-                                    disable-pagination
-                                    disable-sort
-                                    hide-default-footer
-                                >
-                                    <template v-slot:[`item.actions`]="{ item, index }" >
-                                        <v-btn @click="removeDx(item, index)" icon small>
-                                            <v-icon small>mdi-delete</v-icon>
-                                        </v-btn>
-                                    </template>
-                                </v-data-table>
-                                <error-message :message="form.errors.get(`Diagnosticos`)"></error-message>
-                            </v-card>
+                            <v-data-table dense :headers="dxHeaders" :items="form.Diagnosticos.filter(x => x.Tipo == 1)"
+                                disable-filtering disable-pagination disable-sort hide-default-footer>
+                                <template v-slot:[`item.actions`]="{ item, index }">
+                                    <v-btn @click="removeDx(item, index)" icon small>
+                                        <v-icon small>mdi-delete</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-data-table>
+                            <error-message :message="form.errors.get(`Diagnosticos`)"></error-message>
+                        </v-card>
                     </v-col>
 
                 </v-row>
@@ -101,25 +67,13 @@
 
             <v-card-actions>
                 <v-spacer />
-                <v-btn text color="primary"
-                    v-if="action=='create'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text color="primary" v-if="action == 'create'" @click="onSubmit()" :loading="saving">
                     Agregar
                 </v-btn>
-                <v-btn text color="success"
-                    v-if="action=='edit'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text color="success" v-if="action == 'edit'" @click="onSubmit()" :loading="saving">
                     Modificar
                 </v-btn>
-                <v-btn text color="error"
-                    v-if="action=='delete'"
-                    @click="onSubmit()"
-                    :loading="saving"
-                >
+                <v-btn text color="error" v-if="action == 'delete'" @click="onSubmit()" :loading="saving">
                     Remover
                 </v-btn>
             </v-card-actions>
@@ -128,7 +82,7 @@
 </template>
 
 <script>
-import {mapState}  from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
     props: {
@@ -216,11 +170,11 @@ export default {
     methods: {
 
         hanldeSelectDx(data) {
-            this.$refs.SelectDx.reset()
+            this.$refs.SelectDx?.reset()
 
-            const item = this.form.Diagnosticos.find(x => x.IdDiagnostico==data.IdDiagnostico && x.Tipo==1)
+            const item = this.form.Diagnosticos.find(x => x.IdDiagnostico == data.IdDiagnostico && x.Tipo == 1)
 
-            if(item) {
+            if (item) {
                 this.$toast('warning', `El diagnostico ${item.CodigoDiagnostico} ya se encuentra agregado`)
                 return
             }
@@ -233,12 +187,12 @@ export default {
             })
         },
 
-        removeDx(item){
-            const index = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico==item.IdDiagnostico && x.Tipo==1)
+        removeDx(item) {
+            const index = this.form.Diagnosticos.findIndex(x => x.IdDiagnostico == item.IdDiagnostico && x.Tipo == 1)
             this.form.Diagnosticos.splice(index, 1)
         },
 
-        openForm({action, item=null, index=null}) {
+        openForm({ action, item = null, index = null }) {
             this.form.clear()
             this.form.reset()
             this.dialog = true
@@ -247,9 +201,9 @@ export default {
 
             const itemTmp = JSON.parse(JSON.stringify(item));
 
-            if(!this.loadedMeta) this.getMeta()
+            if (!this.loadedMeta) this.getMeta()
 
-            if(action=='create'){
+            if (action == 'create') {
                 this.form.IdEvolucion = itemTmp.IdEvolucion
                 this.form.IdAtencion = itemTmp.IdAtencion
                 this.form.IdPaciente = itemTmp.IdPaciente
@@ -257,9 +211,9 @@ export default {
                 this.form.IdMedicoSolicitante = itemTmp.IdMedicoSolicitante
                 this.form.IdEspecialidadSolicitante = itemTmp.IdEspecialidadSolicitante
                 this.form.FechaSolicitud = this.$moment().format('YYYY-MM-DDTHH:mm')
-            }else {
+            } else {
                 itemTmp.FechaSolicitud = this.$moment(itemTmp.FechaSolicitud).format('YYYY-MM-DDTHH:mm'),
-                this.form.fill(itemTmp)
+                    this.form.fill(itemTmp)
             }
             // this.getEspecialidadesProgramadas()
         },
@@ -288,7 +242,7 @@ export default {
                 const params = {
                     service: 'getMetaInterconsultaSolicitudForm',
                 }
-                const {data} = await this.form.get('/common', {params})
+                const { data } = await this.form.get('/common', { params })
                 this.meta = data
                 this.loadedMeta = true
             } catch (error) {
@@ -303,17 +257,17 @@ export default {
                 this.saving = true
                 this.form.clear()
 
-                const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `${this.apiResource}`: `${this.apiResource}/${this.form.IdInterconsulta}`
-                const {data} = await this.form.submit(method, url)
+                const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+                const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdInterconsulta}`
+                const { data } = await this.form.submit(method, url)
                 // return
-                if( this.action== 'create'){
+                if (this.action == 'create') {
                     this.$toast('success', 'Interconsulta registrada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'edit'){
+                } else if (this.action == 'edit') {
                     this.$toast('success', 'Interconsulta actualizada!')
                     this.$emit('submited', { action: this.action, item: data.data, index: this.itemIndex })
-                }else if( this.action== 'delete'){
+                } else if (this.action == 'delete') {
                     this.$toast('info', 'Interconsulta eliminada!')
                     this.$emit('submited', { action: this.action, item: this.form.data(), index: this.itemIndex })
                 }
@@ -332,7 +286,7 @@ export default {
                 const params = {
                     fecha: this.$moment(this.form.FechaSolicitud).format('YYYY-MM-DD')
                 }
-                const {data} = await axios.get('/emergencia/interconsultas/especialidades/programadas', {params})
+                const { data } = await axios.get('/emergencia/interconsultas/especialidades/programadas', { params })
 
                 this.especialidadesProgramadas = data.data.map(item => {
                     return {
@@ -351,6 +305,4 @@ export default {
 }
 </script>
 
-<style>
-
-</style>
+<style></style>

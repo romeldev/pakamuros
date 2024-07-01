@@ -79,8 +79,11 @@ class Estancia extends ModelSIGH {
 
     public function getFechaHoraOcupacionAttribute()
     {
-        $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
-        return Carbon::parse($fechaHora);
+        if($this->FechaOcupacion) {
+            $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
+            return Carbon::parse($fechaHora);
+        }
+        return null;
     }
 
     public function getFechaHoraDesocupacionAttribute()

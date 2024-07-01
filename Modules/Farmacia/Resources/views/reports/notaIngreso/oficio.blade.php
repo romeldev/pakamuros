@@ -47,13 +47,12 @@
                 </td>
             </tr>
         @endif
-        @if (trim($ingreso->Observaciones) > 0)
-            <tr>
-                <td colspan="2">
-                    {{ $ingreso->Observaciones }}
-                </td>
-            </tr>
-        @endif
+        <tr>
+            <td colspan="2">
+                <b>OBSERVACIONES:</b>
+                {{ $mov->Observaciones }}
+            </td>
+        </tr>
     </table>
     <table width="100%" style="page-break-inside: avoid!important;" class="no-collapse with-bg">
         <tr>

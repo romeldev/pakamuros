@@ -101,7 +101,7 @@
                 <v-spacer></v-spacer>
                 <v-btn
                     color="primary"
-                    @click="cerrarBalance()"
+                    @click="cerrarBalanceConfir()"
                     :loading="saving"
                     v-if="action == 'edit' && info"
                 >Cerrar Balance</v-btn>
@@ -115,7 +115,8 @@
             </v-card-actions>
         </v-card>
         <Historial ref="historial" 
-                    :action="action" />
+                    :action="action"
+                    @detalle="detalle" />
     </v-dialog>
 </template>
 
@@ -304,6 +305,17 @@ export default {
             } finally{
                 this.saving = false
             }
+        },
+
+        cerrarBalanceConfir(){
+            const message = `¿Desea continuar?`
+                this.$store.dispatch("SHOW_CONFIRM", {
+                    title: "",
+                    message: message,
+                    callback: () => {
+                        this.cerrarBalance();
+                    },
+                });
         },
 
         async cerrarBalance(){

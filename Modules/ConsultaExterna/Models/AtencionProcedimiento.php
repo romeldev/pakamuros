@@ -26,6 +26,7 @@ class AtencionProcedimiento extends ModelBase {
         'IdResponsable',
         'FechaRegistro',
         'IdEvolucion',
+        'Resultado'
     ];
 
     protected $casts = [
@@ -38,6 +39,7 @@ class AtencionProcedimiento extends ModelBase {
         'IdResponsable' => 'integer',
         'FechaRegistro' => 'datetime',
         'IdEvolucion' => 'integer',
+        'Resultado'=>'string',
     ];
 
     public function atencion()
@@ -74,6 +76,8 @@ class AtencionProcedimiento extends ModelBase {
         $this->CantidadEjecutada = $request->CantidadEjecutada;
         $this->Observacion = $request->Observacion;
         $this->IdEvolucion = $request->IdEvolucion;
+        $this->Resultado=$request->Resultado;
+
         $this->save();
         // dd('atencionProcedimiento', $this->toArray());
         return $this;

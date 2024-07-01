@@ -48,10 +48,13 @@ class AtencionCe extends ModelEXT {
         'TriajeCanal',
         'TriajeSaturacion',
         'TriajeFechaRegistro',
+        'CondicionMaterna',
+        'TriajePab',
     ];
 
     protected $casts = [
         'idAtencion' => 'integer',
+        'CondicionMaterna' => 'integer',
         'CitaFecha' => 'datetime',
         'CitaFechaAtencion' => 'datetime',
         'TriajeFecha' => 'datetime',
@@ -119,9 +122,9 @@ class AtencionCe extends ModelEXT {
         $this->TriajeFrecRespiratoria = $request->FrecRespiratoria;
         $this->TriajeFrecCardiaca = $request->FrecCardiaca;
         $this->TriajeSaturacion = $request->SatO2;
+        $this->CondicionMaterna = $request->CondicionMaterna;
         // $this->TriajePerimCefalico = $request->TriajePerimCefalico;
         // $this->TriajeOrigen = $request->TriajeOrigen;
-        // $this->TriajePerimAbdominal = $request->TriajePerimAbdominal;
 
         $this->TriajeIdUsuario = auth()->id();
         $this->save();
@@ -161,5 +164,21 @@ class AtencionCe extends ModelEXT {
             }
         }
         return trim($value);
+    }
+
+
+    public function getSignosVitalesDescripcionAttribute()
+    {
+        $parts = [
+            'PA: '.$this->TriajePresion.' mmHg',
+            'FC: '.$this->TriajeFrecCardiaca.' mmHg',
+            'FR: '.$this->TriajeFrecRespiratoria.' l.p.m',
+            'SpO₂: '.$this->TriajeSaturacion.' %',
+            'T°: '.$this->TriajeTemperatura.' °C',
+            'P: '.$this->TriajePeso.' kg',
+            'T: '.$this->TriajeTalla.' cm',
+        ];
+
+        return implode(' | ', $parts);
     }
 }

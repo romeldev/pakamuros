@@ -6,6 +6,8 @@
             :IdTipoFinanciamiento="IdTipoFinanciamiento"
             :IdPuntoCarga="IdPuntoCarga"
             :diagnosticos="diagnosticos"
+            
+          
             class="pa-3"
         />
         <ResourceList ref="resourceList"
@@ -13,6 +15,7 @@
             :readonly="readonly"
             :IdAtencion="IdAtencion"
             :items="items"
+            :atencion="atencion"            
         />
     </div>
 </template>
@@ -28,7 +31,8 @@ export default {
         IdTipoFinanciamiento: { type: Number },
         IdPuntoCarga: { type: Number },
         items: { type: Array, default: () => [] },
-        diagnosticos: { type: Array, default: () => [] },
+        diagnosticos: { type: Array, default: () => [] },      
+        atencion:{type:Object,default:()=>{}},  
     },
 
     components: {

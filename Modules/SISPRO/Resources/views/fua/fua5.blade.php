@@ -26,13 +26,22 @@
     $alturaUterina = $resultadoActividad('010');
     $tamizajeSaludMental = $resultadoActividad('407');
 
-    $consejeriaNutricional = $resultadoActividad('307');
+    if(trim($tamizajeSaludMental)!=='') {
+        $tamizajeSaludMental = $tamizajeSaludMental==0? 'NOR': 'PAT';
+    }
+
+    $consejeriaNutricional = trim($resultadoActividad('307'))!==''? 'X': '';
+
     $pab=$resultadoActividad('015');
 
     $imc = null;
     if( $peso && $talla){
         $imc = number_format($peso / (($talla / 100) ** 2), 2);
     }
+
+    $hbGlicolisada = $resultadoActividad('414');
+    $dosajeAlbuminaOrina = $resultadoActividad('415');
+    $depuracionCreatina = $resultadoActividad('416');
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
@@ -57,12 +66,16 @@
         <td colspan="14" class="bbrl bold dark bt">ATIVIDADES PREVENTIVAS Y OTROS</td>
     </tr>
     <tr>
-        <td colspan="3" class="bbrl bold dark">PESO (Kg)</td>
-        <td colspan="3" class="bbr">{{ $peso }}</td>
-        <td colspan="2" class="bbr bold dark">TALLA (cm)</td>
-        <td colspan="2" class="bbr">{{ $talla }}</td>
+        <td colspan="1" class="bbrl bold dark">PESO (Kg)</td>
+        <td colspan="1" class="bbr">{{ $peso }}</td>
+        <td colspan="3" class="bbr bold dark">TALLA (cm)</td>
+        <td colspan="1" class="bbr">{{ $talla }}</td>
         <td colspan="2" class="bbr bold dark">P.A.(mmHg)</td>
         <td colspan="2" class="bbr">{{ $presion }}</td>
+        <td colspan="1" class="bbr bold dark">IMC(Kg/m2)</td>
+        <td colspan="1" class="bbr">{{ $imc }}</td>
+        <td colspan="1" class="bbr bold dark">P.AB(cm)</td>
+        <td colspan="1" class="bbr">{{ $pab }}</td>
     </tr>
     <tr>
         <td colspan="2" class="bbrl bold dark">DE LA GESTANTE</td>
@@ -77,8 +90,10 @@
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="2" class="bbr bold dark">CRED N°</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">PAB (cm)</td>
-        <td colspan="1" class="bbr wx">{{$pab}}</td>
+        <td colspan="1" class="bbr bold dark"></td>
+        <td colspan="1" class="bbr wx"></td>
+        {{-- <td colspan="1" class="bbr bold dark">PAB (cm)</td>
+        <td colspan="1" class="bbr wx">{{$pab}}</td> --}}
         <td colspan="1" class="bbr bold dark">EVALUACION INTEGRAL</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
     </tr>
@@ -129,13 +144,17 @@
         <td colspan="1" class="bbr wx">{{$tamizajeSaludMental}}</td>
     </tr>
     <tr>
-        <td colspan="1" class="bbrl bold dark">CONTROL PUERP (N°)</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="5" class="bbr"></td>
-        <td colspan="2" class="bbr bold dark">N° FAMILIARES DE GEST / PUERP. CASA MAT.</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
-        <td colspan="1" class="bbr bold dark">IMC (Kg/M<sup>2</sup>)</td>
-        <td colspan="1" class="bbr wx">{{ $imc }}</td>
-        <td colspan="2" class="bbr">{{--*--}}</td>
+        <td colspan="1" rowspan="2" class="bbrl bold dark">CONTROL PUERP (N°)</td>
+        <td colspan="1" rowspan="2" class="bbr wx">{{--*--}}</td>
+        <td colspan="12" class="bbr bold dark">TAMIZAJE DE PATOLOGÍAS CRÓNICAS</td>
+    </tr>
+    <tr>
+        <td colspan="3" class="bbr">&nbsp</td>
+        <td colspan="2" class="bbr dark">HB.GLICOSILADA (mg/dL)</td>
+        <td colspan="1" class="bbr">{!! $hbGlicolisada?? '&nbsp' !!}</td>
+        <td colspan="2" class="bbr dark" style="width: 60px">DOSAJE DE ALBUMINA EN ORINA (ug/mL)</td>
+        <td colspan="1" class="bbr">{!! $dosajeAlbuminaOrina?? '&nbsp' !!}</td>
+        <td colspan="1" class="bbr dark" style="width: 64px">DEPURACION DE CREATININA (mL/min)</td>
+        <td colspan="2" class="bbr">{!! $depuracionCreatina?? '&nbsp' !!}</td>
     </tr>
 </table>

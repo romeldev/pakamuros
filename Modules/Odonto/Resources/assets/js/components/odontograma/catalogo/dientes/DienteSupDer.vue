@@ -1,7 +1,7 @@
 <template>
     <svg viewBox="0 0 53 160">
         <text x="23" y="17">
-            <slot>16</slot>
+            <slot></slot>
         </text>
         <!--START RAIZ-->
         <RaizUno v-if="'raiz_tipo_1' == raiz.clave"></RaizUno>
