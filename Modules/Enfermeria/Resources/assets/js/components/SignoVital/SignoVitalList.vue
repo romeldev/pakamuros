@@ -4,9 +4,9 @@
             <v-icon left>{{icon}}</v-icon>
             {{ title }}
 
-            <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
+            <!-- <v-btn @click="$refs.SignosVitalesGrafica.open()" x-small class="ml-3" color="warning" text>
                 <v-icon left>mdi-chart-line</v-icon> Grafica
-            </v-btn>
+            </v-btn> -->
 
             <v-spacer></v-spacer>
             <v-btn rounded class="ml-3" x-small color="primary"

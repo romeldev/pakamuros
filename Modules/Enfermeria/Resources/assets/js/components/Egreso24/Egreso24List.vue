@@ -16,7 +16,7 @@
         <v-card-text class="pa-0">
             <v-data-table dense
                 :headers="headers"
-                :items="items"
+                :items="_sortedItems"
                 disable-filtering
                 disable-sort
                 :loading="loading"
@@ -63,13 +63,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)" v-if="!readMode">
+                            <v-list-item @click="clickCrud('edit', item)" v-if="!readMode" :disabled="item.IdResponsable != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="!readMode">
+                            <v-list-item @click="clickCrud('delete', item)" v-if="!readMode" :disabled="item.IdResponsable != $user().IdEmpleado">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>
@@ -120,6 +120,12 @@ export default {
 
     mounted() {
         this.getData()
+    },
+
+    computed: {
+        _sortedItems() {
+            return this.items.slice().sort((a, b) => new Date(b.FechaRegistro) - new Date(a.FechaRegistro));
+        }
     },
 
     methods: {
