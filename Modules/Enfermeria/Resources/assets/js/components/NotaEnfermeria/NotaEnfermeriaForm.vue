@@ -205,15 +205,22 @@ export default {
             //  this.ingreso = ingreso
             this.contenido = mensaje
 
-            // if (action === 'create') {
-            //     this.form.HoraApertura = this.obtenghoraactual();
-            //     this.form.HoraCierre = this.obtenghoraactual();
-            // }
             if (action === 'create') {
-                let horaActual = this.obtenghoraactual();
+                this.form.HoraApertura = this.obtenghoraactual();
+                this.form.HoraCierre = this.obtenghoraactual();
+            }
+            else if (action === 'cerrarnota') {
+                           let horaActual = this.obtenghoraactual();
                 this.form.HoraApertura = horaActual;
                 this.form.HoraCierre = horaActual;
+              
+                // this.HoraCierre = item.HoraCierre
             }
+            // if (action === 'create') {
+            //     let horaActual = this.obtenghoraactual();
+            //     this.form.HoraApertura = horaActual;
+            //     this.form.HoraCierre = horaActual;
+            // }
 
 
             await this.getMeta()
