@@ -124,7 +124,7 @@ export default {
             await this.getData();
         },
         echoAction({ registro, accion }) {
-            console.log(registro, accion);
+            // console.log(registro, accion);
             switch (accion) {
                 case 'C':
                     this.items.unshift(registro);

@@ -22,7 +22,7 @@ class RegenerarEvent implements ShouldBroadcastNow
      */
     public function __construct($registro, String $accion)
     {
-        $this->registro = RegeneracionResource::make($registro);
+        $this->registro = RegeneracionResource::make($registro)->resolve();
         $this->accion = $accion;
     }
 
