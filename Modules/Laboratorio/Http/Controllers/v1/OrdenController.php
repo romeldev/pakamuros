@@ -122,6 +122,8 @@ class OrdenController extends Controller
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
         isset($request->IdReceta) && $query->where('IdReceta', $request->IdReceta);
+        isset($request->Cuenta) && $query->where('id_atencion', $request->Cuenta);
+        isset($request->CodigoReferencia) && $query->where('CodigoReferencia', $request->CodigoReferencia);
         isset($request->ApellidosNombres) && $query->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);

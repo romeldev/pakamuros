@@ -43,7 +43,6 @@ class RegenerarController extends Controller
             if (!$temp) throw new \Exception("Codigo no valido");
             $IdProducto = $temp->IdProducto;
         }
-        // dd($IdAlmacenes, $IdProducto);
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
             // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
             //     ->onQueue('default');
@@ -51,6 +50,24 @@ class RegenerarController extends Controller
         }
 
         return response()->json("Ok");
+    }
+
+    public function fixNegativos()
+    {
+        $query = DB::connection('sigh')
+            ->table('farmSaldoDetallado')
+            ->selectRaw('idAlmacen, idProducto')
+            ->groupByRaw("idAlmacen, idProducto")
+            ->where('Cantidad', '<', 0);
+        $data = $query->get();
+        $init = count($data);
+        $end = count($query->get());
+        foreach ($data as $row) {
+            // dd($row);
+            $this->regenerarSaldos($row->idAlmacen, $row->idProducto);
+        };
+        dd($init, $end);
+        // dd($data);
     }
 
     private function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)

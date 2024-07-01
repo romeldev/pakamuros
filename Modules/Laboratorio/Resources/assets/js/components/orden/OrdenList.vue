@@ -5,7 +5,7 @@
                 @click:clean="clearForm()" filter clearable :crud="$can('OrdenesPatologia', 'A')"
                 @click:create="$emit('click:crud')">
                 <template #body.append>
-                    <v-col cols="12" md="1">
+                    <v-col cols="12" md="2">
                         <PacienteField v-model="form.hc" @keydown:enter="getData()" @change="getData()" clearable>
                         </PacienteField>
                     </v-col>
@@ -19,15 +19,10 @@
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
                     </v-col>
-                    <v-col cols="12" md="1">
+                    <v-col cols="12" md="2">
                         <v-select label="Estados" :items="estados" v-model="form.Estado" hide-details dense outlined
                             clearable @change="getData()" @keydown.enter="getData()">
                         </v-select>
-                    </v-col>
-                    <v-col cols="12" md="1">
-                        <v-text-field label="N°Orden" v-model="form.IdReceta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()">
-                        </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
@@ -39,6 +34,21 @@
                             outlined clearable @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="N°Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
+                    <v-col cols="12" md="2">
+                        <v-text-field label="Referencia" v-model="form.CodigoReferencia" hide-details dense outlined
+                            clearable @change="getData()" @keydown.enter="getData()">
+                        </v-text-field>
+                    </v-col>
                     <v-spacer></v-spacer>
                 </template>
             </CDataFilter>
@@ -46,6 +56,10 @@
         <v-card-text>
             <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
+                <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
+                    <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
+                    <v-chip label x-small outlined>{{ item.CodigoReferencia }}</v-chip>
+                </template>
                 <template slot="ApellidosNombres" slot-scope="{ item }">
                     {{ item.ApellidosNombres | capitalize }}
                 </template>
@@ -105,7 +119,8 @@
                                     <v-icon color="success" left> mdi-file-document </v-icon>
                                     Visualizar Reporte</v-list-item-title>
                             </v-list-item>
-                            <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)" @click="addPay(item)">
+                            <v-list-item v-if="item.TipoReferencia == 'N° Boleta' && isNull(item.CodigoReferencia)"
+                                @click="addPay(item)">
                                 <v-list-item-title class="warning--text">
                                     <v-icon color="warning" left> mdi-currency-usd </v-icon>
                                     Asociar Pago</v-list-item-title>
@@ -194,9 +209,11 @@ export default {
             fechaFin: moment().format('YYYY-MM-DD'),
             seeMore: false,
             IdReceta: null,
+            Cuenta: null,
+            CodigoReferencia: null,
         }),
         headers: [
-            { text: "N°Orden", value: "IdOrdenLaboratorio", width: "4rem" },
+            { text: "N°Orden/ Codigo", value: "IdOrdenLaboratorio", width: "4rem" },
             { text: "N°Orden Med.", value: "IdReceta", width: "4rem" },
             { text: "Estados", value: "Estado", width: "5rem", sortable: false },
             { text: "N°Cuenta", value: "IdCuenta", width: "4rem" },

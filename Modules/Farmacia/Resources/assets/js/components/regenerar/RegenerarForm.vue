@@ -126,6 +126,15 @@ export default {
             if (!this.validateForm()) return;
             try {
                 this.form.busy = true;
+                let { value } = await Swal.fire({
+                    title: "ADVERTENCIA",
+                    text: "Esta seguro de iniciar el procedimiento?",
+                    icon: 'question',
+                    showDenyButton: true,
+                    confirmButtonText: "SI, EJECUTAR!",
+                    denyButtonText: "NO, CANCELAR!",
+                });
+                if (!value) return;
                 let { data } = await this.form.post(this.apiUrl);
                 this.$toast2('success', 'Proceso realizado exitosamente');
                 this.$emit('event:success');
