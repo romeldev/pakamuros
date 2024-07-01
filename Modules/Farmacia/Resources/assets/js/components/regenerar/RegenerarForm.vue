@@ -136,8 +136,8 @@ export default {
                 });
                 if (!value) return;
                 let { data } = await this.form.post(this.apiUrl);
-                this.$toast2('success', 'Proceso realizado exitosamente');
-                this.$emit('event:success');
+                this.$toast2('success', 'Proceso registrado exitosamente');
+                // this.$emit('event:success');
                 this.closeForm();
             } catch (error) {
                 this.$toast2('error', error);
