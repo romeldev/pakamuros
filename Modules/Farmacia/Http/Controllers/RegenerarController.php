@@ -44,9 +44,8 @@ class RegenerarController extends Controller
             $IdProducto = $temp->IdProducto;
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
+            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, auth()->id())
                 ->onQueue('default');
-            // $this->regenerarSaldos($IdAlmacen, $IdProducto);
         }
 
         return response()->json("Ok");
@@ -70,7 +69,7 @@ class RegenerarController extends Controller
         // dd($data);
     }
 
-    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)
+    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto, $IdEmpleado)
     {
         $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)->where('Procesando', 1)->first();
         if ($process) throw new \Exception("Almacen se encuentra procesando");
@@ -79,7 +78,7 @@ class RegenerarController extends Controller
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
 
-        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => auth()->id()]);
+        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => $IdEmpleado]);
 
         $idAlmacenes = DB::connection('sigh')
             ->table('farmMovimiento')

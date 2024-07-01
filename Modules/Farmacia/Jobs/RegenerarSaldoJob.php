@@ -20,6 +20,7 @@ class RegenerarSaldoJob implements ShouldQueue
 
     private int $IdAlmacen;
     private $IdProducto;
+    private $IdEmpleado;
     public $tries = 1;
 
     /**
@@ -27,10 +28,11 @@ class RegenerarSaldoJob implements ShouldQueue
      *
      * @return void
      */
-    public function __construct(int $IdAlmacen, $IdProducto)
+    public function __construct(int $IdAlmacen, $IdProducto, $IdEmpleado)
     {
         $this->IdAlmacen = $IdAlmacen;
         $this->IdProducto = $IdProducto;
+        $this->IdEmpleado = $IdEmpleado;
     }
 
     /**
@@ -42,6 +44,7 @@ class RegenerarSaldoJob implements ShouldQueue
     {
         $IdAlmacen = $this->IdAlmacen;
         $IdProducto = $this->IdProducto;
-        (new RegenerarController())->regenerarSaldos($IdAlmacen, $IdProducto);
+        $IdEmpleado = $this->IdEmpleado;
+        (new RegenerarController())->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
     }
 }
