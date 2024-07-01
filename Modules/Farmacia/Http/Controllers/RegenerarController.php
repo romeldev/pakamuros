@@ -44,9 +44,9 @@ class RegenerarController extends Controller
             $IdProducto = $temp->IdProducto;
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
-            //     ->onQueue('default');
-            $this->regenerarSaldos($IdAlmacen, $IdProducto);
+            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
+                ->onQueue('default');
+            // $this->regenerarSaldos($IdAlmacen, $IdProducto);
         }
 
         return response()->json("Ok");
@@ -70,7 +70,7 @@ class RegenerarController extends Controller
         // dd($data);
     }
 
-    private function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)
+    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)
     {
         $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)->where('Procesando', 1)->first();
         if ($process) throw new \Exception("Almacen se encuentra procesando");
