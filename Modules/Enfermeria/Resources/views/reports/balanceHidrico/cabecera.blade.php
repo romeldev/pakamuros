@@ -37,11 +37,11 @@
     <td class="text-center border-bottom" >{{ $filiacion->CodigoAsegurado }}</td>
 </tr>
 
-<tr>
+<!--tr>
     <td class="text-right border-bottom" colspan="6">SIS</td>
     <td class="border-bottom">PART</td>
     <td class="text-left border-bottom" colspan="4">OTROS:</td>
-</tr>
+</tr-->
 
 <tr>
     <td class="text-left border-bottom" colspan="2">Fecha: {{ $balanceHidrico->FechaApertura->format('d/m/Y') }}</td>
