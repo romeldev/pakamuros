@@ -60,23 +60,23 @@
 @endphp
 <tbody>
     <tr class="bg-grey">
-        <td style="font-size: 1.2rem" colspan="7">INGRESOS</td>
-        <td style="font-size: 1.2rem" colspan="6">EGRESOS</td>
+        <td style="font-size: 1.2rem" colspan="7"><strong>INGRESOS</strong></td>
+        <td style="font-size: 1.2rem" colspan="6"><strong>EGRESOS</strong></td>
     </tr>
 
     <tr class="bg-grey">
 
         <td colspan="3"></td>
         @foreach ( $turnos as $turno )
-            <td style="font-size: 1.2rem" >{{ $turno}}</td>
+            <td style="font-size: 1.2rem" ><strong>{{ $turno}}</strong></td>
         @endforeach
-        <td style="font-size: 1.2rem" >TOTAL</td>
+        <td style="font-size: 1.2rem" ><strong>TOTAL</strong></td>
         <td colspan="2"></td>
 
         @foreach ( $turnos as $turno )
-            <td style="font-size: 1.2rem" >{{ $turno}}</td>
+            <td style="font-size: 1.2rem" ><strong>{{ $turno}}</strong></td>
         @endforeach
-        <td style="font-size: 1.2rem" >TOTAL</td>
+        <td style="font-size: 1.2rem" ><strong>TOTAL</strong></td>
 
     </tr>
 
@@ -132,7 +132,7 @@
     <tr>
         <td class="bg-grey" rowspan="12">Vía <br>Paren<br>teral</td>
         <td class="bg-grey" rowspan="5">Solu<br>ciones</td>
-        <td>Cloruro de Sodio al 0.9%</td>
+        <td class="text-left">Cloruro de Sodio al 0.9%</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['NACL'][$turno] = $parametro(4,$turno)->Total?? 0)
             <td>{{ $ingreso['NACL'][$turno] ?: ''}}</td>
@@ -148,7 +148,7 @@
     </tr>
 
     <tr>
-        <td>Dextrosa</td>
+        <td class="text-left">Dextrosa</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['DEXT'][$turno] = $parametro(5,$turno)->Total?? 0)
             <td>{{ $ingreso['DEXT'][$turno] ?: ''}}</td>
@@ -156,7 +156,7 @@
         <td>{{collect($ingreso['DEXT'])->sum() ?: ''}}</td>
 
         <td class="bg-grey" rowspan="4">DRENAJE</td>
-        <td>{{$parametro(21)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(21)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['DRE01'][$turno] = $parametro(21,$turno)->Total?? 0)
             <td>{{ $egreso['DRE01'][$turno] ?: ''}}</td>
@@ -165,14 +165,14 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(6)->Descripcion ?? '.'}}</td>
+        <td class="text-left">{{$parametro(6)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL01'][$turno] = $parametro(6,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL01'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['SOL01'])->sum() ?: ''}}</td>
 
-        <td>{{$parametro(22)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(22)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['DRE02'][$turno] = $parametro(22,$turno)->Total?? 0)
             <td>{{ $egreso['DRE02'][$turno] ?: ''}}</td>
@@ -181,14 +181,14 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(7)->Descripcion ?? '.'}}</td>
+        <td class="text-left">{{$parametro(7)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL02'][$turno] = $parametro(7,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL02'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['SOL02'])->sum() ?: ''}}</td>
 
-        <td>{{$parametro(23)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(23)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['DRE03'][$turno] = $parametro(23,$turno)->Total?? 0)
             <td>{{ $egreso['DRE03'][$turno] ?: ''}}</td>
@@ -197,14 +197,14 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(8)->Descripcion ?? '.'}}</td>
+        <td class="text-left">{{$parametro(8)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['SOL03'][$turno] = $parametro(8,$turno)->Total?? 0)
             <td>{{ $ingreso['SOL03'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['SOL03'])->sum() ?: ''}}</td>
 
-        <td>{{$parametro(24)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(24)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['DRE04'][$turno] = $parametro(24,$turno)->Total?? 0)
             <td>{{ $egreso['DRE04'][$turno] ?: ''}}</td>
@@ -214,7 +214,7 @@
 
     <tr>
         <td class="bg-grey" rowspan="5">Hemo<br>de<br>rivados</td>
-        <td>Paquete Globular</td>
+        <td class="text-left">Paquete Globular</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['PG'][$turno] = $parametro(9,$turno)->Total?? 0)
             <td>{{ $ingreso['PG'][$turno] ?: ''}}</td>
@@ -222,7 +222,7 @@
         <td>{{collect($ingreso['PG'])->sum() ?: ''}}</td>
 
         <td class="bg-grey" rowspan="3">OTROS<br>EGRESOS</td>
-        <td>{{$parametro(25)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(25)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['OE01'][$turno] = $parametro(25,$turno)->Total?? 0)
             <td>{{ $egreso['OE01'][$turno] ?: ''}}</td>
@@ -231,14 +231,14 @@
     </tr>
 
     <tr>
-        <td>Plasma Fresco Congelado</td>
+        <td class="text-left">Plasma Fresco Congelado</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['PFC'][$turno] = $parametro(10,$turno)->Total?? 0)
             <td>{{ $ingreso['PFC'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['PFC'])->sum() ?: ''}}</td>
 
-        <td>{{$parametro(26)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(26)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['OE02'][$turno] = $parametro(26,$turno)->Total?? 0)
             <td>{{ $egreso['OE02'][$turno] ?: ''}}</td>
@@ -247,14 +247,14 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(11)->Descripcion ?? '.'}}</td>
+        <td class="text-left">{{$parametro(11)->Descripcion ?? '.'}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['HEM01'][$turno] = $parametro(11,$turno)->Total?? 0)
             <td>{{ $ingreso['HEM01'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['HEM01'])->sum() ?: ''}}</td>
 
-        <td>{{$parametro(27)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(27)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($egreso['OE03'][$turno] = $parametro(27,$turno)->Total?? 0)
             <td>{{ $egreso['OE03'][$turno] ?: ''}}</td>
@@ -263,7 +263,7 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(12)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(12)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['HEM02'][$turno] = $parametro(12,$turno)->Total?? 0)
             <td>{{ $ingreso['HEM02'][$turno] ?: ''}}</td>
@@ -271,7 +271,7 @@
         <td>{{collect($ingreso['HEM02'])->sum() ?: ''}}</td>
 
         <td class="bg-grey" rowspan="5">PÉR<br>DIDAS<br><br>INSEN<br>SIBLES</td>
-        <td>Basales</td>
+        <td class="text-left">Basales</td>
         @foreach ( $turnos as $turno )
             @php($egreso['BAS'][$turno] = $parametro(28,$turno)->Total?? 0)
             <td>{{ $egreso['BAS'][$turno] ?: ''}}</td>
@@ -280,14 +280,14 @@
     </tr>
 
     <tr>
-        <td>{{$parametro(13)->Descripcion ?? ''}}</td>
+        <td class="text-left">{{$parametro(13)->Descripcion ?? ''}}</td>
         @foreach ( $turnos as $turno )
             @php($ingreso['HEM03'][$turno] = $parametro(13,$turno)->Total?? 0)
             <td>{{ $ingreso['HEM03'][$turno] ?: ''}}</td>
         @endforeach
         <td>{{collect($ingreso['HEM03'])->sum() ?: ''}}</td>
 
-        <td>Fiebre/Febrícula</td>
+        <td class="text-left">Fiebre/Febrícula</td>
         @foreach ( $turnos as $turno )
             @php($egreso['FIFE'][$turno] = $parametro(29,$turno)->Total?? 0)
             <td>{{ $egreso['FIFE'][$turno] ?: ''}}</td>
@@ -303,7 +303,7 @@
         @endforeach
         <td>{{collect($ingreso['TRATVPA'])->sum() ?: ''}}</td>
 
-        <td>Taquipnea</td>
+        <td class="text-left">Taquipnea</td>
         @foreach ( $turnos as $turno )
             @php($egreso['TAQP'][$turno] = $parametro(30,$turno)->Total?? 0)
             <td>{{ $egreso['TAQP'][$turno] ?: ''}}</td>
@@ -319,7 +319,7 @@
         @endforeach
         <td>{{collect($ingreso['NUTR'])->sum() ?: ''}}</td>
 
-        <td>VM/Traqueotomía</td>
+        <td class="text-left">VM/Traqueotomía</td>
         @foreach ( $turnos as $turno )
             @php($egreso['VMTRAQ'][$turno] = $parametro(31,$turno)->Total?? 0)
             <td>{{ $egreso['VMTRAQ'][$turno] ?: ''}}</td>
@@ -335,7 +335,7 @@
         @endforeach
         <td>{{collect($ingreso['H2OX'])->sum() ?: ''}}</td>
 
-        <td>Sudoración/Diaforesis</td>
+        <td class="text-left">Sudoración/Diaforesis</td>
         @foreach ( $turnos as $turno )
             @php($egreso['DIAF'][$turno] = $parametro(32,$turno)->Total?? 0)
             <td>{{ $egreso['DIAF'][$turno] ?: ''}}</td>
@@ -346,7 +346,7 @@
     <tr>
         @php($ingresosT = sumarTurnos($ingreso))
         @php($totalI = $ingresosT['M'] + $ingresosT['T'] + $ingresosT['N'])
-        <td colspan="3">TOTAL DE INGRESOS</td>
+        <td colspan="3"><strong>TOTAL DE INGRESOS</strong></td>
         <td>{{ $ingresosT['M'] }}</td>
         <td>{{ $ingresosT['T'] }}</td>
         <td>{{ $ingresosT['N'] }}</td>
@@ -354,7 +354,7 @@
 
         @php($egresosT = sumarTurnos($egreso))
         @php($totalE = $egresosT['M'] + $egresosT['T'] + $egresosT['N'])
-        <td colspan="2">TOTAL DE EGRESOS</td>
+        <td colspan="2"><strong>TOTAL DE EGRESOS</strong></td>
         <td>{{ $egresosT['M'] }}</td>
         <td>{{ $egresosT['T'] }}</td>
         <td>{{ $egresosT['N'] }}</td>
@@ -362,6 +362,6 @@
     </tr>
 
     <tr>
-        <td style="height: 20px" colspan="13">BALANCE = {{ $totalI - $totalE}}</td>
+        <td style="height: 20px" colspan="13"><strong>BALANCE =</strong> {{ $totalI - $totalE}}</td>
     </tr>
 </tbody>
