@@ -58,7 +58,11 @@
                 :filters="form">
                 <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
                     <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
-                    <v-chip label x-small outlined>{{ item.CodigoReferencia }}</v-chip>
+                    <v-chip label x-small outlined :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
+                        <v-icon left v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
+                            title="NO TIENE PAGO EN CAJA">mdi-alert</v-icon>
+                        {{ item.CodigoReferencia }}
+                    </v-chip>
                 </template>
                 <template slot="ApellidosNombres" slot-scope="{ item }">
                     {{ item.ApellidosNombres | capitalize }}
