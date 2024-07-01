@@ -222636,7 +222636,7 @@ var render = function render() {
       Diagnosticos: _vm.diagnosticos,
       readMode: _vm.readonly
     }
-  })], 1), _vm._v(" "), _vm.diagnosticos.length === 0 ? _c("v-col", {
+  })], 1), _vm._v(" "), _vm.diagnosticos.length === 0 && _vm.atencion.HisProgramas ? _c("v-col", {
     attrs: {
       cols: "12"
     }

@@ -58,7 +58,7 @@
             />
         </v-col>
         <!-- Otras Actividades para His -->
-        <v-col cols="12" v-if="diagnosticos.length === 0">
+        <v-col cols="12" v-if="diagnosticos.length === 0 && atencion.HisProgramas">
             <OtrasActividades ref="OtrasActividades"
                 :readonly="readonly"
                 :IdAtencion="atencion.IdAtencion"
