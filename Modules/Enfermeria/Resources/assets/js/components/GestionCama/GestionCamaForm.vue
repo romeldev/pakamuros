@@ -237,7 +237,7 @@ export default {
         // Base URI
         // baseURI: "/api/hospitalizacion/camas",
         // apiResource: `/enfermeria/camas-enfermeria`,
-        baseURI: "/web/enfermeria",
+        baseURI: "/enfermeria",
 
 
         // Listas
