@@ -1,5 +1,6 @@
 <?php
 
 return [
-    'name' => 'Interop'
+    'name' => 'Interop',
+    'token' => env('INTEROP_TOKEN'),
 ];

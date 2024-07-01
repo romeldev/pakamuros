@@ -18,9 +18,8 @@ class InteropController extends Controller
         $estab = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
 
         return response()->json([
-            'status' => 'success',
+            'status' => true,
             'message' => 'Conexión exitosa al establecimiento de salud ' . $estab->Nombre.' ('.$estab->Codigo.')',
-            'data' => $request->all(),
         ]);
     }
 

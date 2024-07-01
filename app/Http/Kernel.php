@@ -70,5 +70,6 @@ class Kernel extends HttpKernel
         'farm.input.request' => \Modules\Farmacia\Http\Middleware\InputRequest::class,
         'pk.permissions' => \App\Http\Middleware\PkPermissions::class,
         'auth.firma' => \Modules\Firma\Http\Middleware\AuthFirma::class,
+        'api.interop' => \Modules\Interop\Http\Middleware\AuthInterop::class,
     ];
 }

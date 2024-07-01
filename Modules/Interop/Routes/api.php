@@ -16,3 +16,7 @@ use Illuminate\Http\Request;
 Route::middleware('auth:api')->get('/interop', function (Request $request) {
     return $request->user();
 });
+
+Route::prefix('interop')->middleware('api.interop')->group(function () {
+    Route::get('/test', 'InteropController@test');
+});
