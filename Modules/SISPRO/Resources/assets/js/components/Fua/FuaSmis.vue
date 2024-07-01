@@ -41,6 +41,16 @@
                     >
                         <option value="1">SI</option>
                     </select> 
+                    <!--Consejeria integral-->
+                    <select v-else-if="item.Codigo=='013'"
+                        v-model="item.Resultado"
+                        :class="{
+                            'input-cell': true,
+                            'input-invalid': form.errors.has(`${formKey}.${index}.Resultado`)
+                        }"
+                    >
+                    <option value="1">SI</option>
+                    </select>
 
                     <input v-else
                         v-model="item.Resultado"
@@ -50,6 +60,8 @@
                         }"
                         :readonly="readonly"
                     />
+
+
                 </template>
                 <template v-slot:[`item.Actions`]="{ item }" >
                     <v-btn small icon v-if="!readonly">
