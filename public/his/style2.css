@@ -2,13 +2,8 @@
 
 body {
     /* background-color: white;
-<<<<<<< HEAD
     color: black; */
     font-size: 18px;
-=======
-    color: black; 8pt*/
-    font-size: 8pt;
->>>>>>> 86150cd989543e5129fca929b661e33d62432c0e
     font-family: "Verdana"  ;
 }
 
@@ -21,11 +16,8 @@ table {
 td {
     padding: 1px;
     text-align: center;
-<<<<<<< HEAD
     height: 39px;
     padding-left: 4px;
-=======
->>>>>>> 86150cd989543e5129fca929b661e33d62432c0e
 }
 
 table, td, th {
