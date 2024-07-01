@@ -60,23 +60,23 @@
 @endphp
 <tbody>
     <tr class="bg-grey">
-        <td style="font-size: 1.2rem" colspan="7"><strong>INGRESOS</strong></td>
-        <td style="font-size: 1.2rem" colspan="6"><strong>EGRESOS</strong></td>
+        <td style="font-size: 1.2rem" colspan="7">INGRESOS</td>
+        <td style="font-size: 1.2rem" colspan="6">EGRESOS</td>
     </tr>
 
     <tr class="bg-grey">
 
         <td colspan="3"></td>
         @foreach ( $turnos as $turno )
-            <td style="font-size: 1.2rem" ><strong>{{ $turno}}</strong></td>
+            <td style="font-size: 1.2rem" >{{ $turno}}</td>
         @endforeach
-        <td style="font-size: 1.2rem" ><strong>TOTAL</strong></td>
+        <td style="font-size: 1.2rem" >TOTAL</td>
         <td colspan="2"></td>
 
         @foreach ( $turnos as $turno )
-            <td style="font-size: 1.2rem" ><strong>{{ $turno}}</strong></td>
+            <td style="font-size: 1.2rem" >{{ $turno}}</td>
         @endforeach
-        <td style="font-size: 1.2rem" ><strong>TOTAL</strong></td>
+        <td style="font-size: 1.2rem" >TOTAL</td>
 
     </tr>
 
