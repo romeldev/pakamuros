@@ -127,12 +127,16 @@ export default {
             // console.log(registro, accion);
             switch (accion) {
                 case 'C':
+                    registro.Estado = 'Procesando';
+                    registro.EstadoColor = 'warning';
                     this.items.unshift(registro);
+                    this.$toast2('warning', 'Se inicio una regeneracion');
                     break;
                 case 'A':
                     let idx = this.items.findIndex((x) => x.id == registro.id);
                     if (idx >= 0) {
                         this.items.splice(idx, 1, registro);
+                        this.$toast2('success', 'Se completo una regeneracion');
                     }
             }
         }
