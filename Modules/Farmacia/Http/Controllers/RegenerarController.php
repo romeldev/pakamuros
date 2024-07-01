@@ -38,13 +38,14 @@ class RegenerarController extends Controller
         $IdAlmacenes = $request->IdAlmacenes;
         $Codigo = $request->Codigo;
         $IdProducto = null;
+        $IdEmpleado = auth()->id();
         if (trim($Codigo) != '') {
             $temp = CatalogoBienInsumo::where('Codigo', $Codigo)->first();
             if (!$temp) throw new \Exception("Codigo no valido");
             $IdProducto = $temp->IdProducto;
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, auth()->id())
+            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
                 ->onQueue('default');
         }
 
