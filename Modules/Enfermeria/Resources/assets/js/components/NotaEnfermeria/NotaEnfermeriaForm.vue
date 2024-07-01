@@ -21,7 +21,7 @@
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
-                            style="background-color: white;" :disabled="action !='create'" >
+                            style="background-color: white;" :disabled="action !='create'"  >
                         </v-text-field>
                     </v-col>
                     <v-row>
@@ -92,6 +92,9 @@ export default {
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
             today: this.getTodayDate(),
+
+            // current: this.getCurrentTime(), // Variable para almacenar la hora actual
+
             
             
 
@@ -142,7 +145,10 @@ export default {
             return (this.loadingMeta || this.loading);
         },
     },
-
+//     mounted() {
+//     console.log('Componente montado. Obteniendo hora actual...');
+//     this.currentTime = this.getCurrentTime();
+// },
     methods: {
         getTodayDate() {
             const today = new Date();
@@ -151,6 +157,13 @@ export default {
             const year = today.getFullYear();
             return `${year}-${month}-${day}`;
         },
+    //     getCurrentTime() {
+    //     const now = new Date();
+    //     const hours = String(now.getHours()).padStart(2, '0');
+    //     const minutes = String(now.getMinutes()).padStart(2, '0');
+    //     const seconds = String(now.getSeconds()).padStart(2, '0');
+    //     return `${hours}:${minutes}:${seconds}`;
+    // },
      
         getData() {
             this.$refs.dataTable.getRecords();
@@ -191,14 +204,27 @@ export default {
             this.action = action
             //  this.ingreso = ingreso
             this.contenido = mensaje
-            this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
-             await this.getMeta()
+
+            // if (action === 'create') {
+            //     this.form.HoraApertura = this.obtenghoraactual();
+            //     this.form.HoraCierre = this.obtenghoraactual();
+            // }
+            if (action === 'create') {
+                let horaActual = this.obtenghoraactual();
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
+            }
+
+
+            await this.getMeta()
+
            
             if (action === 'create') {
                 this.idnota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
+                // this.HoraApertura = item.HoraApertura
                 this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
             // if(!this.loadedMeta) await this.getMeta()
@@ -207,6 +233,7 @@ export default {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
+                // this.HoraCierre = item.HoraCierre
             }
             else {
                 //action eliminar
@@ -218,6 +245,7 @@ export default {
                     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
             }
+
         },
 
         async obtengonombrepaciente(id) {
@@ -388,6 +416,7 @@ export default {
             let horaActual = horas + ':' + minutos;
             return horaActual;
         },
+ 
 
         validohora() {
             let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
