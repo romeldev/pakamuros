@@ -8,21 +8,21 @@ export default {
             icon: "mdi-file-document-multiple",
             title: "Hisear Atenciones",
             to: { name: "his.reportes.config"},
-            clave: "ID_ImprimeFormatoHIS", //ID_HIS_PROGRAMAS
+            clave: "ID_HojaHISCitados", //ID_HIS_PROGRAMAS
             color: "",
         },
         {
             icon: "mdi-file-document-multiple",
             title: "Atenciones Hiseadas",
             to: { name: "his.reportes.atenciones"},
-            clave: "ID_ImprimeFormatoHIS",
+            clave: "ID_HojaHISCitados",
             color: "",
         },
         {
             icon: "mdi-file-document",
             title: "Imprime Formato HIS",
             to: { name: "his.reportes"},
-            clave: "ID_ImprimeFormatoHIS",
+            clave: "ID_HojaHISCitados",
             color: "",
         },
     ],
