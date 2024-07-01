@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Farmacia\Events\RegenerarEvent;
 use Modules\Farmacia\Http\Resources\RegeneracionResource;
 use Modules\Farmacia\Jobs\RegenerarSaldoJob;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
@@ -38,22 +39,41 @@ class RegenerarController extends Controller
         $IdAlmacenes = $request->IdAlmacenes;
         $Codigo = $request->Codigo;
         $IdProducto = null;
+        $IdEmpleado = auth()->id();
         if (trim($Codigo) != '') {
             $temp = CatalogoBienInsumo::where('Codigo', $Codigo)->first();
             if (!$temp) throw new \Exception("Codigo no valido");
             $IdProducto = $temp->IdProducto;
         }
-        // dd($IdAlmacenes, $IdProducto);
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto)
-            //     ->onQueue('default');
-            $this->regenerarSaldos($IdAlmacen, $IdProducto);
+            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
+                ->onQueue('default');
         }
 
         return response()->json("Ok");
     }
 
-    private function regenerarSaldos(int $IdAlmacenTarget, $IdProducto)
+    public function fixNegativos()
+    {
+        $query = DB::connection('sigh')
+            ->table('farmSaldoDetallado')
+            ->selectRaw('idAlmacen, idProducto')
+            ->groupByRaw("idAlmacen, idProducto")
+            ->where('Cantidad', '<', 0);
+        $data = $query->get();
+        $init = count($data);
+        $end = count($query->get());
+        $IdEmpleado = auth()->id();
+        foreach ($data as $row) {
+            RegenerarSaldoJob::dispatch($row->idAlmacen, $row->idProducto, $IdEmpleado)
+                ->onQueue('default');
+            // $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
+        };
+        dd($init, $end);
+        // dd($data);
+    }
+
+    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto, $IdEmpleado)
     {
         $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)->where('Procesando', 1)->first();
         if ($process) throw new \Exception("Almacen se encuentra procesando");
@@ -62,7 +82,8 @@ class RegenerarController extends Controller
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
 
-        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => auth()->id()]);
+        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => $IdEmpleado]);
+        event(new RegenerarEvent($registro, 'C'));
 
         $idAlmacenes = DB::connection('sigh')
             ->table('farmMovimiento')
@@ -246,6 +267,7 @@ class RegenerarController extends Controller
 
             $registro->Procesando = false;
             $registro->save();
+            event(new RegenerarEvent($registro, 'A'));
             return $registro;
         }
     }

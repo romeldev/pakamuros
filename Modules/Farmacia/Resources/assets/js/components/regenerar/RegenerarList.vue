@@ -71,11 +71,20 @@ export default {
     created() {
         this.getResources();
         this.getData();
+        this.connectSocket();
+    },
+    beforeDestroy() {
+        Echo.leave("farmacia");
     },
     methods: {
         ...mapActions({
             fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
+        connectSocket() {
+            Echo.private("farmacia").listen(".regenerar", (e) => {
+                this.echoAction(e);
+            });
+        },
         clearForm() {
             this.form.reset();
             this.getData();
@@ -114,6 +123,23 @@ export default {
             await this.$refs.seleccionfarmref.getRecordsByFilter(true);
             await this.getData();
         },
+        echoAction({ registro, accion }) {
+            // console.log(registro, accion);
+            switch (accion) {
+                case 'C':
+                    registro.Estado = 'Procesando';
+                    registro.EstadoColor = 'warning';
+                    this.items.unshift(registro);
+                    this.$toast2('warning', 'Se inicio una regeneracion');
+                    break;
+                case 'A':
+                    let idx = this.items.findIndex((x) => x.id == registro.id);
+                    if (idx >= 0) {
+                        this.items.splice(idx, 1, registro);
+                        this.$toast2('success', 'Se completo una regeneracion');
+                    }
+            }
+        }
     },
 };
 </script>
