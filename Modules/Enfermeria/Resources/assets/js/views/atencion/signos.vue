@@ -1,19 +1,44 @@
 <template>
-    <v-row>
-        <v-col cols="12" class="pb-0">
-            <v-btn x-small color="orange" class="mt-2" dark @click="goGraficaSV()">Hoja gráfica de signos vitales de efermería</v-btn>
-        </v-col>
-        <v-col cols="12">
-            <SingosVitales :IdAtencion="atencion.IdAtencion" :Atencion="atencion" />
-        </v-col>
-        <v-col cols="12">
-            <Egresos24
+
+    <v-card flat>
+        <v-card-title>
+            <v-btn-toggle
+                borderless
+                v-model="tab"
+            >
+                <v-btn value="sv">
+                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-heart-pulse</v-icon>
+                    <span class="hidden-sm-and-down">SIGNOS VITALES</span>
+                </v-btn>
+
+                <v-btn value="egresos24">
+                    <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-water-minus</v-icon>
+                    <span class="hidden-sm-and-down">EGRESOS 24H</span>
+
+                </v-btn>
+
+            </v-btn-toggle>
+            
+            <v-btn large depressed class="ml-5" @click="goGraficaSV()">
+                <v-icon :left="!$vuetify.breakpoint.smAndDown">mdi-chart-line</v-icon>
+                <span class="hidden-sm-and-down">Grafica</span>
+            </v-btn>
+        </v-card-title>
+        <v-card-text>
+            <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/>
+
+            <SingosVitales v-show="tab === 'sv'"
+                :IdAtencion="atencion.IdAtencion"
+                :Atencion="atencion"
+            />
+
+            <Egresos24 v-show="tab === 'egresos24'"
                 :IdAtencion="atencion.IdAtencion"
                 :IdEstancia="estancia.IdEstancia"
                 :Atencion="atencion"
             />
-        </v-col>
-    </v-row>
+        </v-card-text>
+    </v-card>
 </template>
 
 <script>
@@ -26,6 +51,12 @@ export default {
     components: {
         SingosVitales,
         Egresos24,
+    },
+
+    data() {
+        return {
+            tab: 'sv',
+        }
     },
 
     computed: {
