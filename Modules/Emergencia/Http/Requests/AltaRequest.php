@@ -42,6 +42,7 @@ class AltaRequest extends FormRequest
             'Recomendaciones' => 'required',
             'Enfermedad' => 'required',
             'Procedimientos' => 'required',
+            'Tratamientos' => 'required',
         ];
 
         if( in_array($this->IdDestinoAtencion, [24, 77, 78, 79])){
