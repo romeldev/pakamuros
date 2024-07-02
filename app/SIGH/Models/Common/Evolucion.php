@@ -230,7 +230,17 @@ class Evolucion extends ModelBase {
         $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
 
         if($horasTranscurridas >= 24) {
-            $this->GeneraNuevoIngreso = true;
+            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
+            $nuevoIngresoExiste = $this->Atencion->Evoluciones()
+                ->where('GeneraNuevoIngreso', true)
+                ->where('IdEvolucion', '<>', $this->IdEvolucion)
+                ->exists();
+
+            if($nuevoIngresoExiste===false) {
+                $this->GeneraNuevoIngreso = true;
+            }else {
+                $this->GeneraNuevoIngreso = false;
+            }
         }else {
             $this->GeneraNuevoIngreso = false;
         }
