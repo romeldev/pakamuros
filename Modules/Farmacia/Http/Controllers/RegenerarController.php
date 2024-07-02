@@ -192,8 +192,13 @@ class RegenerarController extends Controller
                     ->get();
 
                 //LAST SALIDA
-                $saldoCab->cantidad = $saldoCab->cantidad - $salidas->sum('Cantidad');
-                $saldoCab->save();
+                Saldo::where('idAlmacen', $idAlmacen)
+                    ->where('idProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->lockForUpdate()
+                    ->update([
+                        'cantidad' => $saldoCab->cantidad + $ingreso->Cantidad,
+                    ]);
 
                 foreach ($salidas as $salida) {
                     //SALDO DET
