@@ -2,8 +2,11 @@
 
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
+use App\SIGH\Models\Common\AtencionDiagnostico;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Arr;
+use Modules\Epidemio\Models\Diabetes\ConfigComorbilidad;
 use Modules\Epidemio\Models\Diabetes\ConfigLab;
 
 class AtencionShowResource extends JsonResource
@@ -27,6 +30,7 @@ class AtencionShowResource extends JsonResource
             'CEPorDiabetes12Meses' => $this->EpiPaciente->cePorDiabetes12Meses->count(),
             'HospPorDiabetes12Meses' => $this->EpiPaciente->hospPorDiabetes12Meses->count(),
             'Laboratorio' => $this->laboratorio(),
+            'Comorbilidades' => $this->comorbilidades(),
         ];
     }
 
@@ -45,23 +49,12 @@ class AtencionShowResource extends JsonResource
         $values = [];
         $configsLab = ConfigLab::all();
         $codigos = $configsLab->pluck('Codigo');
-        // $ordenes = \Modules\Laboratorio\Models\v1\Orden::whereHas('Examenes', function ($query) {
-        //     $query->whereHas('Plantilla', function ($query) {
-        //         $query->whereIn('codigo', ['82947', '83036', '82043', '84180', '83721', '82465', '84478', '83718', '82565']);
-        //     });
-        // })
-        // ->whereNotNull('IdReceta')
-        // ->take(10)
-        // ->orderBy('FechaCreacion', 'desc')
-        // ->get();
-        // dd($ordenes->toArray());
         $recetasLab = $this->RecetasServ->where('IdPuntoCarga', 2);
         $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
             $query->whereHas('Plantilla', function ($query) use ($codigos) {
                 $query->whereIn('codigo', $codigos->toArray());
             })->with(['Pruebas', 'Plantilla']);
         }]);
-        // dd($recetasLab->toArray());
 
         foreach ($recetasLab as $value) {
             $ordenLab = $value->OrdenLab;
@@ -74,6 +67,36 @@ class AtencionShowResource extends JsonResource
                     continue;
                 }
             }
+        }
+        return $values;
+    }
+
+    public function comorbilidades(): array
+    {
+        $values = array();
+        $configs = ConfigComorbilidad::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $diagnosticos = AtencionDiagnostico::query()
+            ->with(['diagnostico'])
+            ->whereHas('atencion', function ($query) {
+                $query->where('IdPaciente', $this->IdPaciente);
+            })
+            ->whereHas('diagnostico', function ($query) use ($codigos) {
+                $query->whereIn('CodigoCIE10', $codigos);
+            })
+            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
+                $query->where('Codigo', 'D');
+            })
+            ->limit(50)
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = false;
+            $temps = $diagnosticos->filter(function ($item) use ($config) {
+                return  in_array(trim($item->diagnostico->CodigoCIE10), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = true;
         }
         return $values;
     }
