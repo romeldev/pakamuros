@@ -224,7 +224,7 @@ class RegenerarController extends Controller
                         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                         ->lockForUpdate()
                         ->update([
-                            'cantidad' => $saldoCab->cantidad + $salidas->sum('Cantidad'),
+                            'cantidad' => $saldoCab->cantidad - $salidas->sum('Cantidad'),
                         ]);
                 }
 
