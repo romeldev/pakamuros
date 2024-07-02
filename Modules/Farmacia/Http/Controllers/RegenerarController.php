@@ -46,9 +46,9 @@ class RegenerarController extends Controller
             $IdProducto = $temp->IdProducto;
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
-                ->onQueue('default');
-            // $this->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
+            // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
+            //     ->onQueue('default');
+            $this->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
         }
 
         return response()->json("Ok");
