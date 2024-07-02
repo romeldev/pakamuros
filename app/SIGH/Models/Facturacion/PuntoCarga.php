@@ -26,6 +26,7 @@ class PuntoCarga extends ModelSIGH {
         'IdUPS',
         'idServicio',
         'GeneraOrdenMedica', // (new)
+        'HL7Type', // (new)
     ];
 
     protected $casts = [
@@ -90,14 +91,14 @@ class PuntoCarga extends ModelSIGH {
     {
         return trim($this->attributes['Descripcion']);
     }
-    public function saveData($request){                  
-        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;   
-        $this->IdPuntoCarga = $request->IdPuntoCarga;   
+    public function saveData($request){
+        $this->GeneraOrdenMedica = $request->GeneraOrdenMedica?? false;
+        $this->IdPuntoCarga = $request->IdPuntoCarga;
         $this->Descripcion=$request->Descripcion;
-        $this->TipoPunto=$request->TipoPunto;                     
+        $this->TipoPunto=$request->TipoPunto;
         $this->IdUPS=$request->IdUPS;
-        $this->idServicio = $request->idServicio;                  
-        $this->save();   
+        $this->idServicio = $request->idServicio;
+        $this->save();
         return $this;
-    } 
+    }
 }

@@ -1,10 +1,12 @@
 @php
     $fua->load('FuaDiagnosticos.Diagnostico');
 
+    $fuaDiagnosticos = $fua->FuaDiagnosticos->sortBy('NumeroDx')->values(); // ordenar los diagnosticos por NumeroDx
+
     $diagnosticos = [];
 
     for ($i=0; $i < 6; $i++) {
-        $diagnosticos[$i] = $fua->FuaDiagnosticos->get($i);
+        $diagnosticos[$i] = $fuaDiagnosticos->get($i);
     }
 @endphp
 <table>

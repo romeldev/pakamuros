@@ -466,7 +466,6 @@ export default {
         }
     },
     created() {
-        this.getResources();
     },
     methods: {
         ...mapActions({
@@ -499,6 +498,7 @@ export default {
             this.form.IdAlmacenDestino = this.idFarmNIFDefault;
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -559,12 +559,10 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDAlmacenNotaIngreso');
                 this.meta = data;
-                this.metaLoaded = true;
             } catch (error) {
                 this.$toast2('error', error);
             } finally {

@@ -42,6 +42,7 @@ mix.webpackConfig({
             '@moduleOdonto':path.resolve(__dirname, 'Modules/Odonto/Resources/assets/js'),
             '@moduleEpi':path.resolve(__dirname, 'Modules/Epidemio/Resources/assets/js'),
             '@moduleHL7':path.resolve(__dirname, 'Modules/HL7/Resources/assets/js'),
+            '@moduleReporte':path.resolve(__dirname, 'Modules/Reporte/Resources/assets/js'),
             '@': path.resolve(__dirname, 'resources/js'),
         }
     }
@@ -54,6 +55,7 @@ mix.js('resources/js/app.js', 'public/js')
     .copy('resources/img', 'public/img')
     .copy('resources/logo', 'public/logo')
     .copy('resources/sass/oficio.css', 'public/css/oficio.css')
+    .copy('resources/build', 'public/build')
     ;
 
     mix.version();

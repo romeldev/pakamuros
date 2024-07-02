@@ -881,7 +881,7 @@ export default {
         async lanzarEvento(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action 
                 })
             } catch (error) {
                 console.error(error.message)
@@ -1289,7 +1289,7 @@ export default {
         },
 
         changeDiagnostico(data) {
-            console.log('data::'+JSON.stringify(data))
+
             let dx = {
                 'IdDiagnostico'    : null,
                 'Nombre'           : null,

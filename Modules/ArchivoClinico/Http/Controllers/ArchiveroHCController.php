@@ -15,10 +15,7 @@ use Modules\Programacion\Models\Consultorio;
 class ArchiveroHCController extends Controller
 {
     use ValidatesRequests;
-    /**
-     * Display a listing of the resource.
-     * @return Renderable
-     */
+
     public function index(Request $request)
     {   
         $data = ArchiveroServicio::with(['empleado:IdEmpleado,ApellidoPaterno,ApellidoMaterno,Nombres,DNI'])
@@ -45,47 +42,34 @@ class ArchiveroHCController extends Controller
                                     ->select('IdEmpleado')
                                     ->groupBy('IdEmpleado')
                                     ->paginate($request->itemsPerPage);
+
         return ArchiveroHcResource::collection($data);
     }
 
-    public function archiveroServiciosPaginate(Request $request){
-        if ($request->IdEmpleado) {
-            $data = ArchiveroServicio::with(['servicio:IdServicio,Nombre'])
-                                            ->where('IdEmpleado','=',$request->IdEmpleado)
-                                            ->when($request->NombreServicio, function($q,$value){
-                                                $q->whereHas('servicio',function($q) use($value){
-                                                    $q->where('Nombre','LIKE',"%$value%");
-                                                });
-                                            })
-                                            ->orderBy('IdArchivero','desc')
-                                            ->paginate($request->itemsPerPage);   
-        }else $data = [];
+    public function archiveroServicios(Request $request){
+
+        $data = ArchiveroServicio::with(['servicio:IdServicio,Nombre'])
+                                        ->where('IdEmpleado','=',$request->IdEmpleado)
+                                        ->when($request->NombreServicio, function($q,$value){
+                                            $q->whereHas('servicio',function($q) use($value){
+                                                $q->where('Nombre','LIKE',"%$value%");
+                                            });
+                                        })
+                                        ->orderBy('IdArchivero','desc')
+                                        ->paginate($request->itemsPerPage);
+
         return ArchiveroServicioResource::collection($data);
     }
 
-    public function archiveroServicios(Request $request){
-        if ($request->IdEmpleado) {
-            $data = ArchiveroServicio::where('IdEmpleado','=',$request->IdEmpleado)
-                                        ->select('IdServicio')
-                                        ->get(); 
-        }else $data = [];
+    public function archiveroServiciosAll(Request $request){
+
+        $data = ArchiveroServicio::where('IdEmpleado','=',$request->IdEmpleado)
+                                    ->select('IdServicio')
+                                    ->get(); 
+
         return response()->json($data);
     }
 
-    /**
-     * Show the form for creating a new resource.
-     * @return Renderable
-     */
-    public function create()
-    {
-        return view('archivoclinico::create');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     * @param Request $request
-     * @return Renderable
-     */
     public function store(Request $request)
     {   
         $this->validate($request,[
@@ -148,45 +132,9 @@ class ArchiveroHCController extends Controller
         return $result;
     }
 
-    /**
-     * Show the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function show($id)
-    {
-        return view('archivoclinico::show');
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     * @param int $id
-     * @return Renderable
-     */
-    public function edit($id)
-    {
-        return view('archivoclinico::edit');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     * @param Request $request
-     * @param int $id
-     * @return Renderable
-     */
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     * @param int $id
-     * @return Renderable
-     */
     public function destroy(Request $request)
     {   
-        //dd($request->all());
+
         DB::connection('sigh')->beginTransaction();
         try {
             if ($request->deleteArchivero) {

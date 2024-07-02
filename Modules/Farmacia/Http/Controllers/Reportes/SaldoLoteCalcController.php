@@ -43,13 +43,15 @@ class SaldoLoteCalcController extends Controller
         ini_set('memory_limit', '-1');
         $query =  DB::connection('sigh')
             ->table('SaldoCalcView')
-            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen')
+            ->select('SaldoCalcView.*', 'INS.Codigo', 'INS.Nombre as Insumo', 'ALM.descripcion as Almacen','TIPO.tipo as TipoSalida')
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'SaldoCalcView.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmAlmacen as ALM', 'SaldoCalcView.IdAlmacen', '=', 'ALM.idAlmacen')
+            ->leftJoin('farmTipoSalidaBienInsumo as TIPO', 'SaldoCalcView.IdTipoSalidaBienInsumo', '=', 'TIPO.IdTipoSalidaBienInsumo')
             ->orderBy('ALM.descripcion', 'ASC')
             ->orderBy('INS.Nombre', 'ASC')
             ->orderBy('SaldoCalcView.Lote', 'ASC');
 
+        isset($request['IdTipoSalida']) &&  $query->where('SaldoCalcView.IdTipoSalidaBienInsumo', $request['IdTipoSalida']);
         isset($request['almacenId']) &&  $query->where('ALM.IdAlmacen', $request['almacenId']);
         isset($request['negativos']) && $request['negativos'] == 'true' &&  $query->where('SaldoCalcView.Saldo', '<', 0);
         isset($request['codigo']) &&  $query->where('INS.Codigo',  $request['codigo']);

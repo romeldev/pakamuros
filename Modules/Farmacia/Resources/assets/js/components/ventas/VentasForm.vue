@@ -179,24 +179,12 @@
                             {{ index + 1 }}
                         </template>
                         <template #Nombre="{ item, index }">
-                            <VSearchMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
-                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
-                                @click:item="handleDetail($event, index)" @click:clear="clearDetail(index)" title="Farmacia"
-                                v-if="showFarmBtn" hideStockZero :search="isNull(item.IdProducto)" />
-                            <!-- <v-text-field class="rm-inputline" hide-details="auto" dense focused v-model="item.Nombre"
-                                :ref="`prodRef${index}`"
-                                :background-color="item.IdProducto ? 'blue lighten-5' : 'error lighten-4'"
-                                :readonly="readonly" @keydown.enter="buscarDiagnostico">
-                                <template #append>
-                                    <v-btn v-if="isNull(form.IdDiagnostico)" icon color="primary"
-                                        @click="$refs.BuscarDiagnostico.openForm()" :disabled="readonly">
-                                        <v-icon>mdi-magnify</v-icon>
-                                    </v-btn>
-                                    <v-btn v-else icon color="error" @click="clearDiagnostico()" :disabled="readonly">
-                                        <v-icon>mdi-close</v-icon>
-                                    </v-btn>
-                                </template>
-        </v-text-field> -->
+                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
+                                :top="isTop" :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                                :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
+                                @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
+                                :search="isNull(item.IdProducto)" />
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
@@ -208,10 +196,11 @@
                                 type="date">
                             </v-text-field>
                         </template>
-                        <template #Cantidad="{ item }">
-                            <v-text-field dense v-mask="'############'" hide-details="auto" class="rm-inputline"
-                                append-icon="" :background-color="detailsCantColor" v-model="item.Cantidad"
-                                @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
+                        <template #Cantidad="{ item, index }">
+                            <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
+                                class="rm-inputline" append-icon="" :background-color="detailsCantColor"
+                                v-model="item.Cantidad" @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
+                                :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
                         <template #actions="{ item }">
@@ -242,9 +231,9 @@ import BuscadorServMed from "./BuscadorServMed.vue";
 import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
-import VSearchMed from "./VSearchMed.vue";
+import VSelectMed from "./VSelectMed.vue";
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSearchMed },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -395,16 +384,17 @@ export default {
             }
         },
         async addCleanDetail() {
+            if (!this.showFarmBtn) return;
             let total = this.form.Detalles.length;
             this.form.Detalles.push({
                 nro: total + 1,
-                IdProducto : null,
+                IdProducto: null,
                 Codigo: null,
                 Nombre: null,
                 Precio: 0,
                 SaldoFarm: 0,
                 StockGeneral: 0,
-                Cantidad: 0,
+                Cantidad: null,
                 Total: 0,
             });
             this.focusDetail(total);
@@ -448,6 +438,7 @@ export default {
         },
         async submit() {
             try {
+                if (!this.validateForm()) return;
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                 if (this.action === 'create') {
@@ -504,12 +495,12 @@ export default {
         },
         handleDetail(item, idx) {
             Object.assign(this.form.Detalles[idx], item);
-            console.log('handleDetail', item, idx)
+            this.$refs[`cantRef${idx}`].focus();
         },
-        clearDetail(idx){
+        clearDetail(idx) {
             let temp = {
                 nro: this.form.Detalles[idx].nro,
-                IdProducto : null,
+                IdProducto: null,
                 Codigo: null,
                 Nombre: null,
                 Precio: 0,
@@ -658,8 +649,9 @@ export default {
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
-                saldo = Number(saldo).toFixed(2);
-                let precio = Number(x.Precio).toFixed(2);
+                let precio = x.Precio;
+                // saldo = Number(saldo).toFixed(2);
+                // let precio = Number(x.Precio).toFixed(2);
                 this.form.Detalles.push({
                     IdProducto: x.IdItem,
                     Codigo: x.Codigo,
@@ -770,6 +762,18 @@ export default {
             this.$emit("removed", rm[0]);
             this.calcTotal();
         },
+        validateForm() {
+            this.form.errors.clear();
+            this.form.Detalles.forEach((element, idx) => {
+                if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
+                    this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe ingresar una cantidad valida");
+                }
+                if (this.isNull(element.IdProducto)) {
+                    this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe selecionar un producto");
+                }
+            })
+            return !this.form.errors.any();
+        }
     },
 }
 </script>
