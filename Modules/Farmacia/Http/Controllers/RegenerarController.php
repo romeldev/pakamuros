@@ -48,6 +48,7 @@ class RegenerarController extends Controller
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
             RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
                 ->onQueue('default');
+            // $this->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
         }
 
         return response()->json("Ok");
@@ -136,32 +137,17 @@ class RegenerarController extends Controller
                     })
                     ->orderBy('MovNumero', 'asc')
                     ->get();
+                //LAST INGRESO
+                $last = $ingresos->last();
+                $saldoCab = Saldo::create([
+                    'idAlmacen' => $idAlmacen,
+                    'idProducto' => $producto['idProducto'],
+                    'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                    'cantidad' => $ingresos->sum('Cantidad'),
+                    'Precio' => $last->Precio,
+                ]);
 
                 foreach ($ingresos as $ingreso) {
-                    $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
-                        ->where('idProducto', $producto['idProducto'])
-                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                        ->lockForUpdate()
-                        ->first();
-                    if (!$saldoCab) {
-                        //NO EXISTE
-                        $saldoCab = Saldo::create([
-                            'idAlmacen' => $idAlmacen,
-                            'idProducto' => $producto['idProducto'],
-                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
-                            'cantidad' => $ingreso->Cantidad,
-                            'Precio' => $ingreso->Precio,
-                        ]);
-                    } else {
-                        Saldo::where('idAlmacen', $idAlmacen)
-                            ->where('idProducto', $producto['idProducto'])
-                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                            ->lockForUpdate()
-                            ->update([
-                                'cantidad' => $saldoCab->cantidad + $ingreso->Cantidad,
-                                'Precio' => $ingreso->Precio,
-                            ]);
-                    }
                     //SALDO DET
                     $saldoDet = SaldoDetallado::where('idAlmacen', $idAlmacen)
                         ->where('idProducto', $producto['idProducto'])
@@ -204,31 +190,12 @@ class RegenerarController extends Controller
                     })
                     ->orderBy('MovNumero', 'asc')
                     ->get();
+
+                //LAST SALIDA
+                $saldoCab->cantidad = $saldoCab->cantidad - $salidas->sum('Cantidad');
+                $saldoCab->save();
+
                 foreach ($salidas as $salida) {
-                    $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
-                        ->where('idProducto', $producto['idProducto'])
-                        ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                        ->lockForUpdate()
-                        ->first();
-                    if (!$saldoCab) {
-                        //NO EXISTE
-                        $saldoCab = Saldo::create([
-                            'idAlmacen' => $idAlmacen,
-                            'idProducto' => $producto['idProducto'],
-                            'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
-                            'cantidad' => 0 - $salida->Cantidad,
-                            'Precio' => $salida->Precio,
-                        ]);
-                    } else {
-                        Saldo::where('idAlmacen', $idAlmacen)
-                            ->where('idProducto', $producto['idProducto'])
-                            ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                            ->lockForUpdate()
-                            ->update([
-                                'cantidad' => $saldoCab->cantidad - $salida->Cantidad,
-                                'Precio' => $salida->Precio,
-                            ]);
-                    }
                     //SALDO DET
                     $saldoDet = SaldoDetallado::where('idAlmacen', $idAlmacen)
                         ->where('idProducto', $producto['idProducto'])
