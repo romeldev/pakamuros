@@ -621,6 +621,11 @@ export default {
 
         async cerrarnotaenfermeria() {
             console.log('Holacerrar')
+            console.log('DescripcionEvol:', this.form.DatosSubjetivos);
+            if (!this.form.DatosSubjetivos) {
+                this.$toast('error', 'Registrar Datos Subjetivos');
+                return; // Detiene la ejecución si no se ha ingresado DescripcionEvol
+            }
             this.$emit('click:crud', {
                 action: 'cerrarnota',
                 item: this.currentItem,

@@ -90,6 +90,64 @@
         .datos-generales div {
             margin-bottom: 5px;
         }
+        .container {
+            position: absolute;
+            width: 100%;
+        }
+        .content {
+            padding-bottom: 100px; /* Asegura que haya espacio para el footer */
+        }
+    
+        .datos-generales {
+            margin: 0;
+            padding: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            margin: 0;
+        }
+        .container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .content {
+            flex: 1;
+        }
+        .footer {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    text-align: right;
+    }
+        .datos-generales {
+            margin: 0;
+            padding: 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+
+
+
+
         .items-nota {
             width: 80%; /* Establece un ancho mayor para Datos Subjetivos */
             text-align: left;
@@ -126,38 +184,6 @@
             $horaCierre = substr($horaCierre, 0, 5);
         @endphp
 
-
-        {{-- <tr>
-            <th>Apellido Paterno</th>
-            <th>Apellido Materno</th>
-            <th>Nombre(s)</th>
-            <th>Edad</th>
-            <th>Sexo (M-F)</th>
-            <th>Nº HISTORIA CLÍNICA</th>
-        </tr> --}}
-
-        {{-- <tr>
-            <th style="text-transform: uppercase;">Apellido Paterno</th>
-            <th style="text-transform: uppercase;">Apellido Materno</th>
-            <th style="text-transform: uppercase;">Nombre(s)</th>
-            <th style="text-transform: uppercase;">Edad</th>
-            <th style="text-transform: uppercase;">Sexo (M-F)</th>
-            <th style="text-transform: uppercase;">Nº HISTORIA CLÍNICA</th>
-        </tr> --}}
-    
-        {{-- <tr>
-            <td  style="text-align: center;">{{capitalize($atencion->paciente->ApellidoPaterno)}}</td>
-            <td  style="text-align: center;">{{capitalize($atencion->paciente->ApellidoMaterno)}}</td>
-            <td  style="text-align: center;">{{capitalize($atencion->paciente->PrimerNombre)}} {{capitalize($atencion->paciente->SegundoNombre)}} {{capitalize($atencion->paciente->TercerNombre)}}</td> --}}
-            
-            
-            {{-- <td class="fecha">{{$atencion->paciente->Edad}} - {{$notaenfermeria->FechaApertura}}-{{$atencion->paciente->FechaNacimiento}}</td> --}}
-            
-            {{-- <td style="text-align: center;">{{$edad}}</td>
-
-            <td style="text-align: center;">{{$sexopaciente->sexo->Descripcion}}</td>
-            <td style="text-align: center;">{{$atencion->paciente->NroHistoriaClinica}}</td>
-        </tr> --}}
         <body>
             <div class="datos-generales">
                 <strong> DATOS GENERALES</strong>
@@ -272,46 +298,43 @@
             <td   class="items-nota" colspan="4">{{$loop->iteration}}.- {{$item->Descripcion}}</td>
         </tr>
         @endforeach
-     
-
 
     </table>
-    <br><br><br>
-
-    <table>
-        <tr>
-            <th class="datos-generales" style="text-transform: uppercase;" >Upss</th>
-            <th class="datos-generales" style="text-transform: uppercase;">Servicio </th>
-            <th class="datos-generales" style="text-transform: uppercase;">Nº de Cama</th>
-            <th class="datos-generales" style="text-transform: uppercase;">Tipo de seguro</th>
-            <th class="datos-generales" style="text-transform: uppercase;">Nº de seguro</th>
-            <th class="datos-generales" style="text-transform: uppercase;">Firma y sello del profesional de enfermeria</th>
-        </tr>
-        <tr>
-            <td class="datos-generales" style="text-align: center;" >{{   $servicios !== null ?   ucwords(strtolower($servicios->descripcion)) : '' }}</td>
-            <td class="datos-generales" style="text-align: center;" >{{   $ups !== null ?   ucwords(strtolower($ups->descripcion)) : '' }} </td>
-            <td  class="datos-generales" style="text-align: center;" ></td>
-            <td  class="datos-generales" style="text-align: center;" >{{   $tiposeguro !== null ?   ucwords(strtolower($tiposeguro->descripcion)) : '' }} </td>
-            <td  class="datos-generales" style="text-align: center;" >{{   $numeroseguro !== null ?   ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }} </td>
-
-            <td class="long-cell" style="text-align: center; vertical-align: bottom;">
-                {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
-            </td>
-            
-        </tr>
-        {{-- <tr>
-            <td colspan="6" style="text-align: center;">
-                <button onclick="window.open('/enfermeria/nota/pdf/{{$id}}', '_blank');">Abrir Reporte</button>
-            </td>
-        </tr> --}}
-    </table>
-
-
-
+    <br><br><br>    <br><br><br>    <br><br><br>    <br><br><br>    
+    <body>
+        <div class="container">
+            <div class="content">
+                <table>
+                    <tr>
+                        <th class="datos-generales" style="text-transform: uppercase;">Upss</th>
+                        <th class="datos-generales" style="text-transform: uppercase;">Servicio</th>
+                        <th class="datos-generales" style="text-transform: uppercase;">Nº de Cama</th>
+                        <th class="datos-generales" style="text-transform: uppercase;">Tipo de seguro</th>
+                        <th class="datos-generales" style="text-transform: uppercase;">Nº de seguro</th>
+                        <th class="datos-generales" style="text-transform: uppercase;">Firma y sello del profesional de enfermería</th>
+                    </tr>
+                    <tr>
+                        <td class="datos-generales" style="text-align: center;">{{ $servicios !== null ? ucwords(strtolower($servicios->descripcion)) : '' }}</td>
+                        <td class="datos-generales" style="text-align: center;">{{ $ups !== null ? ucwords(strtolower($ups->descripcion)) : '' }}</td>
+                        <td class="datos-generales" style="text-align: center;"></td>
+                        <td class="datos-generales" style="text-align: center;">{{ $tiposeguro !== null ? ucwords(strtolower($tiposeguro->descripcion)) : '' }}</td>
+                        <td class="datos-generales" style="text-align: center;">{{ $numeroseguro !== null ? ucwords(strtolower($numeroseguro->DocumentoNumero)) : '' }}</td>
+                        <td class="long-cell" style="text-align: center; vertical-align: bottom;">
+                            {{ $notaenfermeria !== null ? ucwords(strtolower($notaenfermeria->ApellidoPaterno . ' ' . $notaenfermeria->ApellidoMaterno . ' ' . $notaenfermeria->Nombres)) : '' }}
+                        </td>
+                    </tr>
+                </table>
+            </div>
+            <div class="footer">
+                <div class="datos-generales"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
+                <div class="datos-generales"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
+            </div>
+        </div>
+    </body>
 
 
 </body>
-<br><br><br><br> 
+{{-- <br><br><br><br> 
 <div class="datos-generales" style="text-align: right;"><strong>FECHA CIERRE:</strong> {{$fechaCierre}}</div>
-<div  class="datos-generales" style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div>
+<div  class="datos-generales" style="text-align: right;"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div> --}}
 </html>

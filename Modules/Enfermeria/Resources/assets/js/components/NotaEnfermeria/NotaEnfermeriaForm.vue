@@ -149,6 +149,11 @@ export default {
 //     console.log('Componente montado. Obteniendo hora actual...');
 //     this.currentTime = this.getCurrentTime();
 // },
+    mounted() {
+        // Llama al método cuando el componente se monte
+        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
+        this.obtengonombrepaciente(id);
+    },
     methods: {
         getTodayDate() {
             const today = new Date();
@@ -216,12 +221,7 @@ export default {
               
                 // this.HoraCierre = item.HoraCierre
             }
-            // if (action === 'create') {
-            //     let horaActual = this.obtenghoraactual();
-            //     this.form.HoraApertura = horaActual;
-            //     this.form.HoraCierre = horaActual;
-            // }
-
+        
 
             await this.getMeta()
 
