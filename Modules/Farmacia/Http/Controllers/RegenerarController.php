@@ -47,7 +47,7 @@ class RegenerarController extends Controller
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
             RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
-                ->onQueue('farmacia');
+                ->onQueue('default');
             // $this->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
         }
 
@@ -67,7 +67,7 @@ class RegenerarController extends Controller
         $IdEmpleado = auth()->id();
         foreach ($data as $row) {
             RegenerarSaldoJob::dispatch($row->idAlmacen, $row->idProducto, $IdEmpleado)
-                ->onQueue('farmacia');
+                ->onQueue('default');
             // $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
         };
         dd($init, $end);
