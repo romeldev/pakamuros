@@ -76,7 +76,7 @@ export default {
                     IdBhDetalle: item.IdBhDetalle,
                 }
                 const {data} = await axios.get("/enfermeria/balance-hidrico/detalle-delete",{params})
-                this.$emit('detalle', data.data, item.Tipo)
+                this.$emit('update:detalle', data.data, item.Tipo)
                 this.dialog = false
                 this.$toast('success', 'Registro eliminado')
                 
