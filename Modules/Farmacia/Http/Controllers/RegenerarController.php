@@ -67,7 +67,7 @@ class RegenerarController extends Controller
         $IdEmpleado = auth()->id();
         foreach ($data as $row) {
             RegenerarSaldoJob::dispatch($row->idAlmacen, $row->idProducto, $IdEmpleado)
-                ->onQueue('default');
+                ->onQueue('farmacia');
             // $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
         };
         dd($init, $end);
