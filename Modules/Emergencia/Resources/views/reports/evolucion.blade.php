@@ -37,7 +37,7 @@
 
     {{-- TITULO --}}
     <div class="text-center">
-        <h2>EVOLUCIÓN CLÍNICA</h2>
+        <h2>{{ $title }}</h2>
     </div>
 
     <br>

@@ -63,13 +63,13 @@
                                 </v-list-item-icon>
                                 <v-list-item-title>Ver</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('edit', item)" v-if="!readMode" :disabled="item.IdResponsable != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('edit', item)" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon>mdi-pencil</v-icon>
                                 </v-list-item-icon>
                                 <v-list-item-title>Editar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="clickCrud('delete', item)" v-if="!readMode" :disabled="item.IdResponsable != $user().IdEmpleado">
+                            <v-list-item @click="clickCrud('delete', item)" v-if="!readMode">
                                 <v-list-item-icon>
                                     <v-icon color="error">mdi-delete</v-icon>
                                 </v-list-item-icon>

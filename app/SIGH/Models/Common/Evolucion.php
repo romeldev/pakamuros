@@ -48,6 +48,7 @@ class Evolucion extends ModelBase {
 
         'Prescripcion',
         'Extras',
+        'GeneraNuevoIngreso',
     ];
 
     protected $casts = [
@@ -59,6 +60,7 @@ class Evolucion extends ModelBase {
         'Secuencia' => 'integer',
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
+        'GeneraNuevoIngreso' => 'boolean',
     ];
 
     public function getExamenFisicoAttribute()
@@ -211,14 +213,28 @@ class Evolucion extends ModelBase {
         $this->SecuenciaEstancia = $request->SecuenciaEstancia;
         $this->IdServicio = $request->IdServicio;
         $this->IdMedico = $request->IdMedico;
-
         $this->Motivo = $this->Atencion->triajeIngreso->MotivoConsulta;
 
         $this->save();
 
+        $this->generaNuevoIngreso();
+
         $this->copiarDiagnosticosPrevios();
 
         return $this;
+    }
+
+    public function generaNuevoIngreso() {
+        // verificar cuantas horas han pasado desde el ingreso al establecimiento
+        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
+        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
+
+        if($horasTranscurridas >= 24) {
+            $this->GeneraNuevoIngreso = true;
+        }else {
+            $this->GeneraNuevoIngreso = false;
+        }
+        $this->save();
     }
 
     public function updateData($request)

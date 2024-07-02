@@ -205,9 +205,12 @@ class EvolucionController extends Controller
             'Procedimientos.Diagnostico',
         ]);
 
+
+        $title = $request->tipo=='ingreso'? 'REPORTE - NUEVO INGRESO': 'EVOLUCIÓN CLÍNICA';
+
         // dd($evolucion->toArray());
 
-        $view = view('emergencia::reports.evolucion', compact('atencion', 'evolucion'))->render();
+        $view = view('emergencia::reports.evolucion', compact('title', 'atencion', 'evolucion'))->render();
 
         if($request->format=='html') return $view;
         
