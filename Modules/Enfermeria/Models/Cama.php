@@ -62,7 +62,7 @@ class Cama extends Model
     public function getServicioPacienteActualAttribute()
     {
         $atencion = Atencion::where('IdPaciente', $this->IdPaciente)
-            ->where('IdTipoServicio', 3)
+            ->where('IdTipoServicio', 2)
             ->orderBy('IdAtencion', 'desc')
             ->first();
         return ($atencion) ? Servicio::find($atencion->IdServicioEgreso)->Nombre : '';

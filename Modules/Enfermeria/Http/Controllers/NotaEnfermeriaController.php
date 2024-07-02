@@ -63,11 +63,17 @@ class NotaEnfermeriaController extends Controller
         return new NotaEnfermeriaResource($notaEnefermeria);
     }
 
+    // public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
+    //     $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+    //     return response()->json($notaDiag);
+
+    // }
     public function obtenerultimafecha_apertura(NotaEnfermeria $notaEnefermeria){
-        $notaDiag = NotaEnfermeria::orderBy('FechaApertura','desc')->first();
+        $notaDiag = NotaEnfermeria::orderBy('FechaCierre','desc')->first();
         return response()->json($notaDiag);
 
     }
+
 
     public function update(NotaEnfermeriaRequest $request, NotaEnfermeria $notaEnfermeria)
     {
@@ -128,6 +134,8 @@ class NotaEnfermeriaController extends Controller
         $NotaEnfermeria->Estado = 1;
         // $NotaEnfermeria->FechaCierre = $fechacierre;
         $NotaEnfermeria->FechaCierre = $fechacierre ? Carbon::create($fechacierre)->format('d/m/Y H:i:s') : null;
+
+
         // $NotaEnfermeria->FechaCierre = $fechacierre? Carbon::create($fechacierre->FechaCierre)->format('d/m/Y') : null;
         // $NotaEnfermeria->FechaCierre = $fecha->FechaCierre? Carbon::create($fecha->FechaCierre)->format('d/m/Y') : null;
         $NotaEnfermeria->IdMedico = $idmedico;
@@ -322,8 +330,8 @@ class NotaEnfermeriaController extends Controller
             }
             // Actualizar los detalles de la nota de evaluación
             $notaEvaluacion->Descripcion = $request->descripcion;
-            // $notaEvaluacion->FechaRegistro = $fechahoraapertura;
-            $notaEvaluacion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+            $notaEvaluacion->FechaRegistro = $fechahoraapertura;
+            // $notaEvaluacion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
 
             $notaEvaluacion->save();
             // dd($notaEvaluacion);
@@ -344,8 +352,8 @@ class NotaEnfermeriaController extends Controller
             }
             // Actualizar los detalles de la nota de evaluación
             $notaIntervencion->Descripcion = $request->descripcion;
-            // $notaIntervencion->FechaRegistro = $fechahoraapertura;
-            $notaIntervencion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
+            $notaIntervencion->FechaRegistro = $fechahoraapertura;
+            // $notaIntervencion->FechaRegistro = $fechahoraapertura ? Carbon::create($fechahoraapertura)->format('d/m/Y H:i:s') : null;
 
             $notaIntervencion->save();
             // dd($notaEvaluacion);

@@ -21,7 +21,7 @@
                     </v-col>
                     <v-col cols="12" sm="6">
                         <v-text-field label="Hora" type="time" v-model="form.HoraApertura" 
-                            style="background-color: white;" :disabled="action !='create'" >
+                            style="background-color: white;" :disabled="action !='create'"  >
                         </v-text-field>
                     </v-col>
                     <v-row>
@@ -92,15 +92,22 @@ export default {
             apiResource: '/enfermeria/notas-enfermeria',
             contenido: '',
             today: this.getTodayDate(),
+
+            // current: this.getCurrentTime(), // Variable para almacenar la hora actual
+
+            
+            
+
             form: new Form({
                 FechaApertura: this.getTodayDate(),
-                FechaCierre: null,
+                FechaCierre: this.getTodayDate(),
                 IdResponsable: null,
                 IdNota: null,
                 IdAtencion: null,
                 IdMedico: null,
                 // HoraApertura: null,
                 HoraApertura: this.obtenghoraactual(),
+                HoraCierre: this.obtenghoraactual(),
             }),
             meta: {
                 enfermeros: [],
@@ -138,7 +145,15 @@ export default {
             return (this.loadingMeta || this.loading);
         },
     },
-
+//     mounted() {
+//     console.log('Componente montado. Obteniendo hora actual...');
+//     this.currentTime = this.getCurrentTime();
+// },
+    mounted() {
+        // Llama al método cuando el componente se monte
+        const id = this.$route.params.id; // Supongo que el ID del paciente viene de los parámetros de la ruta
+        this.obtengonombrepaciente(id);
+    },
     methods: {
         getTodayDate() {
             const today = new Date();
@@ -147,6 +162,13 @@ export default {
             const year = today.getFullYear();
             return `${year}-${month}-${day}`;
         },
+    //     getCurrentTime() {
+    //     const now = new Date();
+    //     const hours = String(now.getHours()).padStart(2, '0');
+    //     const minutes = String(now.getMinutes()).padStart(2, '0');
+    //     const seconds = String(now.getSeconds()).padStart(2, '0');
+    //     return `${hours}:${minutes}:${seconds}`;
+    // },
      
         getData() {
             this.$refs.dataTable.getRecords();
@@ -187,14 +209,29 @@ export default {
             this.action = action
             //  this.ingreso = ingreso
             this.contenido = mensaje
-            this.obtengonombrepaciente(item.IdAtencion);   //obtener nombre paciente
-             await this.getMeta()
+
+            if (action === 'create') {
+                this.form.HoraApertura = this.obtenghoraactual();
+                this.form.HoraCierre = this.obtenghoraactual();
+            }
+            else if (action === 'cerrarnota') {
+                           let horaActual = this.obtenghoraactual();
+                this.form.HoraApertura = horaActual;
+                this.form.HoraCierre = horaActual;
+              
+                // this.HoraCierre = item.HoraCierre
+            }
+        
+
+            await this.getMeta()
+
            
             if (action === 'create') {
                 this.idnota = item.IdNota
                 this.form.IdAtencion = item.IdAtencion
                 this.form.IdSignoVital = item.IdSignoVital
                 this.FechaApertura = item.FechaApertura
+                // this.HoraApertura = item.HoraApertura
                 this.title = 'APERTURA - NOTA DE ENFERMERIA'
             }
             // if(!this.loadedMeta) await this.getMeta()
@@ -203,6 +240,7 @@ export default {
                 this.title = 'CIERRE - NOTA DE ENFERMERIA'
                 this.idnota = item.IdNota
                 this.FechaApertura = item.FechaCierre
+                // this.HoraCierre = item.HoraCierre
             }
             else {
                 //action eliminar
@@ -214,6 +252,7 @@ export default {
                     this.form.fill(JSON.parse(JSON.stringify(item))); // Asegurarse de clonar el objeto si es necesario
                 }
             }
+
         },
 
         async obtengonombrepaciente(id) {
@@ -254,21 +293,21 @@ export default {
                 // Realizar la petición GET
                         const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
                         // Imprimir la respuesta completa en la consola
-                        console.log('Respuesta completa:', response.data);
-                        console.log('fecha formulario',this.form.FechaApertura+ ' ' +this.form.HoraApertura) 
-                        console.log('fecha ultima',response.data.FechaApertura)
+                        // console.log('Respuesta completa:', response.data);
+                        // console.log('fecha formulario',this.form.FechaCierre+ ' ' +this.form.FechaCierre) 
+                        // console.log('fecha ultima',response.data.FechaCierre)
                         const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-                        const fechaUltima = moment(response.data.FechaApertura); 
+                        const fechaUltima = moment(response.data.FechaCierre); 
                         const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
-                        console.log('fecha formulario', fechaFormulario.format('YYYY-MM-DD HH:mm'));
-                        console.log('fecha ultima', fechaUltima.format('YYYY-MM-DD HH:mm'));
-                        console.log('fecha actual', fechaActual.format('YYYY-MM-DD HH:mm'));
+                        // console.log('fecha formulario', fechaFormulario.format('YYYY-MM-DD HH:mm'));
+                        // console.log('fecha ultima', fechaUltima.format('YYYY-MM-DD HH:mm'));
+                        // console.log('fecha actual', fechaActual.format('YYYY-MM-DD HH:mm'));
 
                         // Imprimir solo los datos recibidos
                         // console.log('Datos recibidos:', response.data);
                         // Comparar fechas
-                        if (fechaFormulario.isSameOrAfter(fechaUltima) && fechaFormulario.isSameOrBefore(fechaActual)) {
+                        if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
                             // La fecha del formulario es mayor o igual, proceder con el registro
                             const { data } = await this.form.submit(method, url);
                             this.$toast('success', 'Nota del paciente registrada!');
@@ -284,6 +323,7 @@ export default {
                 
                 } else if (this.action == 'cerrarnota') {
                     console.log('-===->', this.form)
+     
                     // Verifica si IdMedico está presente
                     if (!this.form.IdMedico) {
                         this.$toast('error', 'Elegir Médico/Licenciado a cerrar la nota de enfermería');
@@ -383,11 +423,18 @@ export default {
             let horaActual = horas + ':' + minutos;
             return horaActual;
         },
+ 
 
         validohora() {
             let horaval = this.form.HoraApertura; //obtengo lo que escribo de la hora
             if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
                 this.form.HoraApertura = this.obtenghoraactual();
+            };
+        },
+        validohoracierre() {
+            let horaval = this.form.HoraCierre; //obtengo lo que escribo de la hora
+            if (horaval != this.obtenghoraactual()) { //valido que no se ingrese la fecha diferente a la del sistema
+                this.form.HoraCierre = this.obtenghoraactual();
             };
         },
         async getMeta() {

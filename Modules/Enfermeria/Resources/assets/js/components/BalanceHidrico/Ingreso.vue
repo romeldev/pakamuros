@@ -578,7 +578,7 @@ export default {
                     this.poblarDatos(newVal);
                 }
             },
-            deep: true,
+            //deep: true,
         },
     },
 
@@ -626,22 +626,6 @@ export default {
 
         async saveValor(valor,index,IdParametro){
             
-            /*const detalle = this.detalle
-            if(valor == '' || valor == 0 ){
-
-                //this.$set(this, 'detalle', [])
-                this.clearForm();
-                //this.poblarDatos(detalle)
-                this.$set(this, 'detalle', detalle)
-                //this.$emit('update:balance', detalle)
-                this.$toast('info', 'Ingrese un valor > 0 ')
-
-                this.poblarDatos(detalle)
-
-                return;
-
-            } */
-
             try {
                 this.saving = true
                 const { data } = await axios.post("/enfermeria/balance-hidrico/detalle", {
