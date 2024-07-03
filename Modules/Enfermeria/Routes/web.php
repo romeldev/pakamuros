@@ -29,6 +29,7 @@ Route::prefix('enfermeria')->group(function() {
 
 
     Route::get('nota/pdf/{id}', 'NotaReporteController@pdf');
+    
 
 
     Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');

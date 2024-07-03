@@ -984,7 +984,7 @@ export default {
                             this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                             this.$nextTick(() => {
                                 this.form.DescripcionEvol = '';
-                                this.form.FechaRegistroEvol = '';
+                                // this.form.FechaRegistroEvol = '';
                                 this.form.horaevaluacion = '';
                             });
                         }
@@ -1018,7 +1018,7 @@ export default {
                             this.$emit('submited', { action: this.action, item: data.data, index: this.index })
                             this.$nextTick(() => {
                                 this.form.DescripcionInterv = '';
-                                this.form.FechaRegistroInter = '';
+                                // this.form.FechaRegistroInter = '';
                                 this.form.horaintervencion = '';
                             });
                         }
