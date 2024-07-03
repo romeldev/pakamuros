@@ -31,7 +31,15 @@ class TestController extends Controller
         // dd($atenciones->toArray());
         // $this->generarSignosVitalesYEgresos24();
 
-        dd('test...');
+        $this->testSem();
+    }
+
+    function testSem() {
+        $dbase = new DBase("C:\\sem_vfp\\romel\\emergencias.DBF");
+        $dbase->open();
+        $headers = $dbase->getHeaders();
+        $dbase->close();
+        dd($headers);
     }
 
     function generaSignosVitales($IdAtencion, $Fecha)
