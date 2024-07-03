@@ -118,6 +118,6 @@ Route::group(['prefix' => 'farmacia'], function () {
     Route::group(['prefix' => 'tools'], function () {
         Route::get('regenerar', 'RegenerarController@index');
         Route::post('regenerar', 'RegenerarController@store');
-        Route::get('fix-saldos', 'ToolsController@fixSaldos');
+        Route::get('fix-negativos', 'RegenerarController@fixNegativos');
     });
 });

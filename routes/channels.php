@@ -61,3 +61,9 @@ Broadcast::channel('auth', function ($user) {
 Broadcast::channel('private-channel.{id}', function ($user, $id) {
     return (int) $user->id === (int) $id;
 });
+
+Broadcast::channel('farmacia', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});

@@ -75,7 +75,23 @@ class NotaReporteController extends Controller
                 ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
                 ->first();
         
-                // dd($ups);
+          
+                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro','numeroseguro'));
+  
+                $pdf = \App::make('snappy.pdf.wrapper');
+                $pdf->setOption('margin-top', '30mm');
+                $pdf->setOption('margin-bottom', '50mm');
+                $pdf->setOption('footer-html', view('enfermeria::reports.solicitudInsumo.notaEnfermeria', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro','numeroseguro'))->render());
+                $pdf->setOption('header-html', view('reports.common.header')->render());
+
+                $pdf->loadHTML($view);
+                // $pdf->loadHTML($view->render());
+                return $pdf->stream("Nota.pdf");
+
+            }
+  
+}
+                   // dd($ups);
                 // $ups = Servicio::with('especialidad')->where('IdEspecialidad', $atencion->IdEspecialidad)
                 // ->with(['especialidad'])
                 // ->first();
@@ -95,22 +111,11 @@ class NotaReporteController extends Controller
                 // ]);
 
                 // dd($notaenfermeria);
-
-                $view = view('enfermeria::reports.solicitudInsumo.nota', compact('notaenfermeria','atencion','sexopaciente','atencionEstancia','ups','servicios','tiposeguro','numeroseguro'));
-                // return $view;
+            //  ---despues de view
+              // return $view;
                                                 //         if ($request->format == 'html') {
                                                 //             return $view;
                                                 //         }
                 
                 // $pdf = mpdfclass(['margin_top' => 30, 'margin_bottom' => 30], false);
                 // $pdf->loadHeaderView('pdf.common.header_landscape');
-                $pdf = \App::make('snappy.pdf.wrapper');
-                $pdf->setOption('margin-top', '30mm');
-                $pdf->setOption('header-html', view('reports.common.header')->render());
-                $pdf->loadHTML($view);
-                return $pdf->stream("Nota.pdf");
-
-            }
-  
-}
-

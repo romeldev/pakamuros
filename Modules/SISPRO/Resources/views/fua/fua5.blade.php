@@ -24,7 +24,7 @@
     
     $edadGestacional = $resultadoActividad('005');
     $alturaUterina = $resultadoActividad('010');
-    $tamizajeSaludMental = $resultadoActividad('407');
+    $tamizajeSaludMental = $resultadoActividad('407');   
 
     if(trim($tamizajeSaludMental)!=='') {
         $tamizajeSaludMental = $tamizajeSaludMental==0? 'NOR': 'PAT';
@@ -42,6 +42,10 @@
     $hbGlicolisada = $resultadoActividad('414');
     $dosajeAlbuminaOrina = $resultadoActividad('415');
     $depuracionCreatina = $resultadoActividad('416');
+
+    $controlPuerperio=$resultadoActividad('209');    
+    $consejeriaIntegral=trim($resultadoActividad('013'))!==''?'X':'';
+   
 
     // dd($peso, $talla, $presion, $edadGestacional, $alturaUterina, $imc);
 @endphp
@@ -139,13 +143,13 @@
         <td colspan="2" class="bbr bold dark">ENFER. CONGENITA / SECUELA AL NACER</td>
         <td colspan="1" class="bbr wx">{{--*--}}</td>
         <td colspan="1" class="bbr bold dark">CONSEJERIA INTEGRAL</td>
-        <td colspan="1" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" class="bbr wx">{{$consejeriaIntegral}}</td>
         <td colspan="1" class="bbr bold dark">TAMIZAJE DE SALUD MENTAL</td>
         <td colspan="1" class="bbr wx">{{$tamizajeSaludMental}}</td>
     </tr>
     <tr>
         <td colspan="1" rowspan="2" class="bbrl bold dark">CONTROL PUERP (N°)</td>
-        <td colspan="1" rowspan="2" class="bbr wx">{{--*--}}</td>
+        <td colspan="1" rowspan="2" class="bbr wx">{{$controlPuerperio}}</td>
         <td colspan="12" class="bbr bold dark">TAMIZAJE DE PATOLOGÍAS CRÓNICAS</td>
     </tr>
     <tr>

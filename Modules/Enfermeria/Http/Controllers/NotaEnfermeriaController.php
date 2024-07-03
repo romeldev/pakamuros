@@ -150,58 +150,150 @@ class NotaEnfermeriaController extends Controller
         return response()->json(['success' => true, 'message' => "Nota eliminada correctamente"]);
     }
 
-    public function updatenotasnull($id, $detalle, $campo)
+    // public function updatenotasnull($id, $detalle, $campo)
+    // {
+    //     try {
+    //         $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle]);
+    //         $msm = '';
+    //         switch ($campo) {
+    //             case 'DatosSubjetivos':
+    //                 $msm = 'Registro Exitoso';
+    //                 break;
+    //             case 'DatosObjetivos':
+    //                 $msm = 'Registro Exitoso';
+    //                 break;
+
+    //             default:
+    //                 # code...
+    //                 break;
+    //         }
+
+    //         if ($affectedRows > 0) {
+    //             return response()->json(['success' => true, 'message' => $msm]);
+    //         } else {
+    //             return response()->json(['error' => false, 'message' => 'ocurrio un error al actualizar, intentelo mas tarde']);
+    //         }
+    //     } catch (\Exception $e) {
+    //         // Handle the exception
+    //         return response()->json(['error' => false, 'message' => 'ocurrio un error al actualizar, intentelo mas tarde', 'mensaje' => $e->getMessage()]);
+    //     }
+    // }
+    public function updatenotasnull($id, Request $request)
     {
+        $campo = $request->input('campo');
+        $detalle = $request->input('DatosSubjetivos'); // o cualquier otro campo que necesites actualizar
+        // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
         try {
             $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle]);
-            $msm = '';
-            switch ($campo) {
-                case 'DatosSubjetivos':
-                    $msm = 'Registro Exitoso';
-                    break;
-                case 'DatosObjetivos':
-                    $msm = 'Registro Exitoso';
-                    break;
-
-                default:
-                    # code...
-                    break;
-            }
 
             if ($affectedRows > 0) {
+                $msm = '';
+                switch ($campo) {
+                    case 'DatosSubjetivos':
+                    case 'DatosObjetivos':
+                        $msm = 'Registro Exitoso';
+                        break;
+                    default:
+                        $msm = 'Registro Exitoso'; // Agrega casos adicionales si es necesario
+                        break;
+                }
+
                 return response()->json(['success' => true, 'message' => $msm]);
             } else {
-                return response()->json(['error' => false, 'message' => 'ocurrio un error al actualizar, intentelo mas tarde']);
+                return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde']);
             }
         } catch (\Exception $e) {
-            // Handle the exception
-            return response()->json(['error' => false, 'message' => 'ocurrio un error al actualizar, intentelo mas tarde', 'mensaje' => $e->getMessage()]);
+            return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde', 'details' => $e->getMessage()]);
+        }
+    }
+    public function updatenotadatossubjetivossnull($id, Request $request)
+    {
+        $campo = $request->input('campo');
+        $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
+        // $detalle = $request->input('DatosObjetivos'); // o cualquier otro campo que necesites actualizar
+        try {
+            $affectedRows = NotaEnfermeria::where('IdNota', $id)->update([$campo => $detalle]);
+
+            if ($affectedRows > 0) {
+                $msm = '';
+                switch ($campo) {
+                    case 'DatosSubjetivos':
+                    case 'DatosObjetivos':
+                        $msm = 'Registro Exitoso';
+                        break;
+                    default:
+                        $msm = 'Registro Exitoso'; // Agrega casos adicionales si es necesario
+                        break;
+                }
+
+                return response()->json(['success' => true, 'message' => $msm]);
+            } else {
+                return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde']);
+            }
+        } catch (\Exception $e) {
+            return response()->json(['error' => true, 'message' => 'Ocurrió un error al actualizar, inténtelo más tarde', 'details' => $e->getMessage()]);
         }
     }
 
-    public function saveupdateEnfNotasDiagnosticos($rpta)
+
+
+    // public function saveupdateEnfNotasDiagnosticos($rpta)
+    // {
+    //     $data = json_decode($rpta);
+    //     $idnota = $data->idnota;
+    //     $detalle = $data->detalle;
+    //     $idnotadiagnostico = $data->ididnotadiagnostio;
+    //     try {
+    //         if (empty($idnotadiagnostico)) { // add
+    //             date_default_timezone_set('America/Lima');
+    //             $notaDiagnostico = NotaDiagnostico::create([
+    //                 'IdNota' => $idnota,
+    //                 // 'FechaRegistro' => now(),
+    //                 'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+    //                 'Descripcion' => $detalle,
+    //             ]);
+    //             return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaDiagnostico->getKey()]);
+    //         } else { // edit
+    //             $notaDiagnostico = NotaDiagnostico::find($idnotadiagnostico);
+    //             if ($notaDiagnostico) {
+    //                 $notaDiagnostico->update([
+    //                     'IdNota' => $idnota,
+    //                     'Descripcion' => $detalle,
+    //                 ]);
+    //                 return response()->json(['msms' => 'success', 'message' => 'actualizado']);
+    //             } else {
+    //                 return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
+    //             }
+    //         }
+    //     } catch (\Exception $e) {
+    //         return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
+    //     }
+    // }
+    public function saveupdateEnfNotasDiagnosticos(Request $request)
     {
-        $data = json_decode($rpta);
-        $idnota = $data->idnota;
-        $detalle = $data->detalle;
-        $idnotadiagnostico = $data->ididnotadiagnostio;
+        $idnota = $request->input('idnota');
+        $detalle = $request->input('detalle');
+        $idnotadiagnostico = $request->input('ididnotadiagnostico');
+
         try {
-            if (empty($idnotadiagnostico)) { // add
+            if (empty($idnotadiagnostico)) { // Crear nuevo registro
                 date_default_timezone_set('America/Lima');
                 $notaDiagnostico = NotaDiagnostico::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => now(),
-                    'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+                    'FechaRegistro' => Carbon::now()->format('d/m/Y'), // Utilizar Carbon para obtener la fecha actual formateada
                     'Descripcion' => $detalle,
                 ]);
+
                 return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaDiagnostico->getKey()]);
-            } else { // edit
+            } else { // Actualizar registro existente
                 $notaDiagnostico = NotaDiagnostico::find($idnotadiagnostico);
+
                 if ($notaDiagnostico) {
                     $notaDiagnostico->update([
                         'IdNota' => $idnota,
                         'Descripcion' => $detalle,
                     ]);
+
                     return response()->json(['msms' => 'success', 'message' => 'actualizado']);
                 } else {
                     return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
@@ -211,29 +303,31 @@ class NotaEnfermeriaController extends Controller
             return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
-
-    public function saveupdateEnfNotasPlan($rpta)
+    public function saveupdateEnfNotasPlan(Request $request)
     {
-        $data = json_decode($rpta);
-        $idnota = $data->idnota;
-        $detalle = $data->detalle;
-        $idnotaplan = $data->idnotaplann;
+        $idnota = $request->input('idnota');
+        $detalle = $request->input('detalle');
+        $idnotaplan = $request->input('idnotaplann');
+
         try {
-            if (empty($idnotaplan)) { // add
-                NotaPlan::create([
+            if (empty($idnotaplan)) { // Crear nuevo registro
+                date_default_timezone_set('America/Lima');
+                $notaPlan = NotaPlan::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => now(),
-                    'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+                    'FechaRegistro' => Carbon::now()->format('d/m/Y'), // Utilizar Carbon para obtener la fecha actual formateada
                     'Descripcion' => $detalle,
                 ]);
-                return response()->json(['msms' => 'success', 'message' => 'registrado']);
-            } else { // edit
+
+                return response()->json(['msms' => 'success', 'message' => 'registrado', 'id' => $notaPlan->getKey()]);
+            } else { // Actualizar registro existente
                 $notaPlan = NotaPlan::find($idnotaplan);
+
                 if ($notaPlan) {
                     $notaPlan->update([
                         'IdNota' => $idnota,
                         'Descripcion' => $detalle,
                     ]);
+
                     return response()->json(['msms' => 'success', 'message' => 'actualizado']);
                 } else {
                     return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
@@ -244,80 +338,193 @@ class NotaEnfermeriaController extends Controller
         }
     }
 
-    public function saveupdateEnfNotasIntervencion($rpta)
-    {
-        $data = json_decode($rpta);
-        $idnota = $data->idnota;
 
-        $detalle = $data->detalle;
-        $fecha = $data->fecha;
-        $hora = $data->hora;
-        $idnotaintervencion = $data->idnotaintervencionn;
+    // public function saveupdateEnfNotasPlan($rpta)
+    // {
+    //     $data = json_decode($rpta);
+    //     $idnota = $data->idnota;
+    //     $detalle = $data->detalle;
+    //     $idnotaplan = $data->idnotaplann;
+    //     try {
+    //         if (empty($idnotaplan)) { // add
+    //             NotaPlan::create([
+    //                 'IdNota' => $idnota,
+    //                 // 'FechaRegistro' => now(),
+    //                 'FechaRegistro' => Carbon::create(now())->format('d/m/Y'),
+    //                 'Descripcion' => $detalle,
+    //             ]);
+    //             return response()->json(['msms' => 'success', 'message' => 'registrado']);
+    //         } else { // edit
+    //             $notaPlan = NotaPlan::find($idnotaplan);
+    //             if ($notaPlan) {
+    //                 $notaPlan->update([
+    //                     'IdNota' => $idnota,
+    //                     'Descripcion' => $detalle,
+    //                 ]);
+    //                 return response()->json(['msms' => 'success', 'message' => 'actualizado']);
+    //             } else {
+    //                 return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
+    //             }
+    //         }
+    //     } catch (\Exception $e) {
+    //         return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
+    //     }
+    // }
+
+    // public function saveupdateEnfNotasIntervencion($rpta)
+    // {
+    //     $data = json_decode($rpta);
+    //     $idnota = $data->idnota;
+
+    //     $detalle = $data->detalle;
+    //     $fecha = $data->fecha;
+    //     $hora = $data->hora;
+    //     $idnotaintervencion = $data->idnotaintervencionn;
+    //     try {
+    //         $fechahoraregistro = $fecha . ' ' . $hora;
+    //         if (empty($idnotaintervencion)) { // add
+    //             NotaIntervencion::create([
+    //                 'IdNota' => $idnota,
+    //                 // 'FechaRegistro' => $fechahoraregistro,
+    //                 'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+    //                 'Descripcion' => $detalle,
+    //             ]);
+    //             return response()->json(['msms' => 'success', 'message' => 'registrado']);
+    //         } else { // edit
+    //             $notaIntervencion = NotaIntervencion::find($idnotaintervencion);
+    //             if ($notaIntervencion) {
+    //                 $notaIntervencion->update([
+    //                     'IdNota' => $idnota,
+    //                     'Descripcion' => $detalle,
+    //                     'FechaRegistro' => Carbon::create()->format('d/m/Y'),
+    //                     // 'FechaRegistro' => $fecha,
+    //                 ]);
+    //                 return response()->json(['msms' => 'success', 'message' => 'actualizado']);
+    //             } else {
+    //                 return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
+    //             }
+    //         }
+    //     } catch (\Exception $e) {
+    //         return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
+    //     }
+    // }
+    public function saveupdateEnfNotasIntervencion(Request $request)
+    {
+        $idnota = $request->input('idnota');
+        $detalle = $request->input('detalle');
+        $fecha = $request->input('fecha');
+        $hora = $request->input('hora');
+        $idnotaintervencion = $request->input('idnotaintervencion');
+
         try {
-            $fechahoraregistro = $fecha . ' ' . $hora;
-            if (empty($idnotaintervencion)) { // add
+            $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
+
+            if (empty($idnotaintervencion)) { // Crear nuevo registro
                 NotaIntervencion::create([
                     'IdNota' => $idnota,
-                    // 'FechaRegistro' => $fechahoraregistro,
-                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+                    'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                     'Descripcion' => $detalle,
                 ]);
+
                 return response()->json(['msms' => 'success', 'message' => 'registrado']);
-            } else { // edit
+            } else { // Actualizar registro existente
                 $notaIntervencion = NotaIntervencion::find($idnotaintervencion);
+
                 if ($notaIntervencion) {
                     $notaIntervencion->update([
                         'IdNota' => $idnota,
                         'Descripcion' => $detalle,
-                        'FechaRegistro' => Carbon::create()->format('d/m/Y'),
-                        // 'FechaRegistro' => $fecha,
+                        'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                     ]);
+
                     return response()->json(['msms' => 'success', 'message' => 'actualizado']);
                 } else {
-                    return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
+                    return response()->json(['msms' => 'error', 'message' => 'No se encontró la intervención para actualizar']);
                 }
             }
         } catch (\Exception $e) {
             return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
     }
-    public function saveupdateEnfNotasEvaluacion($rpta)
-    {
-        $data = json_decode($rpta);
-        $idnota = $data->idnota;
-        $detalle = $data->detalle;
-        $fecha = $data->fecha;
-        $hora = $data->hora;
-        $idnotaevaluacion = $data->idnotaevaluacionn;
-        try {
-            $fechahoraregistro = $fecha . ' ' . $hora;
-            if (empty($idnotaevaluacion)) { // add
-                NotaEvaluacion::create([
+
+
+ 
+    // public function saveupdateEnfNotasEvaluacion($rpta)
+    // {
+    //     $data = json_decode($rpta);
+    //     $idnota = $data->idnota;
+    //     $detalle = $data->detalle;
+    //     $fecha = $data->fecha;
+    //     $hora = $data->hora;
+    //     $idnotaevaluacion = $data->idnotaevaluacionn;
+    //     try {
+    //         $fechahoraregistro = $fecha . ' ' . $hora;
+    //         if (empty($idnotaevaluacion)) { // add
+    //             NotaEvaluacion::create([
+    //                 'IdNota' => $idnota,
+    //                 'Descripcion' => $detalle,
+    //                 // 'FechaRegistro' => $fechahoraregistro,
+    //                 'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+    //             ]);
+    //             return response()->json(['msms' => 'success', 'message' => 'registrado']);
+    //         } else { // edit
+    //             // Aquí deberías implementar la lógica para la edición
+    //             $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
+    //             if ($notaEvaluacion) {
+    //                 $notaEvaluacion->update([
+    //                     'IdNota' => $idnota,
+    //                     'Descripcion' => $detalle,
+    //                     'FechaRegistro' => Carbon::create($fecha)->format('d/m/Y H:i:s'),
+    //                     // 'FechaRegistro' => $fecha,
+    //                 ]);
+    //                 return response()->json(['msms' => 'success', 'message' => 'actualizado']);
+    //             } else {
+    //                 return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
+    //             }
+    //         }
+    //     } catch (\Exception $e) {
+    //         return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
+    //     }
+    // }
+    public function saveupdateEnfNotasEvaluacion(Request $request)
+{
+    $idnota = $request->input('idnota');
+    $detalle = $request->input('detalle');
+    $fecha = $request->input('fecha');
+    $hora = $request->input('hora');
+    $idnotaevaluacion = $request->input('idnotaevaluacion');
+
+    try {
+        $fechahoraregistro = Carbon::createFromFormat('Y-m-d H:i', $fecha . ' ' . $hora);
+
+        if (empty($idnotaevaluacion)) { // Crear nuevo registro
+            NotaEvaluacion::create([
+                'IdNota' => $idnota,
+                'Descripcion' => $detalle,
+                'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
+            ]);
+
+            return response()->json(['msms' => 'success', 'message' => 'registrado']);
+        } else { // Actualizar registro existente
+            $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
+
+            if ($notaEvaluacion) {
+                $notaEvaluacion->update([
                     'IdNota' => $idnota,
                     'Descripcion' => $detalle,
-                    // 'FechaRegistro' => $fechahoraregistro,
-                    'FechaRegistro' => Carbon::create($fechahoraregistro)->format('d/m/Y H:i:s'),
+                    'FechaRegistro' => $fechahoraregistro->format('d/m/Y H:i:s'),
                 ]);
-                return response()->json(['msms' => 'success', 'message' => 'registrado']);
-            } else { // edit
-                // Aquí deberías implementar la lógica para la edición
-                $notaEvaluacion = NotaEvaluacion::find($idnotaevaluacion);
-                if ($notaEvaluacion) {
-                    $notaEvaluacion->update([
-                        'IdNota' => $idnota,
-                        'Descripcion' => $detalle,
-                        'FechaRegistro' => Carbon::create($fecha)->format('d/m/Y H:i:s'),
-                        // 'FechaRegistro' => $fecha,
-                    ]);
-                    return response()->json(['msms' => 'success', 'message' => 'actualizado']);
-                } else {
-                    return response()->json(['msms' => 'error', 'message' => 'No se encontró el diagnóstico para actualizar']);
-                }
+
+                return response()->json(['msms' => 'success', 'message' => 'actualizado']);
+            } else {
+                return response()->json(['msms' => 'error', 'message' => 'No se encontró la evaluación para actualizar']);
             }
-        } catch (\Exception $e) {
-            return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
         }
+    } catch (\Exception $e) {
+        return response()->json(['msms' => 'error', 'message' => 'Error: ' . $e->getMessage()]);
     }
+}
+
     public function saveupdateEnfNotasEvaluaciones(NotaEnfermeriaRequest $request)
     {
         try {
