@@ -26,7 +26,8 @@ class AltaResource extends JsonResource
             'NroActaDef' => $this->NroActaDef,
             'IdCama' => $this->Atencion->IdCamaEgreso,
             'Pronostico' => $this->Pronostico,
-            'Recomendaciones' => $this->RecomendacionesyTratamiento,
+            'Recomendaciones' => $this->Recomendaciones,
+            'Tratamientos' => $this->Tratamientos,
             'Enfermedad' => $this->EnfermedadActual,
             'Procedimientos' => $this->ProcQuirurgicos,
 

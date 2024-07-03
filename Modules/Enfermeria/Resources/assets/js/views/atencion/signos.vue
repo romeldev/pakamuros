@@ -25,8 +25,6 @@
             </v-btn>
         </v-card-title>
         <v-card-text>
-            <ResourceForm ref="ResourceForm" @submited="$refs.ResourceList.updateItem($event)"/>
-
             <SingosVitales v-show="tab === 'sv'"
                 :IdAtencion="atencion.IdAtencion"
                 :Atencion="atencion"

@@ -170,11 +170,20 @@
             </v-btn>
 
             <v-btn
+                v-if="form.GeneraNuevoIngreso"
+                @click="printEvolucion('ingreso')"
+                title="Formato nuevo ingreso"
+                class="info"
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                NUEVO INGRESO
+            </v-btn>
+
+            <v-btn
                 v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
                 @click="printHistoria()"
                 title="Historia de emergencia"
                 class="emergencia"
-
             >
                 <v-icon left>mdi-file-document-outline</v-icon>
                 HISTORIA
@@ -262,6 +271,7 @@ export default {
 
                 Rams: {},
                 Transfusiones: {},
+                GeneraNuevoIngreso: false,
             }),
         }
     },
@@ -286,8 +296,8 @@ export default {
             this.form.Medico = medico.ApellidosNombres
         },
 
-        printEvolucion() {
-            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte`, '_blank')
+        printEvolucion(tipo='evolucion') {
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
         },
 
         printHistoria() {

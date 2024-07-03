@@ -24,11 +24,34 @@ class AtencionAlta extends ModelSIGH
         'EnfermedadActual',
         'NroActaDef',
         'ProcQuirurgicos',
+        'Tratamientos',
     ];
 
     protected $casts = [
         'FechaIngreso' => 'date',
     ];
+
+    
+    public function getRecomendacionesAttribute()
+    {
+        return $this->attributes['RecomendacionesyTratamiento'];
+    }
+
+    public function setRecomendacionesAttribute($value)
+    {
+        $this->attributes['RecomendacionesyTratamiento'] = $value;
+    }
+
+    public function getProcedimientosAttribute()
+    {
+        return $this->attributes['ProcQuirurgicos'];
+    }
+
+    public function setProcedimientosAttribute($value)
+    {
+        $this->attributes['ProcQuirurgicos'] = $value;
+    }
+
 
     public function atencion()
     {
@@ -52,10 +75,11 @@ class AtencionAlta extends ModelSIGH
 
         // 2. GUARDAR DATOS DE ALTA
         $this->Pronostico = $request->Pronostico;
-        $this->RecomendacionesyTratamiento = $request->Recomendaciones;
+        $this->Recomendaciones = $request->Recomendaciones;
         $this->EnfermedadActual = $request->Enfermedad;
         $this->NroActaDef = $request->NroActaDef;
         $this->ProcQuirurgicos = $request->Procedimientos;
+        $this->Tratamientos = $request->Tratamientos;
         $this->save();
 
         // 3. GUARDAR ESTANCIA
@@ -118,6 +142,7 @@ class AtencionAlta extends ModelSIGH
             'EnfermedadActual' => null,
             'NroActaDef' => null,
             'ProcQuirurgicos' => null,
+            'Tratamientos' => null,
         ]);
 
         // 3. GUARDAR ESTANCIA

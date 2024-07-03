@@ -14,7 +14,7 @@ export default [
     // ANTENCION
     {
         path: "/spa/enfermeria/atencion/:id",
-        component: require('@moduleEnfermeria/views/atencion/index').default,
+        component: require('./views/atencion/index.vue').default,
         children: [
             {
                 path: "",

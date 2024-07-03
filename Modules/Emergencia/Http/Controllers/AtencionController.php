@@ -437,6 +437,22 @@ class AtencionController extends Controller
         return $pdf->inline();
     }
 
+    public function informeAlta(Request $request, Atencion $atencion)
+    {
+        $view = view('emergencia::reports.informe-alta', compact('atencion'))->render();
+        if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
+
     public function updateTriaje(Request $request, Atencion $atencion)
     {
         DB::connection('sigh')->beginTransaction();

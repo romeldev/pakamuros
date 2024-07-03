@@ -1,7 +1,7 @@
 
 <template>
-    <!-- <v-card outlined flat class="mx-auto overflow-hidden" style="height: calc(100vh - 90px)"> -->
-    <v-card outlined flat class="mx-auto">
+    <v-card outlined flat class="mx-auto overflow-hidden" style="height: calc(100vh - 76px)" tile>
+    <!-- <v-card outlined flat class="mx-auto"> -->
         <!-- <v-system-bar color="deep-purple darken-3"></v-system-bar> -->
         <v-app-bar
             color="enfermeria accent-0"
@@ -19,9 +19,14 @@
 
             <v-spacer></v-spacer>
 
-            <!-- <v-btn icon>
-                <v-icon>mdi-magnify</v-icon>
-            </v-btn> -->
+            <!-- size tab app: {{  _heightCard  }} -->
+
+            <v-btn icon title="Ir a la atención médica"  @click="goAtencionMed()">
+                <v-avatar size="32">
+                    <img src="/img/icon/doctor.png">
+                </v-avatar>
+            </v-btn>
+
         </v-app-bar>
 
         <v-navigation-drawer
@@ -104,7 +109,17 @@ export default {
             return descripcion
         },
 
+        _sizeBarMain() {
+            return this.$vuetify.breakpoint.smAndDown? 56: 64
+        },
 
+        _sizeBarEnf() {
+            return this.$vuetify.breakpoint.smAndDown? 56: 64
+        },
+
+        _heightCard() {
+            return `height: calc(100vh - ${this._sizeBarMain}px - ${this._sizeBarEnf}px)`
+        }
     },
 
     methods: {
@@ -113,7 +128,11 @@ export default {
             let hoy = this.$moment();
             let edad = hoy.diff(nacimiento, 'years');
             return edad + ' años';
-        }
+        },
+
+        goAtencionMed() {
+            window.open(`/spa/emergencia/atencion/${this.atencion.IdAtencion}`, '_blank')
+        },
     },
 }
 </script>

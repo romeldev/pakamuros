@@ -97,29 +97,6 @@
                         :readonly="readonly"
                     ></v-text-field>
                 </v-col>
-                
-                <!-- Pronostico -->
-                <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
-                        label="Pronostico y evolución"
-                        v-model="form.Pronostico"
-                        hide-details="auto"
-                        :error="form.errors.has('Pronostico')"
-                        :error-messages="form.errors.get('Pronostico')"
-                        :readonly="readonly"
-                    ></v-textarea>
-                </v-col>
-                <!-- Recomendaciones -->
-                <v-col cols="12">
-                    <v-textarea dense rows="2" outlined
-                        label="Recomendaciones y tratamientos"
-                        v-model="form.Recomendaciones"
-                        hide-details="auto"
-                        :error="form.errors.has('Recomendaciones')"
-                        :error-messages="form.errors.get('Recomendaciones')"
-                        :readonly="readonly"
-                    ></v-textarea>
-                </v-col>
                 <!-- Enfermedad -->
                 <v-col cols="12">
                     <v-textarea dense rows="2" outlined
@@ -134,7 +111,7 @@
                 <!-- Procedimientos -->
                 <v-col cols="12">
                     <v-textarea dense rows="2" outlined
-                        label="Procedimientos Médicos - Quirúrgicos"
+                        label="Procedimientos"
                         v-model="form.Procedimientos"
                         hide-details="auto"
                         :error="form.errors.has('Procedimientos')"
@@ -142,18 +119,54 @@
                         :readonly="readonly"
                     ></v-textarea>
                 </v-col>
+                <!-- Tratamientos -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Tratamientos"
+                        v-model="form.Tratamientos"
+                        hide-details="auto"
+                        :error="form.errors.has('Tratamientos')"
+                        :error-messages="form.errors.get('Tratamientos')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- Pronostico -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Pronostico y evolución"
+                        v-model="form.Pronostico"
+                        hide-details="auto"
+                        :error="form.errors.has('Pronostico')"
+                        :error-messages="form.errors.get('Pronostico')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
+                <!-- Recomendaciones -->
+                <v-col cols="12">
+                    <v-textarea dense rows="2" outlined
+                        label="Recomendaciones"
+                        v-model="form.Recomendaciones"
+                        hide-details="auto"
+                        :error="form.errors.has('Recomendaciones')"
+                        :error-messages="form.errors.get('Recomendaciones')"
+                        :readonly="readonly"
+                    ></v-textarea>
+                </v-col>
             </v-row>
         </v-card-text>
         <v-card-actions>
-            <v-btn  v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="success" @click="generatePapeleta()">
                 <v-icon left>mdi-file-document-arrow-right-outline</v-icon>
                 PAPELETA
             </v-btn>
-            <v-btn  v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()">
+            <v-btn v-if="ateEmTieneAlta" outlined color="orange" @click="generateEpicrisis()">
                 <v-icon left>mdi-file-replace-outline</v-icon>
                 EPICRISIS
             </v-btn>
-            <!-- <pre>{{ alta }}</pre> -->
+            <v-btn v-if="ateEmTieneAlta" outlined color="info" @click="generateInformeAlta()">
+                <v-icon left>mdi-file-document-outline</v-icon>
+                INFORME
+            </v-btn>
             <v-spacer></v-spacer>
             <v-btn class="success" :loading="saving" @click="onSave()" v-if="!readonly">DAR DE ALTA</v-btn>
             <v-btn class="error" :loading="saving" @click="onDelete()" v-else>REVERTIR ALTA</v-btn>
@@ -162,10 +175,10 @@
 </template>
 
 <script>
-
 import { mapState } from 'vuex';
 
 export default {
+
     data() {
         return {
             icon: 'mdi-door-open',
@@ -187,6 +200,7 @@ export default {
                 Recomendaciones: null,
                 Enfermedad: null,
                 Procedimientos: null,
+                Tratamientos: null,
 
                 Diagnosticos: [],
 
@@ -323,13 +337,18 @@ export default {
             }
         },
 
-        generatePapeleta(item) {
+        generatePapeleta() {
             const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/papeleta`
             window.open(url,'_blank');
         },
 
-        generateEpicrisis(item) {
+        generateEpicrisis() {
             const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/epicrisis`
+            window.open(url,'_blank');
+        },
+
+        generateInformeAlta() {
+            const url = `/emergencia/atenciones/${this.atencion.IdAtencion}/informe-alta`
             window.open(url,'_blank');
         },
     },
