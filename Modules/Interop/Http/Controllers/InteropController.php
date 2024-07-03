@@ -42,11 +42,19 @@ class InteropController extends Controller
     public function generateToken(Request $request)
     {
         $interop = Interop::firstOrNew();
-
         $res = $interop->generateToken();
 
-        dd('finalizado', $res);
+        if($res['status']){
+            $res['data'] = new InteropResource($interop);
+        }
 
+        return response()->json($res);
+    }
+
+    public function saveTokenEstab(Request $request)
+    {
+        $interop = Interop::firstOrNew();
+        $interop->saveTokenEstab($request);
         return new InteropResource($interop);
     }
 }

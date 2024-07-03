@@ -127176,31 +127176,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   data: function data() {
     return {
-      // icon: 'mdi-server-network',
       icon: 'mdi-lan-connect',
       title: 'INTEROPERABILIDAD',
       form: new Form({
         id: null,
+        estab_token: null,
         pkc_host: null,
         pkc_client_id: null,
         pkc_client_secret: null,
         pkc_token_requested_at: null,
         pkc_token_value: null,
         pkc_token_expires_in: null,
-        active: false,
-        oauth_client_id: null
+        pkc_has_config: false
       }),
       saving: false,
-      loadingClientCredential: false,
-      savingClientCredential: false,
-      credential: {
-        icon: 'mdi-lock',
-        title: 'CREDENCIAL DE CLIENTE',
-        show: false,
-        data: null
-      },
       savingPkc: false,
-      generatingToken: false
+      generatingToken: false,
+      savingTokenEstab: false
     };
   },
   watch: {
@@ -127216,7 +127208,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
-    onSaveConfigPkc: function onSaveConfigPkc() {
+    onSaveTokenEstab: function onSaveTokenEstab() {
       var _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var _yield$_this$form$put, data;
@@ -127224,23 +127216,23 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _context.prev = 0;
-              _this.savingPkc = true;
+              _this.savingTokenEstab = true;
               _context.next = 4;
-              return _this.form.put("/interop/config/pkc");
+              return _this.form.put("/interop/config/token-estab");
             case 4:
               _yield$_this$form$put = _context.sent;
               data = _yield$_this$form$put.data;
               _this.$emit('input', data.data);
-              _this.$toast('success', 'Configuración PKCENTER guardada!');
+              _this.$toast('success', 'Token de establecimiento guardado!');
               _context.next = 13;
               break;
             case 10:
               _context.prev = 10;
               _context.t0 = _context["catch"](0);
-              _this.$toast('error', 'Ocurrió un error al guardar la configuración');
+              _this.$toast('error', 'Ocurrió un error al guardar el token de establecimiento');
             case 13:
               _context.prev = 13;
-              _this.savingPkc = false;
+              _this.savingTokenEstab = false;
               return _context.finish(13);
             case 16:
             case "end":
@@ -127249,129 +127241,118 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         }, _callee, null, [[0, 10, 13, 16]]);
       }))();
     },
-    onSave: function onSave() {
+    onSaveConfigPkc: function onSaveConfigPkc() {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
-        var _yield$_this2$form$pu, data, _yield$_this2$form$po, _data;
+        var _yield$_this2$form$pu, data;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this2.saving = true;
-              if (!_this2.form.id) {
-                _context2.next = 11;
-                break;
-              }
-              _context2.next = 5;
-              return _this2.form.put("/interop/config/".concat(_this2.form.id));
-            case 5:
+              _this2.savingPkc = true;
+              _context2.next = 4;
+              return _this2.form.put("/interop/config/pkc");
+            case 4:
               _yield$_this2$form$pu = _context2.sent;
               data = _yield$_this2$form$pu.data;
               _this2.$emit('input', data.data);
-              _this2.$toast('success', 'Configuración actualizada correctamente!');
-              _context2.next = 17;
-              break;
-            case 11:
+              _this2.$toast('success', 'Configuración PKCENTER guardada!');
               _context2.next = 13;
-              return _this2.form.post("/interop/config");
-            case 13:
-              _yield$_this2$form$po = _context2.sent;
-              _data = _yield$_this2$form$po.data;
-              _this2.$emit('input', _data.data);
-              _this2.$toast('success', 'Configuración guardada correctamente!');
-            case 17:
-              _context2.next = 22;
               break;
-            case 19:
-              _context2.prev = 19;
+            case 10:
+              _context2.prev = 10;
               _context2.t0 = _context2["catch"](0);
               _this2.$toast('error', 'Ocurrió un error al guardar la configuración');
-            case 22:
-              _context2.prev = 22;
-              _this2.saving = false;
-              return _context2.finish(22);
-            case 25:
+            case 13:
+              _context2.prev = 13;
+              _this2.savingPkc = false;
+              return _context2.finish(13);
+            case 16:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[0, 19, 22, 25]]);
+        }, _callee2, null, [[0, 10, 13, 16]]);
       }))();
     },
-    onShowClientCredential: function onShowClientCredential() {
+    onSave: function onSave() {
       var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _yield$axios$get, data;
+        var _yield$_this3$form$pu, data, _yield$_this3$form$po, _data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _context3.prev = 0;
-              _this3.loadingClientCredential = true;
-              _context3.next = 4;
-              return axios.get("/interop/config/".concat(_this3.form.id, "/client-credential"));
-            case 4:
-              _yield$axios$get = _context3.sent;
-              data = _yield$axios$get.data;
-              _this3.credential.data = data.data;
-              _this3.credential.show = true;
-              _context3.next = 13;
+              _this3.saving = true;
+              if (!_this3.form.id) {
+                _context3.next = 11;
+                break;
+              }
+              _context3.next = 5;
+              return _this3.form.put("/interop/config/".concat(_this3.form.id));
+            case 5:
+              _yield$_this3$form$pu = _context3.sent;
+              data = _yield$_this3$form$pu.data;
+              _this3.$emit('input', data.data);
+              _this3.$toast('success', 'Configuración actualizada correctamente!');
+              _context3.next = 17;
               break;
-            case 10:
-              _context3.prev = 10;
-              _context3.t0 = _context3["catch"](0);
-              _this3.$toast('error', 'Ocurrió un error al cargar la credencial de cliente');
+            case 11:
+              _context3.next = 13;
+              return _this3.form.post("/interop/config");
             case 13:
-              _context3.prev = 13;
-              _this3.loadingClientCredential = false;
-              return _context3.finish(13);
-            case 16:
+              _yield$_this3$form$po = _context3.sent;
+              _data = _yield$_this3$form$po.data;
+              _this3.$emit('input', _data.data);
+              _this3.$toast('success', 'Configuración guardada correctamente!');
+            case 17:
+              _context3.next = 22;
+              break;
+            case 19:
+              _context3.prev = 19;
+              _context3.t0 = _context3["catch"](0);
+              _this3.$toast('error', 'Ocurrió un error al guardar la configuración (PKCENTER)');
+            case 22:
+              _context3.prev = 22;
+              _this3.saving = false;
+              return _context3.finish(22);
+            case 25:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 10, 13, 16]]);
-      }))();
-    },
-    onToken: function onToken(action) {
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
-          while (1) switch (_context4.prev = _context4.next) {
-            case 0:
-              console.log('onToken', action);
-            case 1:
-            case "end":
-              return _context4.stop();
-          }
-        }, _callee4);
+        }, _callee3, null, [[0, 19, 22, 25]]);
       }))();
     },
     onGenerateToken: function onGenerateToken() {
       var _this4 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
         var _yield$axios$put, data;
-        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
+        return _regeneratorRuntime().wrap(function _callee4$(_context4) {
+          while (1) switch (_context4.prev = _context4.next) {
             case 0:
-              _context5.prev = 0;
+              _context4.prev = 0;
               _this4.generatingToken = true;
-              _context5.next = 4;
+              _context4.next = 4;
               return axios.put("/interop/config/generate-token");
             case 4:
-              _yield$axios$put = _context5.sent;
+              _yield$axios$put = _context4.sent;
               data = _yield$axios$put.data;
-              _context5.next = 11;
+              _this4.$emit('input', data.data);
+              _this4.$toast('success', 'Token de autenticación generado!');
+              _context4.next = 13;
               break;
-            case 8:
-              _context5.prev = 8;
-              _context5.t0 = _context5["catch"](0);
-              _this4.$toast('error', 'Ocurrió un error al cargar al generar el token');
-            case 11:
-              _context5.prev = 11;
+            case 10:
+              _context4.prev = 10;
+              _context4.t0 = _context4["catch"](0);
+              _this4.$toast('error', 'Ocurrió un error al cargar al generar el token de autenticacion (PKCENTER)');
+            case 13:
+              _context4.prev = 13;
               _this4.generatingToken = false;
-              return _context5.finish(11);
-            case 14:
+              return _context4.finish(13);
+            case 16:
             case "end":
-              return _context5.stop();
+              return _context4.stop();
           }
-        }, _callee5, null, [[0, 8, 11, 14]]);
+        }, _callee4, null, [[0, 10, 13, 16]]);
       }))();
     }
   }
@@ -256386,11 +256367,72 @@ var render = function render() {
     staticClass: "ma-0"
   }), _vm._v(" "), _c("v-card-text", {
     staticClass: "pa-0"
-  }, [_c("v-row", {
-    staticClass: "pa-4"
-  }, [_c("v-col", {
-    staticClass: "py-0"
-  }, [_c("b", [_vm._v("PKCENTER")])]), _vm._v(" "), _c("v-col", {
+  }, [_c("v-card", {
+    staticClass: "mt-0",
+    attrs: {
+      tile: "",
+      flat: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_vm._v("\n                ESTABLECIMIENTO - TOKEN\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      small: "",
+      icon: "",
+      color: "primary",
+      title: "Guardar token",
+      loading: _vm.savingTokenEstab
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSaveTokenEstab();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-content-save")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-text-field", {
+    attrs: {
+      dense: "",
+      outlined: "",
+      placeholder: "Token",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("estab_token"),
+      "error-messages": _vm.form.errors.get("estab_token"),
+      readonly: _vm.readonly
+    },
+    model: {
+      value: _vm.form.estab_token,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "estab_token", $$v);
+      },
+      expression: "form.estab_token"
+    }
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "my-0"
+  }), _vm._v(" "), _c("v-card", {
+    staticClass: "mt-3",
+    attrs: {
+      tile: "",
+      flat: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_vm._v("\n                PKCENTER - CLIENTE (OAUTH)\n                "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      small: "",
+      icon: "",
+      color: "primary",
+      title: "Guardar credenciales",
+      loading: _vm.savingPkc
+    },
+    on: {
+      click: function click($event) {
+        return _vm.onSaveConfigPkc();
+      }
+    }
+  }, [_c("v-icon", [_vm._v("mdi-content-save")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -256453,7 +256495,35 @@ var render = function render() {
       },
       expression: "form.pkc_client_secret"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
+  })], 1)], 1)], 1)], 1), _vm._v(" "), _c("v-divider", {
+    staticClass: "my-0"
+  }), _vm._v(" "), _c("v-card", {
+    staticClass: "mt-3",
+    attrs: {
+      tile: "",
+      flat: ""
+    }
+  }, [_c("v-card-subtitle", {
+    staticClass: "d-flex py-2"
+  }, [_vm._v("\n                PKCENTER - TOKEN\n                "), _c("v-spacer"), _vm._v(" "), _vm.form.pkc_has_config ? _c("div", [_c("v-btn", {
+    staticClass: "mr-3",
+    attrs: {
+      small: "",
+      icon: "",
+      title: "Copiar token"
+    }
+  }, [_c("v-icon", [_vm._v("mdi-content-copy")])], 1), _vm._v(" "), _c("v-btn", {
+    attrs: {
+      small: "",
+      icon: "",
+      color: "primary",
+      title: _vm.form.pkc_token_value ? "Regenerar token" : "Generar token",
+      loading: _vm.generatingToken
+    },
+    on: {
+      click: _vm.onGenerateToken
+    }
+  }, [_c("v-icon", [_vm._v(_vm._s(_vm.form.pkc_token_value ? "mdi-reload" : "mdi-auto-fix"))])], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", [_c("v-row", [_c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -256461,48 +256531,12 @@ var render = function render() {
     attrs: {
       dense: "",
       outlined: "",
-      label: "Token",
+      placeholder: "Token",
       "hide-details": "auto",
       error: _vm.form.errors.has("pkc_token_value"),
       "error-messages": _vm.form.errors.get("pkc_token_value"),
       readonly: ""
     },
-    scopedSlots: _vm._u([{
-      key: "append",
-      fn: function fn() {
-        return [!!_vm.form.pkc_token_value ? _c("v-icon", {
-          attrs: {
-            title: "Copiar"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.onCopy("copy");
-            }
-          }
-        }, [_vm._v("mdi-content-copy")]) : _vm._e(), _vm._v(" "), !!_vm.form.pkc_token_value ? _c("v-icon", {
-          attrs: {
-            loading: _vm.generatingToken,
-            title: "Regenerar"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.onGenerateToken();
-            }
-          }
-        }, [_vm._v("mdi-reload")]) : _vm._e(), _vm._v(" "), !_vm.form.pkc_token_value ? _c("v-icon", {
-          attrs: {
-            loading: _vm.generatingToken,
-            title: "Generar"
-          },
-          on: {
-            click: function click($event) {
-              return _vm.onGenerateToken();
-            }
-          }
-        }, [_vm._v("mdi-auto-fix")]) : _vm._e()];
-      },
-      proxy: true
-    }]),
     model: {
       value: _vm.form.pkc_token_value,
       callback: function callback($$v) {
@@ -256510,128 +256544,7 @@ var render = function render() {
       },
       expression: "form.pkc_token_value"
     }
-  })], 1), _vm._v(" "), _c("v-col", {
-    staticClass: "d-flex",
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      text: "",
-      color: "primary",
-      loading: _vm.savingPkc
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSaveConfigPkc();
-      }
-    }
-  }, [_vm._v("Guardar")])], 1)], 1), _vm._v(" "), _c("v-divider", {
-    staticClass: "mt-0"
-  }), _vm._v(" "), _c("v-col", {
-    staticClass: "py-0"
-  }, [_c("b", [_vm._v("HOSPITAL")])]), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-switch", {
-    staticClass: "mt-0",
-    attrs: {
-      dense: "",
-      outlined: "",
-      inset: "",
-      label: "Habilitado",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("active"),
-      "error-messages": _vm.form.errors.get("active")
-    },
-    model: {
-      value: _vm.form.active,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "active", $$v);
-      },
-      expression: "form.active"
-    }
-  })], 1), _vm._v(" "), _vm.form.id ? _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [!_vm.form.oauth_client_id ? _c("v-btn", {
-    attrs: {
-      block: "",
-      loading: _vm.loadingClientCredential,
-      text: "",
-      color: "grey"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onShowClientCredential();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-lock")]), _vm._v("\n                GENERAR MI CREDENCIA DE CLIENTE\n            ")], 1) : _c("v-btn", {
-    attrs: {
-      block: "",
-      loading: _vm.loadingClientCredential,
-      text: "",
-      color: "warning"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onShowClientCredential();
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-lock")]), _vm._v("\n                VER MI CREDENCIAL DE CLIENTE\n            ")], 1)], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-actions", [_c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      text: "",
-      color: "primary",
-      loading: _vm.saving
-    },
-    on: {
-      click: function click($event) {
-        return _vm.onSave();
-      }
-    }
-  }, [_vm._v("Guardar")])], 1), _vm._v(" "), _c("v-dialog", {
-    attrs: {
-      width: "600"
-    },
-    model: {
-      value: _vm.credential.show,
-      callback: function callback($$v) {
-        _vm.$set(_vm.credential, "show", $$v);
-      },
-      expression: "credential.show"
-    }
-  }, [_c("v-card", {
-    attrs: {
-      outlined: ""
-    }
-  }, [_c("v-card-title", [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v(_vm._s(_vm.credential.icon))]), _vm._v(" "), _c("b", [_vm._v(_vm._s(_vm.credential.title))]), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _c("v-btn", {
-    attrs: {
-      icon: ""
-    },
-    on: {
-      click: function click($event) {
-        _vm.credential.show = false;
-      }
-    }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _c("v-card-text", [_c("div", {
-    staticClass: "card-scrollable"
-  }, [_c("pre", {
-    staticClass: "mb-0"
-  }, [_vm._v(_vm._s(_vm.credential.data))])])])], 1)], 1)], 1);
+  })], 1)], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -258746,18 +258659,6 @@ var render = function render() {
       cols: "12",
       sm: "6"
     }
-  }, [_c("ConfigInterop", {
-    attrs: {
-      "data-form": _vm.form.Interop
-    },
-    on: {
-      input: _vm.updateInterop
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
-    attrs: {
-      cols: "12",
-      sm: "6"
-    }
   }, [_c("General", {
     attrs: {
       "data-form": _vm.form.General
@@ -258867,7 +258768,14 @@ var render = function render() {
       cols: "12",
       sm: "6"
     }
-  }, [_c("SystemUpdate")], 1)], 1);
+  }, [_c("ConfigInterop", {
+    attrs: {
+      "data-form": _vm.form.Interop
+    },
+    on: {
+      input: _vm.updateInterop
+    }
+  })], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

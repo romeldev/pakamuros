@@ -11,15 +11,14 @@ class Interop extends ModelBase
     public $table = 'interops';
 
     protected $fillable = [
-        'active',
-        'oauth_client_id',
-
+        'estab_token',
         'pkc_host',
         'pkc_client_id',
         'pkc_client_secret',
         'pkc_token_requested_at',
         'pkc_token_value',
         'pkc_token_expires_in',
+        'pkc_has_config',
     ];
 
     protected $casts = [
@@ -38,6 +37,13 @@ class Interop extends ModelBase
         return trim($this->pkc_host) !== ''
             && trim($this->pkc_client_id) !== ''
             && trim($this->pkc_client_secret) !== '';
+    }
+
+    public function saveTokenEstab($request)
+    {
+        $this->estab_token = $request->estab_token;
+        $this->save();
+        return $this;
     }
 
     public function saveConfigPkc($request)
@@ -115,7 +121,6 @@ class Interop extends ModelBase
         $this->pkcenter_host = $request->pkcenter_host;
         $this->client_id = $request->client_id;
         $this->client_secret = $request->client_secret;
-        $this->active = $request->active===true;
         $this->save();
 
         if($this->oauth_client_id===null){

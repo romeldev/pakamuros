@@ -1,9 +1,6 @@
 <template>
     <v-row class="pa-3">
         <v-col cols="12" sm="6">
-            <ConfigInterop :data-form="form.Interop" @input="updateInterop"/>
-        </v-col>
-        <v-col cols="12" sm="6">
             <General :data-form="form.General" @update="updateGeneral"/>
         </v-col>
         <v-col cols="12" sm="6">
@@ -32,7 +29,8 @@
             <Arfsis :data-form="form.Arfsis"  @update="updateArfsis" />
         </v-col>
         <v-col cols="12" sm="6">
-            <SystemUpdate />
+            <!-- <SystemUpdate /> -->
+            <ConfigInterop :data-form="form.Interop" @input="updateInterop"/>
         </v-col>
     </v-row>
 </template>

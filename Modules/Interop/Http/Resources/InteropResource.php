@@ -16,14 +16,14 @@ class InteropResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'active' => $this->active,
-            'oauth_client_id' => $this->oauth_client_id,
+            'estab_token' => $this->estab_token,
             'pkc_host' => $this->pkc_host,
             'pkc_client_id' => $this->pkc_client_id,
             'pkc_client_secret' => $this->pkc_client_secret,
             'pkc_token_requested_at' => $this->pkc_token_requested_at,
             'pkc_token_value' => $this->pkc_token_value,
             'pkc_token_expires_in' => $this->pkc_token_expires_in,
+            'pkc_has_config' => $this->hasConfigPkc(),
         ];
     }
 }
