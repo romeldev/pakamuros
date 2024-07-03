@@ -967,6 +967,10 @@ export default {
             let fecha = this.form.FechaRegistroEvol;
             let idnota = this.form.IdNota;
             let hora = this.form.horaevaluacion;
+            if (!hora) {
+                this.$toast('error', 'La hora de evolución es obligatoria');
+                return;
+            }
             if (detalle && fecha) {
                 let data = {
                     'idnota': idnota,
@@ -1001,6 +1005,11 @@ export default {
             let fecha = this.form.FechaRegistroInter;
             let hora = this.form.horaintervencion;
             let idnota = this.form.IdNota;
+            // Validar que la hora no esté vacía
+            if (!hora) {
+                this.$toast('error', 'La hora de intervención es obligatoria');
+                return;
+            }
             if (detalle && fecha) {
                 let data = {
                     'idnota': idnota,

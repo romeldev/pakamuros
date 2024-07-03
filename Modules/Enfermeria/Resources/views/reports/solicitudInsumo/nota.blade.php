@@ -140,9 +140,11 @@
         th.items-desc {
             /* font-family: 'Verdana', sans-serif; */
             text-transform: uppercase;
+            
             /* margin-bottom: 20px; */
             padding: 3px;
             font-size: 13px;
+            background-color: #ffffff;
             /* Reduce font size */
         }
         td.items-desc {
@@ -150,6 +152,7 @@
             font-family:'Verdana', sans-serif;
             /* text-transform: uppercase; */
             border: 1px solid rgb(90, 88, 88);
+            background-color: #ffffff;
             
             /* margin-bottom: 20px; ancho del renglon*/
             padding: 3px;
