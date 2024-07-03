@@ -172,12 +172,10 @@ class RegenerarController extends Controller
                 Saldo::where('idAlmacen', $idAlmacen)
                     ->where('idProducto', $producto['idProducto'])
                     ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                    // ->lockForUpdate()
                     ->delete();
                 SaldoDetallado::where('idAlmacen', $idAlmacen)
                     ->where('idProducto', $producto['idProducto'])
                     ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                    // ->lockForUpdate()
                     ->delete();
 
 
@@ -226,7 +224,7 @@ class RegenerarController extends Controller
                         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                         ->where('Lote', $ingreso->Lote)
                         ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
-                        // ->lockForUpdate()
+                        ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
                         //NO EXISTE
@@ -246,7 +244,7 @@ class RegenerarController extends Controller
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                             ->where('Lote', $ingreso->Lote)
                             ->whereDate('FechaVencimiento', $ingreso->FechaVencimiento)
-                            // ->lockForUpdate()
+                            ->lockForUpdate()
                             ->update([
                                 'Cantidad' => $saldoDet->Cantidad + $ingreso->Cantidad,
                                 'Precio' => $ingreso->Precio,
@@ -296,7 +294,7 @@ class RegenerarController extends Controller
                         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                         ->where('Lote', $salida->Lote)
                         ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
-                        // ->lockForUpdate()
+                        ->lockForUpdate()
                         ->first();
                     if (!$saldoDet) {
                         //NO EXISTE
@@ -316,7 +314,7 @@ class RegenerarController extends Controller
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
                             ->where('Lote', $salida->Lote)
                             ->whereDate('FechaVencimiento', $salida->FechaVencimiento)
-                            // ->lockForUpdate()
+                            ->lockForUpdate()
                             ->update([
                                 'Cantidad' => $saldoDet->Cantidad - $salida->Cantidad,
                                 'Precio' => $salida->Precio,
