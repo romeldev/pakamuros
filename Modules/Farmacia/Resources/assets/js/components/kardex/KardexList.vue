@@ -137,6 +137,7 @@ export default {
                 if (data.records.length > 0) {
                     this.items.push({ 'Ingreso': this.ingresos, 'Salida': this.salidas })
                 }
+                console.log(data.records.length)
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
