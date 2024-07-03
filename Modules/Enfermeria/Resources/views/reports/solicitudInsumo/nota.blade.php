@@ -254,7 +254,8 @@
             <div><strong>PACIENTE:</strong> {{ strtoupper($atencion->paciente->ApellidosNombres) }}</div>
             <div><strong>EDAD:</strong> {{ strtoupper($edad) }}</div>
             <div><strong>SEXO:</strong> {{ strtoupper($sexopaciente->sexo->Descripcion) }}</div>
-            <div><strong>N° HISTORIA CLÍNICA:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
+            <div><strong>N° H.C:</strong> {{ strtoupper($atencion->paciente->NroDocumento) }}</div>
+            <div><strong>N° ARCHIVO:</strong> {{ strtoupper($atencion->paciente->NroHistoriaClinica) }}</div>
         </div>
     </div>
 </body>
