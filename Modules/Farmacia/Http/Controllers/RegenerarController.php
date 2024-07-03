@@ -333,7 +333,7 @@ class RegenerarController extends Controller
                 event(new RegenerarEvent($registro, 'A', $total, $nroItem));
             }
         }
-        event(new RegenerarEvent($registro, 'F'));
+        event(new RegenerarEvent($registro, 'F', 100, 100));
         return $registro;
     }
 
