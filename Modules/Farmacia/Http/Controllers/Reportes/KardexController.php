@@ -23,10 +23,10 @@ class KardexController extends Controller
         $prevFilter = $filtros;
         $prevFilter['fechaFin'] = Carbon::parse($filtros['fechaInicio'])->subDay()->format('Y-m-d');
         unset($prevFilter['fechaInicio']);
-        $prevData = $this->getDataSaldoPrev($prevFilter);
-        $saldoInp = $prevData->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
-        $prevData = $this->getDataSaldoPrev($prevFilter);
-        $saldoOut = $prevData->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevQuery = $this->getDataSaldoPrev($prevFilter);
+        $saldoInp = $prevQuery->where('FM.MovTipo', 'E')->where('FM.idAlmacenDestino', $prevFilter['almacenId'])->sum('Cantidad');
+        $prevQuery = $this->getDataSaldoPrev($prevFilter);
+        $saldoOut = $prevQuery->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
         $saldoIni =  $saldoInp - $saldoOut;
         $items = KardexResource::collection($data)->resolve();
         $ingresos = 0;
@@ -189,7 +189,7 @@ class KardexController extends Controller
         ini_set('memory_limit', '-1');
         $atencionNros = isset($request['atencionIds']) ? explode(",", $request['atencionIds']) : null;
         $query = DB::connection('sqlsrv_sigh')->table('farmMovimientoDetalle')
-            ->selectRaw("farmMovimientoDetalle.Cantidad")
+            ->selectRaw("farmMovimientoDetalle.Cantidad, farmMovimientoDetalle.MovTipo")
             ->leftJoin('FactCatalogoBienesInsumos as INS', 'farmMovimientoDetalle.idProducto', '=', 'INS.IdProducto')
             ->leftJoin('farmMovimiento AS FM', function ($join) {
                 $join->on('farmMovimientoDetalle.MovNumero', '=', 'FM.MovNumero');

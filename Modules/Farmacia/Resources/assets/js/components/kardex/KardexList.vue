@@ -38,9 +38,9 @@
                 </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify" :hint="form.Insumo"
-                        persistent-hint :loading="form.busy" @keydown.enter="findCodigo()"
-                        @click:append="$refs.seleccionfarmref.openModal()" :error-messages="form.errors.get('codigo')"
-                        v-model="form.codigo" label="Codigo Insumo">
+                        persistent-hint :loading="form.busy" @keydown.enter="findCodigo()" clearable
+                        @click:clear="clearInsumo()" @click:append="$refs.seleccionfarmref.openModal()"
+                        :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="2">
@@ -58,7 +58,8 @@
             </v-row>
             <v-data-table :headers="headers" :items="items" @dblclick:row="openTicket">
                 <template v-slot:item.FechaVencimiento="{ item }">
-                    {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
+                    {{ item.FechaVencimiento ? $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") :
+                null }}
                 </template>
             </v-data-table>
         </v-card-text>
@@ -132,9 +133,8 @@ export default {
                 this.saldoIni = data.saldoIni;
                 this.ingresos = data.ingresos;
                 this.salidas = data.salidas;
-                if (this.items.length > 0) {
-                    //insert to init of array
-                    this.items.unshift({ 'Saldo': this.saldoIni })
+                this.items.unshift({ 'Saldo': this.saldoIni })
+                if (data.records.length > 0) {
                     this.items.push({ 'Ingreso': this.ingresos, 'Salida': this.salidas })
                 }
             } catch (error) {
@@ -207,6 +207,11 @@ export default {
             this.$refs.seleccionfarmref.filters.Codigo = codigo;
             await this.$refs.seleccionfarmref.getRecordsByFilter(true);
             await this.getData();
+        },
+
+        clearInsumo() {
+            this.form.codigo = null;
+            this.form.Insumo = null;
         },
     },
 };
