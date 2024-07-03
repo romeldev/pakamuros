@@ -14,6 +14,15 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
+            <v-btn
+                @click="historialReceta"
+              color="warning"
+              fab
+              x-small
+              dark
+            >
+              <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -84,10 +93,13 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <RecetaHistory ref="recetaHistory"/>
     </v-card>
 </template>
 
 <script>
+//import RecetaHistory from '../../../../../../../resources/js/components/common/RecetaHistory.vue'
+
 export default {
     props: {
         readMode: { type: Boolean, default: false },
@@ -190,6 +202,11 @@ export default {
         generaPrescripcion(item) {
             window.open(`/common/receta-farms/${item.IdReceta}/prescripcion`,'_blank');
         },
+
+        historialReceta(){
+            console.log('id::'+this.atencion.IdAtencion);
+            this.$refs.recetaHistory.dialog = true;
+        }
     }
 }
 </script>
