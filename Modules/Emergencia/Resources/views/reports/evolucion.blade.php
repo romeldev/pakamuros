@@ -76,7 +76,13 @@
                     </tr>
                     <tr>
                         <td class="text-bold" width="100px;">N° Historia:</td>
-                        <td>{{ $paciente->NumeroHistoria }}</td>
+                        <td>
+                            {{ $paciente->NumeroHistoria }}
+                            <span style="padding-left: 20px">
+                                <b>N° Archivo</b>
+                                {{ $paciente->NumeroArchivo }}
+                            </span>
+                        </td>
                     </tr>
                     <tr>
                         <td class="text-bold">Sexo:</td>
