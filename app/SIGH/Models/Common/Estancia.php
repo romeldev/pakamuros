@@ -132,7 +132,7 @@ class Estancia extends ModelSIGH {
 
     public function servicio()
     {
-        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio');
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
     }
 
     public function medicoEnvia()
