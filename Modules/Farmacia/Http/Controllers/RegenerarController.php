@@ -46,8 +46,9 @@ class RegenerarController extends Controller
             $IdProducto = $temp->IdProducto;
         }
         foreach ($IdAlmacenes as $key => $IdAlmacen) {
-            RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
-                ->onQueue('default');
+            // RegenerarSaldoJob::dispatch($IdAlmacen, $IdProducto, $IdEmpleado)
+            //     ->onQueue('default');
+            $this->regenerarSaldos($IdAlmacen, $IdProducto, $IdEmpleado);
         }
 
         return response()->json("Ok");
@@ -136,6 +137,17 @@ class RegenerarController extends Controller
                     })
                     ->orderBy('MovNumero', 'asc')
                     ->get();
+                //LAST INGRESO
+                // $last = $ingresos->last();
+                // if ($last) {
+                //     $saldoCab = Saldo::create([
+                //         'idAlmacen' => $idAlmacen,
+                //         'idProducto' => $producto['idProducto'],
+                //         'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
+                //         'cantidad' => $ingresos->sum('Cantidad'),
+                //         'Precio' => $last->Precio,
+                //     ]);
+                // }
 
                 foreach ($ingresos as $ingreso) {
                     $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
@@ -204,6 +216,18 @@ class RegenerarController extends Controller
                     })
                     ->orderBy('MovNumero', 'asc')
                     ->get();
+
+                //LAST SALIDA
+                // if ($saldoCab) {
+                //     Saldo::where('idAlmacen', $idAlmacen)
+                //         ->where('idProducto', $producto['idProducto'])
+                //         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                //         ->lockForUpdate()
+                //         ->update([
+                //             'cantidad' => $saldoCab->cantidad - $salidas->sum('Cantidad'),
+                //         ]);
+                // }
+
                 foreach ($salidas as $salida) {
                     $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
                         ->where('idProducto', $producto['idProducto'])
