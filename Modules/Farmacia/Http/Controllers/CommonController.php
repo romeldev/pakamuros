@@ -429,6 +429,7 @@ class CommonController extends Controller
     public function getListKardex()
     {
         $meta['almacenes'] = Almacen::whereIn('idTipoLocales', ['A', 'F'])->where('idEstado', 1)->DisplaySelect();
+        $meta['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
         $meta['conceptos'] = FarmTipoConcepto::whereHas('relMod', function ($q) {
             $q->where('TipoMov', 'S');
         })->DisplaySelect();
@@ -480,7 +481,7 @@ class CommonController extends Controller
                 if (is_numeric($search)) {
                     return $query->where('Codigo', $search);
                 } else {
-                    return $query->where('Nombre', 'like', "%{$search}%");
+                    return $query->where('Nombre', 'like', "{$search}%");
                 }
             })
             ->when($buscarSinStock === false, function ($q) use ($IdFarmacia, $SaldoComparador) {
@@ -693,11 +694,23 @@ class CommonController extends Controller
         }
     }
 
-    public function reportRecetasDiarias($request){
+    public function reportRecetasDiarias($request)
+    {
         $meta['farmacias'] = FarmAlmacen::OnlyFarm()->DisplaySelect();
         $meta['estados'] = RecetaEstado::DisplaySelect();
         $meta['medicos'] = User::whereHas('medico')->DisplaySelect();
         $meta['serviciosDestino'] = Servicio::OrderBy('Nombre')->DisplaySelect();
         return response()->json($meta);
+    }
+
+    public function listRegenerar($request)
+    {
+        $meta['farmacias'] = FarmAlmacen::whereHas('ingresos')->where('idAlmacen', '<>', 0)
+            ->where(function ($query) {
+                $query->whereIn('idTipoLocales', ['A', 'F'])
+                    ->orWhere('idAlmacen', 1);
+            })
+            ->DisplaySelect();
+        return $meta;
     }
 }
