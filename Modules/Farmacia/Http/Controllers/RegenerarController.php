@@ -9,10 +9,12 @@ use Illuminate\Routing\Controller;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Events\RegenerarEvent;
+use Modules\Farmacia\Http\Resources\RegeneracionListResource;
 use Modules\Farmacia\Http\Resources\RegeneracionResource;
 use Modules\Farmacia\Jobs\RegenerarSaldoJob;
 use Modules\Farmacia\Models\FarmMovimientoDetalle;
 use Modules\Farmacia\Models\Regeneracion;
+use Modules\Farmacia\Models\RegeneracionDetalle;
 use Modules\Farmacia\Models\Saldo;
 use Modules\Farmacia\Models\SaldoDetallado;
 
@@ -20,14 +22,29 @@ class RegenerarController extends Controller
 {
     public function index(Request $request)
     {
-        $data = Regeneracion::with([
+        $query = Regeneracion::with([
             'Producto',
             'Almacen',
-            'Empleado'
+            'Empleado',
         ])
-            ->orderBy('id', 'desc')
-            ->get();
-        return response()->json(RegeneracionResource::collection($data));
+            ->withCount(['Procesados', 'Detalles'])
+            ->orderBy('id', 'desc');
+        isset($request->IdAlmacenes) && count($request->IdAlmacenes) > 0 && $query->whereIn('IdAlmacen', $request->IdAlmacenes);
+        $data = $query->get();
+        return response()->json(RegeneracionListResource::collection($data));
+    }
+
+    public function show(Regeneracion $regenerar)
+    {
+        $regenerar->load(['Detalles.Producto', 'Detalles.Empleado']);
+        return response()->json(RegeneracionResource::make($regenerar));
+    }
+
+    public function update(Regeneracion $regenerar)
+    {
+        $registro = $this->regenerarSaldos($regenerar->IdAlmacen, null, auth()->id(), true);
+        $registro->load(['Detalles.Producto', 'Detalles.Empleado']);
+        return response()->json(RegeneracionResource::make($registro));
     }
 
     public function store(Request $request)
@@ -66,34 +83,41 @@ class RegenerarController extends Controller
         $end = count($query->get());
         $IdEmpleado = auth()->id();
         foreach ($data as $row) {
-            RegenerarSaldoJob::dispatch($row->idAlmacen, $row->idProducto, $IdEmpleado)
-                ->onQueue('default');
-            // $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
+            // RegenerarSaldoJob::dispatch($row->idAlmacen, $row->idProducto, $IdEmpleado)
+            //     ->onQueue('default');
+            $this->regenerarSaldos($row->idAlmacen, $row->idProducto, $IdEmpleado);
         };
         dd($init, $end);
         // dd($data);
     }
 
-    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto, $IdEmpleado)
+    public function regenerarSaldos(int $IdAlmacenTarget, $IdProducto, $IdEmpleado, $Continuar = false)
     {
-        $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)->where('Procesando', 1)->first();
-        if ($process) throw new \Exception("Almacen se encuentra procesando");
-
         set_time_limit(0);
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
 
-        $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdProducto' => $IdProducto, 'IdEmpleado' => $IdEmpleado]);
-        event(new RegenerarEvent($registro, 'C'));
+        $process = Regeneracion::where('IdAlmacen', $IdAlmacenTarget)
+            ->withCount(['Pendientes', 'Procesados', 'Detalles'])
+            ->Procesando()
+            ->first();
+        if ($process && !$Continuar) throw new \Exception("Almacen se encuentra procesando");
+        if ($process && $Continuar) {
+            $registro = $process;
+            if ($registro->pendientes->count() == 0) throw new \Exception("Almacen no tiene pendientes");
+            event(new RegenerarEvent($registro, 'A', $registro->detalles->count(), $registro->procesados->count()));
+        } else {
+            $registro = Regeneracion::create(['IdAlmacen' => $IdAlmacenTarget, 'IdEmpleado' => $IdEmpleado]);
+            event(new RegenerarEvent($registro, 'C'));
+        }
+        $Pendiente = $registro->pendientes->count() > 0;
 
         $idAlmacenes = DB::connection('sigh')
             ->table('farmMovimiento')
             ->where('MovTipo', 'E')
-            // ->where('idAlmacenDestino', '<>', 0)
             ->where('idAlmacenDestino', '=', $IdAlmacenTarget)
             ->selectRaw('DISTINCT idAlmacenDestino')
             ->pluck('idAlmacenDestino');
-        //fixed 6-155-211
 
         foreach ($idAlmacenes as $key => $idAlmacen) {
             $query = DB::connection('sigh')
@@ -103,26 +127,55 @@ class RegenerarController extends Controller
                     $join->on('FMD.MovTipo', '=', 'FM.movTipo');
                 })
                 ->where('FM.idAlmacenDestino', $idAlmacen)
-                // ->whereIn('FMD.idProducto', [11727, 20008])
                 ->selectRaw('FMD.idProducto, FMD.IdTipoSalidaBienInsumo')
                 ->groupByRaw("FMD.idProducto, FMD.IdTipoSalidaBienInsumo");
 
             isset($IdProducto) && $query->where('FMD.idProducto', $IdProducto);
-            $productos = $query->get();
+            $productos = collect();
+            if ($Pendiente) {
+                $IdsProductos = $registro->pendientes->pluck('IdProducto');
+                $parts = $IdsProductos->chunk(1500);
+                foreach ($parts as $part) {
+                    $queryClone = clone $query;
+                    $queryClone->whereIn('FMD.idProducto', $part);
+                    $productos = $productos->merge($queryClone->get());
+                }
+            } else {
+                $productos = $query->get();
+            }
 
-            foreach ($productos as $key => $producto) {
+            $total = count($productos);
+            $nroItem = 1;
+            if ($Pendiente) {
+                $total = $registro->detalles->count();
+                $nroItem = $registro->procesados->count();
+            }
+
+            if (!$Pendiente) {
+                $details = collect($productos)->map(function ($item) use ($IdEmpleado) {
+                    return new RegeneracionDetalle([
+                        'IdEmpleado' => $IdEmpleado,
+                        'IdProducto' => $item->idProducto,
+                        'IdTipoSalidaBienInsumo' => $item->IdTipoSalidaBienInsumo,
+                    ]);
+                });
+                $details = $registro->detalles()->saveMany($details);
+            } else {
+                $details = $registro->detalles;
+            }
+
+            foreach ($productos as $producto) {
+                $nroItem++;
+                $saldoFinal = null;
                 $producto = (array) $producto;
-
                 //DESTROY SALDO
                 Saldo::where('idAlmacen', $idAlmacen)
                     ->where('idProducto', $producto['idProducto'])
                     ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                    ->lockForUpdate()
                     ->delete();
                 SaldoDetallado::where('idAlmacen', $idAlmacen)
                     ->where('idProducto', $producto['idProducto'])
                     ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                    ->lockForUpdate()
                     ->delete();
 
 
@@ -137,17 +190,6 @@ class RegenerarController extends Controller
                     })
                     ->orderBy('MovNumero', 'asc')
                     ->get();
-                //LAST INGRESO
-                // $last = $ingresos->last();
-                // if ($last) {
-                //     $saldoCab = Saldo::create([
-                //         'idAlmacen' => $idAlmacen,
-                //         'idProducto' => $producto['idProducto'],
-                //         'IdTipoSalidaBienInsumo' => $producto['IdTipoSalidaBienInsumo'],
-                //         'cantidad' => $ingresos->sum('Cantidad'),
-                //         'Precio' => $last->Precio,
-                //     ]);
-                // }
 
                 foreach ($ingresos as $ingreso) {
                     $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
@@ -157,6 +199,7 @@ class RegenerarController extends Controller
                         ->first();
                     if (!$saldoCab) {
                         //NO EXISTE
+                        $saldoFinal = $ingreso->Cantidad;
                         $saldoCab = Saldo::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
@@ -165,6 +208,7 @@ class RegenerarController extends Controller
                             'Precio' => $ingreso->Precio,
                         ]);
                     } else {
+                        $saldoFinal = $saldoCab->cantidad + $ingreso->Cantidad;
                         Saldo::where('idAlmacen', $idAlmacen)
                             ->where('idProducto', $producto['idProducto'])
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
@@ -217,17 +261,6 @@ class RegenerarController extends Controller
                     ->orderBy('MovNumero', 'asc')
                     ->get();
 
-                //LAST SALIDA
-                // if ($saldoCab) {
-                //     Saldo::where('idAlmacen', $idAlmacen)
-                //         ->where('idProducto', $producto['idProducto'])
-                //         ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
-                //         ->lockForUpdate()
-                //         ->update([
-                //             'cantidad' => $saldoCab->cantidad - $salidas->sum('Cantidad'),
-                //         ]);
-                // }
-
                 foreach ($salidas as $salida) {
                     $saldoCab = Saldo::where('idAlmacen', $idAlmacen)
                         ->where('idProducto', $producto['idProducto'])
@@ -236,6 +269,7 @@ class RegenerarController extends Controller
                         ->first();
                     if (!$saldoCab) {
                         //NO EXISTE
+                        $saldoFinal = 0 - $salida->Cantidad;
                         $saldoCab = Saldo::create([
                             'idAlmacen' => $idAlmacen,
                             'idProducto' => $producto['idProducto'],
@@ -244,6 +278,7 @@ class RegenerarController extends Controller
                             'Precio' => $salida->Precio,
                         ]);
                     } else {
+                        $saldoFinal = $saldoCab->cantidad - $salida->Cantidad;
                         Saldo::where('idAlmacen', $idAlmacen)
                             ->where('idProducto', $producto['idProducto'])
                             ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
@@ -286,14 +321,18 @@ class RegenerarController extends Controller
                             ]);
                     }
                 }
-                // dd($ingresos->sum('Cantidad'), $salidas->sum('Cantidad'));
+                $detail = $details->where('IdProducto', $producto['idProducto'])
+                    ->where('IdTipoSalidaBienInsumo', $producto['IdTipoSalidaBienInsumo'])
+                    ->first();
+                $detail->Saldo = $saldoFinal;
+                $detail->Procesando = false;
+                $detail->IdEmpleado = $IdEmpleado;
+                $detail->save();
+                event(new RegenerarEvent($registro, 'A', $total, $nroItem));
             }
-
-            $registro->Procesando = false;
-            $registro->save();
-            event(new RegenerarEvent($registro, 'A'));
-            return $registro;
         }
+        event(new RegenerarEvent($registro, 'F', 100, 100));
+        return $registro;
     }
 
     public function fixSaldos()

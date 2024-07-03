@@ -9,12 +9,9 @@
     <style>
         .style-detalles {
             font-size: 16px;
-<<<<<<< HEAD
         }
         .name{
             font-size: 14px;
-=======
->>>>>>> 1b39c192cb93a90ea4b45b5454efcc89d88283d5
         }
         th {
             font-size: .62rem;

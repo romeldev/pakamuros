@@ -116,8 +116,7 @@ Route::group(['prefix' => 'farmacia'], function () {
     //herramientas
 
     Route::group(['prefix' => 'tools'], function () {
-        Route::get('regenerar', 'RegenerarController@index');
-        Route::post('regenerar', 'RegenerarController@store');
+        Route::apiResource('regenerar', 'RegenerarController')->only(['index', 'store', 'show', 'update'])->parameters(['regenerar' => 'regenerar']);
         Route::get('fix-negativos', 'RegenerarController@fixNegativos');
     });
 });
