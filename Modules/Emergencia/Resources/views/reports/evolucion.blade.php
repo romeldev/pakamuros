@@ -79,6 +79,10 @@
                         <td>{{ $paciente->NumeroHistoria }}</td>
                     </tr>
                     <tr>
+                        <td class="text-bold" width="100px;">N° Archivo:</td>
+                        <td>{{ $paciente->NumeroArchivo }}</td>
+                    </tr>
+                    <tr>
                         <td class="text-bold">Sexo:</td>
                         <td>{{ $paciente->Sexo->Descripcion }}</td>
                     </tr>

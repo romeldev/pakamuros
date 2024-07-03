@@ -85,7 +85,13 @@
                 <table class="table table-condensed">
                     <tr>
                         <td class="text-bold" width="100px;">Nro Historia</td>
-                        <td>{{ $paciente->NroHistoriaClinica }}</td>
+                        <td>
+                            {{ $paciente->NumeroHistoria }}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold" width="100px;">N° Archivo:</td>
+                        <td>{{ $paciente->NumeroArchivo }}</td>
                     </tr>
                     <tr>
                         <td class="text-bold">{{ $paciente->DocIdentidad->Descripcion }}</td>

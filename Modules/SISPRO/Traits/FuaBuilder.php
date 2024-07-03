@@ -338,7 +338,7 @@ trait FuaBuilder
     {
         if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
             // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
-            return $this->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
+            return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
         }
 
         if ($this->Atencion->IdTipoServicio == TipoServicio::EMERGENCIA) {
