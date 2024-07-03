@@ -13,7 +13,9 @@ class FuenteFinanciamiento extends Model
 
     protected $casts = [
         'IdTipoFinanciamiento' => 'integer',
+        'EsUsadoEnCaja' => 'boolean',
     ];
+
 
     public function scopeDisplaySelect($builder)
     {
