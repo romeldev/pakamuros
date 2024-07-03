@@ -41,11 +41,17 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
 
 
-    Route::get('actualizar_notas_null/{id}/{detalle}/{campo}', 'NotaEnfermeriaController@updatenotasnull');
-    Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
-    Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
-    Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
-    Route::get('saveupdateEnfNotasEvaluacion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    // Route::get('actualizar_notas_null/{id}/{detalle}/{campo}', 'NotaEnfermeriaController@updatenotasnull');
+    Route::post('actualizar_notas_null/{id}', 'NotaEnfermeriaController@updatenotasnull');
+    Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaEnfermeriaController@updatenotadatossubjetivossnull');
+    // Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
+    Route::post('saveupdateEnfNotasDiagnosticos', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
+    // Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
+    Route::post('saveupdateEnfNotasPlan', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
+    // Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
+    Route::post('saveupdateEnfNotasIntervencion', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
+    // Route::get('saveupdateEnfNotasEvaluacion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
 
     Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
     Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
