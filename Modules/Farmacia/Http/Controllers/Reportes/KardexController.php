@@ -29,6 +29,7 @@ class KardexController extends Controller
         $saldoOut = $prevQuery->where('FM.MovTipo', 'S')->where('FM.idAlmacenOrigen', $prevFilter['almacenId'])->sum('Cantidad');
         $saldoIni =  $saldoInp - $saldoOut;
         $items = KardexResource::collection($data)->resolve();
+        //
         $ingresos = 0;
         $salidas = 0;
         foreach ($items as &$item) {
