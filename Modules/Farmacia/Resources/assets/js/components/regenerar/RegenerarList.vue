@@ -35,18 +35,39 @@
         <v-card-text>
             <v-data-table :headers="headers" :items="items">
                 <template v-slot:item.Estado="{ item }">
-                    <v-chip small :color="item.EstadoColor" label outlined>{{ item.Estado }}</v-chip>
+                    <!-- <v-chip small :color="item.EstadoColor" label outlined>{{ item.Estado }}</v-chip> -->
+                    <v-progress-linear v-if="!isNull(item.Porcentaje)" v-model="item.Porcentaje"
+                        :color="colorPorcentaje(item.Porcentaje)" height="20">
+                        <template v-slot:default="{ value }">
+                            <strong>{{ Math.ceil(value) }}%</strong>
+                        </template>
+                    </v-progress-linear>
+                </template>
+                <template v-slot:item.actions="{ item }">
+                    <CDataActionsDial @click="triggerEvent($event, item)" hiddeEdit hiddeDelete>
+                        <template #body.prepend>
+                            <v-btn v-if="item.PuedeRegenerar" fab x-small color="warning" title="CONTINUAR PROCESO"
+                                @click="triggerEvent('edit', item)">
+                                <v-icon>mdi-reload-alert </v-icon>
+                            </v-btn>
+                        </template>
+                    </CDataActionsDial>
                 </template>
             </v-data-table>
         </v-card-text>
         <CModalFarmInsumo ref="seleccionfarmref" @selected="selectedInsumo($event)" withMov>
         </CModalFarmInsumo>
+        <RegenerarShow ref="show" />
     </v-card>
 </template>
 
 <script>
 import { mapState, mapActions } from "vuex";
+import RegenerarShow from "./RegenerarShow.vue";
 export default {
+    components: {
+        RegenerarShow,
+    },
     data: () => ({
         apiUrl: "/farmacia/tools/regenerar",
         title: "FARMACIA-REGENERAR-SALDOS",
@@ -66,6 +87,7 @@ export default {
             { text: 'Codigo', value: 'Codigo' },
             { text: 'FechaInicio', value: 'FechaInicio' },
             { text: 'FechaFin', value: 'FechaFin' },
+            { text: '', value: 'actions', width: '5px' },
         ],
     }),
     created() {
@@ -100,10 +122,26 @@ export default {
                 this.form.busy = false;
             }
         },
+        buildParams() {
+            return {
+                ...this.form.data(),
+            };
+        },
         async getData() {
             try {
                 this.form.busy = true;
-                let { data } = await axios.get(this.apiUrl)
+                let { data } = await axios.get(this.apiUrl, { params: this.buildParams() })
+                this.items = data;
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+        },
+        async continuarProceso(item) {
+            try {
+                this.form.busy = true;
+                let { data } = await axios.get(this.apiUrl, { params: this.buildParams() })
                 this.items = data;
             } catch (error) {
                 this.$toast2('error', error);
@@ -123,21 +161,51 @@ export default {
             await this.$refs.seleccionfarmref.getRecordsByFilter(true);
             await this.getData();
         },
-        echoAction({ registro, accion }) {
-            // console.log(registro, accion);
+        colorPorcentaje(porcentaje) {
+            if (porcentaje >= 100) {
+                return 'success';
+            } else if (porcentaje >= 50) {
+                return 'warning';
+            } else {
+                return 'error';
+            }
+        },
+        echoAction({ registro, accion, total, actual }) {
             switch (accion) {
                 case 'C':
                     registro.Estado = 'Procesando';
-                    registro.EstadoColor = 'warning';
+                    registro.EstadoColor = 'error';
+                    registro.Porcentaje = (actual / total) * 100;
                     this.items.unshift(registro);
-                    this.$toast2('warning', 'Se inicio una regeneracion');
+                    this.$toast2('warning', `Se inicio una regeneracion : ${actual}/${total}`);
                     break;
                 case 'A':
-                    let idx = this.items.findIndex((x) => x.id == registro.id);
+                    var idx = this.items.findIndex((x) => x.id == registro.id);
                     if (idx >= 0) {
+                        registro.Porcentaje = (actual / total) * 100;
+                        registro.PuedeRegenerar = false;
                         this.items.splice(idx, 1, registro);
-                        this.$toast2('success', 'Se completo una regeneracion');
                     }
+                    this.$toast2('warning', `${registro.Almacen} EN PROGRESO: ${actual}/${total}`, { preventDuplicates: false });
+                    break;
+                case 'F':
+                    var idx = this.items.findIndex((x) => x.id == registro.id);
+                    if (idx >= 0) {
+                        registro.Porcentaje = (actual / total) * 100;
+                        this.items.splice(idx, 1, registro);
+                        this.$toast2('success', `Se completo una regeneracion: ${actual}/${total}`);
+                    }
+                    break;
+            }
+        },
+        triggerEvent(action, item) {
+            switch (action) {
+                case 'read':
+                    this.$refs.show.openForm(item);
+                    break;
+                case 'edit':
+                    this.$refs.show.openForm(item, action);
+                    break;
             }
         }
     },
