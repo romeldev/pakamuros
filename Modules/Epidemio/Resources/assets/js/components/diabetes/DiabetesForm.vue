@@ -363,6 +363,25 @@ export default {
             this.form.Laboratorio.Trigliceridos = data.Laboratorio.Trigliceridos;
             this.form.Laboratorio.CreatininaSerica = data.Laboratorio.CreatininaSerica;
             //comorbilidad
+            this.form.Comorbilidad.HipertensionArt = data.Comorbilidades.HipertensionArt;
+            this.form.Comorbilidad.Obesidad = data.Comorbilidades.Obesidad;
+            this.form.Comorbilidad.Displidemia = data.Comorbilidades.Displidemia;
+            this.form.Comorbilidad.Anemia = data.Comorbilidades.Anemia;
+            this.form.Comorbilidad.HigadoGraso = data.Comorbilidades.HigadoGraso;
+            this.form.Comorbilidad.EnfTiroidea = data.Comorbilidades.EnfTiroidea;
+            this.form.Comorbilidad.Tuberculosis = data.Comorbilidades.Tuberculosis;
+            this.form.Comorbilidad.Tabaquismo = data.Comorbilidades.Tabaquismo;
+            this.form.Comorbilidad.Cancer = data.Comorbilidades.Cancer;
+            //complicaciones
+            this.form.Complicacion.Neuropatia = data.Complicaciones.Neuropatia;
+            this.form.Complicacion.NoProliferativa = data.Complicaciones.NoProliferativa;
+            this.form.Complicacion.Proliferativa = data.Complicaciones.Proliferativa;
+            this.form.Complicacion.SinAmputacion = data.Complicaciones.SinAmputacion;
+            this.form.Complicacion.ConAmputacion = data.Complicaciones.ConAmputacion;
+            this.form.Complicacion.Hipoglicemia = data.Complicaciones.Hipoglicemia;
+            this.form.Complicacion.Nefropatia = data.Complicaciones.Nefropatia;
+            this.form.Complicacion.EnfIsquemica = data.Complicaciones.EnfIsquemica;
+            this.form.Complicacion.EnfCerebroVascular = data.Complicaciones.EnfCerebroVascular;
         },
     },
 }
