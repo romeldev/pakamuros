@@ -31,28 +31,17 @@ Route::prefix('enfermeria')->group(function() {
     Route::get('nota/pdf/{id}', 'NotaReporteController@pdf');
     
 
-
     Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
     Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
-
     Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
     Route::get('notas-enfermeria/getMetaEnfermeroForm/', 'NotaEnfermeriaController@getMetaEnfermeroForm');
-
     Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
-
-
-    // Route::get('actualizar_notas_null/{id}/{detalle}/{campo}', 'NotaEnfermeriaController@updatenotasnull');
     Route::post('actualizar_notas_null/{id}', 'NotaEnfermeriaController@updatenotasnull');
     Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaEnfermeriaController@updatenotadatossubjetivossnull');
-    // Route::get('saveupdateEnfNotasDiagnosticos/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
     Route::post('saveupdateEnfNotasDiagnosticos', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
-    // Route::get('saveupdateEnfNotasPlan/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
     Route::post('saveupdateEnfNotasPlan', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
-    // Route::get('saveupdateEnfNotasIntervencion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
     Route::post('saveupdateEnfNotasIntervencion', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
-    // Route::get('saveupdateEnfNotasEvaluacion/{detalle}', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
     Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
-
     Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
     Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
     Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
@@ -90,8 +79,6 @@ Route::prefix('enfermeria')->group(function() {
         'egresos24' => 'egreso24'
     ]);
 
-
-
     // Balance Hidrico
     Route::prefix('balance-hidrico')->group(function () {
         Route::get('/', 'BalanceHidricoController@index');
@@ -105,7 +92,6 @@ Route::prefix('enfermeria')->group(function() {
         Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
     });
    
-    
     //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 });

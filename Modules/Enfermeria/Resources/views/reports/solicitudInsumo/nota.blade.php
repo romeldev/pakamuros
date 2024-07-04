@@ -1,12 +1,8 @@
 <!DOCTYPE html>
 <html lang="es">
-
 <head>
     <meta charset="UTF-8">
     <h1 class="header">NOTAS DE ENFERMERÍA</h1>
-    {{-- <h3 class="text-center">
-        <strong>NOTAS DE ENFERMERÍA</strong>
-    </h3> --}}
     <style scoped>
         table {
             width: 100%;
@@ -159,7 +155,6 @@
             font-size: 14px;
             /* Reduce font size */
         }
-        
         .hora {
             width: 5%;
             /* Reducir el ancho a 5% para la hora */
@@ -179,8 +174,6 @@
             font-size: 14px;
             background-color: #c1bcbc;
         }
-
-
         /* Mantén el ancho de la columna de fecha */
         .fecha {
             width: 15%;
@@ -215,24 +208,14 @@
             font-size: 12px;
             /* Reduce font size */
             background-color: #c1bcbc;
-            /* Darker gray color */
-            /* color: rgb(33, 33, 33); */
-            /* Optional: White text for better contrast */
         }
         .items-nota {
             width: 80%;
-            /* Establece un ancho mayor para Datos Subjetivos */
             text-align: left;
         };
 
     </style>
 </head>
-
-
-{{-- <table> --}}
-{{-- <tr>
-            <th colspan="8"class="items-not" >Hoja de Enfermería</th>
-        </tr> --}}
 
 @php
     use Carbon\Carbon;
@@ -245,7 +228,6 @@
     $horaApertura = substr($horaApertura, 0, 5);
     $horaCierre = substr($horaCierre, 0, 5);
 @endphp
-
 <body>
     <div class="datos-generales">
         <strong> DATOS GENERALES</strong>
@@ -260,7 +242,6 @@
     </div>
 </body>
 
-{{-- </table> --}}
 <br>
 <table>
     <tr>
@@ -304,15 +285,11 @@
         @endphp
 
         <tr>
-            {{-- <td class="fecha">{{$fechaRegistro}}</td>
-            <td  class="hora">{{$horaRegistro}}</td> --}}
             <td class="fecha">-</td>
             <td class="hora">-</td>
             <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
         </tr>
     @endforeach
-
-
     <tr>
         <th class="items-desc" style="text-transform: uppercase;"></th>
         <th class="items-desc" style="text-transform: uppercase;"></th>
@@ -324,14 +301,11 @@
         @endphp
 
         <tr>
-            {{-- <td class="fecha">{{$fechaRegistro}}</td>
-            <td  class="hora">{{$horaRegistro}}</td> --}}
             <td class="fecha">-</td>
             <td class="hora">-</td>
             <td class="items-desc" colspan="4">{{ $loop->iteration }}.- {{ $item->Descripcion }}</td>
         </tr>
     @endforeach
-
     <tr>
         <th class="items-desc" style="text-transform: uppercase;"></th>
         <th class="items-desc" style="text-transform: uppercase;"></th>
@@ -360,7 +334,6 @@
             [$fechaRegistro, $horaRegistro] = explode(' ', $item->FechaRegistro);
             $horaRegistro = substr($horaRegistro, 0, 5);
         @endphp
-
         <tr>
             <td class="fecha">{{ $fechaRegistro }}</td>
             <td class="hora">{{ $horaRegistro }}</td>
@@ -369,8 +342,6 @@
     @endforeach
 
 </table>
-
-
 
 </body>
 
