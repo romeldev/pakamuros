@@ -182,7 +182,7 @@ class PacienteAdmin extends Paciente {
         }
 
         // Actualiza NroHistoria en el paciente
-        $this->NroHistoriaClinica = $this->historia->NroHistoriaClinica;
+        $this->NroHistoriaClinica = $this->historia->NroHistoriaClinica;       
         $this->save();
         return $this->historia;
     }
