@@ -14,7 +14,9 @@ class AddColFechaReferenciaToAtencionesDatosAdicionales extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('AtencionesDatosAdicionales', function (Blueprint $table) {
-            $table->datetime('FechaReferencia')->nullable();
+            if(!Schema::hasColumn('AtencionesDatosAdicionales', 'FechaReferencia')) {
+                $table->datetime('FechaReferencia')->nullable();
+            }
         });
     }
 
@@ -26,7 +28,9 @@ class AddColFechaReferenciaToAtencionesDatosAdicionales extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('AtencionesDatosAdicionales', function (Blueprint $table) {
-            $table->dropColumn('FechaReferencia');
+            if(Schema::hasColumn('AtencionesDatosAdicionales', 'FechaReferencia')) {
+                $table->dropColumn('FechaReferencia');
+            }
         });
     }
 }
