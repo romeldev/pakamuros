@@ -14,6 +14,8 @@
 
             :items="items"
             :loading="loading"
+
+            :evoluciones="evoluciones"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -48,6 +50,8 @@ export default {
         loading: { type: Boolean, default: false },
 
         IdFarmacia: { type: Number },
+
+        evoluciones: { type: Array, default: () => [] },
     },
 
     components: {

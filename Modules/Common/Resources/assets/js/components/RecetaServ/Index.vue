@@ -14,6 +14,8 @@
 
             :items="items"
             :loading="loading"
+
+            :evoluciones="evoluciones"
         />
 
         <ResourceForm ref="ResourceForm"
@@ -42,15 +44,14 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+        
     },
 
     components: {
         ResourceForm,
         ResourceList,
-    },
-
-    mounted() {
-
     },
 
     methods: {

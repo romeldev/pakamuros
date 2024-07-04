@@ -12,6 +12,7 @@
 
         :readMode="!evoEmEditable"
         :IdFarmacia="_IdFarmacia"
+        :evoluciones="evoluciones"
     />
 </template>
 

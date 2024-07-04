@@ -42,6 +42,7 @@ class RecetaFarmResource extends JsonResource
                     'IdDiagnostico' => $detalle->idDiagnostico,
 
                     'IdVia' => $detalle->IdViaAdministracion,
+                    'Via'   => $detalle->Via->Descripcion,
                     'IdDosis' => $detalle->idDosisRecetada,
                     'Hay' => (bool) $detalle->SaldoEnRegistroReceta,
 

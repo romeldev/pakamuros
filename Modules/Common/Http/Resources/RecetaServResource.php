@@ -54,6 +54,7 @@ class RecetaServResource extends JsonResource
                     'IdEstado' => $detalle->IdEstado,
                     'Observaciones' => $detalle->observaciones,
                     'IdDiagnostico' => $detalle->idDiagnostico,
+                    'DxCIE10' => $detalle->Diagnostico->CodigoCIE10,
                     //RELACIONES
                     'NombreItem' => $detalle->Item->Nombre,
                     'Nombre' => $detalle->Item->CodigoNombre,

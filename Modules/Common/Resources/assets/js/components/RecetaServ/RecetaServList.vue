@@ -28,6 +28,15 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
+            <v-btn
+                @click="$refs.solicitudHistory.open()"
+                color="warning"
+                fab
+                x-small
+                dark
+            >
+              <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
+            </v-btn>
 
         </v-card-subtitle>
 
@@ -80,11 +89,13 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <SolicitudHistory :evoluciones="evoluciones" :IdEvolucion="IdEvolucion" ref="solicitudHistory"/>
     </v-card>
 </template>
 
 <script>
 import { mapState } from 'vuex'
+import SolicitudHistory from './SolicitudHistory.vue'
 
 export default {
     props: {
@@ -100,6 +111,12 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+    },
+
+    components:{
+        SolicitudHistory
     },
 
     data() {

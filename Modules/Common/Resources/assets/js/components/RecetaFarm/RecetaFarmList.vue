@@ -15,11 +15,11 @@
                 Nuevo
             </v-btn>
             <v-btn
-                @click="historialReceta"
-              color="warning"
-              fab
-              x-small
-              dark
+                @click="$refs.recetaHistory.open()"
+                color="warning"
+                fab
+                x-small
+                dark
             >
               <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
             </v-btn>
@@ -93,12 +93,12 @@
                 </template>
             </v-data-table>
         </v-card-text>
-        <RecetaHistory ref="recetaHistory"/>
+        <RecetaHistory :IdEvolucion="IdEvolucion" :evoluciones="evoluciones" ref="recetaHistory"/>
     </v-card>
 </template>
 
 <script>
-//import RecetaHistory from '../../../../../../../resources/js/components/common/RecetaHistory.vue'
+import RecetaHistory from './RecetaHistory.vue'
 
 export default {
     props: {
@@ -114,6 +114,12 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+    },
+
+    components:{
+        RecetaHistory
     },
 
     data() {
@@ -202,11 +208,6 @@ export default {
         generaPrescripcion(item) {
             window.open(`/common/receta-farms/${item.IdReceta}/prescripcion`,'_blank');
         },
-
-        historialReceta(){
-            console.log('id::'+this.atencion.IdAtencion);
-            this.$refs.recetaHistory.dialog = true;
-        }
     }
 }
 </script>
