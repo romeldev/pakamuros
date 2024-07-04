@@ -24,20 +24,3 @@ export default {
 <style>
 
 </style>
-<!-- <template>
-    <Notas class="pa-3" />
-</template>
-
-<script>
-import Notas from '../../components/NotaEnfermeria/Index.vue'
-
-export default {
-    components: {
-        Notas,
-    },
-}
-</script>
-
-<style>
-
-</style> -->
