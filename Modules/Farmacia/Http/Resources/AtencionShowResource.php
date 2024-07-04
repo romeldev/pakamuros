@@ -29,7 +29,13 @@ class AtencionShowResource extends JsonResource
      */
     public function toArray($request)
     {
-        $ServicioActual = $this->EstanciaActual->Servicio ?? $this->ServicioIngreso;
+        $ServicioActual = $this->ServicioIngreso;
+
+        if($this->EstanciaActual->IdEstancia) {
+            $ServicioActual = $this->EstanciaActual->Servicio;
+        }
+
+
         return [
             'IdAtencion' => $this->IdAtencion,
             'IdPaciente' => $this->IdPaciente,

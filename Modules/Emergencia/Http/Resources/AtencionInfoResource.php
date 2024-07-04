@@ -140,6 +140,8 @@ class AtencionInfoResource extends JsonResource
             'NroActaDef' => $this->datosAdicionalesAlta->NroActaDef,
             'ProcQuirurgicos' => $this->datosAdicionalesAlta->ProcQuirurgicos,
             'ServicioEgreso' => $this->ServicioEgreso->Nombre,
+
+            'Alta' => $this->FechaEgreso? new AltaResource($this->AtencionAlta): null,
         ];
     }
 }

@@ -4,7 +4,7 @@ body {
 
     font-size: 12px;
 
-    font-family: "Verdana"  ;
+    font-family: "Verdana";
 }
 
 .h3 {
@@ -21,6 +21,8 @@ td {
 .text-right { text-align: right; }
 .text-justify { text-align: justify; }
 .text-bold { font-weight: bold; }
+.text-cursive { font-style: italic;  }
+
 .text-cursive { font-style: italic;  }
 
 .table {
@@ -51,4 +53,10 @@ td {
 
 .line {
     border-top: 1px solid #000000;
+
+}
+
+.paragraph {
+    margin: 12px 0;
+    display: block;
 }

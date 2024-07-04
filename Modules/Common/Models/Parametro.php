@@ -32,7 +32,10 @@ class Parametro extends ModelSIGH {
     public static function findKey($key)
     {
         $parts = explode('.', $key);
-        $param = Parametro::where('Tipo', $parts[0])->where('Codigo', $parts[1])->first();
+        $tipo = $parts[0];
+        $codigo = $parts[1];
+
+        $param = Parametro::where('Tipo', $tipo)->where('Codigo', $codigo)->first();
         return $param? $param->ValorTexto: null;
     }
 

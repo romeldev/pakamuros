@@ -57,7 +57,7 @@ export default [
             },
             {
                 path: "evoluciones/:IdEvolucion",
-                component: require('@moduleEmer/views/evolucion/index').default,
+                component: require('./views/evolucion/index.vue').default,
                 children: [
                     {
                         path: "",
@@ -73,6 +73,11 @@ export default [
                         path: "diagnosticos",
                         name: "emer.atencion.evolucion.diagnosticos",
                         component: require('@moduleEmer/views/evolucion/diagnosticos').default,
+                    },
+                    {
+                        path: "procedimientos",
+                        name: "emer.atencion.evolucion.procedimientos",
+                        component: require('@moduleEmer/views/evolucion/procedimientos').default,
                     },
                     {
                         path: "prescripcion",

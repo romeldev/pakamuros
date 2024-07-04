@@ -153,8 +153,6 @@ class AtencionController extends Controller
             'Procedimientos.Producto',
             'Procedimientos.Diagnostico',
             'odontoEvaluaciones',
-
-            
         ]);
 
         return new AtencionShowResource($atencion);

@@ -17,8 +17,6 @@ class CreateFarmRegeneracionesTable extends Migration
             $table->id();
             $table->unsignedBigInteger('IdAlmacen');
             $table->unsignedBigInteger('IdEmpleado');
-            $table->unsignedInteger('IdProducto')->nullable();
-            $table->boolean('Procesando')->default(true);
             $table->timestamps();
         });
     }

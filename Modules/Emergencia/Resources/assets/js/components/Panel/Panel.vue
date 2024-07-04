@@ -13,11 +13,32 @@
                         {{atencion.IdCuenta}}
                     </v-chip>
 
+
+
                     <span class="pt-1">
                         <b>{{ menu.text }}</b>
                     </span>
+
+
+                    <span class="ml-3">
+                        Alta: {{ ateEmTieneAlta }}
+                    </span>
+                    <span class="ml-3">
+                        Evo(edit): {{ evoEmEditable }}
+                    </span>
+
                     <v-spacer/>
 
+                    <v-btn
+                        icon
+                        class="mr-2"
+                        title="Ir a la atención de enfermería" 
+                        @click="goAtencionEnf()"
+                    >
+                        <v-avatar size="32">
+                            <img src="/img/icon/enfermera.png">
+                        </v-avatar>
+                    </v-btn>
 
                     <template v-for="(menu, key) in menus">
 
@@ -40,7 +61,6 @@
                             <v-icon>{{menu.icon}}</v-icon>
                         </v-btn>
                     </template>
-
                 </v-col>
                 <v-col cols="12" md="6">
                     <InfoLine
@@ -122,6 +142,12 @@ export default {
             this.drawer = false
         },
     },
+
+    methods: {
+        goAtencionEnf() {
+            window.open(`/spa/enfermeria/atencion/${this.atencion.IdAtencion}`, '_blank')
+        },
+    }
 }
 </script>
 

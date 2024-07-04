@@ -6,6 +6,7 @@ use App\Models\ModelBase;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use Awobaz\Compoships\Compoships;
 use Modules\Common\Models\Interconsulta;
+use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
@@ -45,7 +46,9 @@ class Evolucion extends ModelBase {
         'Antecedentes',
         'Secuencia',
 
-        'Prescripcion'
+        'Prescripcion',
+        'Extras',
+        'GeneraNuevoIngreso',
     ];
 
     protected $casts = [
@@ -56,7 +59,40 @@ class Evolucion extends ModelBase {
         'Fecha' => 'datetime',
         'Secuencia' => 'integer',
         'IdSignoVital' => 'integer',
+        'Extras' => 'array',
+        'GeneraNuevoIngreso' => 'boolean',
     ];
+
+    public function getExamenFisicoAttribute()
+    {
+        return [
+            'General' => $this->EFGeneral,
+            'Respiratorio' => $this->EFRespiratorio,
+            'Cardiovascular' => $this->EFCardiovascular,
+            'Abdomen' => $this->EFAbdomen,
+            'Neurologico' => $this->EFNeurologico,
+            'Genitourinario' => $this->EFGenitourinario,
+            'Locomotor' => $this->EFLocomotor,
+            'Otros' => $this->Otros,
+        ];
+    }
+
+
+    public function getPrescripcionItemsAttribute()
+    {
+        $value = trim($this->attributes['Prescripcion']?? '');
+
+        $lines = collect(explode("\n", $value))->filter(function($item){
+            return trim($item) != '';
+        })->toArray();
+
+        return $lines;
+    }
+
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, ['IdAtencion', 'SecuenciaEstancia'], ['IdAtencion', 'Secuencia']);
+    }
 
     public function servicio()
     {
@@ -159,6 +195,16 @@ class Evolucion extends ModelBase {
         return $this->hasMany(RecetaServ::class, 'IdEvolucion', 'IdEvolucion');
     }
 
+    public function procedimientos()
+    {
+        return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
+    public function evolucionProcedimientos()
+    {
+        return $this->hasMany(AtencionProcedimiento::class, 'IdEvolucion', 'IdEvolucion');
+    }
+
 
     public function saveData($request)
     {
@@ -167,14 +213,38 @@ class Evolucion extends ModelBase {
         $this->SecuenciaEstancia = $request->SecuenciaEstancia;
         $this->IdServicio = $request->IdServicio;
         $this->IdMedico = $request->IdMedico;
-
         $this->Motivo = $this->Atencion->triajeIngreso->MotivoConsulta;
 
         $this->save();
 
+        $this->generaNuevoIngreso();
+
         $this->copiarDiagnosticosPrevios();
 
         return $this;
+    }
+
+    public function generaNuevoIngreso() {
+        // verificar cuantas horas han pasado desde el ingreso al establecimiento
+        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
+        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
+
+        if($horasTranscurridas >= 24) {
+            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
+            $nuevoIngresoExiste = $this->Atencion->Evoluciones()
+                ->where('GeneraNuevoIngreso', true)
+                ->where('IdEvolucion', '<>', $this->IdEvolucion)
+                ->exists();
+
+            if($nuevoIngresoExiste===false) {
+                $this->GeneraNuevoIngreso = true;
+            }else {
+                $this->GeneraNuevoIngreso = false;
+            }
+        }else {
+            $this->GeneraNuevoIngreso = false;
+        }
+        $this->save();
     }
 
     public function updateData($request)
@@ -205,9 +275,17 @@ class Evolucion extends ModelBase {
         $this->Relato = $request->Relato;
         $this->Antecedentes = $request->Antecedentes;
         $this->Secuencia = $request->Secuencia;
-        $this->Prescripcion = $request->Prescripcion;
+        // $this->Prescripcion = $request->Prescripcion;
 
         $this->IdSignoVital = $request->IdSignoVital;
+
+
+        // Datos extras
+        $extras = $this->Extras;
+        $extras['Rams'] = $request->Rams;
+        $extras['Transfusiones'] = $request->Transfusiones;
+        $this->Extras = $extras;
+
         $this->save();
 
         if($isNew) {
@@ -326,6 +404,7 @@ class Evolucion extends ModelBase {
             ];
         }
 
+
         // ELIMINAR DIAGNOSTICOS
         $deletes = $this->evolucionDiagnosticos()->delete();
 
@@ -344,6 +423,9 @@ class Evolucion extends ModelBase {
         $deletes = $this->evolucionRecetasServ->each(function(RecetaServ $receta){
             $receta->removeData();
         });
+
+        // ELIMINAR PROCEDIMIENTOS EJECUTADOS EN LA EVOLUCION
+        $deletes = $this->evolucionProcedimientos()->delete();
 
         $deleted = $this->delete();
 

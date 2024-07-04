@@ -14,26 +14,43 @@ class Regeneracion extends ModelBase
     protected $fillable     = [
         'IdAlmacen',
         'IdEmpleado',
-        'IdProducto',
-        'Procesando',
     ];
 
     protected $casts = [
         'IdAlmacen' => 'integer',
         'IdEmpleado' => 'integer',
-        'IdProducto' => 'integer',
-        'Procesando' => 'boolean',
     ];
 
-    public function producto(){
+    public function scopeProcesando($query)
+    {
+        return $query->whereHas('pendientes');
+    }
+
+    public function producto()
+    {
         return $this->belongsTo(CatalogoBienInsumo::class, 'IdProducto');
     }
 
-    public function almacen(){
+    public function almacen()
+    {
         return $this->belongsTo(FarmAlmacen::class, 'IdAlmacen');
     }
 
-    public function empleado(){
+    public function empleado()
+    {
         return $this->belongsTo(User::class, 'IdEmpleado');
+    }
+
+    public function detalles()
+    {
+        return $this->hasMany(RegeneracionDetalle::class, 'IdRegeneracion');
+    }
+
+    public function pendientes(){
+        return $this->hasMany(RegeneracionDetalle::class, 'IdRegeneracion')->where('Procesando', true);
+    }
+
+    public function procesados(){
+        return $this->hasMany(RegeneracionDetalle::class, 'IdRegeneracion')->where('Procesando', false);
     }
 }

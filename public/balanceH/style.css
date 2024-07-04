@@ -1,0 +1,83 @@
+
+
+/*body {
+
+    font-size: 4pt;
+    font-family: "Verdana"  ;
+}*/
+body {
+    background-color: white;
+    color: black;
+
+    font-size: 12px;
+
+    font-family: "Verdana"  ;
+}
+
+.h3 {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    /*border: 100px black solid; */
+}
+
+td {
+    padding: 1px;
+    text-align: center;
+}
+
+table, td, th {
+    border: 1px solid;
+}
+
+/* table, td.no-border {
+    border: none !important;
+} */
+
+table, td.nb {
+    border: none !important;
+}
+
+table, td.no-padding {
+    padding: 0px !important;
+}
+
+td.text-left {
+    text-align: left !important;
+}
+
+td.text-right {
+    text-align: right !important;
+}
+
+
+.dx-descrip {
+    display: inline-block !important;
+    max-height: 1em !important;
+    overflow: hidden !important;
+}
+
+.vertical-text {
+    writing-mode: vertical-lr; /* Cambiar a vertical-rl si necesitas la orientación en sentido contrario */
+    text-orientation: mixed;
+    white-space: nowrap; /* Esto evita que el texto se divida en múltiples líneas */
+}
+
+.dark {
+    background-color: #DDDDDD;
+}
+
+.bold {
+    font-weight: bold !important;
+}
+
+.bn{
+    border: none; 
+}
+.bg-grey {
+    background: rgb(188, 188, 188);
+}

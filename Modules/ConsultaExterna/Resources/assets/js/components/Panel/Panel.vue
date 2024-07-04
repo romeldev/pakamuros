@@ -68,8 +68,6 @@
                     </template>
                     <span>{{menu.text}}</span>
                 </v-tooltip>
-
-
             </template>
 
         </v-bottom-navigation>

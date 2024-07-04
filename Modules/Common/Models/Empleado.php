@@ -294,4 +294,21 @@ class Empleado extends ModelSIGH
             $this->Medico->delete();
         }
     }
+
+
+    public function getUserAbrevAttribute()
+    {
+        $values[] = explode(' ', $this->Nombres)[0];
+
+        $values[] = " ";
+
+        if($this->ApellidoPaterno) {
+            $values[] = substr($this->ApellidoPaterno, 0, 1);
+        }
+        if($this->ApellidoMaterno) {
+            $values[] = substr($this->ApellidoMaterno, 0, 1);
+        }
+
+        return implode('', $values);
+    }
 }

@@ -66,7 +66,7 @@ export default {
     data() {
         return {
             icon: 'mdi-chart-line-variant',
-            title: 'EVOLUCIONES',
+            title: 'EVOLUCIONES3',
             loading: false,
             evolucion: null,
         }

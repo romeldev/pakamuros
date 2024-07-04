@@ -110,7 +110,7 @@ trait FuaBuilder
         $this->IdModalidadAtencion = ModalidadAtencion::ATENCION_DIRECTA;
         $this->CpAutorizacion = null;
         $this->CpMonto = null;
-        $this->CodigoPrestacion = $this->Atencion->calCodigoPrestacional();
+        $this->CodigoPrestacion = $this->calCodigoPres();
         
         // Hospitalizacion
         $this->FechaIngresoHos = null;
@@ -326,11 +326,27 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
-            return null;
+            return $this->Atencion->ServicioEgreso->codigoServicioRenaes;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
             dd('calCodigoUps hosp');
+        }
+    }
+
+    public function calCodigoPres()
+    {
+        if ($this->Atencion->IdTipoServicio == TipoServicio::CONSULTA_EXTERNA) {
+            // dd($this->ServicioIngreso->CodigoPrestacional->toArray());
+            return $this->Atencion->ServicioIngreso->CodigoPrestacional->FuaCodigoPrestacion;
+        }
+
+        if ($this->Atencion->IdTipoServicio == TipoServicio::EMERGENCIA) {
+            return $this->Atencion->ServicioEgreso->CodigoPrestacional->FuaCodigoPrestacion;
+        }
+
+        if ($this->Atencion->IdTipoServicio == TipoServicio::HOSPITALIZACION) {
+            return null;
         }
     }
 
@@ -344,11 +360,6 @@ trait FuaBuilder
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
             return collect([]);
-            dd('calDiagnosticos emer');
-            $evolucionDiagnosticos = $this->EvolucionDiagnosticos;
-            // Agrupar por el atributo CodigoDX
-            $grupos = $evolucionDiagnosticos->unique('IdDiagnostico')->values();
-            return $grupos;
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
@@ -487,11 +498,32 @@ trait FuaBuilder
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
-            return collect([]);
-            dd('calSmis - emer');
+            $sv = $this->Atencion->ultimosSignosVitalesEnf;
+            if($sv->Peso){
+                $data[] = [
+                    'Codigo' => '003',
+                    'Resultado' => $sv->Peso,
+                ];
+            }
+
+            if($sv->Talla){
+                $data[] = [
+                    'Codigo' => '004',
+                    'Resultado' => $sv->Talla,
+                ];
+            }
+
+            if($sv->Presion){
+                $data[] = [
+                    'Codigo' => '301',
+                    'Resultado' => $sv->Presion
+                ];
+            }
+            return collect($data);
         }
 
         if($this->Atencion->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
+            return collect([]);
             dd('calSmis - hosp');
         }
     }
@@ -499,14 +531,13 @@ trait FuaBuilder
     public function calEmpleadoResponsable()
     {
         if($this->Atencion->IdTipoServicio==TipoServicio::CONSULTA_EXTERNA) {
-            // return $this->Atencion->MedicoIngreso;
             $medico = Medico::find($this->Atencion->IdMedicoIngreso);
             return $medico->Empleado;
         }
 
-        if($this->IdTipoServicio==TipoServicio::EMERGENCIA) {
-            return null;
-            dd('calIdResponsable - emer');
+        if($this->Atencion->IdTipoServicio==TipoServicio::EMERGENCIA) {
+            $medico = Medico::find($this->Atencion->UltimaEstancia->IdMedicoRecibe);
+            return $medico;
         }
 
         if($this->IdTipoServicio==TipoServicio::HOSPITALIZACION) {
@@ -524,7 +555,4 @@ trait FuaBuilder
             return Sexo::FEMENINO;
         }
     }
-
-
-
 }

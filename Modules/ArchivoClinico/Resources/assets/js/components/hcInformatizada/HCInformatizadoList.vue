@@ -12,11 +12,7 @@
                         <v-text-field label="N° Cuenta" v-model="form.idCuenta" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
-                    <v-col cols="12" md="2">
-                        <v-autocomplete dense hide-details v-model="form.medicoId" label="Médico" outlined :items="medicos"
-                            item-value="IdMedico" clearable @change="getData()" @keydown.enter="getData()">
-                        </v-autocomplete>
-                    </v-col>
+                  
                     <v-col cols="12" md="2">
                         <v-autocomplete dense hide-details v-model="form.especialidadId" label="Especialidad" outlined
                             :items="especialidades" clearable @change="getData()" @keydown.enter="getData()">

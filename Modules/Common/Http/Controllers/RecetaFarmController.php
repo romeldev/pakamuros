@@ -126,4 +126,20 @@ class RecetaFarmController extends Controller
         ]);
         return $pdf->inline();
     }
+
+
+    public function receta(Request $request, RecetaFarm $recetaFarm)
+    {
+        $receta = $recetaFarm;
+        $view = view('common::reports.receta.receta', compact('receta'))->render();
+        if($request->format=='html') return $view;
+        
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 }

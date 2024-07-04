@@ -15,7 +15,6 @@ class AlterSaldoCalcView extends Migration
     public function up()
     {
         DB::connection('sigh')->statement("ALTER VIEW SaldoCalcView AS
-        ALTER VIEW SaldoCalcView AS
         WITH Registros AS (
                 SELECT DET.Cantidad, DET.MovTipo, DET.idProducto, DET.Lote, DET.IdTipoSalidaBienInsumo, MOV.idAlmacenDestino,
 		MOV.idAlmacenOrigen, MOV.fechaCreacion, DET.Precio

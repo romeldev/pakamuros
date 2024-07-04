@@ -75,4 +75,14 @@ class CuentaAtencion extends ModelSIGH {
     {
         return $this->hasMany(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion');
     }
+
+    public function getIdCuentaAttribute()
+    {
+        return $this->IdCuentaAtencion;
+    }
+
+    public function setIdCuentaAttribute($value)
+    {
+        $this->attributes['IdCuentaAtencion'] = $value;
+    }
 }

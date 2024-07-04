@@ -1,16 +1,27 @@
 <template>
     <v-row>
-        <!-- menu -->
         <v-col cols="4">
             <v-card outlined>
                 <v-card-subtitle class="d-flex py-2">
                     <v-icon left>mdi-chart-line-variant</v-icon>
                     <span>EVOLUCIONES</span>
                     <v-spacer></v-spacer>
-                    <v-btn rounded class="ml-3" x-small color="primary" @click="openNuevaEvolucion()">
-                        <v-icon small left>mdi-plus</v-icon> Nuevo
+                    <v-btn rounded class="ml-3 info" x-small
+                        @click="openNuevaEvolucion()"
+                        v-if="evoluciones.length && !ateEmTieneAlta"
+                    >
+                        <v-icon small left>mdi-plus</v-icon> NUEVA
                     </v-btn>
-                    <EvolucionNueva ref="EvolucionNueva" />
+                    
+                    <v-btn rounded class="emergencia" x-small
+                        @click="openNuevaEvolucion()"
+                        v-if="evoluciones.length==0 && !ateEmTieneAlta"
+                    >
+                        <v-icon small left>mdi-folder-open</v-icon> HISTORIA
+                    </v-btn>
+
+
+                    <EvolucionNueva ref="EvolucionNueva" @submited="handleEvolucionNueva" />
                 </v-card-subtitle>
                 <v-divider class="ma-0"></v-divider>
 
@@ -19,7 +30,7 @@
                         active-class="primary lighten-4"
                     >
                         <template v-for="estancia in items">
-                            <v-subheader :key="estancia.Secuencia">{{ estancia.Servicio }}</v-subheader>
+                            <v-subheader :key="`sh-${estancia.Secuencia}`">{{ estancia.Servicio }}</v-subheader>
                             <v-divider :key="`divider-${estancia.Secuencia}`" class="ma-0"></v-divider>
 
                             <template v-for="evolucion in estancia.evoluciones">
@@ -29,13 +40,16 @@
                                         router
                                         exact
                                         :to="{ name: `emer.atencion.evolucion.${buttonName || 'consulta'}`, params: { IdEvolucion: evolucion.IdEvolucion } }"
+                                        style="text-decoration: none;"
                                     >
                                         <v-list-item-content>
-                                            <v-list-item-title>
+                                            <v-list-item-title class="d-flex">
                                                 {{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm') }}
+                                                <v-spacer></v-spacer>
+                                                <v-chip x-small class="emergencia" dark v-if="evolucion.IdEvolucion==evolucionCero.IdEvolucion">Historia</v-chip>
                                             </v-list-item-title>
                                             <v-list-item-subtitle class="text--primary">
-                                                IdEvolucion: {{ evolucion.IdEvolucion }}
+                                                ID: {{ evolucion.IdEvolucion }}
                                             </v-list-item-subtitle>
                                             <v-list-item-subtitle>
                                                 {{ evolucion.Medico }}
@@ -54,22 +68,34 @@
         <!-- actions and content -->
         <v-col cols="8">
             <v-row>
+                <!-- Menu Evolucion -->
                 <v-col cols="12">
-                    <v-btn-toggle
-                        v-model="buttonIndex"
-                        mandatory
-                        >
-                        <v-btn v-for="(button, key) in buttons"
-                            :key="key"
-                            :to="{name: `emer.atencion.evolucion.${button.name}`, params:{ IdEvolucion: $route.params.IdEvolucion } }"
-                            router
-                            :disabled="$route.params.IdEvolucion==0"
-                        >
-                            <v-icon>{{ button.icon }}</v-icon>
-                        </v-btn>
+                    <v-bottom-navigation dense
+                        v-model="btnNav"
+                        color="primary"
+                    >
+                        <template v-for="(menu, key ) in menus">
+                            <v-btn v-if="!$vuetify.breakpoint.smAndDown" :key="`btn-${key}`"
+                                @click="navigateTo(menu.name)"
+                            >
+                                <span v-if="!$vuetify.breakpoint.smAndDown">{{ menu.title }}</span>
+                                <v-icon>{{ menu.icon }}</v-icon>
+                            </v-btn>
 
-                    </v-btn-toggle>
-                    <!-- btnName: {{ buttonName }} -->
+                            <v-tooltip :key="`tooltop-${key}`" bottom v-else>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn
+                                        v-bind="attrs"
+                                        v-on="on"
+                                        @click="navigateTo(menu.name)"
+                                    >
+                                        <v-icon>{{ menu.icon }}</v-icon>
+                                    </v-btn>
+                                </template>
+                                <span>{{menu.title}}</span>
+                            </v-tooltip>
+                        </template>
+                    </v-bottom-navigation>
                 </v-col>
                 <v-col cols="12">
                     <router-view />
@@ -91,16 +117,15 @@ export default {
 
     data() {
         return {
-
             selectedGroups: null,
 
-            buttonIndex: null,
+            btnNav: null,
 
-            buttons: [
-                { title: 'Atencion', name: 'consulta', icon: 'mdi-information' },
-                { title: 'Diagnosticos', name: 'diagnosticos', icon: 'mdi-emoticon-sick-outline' },
+            menus: [
+                { title: 'Atencion', name: 'consulta', icon: 'mdi-clipboard-text-outline' },
+                { title: 'Diagnosticoss', name: 'diagnosticos', icon: 'mdi-loupe' },
+                { title: 'Procedimientos', name: 'procedimientos', icon: 'mdi-hammer-screwdriver' },
                 { title: 'Prescripcion', name: 'prescripcion', icon: 'mdi-prescription' },
-                // { title: 'Dietas', name: 'dietas', icon: 'mdi-food' },
                 { title: 'Medicamentos', name: 'recetas', icon: 'mdi-pill' },
                 { title: 'Solicitudes', name: 'solicitudes', icon: 'mdi-ab-testing' },
                 { title: 'Interconsultas', name: 'interconsultas', icon: 'mdi-handshake' },
@@ -108,15 +133,21 @@ export default {
         }
     },
 
+    mounted() {
+        const menuIndex = this.menus.findIndex((menu) => `emer.atencion.evolucion.${menu.name}` === this.$router.currentRoute.name)
+        this.btnNav = menuIndex || 0
+        
+    },
+
     computed: {
         buttonName() {
-            return this.buttons[this.buttonIndex]?.name || null
+            return this.menus[this.btnNav]?.name || null
         },
 
         ...mapState({
             atencion: state => state.emergencia.atencion.atencion,
-            evoluciones: state => state.emergencia.atencion.atencion.Evoluciones,
-            estancias: state => state.emergencia.atencion.atencion.Estancias,
+            evoluciones: state => state.emergencia.atencion.evoluciones,
+            estancias: state => state.emergencia.atencion.estancias,
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
@@ -124,6 +155,7 @@ export default {
 
         ...mapGetters({
             estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
+            evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
         }),
 
         items() {
@@ -134,9 +166,26 @@ export default {
                 }
             })
         },
+
+        hasEvoluciones() {
+            return this.evoluciones.length > 0
+        },
     },
 
     methods: {
+
+
+        navigateTo(name) {
+            const routeName = `emer.atencion.evolucion.${name}`
+
+            const currentRoute = this.$router.currentRoute
+            // Comprueba si la ruta a la que intentas navegar es diferente de la ruta actual
+            if (currentRoute.name !== routeName) {
+                // Utiliza router.replace en lugar de router.push
+                this.$router.replace({ name: routeName })
+            }
+        },
+
         openNuevaEvolucion() {
             const evolucion = {
                 IdAtencion: this.atencion.IdAtencion,
@@ -148,6 +197,24 @@ export default {
 
             this.$refs.EvolucionNueva.open(evolucion)
         },
+
+        handleEvolucionNueva(data) {
+            // console.log('handleEvolucionNueva', data)
+
+            // Agregar evolucion al store de la atencion
+            this.$store.commit('emergencia/atencion/ADD_EVOLUCION', data)
+
+            this.btnNav = 0
+
+            const config = {
+                name: 'emer.atencion.evolucion.consulta',
+                params: {
+                    id: data.IdAtencion,
+                    IdEvolucion: data.IdEvolucion,
+                }
+            }
+            this.$router.replace(config)
+        }
     }
 }
 </script>

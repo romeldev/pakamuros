@@ -976,7 +976,7 @@ class CommonController extends Controller
     }
 
 
-    public function getMetaAuditoriaList($request)
+    private function getMetaAuditoriaList($request)
     {
         $data['empleados'] = Empleado::displaySelect();
 
@@ -988,5 +988,22 @@ class CommonController extends Controller
         $data['indicadores'] = RptIndicador::with(['Tipo'])->where('Activo', 1)->get();
 
         return response()->json($data);
+    }
+
+    private function getMetaEnfermeroForm(Request $request)
+    {
+        $idTipoEmpleado = 19;
+
+        // Consulta para obtener los empleados con IdTipoEmpleado = 19 y la descripción de tipoEmpleado
+        $enfermeros = Empleado::where('Empleados.IdTipoEmpleado', $idTipoEmpleado)
+            ->join('TiposEmpleado', 'Empleados.IdTipoEmpleado', '=', 'TiposEmpleado.IdTipoEmpleado')
+            ->orderBy('Empleados.ApellidoPaterno', 'desc')
+            ->select(
+                'Empleados.IdEmpleado as value',
+                DB::raw("CONCAT(Empleados.ApellidoPaterno, ' ', Empleados.ApellidoMaterno, ' ', Empleados.Nombres) as text")
+            )
+            ->get();
+
+        return response()->json(['enfermeros' => $enfermeros]);
     }
 }

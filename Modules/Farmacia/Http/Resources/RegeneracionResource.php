@@ -16,19 +16,14 @@ class RegeneracionResource extends JsonResource
     public function toArray($request)
     {
         return [
-           'id' => $this->id,
-           'IdAlmacen' => $this->IdAlmacen,
-           'IdEmpleado' => $this->IdEmpleado,
-           'IdProducto' => $this->IdProducto,
-           'Procesando' => $this->Procesando,
-           'Estado' => $this->Procesando ? 'Procesando' : 'Completado',
-           'EstadoColor' => $this->Procesando ? 'error' : 'success',
-           'Producto' => optional($this->Producto)->Nombre,
-           'Codigo' => optional($this->Producto)->Codigo,
-           'Almacen' => $this->Almacen->descripcion,
-           'Usuario' => $this->Empleado->ApellidosNombres,
-           'FechaInicio' => $this->created_at->format('Y-m-d H:i:s'),
-           'FechaFin' => $this->updated_at->format('Y-m-d H:i:s'),
+            'id' => $this->id,
+            'IdAlmacen' => $this->IdAlmacen,
+            'IdEmpleado' => $this->IdEmpleado,
+            'Almacen' => $this->Almacen->descripcion,
+            'Usuario' => $this->Empleado->ApellidosNombres,
+            'FechaInicio' => $this->created_at->format('Y-m-d H:i:s'),
+            'FechaFin' => $this->updated_at->format('Y-m-d H:i:s'),
+            'Detalles' => RegeneracionDetResource::collection($this->Detalles)
         ];
     }
 }
