@@ -348,8 +348,8 @@ export default {
         respHeaders() {
             let items = [
                 { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
-                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Codigo", value: "Codigo", sortable: true, "width": "5rem" },
+                { text: "NombreProducto", value: "Nombre", sortable: true },
                 { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "F.Venc", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "TipoSalida", value: "TipoSalida", sortable: false, "width": "5rem" },
