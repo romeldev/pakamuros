@@ -20,12 +20,12 @@
                     </span>
 
 
-                    <span class="ml-3">
+                    <!-- <span class="ml-3">
                         Alta: {{ ateEmTieneAlta }}
                     </span>
                     <span class="ml-3">
                         Evo(edit): {{ evoEmEditable }}
-                    </span>
+                    </span> -->
 
                     <v-spacer/>
 
