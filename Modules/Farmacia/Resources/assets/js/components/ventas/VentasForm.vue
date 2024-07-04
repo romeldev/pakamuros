@@ -184,7 +184,7 @@
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
