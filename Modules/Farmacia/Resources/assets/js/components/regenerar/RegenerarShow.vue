@@ -1,5 +1,5 @@
 <template>
-    <v-dialog v-model="dialog" width="50rem" persistent>
+    <v-dialog v-model="dialog" width="60rem" persistent>
         <v-card>
             <v-card-title>EJECUTAR REGENERACIÓN DE FARMACIA
                 <v-btn elevation="0" x-small @click="closeForm" :disabled="form.busy" color="error" title="Cerrar" fab
@@ -66,6 +66,7 @@ export default {
             { text: 'Estado', value: 'Estado' },
             { text: 'Producto', value: 'Producto' },
             { text: 'Codigo', value: 'Codigo' },
+            { text: 'Saldo', value: 'Saldo' },
             { text: 'FechaInicio', value: 'FechaInicio' },
             { text: 'FechaFin', value: 'FechaFin' },
         ]
