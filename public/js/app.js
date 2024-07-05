@@ -250597,7 +250597,7 @@ var render = function render() {
       },
       expression: "tab"
     }
-  }, [_c("v-tab", [_vm._v("Servicios")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia")]), _vm._v(" "), _c("v-tab", [_vm._v("Consolidado")]), _vm._v(" "), _c("v-tab", [_vm._v("Resumen")]), _vm._v(" "), _c("v-tab", [_vm._v("Reembolso")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia-Donaciones")])], 1), _vm._v(" "), _vm.cabecera ? _c("v-tabs-items", {
+  }, [_c("v-tab", [_vm._v("Servicios")]), _vm._v(" "), _c("v-tab", [_vm._v("Farmacia")]), _vm._v(" "), _c("v-tab", [_vm._v("Consolidado")]), _vm._v(" "), _c("v-tab", [_vm._v("Resumen")])], 1), _vm._v(" "), _vm.cabecera ? _c("v-tabs-items", {
     model: {
       value: _vm.tab,
       callback: function callback($$v) {
@@ -250633,7 +250633,7 @@ var render = function render() {
         return _vm.close();
       }
     }
-  })], 1), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Reembolso\n              ")]), _vm._v(" "), _c("v-tab-item", [_vm._v("\n                Farmacia-Donaciones\n              ")])], 1) : _vm._e()], 1)], 1)], 1)], 1)], 1);
+  })], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;

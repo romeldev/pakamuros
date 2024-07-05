@@ -221,8 +221,8 @@
                 <v-tab>Farmacia</v-tab>
                 <v-tab>Consolidado</v-tab>
                 <v-tab>Resumen</v-tab>
-                <v-tab>Reembolso</v-tab>
-                <v-tab>Farmacia-Donaciones</v-tab>
+                <!--v-tab>Reembolso</v-tab>
+                <v-tab>Farmacia-Donaciones</v-tab-->
             </v-tabs>
             <v-tabs-items v-model="tab" v-if="cabecera">
                 <v-tab-item class="mb-2">
@@ -243,12 +243,12 @@
                             :cabecera="cabecera" 
                             @closeModal="close()" />
                 </v-tab-item>
-                <v-tab-item>
+                <!--v-tab-item>
                   Reembolso
                 </v-tab-item>
                 <v-tab-item>
                   Farmacia-Donaciones
-                </v-tab-item>
+                </v-tab-item-->
             </v-tabs-items>
           </v-col>
         </v-row>
