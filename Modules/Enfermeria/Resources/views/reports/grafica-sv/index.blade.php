@@ -105,7 +105,6 @@
             @endforeach
 
             @include('enfermeria::reports.grafica-sv.linea-control')
-
         </svg>
 
         <table class="table ">

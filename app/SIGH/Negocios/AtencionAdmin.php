@@ -166,8 +166,8 @@ class AtencionAdmin extends Atencion {
         $this->atencionDiagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
         $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
 
-        $triaje->IdAtencion = $this->IdAtencion;
-        $triaje->save();
+        // $triaje->IdAtencion = $this->IdAtencion;
+        // $triaje->save();
 
         // 1. Copiar los signos vitales a los de enfermeria
         $this->copySvToEnfermeria($triaje->Ingreso->SignosVitales);
