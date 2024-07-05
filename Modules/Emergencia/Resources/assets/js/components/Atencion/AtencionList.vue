@@ -214,11 +214,11 @@ export default {
     methods: {
 
         mostrarAlerta(item) {
+            console.log('mostrarAlerta', item)
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
-
             if(item.EstadoCuenta=='Abierto'){
-                if(servicioActual.EsTriaje){
+                if(servicioActual && servicioActual.EsTriaje){
                     return horasTranscurridas >= 6
                 }else{
                     return horasTranscurridas >= 12
@@ -231,7 +231,7 @@ export default {
         colorAlerta(item) {
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
-            const esTriaje = servicioActual.EsTriaje
+            const esTriaje = servicioActual?.EsTriaje || false
 
             if(esTriaje < 12) {
                 return 'orange'

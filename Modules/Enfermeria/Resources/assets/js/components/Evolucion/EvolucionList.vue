@@ -10,7 +10,7 @@
                 v-if="!readMode"
                 :disabled="!itemsLoaded"
             >
-                <v-icon small left>mdi-plus</v-icon> Nuevo
+                <v-icon small left>mdi-plus</v-icon> Nuevo2
             </v-btn>
         </v-card-subtitle>
         <v-card-text class="pa-0">
@@ -76,7 +76,7 @@ export default {
     data() {
         return {
             icon: 'mdi-chart-line-variant',
-            title: 'EVOLUCIONES',
+            title: 'EVOLUCIONES2',
             loading: false,
             apiResource: `/enfermeria/evoluciones`,
 

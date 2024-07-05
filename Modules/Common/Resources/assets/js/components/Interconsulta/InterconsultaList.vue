@@ -60,8 +60,11 @@
                             <v-list-item @click="clickCrud('delete', item, index )" v-if="item.Estado==1 && !readMode">
                                 <v-list-item-title class="error--text">Eliminar</v-list-item-title>
                             </v-list-item>
-                            <v-list-item @click="generateTickent(item)">
+                            <v-list-item @click="generaTicket(item)">
                                 <v-list-item-title>Ticket</v-list-item-title>
+                            </v-list-item>
+                            <v-list-item @click="generaFormato(item)">
+                                <v-list-item-title>Formato</v-list-item-title>
                             </v-list-item>
                             <v-list-item @click="generateReport(item)" v-if="item.Estado==2">
                                 <v-list-item-title>Reporte</v-list-item-title>
@@ -121,8 +124,12 @@ export default {
 
     methods: {
 
-        generateTickent(item) {
+        generaTicket(item) {
             window.open(`/common/interconsultas/${item.IdInterconsulta}/ticket`, '_blank')
+        },
+
+        generaFormato(item) {
+            window.open(`/common/interconsultas/${item.IdInterconsulta}/formato`, '_blank')
         },
 
         generateReport(item) {

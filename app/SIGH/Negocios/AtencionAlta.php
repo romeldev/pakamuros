@@ -148,7 +148,6 @@ class AtencionAlta extends Atencion {
     //OK
     public function saveDatosAdicionalesAlta()
     {
-
         $this->datosAdicionalesAlta->Pronostico = $this->request->Pronostico;
         $this->datosAdicionalesAlta->RecomendacionesyTratamiento = $this->request->RecomendacionesyTratamiento;
         $this->datosAdicionalesAlta->EnfermedadActual = $this->request->EnfermedadActual;
@@ -245,45 +244,6 @@ class AtencionAlta extends Atencion {
         $this->cuenta->IdUsuarioModifica = auth()->id();
         $this->cuenta->save();
         // dd('cuenta', $this->cuenta->toArray());
-    }
-
-    public function saveAtencionDatosAdicionales2()
-    {
-        $this->datosAdicionales->IdMedicoRespNacimiento = $this->request->IdMedicoRespNacimiento;
-        $this->datosAdicionales->IdTipoReferenciaDestino = $this->request->IdTipoReferenciaDestino;
-
-        if($this->request->IdTipoReferenciaDestino==1){ // es minsa
-            $this->datosAdicionales->IdEstablecimientoDestino = $this->request->IdEstablecimientoDestino;
-            $this->datosAdicionales->IdEstablecimientoNoMinsaDestino = null;
-        }else {
-            $this->datosAdicionales->IdEstablecimientoDestino = null;
-            $this->datosAdicionales->IdEstablecimientoNoMinsaDestino = $this->request->IdEstablecimientoDestino;
-        }
-
-        $this->datosAdicionales->TieneNecropsia = $this->request->TieneNecropsia? true: false;
-        $this->datosAdicionales->HuboInfeccionIntraHospitalaria = false; //TODO: verificar como se genera
-        $this->datosAdicionales->NroReferenciaDestino = $this->request->NroReferenciaDestino;
-
-        if($this->servicioEgreso->UsaFUA) {
-
-            if( ($this->datosAdicionales->IdSiaSis==0 || trim($this->datosAdicionales->SisCodigo)=='') && parametro(302) == 'S'){
-                $paciente = $this->paciente;
-                $filiacion = SisFiliacion::buscarPorPaciente(
-                    $paciente->PrimerNombre,
-                    $paciente->SegundoNombre,
-                    $paciente->ApellidoPaterno,
-                    $paciente->ApellidoMaterno,
-                    $paciente->FechaNacimiento,
-                );
-
-                if($filiacion) {
-                    $this->datosAdicionales->IdSiaSis = $filiacion->idSiasis;
-                    $this->datosAdicionales->SisCodigo = $filiacion->Codigo;
-                }
-            }
-        }
-
-        dd('datosAdicionales', $this->datosAdicionales->toArray());
     }
 
     public function saveDiagnosticos($IdClasificacion, $diagnosticos)

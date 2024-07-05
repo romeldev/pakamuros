@@ -1,0 +1,13 @@
+{
+    "name": "Acogida",
+    "alias": "acogida",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\Acogida\\Providers\\AcogidaServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

@@ -74,7 +74,7 @@
                                         <v-col cols="12">
                                             <v-select dense outlined
                                                 :items="meta.especialidades"
-                                                label="Especialidad"
+                                                label="Servicio"
                                                 v-model="form.IdEspecialidad"
                                                 hide-details="auto"
                                                 :error="form.errors.has('IdEspecialidad')"
@@ -86,7 +86,7 @@
                                         <v-col cols="12">
                                             <v-select dense outlined
                                                 :items="meta.servicios"
-                                                label="Servicio"
+                                                label="Consultorio"
                                                 v-model="form.IdServicioIngreso"
                                                 hide-details="auto"
                                                 :error="form.errors.has('IdServicioIngreso')"

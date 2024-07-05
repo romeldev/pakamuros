@@ -118,8 +118,10 @@ class Servicio extends ModelSIGH {
         });
     }
 
-
-    public function codigosPrestacionales()
+    public function getGeneraFuaEnCitaAttribute()
+    {
+        return !!$this->UsaGalenHos;
+    }    public function codigosPrestacionales()
     {
         return $this->hasMany(ServicioCodPrestacional::class, 'idservicio', 'IdServicio');
     }
@@ -138,7 +140,7 @@ class Servicio extends ModelSIGH {
 
     public function tipoServicio()
     {
-        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio');
+        return $this->belongsTo(TipoServicio::class, 'IdTipoServicio', 'IdTipoServicio')->withDefault();
     }
 
     public function tipoEdadd()

@@ -13,7 +13,7 @@
 
             :IdEvolucion="evolucion.IdEvolucion"
 
-            :readMode="!esEvolucionActual"
+            :readMode="!evoEmEditable"
         />
     </div>
 
@@ -56,12 +56,6 @@ export default {
         ...mapGetters({
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
-
-        esEvolucionActual(){
-            const esMedicoDeEvolucion = this.evolucion.IdMedico == this.$user().IdMedico
-            const esEvolucionActual = this.evolucion.IdEvolucion == this.evolucionActual.IdEvolucion
-            return esEvolucionActual && esMedicoDeEvolucion
-        },
     },
 
     watch: {

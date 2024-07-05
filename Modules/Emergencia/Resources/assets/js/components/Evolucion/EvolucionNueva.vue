@@ -110,19 +110,7 @@ export default {
             try {
                 this.saving = true
                 const {data} = await this.form.post(`/emergencia/evoluciones`)
-
-                // agregar evolucion al listado de evoluciones en la atencion
-                this.$store.commit('emergencia/atencion/ADD_EVOLUCION', data.data)
-
-                // navegar a la evolucion creada con la accion "consulta"
-                this.$router.push({
-                    name: 'emer.atencion.evolucion.consulta',
-                    params: {
-                        id: data.data.IdAtencion,
-                        IdEvolucion: data.data.IdEvolucion,
-                    }
-                })
-
+                this.$emit('submited', data.data)
                 this.close()
             } catch (error) {
                 this.$toast('error', error.message)

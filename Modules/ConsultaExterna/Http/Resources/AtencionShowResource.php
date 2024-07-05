@@ -143,8 +143,8 @@ class AtencionShowResource extends JsonResource
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
 
             //ESTANCIA ACTUAL
-            'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
-
+            // 'EstanciaActual' => new EstanciaResource($this->EstanciaActual),
+            'EstanciaActual' => $this->EstanciaActual,
 
             'IdTipoCondicionAlEstab' => $this->IdTipoCondicionALEstab? : Paciente::calCondEstab($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion),
             'IdTipoCondicionAlServicio' => $this->IdTipoCondicionAlServicio ? : Paciente::calCondServ($this->IdPaciente, $this->FechaHoraIngreso, $this->IdAtencion, $this->IdServicioIngreso),

@@ -9,7 +9,7 @@ use App\Traits\HasAudit;
 
 class OrdenServicioPago extends ModelSIGH {
 
-    use HasAudit;
+    // use HasAudit;
 
     // public $auditModelTable = 'FactOrdenServicioPagos';
     // public $auditModelId = 'idOrdenPago';

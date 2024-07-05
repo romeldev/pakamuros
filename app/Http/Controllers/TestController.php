@@ -5,14 +5,14 @@ use App\Core\DBase;
 use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Maatwebsite\Excel\Facades\Excel;
-use App\Imports\ReadImport;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\Empleado;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Http;
-use Modules\Common\Models\Establecimiento;
+use Modules\Enfermeria\Models\BalanceHidricoParametro;
+use Modules\Enfermeria\Models\Egreso24;
+use Modules\Enfermeria\Models\Egreso24Detalle;
+use Modules\Enfermeria\Models\SignoVital;
+use Modules\Enfermeria\Models\Turno;
 use Modules\OpenClinic\Models\SisTrama;
 use Modules\Refcon\Models\Estab;
 use Modules\SISPRO\Models\Fua;
@@ -22,143 +22,110 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // $this->manageDbf();
-
-        // $this->createDbf();
-
-        $this->generaCatPre();
+        $this->testSem();
     }
 
 
-    public function generaCatPre()
+    public function testSem()
     {
+        $path = "C:\\sem_vfp\\romel\\emergencias.DBF";
 
-        // leer una carpeta en red \\192.168.27.144\ArchivosDBF\anterior febrero con contraseña
-        // leer una carpeta en red \\
-        // $file = "Z:\\anterior febrero\\catprec20240301.dbf";
-        // $files = scandir($file);
+        $dbase = new DBase($path);
+        $dbase->open();
+        $headers = $dbase->getHeaders('');
+        $dbase->close();
+        dd($headers);
 
+    }
 
-        $calculoDesde = Carbon::parse($periodoCalculo)->startOfMonth();
-        $calculoHasta = Carbon::parse($periodoCalculo)->endOfMonth();
+    function generaSignosVitales($IdAtencion, $Fecha)
+    {
+        return [
+            'IdAtencion' => $IdAtencion,
+            'Presion' => rand(95, 131).'/'.rand(45, 85),
+            'Temp' => rand(35, 41),
+            'Peso' => rand(40, 80),
+            'Talla' => rand(140, 190),
+            'Pulso' => rand(60, 100),
+            'Sato2' => rand(85, 100),
+            'Fc' => rand(40, 180),
+            'Fr' => rand(10, 70),
+            'Fecha' => $Fecha,
+            'IdUsuario' => auth()->id(),
+        ];
+    }
 
-        $fechaReporte = Carbon::parse($periodoReporte)->startOfMonth();
-
-        $filename = "C:\\Users\\romel\\Desktop\\tmp\\catprec".$fechaReporte->format('Ymd').".DBF";
-
-        $zipname = "C:\\Users\\romel\\Desktop\\tmp\\Catprec_202405_04210_20240601.zip";
-
-        $data = DB::connection('sigh')->select("exec usp_Select_Reportecatprec_20221006 ?, ?", [$calculoDesde->format('d/m/Y'), $calculoHasta->format('d/m/Y')]);
-        // $data = DB::connection('sigh')->select("exec usp_Select_Reportecatprec_20221006 ?, ?", ['2024-06-01', '2024-06-30']); --produccion
-
-        $struct = [
-            ['CDISA', 'C', 3],
-            ['CPERIODO', 'C', 6],
-            ['CCODUE', 'C', 10],
-            ['MEDCOD', 'C', 8],
-            ['DESCR', 'C', 250],
-            ['MEDTIP', 'C', 1],
-            ['PREADJ', 'N', 12, 6],
-            ['PREDIST', 'N', 12, 6],
-            ['PREOPE', 'N', 12, 6],
-            ['FECHAMOD', 'D', 8],
-            ['REG_SANIT', 'C', 20],
+    function generarEgreso24($atencion, $estancia, $Fecha)
+    {
+        $data = [
+            'IdAtencion' => $atencion->IdAtencion,
+            'IdEstancia' => $estancia->IdEstancia,
+            'SecEstancia' => $estancia->Secuencia,
+            'IdResponsable' => auth()->id(),
+            'FechaRegistro' => $Fecha,
         ];
 
-        $dbase = new DBase($filename);
-        $dbase->create($struct);
+        $egreso = Egreso24::create($data);
 
-        foreach($data as $item)
+        $bhParametros = BalanceHidricoParametro::where('Tipo', BalanceHidricoParametro::EGRESO)->get();
+        $codigosParams = ['DIUR','DEP','VOM','ASP','DRE01','OE01','OE02'];
+        $detalles = [];
+        foreach($codigosParams as $codigo)
         {
-            // format fecha = 20261230
-            $fechaMod = Carbon::createFromFormat('d/m/Y', $item->FECHAMOD)->format('Ymd');
-
-            $dbase->addRecord([
-                'CDISA' => $item->CDISA,
-                'CPERIODO' => $item->CPERIODO,
-                'CCODUE' => $item->CCODUE,
-                'MEDCOD' => $item->MEDCOD,
-                'DESCR' => $item->DESCR,
-                'MEDTIP' => $item->MEDTIP,
-                'PREADJ' => number_format($item->PREADJ, 6, '.', ''),
-                'PREDIST' => number_format($item->PREDIST, 6, '.', ''),
-                'PREOPE' => number_format($item->PREOPE, 6, '.', ''),
-                'FECHAMOD' => $fechaMod,
-                'REG_SANIT' => $item->REG_SANIT,
-            ]);
-        }
-       
-        $dbase->close();
-
-
-        // Generar ZIP
-        // Agregar el archivo generado al zip
-        $zip = new \ZipArchive;
-        if ($zip->open($zipname, \ZipArchive::CREATE) === TRUE) {
-            $zip->addFile($filename, basename($filename));
-            $zip->close();
-        }else {
-            throw new \Exception('Error al crear zip');
+            $item = $bhParametros->where('Codigo', $codigo)->first();
+            $detalles[] = [
+                'IdEgreso' => $egreso->IdEgreso,
+                'Codigo' => $item->Codigo,
+                'Descripcion' => $item->Nombre,
+                'Valor' => rand(0, 100),
+            ];
         }
 
-        dd('dbf y zip generado');
+        Egreso24Detalle::insert($detalles);
     }
 
-    public function createDbf()
+    public function generarSignosVitalesYEgresos24()
     {
-        $empleados = Empleado::all();
-        $dbase = new DBase("C:\\laragon\\www\\pakamuros\\example\\EMPLOYEES.DBF");
-        $dbase->create([
-            ['Nombre', 'C', 100],
-            ['Documento', 'N', 15, 2],
-            ['Nacimiento', 'N', 8, 0],
-        ]);
+        $IdAtencion = '409690';
+        $atencion = Atencion::find($IdAtencion);
+        $estancia = $atencion->Estancias->last();
 
-        foreach($empleados as $empleado)
+        SignoVital::where('IdAtencion', $IdAtencion)->delete();
+        Egreso24::where('IdAtencion', $IdAtencion)->delete();
+
+        // TURNOS:
+        // M=Mañana: 7:30 a 13:29
+        // M=Mañana: 13:30 a 19:29
+        // N=Noche: 19:30 a 7:29
+
+        $dias = 17;
+        $fechaInicio = $atencion->FechaIngreso;
+        // dd($fechaInicio->format('Y-m-d'));
+
+        for($dia=1; $dia <= $dias; $dia++)
         {
-            $dbase->addRecord([
-                'Nombre' => $empleado->ApellidosNombres,
-                'Documento' => $empleado->NroDocumento,
-                'Nacimiento' => $empleado->FechaNacimiento? $empleado->FechaNacimiento->format('Ymd'): null,
-            ]);
+            $fecha = $fechaInicio->clone()->addDays($dia);
+
+            // Generar signos vitales 3 veces al dia (uno por cada turno)
+            $horaM = Turno::generarHoraAleatoria($fecha, 'M');
+            $horaT = Turno::generarHoraAleatoria($fecha, 'T');
+            $horaN = Turno::generarHoraAleatoria($fecha, 'N');
+
+            $svM = $this->generaSignosVitales($atencion->IdAtencion, $horaM);
+            $svT = $this->generaSignosVitales($atencion->IdAtencion, $horaT);
+            $svN = $this->generaSignosVitales($atencion->IdAtencion, $horaN);
+
+            SignoVital::create($svM);
+            SignoVital::create($svT);
+            SignoVital::create($svN);
+
+            // Generar Egresos24 por cada dia
+            $horaE24 = Turno::generarHoraAleatoria($fecha, 'T');
+            $this->generarEgreso24($atencion, $estancia, $horaE24);
+
         }
 
-        $dbase->close();
-    }
-
-    public function manageDbf()
-    {
-        $dbase = new DBase("C:\\Users\\romel\\Desktop\\tmp\\catpre_real\\catprec20240501.DBF");
-        $dbase->open();
-        $headers = $dbase->getHeaders();
-        $record = $dbase->getRecord(1224);
-        $numFields = $dbase->getNumFields();
-        $numRecords = $dbase->getNumRecords();
-        // $deleteRecord = $dbase->deleteRecord(1225);
-        // $addRecord = $dbase->addRecord([
-        //     "CDISA" => "16",
-        //     "CPERIODO" => "202306",
-        //     "CCODUE" => " 4210",
-        //     "MEDCOD" => "56",
-        //     "DESCR" => "MEDICAMENTO 002",
-        //     "MEDTIP" => "M",
-        //     "PREADJ" => 0.7,
-        //     "PREDIST" => 0.79,
-        //     "PREOPE" => 0.69,
-        //     "FECHAMOD" => "20250228",
-        //     "REG_SANIT" => "EN00308",
-        // ]);
-
-
-        $dbase->close();
-
-
-        dd([
-            'numRecords' => $numRecords,
-            'headers' => $headers,
-            'record' => $record,
-            // 'deleteRecord', $deleteRecord,
-        ]);
+        dd('Signos vitales y Egresos24 generados');
     }
 
     public function testPdfWriteText()

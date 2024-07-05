@@ -8,7 +8,7 @@
             <v-btn color="primary" dark x-small
                 rounded
                 @click="onSubmit()"
-                v-if="readMode==false"
+                v-if="!readonly"
                 :loading="saving"
             >Guardar</v-btn>
         </v-card-subtitle>
@@ -33,7 +33,7 @@ import { mapState } from 'vuex'
 
 export default {
     props: {
-        readMode: { type: Boolean, default: false },
+        readonly: { type: Boolean, default: false },
         IdEvolucion: { type: Number },
     },
 

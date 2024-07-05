@@ -58,4 +58,9 @@ class Especialidad extends ModelSIGH {
     public function programaciones() {
         return $this->hasMany(ProgramacionMedica::class, 'IdEspecialidad', 'IdEspecialidad');
     }
+
+    public function departamento()
+    {
+        return $this->belongsTo(DepartamentoHospital::class, 'IdDepartamento', 'IdDepartamento');
+    }
 }

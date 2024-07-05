@@ -576,6 +576,13 @@ function writeHtml($value)
     return nl2br($value ?? '');
 }
 
+
+
+function interpolar($x1, $y1, $x2, $y2, $x)
+{
+    return $y1 + ((($y2 - $y1) / ($x2 - $x1)) * ($x - $x1));
+}
+
 function hasRol($search){
     return UsuarioRol::where('IdEmpleado', auth()->id())
                         ->when(is_numeric($search), function ($query) use ($search) {
@@ -591,4 +598,3 @@ function hasRol($search){
 function isMedico(){
     return Medico::where('IdEmpleado',auth()->id())->first();
 }
-
