@@ -190,6 +190,7 @@ export default {
                     var idx = this.items.findIndex((x) => x.id == registro.id);
                     if (idx >= 0) {
                         registro.Porcentaje = (actual / total) * 100;
+                        registro.PuedeRegenerar = false;
                         this.items.splice(idx, 1, registro);
                         this.$toast2('success', `Se completo una regeneracion: ${actual}/${total}`);
                     }
