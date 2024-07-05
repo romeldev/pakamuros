@@ -90,6 +90,7 @@ class SelectController extends Controller
                 return $q->where('Nombre', 'like', "%{$request->search}%")
                 ->orWhere('Codigo', $request->search);
             })
+            ->where('idEstado',1)
             ->orderBy('Nombre')
             ->paginate($request->itemsPerPage ?? 10);
 
