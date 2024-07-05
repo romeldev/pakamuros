@@ -10,7 +10,7 @@
 
  
                    
-               
+    // dd($receta->Medico);
 
 @endphp
 @section('documento','SOLICITUD MÉDICA')
@@ -18,8 +18,8 @@
 @section('cupo',$receta->idReceta)
 @section('fecha',$receta->FechaReceta ? $receta->FechaReceta->format('d/m/Y'): null)
 @section('hora',$receta->FechaReceta ? $receta->FechaReceta->format('h:i A'): null)
-@section('consultorio', ucwords(mb_convert_case($atencion->ServicioIngreso->Nombre, MB_CASE_LOWER, "UTF-8")))
-@section('medico', ucwords(mb_convert_case($atencion->MedicoIngreso->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
+@section('consultorio', ucwords(mb_convert_case($receta->Servicio->Nombre, MB_CASE_LOWER, "UTF-8")))
+@section('medico', ucwords(mb_convert_case($receta->Medico->Empleado->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('paciente',ucwords(mb_convert_case($atencion->Paciente->ApellidosNombres, MB_CASE_LOWER, "UTF-8")))
 @section('edad', $atencion->EdadText)
 @section('historia',$atencion->Paciente->NumeroHistoria)
