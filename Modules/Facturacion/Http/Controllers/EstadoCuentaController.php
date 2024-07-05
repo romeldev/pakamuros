@@ -63,15 +63,6 @@ class EstadoCuentaController extends Controller
             $data['cabecera'] = $cabecera;
             $tipoFinanciamiento = $cabecera[0]->IdTipoFinanciamiento;
     
-            /*if ($cabecera[0]->IdTipoServicio == 1) {  // atencion CE o Consultorio de Emergencia
-                $diagnostico = AtencionDiagnostico::with(['diagnostico:IdDiagnostico,CodigoCIE2004,Descripcion'])
-                                                        ->where('IdAtencion',$cabecera[0]->IdAtencion)
-                                                        ->where('IdClasificacionDx',$cabecera[0]->IdTipoServicio)
-                                                        ->orderBy('IdAtencionDiagnostico')
-                                                        ->first();
-                $data['diagnostico'] = $diagnostico;
-            } else $data['diagnostico'] = [];*/
-    
             $data['servicio'] = $this->servicioList($request->cuenta, $tipoFinanciamiento);
             
             $data['farmacia'] = $this->farmaciaList($request->cuenta, $tipoFinanciamiento);
@@ -87,8 +78,6 @@ class EstadoCuentaController extends Controller
     public function cabeceraList($cuenta){
         $data = Atencion::with(['paciente',
                                     'condicionAlta',
-                                    //'atencionDiagnosticosIngreso',
-                                    //'atencionDiagnosticosEgreso',
                                     'tipoFinanciamiento',
                                     'fuenteFinanciamiento',
                                     'cuenta'])
