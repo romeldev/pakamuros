@@ -274,6 +274,7 @@ class BuscarV2Controller extends Controller
                 ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento)
                 ;
         }])
+        ->where('idEstado',1)
         ->orderBy('Nombre')
         ->withoutAccents2('Nombre as Nombre2')
         ->paginate($request->itemsPerPage?? 10);
