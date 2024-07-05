@@ -4,7 +4,6 @@ namespace App\SIGH\Models\Common;
 
 use App\Models\ModelSIGH;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
-use App\Models\Admision\FacturacionCuentaAtencion;
 
 class HistoriaSolicitada extends ModelSIGH {
 
@@ -34,19 +33,19 @@ class HistoriaSolicitada extends ModelSIGH {
         'FechaHoraReg' => 'datetime',
     ];
 
-    public function atencion(){ //all
+    public function atencion(){
         return $this->belongsTo(Atencion::class, 'IdAtencion');
     }
 
-    public function servicio(){ //all
+    public function servicio(){
         return $this->belongsTo(Servicio::class, 'IdServicio','IdServicio');
     }
 
-    public function paciente(){ //all
+    public function paciente(){
         return $this->belongsTo(Paciente::class, 'IdPaciente','IdPaciente');
     }
 
-    public function ultimoMovimiento(){ //all
+    public function ultimoMovimiento(){
         return $this->hasOne(MovimientoHistoria::class, 'IdPaciente', 'IdPaciente')->latest('IdMovimiento');
     }
 

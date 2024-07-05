@@ -1,0 +1,37 @@
+<template>
+    <v-card  :color="esDeNuestroEstab?'blue lighten-5': 'red lighten-5'" outlined>
+        <v-card-text v-if="info.IdSiaSis">
+            ID: {{ info.IdSiaSis }}<br>
+            Codigo: {{ info.CodigoAsegurado }}<br>
+            Estab: {{ `${info.CodigoEstab} - ${info.DescripcionEstab}` }}<br>
+            Ubicacion: {{ info.UbicacionEstab }}<br>
+        </v-card-text>
+    </v-card>
+</template>
+
+<script>
+
+import { mapState } from 'vuex';
+export default {
+    props: {
+        info: {
+            type: Object,
+            default: () => ({})
+        },
+    },
+
+    computed: {
+        ...mapState({
+            config: state => state.system.config,
+        }),
+
+        esDeNuestroEstab() {
+            return this.info.CodigoEstab == this.config.CodigoEstablecimiento
+        }
+    },
+}
+</script>
+
+<style>
+
+</style>

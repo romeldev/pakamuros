@@ -36,7 +36,7 @@ class VentaController extends Controller
     {
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
-        $data = $this->getData($request)->get();
+        $data = $this->getData($request)->without(['movimiento'])->get();
         $resources = [];
         // dd($data, $request->all());
         $resources['records'] = VentaListResource::collection($data)->toArray($request);

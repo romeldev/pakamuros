@@ -159,6 +159,7 @@ class Paciente extends ModelSIGH
         return trim("$apellidoPaterno $apellidoMaterno $primerNombre $segundoNombre $tercerNombre");
     }
 
+
     //calcular la condicion en el establecimiento
     public static function calCondEstab($IdPaciente, $Fecha = null, $IdAtencion = null)
     {

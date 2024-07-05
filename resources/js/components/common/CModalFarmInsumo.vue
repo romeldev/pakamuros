@@ -153,8 +153,10 @@ export default {
             this.close();
         },
         close() {
-            this.showModal = false;
             this.initialForm();
+            this.filters.clear();
+            this.filters.reset();
+            this.showModal = false;
         },
         swalMessage(message, title = "Advertencia!", icon = "warning") {
             Swal.fire({

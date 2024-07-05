@@ -184,7 +184,7 @@
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
@@ -209,7 +209,7 @@
                             </v-btn>
                         </template>
                     </CSlimDataTable>
-                    <small v-if="showFarmBtn" class="primary--text">(F10)AGREGAR</small>
+                    <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
                     <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                     <ModalPreventaInfo ref="info" />
                 </v-col>
@@ -348,8 +348,8 @@ export default {
         respHeaders() {
             let items = [
                 { text: "Nro", value: "nro", sortable: false, "width": "3rem" },
-                { text: "Codigo", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "NombreProducto", value: "Nombre", sortable: false },
+                { text: "Codigo", value: "Codigo", sortable: true, "width": "5rem" },
+                { text: "NombreProducto", value: "Nombre", sortable: true },
                 { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "F.Venc", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "TipoSalida", value: "TipoSalida", sortable: false, "width": "5rem" },

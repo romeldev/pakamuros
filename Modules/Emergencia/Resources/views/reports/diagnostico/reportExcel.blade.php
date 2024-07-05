@@ -112,7 +112,7 @@
                     <!-- DX INGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->DiagnosticosIngreso[$index]))
+                            @if ( isset($atencion->AtencionDiagnosticosIngreso[$index]))
                                 {{$atencion->DiagnosticosIngreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>
@@ -120,7 +120,7 @@
                     <!-- DX EGRESO -->
                     @foreach (range(0,7) as $index)
                         <td>    
-                            @if ( isset($atencion->DiagnosticosEgreso[$index]))
+                            @if ( isset($atencion->AtencionDiagnosticosEgreso[$index]))
                                 {{$atencion->DiagnosticosEgreso[$index]->diagnostico->CodigoCIE10}}
                             @endif 
                         </td>

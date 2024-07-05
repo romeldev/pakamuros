@@ -74,7 +74,7 @@
                                         <v-col cols="12">
                                             <v-select dense outlined
                                                 :items="meta.especialidades"
-                                                label="Especialidad"
+                                                label="Servicio"
                                                 v-model="form.IdEspecialidad"
                                                 hide-details="auto"
                                                 :error="form.errors.has('IdEspecialidad')"
@@ -86,7 +86,7 @@
                                         <v-col cols="12">
                                             <v-select dense outlined
                                                 :items="meta.servicios"
-                                                label="Servicio"
+                                                label="Consultorio"
                                                 v-model="form.IdServicioIngreso"
                                                 hide-details="auto"
                                                 :error="form.errors.has('IdServicioIngreso')"
@@ -881,7 +881,7 @@ export default {
         async lanzarEvento(item,action){
             try {
                 await axios.post(`${this.apiResource}/evento/message`,{
-                    formData: { ...item, 'action':action }
+                    ...item, 'action':action 
                 })
             } catch (error) {
                 console.error(error.message)
@@ -1289,7 +1289,7 @@ export default {
         },
 
         changeDiagnostico(data) {
-            console.log('data::'+JSON.stringify(data))
+
             let dx = {
                 'IdDiagnostico'    : null,
                 'Nombre'           : null,

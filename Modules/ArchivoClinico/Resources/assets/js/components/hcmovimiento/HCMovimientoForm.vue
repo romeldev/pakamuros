@@ -89,7 +89,7 @@
                           <v-autocomplete dense outlined
                               clearable
                               :loading="loadingMeta"
-                              :items="meta.servicio"
+                              :items="meta.servicios"
                               type="search"
                               label="Servicio Destino"
                               placeholder="Servicio Destino"
@@ -363,7 +363,6 @@ export default {
         IdMotivo: 1,
         hc: null,
         operadorFiltro: '=',
-        //servicio_origen: null,
         servicio_destino: null,
         fecha:  Moment().format("YYYY-MM-DD"),
         fecha_hasta:  Moment().format("YYYY-MM-DD"),
@@ -548,7 +547,6 @@ export default {
 
     handleInputHc(){
       this.form.servicio_destino  = null
-      //this.form.servicio_origen   = null
       this.origen                 = null
     },
 
@@ -566,12 +564,12 @@ export default {
       };
       // validamos el ingreso de datos
       if (!this.form.hc || !this.origen) {
-        this.hcmsg = true//'Seleccione Historia Clínica'
+        this.hcmsg = true
         this.$toast("info", 'Seleccione Historia Clínica')
         return false
       }
       if (!this.form.servicio_destino) {
-        this.servicioDestinomsg = true //'Seleccione Servicio de Destino'
+        this.servicioDestinomsg = true
         this.$toast("info", 'Seleccione Servicio de Destino')
         return false
       }
@@ -596,10 +594,8 @@ export default {
       
     },
     clearTransferencia(){
-      // limpiamos formularios
       this.form.servicio_destino  = null
       this.origen                 = null
-      //this.form.servicio_origen   = null
       this.form.hc                = null
       this.hcmsg                  = null
       this.servicioDestinomsg     = null
@@ -620,6 +616,7 @@ export default {
         this.meta = data;
         this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
         this.loadedMeta = true;
+        console.log('meta::'+JSON.stringify(this.meta));
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
@@ -635,19 +632,17 @@ export default {
         };
         const esGenerico = this.noGenerico[this.form.IdMotivo] ? false : true
 
-        if (esGenerico) { // si es generico 
+        if (esGenerico) {
           const { data } = await this.form.get(`/archivoclinico/movimiento-generico`,{ params,})
           this.items = data.data;
           return false
         }
 
         if (this.form.IdMotivo == '7') { // si es transferencia de servicios
-          //this.form.servicio_origen = null
           this.origen = null
           const { data } = await this.form.get("/archivoclinico/hc-last?hc="+this.form.hc);
 
           if(data){
-            //this.form.servicio_origen = data.ultimo_movimiento?.destino.IdServicio ?? this.IdServicioArchivo // si no hay ultimo movimiento se le asigna archivo
             this.origen = data.ultimo_movimiento?.destino?.Nombre ?? 'ARCHIVO CLÍNICO'
             this.transferencia = data;
           }else this.$toast("info", 'Historia clínica no existe!!');
@@ -655,7 +650,6 @@ export default {
           return false
         }
       
-        //this.items = [];
         this.loading = true;
         const { data } = await this.form.get(this.ApiFilter[this.form.IdMotivo], {
           params,

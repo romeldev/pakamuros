@@ -2,149 +2,492 @@
 
 namespace App\SIGH\Negocios;
 
+use Carbon\Carbon;
 use App\Services\Procedure;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\Cama;
-use App\SIGH\Models\Common\Estancia;
-use App\SIGH\Models\Common\Evolucion;
-use App\SIGH\Models\Common\SisFiliacion;
 use App\SIGH\Models\Facturacion\OrdenServicio;
-use App\SIGH\Models\Facturacion\OrdenServicioPago;
-use App\SIGH\Models\Facturacion\ServicioDespacho;
-use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
-use App\SIGH\Models\Facturacion\ServicioPago;
-use App\SIGH\Models\Facturacion\CatalogoServicio;
+// use App\SIGH\Models\Facturacion\OrdenServicioPago;
+// use App\SIGH\Models\Facturacion\ServicioDespacho;
+// use App\SIGH\Models\Facturacion\ServicioFinanciamiento;
 use App\SIGH\Models\Facturacion\CatalogoServicioHosp;
+use App\SIGH\Models\Maestra\ClasificacionDx;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
+use App\SIGH\Models\Maestra\TipoReferencia;
 use App\SIGH\SIGHSis\ReglasFacturacion;
-use Carbon\Carbon;
+use Modules\Common\Models\Consultorio;
+use Modules\Common\Models\Parametro;
 use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\SignoVital;
+use Modules\Facturacion\Models\EstadoFacturacion;
+use Modules\Facturacion\Models\OrdenServicioPago;
+use Modules\Facturacion\Models\PuntoCarga;
+use Modules\Facturacion\Models\ServicioDespacho;
+use Modules\Facturacion\Models\ServicioFinanciamiento;
+use Modules\Facturacion\Models\ServicioPago;
 
 class AtencionAdmin extends Atencion {
 
     public $fechaHoraIngreso;
 
-    public $request;
-
-    public $validaPrioridad;
 
     public $isNew = false;
-
-    private $beforeIdPaciente;
 
     private $beforeIdCamaIngreso;
 
     private $beforeIdTipoFinanciamiento;
 
+    public function ordenServicioAdmisionEm()
+    {
+        return $this->hasOne(OrdenServicio::class, 'IdCuentaAtencion', 'IdCuentaAtencion')
+            ->where('IdPuntoCarga', PuntoCarga::ADMISION_EMER)
+            ->withDefault([
+                'IdPuntoCarga' => PuntoCarga::ADMISION_EMER,
+            ]);
+    }
+
+
     public function saveData($request)
     {
-        $this->request = $request;
-
-        $this->isNew = !$this->IdAtencion;
-
+        $this->isNew = $this->IdAtencion==null;
         $this->beforeIdCamaIngreso = $this->IdCamaIngreso;
-
-        $this->beforeIdPaciente = $this->IdPaciente;
-
         $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
 
-        // $this->changedPaciente = $this->isNew? false: ($this->beforeIdPaciente!=$this->request->IdPaciente);
+        // 1.  guardar cuenta
+        $this->saveCuenta($request);
 
-        $this->fechaHoraIngreso = Carbon::parse($this->request->FechaHoraIngreso);
-
-        // 'Agregar cuenta atencion
-        $this->saveCuenta();
-
-        // 'Agregar atencion
-        $this->saveAtencion();
-
-        // 'Agregar solicitud de prestamo
-        $this->saveSolicitudPrestamo();
-
-        // 'Agregar causa externa de morbilidad para paciente de emergencia
-        $this->saveAtencionEmergencia();
-
-        // '****Actualiza Dato del Recien Nacido (que est� en la Cuenta de la Madre)....tabla: AtencionesNacimiento (ANALIZAR EN ESTE PROCESO)
-        $this->saveSoloEmergencia(); //debe ir antes que saveDatosAdicionales
-        // dd('atencion success', $this->toArray());
-
-        // 'datos adicionales
-        $this->saveDatosAdicionales();
-
-        // 'Agregar estancia en el servicio (y cama si es requerido)
-        $this->saveEstanciaIngreso();
-
-        // Agregar Triaje (New)
-        $this->saveTriaje();
-        // dd('ok');
-    }
-
-    // 'Copiar datos del triaje a la Anamnesis de Galenhos y crear la primera evolucion
-    public function copyToConsultaEmergencia($triaje)
-    {
-        if($triaje->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
-            $this->atencionEmergencia->IdMedico = $triaje->Usuario->Medico->IdMedico;
-            $this->atencionEmergencia->FechaRegistro = $triaje->FechaCreacion;
-        }
-        $this->atencionEmergencia->Motivo = $triaje->MotivoConsulta;
-        $this->atencionEmergencia->save();
-        // dd('atencionEmergencia', $this->atencionEmergencia->toArray(), $triaje->FechaCreacion);
+        // 2.  guardar atencion
+        $this->saveAtencion($request);
 
 
-        // // Crear primera evolucion
-        // $evolucion = new Evolucion();
-        // $evolucion->Fecha = $triaje->FechaCreacion;
-        // $evolucion->IdAtencion = $this->IdAtencion;
-        // $evolucion->SecuenciaEstancia = 1;
-        // $evolucion->IdServicio = $triaje->IdServicio;
-        // $evolucion->IdMedico = $triaje->Usuario->Medico->IdMedico;
-        // $evolucion->Subjetivo = null;
-        // $evolucion->Apreciacion = null;
-        // $evolucion->Plan = null;
-        // $evolucion->EFGeneral = null;
-        // $evolucion->EFRespiratorio = null;
-        // $evolucion->EFCardiovascular = null;
-        // $evolucion->EFAbdomen = null;
-        // $evolucion->EFNeurologico = null;
-        // $evolucion->EFGenitourinario = null;
-        // $evolucion->EFLocomotor = null;
-        // $evolucion->Otros = null;
-        // $evolucion->Evolucion = null;
-        // $evolucion->save();
-        // $evolucion->copiarDiagnosticosPrevios();
-        // dd('evolucion', $evolucion->load('evolucionDiagnosticos')->toArray());
-    }
+        // 3.  guardar datos adicionales (FALTA REVISAR)
+        $this->saveDatosAdicionales($request);
 
-    public function copyToTriajeCe($sv)
-    {
-        // dd($sv->toArray());
-        if($this->triajeCe->TriajeFecha==null){
-            $this->triajeCe->NroHistoriaClinica = $this->NroHistoria;
-            $this->triajeCe->TriajeFecha = now();
-            $this->triajeCe->TriajeEdad = $this->EdadAnios;
-            $this->triajeCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        // 3.1 guardar atencion de emergencia
+        $this->saveAtencionEmergencia($request);
+
+        // 4 guardar estancia inicial
+        $this->saveEstanciaIngreso($request);
+
+        // 5.  guardar solicitud historia
+        $this->saveSolicitudHistoria2($request);
+
+
+
+        // 6.  guardar facturacion
+        if($this->isNew) {
+            $this->saveOrdenServicio($request);
+        }else {
+            if($this->beforeIdTipoFinanciamiento!= $this->IdTipoFinanciamiento) {
+                $this->deleteOrdenServicio($request);
+                $this->saveOrdenServicio($request);
+            }
         }
 
-        $this->triajeCe->TriajePresion = $sv->Presion;
-        $this->triajeCe->TriajeTalla = $sv->Talla;
-        $this->triajeCe->TriajeTemperatura = $sv->Temp;
-        $this->triajeCe->TriajePeso = $sv->Peso;
-        $this->triajeCe->TriajePulso = $sv->Pulso;
-        $this->triajeCe->TriajeFrecRespiratoria = $sv->Fr;
-        $this->triajeCe->TriajeFrecCardiaca = $sv->Fc;
-        $this->triajeCe->TriajeSaturacion = $sv->Sato2;
-        $this->triajeCe->TriajeIdUsuario = $sv->IdUsuario;
-        $this->triajeCe->save();
-        // dd('triajeCe', $this->triajeCe->toArray());
+        // 7.  copiar datos del triaje
+        $this->saveTriaje($request);
+
+        return $this;
     }
 
-    public function copyToSignosVitalesEnfermeria($sv)
+
+    public function updateData($request)
+    {
+        $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
+
+        // DATOS DE LA ATENCION
+        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
+        $this->IdServicioIngreso = $request->IdServicioIngreso;
+        $this->FechaIngreso = $fechaHoraIngreso->format('Y-m-d');
+        $this->HoraIngreso = $fechaHoraIngreso->format('H:i');
+        $this->IdMedicoIngreso = $request->IdMedicoIngreso;
+        $this->Edad = $request->Edad;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->IdTipoGravedad = $request->IdTipoGravedad;
+        $this->save();
+        // dd('atencion', $this->toArray());
+
+        // DATOS ADICIONALES DE LA ATENCION
+        $this->DatosAdicionales->NombreAcompaniante = $request->NombreAcompaniante;
+        if($request->IdTipoReferenciaOrigen) {
+            $this->DatosAdicionales->IdTipoReferenciaOrigen = $request->IdTipoReferenciaOrigen;
+            $this->DatosAdicionales->NroReferenciaOrigen = $request->NroReferenciaOrigen;
+            if( $request->IdTipoReferenciaOrigen == 1){
+                $this->DatosAdicionales->IdEstablecimientoOrigen = $request->IdEstablecimientoOrigen;
+                $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
+            }else{
+                $this->DatosAdicionales->IdEstablecimientoOrigen = null;
+                $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $request->IdEstablecimientoOrigen;
+            }
+        }else {
+            $this->DatosAdicionales->IdTipoReferenciaOrigen = null;
+            $this->DatosAdicionales->NroReferenciaOrigen = null;
+            $this->DatosAdicionales->IdEstablecimientoOrigen = null;
+            $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
+        }
+        $this->DatosAdicionales->save();
+        // dd('datosAdicionales', $this->DatosAdicionales->toArray());
+
+        // causasExternas
+        $this->saveAtencionEmergencia($request);
+        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
+
+        return $this;
+    }
+
+    // OK
+    public function saveTriaje($request)
+    {
+        if(!$request->IdTriaje) return;
+
+        $triaje = Triaje::with([
+            'TriajeDiagnosticos.Diagnostico',
+            'TriajeDiagnosticos.SubclasificacionDx',
+            'Ingreso.SignosVitales'
+        ])->find($request->IdTriaje);
+
+        // 1. Copiamos los diagnosticos de triaje a la atencion
+        $subClasificacionesDx = SubClasificacionDx::where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->get();
+        $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($dx) use($subClasificacionesDx) {
+            $subClasificacionDx = $subClasificacionesDx->firstWhere('IdSubclasificacionDx', $dx->IdSubclasificacionDx);
+            return new AtencionDiagnostico([
+                'IdDiagnostico' => $dx->IdDiagnostico,
+                'IdSubclasificacionDx' => $subClasificacionDx->IdSubclasificacionDx,
+                'IdClasificacionDx' => $subClasificacionDx->IdClasificacionDx,
+                'idordenDx' => $dx->IdOrdenDx,
+                'GrupoHIS' => 0,
+                'SubGrupoHIS' => 0,
+            ]);
+        });
+
+
+        $this->atencionDiagnosticos()->where('IdClasificacionDx', ClasificacionDx::INGRESO_EMER_HOSP)->delete();
+        $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
+
+        // $triaje->IdAtencion = $this->IdAtencion;
+        // $triaje->save();
+
+        // 1. Copiar los signos vitales a los de enfermeria
+        $this->copySvToEnfermeria($triaje->Ingreso->SignosVitales);
+
+        // 2. Copiar los signos vitales en AtencionCe
+        $this->copySvToTriajeCe($triaje->Ingreso->SignosVitales);
+
+        // 3. Copiar el motivo de consulta en AtencionEmergencia
+        $this->copyMotivoToAtencionEm($triaje);
+
+        return true;
+    }
+
+    // OK
+    public function deleteOrdenServicio()
+    {
+        $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+
+        $ordenServicio = OrdenServicio::where('IdCuentaAtencion', $this->IdCuenta)
+            ->where('IdPuntoCarga', PuntoCarga::ADMISION_EMER)
+            ->first();
+
+        // todos
+        $serviciosDespacho = ServicioDespacho::where('idOrden', $ordenServicio->IdOrden)->get();
+
+        // pagantes
+        $ordenesPago = OrdenServicioPago::where('idOrden', $ordenServicio->IdOrden)->get();
+        $serviciosPago = ServicioPago::whereIn('idOrdenPago', $ordenesPago->pluck('idOrdenPago'))->get();
+
+        // no pagantes
+        $serviciosFinanciamiento = ServicioFinanciamiento::where('idOrden', $ordenServicio->IdOrden)->get();
+
+        foreach($serviciosPago as $servicioPago) $servicioPago->delete();
+        foreach($ordenesPago as $ordenPago) $ordenPago->delete();
+        foreach($serviciosFinanciamiento as $servicioFinanciamiento) $servicioFinanciamiento->delete();
+        foreach($serviciosDespacho as $servicioDespacho) $servicioDespacho->delete();
+        foreach($serviciosDespacho as $servicioDespacho) $servicioDespacho->delete();
+        
+        $x = $ordenServicio->delete();
+    }
+
+    // OK
+    public function saveOrdenServicio($request)
+    {
+        $generaPago = $this->TipoFinanciamiento->GeneraPago == 1;
+        $esPacienteNuevo = Atencion::where('IdPaciente', $this->IdPaciente)->where('IdEstadoAtencion', '<>', 0)->where('IdAtencion', '<>', $this->IdAtencion)->count()===0;
+
+        $IdProductoConsulta = Parametro::where('Tipo', 'FACTURACION')
+            ->where('Codigo', 'CONSULTA_EMERGENCIA')->first()->ValorInt?? null;
+
+        $PrecioConsulta = CatalogoServicioHosp::where('IdProducto', $IdProductoConsulta)
+            ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+            ->first()->PrecioUnitario?? 0;
+
+        $productos[] = [
+            'IdProducto' => $IdProductoConsulta,
+            'Precio' => $PrecioConsulta,
+            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+            'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+        ];
+
+        if($esPacienteNuevo) {
+            if(!$this->Paciente->Historia->FechaPago){ // verifica si tiene fecha de pago (migraciones) 
+                $IdProductoFolder = Parametro::where('Tipo', 'FACTURACION')
+                    ->where('Codigo', 'FOLDER')->first()->ValorInt?? null;
+
+                $PrecioFolder = CatalogoServicioHosp::where('IdProducto', $IdProductoFolder)
+                    ->where('IdTipoFinanciamiento', $this->IdTipoFinanciamiento)
+                    ->first()->PrecioUnitario?? 0;
+                $productos[] = [
+                    'IdProducto' => $IdProductoFolder,
+                    'Precio' => $PrecioFolder,
+                    'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
+                    'IdFuenteFinanciamiento' => $this->idFuenteFinanciamiento,
+                ];
+            }
+        }
+
+
+        $ordenServicio = $this->OrdenServicioAdmisionEm;
+        if($ordenServicio->IdOrden===null) {
+            $ordenServicio->IdUsuario = auth()->id();
+            $ordenServicio->IdUsuarioDespacho = auth()->id();
+            $ordenServicio->FechaCreacion = now();
+            $ordenServicio->FechaDespacho = now();
+            $ordenServicio->IdEstadoFacturacion = EstadoFacturacion::ATENDIDO;
+        }
+        $ordenServicio->IdServicioPaciente = $this->IdServicioIngreso;
+        $ordenServicio->IdPaciente = $this->IdPaciente;
+        $ordenServicio->idTipoFinanciamiento = $this->IdTipoFinanciamiento;
+        $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
+        $ordenServicio->save();
+        // dd('ordenServicio', $ordenServicio->toArray());
+
+        if($generaPago) {
+            // Se crea un solo despacho para todos los productos
+            $servicioDespacho = ServicioDespacho::firstOrCreate([
+                'idOrden' => $ordenServicio->IdOrden,
+                'IdProducto' => $IdProductoConsulta,
+            ], [
+                'Cantidad' => 1,
+                'Precio' => $PrecioConsulta,
+                'Total' => $PrecioConsulta,
+            ]);
+
+            // Cabecera de la orden de pago
+            $ordenPago = OrdenServicioPago::firstOrCreate([
+                'idOrden' => $ordenServicio->IdOrden,
+            ], [
+                'FechaCreacion' => now(),
+                'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+                'IdUsuario' => auth()->id(),
+                'ImporteExonerado' => 0,
+            ]);
+
+            // Detalles de la orden de pago
+            foreach($productos as $key => $producto)
+            {
+                $servicioPago = ServicioPago::firstOrCreate([
+                    'idOrdenPago' => $ordenPago->idOrdenPago,
+                    'idProducto' => $producto['IdProducto'],
+                ], [
+                    'Cantidad' => 1,
+                    'Precio' => $producto['Precio'],
+                    'Total' => $producto['Precio'],
+                ]);
+            }
+        }else {
+            foreach($productos as $key => $producto)
+            {
+                $servicioDespacho = ServicioDespacho::updateOrCreate([
+                    'idOrden' => $ordenServicio->IdOrden,
+                    'IdProducto' => $producto['IdProducto'],
+                ], [
+                    'Cantidad' => 1,
+                    'Precio' => $producto['Precio'],
+                    'Total' => $producto['Precio'],
+                ]);
+
+                $servicioFinanciamiento = ServicioFinanciamiento::updateOrCreate([
+                    'idOrden' => $ordenServicio->IdOrden,
+                    'idProducto' => $producto['IdProducto'],
+                    'IdTipoFinanciamiento' => $producto['IdTipoFinanciamiento'],
+                ], [
+                    'idFuenteFinanciamiento' => $producto['IdFuenteFinanciamiento'],
+                    'CantidadFinanciada' => 1,
+                    'PrecioFinanciado' => $producto['Precio'],
+                    'TotalFinanciado' => $producto['Precio'],
+                    'FechaAutoriza' => now(),
+                    'IdUsuarioAutoriza' => auth()->id(),
+                    'IdEstadoFacturacion' => EstadoFacturacion::ATENDIDO,
+                ]);
+            }
+        }
+    }
+
+    // OK
+    public function saveCuenta($request)
+    {
+        $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
+        if($this->Cuenta->IdCuentaAtencion==null) {
+            $this->Cuenta->IdPaciente = $request->IdPaciente;
+            $this->Cuenta->FechaApertura = $fechaHoraIngreso->format('Y-m-d');
+            $this->Cuenta->HoraApertura = $fechaHoraIngreso->format('H:i');
+            $this->Cuenta->IdEstado = $request->IdEstadoCuenta;
+            $this->Cuenta->IdUsuarioCrea = auth()->id();
+            $this->Cuenta->FechaCreacion = now();
+        }else {
+            $this->Cuenta->IdUsuarioModifica = auth()->id();
+            $this->Cuenta->FechaModificacion = now();
+        }
+
+        $this->Cuenta->save();
+        // dd('cuenta', $this->Cuenta->toArray());
+    }
+
+    // OK
+    public function saveAtencion($request)
+    {
+        $fechaHoraIngreso = Carbon::parse($request->FechaHoraIngreso);
+
+        $this->IdCuenta = $this->Cuenta->IdCuenta;
+        $this->IdPaciente = $this->Cuenta->IdPaciente;
+        $this->Edad = $request->Edad;
+        $this->FechaIngreso = $fechaHoraIngreso->format('Y-m-d');
+        $this->HoraIngreso = $fechaHoraIngreso->format('H:i');
+        $this->IdTipoCondicionALEstab = null;
+        $this->IdTipoCondicionAlServicio = null;
+        $this->IdServicioIngreso = $request->IdServicioIngreso;
+        $this->IdMedicoIngreso = $request->IdMedicoIngreso;
+        $this->IdEspecialidadMedico = $request->IdEspecialidad;
+        $this->IdOrigenAtencion = $request->IdOrigenAtencion;
+        $this->IdTipoEdad = $request->IdTipoEdad;
+        $this->IdTipoServicio = $request->IdTipoServicio;
+        $this->IdFormaPago = $request->IdTipoFinanciamiento;
+        $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
+        $this->idEstadoAtencion = $request->IdEstadoAtencion;
+ 
+        $this->IdCamaIngreso = $request->IdCamaIngreso;
+        $this->IdTipoGravedad = $request->IdTipoGravedad;
+
+        $this->IdServicioEgreso = $this->IdServicioIngreso;
+        if($this->EstanciaFinal->IdEstancia) {
+            $this->IdServicioEgreso = $this->EstanciaFinal->IdServicio;
+        }
+
+        $this->save();
+    }
+
+    // OK
+    public function saveSolicitudHistoria2($request)
+    {
+        if ($this->SolicitudHistoria->IdHistoriaSolicitada == null) {
+            $this->SolicitudHistoria->FechaHoraReg = now();
+            $this->SolicitudHistoria->FechaSolicitud = now()->format('Y-m-d');
+            $this->SolicitudHistoria->HoraSolicitud = now()->format('H:i');
+        }
+        $this->SolicitudHistoria->IdPaciente = $this->IdPaciente;
+        $this->SolicitudHistoria->FechaRequerida = $this->FechaIngreso;
+        $this->SolicitudHistoria->HoraRequerida = $this->HoraIngreso;
+        $this->SolicitudHistoria->IdServicio = $this->IdServicioIngreso;
+        $this->SolicitudHistoria->IdEmpleadoSolicita = auth()->id();
+        $this->SolicitudHistoria->IdMotivo = 3;    // Atencion emergencia
+        $this->SolicitudHistoria->Observacion = "ADMISION EMERGENCIA: Fecha Ingreso: ".$this->FechaIngreso->format('d/m/Y');
+        $this->SolicitudHistoria->save();
+        // dd('saveSolicitudHistoria', $this->SolicitudHistoria->toArray());
+    }
+
+    // OK
+    public function saveAtencionEmergencia($request)
+    {
+        $this->AtencionEmergencia->IdCausaExternaMorbilidad = $request->IdCausaExternaMorbilidad;
+        $this->AtencionEmergencia->IdClaseAccidente = $request->IdClaseAccidente;
+        $this->AtencionEmergencia->IdGrupoOcupacionalALAB = $request->IdGrupoOcupacionalALAB;
+        $this->AtencionEmergencia->IdLugarEvento = $request->IdLugarEvento;
+        $this->AtencionEmergencia->IdPosicionLesionadoALAB = $request->IdPosicionLesionadoALAB;
+        $this->AtencionEmergencia->IdRelacionAgresorVictima = $request->IdRelacionAgresorVictima;
+        $this->AtencionEmergencia->IdSeguridad = $request->IdSeguridad;
+        $this->AtencionEmergencia->IdTipoAgenteAGAN = $request->IdTipoAgenteAGAN;
+        $this->AtencionEmergencia->IdTipoEvento = $request->IdTipoEvento;
+        $this->AtencionEmergencia->IdTipoTransporte = $request->IdTipoTransporte;
+        $this->AtencionEmergencia->IdTipoVehiculo = $request->IdTipoVehiculo;
+        $this->AtencionEmergencia->IdUbicacionLesionado = $request->IdUbicacionLesionado;
+        $this->AtencionEmergencia->save();
+        // dd('saveAtencionEmergencia', $this->AtencionEmergencia->toArray());
+    }
+
+    // OK
+    public function saveDatosAdicionales($request)
+    {
+        // if($this->financiamientoGeneraPago()){
+        //     $ordenServicio->InsertarPrioridadParticular($this->IdTipoGravedad);
+        // }else{
+        //     $ordenServicio->InsertarPrioridad($this->IdTipoGravedad);
+        // }
+
+        $this->DatosAdicionales->IdTipoReferenciaOrigen = $request->IdTipoReferenciaOrigen;
+        if($request->IdTipoReferenciaOrigen) {
+            $this->DatosAdicionales->IdEstablecimientoOrigen = $request->IdTipoReferenciaOrigen==TipoReferencia::MINSA? $request->IdEstablecimientoOrigen: null;
+            $this->DatosAdicionales->IdEstablecimientoNoMinsaOrigen = $request->IdTipoReferenciaOrigen==TipoReferencia::NO_MINSA? $request->IdEstablecimientoOrigen: null;
+            $this->DatosAdicionales->NroReferenciaOrigen = $request->NroReferenciaOrigen;
+            $this->DatosAdicionales->IdReferenciaOrigen = $request->IdReferenciaOrigen;
+        }
+        $this->DatosAdicionales->NroExpediente = $request->NroExpediente;
+        $this->DatosAdicionales->IdSiaSis = $request['Filiacion.IdSiaSis']?? null;
+        $this->DatosAdicionales->SisCodigo = $this->DatosAdicionales->SisFiliacion->Codigo;
+        $this->DatosAdicionales->FechaReferencia = $request->FechaReferencia;
+
+        $this->DatosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
+        $this->DatosAdicionales->NombreAcompaniante = $request->NombreAcompaniante;
+
+        $consultorio = Consultorio::find($this->IdServicioIngreso);
+        if($consultorio) {
+            $servicioSis = $consultorio->serviciosSis()->first();
+            if($servicioSis) {
+                $this->DatosAdicionales->FuaCodigoPrestacion = $servicioSis->IdServicio;
+            }
+        }
+
+        $this->DatosAdicionales->save();
+        // dd('saveDatosAdicionales', $this->DatosAdicionales->toArray());
+        if( $this->datosAdicionales->IdSiaSis > 0){
+            Auditoria::AgregarV(auth()->id(), "A", $this->IdCuenta, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->DatosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->IdCuentaAtencion);
+        }
+    }
+
+    // OK
+    public function saveEstanciaIngreso($request)
+    {
+        $llegoAlServicio = !$this->servicioEgreso->EsObservacionEmergencia;
+        $this->EstanciaInicial->IdServicio = $this->IdServicioIngreso;
+        $this->EstanciaInicial->IdMedicoOrdena = $this->IdMedicoIngreso;
+        $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
+        $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
+        $this->EstanciaInicial->IdCama = $request->IdCamaIngreso;
+        $this->EstanciaInicial->LlegoAlServicio = $llegoAlServicio;
+        $this->EstanciaInicial->save();
+
+        if($this->isNew){
+            if($this->EstanciaInicial->IdCama){
+                Cama::ocupar($this->EstanciaInicial->IdCama, $this->IdPaciente);
+            }
+        }else { //modo edicion
+            if($this->beforeIdCamaIngreso){
+                Cama::desocupar($this->IdPaciente);
+            }
+
+            if($this->EstanciaInicial->IdCama){
+                Cama::ocupar($this->IdPaciente, $this->EstanciaInicial->IdCama);
+            }
+        }
+        // dd('saveEstanciaIngreso', $this->estanciaInicial->toArray());
+    }
+
+    // OK
+    public function copySvToEnfermeria($sv)
     {
         $signoVital = new SignoVital();
         $signoVital->IdAtencion = $this->IdAtencion;
+        $signoVital->FechaCreacion = $sv->FechaCreacion;
         $signoVital->Fecha = $sv->FechaCreacion;
         $signoVital->IdUsuario = $sv->IdUsuario;
         $signoVital->Presion = $sv->Presion;
@@ -158,517 +501,36 @@ class AtencionAdmin extends Atencion {
         $signoVital->save();
     }
 
-    public function updateData($request)
+    // OK (descontinuar en el futuro)
+    public function copyMotivoToAtencionEm($triaje)
     {
-        $this->request = $request;
-        $this->fechaHoraIngreso = Carbon::parse($this->request->FechaHoraIngreso);
-
-        // DATOS DE LA ATENCION
-        $this->IdOrigenAtencion = $this->request->IdOrigenAtencion;
-        $this->IdServicioIngreso = $this->request->IdServicioIngreso;
-        $this->FechaIngreso = $this->fechaHoraIngreso->format('Y-m-d');
-        $this->HoraIngreso = $this->fechaHoraIngreso->format('H:i');
-        $this->IdMedicoIngreso = $this->request->IdMedicoIngreso;
-        $this->Edad = $this->request->Edad;
-        $this->IdTipoEdad = $this->request->IdTipoEdad;
-        $this->IdTipoGravedad = $this->request->IdTipoGravedad;
-        $this->save();
-        // dd('atencion', $this->toArray());
-
-        // DATOS ADICIONALES DE LA ATENCION
-        $this->datosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
-        if($this->request->IdTipoReferenciaOrigen) {
-            $this->datosAdicionales->IdTipoReferenciaOrigen = $this->request->IdTipoReferenciaOrigen;
-            $this->datosAdicionales->NroReferenciaOrigen = $this->request->NroReferenciaOrigen;
-            if( $this->request->IdTipoReferenciaOrigen == 1){
-                $this->datosAdicionales->IdEstablecimientoOrigen = $this->request->IdEstablecimientoOrigen;
-                $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
-            }else{
-                $this->datosAdicionales->IdEstablecimientoOrigen = null;
-                $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = $this->request->IdEstablecimientoOrigen;
-            }
-        }else {
-            $this->datosAdicionales->IdTipoReferenciaOrigen = null;
-            $this->datosAdicionales->NroReferenciaOrigen = null;
-            $this->datosAdicionales->IdEstablecimientoOrigen = null;
-            $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
+        if($triaje->TipoAtencion == Triaje::TA_CONSULTA_RAPIDA){
+            $this->AtencionEmergencia->IdMedico = $triaje->Usuario->Medico->IdMedico;
+            $this->AtencionEmergencia->FechaRegistro = $triaje->FechaCreacion;
         }
-        $this->datosAdicionales->save();
-        // dd('datosAdicionales', $this->datosAdicionales->toArray());
-
-        // causasExternas
-        $this->saveAtencionEmergencia();
-        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
-
-        // dd('todo ok');
-
-        return $this;
+        $this->AtencionEmergencia->Motivo = $triaje->MotivoConsulta;
+        $this->AtencionEmergencia->save();
+        // dd('atencionEmergencia', $this->AtencionEmergencia->toArray());
     }
 
-    public function saveTriaje()
+    // OK (descontinuar en el futuro)
+    public function copySvToTriajeCe($sv)
     {
-        if( $this->request->IdTriaje ){
-            $triaje = Triaje::with([
-                'triajeDiagnosticos.diagnostico',
-                'triajeDiagnosticos.subclasificacionDx',
-            ])->find($this->request->IdTriaje);
-
-
-            // Copiamos los diagnosticos de triaje a la atencion
-            $atencionDiagnosticos = $triaje->triajeDiagnosticos->map(function($triajeDiagnostico){
-                return new AtencionDiagnostico([
-                    'IdDiagnostico' => $triajeDiagnostico->IdDiagnostico,
-                    'IdSubclasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdSubclasificacionDx,
-                    'IdClasificacionDx' => $triajeDiagnostico->subClasificacionDx->IdClasificacionDx,
-                    'idordenDx' => $triajeDiagnostico->IdOrdenDx,
-                    'GrupoHIS' => 0,
-                    'SubGrupoHIS' => 0,
-                ]);
-            });
-
-            $this->atencionDiagnosticos()->saveMany($atencionDiagnosticos);
-
-            // $triaje->IdAtencion = $this->IdAtencion;
-            // $triaje->save();
-
-            $triaje->update(['IdAtencion' => $this->IdAtencion]);
-
-            $this->copyToTriajeCe($triaje->ingreso->signosVitales);
-            $this->copyToSignosVitalesEnfermeria($triaje->ingreso->signosVitales);
-
-            $this->copyToConsultaEmergencia($triaje);
-
-            return $atencionDiagnosticos;
-        }
-    }
-
-    public function saveSoloEmergencia()
-    {
-        // servicio de facturacion para emergencia
-        $IdServicio = ReglasFacturacion::ObtenerCodigoDeConsultaDeEmergencia();
-        $PrecioUnitario = $this->getPrecioServicioEmergencia($IdServicio);
-
-        // dd([
-        //     'IdServicio' => $IdServicio,
-        //     'PrecioUnitario' => $PrecioUnitario,
-        // ]);
-
-        $IdTipoFinanciamiento = $this->IdTipoFinanciamiento;
-        $IdFuenteFinanciamiento = $this->idFuenteFinanciamiento;
-
-
-        // 'Crear orden de servicio
-        $ordenServicio = OrdenServicio::firstWhere([
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'IdPuntoCarga' => 10,   //'Admision de emergencia
-        ])?? new OrdenServicio([
-            'IdCuentaAtencion' => $this->IdCuentaAtencion,
-            'IdPuntoCarga' => 10,
-            'FechaCreacion' => now()
-        ]);
-
-        $ordenServicio->IdServicioPaciente = $this->IdServicioIngreso;
-        $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado
-        $ordenServicio->IdPaciente = $this->IdPaciente;
-        $ordenServicio->idTipoFinanciamiento = $IdTipoFinanciamiento;
-        $ordenServicio->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
-        $ordenServicio->IdUsuario = auth()->id();
-        $ordenServicio->FechaDespacho = $ordenServicio->FechaCreacion;
-        $ordenServicio->IdUsuarioDespacho = auth()->id();
-        $ordenServicio->FechaHoraRealizaCpt = now();
-        $ordenServicio->save();
-        // dd('ordenServicio', $ordenServicio->toArray());
-
-        $servicioDespacho = ServicioDespacho::updateOrCreate([
-            'idOrden' => $ordenServicio->IdOrden,
-            'IdProducto' => $IdServicio,
-        ], [
-            'Cantidad' => 1,
-            'Precio' => $PrecioUnitario,
-            'Total' => $PrecioUnitario,
-            'idReceta' => 0,
-            'labConfHIS' => '',
-            'GrupoHIS' => 0,
-            'SubGrupoHIS' => 0,
-        ]);
-        // dd('servicioDespacho', $servicioDespacho->toArray());
-
-        // TODO: si el financiamiento cambia eliminar las siguientes tablas y crear nuevamente
-        if($this->isNew==false){ // modo edicion
-
-            dd('modo edicion');
-
-            // verificar si a cambiado el tipo financiamiento
-            if($this->beforeIdTipoFinanciamiento != $this->IdTipoFinanciamiento) {
-
-
-                $t1 = 0;
-                $t2 = 0;
-                $t3 = 0;
-
-                if($factOrdenServicioPago = OrdenServicioPago::firstWhere('idOrden', $ordenServicio->IdOrden)){
-                    $t2 = FacturacionServicioPago::where([
-                        'idOrdenPago' => $factOrdenServicioPago->idOrdenPago,
-                        'idProducto' => $IdServicio,
-                    ])->delete();
-
-                    $t1 = OrdenServicioPago::where('idOrden', $ordenServicio->IdOrden)->delete();
-                }
-
-                $t3 = ServicioFinanciamiento::where([
-                    'idOrden' => $ordenServicio->IdOrden,
-                    'idProducto' => $IdServicio,
-                ])->delete();
-                // dd($t1, $t2, $t3);
-            }
-        }
-
-
-        if($this->financiamientoGeneraPago()){
-            // '***********Contado ***********
-            $ordenServicioPago = OrdenServicioPago::firstWhere([
-                'idOrden' => $ordenServicio->IdOrden
-            ])?? new OrdenServicioPago([
-                'idOrden' => $ordenServicio->IdOrden,
-                'FechaCreacion' => $ordenServicio->FechaCreacion,
-            ]);
-
-            $ordenServicioPago->IdEstadoFacturacion = 1;   //'Registrado
-            $ordenServicioPago->IdUsuario = auth()->id();
-            $ordenServicioPago->ImporteExonerado = 0;
-            $ordenServicioPago->save();
-            // dd('ordenServicioPago', $ordenServicioPago->toArray());
-
-            // '***********Contado ***********
-            $servicioPago = ServicioPago::updateOrCreate([
-                'idOrdenPago' => $ordenServicioPago->idOrdenPago,
-                'idProducto' => $IdServicio,
-            ], [
-                'Cantidad' => 1,
-                'Precio' => $PrecioUnitario,
-                'Total' => $PrecioUnitario,
-            ]);
-            // dd('servicioPago', $servicioPago->toArray());
-        }else{
-            // '***********Sis,Soat,exoneracion, convenio ***********
-            $servicioFinanciamiento = ServicioFinanciamiento::firstWhere([
-                'idOrden' => $ordenServicio->IdOrden,
-                'idProducto' => $IdServicio,
-            ])?? new ServicioFinanciamiento([
-                'idOrden' => $ordenServicio->IdOrden,
-                'idProducto' => $IdServicio,
-            ]);
-
-            $servicioFinanciamiento->idOrden = $ordenServicio->IdOrden;
-            $servicioFinanciamiento->idProducto = $IdServicio;
-            $servicioFinanciamiento->idFuenteFinanciamiento = $IdFuenteFinanciamiento;
-            $servicioFinanciamiento->IdTipoFinanciamiento = $IdTipoFinanciamiento;
-            $servicioFinanciamiento->CantidadFinanciada = 1;
-            $servicioFinanciamiento->FechaAutoriza = now();
-            $servicioFinanciamiento->IdUsuarioAutoriza = auth()->id();
-            $servicioFinanciamiento->PrecioFinanciado = $PrecioUnitario;
-            $servicioFinanciamiento->TotalFinanciado = $PrecioUnitario;
-            $servicioFinanciamiento->idEstadoFacturacion = 1;
-            $servicioFinanciamiento->save();
-            // dd('servicioFinanciamiento', $servicioFinanciamiento->toArray());
-        }
-    }
-
-    public function getPrecioServicioEmergencia($IdServicio)
-    {
-        $servicioHos = CatalogoServicioHosp::firstWhere([
-            'IdProducto' => $IdServicio,
-            'IdTipoFinanciamiento' => $this->IdTipoFinanciamiento,
-        ]);
-
-        if(!$servicioHos) return 0;
-
-        if( $servicioHos->PrecioUnitario == 0 && $servicioHos->SeUsaSinPrecio == false){
-            $item = CatalogoServicio::find($IdServicio);
-            $codigoNombre = $item->Codigo . " " . $item->Nombre;
-
-            $errorMessage = "Tiene problemas con el ID SERVICIO: ".$codigoNombre." para el PRODUCTO/PLAN: ".$this->IdTipoFinanciamiento." ...consulte al ADMINISTRADOR DEL SISTEMA....";
-            throw new \Exception($errorMessage);
-        }else{
-            return $servicioHos->PrecioUnitario;
-        }
-
-    }
-
-    public function saveAtencion()
-    {
-        $this->IdCuentaAtencion = $this->cuenta->IdCuentaAtencion;
-        $this->IdEspecialidadMedico = $this->request->IdEspecialidad;
-        $this->IdMedicoIngreso = $this->request->IdMedicoIngreso;
-        $this->IdMedicoEgreso = null;
-        $this->IdServicioIngreso = $this->request->IdServicioIngreso;
-        $this->IdOrigenAtencion = $this->request->IdOrigenAtencion;
-        $this->IdPaciente = $this->request->IdPaciente;
-        $this->IdDestinoAtencion = null;
-        $this->FechaIngreso = $this->fechaHoraIngreso->format('Y-m-d');
-        $this->HoraIngreso = $this->fechaHoraIngreso->format('H:i');
-        $this->FechaEgreso = null;
-        $this->HoraEgreso = null;
-        $this->IdTipoServicio = $this->request->IdTipoServicio;
-        $this->Edad = $this->request->Edad;
-        $this->IdTipoEdad = $this->request->IdTipoEdad;
-        $this->IdPaciente = $this->request->IdPaciente;
-
-        // 'Estos datos llenaran  en el modulo de registro de atenciones
-        $condicion = ReglasComunes::TiposCondicionPacienteCondicionAlEstablecimientoYservicio(
-            $this->FechaIngreso,
-            $this->IdAtencion,
-            $this->IdServicioIngreso,
-            $this->IdPaciente,
-        );
-
-        $IdTipoCondicionALEstab = $condicion['IdCondicionEstablecimiento'];
-        $IdTipoCondicionAlServicio = $condicion['IdCondicionServicio'];
-
-        // dd([
-        //     '_IdTipoCondicionALEstab' => $IdTipoCondicionALEstab,
-        //     '_IdTipoCondicionAlServicio' => $IdTipoCondicionAlServicio,
-        // ]);
-
-        $this->IdTipoCondicionALEstab = $IdTipoCondicionALEstab;
-        $this->IdTipoCondicionAlServicio = $IdTipoCondicionAlServicio;
-        $this->FechaEgresoAdministrativo = null;
-        $this->IdCamaIngreso = $this->request->IdCamaIngreso;
-        $this->HoraEgresoAdministrativo = null;
-        $this->IdCamaEgreso = null;
-        $this->IdCondicionAlta = null;
-        $this->IdServicioEgreso = $this->request->IdServicioIngreso;
-
-        $this->IdTipoAlta = null;
-        $this->validaPrioridad = true;
-        if( $this->request->IdTipoGravedad == $this->IdTipoGravedad){
-            $this->validaPrioridad = false;
-        }
-
-        $this->IdTipoGravedad = $this->request->IdTipoGravedad;
-        $this->IdTipoFinanciamiento = $this->request->IdTipoFinanciamiento;
-        $this->idFuenteFinanciamiento = $this->request->IdFuenteFinanciamiento;
-        $this->IdEstadoAtencion = 1;
-        $this->idSunasaPacienteHistorico = $this->paciente->sunasa->idSunasaPacienteHistorico; // NOTE: propio
-        $this->save();
-        // dd('atencion check tipo fin', $this->toArray());
-        return $this;
-    }
-
-    public function saveCuenta()
-    {
-        if($this->cuenta->IdCuentaAtencion==null) {
-            $this->cuenta->IdPaciente = $this->request->IdPaciente;
-            $this->cuenta->TotalAsegurado = null;
-            $this->cuenta->TotalExonerado = null;
-            $this->cuenta->TotalPagado = null;
-            $this->cuenta->TotalPorPagar = null;
-            $this->cuenta->IdEstado = sghEstadoCuenta_sghAbierto;
-            $this->cuenta->FechaApertura = $this->fechaHoraIngreso->format('Y-m-d');
-            $this->cuenta->HoraApertura = $this->fechaHoraIngreso->format('H:i');
-            $this->cuenta->FechaCierre = null;
-            $this->cuenta->HoraCierre = null;
-
-            $this->cuenta->FechaCreacion = now();
-            $this->cuenta->IdUsuarioCrea = auth()->id();
-        }else {
-            $this->cuenta->IdUsuarioModifica = auth()->id();
-            $this->cuenta->FechaModificacion = now();
-        }
-
-        $this->cuenta->save();
-        // dd('cuenta', $this->cuenta->toArray());
-        return $this->cuenta;
-    }
-
-    public function saveSolicitudPrestamo()
-    {
-        if( in_array($this->paciente->IdTipoNumeracion, [
-            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaManual,
-            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica,
-            sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaReciclada
-            ])
-        ){
-            // InicializarPrestamoAutomaticoEmerg()
-            // $this->historiaSolicitada = new HistoriaSolicitada();
-            $this->historiaSolicitada->IdPaciente = $this->paciente->IdPaciente;
-            $this->historiaSolicitada->FechaSolicitud = now()->format('Y-m-d');
-            $this->historiaSolicitada->HoraSolicitud = now()->format('H:i');
-            $this->historiaSolicitada->FechaRequerida = $this->FechaIngreso;
-            $this->historiaSolicitada->HoraRequerida = $this->HoraIngreso;
-            $this->historiaSolicitada->IdMotivo = 1;
-            $this->historiaSolicitada->IdServicio = $this->IdServicioIngreso;
-            $this->historiaSolicitada->Observacion = "ADMISION EMERGENCIA: Fecha Ingreso: ".$this->FechaIngreso->format('d/m/Y');
-            $this->historiaSolicitada->FechaHoraReg = now();
-            // $historiaSolicitada->IdAtencion = $this->IdAtencion;
-            $this->historiaSolicitada->save();
-            // dd('historiaSolicitada', $this->historiaSolicitada->toArray());
-            return $this->historiaSolicitada;
-        }
-    }
-
-    public function saveAtencionEmergencia()
-    {
-        // $this->atencionEmergencia->IdAtencion = $this->atencion->IdAtencion;
-        $this->atencionEmergencia->IdCausaExternaMorbilidad = $this->request->IdCausaExternaMorbilidad;
-        $this->atencionEmergencia->IdClaseAccidente = $this->request->IdClaseAccidente;
-        $this->atencionEmergencia->IdGrupoOcupacionalALAB = $this->request->IdGrupoOcupacionalALAB;
-        $this->atencionEmergencia->IdLugarEvento = $this->request->IdLugarEvento;
-        $this->atencionEmergencia->IdPosicionLesionadoALAB = $this->request->IdPosicionLesionadoALAB;
-        $this->atencionEmergencia->IdRelacionAgresorVictima = $this->request->IdRelacionAgresorVictima;
-        $this->atencionEmergencia->IdSeguridad = $this->request->IdSeguridad;
-        $this->atencionEmergencia->IdTipoAgenteAGAN = $this->request->IdTipoAgenteAGAN;
-        $this->atencionEmergencia->IdTipoEvento = $this->request->IdTipoEvento;
-        $this->atencionEmergencia->IdTipoTransporte = $this->request->IdTipoTransporte;
-        $this->atencionEmergencia->IdTipoVehiculo = $this->request->IdTipoVehiculo;
-        $this->atencionEmergencia->IdUbicacionLesionado = $this->request->IdUbicacionLesionado;
-        $this->atencionEmergencia->save();
-        // dd('atencionEmergencia', $this->atencionEmergencia->toArray());
-        return $this->atencionEmergencia;
-    }
-
-    public function saveDatosAdicionales()
-    {
-        if( $this->IdTipoServicio == sghTipoServicio_sghEmergenciaConsultorios){
-
-            $now = now();
-            $ordenServicio = new OrdenServicio();
-            $ordenServicio->FechaCreacion = $now;
-            $ordenServicio->IdCuentaAtencion = $this->IdCuentaAtencion;
-            $ordenServicio->IdServicioPaciente = $this->IdServicioIngreso;
-            $ordenServicio->IdEstadoFacturacion = 1;               //'Registrado
-            $ordenServicio->IdPaciente = $this->IdPaciente;
-            $ordenServicio->IdPuntoCarga = 1;   //'Consumo Servicio
-            $ordenServicio->idTipoFinanciamiento = $this->IdTipoFinanciamiento;             //'(Contado,sis,soat,convenio,exonerado)
-            $ordenServicio->idFuenteFinanciamiento = $this->idFuenteFinanciamiento;
-            $ordenServicio->IdUsuario = auth()->id();
-            $ordenServicio->FechaDespacho = $now;
-            $ordenServicio->IdUsuarioDespacho = auth()->id();
-            $ordenServicio->FechaHoraRealizaCpt = $now;
-            //NOTE: no se guarda este modelo, solo se settea para ejecutar los procedimientos alamacenados acontinuacion
-            // dd('factOrdenServicio', $factOrdenServicio->toArray());
-            if($this->financiamientoGeneraPago()){
-                $ordenServicio->InsertarPrioridadParticular($this->IdTipoGravedad);
-            }else{
-                // dd('no genera pago');
-                $ordenServicio->InsertarPrioridad($this->IdTipoGravedad);
-            }
-        }
-
-        $this->datosAdicionales->IdMedicoRespNacimiento = $this->request->IdMedicoNacimiento;
-        $this->datosAdicionales->IdTipoReferenciaOrigen = $this->request->IdTipoReferenciaOrigen;
-
-        if( $this->request->IdTipoReferenciaOrigen == 1){
-            $this->datosAdicionales->IdEstablecimientoOrigen = $this->request->IdEstablecimientoOrigen;
-            $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = null;
-        }else{
-            $this->datosAdicionales->IdEstablecimientoOrigen = null;
-            $this->datosAdicionales->IdEstablecimientoNoMinsaOrigen = $this->request->IdEstablecimientoOrigen;
-        }
-
-        $this->datosAdicionales->RecienNacido = $this->request->RecienNacido == 1;
-        $this->datosAdicionales->HuboInfeccionIntraHospitalaria = false;
-        $this->datosAdicionales->NroReferenciaOrigen = $this->request->NroReferenciaOrigen;
-        $this->datosAdicionales->DireccionDomicilio = $this->paciente->DireccionDomicilio;
-        $this->datosAdicionales->NombreAcompaniante = $this->request->NombreAcompaniante;
-
-        if( $this->request->IdFuenteFinanciamiento == sghFuenteFinanciamiento_sghFFSIS){
-            $filiacion = null;
-            if( $this->request->IdSiaSis){
-                $filiacion = SisFiliacion::find($this->request->IdSiaSis);
-            }else {
-                // si no viene el codigo intentar buscar por datos del paciente
-                $filiacion = SisFiliacion::buscarPorPaciente(
-                    $this->paciente->PrimerNombre,
-                    $this->paciente->SegundoNombre,
-                    $this->paciente->ApellidoPaterno,
-                    $this->paciente->ApellidoMaterno,
-                    $this->paciente->FechaNacimiento
-                );
-            }
-
-            // dd($filiacion->toArray());
-
-            if($filiacion){
-                $this->datosAdicionales->IdSiaSis = $filiacion->idSiasis;
-                $this->datosAdicionales->SisCodigo = $filiacion->Codigo;
-                $codigoEstablecimientoAdscripcionSIS = substr('00000'.$filiacion->CodigoEstablAdscripcion, -5);
-            }else{
-                $this->datosAdicionales->IdSiaSis = 0;
-                $this->datosAdicionales->SisCodigo = null;
-            }
-
-            // $this->datosAdicionales->FuaCodigoPrestacion = $this->servicioIngreso->CodigoPrestacional
-            //     ?$this->servicioIngreso->CodigoPrestacional->FuaCodigoPrestacion
-            //     :null;
-
-            $this->datosAdicionales->FuaCodigoPrestacion = $this->request->CodigoPrestacion;
-
-            // dd('FuaCodigoPrestacion', $this->datosAdicionales->FuaCodigoPrestacion);
-
-            //TODO: este procedimiento no existe en la version anterior
-            // $row = Procedure::ObtenerCodPrestacion($request['registroIdServicioIngreso'], $this->atencion->IdAtencion)[0]?? null;
-        }else{
-            $this->datosAdicionales->IdSiaSis = null;
-            $this->datosAdicionales->SisCodigo = null;
-            $this->datosAdicionales->FuaCodigoPrestacion = null;
-        }
-
-        // dd('sis ok');
-
-        // $this->datosAdicionales->idAtencion = $this->atencion->IdAtencion;
-        // $this->datosAdicionales->NroExpediente = $this->request->NroExpediente; //NOTE: no implementado en la vista
-        $this->datosAdicionales->save();
-
-        if( $this->datosAdicionales->IdSiaSis > 0){
-            Auditoria::AgregarV(auth()->id(), "A", $this->IdCuentaAtencion, "FUA", 1345, deviceName(), "Cod.Prestacion FUA: ".$this->datosAdicionales->FuaCodigoPrestacion." N° Cuenta: ".$this->IdCuentaAtencion);
-        }
-        // dd('atencionDatosAdicionales', $this->datosAdicionales->toArray());
-        return $this->datosAdicionales;
-    }
-
-    public function saveEstanciaIngreso()
-    {
-        $llegoAlServicio = !$this->servicioEgreso->EsObservacionEmergencia;
-
-        $estancia = $this->estancias()->where('Secuencia', 1)->first()
-            ?? new Estancia(['IdAtencion' => $this->IdAtencion, 'Secuencia' => 1]);
-
-        $estancia->IdServicio = $this->request->IdServicioIngreso;
-        $estancia->IdMedicoOrdena = $this->request->IdMedicoIngreso;
-        $estancia->FechaOcupacion = $this->fechaHoraIngreso;
-        $estancia->HoraOcupacion = $this->fechaHoraIngreso->format('H:i');
-        $estancia->IdCama = $this->request->IdCamaIngreso;
-        $estancia->FechaDesocupacion = null;
-        $estancia->HoraDesocupacion = null;
-        $estancia->DiasEstancia = null;
-        $estancia->IdFacturacionServicio = null;
-        $estancia->LlegoAlServicio = $llegoAlServicio;
-        $estancia->save();
-
-
-        if($this->isNew){
-            if($estancia->IdCama){
-                Cama::ocupar($estancia->IdCama, $this->IdPaciente);
-            }
-        }else { //modo edicion
-            // verificamos si tenia cama antes
-            // dd([
-            //     'beforeIdCamaIngreso' => $this->beforeIdCamaIngreso,
-            //     'beforeIdPaciente' => $this->beforeIdPaciente,
-            //     'IdPaciente' => $this->IdPaciente,
-            // ]);
-
-            if($this->beforeIdCamaIngreso){
-                Cama::desocupar($this->IdPaciente);
-            }
-
-            if($estancia->IdCama){
-                Cama::ocupar($this->IdPaciente, $estancia->IdCama);
-            }
-        }
-        $this->load('estancias');
-        return $this->estancias;
+        $this->AtencionCe->NroHistoriaClinica = $this->NroHistoria;
+        $this->AtencionCe->TriajeEdad = $this->EdadAnios;
+        $this->AtencionCe->NroHistoriaClinica = $this->Paciente->NroHistoriaClinica;
+        $this->AtencionCe->TriajeFecha = $sv->FechaCreacion;
+        $this->AtencionCe->TriajePresion = $sv->Presion;
+        $this->AtencionCe->TriajeTalla = $sv->Talla;
+        $this->AtencionCe->TriajeTemperatura = $sv->Temp;
+        $this->AtencionCe->TriajePeso = $sv->Peso;
+        $this->AtencionCe->TriajePulso = $sv->Pulso;
+        $this->AtencionCe->TriajeFrecRespiratoria = $sv->Fr;
+        $this->AtencionCe->TriajeFrecCardiaca = $sv->Fc;
+        $this->AtencionCe->TriajeSaturacion = $sv->Sato2;
+        $this->AtencionCe->TriajeIdUsuario = $sv->IdUsuario;
+        $this->AtencionCe->save();
+        // dd('AtencionCe', $this->AtencionCe->toArray());
     }
 
     public static function AtencionesSeleccionarPorIdPaciente($IdPaciente, $IdTipoServicio)

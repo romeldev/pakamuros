@@ -10,8 +10,11 @@
         .style-detalles {
             font-size: 16px;
         }
+        .name{
+            font-size: 14px;
+        }
         th {
-            font-size: 12px;
+            font-size: .62rem;
         }
     </style>
     @yield('css')

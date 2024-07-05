@@ -37,6 +37,7 @@ class OrdenListResources extends JsonResource
             'DescripcionProcedencia' => $this->DescripcionProcedencia,
             'TipoServicio'          => $this->TipoServicio,
             'CustomViews'           => $this->CustomViews,
+            'GeneraPago'            => $this->FuenteFinanciamiento->EsUsadoEnCaja,
             'Areas'                 => $this->Areas->map(function ($area) {
                 return [
                     'IdAreaLaboratorio' => $area->IdAreaLaboratorio,

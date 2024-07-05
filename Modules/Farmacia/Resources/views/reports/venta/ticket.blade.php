@@ -69,11 +69,11 @@
         <tbody>
             @foreach ($venta->detalles as $detalle)
                 <tr>
-                    <td class="style-detalles align-top text-left">({{ $detalle->bien->Codigo }})</td>
+                    <td class="style-detalles align-top text-left custom-text" width="18%">({{ $detalle->bien->Codigo }})</td>
                     <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
-                    <td class="style-detalles align-top text-center">{{ $detalle->cantidad }}</td>
-                    <td class="style-detalles align-top text-center">{{ formatMoney($detalle->precio) }}</td>
-                    <td class="style-detalles  align-top text-right">{{ formatMoney($detalle->total) }}</td>
+                    <td class="style-detalles align-top text-center custom-text">{{ $detalle->cantidad }}</td>
+                    <td class="style-detalles align-top text-center custom-text">{{ formatMoney($detalle->precio) }}</td>
+                    <td class="style-detalles  align-top text-right custom-text">{{ formatMoney($detalle->total) }}</td>
                 </tr>
             @endforeach
             <tr>
@@ -101,7 +101,11 @@
 </body>
 <style>
     .style-detalles {
-        font-size: 11px;
+        font-size: 12px;
+        font-family: 'MS Gothic'
+    }
+
+    .custom-text{
     }
 
     span {

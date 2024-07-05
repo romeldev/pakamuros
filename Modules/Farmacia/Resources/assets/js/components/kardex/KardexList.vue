@@ -25,6 +25,12 @@
                         :error-messages="form.errors.get('almacenId')">
                     </v-autocomplete>
                 </v-col>
+                <v-col md="2">
+                    <v-autocomplete label="TipoSalida" :items="meta['TiposSalidas']" v-model="form.IdTipoSalida"
+                        :loading="form.busy" hide-details="auto" dense outlined
+                        :error-messages="form.errors.get('IdTipoSalida')">
+                    </v-autocomplete>
+                </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field label="Lote" v-model="form.lote" hide-details="auto" dense outlined clearable
                         :loading="form.busy" @keydown.enter="getData()">
@@ -32,9 +38,9 @@
                 </v-col>
                 <v-col cols="12" md="2">
                     <v-text-field dense hide-details="auto" outlined append-icon="mdi-magnify" :hint="form.Insumo"
-                        persistent-hint :loading="form.busy" @keydown.enter="findCodigo()"
-                        @click:append="$refs.seleccionfarmref.openModal()" :error-messages="form.errors.get('codigo')"
-                        v-model="form.codigo" label="Codigo Insumo">
+                        persistent-hint :loading="form.busy" @keydown.enter="findCodigo()" clearable
+                        @click:clear="clearInsumo()" @click:append="$refs.seleccionfarmref.openModal()"
+                        :error-messages="form.errors.get('codigo')" v-model="form.codigo" label="Codigo Insumo">
                     </v-text-field>
                 </v-col>
                 <v-col cols="12" md="2">
@@ -52,7 +58,8 @@
             </v-row>
             <v-data-table :headers="headers" :items="items" @dblclick:row="openTicket">
                 <template v-slot:item.FechaVencimiento="{ item }">
-                    {{ $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") }}
+                    {{ item.FechaVencimiento ? $moment(item.FechaVencimiento, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY") :
+                null }}
                 </template>
             </v-data-table>
         </v-card-text>
@@ -78,6 +85,7 @@ export default {
             lote: null,
             codigo: null,
             Insumo: null,
+            IdTipoSalida: null,
             fechaInicio: moment().startOf('month').format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
         }),
@@ -125,11 +133,10 @@ export default {
                 this.saldoIni = data.saldoIni;
                 this.ingresos = data.ingresos;
                 this.salidas = data.salidas;
-                if (this.items.length > 0) {
-                    //insert to init of array
-                    this.items.unshift({ 'Saldo': this.saldoIni })
+                if (data.records.length > 0) {
                     this.items.push({ 'Ingreso': this.ingresos, 'Salida': this.salidas })
                 }
+                this.items.unshift({ 'Saldo': this.saldoIni })
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -200,6 +207,11 @@ export default {
             this.$refs.seleccionfarmref.filters.Codigo = codigo;
             await this.$refs.seleccionfarmref.getRecordsByFilter(true);
             await this.getData();
+        },
+
+        clearInsumo() {
+            this.form.codigo = null;
+            this.form.Insumo = null;
         },
     },
 };

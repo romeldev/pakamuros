@@ -73,8 +73,19 @@ class VentaStoreRequest extends FormRequest
                     $validator->errors()->add('FechaHoraPrescribe', 'No puede ser menor a la fecha de ingreso de la cuenta');
                 }
             }
+            $this->validateDetallesUnique($validator);
             $this->validateDetallesCantidad($validator);
         });
+    }
+
+    public function validateDetallesUnique($validator){
+        $detalles = collect($this->Detalles);
+        foreach ($detalles as $key => $detalle) {
+            $items = $detalles->where('IdProducto', $detalle['IdProducto']);
+            if ($items->count() > 1) {
+                $validator->errors()->add("Detalles.{$key}.IdProducto", 'El producto solo se puede registrar una vez');
+            }
+        }
     }
 
     public function validateDetallesCantidad($validator){

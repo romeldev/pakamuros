@@ -7,6 +7,7 @@
         :esEvolucionCero="esEvolucionCero"
         :esEvolucionActual="esEvolucionActual"
         :readMode="!esEvolucionActual"
+        :evolucionCero="evolucionCero"
     />
 </div>
 </template>

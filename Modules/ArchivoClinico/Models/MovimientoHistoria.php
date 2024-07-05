@@ -6,8 +6,10 @@ use App\Models\HistoriaClinica\MotivoMovimientoHistoria;
 use App\Models\ModelSIGH;
 use App\Models\Paciente;
 use App\Models\Atencion;
+use App\Models\Parametros;
 use App\SIGH\Models\Common\Cita;
 use App\User;
+use Illuminate\Support\Facades\DB;
 use Modules\Programacion\Models\Consultorio;
 
 class MovimientoHistoria extends ModelSIGH
@@ -82,7 +84,37 @@ class MovimientoHistoria extends ModelSIGH
     public function atencion(){
         return $this->belongsTo(Atencion::class,'IdAtencion');
     }
-    /*public function ultimoMovimiento(){ //all
-        return $this->hasOne(MovimientoHistoria::class, 'IdPaciente')->latest('IdMovimiento');
-    }*/
+
+
+    public function saveData($request){
+        //dd($request->IdPaciente);
+        $this->IdPaciente = $request->IdPaciente;
+        $this->FechaMovimiento = now();
+        $this->IdMotivo = $request->IdMotivo;
+        $this->Observacion = $request->Observacion;
+        $this->IdServicioOrigen = $request->IdServicioOrigen;
+        $this->IdServicioDestino = $request->IdServicioDestino;
+        $this->IdEmpleadoArchivo = userId();
+        $this->IdEmpleadoTransporte = $request->IdEmpleadoTransporte;
+        $this->IdEmpleadoRecepcion = $request->IdEmpleadoRecepcion;
+        $this->IdGrupoMovimiento =  $this->parametroGrupoMovimiento();
+        $this->IdAtencion   = $request->IdAtencion;
+        $this->NroFolios = $request->NroFolios ?? null;
+        $this->save();
+        return $this;
+
+    }
+
+    public function parametroGrupoMovimiento(){
+        $parametro = Parametros::where('Tipo','Correlativo')
+                    ->where('Codigo','AGRUP_MOV_HC')
+                    ->first();
+
+        $grupoMovimiento = $parametro->ValorInt +1;
+        DB::connection('sigh')->table('Parametros')
+                            ->where('IdParametro',$parametro->IdParametro)
+                            ->update(['ValorInt' => $grupoMovimiento]);
+        
+        return $grupoMovimiento;
+    }
 }

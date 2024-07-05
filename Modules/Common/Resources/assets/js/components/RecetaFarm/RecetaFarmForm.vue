@@ -16,6 +16,17 @@
                     ref="BuscadorServMed"
                 />
 
+                <SelectorPaqueteFarmacia class="ml-3"
+                    ref="SelectorPaqueteFarmacia"
+                    :IdPuntoCarga="5"
+                    :IdFarmacia="8"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :diagnosticos="diagnosticos"
+                    @click:select="handleSelectPack"
+                    v-if="readonly==false"
+                />
+
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -164,7 +175,9 @@
                             </td>
                             <!-- HAY -->
                             <td class="text-center">
-                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                                <!-- <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly"> -->
+                                <v-icon v-if="item.Hay" color="success" small>mdi-check</v-icon>
+                                <v-icon v-else color="error" small title="Sin stock">mdi-alert-circle-outline</v-icon>
                             </td>
                             <!-- actions -->
                             <td class="text-center">
@@ -225,7 +238,9 @@
 
                             <!-- HAY -->
                             <td class="text-center">
-                                <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly">
+                                <!-- <input type="checkbox" v-model="item.Hay" tabindex="-1" :disabled="readonly"> -->
+                                <v-icon v-if="item.Hay" color="success" small>mdi-check</v-icon>
+                                <v-icon v-else color="error" small title="Sin stock">mdi-alert-circle-outline</v-icon>
                             </td>
                             <!-- actions -->
                             <td class="text-center">
@@ -237,26 +252,28 @@
                     </tbody>
                 </table>
             </v-card-text>
-            <v-card-actions>
-                <!-- <v-btn
-                    @click="$emit('generaTicket', form.data())"
-                    v-if="form.IdReceta"
-                    text
-                    color="info"
+            <v-card-actions class="d-flex">
+
+                <v-alert dense
+                    outlined
+                    type="error"
+                    border="left"
+                    icon="mdi-alert-circle-outline"
+                    class="mb-0"
+                    v-if="_itemsSinStock.length"
                 >
-                    <v-icon left>mdi-receipt</v-icon>
-                    Ticket
-                </v-btn> -->
+                    Esta receta continen {{ _itemsSinStock.length }} productos sin stock en nuestro establecimiento
+                </v-alert>
+                <v-spacer></v-spacer>
                 <v-btn
                     @click="$emit('generaPrescripcion', form.data())"
                     v-if="form.IdReceta"
                     text
                     color="info"
+                    title="Imprimir prescripcion"
                 >
                     <v-icon left>mdi-book-open</v-icon>
-                    Prescripcion
                 </v-btn>
-                <v-spacer></v-spacer>
                 <v-btn color="primary"
                     @click="onSubmit()"
                     :loading="saving"
@@ -292,8 +309,13 @@
 
 <script>
 import { mapState } from 'vuex'
+import SelectorPaqueteFarmacia from '@moduleCommon/components/Common/SelectorPaqueteFarmacia.vue'
 
 export default {
+    components: {
+        SelectorPaqueteFarmacia
+    },
+
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
@@ -366,9 +388,48 @@ export default {
         },
 
 
+        _itemsSinStock() {
+            return this.form.Detalles.filter(x => !x.Hay)
+        }
     },
 
     methods: {
+
+        handleSelectPack({paquete, diagnostico}){
+            this.$refs.SelectorPaqueteFarmacia.close()
+
+            paquete.Detalles.forEach(detalle => {
+                const esInsumo = detalle.TipoProducto == '1'
+                const item = {
+                    IdItem: detalle.IdProducto,
+                    Cantidad: detalle.Cantidad,
+                    Precio: detalle.Precio,
+                    IdEstadoDetalle: 1, // Recetado
+                    IdDiagnostico: diagnostico?.IdDiagnostico || null,
+                    Nombre: detalle.Nombre,
+                    IdDosis: 0, // deprecated
+                    IdVia: 0,
+                    // Hay: detalle.SaldoFarm > 0,
+                    Hay: detalle.StockGeneral > 0,
+
+                    IdFrecuencia: esInsumo? 1: null,
+                    Observaciones: null,
+
+                    DosisUnitaria: null,
+                    UnidadMedida: null,
+                    DuracionTratamiento: null,
+                    TipoProducto: detalle.TipoProducto,
+                }
+
+                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdItem && x.IdDiagnostico == item.IdDiagnostico)
+
+                if(findItem) {
+                    findItem.Cantidad += item.Cantidad
+                }else {
+                    this.form.Detalles.push(item)
+                }
+            })
+        },
 
 
         realIndex(IdItem) {

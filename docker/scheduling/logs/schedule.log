@@ -1,2 +1,4 @@
 No scheduled commands are ready to run.
 No scheduled commands are ready to run.
+No scheduled commands are ready to run.
+Running scheduled command: '/usr/bin/php7.4' 'artisan' sis:consultar-paquetes > '/dev/null' 2>&1

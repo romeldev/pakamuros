@@ -4,6 +4,7 @@ namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\RecetaServ;
 use Hamcrest\Type\IsNumeric;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
@@ -37,7 +38,7 @@ class OrdenController extends Controller
         if (!$comprobante) {
             throw new \Exception('Comprobante no encontrado');
         }
-        $exits = Orden::where('CodigoReferencia',$comprobante->ComprobanteFMT)->where('TipoReferencia', 'N° Boleta')->first();
+        $exits = Orden::where('CodigoReferencia', $comprobante->ComprobanteFMT)->where('TipoReferencia', 'N° Boleta')->first();
         if ($exits) {
             throw new \Exception('Comprobante registrado en otra orden de laboratorio');
         }
@@ -91,21 +92,20 @@ class OrdenController extends Controller
     public function fix()
     {
         $updated = 0;
-        dd('pass');
-        $records = Orden::whereHas('atencion', function ($q) {
-            $q->where('Atenciones.IdPaciente', '!=', DB::raw('OrdenesLaboratorio.IdPaciente'));
-        })
-            ->where('IdPaciente', '!=', 0)
+        $records = Orden::whereNull('IdReceta')
+            ->where('TipoReferencia', 'N° Orden')
             ->orderBy('IdOrdenLaboratorio', 'desc')
             ->get();
-        foreach ($records as $key => $value) {
-            $cuenta = Atencion::whereDate('FechaIngreso', $value->FechaCreacion)
-                ->where('IdPaciente', $value->IdPaciente)
-                ->first();
-            if (!$cuenta) continue;
-            $value->id_atencion = $cuenta->IdCuenta;
-            $value->save();
-            $updated++;
+        foreach ($records as $key => $row) {
+            //check if CodigoReferencia is unsigned number
+            if (ctype_digit($row->CodigoReferencia)) {
+                $receta = RecetaServ::find($row->CodigoReferencia);
+                if ($receta) {
+                    $row->IdReceta = $row->CodigoReferencia;
+                    $row->save();
+                    $updated++;
+                }
+            }
         }
         dd($updated, $records->toArray());
     }
@@ -116,12 +116,15 @@ class OrdenController extends Controller
             'TipoServicio',
             'Areas',
             'CustomViews',
+            'FuenteFinanciamiento'
         ])
             ->orderBy('IdOrdenLaboratorio', 'desc');
 
         isset($request->Estado) && $query->where('Estado', $request->Estado);
         isset($request->hc) && $query->where('NroHistoriaClinica', $request->hc);
         isset($request->IdReceta) && $query->where('IdReceta', $request->IdReceta);
+        isset($request->Cuenta) && $query->where('id_atencion', $request->Cuenta);
+        isset($request->CodigoReferencia) && $query->where('CodigoReferencia', $request->CodigoReferencia);
         isset($request->ApellidosNombres) && $query->where('ApellidosNombres', 'like', '%' . $request->ApellidosNombres . '%');
         isset($request->fechaInicio) && $query->whereDate('fechaCreacion', '>=', $request->fechaInicio);
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);

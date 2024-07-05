@@ -24,6 +24,7 @@ class EvolucionInfoResource extends JsonResource
             'IdMedico' => $this->IdMedico,
             'Fecha' => $this->Fecha,
             'SecuenciaEstancia' => $this->SecuenciaEstancia,
+            'GeneraNuevoIngreso' => $this->GeneraNuevoIngreso,
 
             // (new)
             'Evolucion' => $this->Evolucion,
@@ -68,6 +69,12 @@ class EvolucionInfoResource extends JsonResource
                 'Fr',
                 'Fecha',
             ]),
+
+
+            'Rams' => $this->Extras['Rams']?? null,
+            'Transfusiones' => $this->Extras['Transfusiones']?? null,
+
+            'Procedimientos' => AtencionProcedimientoResource::collection($this->Procedimientos),
         ];
     }
 }

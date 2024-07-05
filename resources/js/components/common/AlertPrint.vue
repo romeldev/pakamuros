@@ -13,14 +13,31 @@
                 <v-row>
                     <!-- PrintName -->
                     <v-col cols="12" v-if="form.PrintName">
-                        <v-text-field dense outlined label="Impresora" v-model="form.PrintName" hide-details="auto"
+                        <v-autocomplete dense outlined :items="printers" label="Impresora"
+                            v-model="form.IdPrinterTicket" hide-details="auto"
+                            :error="form.errors.has('IdPrinterTicket')"
+                            :error-messages="form.errors.get('IdPrinterTicket')" @change="changePrinter">
+                            <template v-slot:item="{ item }">
+                                <v-list-item-content>
+                                    <v-list-item-title>{{ item.Nombre }}</v-list-item-title>
+                                    <v-list-item-subtitle>{{ item.Conexion }}</v-list-item-subtitle>
+                                </v-list-item-content>
+
+                                <v-list-item-action>
+                                    <v-chip x-small :color="item.Online ? 'success' : 'error'">
+                                        {{ item.OnlineStatus }}
+                                    </v-chip>
+                                </v-list-item-action>
+                            </template>
+                        </v-autocomplete>
+                        <!-- <v-text-field dense outlined label="Impresora" v-model="form.PrintName" hide-details="auto"
                             :error="form.errors.has('PrintName')" :error-messages="form.errors.get('PrintName')">
                             <template #append>
                                 <v-chip x-small :color="printer.Online ? 'success' : 'error'">
                                     {{ printer.OnlineStatus }}
                                 </v-chip>
                             </template>
-                        </v-text-field>
+                        </v-text-field> -->
                     </v-col>
                     <!-- Url -->
                     <v-col cols="12">
@@ -56,6 +73,7 @@ export default {
             loading: false,
             dialog: true,
             form: new Form({
+                IdPrinterTicket: null,
                 PrintName: null,
                 Url: null,
             }),
@@ -69,19 +87,36 @@ export default {
         }),
         printer() {
             return this.printers.find(p => p.Nombre === this.form.PrintName) ?? {}
-        }
+        },
     },
 
     watch: {
         'config.open'(open) {
             if (open) {
                 this.clear()
-                this.form.PrintName = this.config.printName
+                let printer = this.printers.find(p => p.Nombre === this.config.printName)
+                let printerStorage = this.printerStorage()
+                let id = localStorage.getItem('printserver.Id')
+                if (printer && this.isNull(id)) {
+                    this.form.PrintName = printer.Nombre
+                    this.form.IdPrinterTicket = printer.IdImpresora
+                }
+                if (printerStorage) {
+                    this.form.PrintName = printerStorage.Nombre
+                    this.form.IdPrinterTicket = printerStorage.IdImpresora
+                }
                 this.form.Url = this.config.url
             } else {
                 this.clear()
             }
         },
+        'form.IdPrinterTicket'(value) {
+            let printer = this.printers.find(p => p.IdImpresora === value)
+            if (printer) {
+                this.form.PrintName = printer.Nombre
+                this.form.IdPrinterTicket = printer.IdImpresora
+            }
+        }
     },
 
     methods: {
@@ -93,6 +128,15 @@ export default {
         clear() {
             this.form.clear()
             this.form.reset()
+        },
+        changePrinter() {
+            localStorage.setItem('printserver.Id', this.form.IdPrinterTicket)
+        },
+        printerStorage(){
+            let id = localStorage.getItem('printserver.Id')
+            if (this.isNull(id)) return null
+            let printer = this.printers.find(p => p.IdImpresora == id)
+            return printer
         },
 
         async onPrint(directPrinting = false) {

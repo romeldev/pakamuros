@@ -13,7 +13,44 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('signos-vitales', 'SignoVitalController')->parameters([
         'signos-vitales' => 'signoVital'
     ]);
+    
+ 
+    Route::apiResource('notas-enfermeria', 'NotaEnfermeriaController')->parameters([
+        'notas-enfermeria' => 'notaEnfermeria'
+    ]);
 
+    Route::get('/index', 'CamasController@index');
+    Route::get('/show/{id}', 'CamasController@show');
+    Route::post('/store', 'CamasController@store');
+    Route::post('/update/{id}', 'CamasController@update');
+    Route::post('/destroy/{id}', 'CamasController@destroy');
+    Route::get('/modal_data', 'CamasController@modal_data');
+    Route::get('/list/{IdServicioPropietario}', 'CamasController@listado');
+
+
+    Route::get('nota/pdf/{id}', 'NotaReporteController@pdf');
+    
+
+    Route::get('notas-enfermeria/cerrar-nota/{id}/{fecha}/{hora}/{idmedico}', 'NotaEnfermeriaController@cerrarestadonota');
+    Route::get('obtenerultimafecha_apertura', 'NotaEnfermeriaController@obtenerultimafecha_apertura');
+    Route::get('notas-enfermeria/eliminar-nota/{id}', 'NotaEnfermeriaController@eliminarnota');
+    Route::get('notas-enfermeria/getMetaEnfermeroForm/', 'NotaEnfermeriaController@getMetaEnfermeroForm');
+    Route::get('get_nombre_paciente/{id}', 'NotaEnfermeriaController@get_nombre_paciente');
+    Route::post('actualizar_notas_null/{id}', 'NotaEnfermeriaController@updatenotasnull');
+    Route::post('actualizar_notasdatossubjetivos_null/{id}', 'NotaEnfermeriaController@updatenotadatossubjetivossnull');
+    Route::post('saveupdateEnfNotasDiagnosticos', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosticos');
+    Route::post('saveupdateEnfNotasPlan', 'NotaEnfermeriaController@saveupdateEnfNotasPlan');
+    Route::post('saveupdateEnfNotasIntervencion', 'NotaEnfermeriaController@saveupdateEnfNotasIntervencion');
+    Route::post('saveupdateEnfNotasEvaluacion', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluacion');
+    Route::post('saveupdateEnfNotasEvaluaciones', 'NotaEnfermeriaController@saveupdateEnfNotasEvaluaciones');
+    Route::post('saveupdateEnfNotasIntervenciones', 'NotaEnfermeriaController@saveupdateEnfNotasIntervenciones');
+    Route::post('saveupdateEnfNotasPlanes', 'NotaEnfermeriaController@saveupdateEnfNotasPlanes');
+    Route::post('saveupdateEnfNotasDiagnosti', 'NotaEnfermeriaController@saveupdateEnfNotasDiagnosti');
+    Route::post('destroyAnalisis', 'NotaEnfermeriaController@destroyAnalisis');
+    Route::post('destroyPlan', 'NotaEnfermeriaController@destroyPlan');
+    Route::post('destroyIntervencion', 'NotaEnfermeriaController@destroyIntervencion');
+    Route::post('destroyEvalucion', 'NotaEnfermeriaController@destroyEvalucion');
+  
 
     Route::apiResource('evoluciones', 'EvolucionController')->parameters([
         'evoluciones' => 'evolucion'
@@ -33,5 +70,28 @@ Route::prefix('enfermeria')->group(function() {
     Route::apiResource('kardex-registros', 'KardexRegistroController')->parameters([
         'kardex-registros' => 'kardexRegistro'
     ]);
+
+
+    Route::get('grafica-sv', 'EnfermeriaController@graficaSv');
+
+
+    Route::apiResource('egresos24', 'Egreso24Controller')->parameters([
+        'egresos24' => 'egreso24'
+    ]);
+
+    // Balance Hidrico
+    Route::prefix('balance-hidrico')->group(function () {
+        Route::get('/', 'BalanceHidricoController@index');
+        Route::post('/', 'BalanceHidricoController@save');
+        Route::post('cerrar', 'BalanceHidricoController@cerrarBalance');
+        Route::post('detalle', 'BalanceHidricoController@saveDetalle');
+        Route::get('detalle', 'BalanceHidricoController@detalle');
+        Route::get('detalle-delete', 'BalanceHidricoController@detalleDelete');
+        Route::get('historial', 'BalanceHidricoController@historial');
+        Route::delete('{balanceHidrico}', 'BalanceHidricoController@destroy');
+        Route::get('{balanceHidrico}/hoja-balance', 'BalanceHidricoController@hojaBalance');
+    });
+   
+    //Route::get('camas/transferencias-pendientes', 'GestionCamaController@transferenciasPedientes');
 
 });

@@ -33,7 +33,7 @@ export default [
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
-        component: require('@moduleEmer/views/atencion/index').default,
+        component: require('./views/atencion/index.vue').default,
         children: [
             {
                 path: "",
@@ -57,7 +57,7 @@ export default [
             },
             {
                 path: "evoluciones/:IdEvolucion",
-                component: require('@moduleEmer/views/evolucion/index').default,
+                component: require('./views/evolucion/index.vue').default,
                 children: [
                     {
                         path: "",
@@ -75,6 +75,11 @@ export default [
                         component: require('@moduleEmer/views/evolucion/diagnosticos').default,
                     },
                     {
+                        path: "procedimientos",
+                        name: "emer.atencion.evolucion.procedimientos",
+                        component: require('@moduleEmer/views/evolucion/procedimientos').default,
+                    },
+                    {
                         path: "prescripcion",
                         name: "emer.atencion.evolucion.prescripcion",
                         component: require('@moduleEmer/views/evolucion/prescripcion').default,
@@ -87,7 +92,7 @@ export default [
                     {
                         path: "recetas",
                         name: "emer.atencion.evolucion.recetas",
-                        component: require('@moduleEmer/views/evolucion/recetas').default,
+                        component: require('./views/evolucion/recetas.vue').default,
                     },
                     {
                         path: "solicitudes",

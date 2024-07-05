@@ -1,7 +1,13 @@
 {
+<<<<<<< HEAD
     "/js/app.js": "/js/app.js?id=5157f80bd70e65d1d284",
     "/css/app.css": "/css/app.css?id=91ff7bd4ddbcac9a4bd7",
+=======
+    "/js/app.js": "/js/app.js?id=4fdbfb07fed765f1b5ac",
+    "/css/app.css": "/css/app.css?id=8928489a6cba09a13899",
+>>>>>>> d3f67e27295dadbe2330a41e0c4fea249f07b302
     "/css/style_pdf_print.css": "/css/style_pdf_print.css?id=43d475797e0e68afee6e",
     "/css/svg_styles.css": "/css/svg_styles.css?id=888845d18fbf7d03ff9b",
-    "/css/oficio.css": "/css/oficio.css?id=3427f40cebb645bbc036"
+    "/css/oficio.css": "/css/oficio.css?id=18f3abe61700b9080197",
+    "/css/ticket.css": "/css/ticket.css?id=e918347a3d4d8d90481d"
 }

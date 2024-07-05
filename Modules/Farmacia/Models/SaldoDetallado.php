@@ -9,12 +9,13 @@ use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Models\DetalleInventario;
 use Modules\Farmacia\Models\RegistroSanitarioView;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use App\Traits\HasCompositePrimaryKey;
 
 class SaldoDetallado extends ModelSIGH
 {
-    use Compoships;
+    use Compoships, HasCompositePrimaryKey;
     protected $table        = "farmSaldoDetallado";
-    protected $primaryKey   = null;
+    protected $primaryKey   = ['idAlmacen', 'idProducto', 'Lote', 'FechaVencimiento', 'IdTipoSalidaBienInsumo'];
     public    $incrementing = false;
 
     protected $fillable     = [
@@ -67,6 +68,11 @@ class SaldoDetallado extends ModelSIGH
         return $query->whereHas('SaldoCab', function ($query) {
             $query->where('Cantidad', '>', 0);
         });
+    }
+
+    public function scopeOrdered($query)
+    {
+        return $query->orderBy('FechaVencimiento', 'asc');
     }
 
     /**
@@ -145,7 +151,7 @@ class SaldoDetallado extends ModelSIGH
 
     public function registroSanitarioView()
     {
-        return $this->hasOne(RegistroSanitarioView::class, ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
+        return $this->hasOne(RegistroSanitarioView::class, ['IdProducto', 'Lote', 'IdTipoSalidaBienInsumo'], ['idProducto', 'Lote', 'IdTipoSalidaBienInsumo'])->withDefault();
     }
 
     public function saldoCab()
