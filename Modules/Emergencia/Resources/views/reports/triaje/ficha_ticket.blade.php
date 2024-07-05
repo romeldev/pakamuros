@@ -137,7 +137,7 @@
                 <td>{{ ucwords(mb_convert_case($triaje->servicio->Nombre, MB_CASE_LOWER, "UTF-8")) }}</td>
             </tr>
             <tr class="text-right text-italic">
-                <td>Fecha: {{ $triaje->FechaCreacion->format('d/m/Y') }}</td>
+                <td>F.Ingreso: {{ $triaje->FechaCreacion->format('d/m/Y H:i') }}</td>
             </tr>
     
         </table>
