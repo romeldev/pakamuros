@@ -26,13 +26,13 @@
                     <v-col cols="12" md="3">
                         <v-autocomplete dense outlined label="T.Financimiento" :items="meta.TiposFinanciamientos"
                             v-model="filtro.IdTipoFinanciamiento" hide-details="auto"
-                            :error-messages="filtro.errors.get('TiposFinanciamientos')"  @change="getData()">
+                            :error-messages="filtro.errors.get('TiposFinanciamientos')" @change="getData()">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="3">
                         <v-autocomplete dense outlined label="T.Salida" :items="meta.TiposSalidas"
                             v-model="filtro.IdTipoSalidaBienInsumo" hide-details="auto"
-                            :error-messages="filtro.errors.get('IdTipoSalidaBienInsumo')"  @change="getData()">
+                            :error-messages="filtro.errors.get('IdTipoSalidaBienInsumo')" @change="getData()">
                         </v-autocomplete>
                     </v-col>
                     <v-col cols="12" md="3">
@@ -48,9 +48,20 @@
                         </v-chip>
                     </template>
                     <template v-slot:[`item.StockGeneral`]="{ item }">
-                        <v-chip label class="mr-1" :color="item.StockGeneral > 0 ? 'success' : 'error'" small>
-                            {{ item.StockGeneral }}
-                        </v-chip>
+                        <v-menu top>
+                            <template v-slot:activator="{ on, attrs }">
+                                <v-btn :color="item.StockGeneral > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
+                                    small label>
+                                    {{ item.StockGeneral }}
+                                </v-btn>
+                            </template>
+
+                            <v-list dense>
+                                <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                                    <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                                </v-list-item>
+                            </v-list>
+                        </v-menu>
                     </template>
                 </v-data-table>
             </v-card-text>

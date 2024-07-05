@@ -127402,6 +127402,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           });
           if (idx >= 0) {
             registro.Porcentaje = actual / total * 100;
+            registro.PuedeRegenerar = false;
             this.items.splice(idx, 1, registro);
             this.$toast2('success', "Se completo una regeneracion: ".concat(actual, "/").concat(total));
           }
@@ -127462,6 +127463,9 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }, {
         text: 'Codigo',
         value: 'Codigo'
+      }, {
+        text: 'Saldo',
+        value: 'Saldo'
       }, {
         text: 'FechaInicio',
         value: 'FechaInicio'
@@ -261317,7 +261321,7 @@ var render = function render() {
     _c = _vm._self._c;
   return _c("v-dialog", {
     attrs: {
-      width: "50rem",
+      width: "60rem",
       persistent: ""
     },
     model: {
@@ -315601,14 +315605,33 @@ var render = function render() {
       key: "item.StockGeneral",
       fn: function fn(_ref2) {
         var item = _ref2.item;
-        return [_c("v-chip", {
-          staticClass: "mr-1",
+        return [_c("v-menu", {
           attrs: {
-            label: "",
-            color: item.StockGeneral > 0 ? "success" : "error",
-            small: ""
+            top: ""
+          },
+          scopedSlots: _vm._u([{
+            key: "activator",
+            fn: function fn(_ref3) {
+              var on = _ref3.on,
+                attrs = _ref3.attrs;
+              return [_c("v-btn", _vm._g(_vm._b({
+                attrs: {
+                  color: item.StockGeneral > 0 ? "success" : "error",
+                  small: "",
+                  label: ""
+                }
+              }, "v-btn", attrs, false), on), [_vm._v("\n                                " + _vm._s(item.StockGeneral) + "\n                            ")])];
+            }
+          }], null, true)
+        }, [_vm._v(" "), _c("v-list", {
+          attrs: {
+            dense: ""
           }
-        }, [_vm._v("\n                        " + _vm._s(item.StockGeneral) + "\n                    ")])];
+        }, _vm._l(item._Saldos, function (row, idx) {
+          return _c("v-list-item", {
+            key: idx
+          }, [_c("v-list-item-title", [_vm._v(_vm._s(row.Text))])], 1);
+        }), 1)], 1)];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("v-pagination", {

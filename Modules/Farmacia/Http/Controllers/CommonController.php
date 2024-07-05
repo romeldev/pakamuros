@@ -753,7 +753,8 @@ class CommonController extends Controller
                     });
             })
             ->with(['Saldos' => function ($query) use ($IdFarmacias, $SaldoComparador, $IdTipoSalidaBienInsumo) {
-                return $query->where('cantidad', $SaldoComparador, 0)
+                return $query->with('Almacen')
+                    ->where('cantidad', $SaldoComparador, 0)
                     ->where('IdTipoSalidaBienInsumo', $IdTipoSalidaBienInsumo)
                     ->whereHas('almacen', function ($query) use ($IdFarmacias) {
                         return $query->whereIn('idAlmacen', $IdFarmacias->toArray());
