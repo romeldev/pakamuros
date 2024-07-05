@@ -242,9 +242,10 @@ class HisController extends Controller
 
     public function actividades(Request $request){
         $data = CatalogoServicio::where('EsCPT', 1)
+                                    ->where('idEstado',1)
                                     ->where(function ($q) use ($request) {
                                         $q->where('Nombre', 'like', "%{$request->search}%")
-                                        ->orWhere('Codigo','like', "%$request->search%");
+                                        ->orWhere('Codigo','like', "%{$request->search}%");
                                     })
                                     ->orderBy('Nombre')
                                     ->paginate($request->itemsPerPage ?? 10);
