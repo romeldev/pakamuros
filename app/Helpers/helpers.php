@@ -484,12 +484,16 @@ function urlIp($value)
     return str_replace($hosname, $ip, $value);
 }
 
-function fill($value, $char = '0', $length = 6)
+function fill($value, $char = '0', $length = 6, $left=true)
 {
     if (trim($value) === '') return $value;
 
 
-    $value = str_pad($value, $length, "0", STR_PAD_LEFT);
+    if($left){
+        $value = str_pad($value, $length, $char, STR_PAD_LEFT);
+    }else {
+        $value = str_pad($value, $length, $char, STR_PAD_RIGHT);
+    }
 
     return substr($value, -$length);
 
@@ -580,4 +584,12 @@ function writeHtml($value)
 function interpolar($x1, $y1, $x2, $y2, $x)
 {
     return $y1 + ((($y2 - $y1) / ($x2 - $x1)) * ($x - $x1));
+}
+
+
+function left($string, $length)
+{
+    if($string===null) return null;
+
+    return substr($string, 0, $length);
 }

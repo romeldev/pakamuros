@@ -349,15 +349,31 @@ class Paciente extends ModelSIGH
         ]));
     }
 
-    public function getNombresAttribute()
+    public function getNombresAttribute($paciente)
     {
-        return trim(implode(" ", [
-            $this->PrimerNombre,
-            $this->SegundoNombre,
-            $this->TercerNombre,
-        ]));
+        $value = $this->PrimerNombre;
+
+        if( trim($this->SegundoNombre) != '' ){
+            $value .= ' '.trim($this->SegundoNombre);
+        }
+
+        if( trim($this->TercerNombre) != '' ){
+            $value .= ' '.trim($this->TercerNombre);
+        }
+
+        return $value;
     }
 
+    public function getApellidosAttribute($paciente)
+    {
+        $value = $this->ApellidoPaterno;
+
+        if( trim($this->ApellidoMaterno) != '' ){
+            $value .= ' '.trim($this->ApellidoMaterno);
+        }
+
+        return $value;
+    }
 
     public function getOtrosNombresAttribute()
     {
