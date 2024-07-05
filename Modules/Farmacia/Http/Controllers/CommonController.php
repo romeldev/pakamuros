@@ -720,7 +720,7 @@ class CommonController extends Controller
     {
         $data['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
         $data['TiposFinanciamientos'] = TipoFinanciamiento::DisplaySelect();
-        $data['Farmacias'] = FarmAlmacen::where('idTipoLocales', 'F')->DisplaySelect();
+        $data['Farmacias'] = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->DisplaySelect();
 
         return $data;
     }
@@ -735,7 +735,7 @@ class CommonController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
         $IdTipoSalidaBienInsumo = $request->IdTipoSalidaBienInsumo;
         $SaldoComparador = $request->HideStockZero == 1 ? '>' : '>=';
-        $IdFarmacias = FarmAlmacen::where('idTipoLocales', 'F')->pluck('idAlmacen');
+        $IdFarmacias = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->pluck('idAlmacen');
 
         $data = CatalogoBienInsumo::query()
             ->when($request->Search, function ($query, $search) {
