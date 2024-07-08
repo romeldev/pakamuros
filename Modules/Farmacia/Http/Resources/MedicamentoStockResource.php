@@ -24,26 +24,20 @@ class MedicamentoStockResource extends JsonResource
             'Nombre' => $this->Nombre,
             'SaldoFarm' => $SaldosFarm->sum('cantidad'),
             'StockGeneral' => $this->Saldos->sum('cantidad'),
-            'Precio' => $precio? $precio->PrecioUnitario : 0,
+            'Precio' => $precio ? $precio->PrecioUnitario : 0,
 
-            '_Saldos' => $this->Saldos,
-            '_SaldosFarm' => $this->Saldos,
-
-            // 'Precios' => $this->Precios->map(function($precio) {
-            //     return  [
-            //         'IdTipoFinanciamiento' => $precio->IdTipoFinanciamiento,
-            //         'PrecioUnitario' => $precio->PrecioUnitario,
-            //     ];
-            // }),
-
-            // 'Saldos' => $this->Saldos->map(function($saldo) {
-            //     return  [
-            //         'IdAlmacen' => $saldo->idAlmacen,
-            //         'Cantidad' => $saldo->cantidad,
-            //         'Precio' => $saldo->Precio,
-            //     ];
-            // }),
-
+            '_Saldos' => $this->Saldos->map(function ($saldo) {
+                return  [
+                    'IdTipoSalidaBienInsumo' => $saldo->IdTipoSalidaBienInsumo,
+                    'Precio' => $saldo->Precio,
+                    'IdAlmacen' => $saldo->idAlmacen,
+                    'Almacen' => $saldo->Almacen->descripcion,
+                    'Cantidad' => $saldo->cantidad,
+                    'IdProducto' => $saldo->idProducto,
+                    'Text' => "($saldo->cantidad) - {$saldo->Almacen->descripcion}"
+                ];
+            }),
+            '_SaldosFarm' => $this->Saldos->where('idAlmacen', $request->IdFarmacia),
             'TipoProducto' => $this->TipoProducto,
             'TipoProductoSismed' => $this->TipoProductoSismed,
         ];

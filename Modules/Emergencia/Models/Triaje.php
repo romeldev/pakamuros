@@ -125,6 +125,11 @@ class Triaje extends ModelBase {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
+    public function signosVitales()
+    {
+        return $this->hasOne(SignosVitales::class, 'IdIngreso', 'IdIngreso')->withDefault();
+    }
+
     public function saveData($request)
     {
         $this->IdIngreso = $request->IdIngreso;

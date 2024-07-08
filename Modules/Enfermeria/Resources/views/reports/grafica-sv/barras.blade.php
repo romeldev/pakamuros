@@ -22,9 +22,10 @@
     $minCell = $dataset['minCell'];
     $maxCell = $dataset['maxCell'];
 
-
     $points = [];
     foreach ($data as $row) {
+        if(trim($row[1])==='') continue; // excluye cuando no se toma la presion
+
         $x = $row[0];
         $currentValue = $row[1];
         $c = interpolar($minValue, $minCell, $maxValue, $maxCell, $currentValue);
