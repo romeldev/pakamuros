@@ -2,11 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Exports\AtencionDiagnosticoExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -17,11 +15,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Http\Response;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
 use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
-use Modules\Emergencia\Http\Resources\AtencionesExport;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
 use Modules\Emergencia\Models\Triaje;
@@ -159,7 +155,6 @@ class ReporteController extends Controller
                                 'cuenta:IdCuentaAtencion,IdEstado,IdUsuarioCrea,FechaCreacion',
                                 'cuenta.usuarioCrea:IdEmpleado,Usuario,ApellidoPaterno,ApellidoMaterno,Nombres',
                                 'cuenta.estado',
-                                'atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca',
                                 'paciente.sexo',
                                 'paciente.distritoDomicilio.provincia.departamento',
                                 'paciente.centroPobladoProcedencia',
@@ -192,11 +187,15 @@ class ReporteController extends Controller
                         });
 
                     })
-                    ->when($request->tipoServicio, function($q, $value){ // H:hospitalización ; E:emergencia
+                    ->when($request->tipoServicio, function($q, $value) use($parametroFecha){ // H:hospitalización ; E:emergencia
                         if($value == 'H'){
-                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION); //Hospitalización:3
+                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION) //Hospitalización:3
+                            ->with('atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca');
                         }if($value == 'E'){
                             $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                            if($parametroFecha == 'FechaIngreso'){
+                                $q->with('triajeIngreso.signosVitales:IdIngreso,Presion,Temp,Sato2,Fr,Fc');
+                            }else $q->with('ultimosSignosVitalesEnf:IdAtencion,Presion,Temp,Sato2,Fr,Fc');
                         }
                     })
                     ->when($request->servicioId, function($q, $value){
