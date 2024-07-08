@@ -159,7 +159,6 @@ class ReporteController extends Controller
                                 'cuenta:IdCuentaAtencion,IdEstado,IdUsuarioCrea,FechaCreacion',
                                 'cuenta.usuarioCrea:IdEmpleado,Usuario,ApellidoPaterno,ApellidoMaterno,Nombres',
                                 'cuenta.estado',
-                                'atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca',
                                 'paciente.sexo',
                                 'paciente.distritoDomicilio.provincia.departamento',
                                 'paciente.centroPobladoProcedencia',
@@ -192,11 +191,15 @@ class ReporteController extends Controller
                         });
 
                     })
-                    ->when($request->tipoServicio, function($q, $value){ // H:hospitalización ; E:emergencia
+                    ->when($request->tipoServicio, function($q, $value) use($parametroFecha){ // H:hospitalización ; E:emergencia
                         if($value == 'H'){
-                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION); //Hospitalización:3
+                            $q->where('IdTipoServicio', TipoServicio::HOSPITALIZACION) //Hospitalización:3
+                            ->with('atencionCe:idAtencion,TriajePresion,TriajeTemperatura,TriajeSaturacion,TriajeFrecRespiratoria,TriajeFrecCardiaca');
                         }if($value == 'E'){
                             $q->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]); //Emergencia
+                            if($parametroFecha == 'FechaIngreso'){
+                                $q->with('triajeIngreso.signosVitales:IdIngreso,Presion,Temp,Sato2,Fr,Fc');
+                            }else $q->with('ultimosSignosVitalesEnf:IdAtencion,Presion,Temp,Sato2,Fr,Fc');
                         }
                     })
                     ->when($request->servicioId, function($q, $value){
