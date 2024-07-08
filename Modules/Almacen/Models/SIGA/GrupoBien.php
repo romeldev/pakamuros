@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Builder;
 class GrupoBien extends Model
 {
     use HasCompositePrimaryKey, Compoships;
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'grupo_bien_serv';

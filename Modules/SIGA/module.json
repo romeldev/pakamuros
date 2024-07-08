@@ -1,0 +1,13 @@
+{
+    "name": "SIGA",
+    "alias": "siga",
+    "description": "",
+    "keywords": [],
+    "priority": 0,
+    "providers": [
+        "Modules\\SIGA\\Providers\\SIGAServiceProvider"
+    ],
+    "aliases": {},
+    "files": [],
+    "requires": []
+}

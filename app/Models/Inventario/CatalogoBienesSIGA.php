@@ -10,7 +10,7 @@ class CatalogoBienesSIGA extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     const CREATED_AT        = 'FECHA_ALTA';
     const UPDATED_AT        = 'FECHA_ACT';
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $table        = 'CATALOGO_BIEN_SERV';
     protected $primaryKey   = ['SEC_EJEC', 'TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'];
     protected $dates        = ["FECHA_COMPRA"];
