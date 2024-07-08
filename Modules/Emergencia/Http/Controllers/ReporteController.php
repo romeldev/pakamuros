@@ -2,11 +2,9 @@
 
 namespace Modules\Emergencia\Http\Controllers;
 
-use App\Exports\AtencionDiagnosticoExport;
 use App\Exports\TriajeExport;
 use App\Exports\ViewExport;
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\CuentaAtencion;
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
@@ -17,11 +15,9 @@ use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Emergencia\Http\Resources\ReporteAtencionIngresoResource;
 use Illuminate\Support\Facades\Validator;
-use Illuminate\Http\Response;
 use Maatwebsite\Excel\Facades\Excel;
 use Modules\Emergencia\Http\Resources\AtencionDiagnosticoReportResource;
 use Modules\Emergencia\Http\Resources\AtencionesExcelExport;
-use Modules\Emergencia\Http\Resources\AtencionesExport;
 use Modules\Emergencia\Http\Resources\ReporteServicioCamaResource;
 use Modules\Emergencia\Http\Resources\ReporteTriajeResource;
 use Modules\Emergencia\Models\Triaje;

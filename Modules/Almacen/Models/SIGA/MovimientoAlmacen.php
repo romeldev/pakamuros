@@ -11,7 +11,7 @@ use Modules\Almacen\Models\SIGA\Almacen;
 class MovimientoAlmacen extends Model
 {
     use HasCompositePrimaryKey, Compoships;
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'SIG_MOVIM_ALMACEN';
