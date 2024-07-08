@@ -184,7 +184,7 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
         ],
-        'sqlsrv_siga' => [
+        'siga' => [
             'driver' => 'sqlsrv',
             'url' => env('DATABASE_URL'),
             'host' => env('DB_HOST_SIGA', 'localhost'),

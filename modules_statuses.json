@@ -30,7 +30,9 @@
     "OpenClinic": true,
     "HL7": true,
     "Reporte": true,
+    "SIGA": true,
 
+    
 
     "His": true
 }

@@ -26,7 +26,6 @@
                     v-if="readonly==false"
                 />
 
-
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -500,6 +499,7 @@ export default {
                 if(foundItem){
                     this.$toast('warning', `El item ${item.Nombre} ya fue agregado`, {position: 'toast-top-center'})
                 }else{
+
                     const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
                     this.addItem(
                         item.IdProducto,
