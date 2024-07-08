@@ -1,0 +1,55 @@
+version: '3.8'
+services:
+    app: 
+        container_name: pkm.app
+        image: nginx:alpine
+        working_dir: /var/www/html
+        volumes:
+            - ./dc/nginx/nginx.conf:/etc/nginx/conf.d/default.conf
+            - ./:/var/www/html
+        ports:
+            - "60:80"
+        depends_on:
+            - fpm
+        networks:
+            - pkm
+        restart: always
+
+    fpm:
+        container_name: pkm.fpm
+        build: ./dc/fpm
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+        networks:
+            - pkm
+        restart: always
+
+    supervisor:
+        container_name: pkm.supervisor
+        build: ./dc/supervisor
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+            - ./dc/supervisor/pakamuros.conf:/etc/supervisor/conf.d/pakamuros.conf
+        ports:
+            - "6001:6001"
+        networks:
+            - pkm
+        restart: always
+
+    scheduler:
+        container_name: pkm.scheduler
+        build: ./dc/scheduler
+        working_dir: /var/www/html
+        volumes:
+            - ./:/var/www/html
+            - ./dc/scheduler/root:/etc/cron.d/root
+        networks:
+            - pkm
+        restart: always
+
+networks:
+    pkm:
+        driver: bridge
+        name: pkm
