@@ -66,6 +66,11 @@ class SelectController extends Controller
             $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
         }
 
+        if($request->IdServicio){ // viene de evoluciones de emergencia
+            $puntoCarga = PuntoCarga::where('idServicio',$request->IdServicio)->first();
+            $IdPuntoCarga = $puntoCarga->IdPuntoCarga;
+        }
+
         $data = CatalogoServicio::query()
             ->where('EsCPT', 1)
             ->whereHas('Puntos', function ($q) use ($IdPuntoCarga) {

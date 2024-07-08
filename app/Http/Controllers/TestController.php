@@ -22,16 +22,20 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // atenciones con mas de dos estancias
-        // $atenciones = Atencion::query()
-        //     ->with('Estancias.Servicio')
-        //     ->where('IdTipoServicio', TipoServicio::EMERGENCIA)
-        //     ->has('Estancias', '>', 2)
-        //     ->first();
-        // dd($atenciones->toArray());
-        // $this->generarSignosVitalesYEgresos24();
+        $this->testSem();
+    }
 
-        dd('test...');
+
+    public function testSem()
+    {
+        $path = "C:\\sem_vfp\\romel\\emergencias.DBF";
+
+        $dbase = new DBase($path);
+        $dbase->open();
+        $headers = $dbase->getHeaders('');
+        $dbase->close();
+        dd($headers);
+
     }
 
     function generaSignosVitales($IdAtencion, $Fecha)

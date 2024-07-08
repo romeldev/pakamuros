@@ -14,6 +14,15 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
+            <v-btn
+                @click="$refs.recetaHistory.open()"
+                color="warning"
+                fab
+                x-small
+                dark
+            >
+              <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">
@@ -84,10 +93,13 @@
                 </template>
             </v-data-table>
         </v-card-text>
+        <RecetaHistory :IdEvolucion="IdEvolucion" :evoluciones="evoluciones" ref="recetaHistory"/>
     </v-card>
 </template>
 
 <script>
+import RecetaHistory from './RecetaHistory.vue'
+
 export default {
     props: {
         readMode: { type: Boolean, default: false },
@@ -102,6 +114,12 @@ export default {
 
         items: { type: Array, default: () => [] },
         loading: { type: Boolean, default: false },
+
+        evoluciones: { type: Array, default: () => [] },
+    },
+
+    components:{
+        RecetaHistory
     },
 
     data() {

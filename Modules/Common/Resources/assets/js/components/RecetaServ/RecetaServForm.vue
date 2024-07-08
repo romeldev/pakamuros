@@ -207,7 +207,6 @@ export default {
     methods: {
 
         openResultado(item) {
-            console.log('openResultado', item)
             this.$refs.ResultadoImagenologia.open(this.form.IdReceta, item.IdItem)
         },
 
