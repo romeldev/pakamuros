@@ -7,6 +7,8 @@ use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Maestra\DocIdentidad;
 use Carbon\Carbon;
 use Illuminate\Database\Eloquent\Model;
+use App\Services\Reniec as ReniecService;
+
 
 class Identidad extends Model
 {
@@ -25,30 +27,49 @@ class Identidad extends Model
 
     public static function buscarReniec($NroDocumento)
     {
-        $result = RENIEC::searchDNI($NroDocumento);
-        $persona = count((array)$result)? $result: null;
-
-        if($persona) {
-            $nombres = explode(' ', $persona->Nombres);
-
-            $fechaNacimiento =
+        $result = ReniecService::consulta($NroDocumento);
+        if($result['success']){
+            $persona = Paciente::fillFromReniec($result['data']);
             $data = [
-                'IdDocIdentidad' => DocIdentidad::DNI,
+                'IdDocIdentidad' => $persona->IdDocIdentidad,
                 'NroDocumento' => $persona->NroDocumento,
                 'ApellidoPaterno' => $persona->ApellidoPaterno,
                 'ApellidoMaterno' => $persona->ApellidoMaterno,
-                'PrimerNombre' => self::getIndexNombre($nombres, 0),
-                'SegundoNombre' => self::getIndexNombre($nombres, 1),
-                'TercerNombre' => self::getIndexNombre($nombres, 2),
-                'FechaNacimiento' => Carbon::createFromFormat('Y-m-d h:i:s', $persona->FechaNacimiento.' 00:00:00'),
+                'PrimerNombre' => $persona->PrimerNombre,
+                'SegundoNombre' => $persona->SegundoNombre,
+                'TercerNombre' => $persona->TercerNombre,
+                'FechaNacimiento' => $persona->FechaNacimiento,
                 'EdadText' => $persona->EdadText,
                 'IdTipoEdad' => $persona->IdTipoEdad,
                 'Edad' => $persona->Edad,
                 'Source' => 'reniec',
+                'IdTipoSexo' => $persona->IdTipoSexo,
             ];
             return $data;
         }
         return null;
+
+        // $result = RENIEC::searchDNI($NroDocumento);
+        // $persona = count((array)$result)? $result: null;
+        // if($persona) {
+        //     $nombres = explode(' ', $persona->Nombres);
+        //     $data = [
+        //         'IdDocIdentidad' => DocIdentidad::DNI,
+        //         'NroDocumento' => $persona->NroDocumento,
+        //         'ApellidoPaterno' => $persona->ApellidoPaterno,
+        //         'ApellidoMaterno' => $persona->ApellidoMaterno,
+        //         'PrimerNombre' => self::getIndexNombre($nombres, 0),
+        //         'SegundoNombre' => self::getIndexNombre($nombres, 1),
+        //         'TercerNombre' => self::getIndexNombre($nombres, 2),
+        //         'FechaNacimiento' => Carbon::createFromFormat('Y-m-d h:i:s', $persona->FechaNacimiento.' 00:00:00'),
+        //         'EdadText' => $persona->EdadText,
+        //         'IdTipoEdad' => $persona->IdTipoEdad,
+        //         'Edad' => $persona->Edad,
+        //         'Source' => 'reniec',
+        //     ];
+        //     return $data;
+        // }
+        // return null;
     }
 
     public static function buscarLocal($IdDocIdentidad, $NroDocumento)
