@@ -3,12 +3,8 @@
 namespace Modules\Facturacion\Http\Controllers;
 
 use App\SIGH\Models\Common\Atencion;
-use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Facturacion\ServicioDespacho;
-use App\SIGH\Models\Maestra\EstadoAtencion;
 use App\SIGH\Models\Maestra\TipoServicio;
-use Carbon\Carbon;
-use Illuminate\Contracts\Support\Renderable;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Modules\Facturacion\Http\Resources\DatosCabeceraResource;
@@ -24,11 +20,11 @@ class EstadoCuentaController extends Controller
 
     public function index(Request $request)
     {   
-        $tipoServicio   = $request->tipoServicio;
-        $paciente       = $request->pacienteId;
-        if ($tipoServicio == 'CE') $idTipoServicio = array(TipoServicio::CONSULTA_EXTERNA);
-        if ($tipoServicio == 'H') $idTipoServicio = array(TipoServicio::HOSPITALIZACION);
-        if ($tipoServicio == 'E') $idTipoServicio = array(TipoServicio::EMERGENCIA,TipoServicio::EMERGENCIA_OBS);
+        $tipoServicio       = $request->tipoServicio;
+        $IdPaciente         = $request->pacienteId;
+        if ($tipoServicio == 'CE') $IdTipoServicio = array(TipoServicio::CONSULTA_EXTERNA);
+        if ($tipoServicio == 'H') $IdTipoServicio = array(TipoServicio::HOSPITALIZACION);
+        if ($tipoServicio == 'E') $IdTipoServicio = array(TipoServicio::EMERGENCIA,TipoServicio::EMERGENCIA_OBS);
 
         $data = Atencion::with(['cuenta:IdCuentaAtencion,IdEstado',
                                 'cuenta.estado:IdEstado,Descripcion',
@@ -36,10 +32,10 @@ class EstadoCuentaController extends Controller
                                 'servicioIngreso:IdServicio,Nombre',
                                 'fuenteFinanciamiento:IdFuenteFinanciamiento,Descripcion',
                                 'paciente:IdPaciente,ApellidoPaterno,ApellidoMaterno,PrimerNombre,SegundoNombre,NroDocumento,NroHistoriaClinica,FechaNacimiento'])
-                                ->whereIn('IdTipoServicio',$idTipoServicio)
-                                ->when($paciente, function($q) use($paciente){
-                                    $q->whereHas('paciente', function($q)use($paciente){
-                                        $q->where('IdPaciente', $paciente);
+                                ->whereIn('IdTipoServicio',$IdTipoServicio)
+                                ->when($IdPaciente, function($q) use($IdPaciente){
+                                    $q->whereHas('paciente', function($q)use($IdPaciente){
+                                        $q->where('IdPaciente', $IdPaciente);
                                     });
                                 })
                                 ->when(($request->fechaDesde || $request->fechaHasta), function($q) use ($request) {
@@ -158,7 +154,6 @@ class EstadoCuentaController extends Controller
                                         'venta.tipoFinanciamiento:IdTipoFinanciamiento,Descripcion,GeneraPago',
                                         'bien:IdProducto,Codigo,Nombre,Denominacion,Concentracion,Presentacion',
                                         'catalogoBienInsumoHosp'=> function($q) use($tipoFinanciamiento){
-                                            //$q->where('IdTipoFinanciamiento',$tipoFinanciamiento);
                                             $q->whereIn('IdTipoFinanciamiento',[$tipoFinanciamiento, TipoFinanciamiento::PARTICULAR]);
                                         }
                                     ])

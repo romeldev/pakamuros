@@ -42,7 +42,7 @@ class UtilAltaAdministrativa extends Controller
     }
 
 
-    public function camasActualizarXIdPaciente($cuenta){
+    public static function camasActualizarXIdPaciente($cuenta){
         $atencion = Atencion::where('IdCuentaAtencion',$cuenta)->first();
         $cama = Cama::where('IdPaciente', $atencion->IdPaciente)->first();
         if ($cama) {
@@ -125,7 +125,8 @@ class UtilAltaAdministrativa extends Controller
 
             if($comprobante->IdTipoOrden == 1){ // orden servicio
                 if($comprobante->IdEstadoComprobante != 4) continue;
-                $resultados = DB::connection('sigh')->select('EXEC FacturacionServiciosPagosSeleccionarPorIdComprobantePago ?', array($comprobante->IdComprobantePago));
+                //$resultados = DB::connection('sigh')->select('EXEC FacturacionServiciosPagosSeleccionarPorIdComprobantePago ?', array($comprobante->IdComprobantePago));
+                $resultados = Procedure::FacturacionServiciosPagosSeleccionarPorIdComprobantePago($comprobante->IdComprobantePago);
                 foreach ($resultados as $result) {
                     $punto = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$result->IdCuentaAtencion)
                                                             ->where('idPuntoCarga',$result->IdPuntoCarga)

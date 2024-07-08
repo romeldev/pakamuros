@@ -15,12 +15,6 @@ use Modules\Facturacion\Models\FacturacionCuentaAtencion;
 class AltaAdministrativaController extends Controller
 {
 
-    protected $util;
-    public function __construct()
-    {
-        $this->util = new UtilAltaAdministrativa();
-    }
-
     public function index(Request $request)
     {   
         DB::connection('sigh')->beginTransaction();
@@ -66,12 +60,12 @@ class AltaAdministrativaController extends Controller
 
     public function cuentaPagada($cuenta){
         $this->facturacionCuentaPagada($cuenta);
-        $this->util->camasActualizarXIdPaciente($cuenta);
+        UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
     }
 
     public function pendientePagoSeguros($cuenta){
         $this->facturacionCuentasAtencionPendientePagoSeguro($cuenta);
-        $this->util->camasActualizarXIdPaciente($cuenta);
+        UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
     }
 
     public function abrirCuenta($cuenta){
@@ -80,17 +74,17 @@ class AltaAdministrativaController extends Controller
 
     public function cerrarCuenta($cuenta){
         $this->facturacionCuentasAtencionCerrar($cuenta);
-        $this->util->camasActualizarXIdPaciente($cuenta);
+        UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
     }
 
     public function anularCuenta($cuenta){
         $this->facturacionCuentasAtencionAnulada($cuenta);
-        $this->util->camasActualizarXIdPaciente($cuenta);
+        UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
     }
 
     public function cuentaGarante($cuenta){
         $this->facturacionCuentasAtencionAltaConDeudaYGarante($cuenta);
-        $this->util->camasActualizarXIdPaciente($cuenta);
+        UtilAltaAdministrativa::camasActualizarXIdPaciente($cuenta);
     }
     
 

@@ -23,7 +23,6 @@ class DatosFarmaciaResource extends JsonResource
 
         $esConvenio     = 'No';
 
-        //$catalagoBien       = is_object($this->catalogoBienInsumoHosp) ? $this->catalogoBienInsumoHosp->first() : null;
         $catalagoBien       = $this->catalogoBienInsumoHosp->filter(function ($item) {
                                     return $item->IdTipoFinanciamiento == $this->tipoFinanciamiento->IdTipoFinanciamiento;
                                 })->first();
