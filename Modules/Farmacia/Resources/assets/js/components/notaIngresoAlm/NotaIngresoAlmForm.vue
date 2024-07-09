@@ -412,7 +412,7 @@ export default {
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -868,7 +868,7 @@ export default {
                 let { data } = await this.fetchCommon(params);
                 let res = await this.$refs.ordenCompraDetails.open(data);
                 this.form.Detalles = [];
-                if (!this.isNull(res)) {
+                if (!this.isNull(res) && res.length > 0) {
                     this.disable.DetallesHeaderAdd = true;
                     for (let index = 0; index < data.length; index++) {
                         const element = data[index];
