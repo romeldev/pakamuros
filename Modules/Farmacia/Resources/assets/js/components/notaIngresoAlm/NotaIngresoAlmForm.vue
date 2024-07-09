@@ -879,9 +879,9 @@ export default {
                             Nombre: insumo.Nombre,
                             Codigo: insumo.Codigo,
                             IdProducto: insumo.IdProducto,
-                            Precio: element.Bien.PrecUnitMoneda,
-                            Cantidad: 0,
-                            Total: 0,
+                            Precio: element.PrecUnitMoneda,
+                            Cantidad: element.CantRecibida,
+                            Total: element.PrecTotalMoneda,
                         })
                     }
                 }

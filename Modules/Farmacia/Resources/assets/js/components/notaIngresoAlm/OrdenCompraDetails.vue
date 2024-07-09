@@ -95,11 +95,13 @@ th {
     background-color: #f2f2f2;
     position: sticky;
     top: 0;
+    padding-right: 2px;
 }
 
 td {
     border-top: thin solid #333;
     border-bottom: thin solid #333;
+    padding-right: 2px;
 }
 
 tr:nth-child(even) {
