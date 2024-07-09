@@ -81907,7 +81907,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     _servicioDepartamento: function _servicioDepartamento() {
       var _this2 = this;
       if (this.form.IdDepartamento) {
-        console.log('filtandooo');
         return this.meta.servicioOptions.filter(function (x) {
           return x.IdDepartamentoId == _this2.form.IdDepartamento;
         });
@@ -81923,7 +81922,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           while (1) switch (_context.prev = _context.next) {
             case 0:
               _ref$action = _ref.action, action = _ref$action === void 0 ? "create" : _ref$action, _ref$item = _ref.item, item = _ref$item === void 0 ? null : _ref$item;
-              console.log('item::' + JSON.stringify(item));
               _this3.upsMsg = false;
               _this3.form.clear();
               _this3.form.reset();
@@ -81941,7 +81939,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
                   _this3.loading = false;
                 }
               }
-            case 9:
+            case 8:
             case "end":
               return _context.stop();
           }
