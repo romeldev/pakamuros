@@ -119,13 +119,12 @@
                                     </template>
 
                                 </v-autocomplete>
-
+                                  <!--:rules="[reglas.requerido]" -->
                                 <v-text-field
                                     dense
                                     type="text"
                                     v-model="formularioDatos.CodigoFisico"
                                     label="Código de cama (físico)"
-                                    :rules="[reglas.requerido]"
                                     counter
                                     maxlength="20"
                                     autocomplete="false"
@@ -168,7 +167,7 @@
                                     </template>
 
                                 </v-autocomplete>
-
+                             
                                 <v-autocomplete
                                     dense
                                     outlined
