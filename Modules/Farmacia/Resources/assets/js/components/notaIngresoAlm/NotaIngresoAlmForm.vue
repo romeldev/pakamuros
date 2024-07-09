@@ -81,9 +81,8 @@
                         </v-col>
                         <v-col cols="3">
                             <v-text-field label="Ruc Proveedor" hide-details="auto" dense outlined v-model="form.RUC"
-                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy"
-                                v-mask="'###########'" @keydown.enter="fetchProveedor()"
-                                :error-messages="form.errors.get('RUC')">
+                                :disabled="disable.RUC" :readonly="readonly" :loading="form.busy" v-mask="'###########'"
+                                @keydown.enter="fetchProveedor()" :error-messages="form.errors.get('RUC')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="9">
@@ -120,6 +119,17 @@
                                 v-model="form.DocumentoOrigenNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoOrigenNumero')">
                             </v-text-field>
+                            <!-- <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
+                                :disabled="disable.DocumentoOrigenNumero" :readonly="readonly"
+                                @keydown.enter="findNroDocOrigen" v-model="form.DocumentoOrigenNumero"
+                                :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
+                                <template #append>
+                                    <v-btn v-if="isNull(form.DocumentoOrigenNumero)" icon color="primary"
+                                        @click="findNroDocOrigen" :disabled="readonly">
+                                        <v-icon>mdi-magnify</v-icon>
+                                    </v-btn>
+                                </template>
+                            </v-text-field> -->
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="Fecha Documento Origen" hide-details="auto" dense outlined
@@ -841,6 +851,25 @@ export default {
             }
             return pass;
         },
+
+        async findNroDocOrigen() {
+            if (this.form.DocumentoOrigenId != 14) return;
+            if (this.isNull(this.form.DocumentoOrigenNumero, true)) return;
+            try {
+                this.form.busy = true;
+                let params = {
+                    servicio: 'findOrdenCompraItems',
+                    NroOrden: this.form.DocumentoOrigenNumero,
+                }
+                let { data } = await this.fetchCommon(params);
+                console.log(data)
+            } catch (error) {
+                this.$toast2('error', error);
+            } finally {
+                this.form.busy = false;
+            }
+
+        }
     },
 }
 </script>

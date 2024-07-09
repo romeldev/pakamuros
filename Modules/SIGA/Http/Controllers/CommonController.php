@@ -5,8 +5,7 @@ namespace Modules\SIGA\Http\Controllers;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Modules\SIGA\Models\base\DetallePedido;
-use Modules\SIGA\Models\base\Pedido;
+use Modules\SIGA\Models\base\OrdenPresupuestoBien;
 
 class CommonController extends Controller
 {
@@ -26,15 +25,14 @@ class CommonController extends Controller
     {
         $validator = Validator::make($request->all(), [
             'AnoEjec' => 'required|integer',
-            'NroPedido' => 'required',
+            'NroOrden' => 'required',
             'CentroCosto' => 'required',
         ]);
         if ($validator->fails()) return response()->json($validator->errors(), 422);
-        $pedido = DetallePedido::query()
-            ->with(['Bien'])
+        $pedido = OrdenPresupuestoBien::query()
+            ->with(['Items.Bien'])
             ->where('ANO_EJE', $request->AnoEjec)
-            ->where('NRO_PEDIDO', $request->NroPedido)
-            // ->where('CENTRO_COSTO', $request->CentroCosto)
+            ->where('NRO_ORDEN', $request->NroOrden)
             ->get();
         dd($pedido->toArray());
     }

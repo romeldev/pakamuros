@@ -123981,6 +123981,54 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         pass = false;
       }
       return pass;
+    },
+    findNroDocOrigen: function findNroDocOrigen() {
+      var _this17 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee15() {
+        var params, _yield$_this17$fetchC, data;
+        return _regeneratorRuntime().wrap(function _callee15$(_context15) {
+          while (1) switch (_context15.prev = _context15.next) {
+            case 0:
+              if (!(_this17.form.DocumentoOrigenId != 14)) {
+                _context15.next = 2;
+                break;
+              }
+              return _context15.abrupt("return");
+            case 2:
+              if (!_this17.isNull(_this17.form.DocumentoOrigenNumero, true)) {
+                _context15.next = 4;
+                break;
+              }
+              return _context15.abrupt("return");
+            case 4:
+              _context15.prev = 4;
+              _this17.form.busy = true;
+              params = {
+                servicio: 'findOrdenCompraItems',
+                NroOrden: _this17.form.DocumentoOrigenNumero
+              };
+              _context15.next = 9;
+              return _this17.fetchCommon(params);
+            case 9:
+              _yield$_this17$fetchC = _context15.sent;
+              data = _yield$_this17$fetchC.data;
+              console.log(data);
+              _context15.next = 17;
+              break;
+            case 14:
+              _context15.prev = 14;
+              _context15.t0 = _context15["catch"](4);
+              _this17.$toast2('error', _context15.t0);
+            case 17:
+              _context15.prev = 17;
+              _this17.form.busy = false;
+              return _context15.finish(17);
+            case 20:
+            case "end":
+              return _context15.stop();
+          }
+        }, _callee15, null, [[4, 14, 17, 20]]);
+      }))();
     }
   })
 });
