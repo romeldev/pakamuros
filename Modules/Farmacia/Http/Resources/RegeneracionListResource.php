@@ -15,8 +15,9 @@ class RegeneracionListResource extends JsonResource
      */
     public function toArray($request)
     {
-        if ($this->detalles_count > 0) {
-            $porcentaje = ($this->procesados_count / $this->detalles_count) * 100;
+        if (isset($this->detalles_count)) {
+            $porcentaje = $this->procesados_count == $this->detalles_count ?
+                100 : (($this->procesados_count / $this->detalles_count) * 100);
         } else {
             $porcentaje = 0;
         }
@@ -26,6 +27,8 @@ class RegeneracionListResource extends JsonResource
             'IdEmpleado' => $this->IdEmpleado,
             'Porcentaje' => $porcentaje,
             'PuedeRegenerar' => $porcentaje != 100,
+            'ItemsTotal' => $this->detalles_count,
+            'ItemsProcesados' => $this->procesados_count,
             'Almacen' => $this->Almacen->descripcion,
             'Usuario' => $this->Empleado->ApellidosNombres,
             'FechaInicio' => $this->created_at->format('Y-m-d H:i:s'),
