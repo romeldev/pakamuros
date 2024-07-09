@@ -59,6 +59,7 @@ class Servicio extends ModelSIGH {
         'NoUsaMensajeTexto',
 
         // (new)
+        'EsTriaje',
         'NoUsaMensajeTexto',
         'TipoEmergencia',
         'UsaGalenHos',

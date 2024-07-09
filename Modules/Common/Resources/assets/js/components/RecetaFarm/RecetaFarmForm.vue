@@ -393,39 +393,47 @@ export default {
     },
 
     methods: {
-
         handleSelectPack({paquete, diagnostico}){
             this.$refs.SelectorPaqueteFarmacia.close()
 
-            paquete.Detalles.forEach(detalle => {
-                const esInsumo = detalle.TipoProducto == '1'
-                const item = {
-                    IdItem: detalle.IdProducto,
-                    Cantidad: detalle.Cantidad,
-                    Precio: detalle.Precio,
-                    IdEstadoDetalle: 1, // Recetado
-                    IdDiagnostico: diagnostico?.IdDiagnostico || null,
-                    Nombre: detalle.Nombre,
-                    IdDosis: 0, // deprecated
-                    IdVia: 0,
-                    // Hay: detalle.SaldoFarm > 0,
-                    Hay: detalle.StockGeneral > 0,
+            paquete.Detalles.forEach(item => {
+                const esInsumo = item.TipoProducto == '1'
+                const IdDiagnostico = diagnostico?.IdDiagnostico || null
 
-                    IdFrecuencia: esInsumo? 1: null,
-                    Observaciones: null,
+                // const item = {
+                //     IdItem: detalle.IdProducto,
+                //     Cantidad: detalle.Cantidad,
+                //     Precio: detalle.Precio,
+                //     IdEstadoDetalle: 1, // Recetado
+                //     IdDiagnostico: diagnostico?.IdDiagnostico || null,
+                //     Nombre: detalle.Nombre,
+                //     IdDosis: 0, // deprecated
+                //     IdVia: 0,
+                //     Hay: detalle.StockGeneral > 0,
+                //     IdFrecuencia: esInsumo? 1: null,
+                //     Observaciones: null,
+                //     DosisUnitaria: null,
+                //     UnidadMedida: null,
+                //     DuracionTratamiento: null,
+                //     TipoProducto: detalle.TipoProducto,
+                // }
 
-                    DosisUnitaria: null,
-                    UnidadMedida: null,
-                    DuracionTratamiento: null,
-                    TipoProducto: detalle.TipoProducto,
-                }
-
-                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdItem && x.IdDiagnostico == item.IdDiagnostico)
+                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto && x.IdDiagnostico == IdDiagnostico)
 
                 if(findItem) {
                     findItem.Cantidad += item.Cantidad
                 }else {
-                    this.form.Detalles.push(item)
+                    // this.form.Detalles.push(item)
+                    this.addItem(
+                        item.IdProducto,
+                        item.Codigo+' - '+item.Nombre,
+                        item.Precio,
+                        1,
+                        IdDiagnostico,
+                        item.StockGeneral > 0,
+                        esInsumo? 1: null, // cada 24 horas
+                        item.TipoProducto
+                    )
                 }
             })
         },
@@ -501,13 +509,14 @@ export default {
                 }else{
 
                     const IdDiagnostico = this.diagnosticos.length==1 ? this.diagnosticos[0].IdDiagnostico : null
+
                     this.addItem(
                         item.IdProducto,
                         item.Codigo+' - '+item.Nombre,
                         item.Precio,
                         1,
                         IdDiagnostico,
-                        item.SaldoFarm,
+                        item.StockGeneral > 0,
                         7, // cada 24 horas
                         item.TipoProducto
                     )
@@ -524,7 +533,7 @@ export default {
             window.open(url, '_blank')
         },
 
-        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, Saldo=0, IdFrecuencia=null, TipoProducto){
+        addItem(IdProducto, Nombre, Precio, Cantidad, IdDiagnostico=null, HayStock=false, IdFrecuencia=null, TipoProducto){
 
             const frecuencia = IdFrecuencia? this.meta.frecuencias.find(x => x.IdFrecuencia == IdFrecuencia): null
 
@@ -537,7 +546,7 @@ export default {
                 Nombre: Nombre,
                 IdDosis: 0, // deprecated
                 IdVia: 0,
-                Hay: Saldo>0,
+                Hay: HayStock,
 
                 IdFrecuencia: IdFrecuencia,
                 Observaciones: frecuencia? frecuencia.Descripcion: null,

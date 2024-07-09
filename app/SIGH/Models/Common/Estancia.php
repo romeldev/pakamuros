@@ -80,37 +80,57 @@ class Estancia extends ModelSIGH {
     public function getFechaHoraOcupacionAttribute()
     {
         if($this->FechaOcupacion) {
-            $fechaHora = $this->FechaOcupacion->format('d-m-Y').' '.$this->HoraOcupacion;
-            return Carbon::parse($fechaHora);
+            if($this->HoraOcupacion) {
+                return Carbon::parse($this->FechaOcupacion->format('d-m-Y') . ' ' . $this->HoraOcupacion);
+            }else {
+                return $this->FechaOcupacion;
+            }
+        }else {
+            return null;
         }
-        return null;
     }
 
     public function getFechaHoraDesocupacionAttribute()
     {
-        if($this->FechaDesocupacion){
-            $fechaHora = $this->FechaDesocupacion->format('d-m-Y').' '.$this->HoraDesocupacion;
-            return Carbon::parse($fechaHora);
+        if($this->FechaDesocupacion) {
+            if($this->HoraOcupacion) {
+                return Carbon::parse($this->FechaDesocupacion->format('d-m-Y') . ' ' . $this->HoraDesocupacion);
+            }else {
+                return $this->FechaDesocupacion;
+            }
+        }else {
+            return null;
         }
-        return null;
     }
 
     public function getIdMedicoEnviaAttribute()
     {
         return $this->IdMedicoOrdenaOrigen;
     }
+
     public function setIdMedicoEnviaAttribute($value)
     {
-        return $this->attributes['IdMedicoOrdenaOrigen'] = $value;
+        $this->attributes['IdMedicoOrdenaOrigen'] = $value;
     }
 
     public function getIdMedicoRecibeAttribute()
     {
         return $this->IdMedicoOrdena;
     }
+
     public function setIdMedicoRecibeAttribute($value)
     {
-        return $this->attributes['IdMedicoOrdena'] = $value;
+        $this->attributes['IdMedicoOrdena'] = $value;
+    }
+
+    public function getRecibidoAttribute()
+    {
+        return $this->LlegoAlServicio;
+    }
+
+    public function setRecibidoAttribute($value)
+    {
+        $this->attributes['LlegoAlServicio'] = $value;
     }
 
     public function calDiasEstancia()
@@ -130,11 +150,6 @@ class Estancia extends ModelSIGH {
 
     }
 
-    public function servicio()
-    {
-        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
-    }
-
     public function medicoEnvia()
     {
         return $this->belongsTo(Medico::class, 'IdMedicoEnvia', 'IdMedico')->withDefault();
@@ -145,15 +160,11 @@ class Estancia extends ModelSIGH {
         return $this->belongsTo(Medico::class, 'IdMedicoRecibe', 'IdMedico')->withDefault();
     }
 
-    // public function medicoOrdena()
-    // {
-    //     return $this->belongsTo(Medico::class, 'IdMedicoOrdena', 'IdMedico')->withDefault();
-    // }
 
-    // public function medicoOrdenaOrigen()
-    // {
-    //     return $this->belongsTo(Medico::class, 'IdMedicoOrdenaOrigen', 'IdMedico')->withDefault();
-    // }
+    public function servicio()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicio', 'IdServicio')->withDefault();
+    }
 
     public function cama()
     {
@@ -174,6 +185,7 @@ class Estancia extends ModelSIGH {
     {
         return $this->belongsTo(CatalogoServicio::class, 'idProducto', 'IdProducto');
     }
+    
 
     public static function anterior($IdEstancia): ?Estancia
     {
@@ -186,24 +198,46 @@ class Estancia extends ModelSIGH {
         return $estanciaAnterior;
     }
 
-    public function ocuparCama2()
+
+    public function saveData($request)
     {
-        if($this->IdCama) {
-            $this->cama()->update([
-                'IdPaciente' => $this->atencion->IdPaciente,
-                'IdEstadoCama' => 3,
-            ]);
+        $this->Secuencia = null;
+        $this->FechaOcupacion = null;
+        $this->HoraOcupacion = null;
+        $this->FechaDesocupacion = null;
+        $this->HoraDesocupacion = null;
+        $this->IdServicio = null;
+        $this->IdCama = null;
+        $this->DiasEstancia = null;
+        $this->IdMedicoOrdena = null;
+        $this->IdFacturacionServicio = null;
+        $this->IdAtencion = null;
+        $this->LlegoAlServicio = null;
+        $this->idProducto = null;
+        $this->IdMedicoOrdenaOrigen = null;
+        $this->IdDiagnostico = null;
+        $this->IdUsuarioAuditoria = null;
+    }
+
+
+    public function ocupar($IdMedico)
+    {
+        $this->IdMedicoRecibe = $IdMedico;
+        $this->Recibido = true;
+        $this->FechaOcupacion = now()->format('d-m-Y');
+        $this->HoraOcupacion = now()->format('H:i');
+        $this->save();
+
+        $estanciaPrevia = $this->Atencion->Estancias()->where('Secuencia', $this->Secuencia-1)->first();
+        if($estanciaPrevia) {
+            $estanciaPrevia->desocupar();
         }
     }
 
-    public function desocuparCama2()
+    public function desocupar()
     {
-        if($this->IdCama) {
-            $this->cama()->update([
-                'IdPaciente' => null,
-                'IdEstadoCama' => 1,
-            ]);
-        }
+        $this->FechaDesocupacion = now()->format('Y-m-d');
+        $this->HoraDesocupacion = now()->format('H:i:s');
+        $this->save();
     }
-
 }
