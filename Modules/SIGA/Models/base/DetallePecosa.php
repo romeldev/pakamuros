@@ -17,11 +17,7 @@ class DetallePecosa extends Model
     protected $primaryKey   = ['ANO_EJE', 'sec_ejec', 'TIPO_BIEN', 'TIPO_PEDIDO', 'NRO_PEDIDO', 'SECUENCIA', 'SEC_ATENCION'];
     protected $with         = ['detalle_pedido'];
     protected $appends      = [];
-    /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
+
     protected static function booted()
     {
         static::addGlobalScope('sec_ejec', function (Builder $builder) {

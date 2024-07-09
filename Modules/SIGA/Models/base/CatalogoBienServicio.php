@@ -25,8 +25,6 @@ class CatalogoBienServicio extends Model
         'pivot',
     ];
 
-    protected $with = ['unidad_medida'];
-
     # User.php
     public function scopeDefaultSelect($builder)
     {
@@ -49,24 +47,12 @@ class CatalogoBienServicio extends Model
 
     public function scopeWhereIsActivo($builder)
     {
-        $builder->where('TIPO_BIEN','=','B');
-    }
-
-    /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
-    protected static function booted()
-    {
-        static::addGlobalScope('isbien', function (Builder $builder) {
-            $builder->where('TIPO_BIEN','=','B');
-        });
+        $builder->where('TIPO_BIEN', 'B');
     }
 
     public function scopeOrdered($builder)
     {
-        $builder->OrderBy('ITEM_BIEN','ASC');
+        $builder->OrderBy('ITEM_BIEN', 'ASC');
     }
 
     public function scopeWhereCodigoFlatten($builder, $value)
@@ -74,8 +60,9 @@ class CatalogoBienServicio extends Model
         $builder->where(DB::raw("CONCAT(GRUPO_BIEN,CLASE_BIEN,FAMILIA_BIEN,ITEM_BIEN)"), $value);
     }
 
-    public function getCodigoFlattenAttribute(){
-        return $this->GRUPO_BIEN.$this->CLASE_BIEN.$this->FAMILIA_BIEN.$this->ITEM_BIEN;
+    public function getCodigoFlattenAttribute()
+    {
+        return $this->GRUPO_BIEN . $this->CLASE_BIEN . $this->FAMILIA_BIEN . $this->ITEM_BIEN;
     }
 
     public function grupo()
@@ -85,6 +72,6 @@ class CatalogoBienServicio extends Model
 
     public function unidadMedida()
     {
-        return $this->hasOne(UnidadMedida::class,'UNIDAD_MEDIDA','UNIDAD_MEDIDA');
+        return $this->hasOne(UnidadMedida::class, 'UNIDAD_MEDIDA', 'UNIDAD_MEDIDA');
     }
 }
