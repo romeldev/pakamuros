@@ -789,6 +789,7 @@ class CommonController extends Controller
             ->get();
 
         if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
     }

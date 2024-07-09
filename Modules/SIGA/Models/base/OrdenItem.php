@@ -30,7 +30,7 @@ class OrdenItem extends Model
         'CANT_ITEM' => 'float',
         'UNIDAD_MEDIDA' => 'integer',
         'PREC_UNIT_MONEDA' => 'float',
-        'PREC_UNIT_MONEDA' => 'float',
+        // 'PREC_UNIT_MONEDA' => 'float',
         'PREC_TOT_MONEDA' => 'float',
         'PREC_TOT_SOLES' => 'float',
         'CANT_RECIBIDA' => 'float',
