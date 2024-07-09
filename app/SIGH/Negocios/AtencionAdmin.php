@@ -61,7 +61,6 @@ class AtencionAdmin extends Atencion {
         // 2.  guardar atencion
         $this->saveAtencion($request);
 
-
         // 3.  guardar datos adicionales (FALTA REVISAR)
         $this->saveDatosAdicionales($request);
 
@@ -73,8 +72,6 @@ class AtencionAdmin extends Atencion {
 
         // 5.  guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
-
-
 
         // 6.  guardar facturacion
         if($this->isNew) {
@@ -457,14 +454,31 @@ class AtencionAdmin extends Atencion {
     // OK
     public function saveEstanciaIngreso($request)
     {
-        $llegoAlServicio = !$this->servicioEgreso->EsObservacionEmergencia;
+        $esTriaje = $this->ServicioIngreso->EsTriaje=='1';
+
         $this->EstanciaInicial->IdServicio = $this->IdServicioIngreso;
-        $this->EstanciaInicial->IdMedicoOrdena = $this->IdMedicoIngreso;
         $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
         $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
         $this->EstanciaInicial->IdCama = $request->IdCamaIngreso;
-        $this->EstanciaInicial->LlegoAlServicio = $llegoAlServicio;
+
+        if($request->IdTriaje) {
+            $triaje = Triaje::find($request->IdTriaje);
+            $this->EstanciaInicial->IdMedicoEnvia = $triaje->Usuario->Medico->IdMedico;
+        }else {
+            $this->EstanciaInicial->IdMedicoEnvia = null;
+        }
+
+        if($esTriaje) {
+            $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
+            $this->EstanciaInicial->Recibido = true;
+        }else {
+            $this->EstanciaInicial->IdMedicoRecibe = null;
+            $this->EstanciaInicial->Recibido = false;
+        }
+
         $this->EstanciaInicial->save();
+
+        // dd('estanciaIngreso', $this->EstanciaInicial->toArray());
 
         if($this->isNew){
             if($this->EstanciaInicial->IdCama){

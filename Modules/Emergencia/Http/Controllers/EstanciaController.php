@@ -32,6 +32,7 @@ class EstanciaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
+            // $estancia = (new Estancia())->saveData($request);
             $estancia = new EstanciaAdmin();
             $estancia->saveData($request);
             // return new EstanciaResource($estancia);

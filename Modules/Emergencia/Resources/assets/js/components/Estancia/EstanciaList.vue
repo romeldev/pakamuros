@@ -32,13 +32,14 @@
                 <template v-slot:[`item.Cama`]="{ item }" >
                     {{ item.Cama?.Codigo }}
                 </template>
-                <template v-slot:[`item.LlegoAlServicio`]="{ item, index }" >
+                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
                     <v-icon small color="green" v-if="item.LlegoAlServicio">mdi-check-bold</v-icon>
-                    <v-btn x-small color="warning" outlined v-else
+                    <v-icon small color="red" v-else>mdi-close</v-icon>
+                    <!-- <v-btn x-small color="warning" outlined v-else
                         @click="clickCrud('receive', item, index )"
                     >
                         Recibir
-                    </v-btn>
+                    </v-btn> -->
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
@@ -75,12 +76,12 @@ export default {
             headers: [
                 { text: 'Secuencia', value: 'Secuencia', align: 'center' },
                 { text: 'Fecha', value: 'FechaHoraOcupacion' },
+                { text: 'Médico Envía', value: 'MedicoEnvia' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Cama', value: 'Cama' },
-                { text: 'Medico Envia', value: 'MedicoEnvia' },
-                { text: 'Medico Recibe', value: 'MedicoRecibe' },
-                { text: 'Llego', value: 'LlegoAlServicio', align: 'center' },
-                { text: 'DX', value: 'CodigoDiagnostico', align: 'center' },
+                { text: 'Médico Recibe', value: 'MedicoRecibe' },
+                { text: 'Recibido', value: 'LlegoAlServicio', align: 'center' },
+                // { text: 'DX', value: 'CodigoDiagnostico', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
 
