@@ -32,6 +32,11 @@ class Estancia extends ModelSIGH {
         'IdMedicoOrdenaOrigen',
         'IdDiagnostico',
         'IdUsuarioAuditoria',
+
+        // (new)
+        'FechaRegistro',
+        'CreatedAt',
+        'UpdatedAt'
     ];
 
     protected $casts = [

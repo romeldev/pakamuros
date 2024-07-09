@@ -576,7 +576,7 @@ class AtencionController extends Controller
         try {
             $estancia = Estancia::find($request->IdEstancia);
             $estancia->ocupar($request->IdMedico);
-            return new AtencionResource($atencion);
+            // return new AtencionResource($atencion);
             DB::connection('sigh')->commit();
             return new AtencionResource($atencion);
         } catch (\Exception $e) {
