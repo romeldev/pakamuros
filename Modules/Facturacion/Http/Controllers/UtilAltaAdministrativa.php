@@ -17,27 +17,27 @@ use Modules\Facturacion\Models\PuntoCarga;
 class UtilAltaAdministrativa extends Controller
 {
 
-    public function actualizarPuntosCarga($cuenta){
+    public static function actualizarPuntosCarga($cuenta){
         $atencion = Atencion::with(['tipoFinanciamiento'])->where('IdCuentaAtencion',$cuenta)->first();
         $tipoFinanciamiento = $atencion->tipoFinanciamiento;
 
         if($tipoFinanciamiento->GeneraPago == 1){
             $factServicios = Procedure::FacturacionServicioPagosPorCuentaTodos($cuenta);
-            $this->ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
+            self::ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
             $factBienes = Procedure::FacturacionBienesPagosSeleccionarPorCuentaTodosOconexion($cuenta);
-            $this->ptosActualizar($cuenta,$factBienes,'FARMACIA',$tipoFinanciamiento);
+            self::ptosActualizar($cuenta,$factBienes,'FARMACIA',$tipoFinanciamiento);
 
         }else {
-            $factServicios = $this->facturacionServicioFinanciamientosConsultarXIdCuentaAtencion($cuenta); 
-            $this->ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
+            $factServicios = self::facturacionServicioFinanciamientosConsultarXIdCuentaAtencion($cuenta); 
+            self::ptosActualizar($cuenta,$factServicios,'SERVICIO',$tipoFinanciamiento);
             $factBienes = Procedure::FacturacionfarmMovimientoVentasConsultarXIdCuentaAtencion($cuenta);
-            $this->ptosActualizar($cuenta,$factBienes,'FARMACIA',$tipoFinanciamiento);
+            self::ptosActualizar($cuenta,$factBienes,'FARMACIA',$tipoFinanciamiento);
 
         }
 
         $factCaja = Procedure::FacturacionCajaComprobantesPagoConsultarXIdCuentaAtencion($cuenta);
-        $this->facturacionCuentasAtencionComprobantesPtosActualizar($factCaja);
-        $this->facturacionCuentasAtencionActualizaImportes($cuenta,$tipoFinanciamiento->GeneraPago); 
+        self::facturacionCuentasAtencionComprobantesPtosActualizar($factCaja);
+        self::facturacionCuentasAtencionActualizaImportes($cuenta,$tipoFinanciamiento->GeneraPago); 
 
     }
 
@@ -53,7 +53,7 @@ class UtilAltaAdministrativa extends Controller
 
     }
 
-    public function facturacionCuentasAtencionPtosEliminarXcuenta($cuenta){
+    public static function facturacionCuentasAtencionPtosEliminarXcuenta($cuenta){
         $parametro = Parametros::findOrFail(1);
         $parametro->ValorInt = $cuenta;
         $parametro->save();
@@ -61,7 +61,7 @@ class UtilAltaAdministrativa extends Controller
 
     }
 
-    public function facturacionServicioFinanciamientosConsultarXIdCuentaAtencion($cuenta){
+    public static function facturacionServicioFinanciamientosConsultarXIdCuentaAtencion($cuenta){
         $qry = "SELECT  dbo.FactOrdenServicio.IdCuentaAtencion, 
                         dbo.FacturacionServicioFinanciamientos.*, 
                         dbo.FactOrdenServicio.idEstadoFacturacion,
@@ -74,7 +74,7 @@ class UtilAltaAdministrativa extends Controller
         return DB::connection('sigh')->select($qry,[$cuenta]);
     }
 
-    public function ptosActualizar($cuenta, $data, $filtro, $tipoFinanciamiento){
+    public static function ptosActualizar($cuenta, $data, $filtro, $tipoFinanciamiento){
 
         $puntoCarga = [];
         if ($tipoFinanciamiento->GeneraPago != 1  && $filtro == 'FARMACIA') {
@@ -119,7 +119,7 @@ class UtilAltaAdministrativa extends Controller
 
     }
 
-    public function facturacionCuentasAtencionComprobantesPtosActualizar($comprobantes){
+    public static function facturacionCuentasAtencionComprobantesPtosActualizar($comprobantes){
 
         foreach ($comprobantes as $comprobante) {
 
@@ -155,7 +155,7 @@ class UtilAltaAdministrativa extends Controller
 
     }
 
-    public function facturacionCuentasAtencionActualizaImportes($cuenta, $generaPago){
+    public static function facturacionCuentasAtencionActualizaImportes($cuenta, $generaPago){
         $data = FacturacionCuentaAtencionPto::where('idCuentaAtencion',$cuenta)
                                                 ->get();
         $consumo   = $data->sum('TotalConsumos');
