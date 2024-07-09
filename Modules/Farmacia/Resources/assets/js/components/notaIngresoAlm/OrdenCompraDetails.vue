@@ -69,7 +69,7 @@ export default {
         close(value) {
             let temp = null;
             if (value) {
-                temp = this.items.filter(value => this.isNull(value.Bien?.InsumoFarm));
+                temp = this.items.filter(value => !this.isNull(value.Bien?.InsumoFarm));
             }
             this.items = [];
             this.dialog = false;

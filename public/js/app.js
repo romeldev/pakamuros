@@ -121264,7 +121264,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: "Nombre Producto",
         value: "Nombre",
-        sortable: false
+        sortable: true
       }, {
         text: "Tipo Salida",
         value: "TipoSalidaBienInsumo",
@@ -122770,7 +122770,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: "Nombre Producto",
         value: "Nombre",
-        sortable: false
+        sortable: true
       }, {
         text: "Tipo Salida",
         value: "TipoSalidaBienInsumo",
@@ -123638,7 +123638,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 13:
               res = _context15.sent;
               _this17.form.Detalles = [];
-              if (_this17.isNull(res)) {
+              if (!(!_this17.isNull(res) && res.length > 0)) {
                 _context15.next = 28;
                 break;
               }
@@ -123894,7 +123894,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       if (value) {
         temp = this.items.filter(function (value) {
           var _value$Bien;
-          return _this2.isNull((_value$Bien = value.Bien) === null || _value$Bien === void 0 ? void 0 : _value$Bien.InsumoFarm);
+          return !_this2.isNull((_value$Bien = value.Bien) === null || _value$Bien === void 0 ? void 0 : _value$Bien.InsumoFarm);
         });
       }
       this.items = [];
@@ -124174,7 +124174,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: "Nombre Producto",
         value: "Nombre",
-        sortable: false
+        sortable: true
       }, {
         text: "Tipo Salida",
         value: "TipoSalidaBienInsumo",
@@ -125208,7 +125208,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }, {
         text: "Nombre Producto",
         value: "Nombre",
-        sortable: false
+        sortable: true
       }, {
         text: "Tipo Salida",
         value: "TipoSalidaBienInsumo",
