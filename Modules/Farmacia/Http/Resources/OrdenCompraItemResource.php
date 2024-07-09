@@ -30,8 +30,24 @@ class OrdenCompraItemResource extends JsonResource
                 'ClaseBien'     => $this->Bien->CLASE_BIEN,
                 'FamiliaBien'   => $this->Bien->FAMILIA_BIEN,
                 'ItemBien'      => $this->Bien->ITEM_BIEN,
-                'Nombre'      => $this->Bien->NOMBRE_ITEM,
+                'Nombre'        => $this->Bien->NOMBRE_ITEM,
+                'InsumoFarm'    => $this->getInsumo(),
             ],
+        ];
+    }
+
+    private function getInsumo(){
+        if (!$this->Bien->InsumoFarm) return null;
+        $InsumoFarm = $this->Bien->InsumoFarm;
+        return [
+            'IdProducto' => $InsumoFarm->IdProducto,
+            'Codigo' => $InsumoFarm->Codigo,
+            'Nombre' => $InsumoFarm->Nombre,
+            'PrecioCompra' => $InsumoFarm->PrecioCompra,
+            'PrecioDistribucion' => $InsumoFarm->PrecioDistribucion,
+            'PrecioDonacion' => $InsumoFarm->PrecioDonacion,
+            'PrecioUltCompra' => $InsumoFarm->PrecioUltCompra,
+            'IdTipoSalidaBienInsumo' => $InsumoFarm->idTipoSalidaBienInsumo,
         ];
     }
 }

@@ -50,6 +50,7 @@ class CatalogoBienInsumo extends ModelSIGH
         'IdPaisOrigen',
         'Petitorio',
         'TipoProductoSismed',
+        'CodigoSiga'
         // 'esPaquete',
     ];
 
