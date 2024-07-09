@@ -14,13 +14,9 @@ class CentroCosto extends Model
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'SIG_CENTRO_COSTO';
-    protected $primaryKey   = ['ANO_EJE','SEC_EJEC','CENTRO_COSTO'];
+    protected $primaryKey   = ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO'];
     protected $with = ['all_child_centro_costo'];
-   /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
+
     protected static function booted()
     {
         static::addGlobalScope('inJaen', function (Builder $builder) {
@@ -30,22 +26,22 @@ class CentroCosto extends Model
 
     public function scopeWhereIsActivo($builder)
     {
-        $builder->where('estado','=','A');
+        $builder->where('estado', 'A');
     }
 
     public function scopeWhereIsNotChild($builder)
     {
-        $builder->where('CENTRO_PADRE','=','');
+        $builder->where('CENTRO_PADRE', '=', '');
     }
 
     public function scopeWhereIsChild($builder)
     {
-        $builder->where('CENTRO_PADRE','!=','');
+        $builder->where('CENTRO_PADRE', '!=', '');
     }
 
     public function scopeWhereNotHaveChild($builder)
     {
-        $builder->whereHas('child_centro_costo', function($q){
+        $builder->whereHas('child_centro_costo', function ($q) {
             $q->havingRaw("count(*) = 0");
         });
     }
@@ -62,7 +58,7 @@ class CentroCosto extends Model
 
     public function movimientoAlmacen()
     {
-        return $this->hasMany(MovimientoAlmacen::class, ['ANO_EJE','SEC_EJEC','CENTRO_COSTO'], ['ANO_EJE','SEC_EJEC','CENTRO_COSTO']);
+        return $this->hasMany(MovimientoAlmacen::class, ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO'], ['ANO_EJE', 'SEC_EJEC', 'CENTRO_COSTO']);
     }
     public function childCentroCosto()
     {

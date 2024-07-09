@@ -773,4 +773,21 @@ class CommonController extends Controller
 
         return MedicamentoStockResource::collection($data);
     }
+
+    private function findOrdenCompraItems(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroOrden' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $year = \Illuminate\Support\Carbon::now()->year;
+        $items = \Modules\SIGA\Models\base\OrdenItem::query()
+            ->with(['Bien', 'UnidadMedida'])
+            ->where('ANO_EJE',  $year)
+            ->where('NRO_ORDEN', $request->NroOrden)
+            ->IsBien()
+            ->get();
+
+        return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
+    }
 }

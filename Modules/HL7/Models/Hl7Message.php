@@ -275,7 +275,7 @@ class Hl7Message extends ModelBase
         $ack->addSegment($mshResp);
         $ack->addSegment(new Segment('MSA', [
             'AA',
-            $msh->getField(9),
+            $msh->getField(10),
             'Message accepted',
             '',
             '',
