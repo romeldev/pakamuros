@@ -17,7 +17,7 @@ class Ejecutora extends Model
 
     public function scopeWhereIsActivo($builder)
     {
-        $builder->where('estado','=','A');
+        $builder->where('estado', 'A');
     }
     public function scopeDefaultSelect($builder)
     {

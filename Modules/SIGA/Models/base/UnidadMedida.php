@@ -12,20 +12,14 @@ class UnidadMedida extends Model
     public    $timestamps   = false;
     protected $table        = 'unidad_medida';
     protected $primaryKey   = 'UNIDAD_MEDIDA';
-    /**
-     * The "booted" method of the model.
-     *
-     * @return void
-     */
-    protected static function booted()
-    {
-        static::addGlobalScope('isActivo', function (Builder $builder) {
-            $builder->where('ESTADO', '=', 'A');
-        });
-    }
 
     public function scopeOrdered($builder)
     {
-        $builder->OrderBy('NOMBRE','ASC');
+        $builder->OrderBy('NOMBRE', 'ASC');
+    }
+
+    public function scopeIsActivo($builder)
+    {
+        $builder->where('ESTADO', '=', 'A');
     }
 }
