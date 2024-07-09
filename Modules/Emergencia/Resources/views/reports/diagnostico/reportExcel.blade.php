@@ -103,11 +103,28 @@
                     <td>{{ $atencion->cuenta->usuarioCrea->ApellidoPaterno }} {{ $atencion->cuenta->usuarioCrea->ApellidoMaterno }} {{ $atencion->cuenta->usuarioCrea->Nombres }}</td>
                     <td>{{ Carbon::parse($atencion->cuenta->FechaCreacion)->format('d-m-Y H:i:s') }}</td>
                     <td>{{ $atencion->gravedad->Descripcion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajePresion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeTemperatura }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeSaturacion }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeFrecRespiratoria }}</td>
-                    <td>{{ $atencion->atencionCe->TriajeFrecCardiaca }}</td>
+                    @if ($tipoServicio == 'H')
+                        <td>{{ $atencion->atencionCe->TriajePresion }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeTemperatura }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeSaturacion }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeFrecRespiratoria }}</td>
+                        <td>{{ $atencion->atencionCe->TriajeFrecCardiaca }}</td>
+                    @else
+                        @if ($filtro == 'I')
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Presion }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Temp }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Sato2 }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Fr }}</td>
+                            <td>{{ $atencion->triajeIngreso->signosVitales->Fc }}</td>
+                        @else
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Presion }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Temp }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Sato2 }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fr }}</td>
+                            <td>{{ $atencion->ultimosSignosVitalesEnf->Fc }}</td> 
+                        @endif
+                        
+                    @endif
 
                     <!-- DX INGRESO -->
                     @foreach (range(0,7) as $index)

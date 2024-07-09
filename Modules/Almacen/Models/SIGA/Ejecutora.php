@@ -9,7 +9,7 @@ use Illuminate\Database\Eloquent\Builder;
 class Ejecutora extends Model
 {
     use Compoships;
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'ejecutora';
