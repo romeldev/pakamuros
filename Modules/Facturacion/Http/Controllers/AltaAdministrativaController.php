@@ -93,13 +93,12 @@ class AltaAdministrativaController extends Controller
         $cuenta = FacturacionCuentaAtencion::find($cuenta);
         Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $cuenta->IdCuentaAtencion, $cuenta->getTable(), deviceName(), $cuenta->toArray() );
         $now    = Carbon::now();
-        //$fecha          = $fechaActual->format('Y-m-d H:i:s');
         $hora           = $now->format('H:i'); 
 
         $cuenta->IdEstado             = 4;
         $cuenta->HoraCierre           = $hora;
-        $cuenta->FechaCierre          = $now; //
-        $cuenta->IdUsuarioModifica    = auth()->id(); //
+        $cuenta->FechaCierre          = $now;
+        $cuenta->IdUsuarioModifica    = auth()->id();
         $cuenta->FechaModificacion    = $now;//
         //$cuenta->totalPorPagar        = 0; // desactivado
 
@@ -136,8 +135,6 @@ class AltaAdministrativaController extends Controller
 
         $cuenta = FacturacionCuentaAtencion::find($cuenta);
         Auditoria::Agregar( auth()->id(), Auditoria::MODIFICAR, $cuenta->IdCuentaAtencion, $cuenta->getTable(), deviceName(), $cuenta->toArray() );
-        //$now    = Carbon::now();
-        //$hora           = $now->format('H:i'); 
 
         $cuenta->IdEstado             = 1;
         $cuenta->HoraCierre           = null;
