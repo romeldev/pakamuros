@@ -123,7 +123,6 @@ export default {
         totalServicio(){
             let total = 0.00;
             this.ordenes.forEach(orden => {
-                //if(orden.Financiamiento.IdTipoFinanciamiento == 1 ){
                 if(this.cabecera.IdTipoFinanciamiento == 1 ){ // particular
                     total+= parseFloat(orden.TotalPag)
                 }
@@ -146,11 +145,6 @@ export default {
                     }
                     
                 }
-                /*if(this.cabecera.GeneraPago == 2){ // todo soat
-                    total+= parseFloat(orden.Total)
-                }else {
-                    total+= parseFloat(orden.TotalPag)
-                } */ 
             });
             return total.toFixed(2);
         }

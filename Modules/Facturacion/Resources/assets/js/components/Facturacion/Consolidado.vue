@@ -153,11 +153,7 @@ export default {
         saldoFinal(){
             let total = 0.00;
             this.consolidado.forEach(consolidado => {
-                //if(orden.Financiamiento.IdTipoFinanciamiento == 1 ){
-                //if(this.cabecera.IdTipoFinanciamiento == 1 || this.cabecera.IdTipoFinanciamiento == 2 ){ // particular
-                    total+= parseFloat(consolidado.Importe)
-                //}
-                 
+                total+= parseFloat(consolidado.Importe)  
             });
             return total.toFixed(2);
         },

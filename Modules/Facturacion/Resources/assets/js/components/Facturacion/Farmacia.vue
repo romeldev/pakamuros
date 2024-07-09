@@ -115,7 +115,6 @@ export default {
         totalFarmacia(){
             let total = 0.00;
             this.data.forEach(farmacia => {
-                //if(orden.Financiamiento.IdTipoFinanciamiento == 1 ){
                 if(this.cabecera.GeneraPago == 1 ){ // particular
                     total+= parseFloat(farmacia.TotalPag)
                 }
