@@ -22,7 +22,7 @@
             <v-text-field
               v-model="form.IdFuenteFinanciamiento"
               type="number"
-              label="ID (*)"
+              label="ID"
               hide-details="auto"
               :error="form.errors.has('IdFuenteFinanciamiento')"
               :error-messages="form.errors.get('IdFuenteFinanciamiento')"
@@ -34,9 +34,6 @@
           </v-col>
         </v-row>
         <v-col cols="12" class="pa-0 py-2">
-          <v-card outlined>
-            <!--v-card-subtitle>DATOS</v-card-subtitle-->
-            <v-card-text>
               <v-row>
                 <v-col class="d-flex" cols="12" md="7"> 
                   <v-select dense outlined
@@ -56,7 +53,7 @@
                 <v-col class="d-flex" cols="12" md="5">        
                   <v-text-field
                     v-model="form.codigo"
-                    label="Codigo (*)"
+                    label="Código"
                     :error="form.errors.has('codigo')"
                     :error-messages="msgAlert.ruc ? msgAlert.ruc : form.errors.get('codigo')"
                     hide-details="auto"
@@ -67,14 +64,12 @@
                   </v-text-field>
                 </v-col>
               </v-row>
-            </v-card-text>
-          </v-card>
         </v-col>
         <v-row>
           <v-col class="d-flex pb-0" cols="12" md="12">   
             <v-text-field
               v-model="form.Descripcion"
-              label="Fuente Financiamiento/IAFA (*)"
+              label="Fuente Financiamiento/IAFA"
               :error="form.errors.has('Descripcion')"
               :error-messages="form.errors.get('Descripcion')"
               hide-details="auto"
@@ -153,7 +148,7 @@
           <v-col class="d-flex pb-0" cols="12" md="6">   
             <v-text-field
               v-model="form.CodigoHIS"
-              label="Código Sistema SEM"
+              label="Código Sistema His"
               :error="form.errors.has('CodigoHIS')"
               :error-messages="form.errors.get('CodigoHIS')"
               hide-details="auto"
