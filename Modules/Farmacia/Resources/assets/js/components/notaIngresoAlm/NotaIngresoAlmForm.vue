@@ -124,7 +124,7 @@
                                 @keydown.enter="findNroDocOrigen" v-model="form.DocumentoOrigenNumero"
                                 :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
                                 <template #append>
-                                    <v-btn v-if="isNull(form.DocumentoOrigenNumero)" icon color="primary"
+                                    <v-btn v-if="form.DocumentoOrigenId == 14" icon color="primary"
                                         @click="findNroDocOrigen" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
