@@ -265069,7 +265069,7 @@ var render = function render() {
             returnObject: "",
             disabled: _vm.disabled.IdPaciente,
             loading: _vm.form.busy,
-            errorMessages: _vm.form.errors.get("NroHistoriaClinica") || _vm.form.errors.get("IdPaciente")
+            errorMessages: _vm.form.errors.get("NroHistoriaClinica")
           },
           on: {
             "keydown:enter": function keydownEnter($event) {
@@ -265102,7 +265102,7 @@ var render = function render() {
             outlined: "",
             readonly: "",
             loading: _vm.form.busy,
-            "error-messages": _vm.form.errors.get("IdPaciente")
+            "error-messages": _vm.form.errors.get("IdPaciente") || _vm.form.errors.get("IdServicioPaciente") || _vm.form.errors.get("Paciente")
           },
           model: {
             value: _vm.form.Paciente,
@@ -265199,7 +265199,8 @@ var render = function render() {
                   "hide-details": "",
                   dense: "",
                   label: "IAFA No Cubre",
-                  disabled: _vm.disabled.IAFANoCubre
+                  disabled: _vm.disabled.IAFANoCubre,
+                  "error-messages": _vm.form.errors.get("IAFANoCubre")
                 },
                 on: {
                   change: _vm.changeIAFA
@@ -280440,6 +280441,12 @@ var render = function render() {
             md: "2"
           }
         }, [_c("v-text-field", {
+          directives: [{
+            name: "mask",
+            rawName: "v-mask",
+            value: "################",
+            expression: "'################'"
+          }],
           attrs: {
             label: "N°Orden Med.",
             "hide-details": "",
@@ -280469,6 +280476,12 @@ var render = function render() {
             md: "2"
           }
         }, [_c("v-text-field", {
+          directives: [{
+            name: "mask",
+            rawName: "v-mask",
+            value: "################",
+            expression: "'################'"
+          }],
           attrs: {
             label: "N°Cuenta",
             "hide-details": "",
