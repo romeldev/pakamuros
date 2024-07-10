@@ -114025,19 +114025,19 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 8:
               response = _context3.sent;
               // Imprimir la respuesta completa en la consola
-              // console.log('Respuesta completa:', response.data);
-              // console.log('fecha formulario',this.form.FechaCierre+ ' ' +this.form.FechaCierre) 
-              // console.log('fecha ultima',response.data.FechaCierre)
+              //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+              //   const fechaUltima = moment(response.data.FechaCierre); 
+              //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
               fechaFormulario = moment__WEBPACK_IMPORTED_MODULE_1___default()(_this3.form.FechaApertura + ' ' + _this3.form.HoraApertura);
-              fechaUltima = moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre);
+              fechaUltima = response.data.FechaCierre ? moment__WEBPACK_IMPORTED_MODULE_1___default()(response.data.FechaCierre) : null;
               fechaActual = moment__WEBPACK_IMPORTED_MODULE_1___default()(); // Captura la fecha y hora actual del sistema
-              // console.log('fecha formulario', fechaFormulario.format('YYYY-MM-DD HH:mm'));
-              // console.log('fecha ultima', fechaUltima.format('YYYY-MM-DD HH:mm'));
-              // console.log('fecha actual', fechaActual.format('YYYY-MM-DD HH:mm'));
-              // Imprimir solo los datos recibidos
-              // console.log('Datos recibidos:', response.data);
-              // Comparar fechas
-              if (!(fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual))) {
+              // if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
+              //     // La fecha del formulario es mayor o igual, proceder con el registro
+              //     const { data } = await this.form.submit(method, url);
+              //     this.$toast('success', 'Nota del paciente registrada!');
+              //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+              //     this.close(); // Cierra el modal o componente
+              if (!((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual))) {
                 _context3.next = 22;
                 break;
               }
@@ -270763,7 +270763,6 @@ var render = function render() {
       dense: "",
       type: "text",
       label: "Código de cama (físico)",
-      rules: [_vm.reglas.requerido],
       counter: "",
       maxlength: "20",
       autocomplete: "false",
