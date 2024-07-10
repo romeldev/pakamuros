@@ -104,14 +104,15 @@ class NotaIngreso extends ModelSIGH
     public static function store($request)
     {
         $detalles = $request['Detalles'];
+        $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
         if ($request['IdCuenta'] > 0) {
             $cuenta = Atencion::where('IdCuentaAtencion', $request['IdCuenta'])->first();
             $request['IdPaciente'] = $cuenta->IdPaciente;
             $request['IdFuenteFinanciamiento'] = $cuenta->idFuenteFinanciamiento;
             $request['IdTipoFinanciamiento'] = $cuenta->IdTipoFinanciamiento;
             //valida si existe comprobante de pago
-            $docs = array_unique(Arr::pluck($detalles, 'DocumentoNumero'));
-            $comprobante = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->first();
+            $comprobante = $comprobantes->first();
             if (!empty($comprobante)) {
                 $request['IdComprobantePago'] = $comprobante->IdComprobantePago;
             }

@@ -189,6 +189,11 @@ class NotaIngresoStoreRequest extends FormRequest
         } else if ($IdsAlmacen[0] != $this->IdAlmacenDestino) {
             $validator->errors()->add('Detalles', 'Farmacia debe ser igual a la farmacia destino');
         }
+        $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
+        if (count($comprobantes) > 1) {
+            $validator->errors()->add('Detalles', 'Las salidas que tienen comprobante de pago deben hacerse una a la vez');
+        }
     }
 
     public function validateComprobantePago($validator)
