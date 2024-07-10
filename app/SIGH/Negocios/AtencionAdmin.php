@@ -469,6 +469,7 @@ class AtencionAdmin extends Atencion {
             $this->EstanciaInicial->IdMedicoEnvia = null;
         }
 
+
         if($esTriaje) {
             $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
             $this->EstanciaInicial->Recibido = true;
