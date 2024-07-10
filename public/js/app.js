@@ -124707,27 +124707,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       footerProps: {
         "disable-items-per-page": true,
         "items-per-page-options": [-1]
-      }
-    };
-  },
-  computed: {
-    _headers: function _headers() {
-      var headers = [{
-        text: "N° Doc.",
-        value: "DocumentoNumero",
-        sortable: false,
-        "width": "5rem"
-      }, {
-        text: "Fecha Doc.",
-        value: "FechaDocumento",
-        sortable: false,
-        "width": "5rem"
-      }, {
-        text: "Farmacia",
-        value: "AlmacenOrigen",
-        sortable: false,
-        "width": "10rem"
-      }, {
+      },
+      headersDet: [{
         text: "Código",
         value: "Codigo",
         sortable: false,
@@ -124781,11 +124762,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         value: "actions",
         sortable: false,
         "width": "2rem"
+      }]
+    };
+  },
+  computed: {
+    _headers: function _headers() {
+      return [{
+        text: "N° Doc.",
+        value: "DocumentoNumero",
+        sortable: true
+      }, {
+        text: "Fecha Doc.",
+        value: "FechaDocumento",
+        sortable: true
+      }, {
+        text: "Farmacia",
+        value: "AlmacenOrigen",
+        sortable: true
+      }, {
+        text: "Total",
+        value: "Total",
+        sortable: false,
+        "width": "5rem"
+      }, {
+        text: "",
+        value: "actions",
+        sortable: false,
+        "width": "2rem"
       }];
-      // if (this.disableAdd) {
-      //     return headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
-      // }
-      return headers;
     }
   },
   methods: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapActions"])({
@@ -124820,62 +124824,95 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 6:
               _yield$_this$fetchCom = _context.sent;
               data = _yield$_this$fetchCom.data;
-              console.log(data);
               _this.handleVentasWithDetails(data);
-              _context.next = 15;
+              _context.next = 14;
               break;
-            case 12:
-              _context.prev = 12;
+            case 11:
+              _context.prev = 11;
               _context.t0 = _context["catch"](0);
               _this.$toast2('error', _context.t0);
-            case 15:
-              _context.prev = 15;
+            case 14:
+              _context.prev = 14;
               _this.busy = false;
-              return _context.finish(15);
-            case 18:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 12, 15, 18]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     },
     handleVentasWithDetails: function handleVentasWithDetails(details) {
+      var groups = details.groupBy('DocumentoNumero');
+      var groupKeys = Object.keys(groups);
       this.records = [];
-      var _iterator = _createForOfIteratorHelper(details),
-        _step;
-      try {
-        for (_iterator.s(); !(_step = _iterator.n()).done;) {
-          var item = _step.value;
-          var Cantidad = item.Cantidad - item.CantidadDevuelta;
-          if (Cantidad <= 0) continue;
-          var Total = Cantidad * item.Precio;
-          Total = parseFloat(Total).toFixed(2);
-          var CantidadMax = Cantidad;
-          var DocumentoNumero = item.DocumentoNumero;
-          var FechaDocumento = item.FechaDocumento;
-          var AlmacenOrigen = item.AlmacenOrigen;
-          var IdAlmacenOrigen = item.IdAlmacenOrigen;
-          this.records.push(_objectSpread(_objectSpread({}, item), {}, {
-            Cantidad: Cantidad,
-            Total: Total,
-            CantidadMax: CantidadMax,
-            DocumentoNumero: DocumentoNumero,
-            FechaDocumento: FechaDocumento,
-            AlmacenOrigen: AlmacenOrigen,
-            IdAlmacenOrigen: IdAlmacenOrigen
-          }));
+      for (var _i = 0, _groupKeys = groupKeys; _i < _groupKeys.length; _i++) {
+        var key = _groupKeys[_i];
+        var head = {
+          DocumentoNumero: key,
+          FechaDocumento: groups[key][0].FechaDocumento,
+          AlmacenOrigen: groups[key][0].AlmacenOrigen,
+          Detalles: [],
+          Total: 0
+        };
+        var _iterator = _createForOfIteratorHelper(groups[key]),
+          _step;
+        try {
+          for (_iterator.s(); !(_step = _iterator.n()).done;) {
+            var item = _step.value;
+            var Cantidad = item.Cantidad - item.CantidadDevuelta;
+            if (Cantidad <= 0) continue;
+            var Total = Cantidad * item.Precio;
+            head.Total += Total;
+            Total = parseFloat(Total).toFixed(2);
+            var CantidadMax = Cantidad;
+            var DocumentoNumero = item.DocumentoNumero;
+            var FechaDocumento = item.FechaDocumento;
+            var AlmacenOrigen = item.AlmacenOrigen;
+            var IdAlmacenOrigen = item.IdAlmacenOrigen;
+            head.Detalles.push(_objectSpread(_objectSpread({}, item), {}, {
+              Cantidad: Cantidad,
+              Total: Total,
+              CantidadMax: CantidadMax,
+              DocumentoNumero: DocumentoNumero,
+              FechaDocumento: FechaDocumento,
+              AlmacenOrigen: AlmacenOrigen,
+              IdAlmacenOrigen: IdAlmacenOrigen
+            }));
+          }
+        } catch (err) {
+          _iterator.e(err);
+        } finally {
+          _iterator.f();
         }
-      } catch (err) {
-        _iterator.e(err);
-      } finally {
-        _iterator.f();
+        head.Total = parseFloat(head.Total).toFixed(2);
+        this.records.push(head);
       }
     },
-    add: function add(item, index) {
+    add: function add(item, groupKey, detKey) {
+      var _this2 = this;
+      // console.log(item, groupKey, detKey)
       //rm from records
-      this.records.splice(index, 1);
-      this.$emit("click:select", item);
-      this.$toast2("success", "Producto ".concat(item.Nombre, " agregado"));
+      if (this.isNull(detKey)) {
+        item.Detalles.forEach(function (row, idx) {
+          _this2.$emit("click:select", row);
+          _this2.$toast2("success", "Producto ".concat(row.Nombre, " agregado"));
+        });
+        item.Detalles = [];
+      } else {
+        this.records[groupKey].Detalles.splice(detKey, 1);
+        this.$emit("click:select", item);
+        this.$toast2("success", "Producto ".concat(item.Nombre, " agregado"));
+      }
+      if (this.records[groupKey].Detalles.length == 0) {
+        this.records.splice(groupKey, 1);
+      }
+    },
+    getIndex: function getIndex(item) {
+      var index = this.records.findIndex(function (x) {
+        return x === item;
+      });
+      return index;
     }
   })
 });
@@ -258907,44 +258944,92 @@ var render = function render() {
       items: _vm.records,
       loading: _vm.busy,
       "footer-props": _vm.footerProps,
-      search: _vm.search,
-      "items-per-page": -1
+      "items-per-page": -1,
+      "show-expand": "",
+      "single-expand": "",
+      "item-key": "DocumentoNumero"
     },
     scopedSlots: _vm._u([{
-      key: "top",
-      fn: function fn() {
-        return [_c("v-text-field", {
-          attrs: {
-            label: "NOMBRE DEL MEDICAMENTO",
-            outlined: "",
-            dense: "",
-            "hide-details": ""
-          },
-          model: {
-            value: _vm.search,
-            callback: function callback($$v) {
-              _vm.search = $$v;
-            },
-            expression: "search"
-          }
-        })];
-      },
-      proxy: true
-    }, {
-      key: "item.Nombre",
+      key: "expanded-item",
       fn: function fn(_ref) {
-        var _item$Item;
-        var item = _ref.item,
-          index = _ref.index;
-        return [_c("span", [_c("strong", {
-          staticClass: "primary--text"
-        }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                        ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                    ")])];
+        var headers = _ref.headers,
+          item = _ref.item;
+        return [_c("td", {
+          staticClass: "px-0",
+          attrs: {
+            colspan: headers.length,
+            set: _vm.groupKey = _vm.getIndex(item)
+          }
+        }, [_c("v-card", {
+          attrs: {
+            color: "blue lighten-5"
+          }
+        }, [_c("v-card-text", [_c("v-data-table", {
+          attrs: {
+            headers: _vm.headersDet,
+            items: item.Detalles,
+            search: _vm.search,
+            "items-per-page": -1,
+            "disable-pagination": "",
+            "hide-default-footer": ""
+          },
+          scopedSlots: _vm._u([{
+            key: "top",
+            fn: function fn() {
+              return [_c("v-text-field", {
+                attrs: {
+                  label: "NOMBRE DEL MEDICAMENTO",
+                  outlined: "",
+                  dense: "",
+                  "hide-details": ""
+                },
+                model: {
+                  value: _vm.search,
+                  callback: function callback($$v) {
+                    _vm.search = $$v;
+                  },
+                  expression: "search"
+                }
+              })];
+            },
+            proxy: true
+          }, {
+            key: "item.Nombre",
+            fn: function fn(_ref2) {
+              var _item$Item;
+              var item = _ref2.item,
+                index = _ref2.index;
+              return [_c("span", [_c("strong", {
+                staticClass: "primary--text"
+              }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                                            ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                                        ")])];
+            }
+          }, {
+            key: "item.actions",
+            fn: function fn(_ref3) {
+              var item = _ref3.item,
+                index = _ref3.index;
+              return [_c("v-btn", {
+                attrs: {
+                  color: "primary",
+                  fab: "",
+                  "x-small": "",
+                  dark: ""
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.add(item, _vm.groupKey, index);
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-plus")])], 1)];
+            }
+          }], null, true)
+        })], 1)], 1)], 1)];
       }
     }, {
       key: "item.actions",
-      fn: function fn(_ref2) {
-        var item = _ref2.item,
-          index = _ref2.index;
+      fn: function fn(_ref4) {
+        var item = _ref4.item,
+          index = _ref4.index;
         return [_c("v-btn", {
           attrs: {
             color: "primary",
