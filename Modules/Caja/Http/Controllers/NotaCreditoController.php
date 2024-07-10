@@ -56,6 +56,7 @@ class NotaCreditoController extends Controller
             if ($objComprobante->IdOrdenPago > 0) {
                 $ordenSrvPago = $objComprobante->ordenSrvPago;
                 $ordenSrvPago->IdEstadoFacturacion = 3;
+                $ordenSrvPago->idComprobantePago = null;
                 $ordenSrvPago->save();
                 $ordenSrv = $ordenSrvPago->ordenSrv;
                 $ordenSrv->IdEstadoFacturacion = 3;
