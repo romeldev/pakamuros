@@ -179,10 +179,16 @@ class CommonController extends Controller
         if ($tipo == 'F') {
             $query = FactOrdenBien::query();
         } else {
-            $query =  FactOrdenServicio::query();
+            $query =  FactOrdenServicio::with([
+                'EstadoFact',
+                'Servicio',
+                'ServicioPago.Pagos'
+            ])->whereHas('ServicioPago');
         }
-        $query->with('paciente', 'puntoCarga')->pendientePago()
-            ->whereBetween('FechaCreacion', [$date_start, $date_end])
+        $query->with('paciente', 'puntoCarga')
+            ->pendientePago()
+            ->whereDate('FechaCreacion', '>=', $date_start)
+            ->whereDate('FechaCreacion', '<=', $date_end)
             ->orderByDesc('FechaCreacion');
         isset($request->historiaClinica) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->historiaClinica);
@@ -194,7 +200,6 @@ class CommonController extends Controller
         if ($tipo == 'F') {
             return FactOrdenBienResource::collection($query->orderByDesc('idPreventa')->paginate());
         } else {
-            $query->with('servicioPago.pagos', 'servicio');
             return FactOrdenSrvResource::collection($query->paginate());
         }
     }
@@ -217,7 +222,8 @@ class CommonController extends Controller
             }
         } else {
             $query =  FactOrdenServicio::query();
-            $query->with('paciente', 'puntoCarga', 'servicioPago')->pendientePago()
+            $query->with('paciente', 'puntoCarga', 'servicioPago')
+                ->pendientePago()
                 ->whereHas('servicioPago', function ($q) use ($IdOrdenPago) {
                     $q->where('idOrdenPago', $IdOrdenPago)
                         ->whereNull('idComprobantePago');
@@ -314,9 +320,9 @@ class CommonController extends Controller
         ]);
         $atencion = Atencion::with([
             'OrdenesServicios.OrdenServicioPago.ServicioPagos.Item',
+            'OrdenesServicios.OrdenServicioPago.ComprobantePago',
             'PreventasFarm.Detalles',
             'RecetasServ',
-
             'ServicioIngreso.PuntoCarga',
             'DatosAdicionales',
             'SisFua',
@@ -334,10 +340,6 @@ class CommonController extends Controller
             'Procedimientos',
             'EstanciaActual',
         ])
-            // ->whereHas('OrdenesServicios')
-            // ->whereHas('PreventasFarm')
-            // ->whereHas('RecetasServ')
-            // ->where('idFuenteFinanciamiento', 1)
             ->where('IdCuentaAtencion', $cuenta)
             ->first();
         if (!$atencion) {
