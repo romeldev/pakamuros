@@ -13,8 +13,10 @@ class CreateCatalogoDiagnosticosView extends Migration
      */
     public function up()
     {
-        DB::statement('
-            CREATE VIEW CatalogoDiagnosticosV AS
+        DB::statement("
+            IF OBJECT_ID('CatalogoDiagnosticosV', 'V') IS NULL
+            BEGIN
+                CREATE VIEW CatalogoDiagnosticosV AS
                 SELECT
                 IdDiagnostico,
                 Descripcion,
@@ -22,7 +24,8 @@ class CreateCatalogoDiagnosticosView extends Migration
                 CodigoSis,
                 ltrim(rtrim(codigoCIEsinPto)) as CodigoSinPto
                 FROM SIGH..Diagnosticos
-        ');
+            END            
+        ");
     }
 
     /**
