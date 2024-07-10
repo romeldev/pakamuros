@@ -274,14 +274,16 @@ export default {
         this.form.NroArchivo = null
         this.form.PacienteId = null
         this.$refs.buscadorPaciente.limpiarRegistro()
+        console.log('paciente::'+this.form.pacienteId);
     },
 
     inputNroArchivo(){
         this.form.NroHistoria = null
+        this.form.PacienteId = null
         this.$refs.buscadorPaciente.limpiarRegistro()
     },
 
-    handleInput(value) {
+    handleInput() {
         this.form.NroArchivo = null
         this.form.PacienteId = null
     },
@@ -303,13 +305,14 @@ export default {
     },
     
     selected(pacienteId){
+        this.form.NroHistoria = null
+        this.form.NroArchivo = null
         this.form.PacienteId = pacienteId
         this.getData();
     },
 
     clear(){
         this.limpiarPaciente()
-        //this.Paciente2 = []
         this.atenciones = []
     },
 
@@ -324,7 +327,6 @@ export default {
             const {data} = await this.form.get('/archivoclinico/seguimiento',{ params })
             if(data.Paciente){
                 this.Paciente = data.Paciente
-                //this.Paciente2 = [data.Paciente]
                 this.atenciones = data.Atenciones
             }else{
                 this.$toast('info',`Sin resultados`)
@@ -349,8 +351,8 @@ export default {
     }
 
     .tooltip-content {
-        max-width: 80px; /* Ajusta este valor según tus necesidades */
-        white-space: normal; /* Permite que el texto se ajuste a múltiples líneas */
-        word-wrap: break-word; /* Asegura que las palabras largas se dividan correctamente */
+        max-width: 80px;
+        white-space: normal;
+        word-wrap: break-word;
     }
 </style>

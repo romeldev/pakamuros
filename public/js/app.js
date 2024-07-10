@@ -69282,12 +69282,14 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       this.form.NroArchivo = null;
       this.form.PacienteId = null;
       this.$refs.buscadorPaciente.limpiarRegistro();
+      console.log('paciente::' + this.form.pacienteId);
     },
     inputNroArchivo: function inputNroArchivo() {
       this.form.NroHistoria = null;
+      this.form.PacienteId = null;
       this.$refs.buscadorPaciente.limpiarRegistro();
     },
-    handleInput: function handleInput(value) {
+    handleInput: function handleInput() {
       this.form.NroArchivo = null;
       this.form.PacienteId = null;
     },
@@ -69307,12 +69309,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return truncatedText;
     },
     selected: function selected(pacienteId) {
+      this.form.NroHistoria = null;
+      this.form.NroArchivo = null;
       this.form.PacienteId = pacienteId;
       this.getData();
     },
     clear: function clear() {
       this.limpiarPaciente();
-      //this.Paciente2 = []
       this.atenciones = [];
     },
     getData: function getData() {
@@ -69335,7 +69338,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               data = _yield$_this2$form$ge.data;
               if (data.Paciente) {
                 _this2.Paciente = data.Paciente;
-                //this.Paciente2 = [data.Paciente]
                 _this2.atenciones = data.Atenciones;
               } else {
                 _this2.$toast('info', "Sin resultados");
@@ -353668,7 +353670,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.custom-card[data-v-6382ada5] {\nborder: none;\n}\n.tooltip-content[data-v-6382ada5] {\n    max-width: 80px; /* Ajusta este valor según tus necesidades */\n    white-space: normal; /* Permite que el texto se ajuste a múltiples líneas */\n    word-wrap: break-word; /* Asegura que las palabras largas se dividan correctamente */\n}\n", ""]);
+exports.push([module.i, "\n.custom-card[data-v-6382ada5] {\nborder: none;\n}\n.tooltip-content[data-v-6382ada5] {\n    max-width: 80px;\n    white-space: normal;\n    word-wrap: break-word;\n}\n", ""]);
 
 // exports
 
