@@ -36,7 +36,7 @@ class UpdateInsumos extends Command
     public function __construct()
     {
         parent::__construct();
-        $this->catalogoSis = new CatalogoSis();
+        
     }
 
     /**
@@ -47,6 +47,8 @@ class UpdateInsumos extends Command
     public function handle()
     {
         ini_set('memory_limit', '-1');
+        
+        $this->catalogoSis = new CatalogoSis();
 
         $insumos = Insumo::orderBy('IdInsumo')->whereNull('FechaActualiza')->get();
 
