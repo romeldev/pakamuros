@@ -99,8 +99,8 @@ th {
 }
 
 td {
-    border-top: thin solid #333;
-    border-bottom: thin solid #333;
+    border-top: thin solid #CECECE;
+    border-bottom: thin solid #CECECE;
     padding-right: 2px;
 }
 
