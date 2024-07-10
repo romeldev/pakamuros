@@ -245,7 +245,7 @@ export default {
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: false },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },

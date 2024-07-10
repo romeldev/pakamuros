@@ -32,8 +32,9 @@ class EstanciaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            $estancia = new EstanciaAdmin();
-            $estancia->saveData($request);
+            $estancia = (new Estancia())->saveData($request);
+            // $estancia = new EstanciaAdmin();
+            // $estancia->saveData($request);
             // return new EstanciaResource($estancia);
             DB::connection('sigh')->commit();
             return new EstanciaResource($estancia);
@@ -48,20 +49,7 @@ class EstanciaController extends Controller
         return new EstanciaResource($estancia);
     }
 
-    public function update(EstanciaRequest $request, $id)
-    {
-        dd('NOT IMPLEMENT YET');
-
-        // DB::connection('sigh')->beginTransaction();
-        // try {
-        //     DB::connection('sigh')->commit();
-        // } catch (\Exception $e) {
-        //     DB::connection('sigh')->rollBack();
-        //     return response()->json($e->getMessage(), 500);
-        // }
-    }
-
-    public function destroy(EstanciaDeleteRequest $request, EstanciaAdmin $estancia)
+    public function destroy(EstanciaDeleteRequest $request, Estancia $estancia)
     {
         DB::connection('sigh')->beginTransaction();
         try {

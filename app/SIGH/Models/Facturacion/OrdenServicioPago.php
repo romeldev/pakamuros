@@ -63,6 +63,10 @@ class OrdenServicioPago extends ModelSIGH {
         return $this->belongsTo(EstadoFacturacion::class, 'IdEstadoFacturacion', 'IdEstadoFacturacion');
     }
 
+    public function comprobantePago(){
+        return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago')->withDefault();
+    }
+
     public function comprobante(){
         return $this->belongsTo(CajaComprobantePago::class, 'idComprobantePago', 'IdComprobantePago');
     }

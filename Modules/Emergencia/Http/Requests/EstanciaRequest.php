@@ -34,8 +34,7 @@ class EstanciaRequest extends FormRequest
             'IdServicio' => ['required', new ServicioSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
             'IdMedicoEnvia' => 'required',
             'IdDiagnostico' => ['required', new DiagnosticoSexoEdad($atencion->Paciente->IdTipoSexo, $atencion->IdTipoEdad, $atencion->Edad)],
-            'FechaHoraRecepcion' => ['required', 'date' ],
-            // 'FechaHoraRecepcion' => ['required', 'date_format:Y-m-d\TH:i', "before_or_equal:now" ],
+            'FechaRegistro' => ['required', 'date' ],
         ];
 
         return $rules;

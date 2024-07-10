@@ -75,6 +75,7 @@ Route::prefix('emergencia')->group(function() {
     // GET_TRIAJE
     Route::get('/atenciones/{atencion}/triaje', 'AtencionController@getTriaje');
     Route::put('/atenciones/{atencion}/triaje', 'AtencionController@updateTriaje');
+    Route::post('/atenciones/{atencion}/recibir-paciente', 'AtencionController@recibirPaciente');
 
     Route::post('/atenciones/validate-agregar-transf', 'AtencionController@validateAddTransf');
 

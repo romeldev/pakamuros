@@ -124,7 +124,7 @@
                                 @keydown.enter="findNroDocOrigen" v-model="form.DocumentoOrigenNumero"
                                 :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
                                 <template #append>
-                                    <v-btn v-if="isNull(form.DocumentoOrigenNumero)" icon color="primary"
+                                    <v-btn v-if="form.DocumentoOrigenId == 14" icon color="primary"
                                         @click="findNroDocOrigen" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
@@ -412,7 +412,7 @@ export default {
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -868,7 +868,7 @@ export default {
                 let { data } = await this.fetchCommon(params);
                 let res = await this.$refs.ordenCompraDetails.open(data);
                 this.form.Detalles = [];
-                if (!this.isNull(res)) {
+                if (!this.isNull(res) && res.length > 0) {
                     this.disable.DetallesHeaderAdd = true;
                     for (let index = 0; index < data.length; index++) {
                         const element = data[index];
@@ -879,9 +879,9 @@ export default {
                             Nombre: insumo.Nombre,
                             Codigo: insumo.Codigo,
                             IdProducto: insumo.IdProducto,
-                            Precio: element.Bien.PrecUnitMoneda,
-                            Cantidad: 0,
-                            Total: 0,
+                            Precio: element.PrecUnitMoneda,
+                            Cantidad: element.CantRecibida,
+                            Total: element.PrecTotalMoneda,
                         })
                     }
                 }
