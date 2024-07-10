@@ -29,6 +29,7 @@
                 </v-list>
             </v-menu>
             <v-btn
+                v-if="existeHistorial"
                 @click="$refs.solicitudHistory.open()"
                 color="warning"
                 fab
@@ -143,6 +144,10 @@ export default {
         ...mapState({
             puntosOrdenesMedicas: (state) => state.repo.maestras.puntosOrdenesMedicas,
         }),
+
+        existeHistorial(){
+            return this.evoluciones.some(item => item.RecetasServ.length > 0)
+        }
     },
 
     methods: {

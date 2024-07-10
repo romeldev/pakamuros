@@ -83156,8 +83156,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       // items: [],
     };
   },
-  mounted: function mounted() {
-    // this.getData()
+  mounted: function mounted() {},
+  computed: {
+    existeHistorial: function existeHistorial() {
+      return this.evoluciones.some(function (item) {
+        return item.RecetasFarm.length > 0;
+      });
+    }
   },
   methods: {
     clickCrud: function clickCrud() {
@@ -83835,11 +83840,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }]
     };
   },
-  computed: _objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
+  computed: _objectSpread(_objectSpread({}, Object(vuex__WEBPACK_IMPORTED_MODULE_0__["mapState"])({
     puntosOrdenesMedicas: function puntosOrdenesMedicas(state) {
       return state.repo.maestras.puntosOrdenesMedicas;
     }
-  })),
+  })), {}, {
+    existeHistorial: function existeHistorial() {
+      return this.evoluciones.some(function (item) {
+        return item.RecetasServ.length > 0;
+      });
+    }
+  }),
   methods: {
     clickCrud: function clickCrud() {
       var action = arguments.length > 0 && arguments[0] !== undefined ? arguments[0] : 'create';
@@ -211747,7 +211758,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-plus")]), _vm._v("\n            Nuevo\n        ")], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
+  }, [_vm._v("mdi-plus")]), _vm._v("\n            Nuevo\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.existeHistorial ? _c("v-btn", {
     attrs: {
       color: "warning",
       fab: "",
@@ -211759,7 +211770,7 @@ var render = function render() {
         return _vm.$refs.recetaHistory.open();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "px-0 py-0"
   }, [_c("v-data-table", {
     attrs: {
@@ -212437,7 +212448,7 @@ var render = function render() {
         }
       }
     }, [_c("v-list-item-title", [_vm._v(_vm._s(puntoCarga.text))])], 1);
-  }), 1)], 1) : _vm._e(), _vm._v(" "), _c("v-btn", {
+  }), 1)], 1) : _vm._e(), _vm._v(" "), _vm.existeHistorial ? _c("v-btn", {
     attrs: {
       color: "warning",
       fab: "",
@@ -212449,7 +212460,7 @@ var render = function render() {
         return _vm.$refs.solicitudHistory.open();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1)], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "px-0 py-0"
   }, [_c("v-data-table", {
     attrs: {
