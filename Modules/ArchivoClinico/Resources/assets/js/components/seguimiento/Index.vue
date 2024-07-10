@@ -57,7 +57,7 @@
                                     </v-col>
                                 </v-row>
                                 <v-row class="mt-3">
-                                    <v-data-table :headers="headers" :items="Paciente2" 
+                                    <v-data-table :headers="headers" :items="[Paciente]"
                                                     disable-sort disable-filtering
                                                     hide-default-footer
                                                     mobile-breakpoint="0" density="compact">
@@ -228,7 +228,7 @@ export default {
 
             },
  
-            Paciente2: [],
+            //Paciente2: [],
 
             headers: [
                 
@@ -309,7 +309,7 @@ export default {
 
     clear(){
         this.limpiarPaciente()
-        this.Paciente2 = []
+        //this.Paciente2 = []
         this.atenciones = []
     },
 
@@ -322,10 +322,9 @@ export default {
                 ...this.form.data()
             };
             const {data} = await this.form.get('/archivoclinico/seguimiento',{ params })
-            console.log('pacieente::'+data.Paciente);
             if(data.Paciente){
                 this.Paciente = data.Paciente
-                this.Paciente2 = [data.Paciente]
+                //this.Paciente2 = [data.Paciente]
                 this.atenciones = data.Atenciones
             }else{
                 this.$toast('info',`Sin resultados`)

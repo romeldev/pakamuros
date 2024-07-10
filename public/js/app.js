@@ -69210,7 +69210,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         NroDocumento: null,
         IdDocIdentidad: null
       },
-      Paciente2: [],
+      //Paciente2: [],
+
       headers: [{
         text: "Apellido Paterno",
         value: "ApellidoPaterno"
@@ -69311,7 +69312,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     clear: function clear() {
       this.limpiarPaciente();
-      this.Paciente2 = [];
+      //this.Paciente2 = []
       this.atenciones = [];
     },
     getData: function getData() {
@@ -69332,30 +69333,29 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 6:
               _yield$_this2$form$ge = _context.sent;
               data = _yield$_this2$form$ge.data;
-              console.log('pacieente::' + data.Paciente);
               if (data.Paciente) {
                 _this2.Paciente = data.Paciente;
-                _this2.Paciente2 = [data.Paciente];
+                //this.Paciente2 = [data.Paciente]
                 _this2.atenciones = data.Atenciones;
               } else {
                 _this2.$toast('info', "Sin resultados");
                 //this.clear()
               }
-              _context.next = 15;
+              _context.next = 14;
               break;
-            case 12:
-              _context.prev = 12;
+            case 11:
+              _context.prev = 11;
               _context.t0 = _context["catch"](0);
               _this2.$toast('error', _context.t0);
-            case 15:
-              _context.prev = 15;
+            case 14:
+              _context.prev = 14;
               _this2.loading = false;
-              return _context.finish(15);
-            case 18:
+              return _context.finish(14);
+            case 17:
             case "end":
               return _context.stop();
           }
-        }, _callee, null, [[0, 12, 15, 18]]);
+        }, _callee, null, [[0, 11, 14, 17]]);
       }))();
     }
   }
@@ -193873,7 +193873,7 @@ var render = function render() {
   }, [_c("v-data-table", {
     attrs: {
       headers: _vm.headers,
-      items: _vm.Paciente2,
+      items: [_vm.Paciente],
       "disable-sort": "",
       "disable-filtering": "",
       "hide-default-footer": "",
