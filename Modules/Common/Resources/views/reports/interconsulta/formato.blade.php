@@ -73,6 +73,9 @@
                 <td colspan="6"><b>MOTIVO:</b> {{ $interconsulta->MotivoInterconsulta->Descripcion }}</td>
             </tr>
             <tr>
+                <td colspan="6"><b>RESUMEN:</b> <br> {!! nl2br(e($interconsulta->Resumen)) !!}</td>
+            </tr>
+            <tr>
                 <td colspan="2" class="text-center">
                     <span class="firma" style="padding-bottom: 20px">
                         FIRMA Y SELLO <br>
