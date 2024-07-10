@@ -47,7 +47,7 @@ class UtilAltaAdministrativa extends Controller
         $cama = Cama::where('IdPaciente', $atencion->IdPaciente)->first();
         if ($cama) {
             $cama->IdPaciente   = null;
-            $cama->IdEstadoCama = 1;
+            $cama->IdEstadoCama = Cama::ESTADO_DISPONIBLE;
             $cama->save();
         }
 

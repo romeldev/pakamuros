@@ -122,7 +122,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->FechaCierre          = $now; 
         $cuenta->IdUsuarioModifica    = auth()->id();
         $cuenta->FechaModificacion    = $now;
-        //$cuenta->totalPorPagar        = 0;
+        //$cuenta->totalPorPagar        = $deudaPendiente;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $now;
         $cuenta->atencion->HoraEgresoAdministrativo   = $hora;
@@ -162,7 +162,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->FechaCierre          = $now; 
         $cuenta->IdUsuarioModifica    = auth()->id();
         $cuenta->FechaModificacion    = $now;
-        //$cuenta->totalPorPagar        = 0;
+        //$cuenta->totalPorPagar        = $deudaPendiente;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $now;
         $cuenta->atencion->HoraEgresoAdministrativo   = $hora;
@@ -216,7 +216,7 @@ class AltaAdministrativaController extends Controller
         $cuenta->FechaCierre          = $now; 
         $cuenta->IdUsuarioModifica    = auth()->id();
         $cuenta->FechaModificacion    = $now;
-        //$cuenta->totalPorPagar        = 0;
+        //$cuenta->totalPorPagar        = $deudaPendiente;
 
         $cuenta->atencion->FechaEgresoAdministrativo  = $now;
         $cuenta->atencion->HoraEgresoAdministrativo   = $hora;
