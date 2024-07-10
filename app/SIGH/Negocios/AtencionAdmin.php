@@ -457,7 +457,7 @@ class AtencionAdmin extends Atencion {
         $esTriaje = $this->ServicioIngreso->EsTriaje=='1';
 
         $this->EstanciaInicial->IdServicio = $this->IdServicioIngreso;
-        $this->EstanciaInicial->FechaRegistro = $this->FechaHoraIngreo;
+        $this->EstanciaInicial->FechaRegistro = $this->FechaHoraIngreso;
         // $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
         // $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
         $this->EstanciaInicial->IdCama = $request->IdCamaIngreso;
@@ -472,6 +472,8 @@ class AtencionAdmin extends Atencion {
         if($esTriaje) {
             $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
             $this->EstanciaInicial->Recibido = true;
+            $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
+            $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
         }else {
             $this->EstanciaInicial->IdMedicoRecibe = null;
             $this->EstanciaInicial->Recibido = false;
