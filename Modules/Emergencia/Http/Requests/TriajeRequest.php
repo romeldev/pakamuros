@@ -43,13 +43,6 @@ class TriajeRequest extends FormRequest
 
         if($this->TipoAtencion==Triaje::TA_DERIVACION_SERVICIO){
             $rules['IdServicio'] = 'required';
-
-            if($this->IdServicio && ($servicio = Servicio::find($this->IdServicio))) {
-                if($servicio->EsObservacionEmergencia) {
-                    $rules['IdCama'] = 'required|exists:sigh.camas,IdCama';
-                    // $rules['IdCama'] = 'required|exists:sigh.camas,IdCama,IdEstadoCama,1';
-                }
-            }
         }
 
         return $rules;

@@ -99615,7 +99615,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         //años
         IdTipoSexo: null,
         RecienNacido: null,
-        IdCamaIngreso: null,
         IdTipoGravedad: 1,
         NombreAcompaniante: null,
         // FINANCIAMIENTO
@@ -99694,9 +99693,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       loadingMeta: false,
       loadedMeta: false,
       medicosIngreso: [],
-      camasIngreso: [],
       index: null
-    }, _defineProperty(_ref, "action", null), _defineProperty(_ref, "searching", false), _defineProperty(_ref, "paciente", {}), _defineProperty(_ref, "loadingMedicos", false), _defineProperty(_ref, "loadingCamas", false), _defineProperty(_ref, "deudasText", null), _defineProperty(_ref, "generandoFua", false), _ref;
+    }, _defineProperty(_ref, "action", null), _defineProperty(_ref, "searching", false), _defineProperty(_ref, "paciente", {}), _defineProperty(_ref, "loadingMedicos", false), _defineProperty(_ref, "deudasText", null), _defineProperty(_ref, "generandoFua", false), _ref;
   },
   mounted: function mounted() {
     // this.getMeta()
@@ -99970,7 +99968,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.form.IdTipoGravedad = item.IdTipoGravedad;
               _this6.form.IdEspecialidad = item.IdEspecialidad;
               _this6.form.EsObservacionEmergencia = item.EsObservacionEmergencia;
-              _this6.form.IdCamaIngreso = item.IdCama;
               _this6.form.NombreAcompaniante = item.AcompanianteNombre;
               _this6.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad;
               _this6.form.IdMedicoIngreso = item.IdMedico;
@@ -99981,9 +99978,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this6.getMedicosPorEspecialidad();
               // this.getMedicosPorServicio()
 
-              if (_this6.form.EsObservacionEmergencia == 1) {
-                _this6.getCamasPorServicio();
-              }
               if (item.Paciente) {
                 _this6.form.Paciente = item.Paciente;
                 _this6.form.IdPaciente = item.Paciente.IdPaciente;
@@ -100007,7 +100001,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                   payload: payload
                 });
               }
-            case 27:
+            case 25:
             case "end":
               return _context3.stop();
           }
@@ -100022,16 +100016,12 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     handleServicioIngreso: function handleServicioIngreso() {
       var _this7 = this;
       this.form.IdMedicoIngreso = null;
-      this.form.IdCamaIngreso = null;
       var servicio = this.serviciosIngreso.find(function (x) {
         return x.IdServicio == _this7.form.IdServicioIngreso;
       });
       this.form.IdEspecialidad = servicio.IdEspecialidad;
       this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia;
       this.getMedicosPorEspecialidad();
-      if (servicio.EsObservacionEmergencia) {
-        this.getCamasPorServicio();
-      }
       this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion;
     },
     getMedicosPorEspecialidad: function getMedicosPorEspecialidad() {
@@ -100112,48 +100102,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee5, null, [[0, 9, 12, 15]]);
       }))();
     },
-    getCamasPorServicio: function getCamasPorServicio() {
-      var _this10 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var data;
-        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
-          while (1) switch (_context6.prev = _context6.next) {
-            case 0:
-              _context6.prev = 0;
-              _this10.loadingCamas = true;
-              _this10.camasIngreso = [];
-              _context6.next = 5;
-              return _this10.$store.dispatch('repo/main/camasPorServicio', {
-                IdServicio: _this10.form.IdServicioIngreso
-              });
-            case 5:
-              data = _context6.sent;
-              _this10.camasIngreso = data.map(function (x) {
-                var disabled = x.IdPaciente == _this10.form.IdPaciente ? false : x.IdEstadoCama != 1;
-                var paciente = disabled ? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" ") : "";
-                return _objectSpread(_objectSpread({}, x), {}, {
-                  value: x.IdCama,
-                  text: x.Codigo + (paciente ? ' - ' + paciente : ''),
-                  disabled: disabled
-                });
-              });
-              _context6.next = 12;
-              break;
-            case 9:
-              _context6.prev = 9;
-              _context6.t0 = _context6["catch"](0);
-              _this10.$toast('error', _context6.t0.message);
-            case 12:
-              _context6.prev = 12;
-              _this10.loadingCamas = false;
-              return _context6.finish(12);
-            case 15:
-            case "end":
-              return _context6.stop();
-          }
-        }, _callee6, null, [[0, 9, 12, 15]]);
-      }))();
-    },
     // ok
     changeOrigenAtencion: function changeOrigenAtencion() {
       this.form.IdTipoReferenciaOrigen = null;
@@ -100162,7 +100110,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.EstablecimientoOrigen = null;
     },
     openForm: function openForm(_ref7) {
-      var _this11 = this;
+      var _this10 = this;
       var _ref7$action = _ref7.action,
         action = _ref7$action === void 0 ? 'create' : _ref7$action,
         _ref7$item = _ref7.item,
@@ -100175,7 +100123,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.action = action;
       this.index = index;
       this.$nextTick(function () {
-        _this11.$refs.AtencionCausasEM.resetCombos();
+        _this10.$refs.AtencionCausasEM.resetCombos();
       });
       if (action != 'create') {
         this.IdAtencion = item.IdAtencion;
@@ -100195,251 +100143,250 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.dialog = false;
     },
     getMeta: function getMeta() {
+      var _this11 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        var params, _yield$_this11$form$g, data;
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
+            case 0:
+              _context6.prev = 0;
+              _this11.loadingMeta = true;
+              params = {
+                service: 'getMetaAdmisionForm'
+              };
+              _context6.next = 5;
+              return _this11.form.get('/emergencia/common', {
+                params: params
+              });
+            case 5:
+              _yield$_this11$form$g = _context6.sent;
+              data = _yield$_this11$form$g.data;
+              _this11.meta = data;
+              _this11.loadedMeta = true;
+              _context6.next = 14;
+              break;
+            case 11:
+              _context6.prev = 11;
+              _context6.t0 = _context6["catch"](0);
+              _this11.$toast('error', _context6.t0.message);
+            case 14:
+              _context6.prev = 14;
+              _this11.loadingMeta = false;
+              return _context6.finish(14);
+            case 17:
+            case "end":
+              return _context6.stop();
+          }
+        }, _callee6, null, [[0, 11, 14, 17]]);
+      }))();
+    },
+    getItem: function getItem() {
       var _this12 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var params, _yield$_this12$form$g, data;
+        var _yield$_this12$form$g, data, item;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
               _context7.prev = 0;
-              _this12.loadingMeta = true;
-              params = {
-                service: 'getMetaAdmisionForm'
-              };
-              _context7.next = 5;
-              return _this12.form.get('/emergencia/common', {
-                params: params
-              });
-            case 5:
+              _this12.loading = true;
+              _context7.next = 4;
+              return _this12.form.get("/emergencia/admisiones/".concat(_this12.IdAtencion));
+            case 4:
               _yield$_this12$form$g = _context7.sent;
               data = _yield$_this12$form$g.data;
-              _this12.meta = data;
-              _this12.loadedMeta = true;
-              _context7.next = 14;
+              item = data.data;
+              item.FechaHoraIngreso = _this12.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm');
+              item.FechaReferencia = item.FechaReferencia ? _this12.$moment(item.FechaReferencia).format('YYYY-MM-DD') : null;
+              _this12.form.fill(item);
+              _this12.getMedicosPorEspecialidad();
+              if (_this12.form.IdCausaExternaMorbilidad) _this12.$refs.AtencionCausasEM.loadDataSelects();
+              _context7.next = 17;
               break;
-            case 11:
-              _context7.prev = 11;
-              _context7.t0 = _context7["catch"](0);
-              _this12.$toast('error', _context7.t0.message);
             case 14:
               _context7.prev = 14;
-              _this12.loadingMeta = false;
-              return _context7.finish(14);
+              _context7.t0 = _context7["catch"](0);
+              _this12.$toast('error', _context7.t0.message);
             case 17:
+              _context7.prev = 17;
+              _this12.loading = false;
+              return _context7.finish(17);
+            case 20:
             case "end":
               return _context7.stop();
           }
-        }, _callee7, null, [[0, 11, 14, 17]]);
+        }, _callee7, null, [[0, 14, 17, 20]]);
       }))();
     },
-    getItem: function getItem() {
+    onSubmit: function onSubmit() {
       var _this13 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var _yield$_this13$form$g, data, item;
+        var method, url, _yield$_this13$form$s, data;
         return _regeneratorRuntime().wrap(function _callee8$(_context8) {
           while (1) switch (_context8.prev = _context8.next) {
             case 0:
               _context8.prev = 0;
-              _this13.loading = true;
-              _context8.next = 4;
-              return _this13.form.get("/emergencia/admisiones/".concat(_this13.IdAtencion));
-            case 4:
-              _yield$_this13$form$g = _context8.sent;
-              data = _yield$_this13$form$g.data;
-              item = data.data;
-              item.FechaHoraIngreso = _this13.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm');
-              item.FechaReferencia = item.FechaReferencia ? _this13.$moment(item.FechaReferencia).format('YYYY-MM-DD') : null;
-              _this13.form.fill(item);
-              _this13.getMedicosPorEspecialidad();
-              if (_this13.form.EsObservacionEmergencia == 1) _this13.getCamasPorServicio();
-              if (_this13.form.IdCausaExternaMorbilidad) _this13.$refs.AtencionCausasEM.loadDataSelects();
-              _context8.next = 18;
+              _this13.saving = true;
+              _this13.form.clear();
+              method = _this13.action == 'edit' ? 'PUT' : _this13.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "/emergencia/admisiones" : "/emergencia/admisiones/".concat(_this13.IdAtencion);
+              _context8.next = 7;
+              return _this13.form.submit(method, url);
+            case 7:
+              _yield$_this13$form$s = _context8.sent;
+              data = _yield$_this13$form$s.data;
+              // return
+
+              if (_this13.action == 'create') {
+                _this13.$toast('success', 'Admision Registrada!');
+                _this13.$emit('submited', {
+                  action: _this13.action,
+                  item: data.data,
+                  index: _this13.index
+                });
+              } else if (_this13.action == 'edit') {
+                _this13.$toast('success', 'Admision Actualizada!');
+                _this13.$emit('submited', {
+                  action: _this13.action,
+                  item: data.data,
+                  index: _this13.index
+                });
+              } else if (_this13.action == 'delete') {
+                _this13.$toast('info', 'Admision Eliminada!');
+                _this13.$emit('submited', {
+                  action: _this13.action,
+                  item: _this13.form.data(),
+                  index: _this13.index
+                });
+              }
+              _this13.closeForm();
+              _context8.next = 16;
               break;
-            case 15:
-              _context8.prev = 15;
+            case 13:
+              _context8.prev = 13;
               _context8.t0 = _context8["catch"](0);
-              _this13.$toast('error', _context8.t0.message);
-            case 18:
-              _context8.prev = 18;
-              _this13.loading = false;
-              return _context8.finish(18);
-            case 21:
+              if (!_context8.t0.response || _context8.t0.response && _context8.t0.response.status != 422) {
+                _this13.$toast('error', _context8.t0.message);
+              }
+            case 16:
+              _context8.prev = 16;
+              _this13.saving = false;
+              return _context8.finish(16);
+            case 19:
             case "end":
               return _context8.stop();
           }
-        }, _callee8, null, [[0, 15, 18, 21]]);
+        }, _callee8, null, [[0, 13, 16, 19]]);
       }))();
     },
-    onSubmit: function onSubmit() {
+    getDeudas: function getDeudas() {
       var _this14 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee9() {
-        var method, url, _yield$_this14$form$s, data;
+        var data;
         return _regeneratorRuntime().wrap(function _callee9$(_context9) {
           while (1) switch (_context9.prev = _context9.next) {
             case 0:
               _context9.prev = 0;
-              _this14.saving = true;
-              _this14.form.clear();
-              method = _this14.action == 'edit' ? 'PUT' : _this14.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "/emergencia/admisiones" : "/emergencia/admisiones/".concat(_this14.IdAtencion);
-              _context9.next = 7;
-              return _this14.form.submit(method, url);
-            case 7:
-              _yield$_this14$form$s = _context9.sent;
-              data = _yield$_this14$form$s.data;
-              // return
-
-              if (_this14.action == 'create') {
-                _this14.$toast('success', 'Admision Registrada!');
-                _this14.$emit('submited', {
-                  action: _this14.action,
-                  item: data.data,
-                  index: _this14.index
-                });
-              } else if (_this14.action == 'edit') {
-                _this14.$toast('success', 'Admision Actualizada!');
-                _this14.$emit('submited', {
-                  action: _this14.action,
-                  item: data.data,
-                  index: _this14.index
-                });
-              } else if (_this14.action == 'delete') {
-                _this14.$toast('info', 'Admision Eliminada!');
-                _this14.$emit('submited', {
-                  action: _this14.action,
-                  item: _this14.form.data(),
-                  index: _this14.index
-                });
-              }
-              _this14.closeForm();
-              _context9.next = 16;
-              break;
-            case 13:
-              _context9.prev = 13;
-              _context9.t0 = _context9["catch"](0);
-              if (!_context9.t0.response || _context9.t0.response && _context9.t0.response.status != 422) {
-                _this14.$toast('error', _context9.t0.message);
-              }
-            case 16:
-              _context9.prev = 16;
-              _this14.saving = false;
-              return _context9.finish(16);
-            case 19:
-            case "end":
-              return _context9.stop();
-          }
-        }, _callee9, null, [[0, 13, 16, 19]]);
-      }))();
-    },
-    getDeudas: function getDeudas() {
-      var _this15 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
-        var data;
-        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
-          while (1) switch (_context10.prev = _context10.next) {
-            case 0:
-              _context10.prev = 0;
-              _context10.next = 3;
-              return _this15.$store.dispatch('repo/fact/deudasAnterioresAtenciones', {
-                IdPaciente: _this15.form.IdPaciente,
-                IdAtencion: _this15.form.IdAtencion
+              _context9.next = 3;
+              return _this14.$store.dispatch('repo/fact/deudasAnterioresAtenciones', {
+                IdPaciente: _this14.form.IdPaciente,
+                IdAtencion: _this14.form.IdAtencion
               });
             case 3:
-              data = _context10.sent;
-              _this15.deudasText = data.deudasText;
+              data = _context9.sent;
+              _this14.deudasText = data.deudasText;
               data.messages.forEach(function (message) {
-                _this15.$toast('warning', message, {
+                _this14.$toast('warning', message, {
                   timeout: 0,
                   clickClose: true
                 });
               });
-              _context10.next = 12;
+              _context9.next = 12;
               break;
             case 8:
-              _context10.prev = 8;
-              _context10.t0 = _context10["catch"](0);
-              console.log(_context10.t0.message);
-              _this15.$toast('error', 'No se pudo recuperar deudas');
+              _context9.prev = 8;
+              _context9.t0 = _context9["catch"](0);
+              console.log(_context9.t0.message);
+              _this14.$toast('error', 'No se pudo recuperar deudas');
             case 12:
             case "end":
-              return _context10.stop();
+              return _context9.stop();
           }
-        }, _callee10, null, [[0, 8]]);
+        }, _callee9, null, [[0, 8]]);
       }))();
     },
     verificarHospitalizado: function verificarHospitalizado(IdPaciente) {
-      var _this16 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
+      var _this15 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee10() {
         var params, _yield$axios$get, data;
-        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
-          while (1) switch (_context11.prev = _context11.next) {
+        return _regeneratorRuntime().wrap(function _callee10$(_context10) {
+          while (1) switch (_context10.prev = _context10.next) {
             case 0:
-              _context11.prev = 0;
+              _context10.prev = 0;
               params = {
                 IdPaciente: IdPaciente
               };
-              _context11.next = 4;
+              _context10.next = 4;
               return axios.get("/emergencia/admisiones/verificar/hospitalizado", {
                 params: params
               });
             case 4:
-              _yield$axios$get = _context11.sent;
+              _yield$axios$get = _context10.sent;
               data = _yield$axios$get.data;
-              return _context11.abrupt("return", data.data);
+              return _context10.abrupt("return", data.data);
             case 9:
-              _context11.prev = 9;
-              _context11.t0 = _context11["catch"](0);
-              _this16.$toast('error', 'Ocurrio un error al verificar paciente hospitalizado');
-              return _context11.abrupt("return", 'error');
+              _context10.prev = 9;
+              _context10.t0 = _context10["catch"](0);
+              _this15.$toast('error', 'Ocurrio un error al verificar paciente hospitalizado');
+              return _context10.abrupt("return", 'error');
             case 13:
-              _context11.prev = 13;
-              _this16.validando = false;
-              return _context11.finish(13);
+              _context10.prev = 13;
+              _this15.validando = false;
+              return _context10.finish(13);
             case 16:
             case "end":
-              return _context11.stop();
+              return _context10.stop();
           }
-        }, _callee11, null, [[0, 9, 13, 16]]);
+        }, _callee10, null, [[0, 9, 13, 16]]);
       }))();
     },
     cerrarCuenta: function cerrarCuenta(IdAtencion) {
-      var _this17 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+      var _this16 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee11() {
         var _yield$axios$post, data;
-        return _regeneratorRuntime().wrap(function _callee12$(_context12) {
-          while (1) switch (_context12.prev = _context12.next) {
+        return _regeneratorRuntime().wrap(function _callee11$(_context11) {
+          while (1) switch (_context11.prev = _context11.next) {
             case 0:
-              _context12.prev = 0;
-              _this17.cerrandoCuenta = true;
-              _context12.next = 4;
+              _context11.prev = 0;
+              _this16.cerrandoCuenta = true;
+              _context11.next = 4;
               return axios.post("/emergencia/admisiones/".concat(IdAtencion, "/cerrar-cuenta"), {
                 IdAtencion: IdAtencion
               });
             case 4:
-              _yield$axios$post = _context12.sent;
+              _yield$axios$post = _context11.sent;
               data = _yield$axios$post.data;
               if (!data.data.status) {
-                _context12.next = 9;
+                _context11.next = 9;
                 break;
               }
-              _this17.$toast('info', data.data.message);
-              return _context12.abrupt("return", true);
+              _this16.$toast('info', data.data.message);
+              return _context11.abrupt("return", true);
             case 9:
-              return _context12.abrupt("return", false);
+              return _context11.abrupt("return", false);
             case 12:
-              _context12.prev = 12;
-              _context12.t0 = _context12["catch"](0);
-              _this17.$toast('error', 'Ocurrio un error al solicitar cerrar la cuenta');
-              return _context12.abrupt("return", false);
+              _context11.prev = 12;
+              _context11.t0 = _context11["catch"](0);
+              _this16.$toast('error', 'Ocurrio un error al solicitar cerrar la cuenta');
+              return _context11.abrupt("return", false);
             case 16:
-              _context12.prev = 16;
-              _this17.cerrandoCuenta = false;
-              return _context12.finish(16);
+              _context11.prev = 16;
+              _this16.cerrandoCuenta = false;
+              return _context11.finish(16);
             case 19:
             case "end":
-              return _context12.stop();
+              return _context11.stop();
           }
-        }, _callee12, null, [[0, 12, 16, 19]]);
+        }, _callee11, null, [[0, 12, 16, 19]]);
       }))();
     }
   }
@@ -104543,7 +104490,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       //1. CONSULTA RAPIDA
       IdServicio: null,
       // Envio a servicio
-      IdCama: null,
       IdTipoGravedad: null,
       IdCausaExternaMorbilidad: null,
       MotivoConsulta: null,
@@ -104556,7 +104502,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       tiposAtencion: [],
       subclasificacionesDx: [],
       ordenesDx: []
-    }), _defineProperty(_ref, "loadingMeta", false), _defineProperty(_ref, "loadedMeta", false), _defineProperty(_ref, "camas", []), _defineProperty(_ref, "loadingCamas", false), _defineProperty(_ref, "index", null), _defineProperty(_ref, "action", null), _defineProperty(_ref, "medicos", []), _defineProperty(_ref, "loadingMedicos", false), _defineProperty(_ref, "printing", false), _defineProperty(_ref, "filiacion", {}), _ref;
+    }), _defineProperty(_ref, "loadingMeta", false), _defineProperty(_ref, "loadedMeta", false), _defineProperty(_ref, "index", null), _defineProperty(_ref, "action", null), _defineProperty(_ref, "medicos", []), _defineProperty(_ref, "loadingMedicos", false), _defineProperty(_ref, "printing", false), _defineProperty(_ref, "filiacion", {}), _ref;
   },
   mounted: function mounted() {
     // this.openForm('create')
@@ -104579,15 +104525,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return error.includes('diagnosticos.');
       }).length > 0;
     },
-    servicioRequiereCama: function servicioRequiereCama() {
-      var _this = this;
-      if (!this.form.IdServicio) return false;
-      var servicio = this.meta.servicios.find(function (x) {
-        return x.value == _this.form.IdServicio;
-      });
-      if (!servicio) return false;
-      return servicio.EsObservacionEmergencia;
-    },
     tieneTriaje: function tieneTriaje() {
       return this.form.IdTriaje > 0;
     }
@@ -104595,7 +104532,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   methods: {
     generateFicha: function generateFicha(IdTriaje) {
       var _arguments = arguments,
-        _this2 = this;
+        _this = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         var format, baseUrl, url, printName;
         return _regeneratorRuntime().wrap(function _callee$(_context) {
@@ -104605,15 +104542,15 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               baseUrl = window.location.origin;
               url = "".concat(baseUrl, "/emergencia/triajes/").concat(IdTriaje, "/ficha?format=").concat(format);
               printName = null; // TRIAJE ADULTO
-              if (_this2.ingreso.IdServicioTriaje === 1359) {
+              if (_this.ingreso.IdServicioTriaje === 1359) {
                 printName = "emergencia.triaje2";
               }
 
               // TRIAJE MADRE NIÑO
-              if (_this2.ingreso.IdServicioTriaje === 299) {
+              if (_this.ingreso.IdServicioTriaje === 299) {
                 printName = "emer-pediatrica-ticket";
               }
-              _this2.$store.dispatch('printserver/open', {
+              _this.$store.dispatch('printserver/open', {
                 url: url,
                 printName: printName
               });
@@ -104625,23 +104562,23 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     changeServicioTriaje: function changeServicioTriaje() {
-      var _this3 = this;
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var IdEmpleadoMedico, foundEmpleadoMedico;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
-              _this3.form.IdEmpleado = null;
+              _this2.form.IdEmpleado = null;
               _context2.next = 3;
-              return _this3.getMedicosPorServicio(_this3.form.IdServicioTriaje);
+              return _this2.getMedicosPorServicio(_this2.form.IdServicioTriaje);
             case 3:
               //settear medico autenticado
-              IdEmpleadoMedico = _this3.$store.getters.GET_USER_ID;
-              foundEmpleadoMedico = _this3.medicos.find(function (x) {
+              IdEmpleadoMedico = _this2.$store.getters.GET_USER_ID;
+              foundEmpleadoMedico = _this2.medicos.find(function (x) {
                 return x.value == IdEmpleadoMedico;
               });
               if (foundEmpleadoMedico) {
-                _this3.form.IdEmpleado = IdEmpleadoMedico;
+                _this2.form.IdEmpleado = IdEmpleadoMedico;
               }
             case 6:
             case "end":
@@ -104655,14 +104592,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     },
     changeTipoAtencion: function changeTipoAtencion() {
       this.form.IdServicio = null;
-      this.changeServicio();
-    },
-    changeServicio: function changeServicio() {
-      this.form.IdCama = null;
-      this.camas = [];
-      if (this.servicioRequiereCama) {
-        this.getCamasPorServicio();
-      }
     },
     openBuscarDiagnostico: function openBuscarDiagnostico() {
       this.$refs.BuscarDiagnostico.openForm();
@@ -104674,49 +104603,46 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.$refs.BuscarDiagnostico.closeForm();
     },
     openForm: function openForm(_ref2) {
-      var _this4 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var _ref2$action, action, _ref2$item, item, _ref2$index, index, ingreso, _yield$_this4$form$ge, data;
+        var _ref2$action, action, _ref2$item, item, _ref2$index, index, ingreso, _yield$_this3$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
               _ref2$action = _ref2.action, action = _ref2$action === void 0 ? 'create' : _ref2$action, _ref2$item = _ref2.item, item = _ref2$item === void 0 ? null : _ref2$item, _ref2$index = _ref2.index, index = _ref2$index === void 0 ? null : _ref2$index, ingreso = _ref2.ingreso;
-              _this4.form.clear();
-              _this4.form.reset();
-              _this4.dialog = true;
-              _this4.action = action;
+              _this3.form.clear();
+              _this3.form.reset();
+              _this3.dialog = true;
+              _this3.action = action;
 
               // if(!this.loadedMeta) await this.getMeta()
-              if (!_this4.loadedMeta) _this4.getMeta();
-              _this4.ingreso = JSON.parse(JSON.stringify(ingreso));
-              _this4.filiacion = _this4.ingreso.Filiacion;
-              _this4.$nextTick(function () {
-                _this4.$refs.InfoSignosVitales.getData(_this4.ingreso.IdSigno);
+              if (!_this3.loadedMeta) _this3.getMeta();
+              _this3.ingreso = JSON.parse(JSON.stringify(ingreso));
+              _this3.filiacion = _this3.ingreso.Filiacion;
+              _this3.$nextTick(function () {
+                _this3.$refs.InfoSignosVitales.getData(_this3.ingreso.IdSigno);
               });
               _context3.next = 11;
-              return _this4.getMedicosPorServicio(ingreso.IdServicioTriaje);
+              return _this3.getMedicosPorServicio(ingreso.IdServicioTriaje);
             case 11:
               if (!(action != 'create')) {
-                _context3.next = 22;
+                _context3.next = 21;
                 break;
               }
-              _this4.loading = true;
+              _this3.loading = true;
               _context3.next = 15;
-              return _this4.form.get("/emergencia/triajes/".concat(ingreso.IdTriaje));
+              return _this3.form.get("/emergencia/triajes/".concat(ingreso.IdTriaje));
             case 15:
-              _yield$_this4$form$ge = _context3.sent;
-              data = _yield$_this4$form$ge.data;
-              _this4.loading = false;
-              _this4.form.fill(data.data);
-              if (_this4.servicioRequiereCama) {
-                _this4.getCamasPorServicio();
-              }
-              _context3.next = 24;
+              _yield$_this3$form$ge = _context3.sent;
+              data = _yield$_this3$form$ge.data;
+              _this3.loading = false;
+              _this3.form.fill(data.data);
+              _context3.next = 23;
               break;
-            case 22:
-              _this4.form.IdIngreso = ingreso.IdIngreso;
-              _this4.autoSelectMedico();
-            case 24:
+            case 21:
+              _this3.form.IdIngreso = ingreso.IdIngreso;
+              _this3.autoSelectMedico();
+            case 23:
             case "end":
               return _context3.stop();
           }
@@ -104743,58 +104669,58 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.ingreso = {};
     },
     onSubmit: function onSubmit() {
-      var _this5 = this;
+      var _this4 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee4() {
-        var method, url, _yield$_this5$form$su, data;
+        var method, url, _yield$_this4$form$su, data;
         return _regeneratorRuntime().wrap(function _callee4$(_context4) {
           while (1) switch (_context4.prev = _context4.next) {
             case 0:
               _context4.prev = 0;
-              _this5.saving = true;
-              _this5.form.clear();
-              method = _this5.action == 'edit' ? 'PUT' : _this5.action == 'delete' ? 'DELETE' : 'POST';
-              url = method == 'POST' ? "/emergencia/triajes" : "/emergencia/triajes/".concat(_this5.form.IdTriaje);
+              _this4.saving = true;
+              _this4.form.clear();
+              method = _this4.action == 'edit' ? 'PUT' : _this4.action == 'delete' ? 'DELETE' : 'POST';
+              url = method == 'POST' ? "/emergencia/triajes" : "/emergencia/triajes/".concat(_this4.form.IdTriaje);
               _context4.next = 7;
-              return _this5.form.submit(method, url);
+              return _this4.form.submit(method, url);
             case 7:
-              _yield$_this5$form$su = _context4.sent;
-              data = _yield$_this5$form$su.data;
-              _this5.generateFicha(data.data.IdTriaje);
+              _yield$_this4$form$su = _context4.sent;
+              data = _yield$_this4$form$su.data;
+              _this4.generateFicha(data.data.IdTriaje);
               // return
-              if (_this5.action == 'create') {
-                _this5.$toast('success', 'Triaje Registrado!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
+              if (_this4.action == 'create') {
+                _this4.$toast('success', 'Triaje Registrado!');
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: data.data,
-                  index: _this5.index
+                  index: _this4.index
                 });
-                _this5.generateFicha(data.data.IdTriaje);
-              } else if (_this5.action == 'edit') {
-                _this5.$toast('success', 'Triaje Actualizado!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
+                _this4.generateFicha(data.data.IdTriaje);
+              } else if (_this4.action == 'edit') {
+                _this4.$toast('success', 'Triaje Actualizado!');
+                _this4.$emit('submited', {
+                  action: _this4.action,
                   item: data.data,
-                  index: _this5.index
+                  index: _this4.index
                 });
-                _this5.generateFicha(data.data.IdTriaje);
-              } else if (_this5.action == 'delete') {
-                _this5.$toast('info', 'Triaje Eliminado!');
-                _this5.$emit('submited', {
-                  action: _this5.action,
-                  item: _this5.form.data(),
-                  index: _this5.index
+                _this4.generateFicha(data.data.IdTriaje);
+              } else if (_this4.action == 'delete') {
+                _this4.$toast('info', 'Triaje Eliminado!');
+                _this4.$emit('submited', {
+                  action: _this4.action,
+                  item: _this4.form.data(),
+                  index: _this4.index
                 });
               }
-              _this5.closeForm();
+              _this4.closeForm();
               _context4.next = 17;
               break;
             case 14:
               _context4.prev = 14;
               _context4.t0 = _context4["catch"](0);
-              _this5.$toast('error', _context4.t0.message);
+              _this4.$toast('error', _context4.t0.message);
             case 17:
               _context4.prev = 17;
-              _this5.saving = false;
+              _this4.saving = false;
               return _context4.finish(17);
             case 20:
             case "end":
@@ -104804,39 +104730,39 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }))();
     },
     getMeta: function getMeta() {
-      var _this6 = this;
+      var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        var params, _yield$_this6$form$ge, data;
+        var params, _yield$_this5$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
               _context5.prev = 0;
-              _this6.loadingMeta = true;
-              _this6.medicosIngreso = [];
+              _this5.loadingMeta = true;
+              _this5.medicosIngreso = [];
               params = {
                 service: 'getMetaTriajeForm',
-                IdTipoServicio: _this6.IdTipoServicio,
-                IdServicioIngreso: _this6.IdServicioIngreso,
+                IdTipoServicio: _this5.IdTipoServicio,
+                IdServicioIngreso: _this5.IdServicioIngreso,
                 IdClasificacionDx: 2
               };
               _context5.next = 6;
-              return _this6.form.get('/emergencia/common', {
+              return _this5.form.get('/emergencia/common', {
                 params: params
               });
             case 6:
-              _yield$_this6$form$ge = _context5.sent;
-              data = _yield$_this6$form$ge.data;
-              _this6.meta = data;
-              _this6.loadedMeta = true;
+              _yield$_this5$form$ge = _context5.sent;
+              data = _yield$_this5$form$ge.data;
+              _this5.meta = data;
+              _this5.loadedMeta = true;
               _context5.next = 15;
               break;
             case 12:
               _context5.prev = 12;
               _context5.t0 = _context5["catch"](0);
-              _this6.$toast('error', _context5.t0.message);
+              _this5.$toast('error', _context5.t0.message);
             case 15:
               _context5.prev = 15;
-              _this6.loadingMeta = false;
+              _this5.loadingMeta = false;
               return _context5.finish(15);
             case 18:
             case "end":
@@ -104845,121 +104771,80 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee5, null, [[0, 12, 15, 18]]);
       }))();
     },
-    getCamasPorServicio: function getCamasPorServicio() {
-      var _this7 = this;
+    getData: function getData() {
+      var _this6 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
-        var data;
+        var params, _yield$_this6$form$ge, data;
         return _regeneratorRuntime().wrap(function _callee6$(_context6) {
           while (1) switch (_context6.prev = _context6.next) {
             case 0:
               _context6.prev = 0;
-              _this7.loadingCamas = true;
-              _context6.next = 4;
-              return _this7.$store.dispatch('repo/main/camasPorServicio', {
-                IdServicio: _this7.form.IdServicio
+              _this6.loading = true;
+              params = _objectSpread({}, _this6.form.data());
+              _context6.next = 5;
+              return _this6.form.get('/emergencia/triajes', {
+                params: params
               });
-            case 4:
-              data = _context6.sent;
-              _this7.camas = data.map(function (x) {
-                var disabled = x.IdPaciente == _this7.form.IdPaciente ? false : x.IdEstadoCama != 1;
-                var paciente = disabled ? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" ") : "";
-                return _objectSpread(_objectSpread({}, x), {}, {
-                  value: x.IdCama,
-                  text: x.Codigo + (paciente ? ' - ' + paciente : '')
-                  // disabled: disabled
-                });
-              });
-              _context6.next = 11;
+            case 5:
+              _yield$_this6$form$ge = _context6.sent;
+              data = _yield$_this6$form$ge.data;
+              _this6.items = data.data;
+              _this6.totalItems = data.meta.total;
+              _context6.next = 14;
               break;
-            case 8:
-              _context6.prev = 8;
-              _context6.t0 = _context6["catch"](0);
-              _this7.$toast('error', _context6.t0.message);
             case 11:
               _context6.prev = 11;
-              _this7.loadingCamas = false;
-              return _context6.finish(11);
+              _context6.t0 = _context6["catch"](0);
+              _this6.$toast('error', _context6.t0.message);
             case 14:
+              _context6.prev = 14;
+              _this6.loading = false;
+              return _context6.finish(14);
+            case 17:
             case "end":
               return _context6.stop();
           }
-        }, _callee6, null, [[0, 8, 11, 14]]);
+        }, _callee6, null, [[0, 11, 14, 17]]);
       }))();
     },
-    getData: function getData() {
-      var _this8 = this;
+    getMedicosPorServicio: function getMedicosPorServicio(IdServicio) {
+      var _this7 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
-        var params, _yield$_this8$form$ge, data;
+        var items;
         return _regeneratorRuntime().wrap(function _callee7$(_context7) {
           while (1) switch (_context7.prev = _context7.next) {
             case 0:
               _context7.prev = 0;
-              _this8.loading = true;
-              params = _objectSpread({}, _this8.form.data());
+              _this7.loadingMedicos = true;
+              _this7.medicos = [];
               _context7.next = 5;
-              return _this8.form.get('/emergencia/triajes', {
-                params: params
-              });
-            case 5:
-              _yield$_this8$form$ge = _context7.sent;
-              data = _yield$_this8$form$ge.data;
-              _this8.items = data.data;
-              _this8.totalItems = data.meta.total;
-              _context7.next = 14;
-              break;
-            case 11:
-              _context7.prev = 11;
-              _context7.t0 = _context7["catch"](0);
-              _this8.$toast('error', _context7.t0.message);
-            case 14:
-              _context7.prev = 14;
-              _this8.loading = false;
-              return _context7.finish(14);
-            case 17:
-            case "end":
-              return _context7.stop();
-          }
-        }, _callee7, null, [[0, 11, 14, 17]]);
-      }))();
-    },
-    getMedicosPorServicio: function getMedicosPorServicio(IdServicio) {
-      var _this9 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee8() {
-        var items;
-        return _regeneratorRuntime().wrap(function _callee8$(_context8) {
-          while (1) switch (_context8.prev = _context8.next) {
-            case 0:
-              _context8.prev = 0;
-              _this9.loadingMedicos = true;
-              _this9.medicos = [];
-              _context8.next = 5;
-              return _this9.$store.dispatch('repo/main/medicosPorServicio', {
+              return _this7.$store.dispatch('repo/main/medicosPorServicio', {
                 IdServicio: IdServicio
               });
             case 5:
-              items = _context8.sent;
-              _this9.medicos = items.map(function (x) {
+              items = _context7.sent;
+              _this7.medicos = items.map(function (x) {
                 return {
                   value: x.IdEmpleado,
                   text: x.Empleado
                 };
               });
-              _context8.next = 13;
+              _context7.next = 13;
               break;
             case 9:
-              _context8.prev = 9;
-              _context8.t0 = _context8["catch"](0);
-              console.error(_context8.t0.message);
-              _this9.$toast('error', 'Ocurrio un error al cargar los medicos del servicio');
+              _context7.prev = 9;
+              _context7.t0 = _context7["catch"](0);
+              console.error(_context7.t0.message);
+              _this7.$toast('error', 'Ocurrio un error al cargar los medicos del servicio');
             case 13:
-              _context8.prev = 13;
-              _this9.loadingMedicos = false;
-              return _context8.finish(13);
+              _context7.prev = 13;
+              _this7.loadingMedicos = false;
+              return _context7.finish(13);
             case 16:
             case "end":
-              return _context8.stop();
+              return _context7.stop();
           }
-        }, _callee8, null, [[0, 9, 13, 16]]);
+        }, _callee7, null, [[0, 9, 13, 16]]);
       }))();
     }
   }
@@ -231353,29 +231238,7 @@ var render = function render() {
       },
       expression: "form.IdTipoEdad"
     }
-  })], 1), _vm._v(" "), _vm.form.EsObservacionEmergencia == 1 ? _c("v-col", {
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      outlined: "",
-      items: _vm.camasIngreso,
-      label: "Cama ".concat(_vm.form.IdCamaIngreso || ""),
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdCamaIngreso"),
-      "error-messages": _vm.form.errors.get("IdCamaIngreso"),
-      loading: _vm.loadingCamas
-    },
-    model: {
-      value: _vm.form.IdCamaIngreso,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCamaIngreso", $$v);
-      },
-      expression: "form.IdCamaIngreso"
-    }
-  })], 1) : _vm._e(), _vm._v(" "), _c("v-col", {
+  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -236778,6 +236641,7 @@ var render = function render() {
   }, [_c("v-autocomplete", {
     attrs: {
       dense: "",
+      outlined: "",
       items: _vm.medicos,
       label: "Profesional de la Salud",
       "hide-details": "auto",
@@ -236800,6 +236664,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       dense: "",
+      outlined: "",
       items: _vm.meta.tiposAtencion,
       label: "Atencion",
       "hide-details": "auto",
@@ -236829,14 +236694,12 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       dense: "",
+      outlined: "",
       items: _vm.meta.servicios,
       label: "Enviar a Servicio",
       "hide-details": "auto",
       error: _vm.form.errors.has("IdServicio"),
       "error-messages": _vm.form.errors.get("IdServicio")
-    },
-    on: {
-      change: _vm.changeServicio
     },
     model: {
       value: _vm.form.IdServicio,
@@ -236846,33 +236709,6 @@ var render = function render() {
       expression: "form.IdServicio"
     }
   })], 1), _vm._v(" "), _c("v-col", {
-    directives: [{
-      name: "show",
-      rawName: "v-show",
-      value: _vm.servicioRequiereCama,
-      expression: "servicioRequiereCama"
-    }],
-    attrs: {
-      cols: "12"
-    }
-  }, [_c("v-select", {
-    attrs: {
-      dense: "",
-      items: _vm.camas,
-      label: "Cama",
-      "hide-details": "auto",
-      error: _vm.form.errors.has("IdCama"),
-      "error-messages": _vm.form.errors.get("IdCama"),
-      loading: _vm.loadingCamas
-    },
-    model: {
-      value: _vm.form.IdCama,
-      callback: function callback($$v) {
-        _vm.$set(_vm.form, "IdCama", $$v);
-      },
-      expression: "form.IdCama"
-    }
-  })], 1), _vm._v(" "), _c("v-col", {
     attrs: {
       cols: "12",
       sm: "6"
@@ -236880,6 +236716,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       dense: "",
+      outlined: "",
       items: _vm.meta.gravedades,
       label: "Gravedad",
       "hide-details": "auto",
@@ -236901,6 +236738,7 @@ var render = function render() {
   }, [_c("v-select", {
     attrs: {
       dense: "",
+      outlined: "",
       items: _vm.meta.causasEM,
       label: "Causa de Morbilidad",
       "hide-details": "auto",
