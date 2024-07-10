@@ -48,7 +48,7 @@ class VentaStoreRequest extends FormRequest
             'IdPaciente'              => $IsVentaD || ($IsVentaN && in_array($this->IdTipoFinanciamiento, [6, 10])) ? 'required' : 'nullable',
             'IdServicioPaciente'      => $IsVentaD ? 'required' : 'nullable',
             'AtencionText'            => $IsVentaD ? 'required' : 'nullable',
-            'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
+            // 'EstadoCuentaColor'       => $IsVentaD ? 'required' : 'nullable',
             'NroHistoriaClinica'      => $IsVentaD ? 'required' : 'nullable',
             'Paciente'                => $IsVentaD ? 'required' : 'nullable',
             'FechaHoraPrescribe'      => 'required|date|before_or_equal:now',
@@ -78,7 +78,8 @@ class VentaStoreRequest extends FormRequest
         });
     }
 
-    public function validateDetallesUnique($validator){
+    public function validateDetallesUnique($validator)
+    {
         $detalles = collect($this->Detalles);
         foreach ($detalles as $key => $detalle) {
             $items = $detalles->where('IdProducto', $detalle['IdProducto']);
@@ -88,7 +89,8 @@ class VentaStoreRequest extends FormRequest
         }
     }
 
-    public function validateDetallesCantidad($validator){
+    public function validateDetallesCantidad($validator)
+    {
         $param220 = $this->Parametros->where('IdParametro', 220)->first()->ValorTexto; //FDIASVTAs
         foreach ($this->Detalles as $key => $detalle) {
             $saldos = $detalle['DBSaldos']->where('idProducto', $detalle['IdProducto']);
@@ -121,6 +123,7 @@ class VentaStoreRequest extends FormRequest
         return [
             'FuaCodigoPrestacion.required' => 'No tiene FuaCodigoPrestacion',
             'FechaHoraPrescribe.before_or_equal' => 'La fecha de prescripción no puede ser mayor a la fecha actual',
+            'IdServicioPaciente.required' => 'Servicio de paciente es requerido',
         ];
     }
 }

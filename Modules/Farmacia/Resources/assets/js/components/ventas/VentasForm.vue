@@ -85,15 +85,14 @@
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef"
                                 v-model="form.NroHistoriaClinica" :disabled="disabled.IdPaciente" :loading="form.busy"
-                                :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
-                                @keydown:enter="searchPaciente()" @change="searchPaciente()"
-                                @handleItem="handlePaciente" @click:clear="clearPaciente()">
+                                :errorMessages="form.errors.get('NroHistoriaClinica')" @keydown:enter="searchPaciente()"
+                                @change="searchPaciente()" @handleItem="handlePaciente" @click:clear="clearPaciente()">
                             </PacienteField>
                         </v-col>
                         <v-col cols="4">
                             <v-text-field label="Paciente" hide-details="auto" dense outlined readonly
                                 v-model="form.Paciente" :loading="form.busy"
-                                :error-messages="form.errors.get('IdPaciente')">
+                                :error-messages="form.errors.get('IdPaciente') || form.errors.get('IdServicioPaciente') || form.errors.get('Paciente')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
@@ -122,6 +121,7 @@
                                 <template #prepend>
                                     <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA No Cubre"
                                         class="fix-check-lbl" :disabled="disabled.IAFANoCubre"
+                                        :error-messages="form.errors.get('IAFANoCubre')"
                                         @change="changeIAFA"></v-checkbox>
                                 </template>
                             </v-text-field>
