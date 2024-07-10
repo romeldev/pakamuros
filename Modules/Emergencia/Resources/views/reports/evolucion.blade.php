@@ -56,7 +56,7 @@
                     </tr>
                     <tr>
                         <td class="text-bold">Fecha:</td>
-                        <td>{{ $evolucion->Fecha->format('d/m/Y') }}</td>
+                        <td>{{ $evolucion->Fecha->format('d/m/Y H:i') }}</td>
                     </tr>
                     <tr>
                         <td class="text-bold">Cama:</td>

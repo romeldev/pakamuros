@@ -34,6 +34,7 @@ class AtencionShowResource extends JsonResource
         if($this->EstanciaActual->IdEstancia) {
             $ServicioActual = $this->EstanciaActual->Servicio;
         }
+        // dd($ServicioActual);
 
 
         return [

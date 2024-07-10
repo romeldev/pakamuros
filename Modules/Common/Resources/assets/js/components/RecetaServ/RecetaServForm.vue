@@ -13,6 +13,16 @@
                     v-if="readonly==false"
                 />
 
+
+                <SelectorPaqueteFarmacia class="ml-3"
+                    ref="SelectorPaqueteFarmacia"
+                    :IdPuntoCarga="form.IdPuntoCarga"
+                    :IdFarmacia="null"
+                    :IdTipoFinanciamiento="atencion.IdTipoFinanciamiento"
+                    :diagnosticos="diagnosticos"
+                    @click:select="handleSelectPack"
+                />
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="closeForm()">
                     <v-icon>mdi-close</v-icon>
@@ -137,8 +147,13 @@
 
 <script>
 import { mapState } from 'vuex'
+import SelectorPaqueteFarmacia from './../Common/SelectorPaqueteFarmacia.vue'
 
 export default {
+    components: {
+        SelectorPaqueteFarmacia,
+    },
+
     props: {
         atencion: { type: Object, default: () => {} },
         diagnosticos: { type: Array, default: () => [] },
@@ -205,6 +220,38 @@ export default {
     },
 
     methods: {
+        handleSelectPack({paquete, diagnostico}){
+            this.$refs.SelectorPaqueteFarmacia.close()
+            paquete.Detalles.forEach(item => {
+
+                const IdDiagnostico = diagnostico?.IdDiagnostico || null
+
+                // const item = {
+                //     IdItem: detalle.IdProducto,
+                //     Cantidad: detalle.Cantidad,
+                //     Precio: detalle.Precio,
+                //     IdEstadoDetalle: 1, // Recetado
+                //     Observaciones: null,
+                //     IdDiagnostico: diagnostico?.IdDiagnostico || null,
+                //     Nombre: detalle.Codigo+' - '+detalle.Nombre,
+                // }
+
+                let findItem = this.form.Detalles.find(x => x.IdItem == item.IdProducto && x.IdDiagnostico == IdDiagnostico)
+
+                if(findItem) {
+                    findItem.Cantidad += item.Cantidad
+                }else {
+                    // this.form.Detalles.push(item)
+                    this.addItem(
+                        item.IdProducto,
+                        item.Codigo+' - '+item.Nombre,
+                        item.Precio,
+                        item.Cantidad,
+                        IdDiagnostico
+                    )
+                }
+            })
+        },
 
         openResultado(item) {
             this.$refs.ResultadoImagenologia.open(this.form.IdReceta, item.IdItem)
@@ -213,6 +260,7 @@ export default {
         generaTicket(item) {
             window.open(`/common/receta-servs/${this.form.IdReceta}/ticket`,'_blank');
         },
+
         async handleBuscar({item, isPack}) {
             if(isPack) {
 

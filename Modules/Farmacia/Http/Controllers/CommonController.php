@@ -782,11 +782,14 @@ class CommonController extends Controller
         if ($validator->fails()) return response()->json($validator->errors(), 422);
         $year = \Illuminate\Support\Carbon::now()->year;
         $items = \Modules\SIGA\Models\base\OrdenItem::query()
-            ->with(['Bien', 'UnidadMedida'])
+            ->with(['Bien.InsumoFarm', 'UnidadMedida'])
             ->where('ANO_EJE',  $year)
             ->where('NRO_ORDEN', $request->NroOrden)
             ->IsBien()
             ->get();
+
+        if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
     }
