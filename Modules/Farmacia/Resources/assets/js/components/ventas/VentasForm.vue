@@ -356,7 +356,8 @@ export default {
                 { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
                 { text: "F.Venc", value: "FechaVencimiento", sortable: false, "width": "5rem" },
                 { text: "TipoSalida", value: "TipoSalida", sortable: false, "width": "5rem" },
-                { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
+                { text: "SaldoFarm", value: "SaldoFarm", sortable: false, "width": "5rem" },
+                { text: "SaldoGen", value: "SaldoGen", sortable: false, "width": "5rem" },
                 { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
                 { text: "PrecioVenta", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
@@ -500,6 +501,7 @@ export default {
             this.form.Diagnostico = null;
         },
         handleDetail(item, idx) {
+            item.SaldoGen = item.StockGeneral;
             Object.assign(this.form.Detalles[idx], item);
             this.$refs[`cantRef${idx}`].focus();
         },
