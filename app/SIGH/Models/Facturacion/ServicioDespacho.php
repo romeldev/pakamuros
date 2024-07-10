@@ -47,22 +47,22 @@ class ServicioDespacho extends ModelSIGH {
         return $this->belongsTo(CatalogoServicio::class, 'IdProducto', 'IdProducto');
     }
 
-    public function ordenServicio() // all
+    public function ordenServicio()
     {
         return $this->belongsTo(OrdenServicio::class, 'idOrden', 'IdOrden');
     }
 
-    public function catalogoServicioHosp() // all
+    public function catalogoServicioHosp()
     {
         return $this->hasMany( CatalogoServicioHosp::class , 'IdProducto', 'IdProducto');
     }
 
-    public function servicioFinanciamiento() //all--
+    public function servicioFinanciamiento()
     {
         return $this->hasMany(ServicioFinanciamiento::class, ['idOrden', 'idProducto'],['idOrden', 'IdProducto']);
     }
 
-    public function servicioDevoluciones()// all
+    public function servicioDevoluciones()
     { 
         return $this->hasOne(FacturacionServiciosDevoluciones::class, ['idOrden', 'idProducto'], ['idOrden', 'IdProducto']);
     }
