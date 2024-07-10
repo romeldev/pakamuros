@@ -68,7 +68,7 @@
                                     </v-col>
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
-                                        <v-select dense outlined
+                                        <v-autocomplete dense outlined
                                             :items="serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
@@ -78,7 +78,7 @@
                                             :error="form.errors.has('IdServicioIngreso')"
                                             :error-messages="form.errors.get('IdServicioIngreso')"
                                             @change="handleServicioIngreso"
-                                        ></v-select>
+                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- FechaHoraIngreso -->
                                     <v-col cols="12">

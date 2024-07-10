@@ -6,6 +6,8 @@ use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
@@ -22,7 +24,30 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $this->testSem();
+
+        // $estancia = EstanciaActual::whereNotNull('FechaDesocupacion')
+        // ->whereNotNull('IdMedicoOrdena')
+        // ->whereNotNull('IdMedicoOrdenaOrigen')
+        // ->first();
+
+        $estancia = EstanciaActual2::whereNotNull('FechaDesocupacion')
+        ->whereNotNull('IdMedicoOrdena')
+        ->whereNotNull('IdMedicoOrdenaOrigen')
+        ->first();
+
+        // $estancia->Recibido = true;
+        // $estancia->save();
+
+        dd([
+            'Recibido' => $estancia->Recibido,
+            'IdEstancia' => $estancia->IdEstancia,
+            'IdMedicoEnvia' => $estancia->IdMedicoEnvia,
+            'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+            'MedicoEnvia' => $estancia->MedicoEnvia->toArray(),
+            'MedicoRecibe' => $estancia->MedicoRecibe->toArray(),
+            'Servicio' => $estancia->Servicio->toArray(),
+            'Atencion' => $estancia->Atencion->toArray(),
+        ], $estancia->toArray());
     }
 
 

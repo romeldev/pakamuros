@@ -36,12 +36,12 @@
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N°Orden Med." v-model="form.IdReceta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()">
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="N°Cuenta" v-model="form.Cuenta" hide-details dense outlined clearable
-                            @change="getData()" @keydown.enter="getData()">
+                            v-mask="'################'" @change="getData()" @keydown.enter="getData()">
                         </v-text-field>
                     </v-col>
                     <v-col cols="12" md="2">
@@ -58,7 +58,8 @@
                 :filters="form">
                 <template slot="IdOrdenLaboratorio" slot-scope="{ item }">
                     <v-chip label x-small outlined>{{ item.IdOrdenLaboratorio }}</v-chip>
-                    <v-chip label x-small outlined :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
+                    <v-chip label x-small outlined
+                        :color="item.GeneraPago && isNull(item.CodigoReferencia) ? 'error' : ''">
                         <v-icon left v-if="item.GeneraPago && isNull(item.CodigoReferencia)"
                             title="NO TIENE PAGO EN CAJA">mdi-alert</v-icon>
                         {{ item.CodigoReferencia }}

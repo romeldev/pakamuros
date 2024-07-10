@@ -22,6 +22,7 @@ class OrdenCompraItemResource extends JsonResource
             'CantItem'              => $this->CANT_ITEM,
             'CantRecibida'          => $this->CANT_RECIBIDA,
             'PrecUnitMoneda'        => $this->PREC_UNIT_MONEDA,
+            'PrecTotalMoneda'       => $this->PREC_TOT_MONEDA,
             'UnidadMedidaId'        => $this->UNIDAD_MEDIDA,
             'UnidadMedida'          => $this->UnidadMedida->NOMBRE,
             'Bien'                  => [
