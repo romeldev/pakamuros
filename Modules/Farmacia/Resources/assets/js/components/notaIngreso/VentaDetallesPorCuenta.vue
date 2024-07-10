@@ -13,7 +13,7 @@
                     :items-per-page="-1" show-expand single-expand item-key="DocumentoNumero">
                     <template v-slot:expanded-item="{ headers, item }">
                         <td :colspan="headers.length" class="px-0" :set="groupKey = getIndex(item)">
-                            <v-card>
+                            <v-card color="blue lighten-5">
                                 <v-card-text>
                                     <v-data-table :headers="headersDet" :items="item.Detalles" :search="search">
                                         <template v-slot:top>
