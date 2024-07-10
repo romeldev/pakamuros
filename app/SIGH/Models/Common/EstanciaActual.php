@@ -137,4 +137,18 @@ class EstanciaActual extends ModelSIGH {
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');
     }
+
+    public function calDiasEstancia()
+    {
+        try {
+            if($this->FechaOcupacion && $this->HoraOcupacion && $this->FechaDesocupacion && $this->HoraDesocupacion) {
+                $horas = $this->FechaHoraDesocupacion->diffInHours($this->FechaHoraOcupacion);
+                $dias = number_format($horas/24, 3);
+                return $dias;
+            }
+            return 0;
+        } catch (\Exception $e) {
+            return 0;
+        }
+    }
 }

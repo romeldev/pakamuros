@@ -15,6 +15,10 @@ class Estancia extends ModelSIGH {
 
     protected $primaryKey = 'IdEstanciaHospitalaria';
 
+    public $timestamps = true;
+    const CREATED_AT = 'CreatedAt';
+    const UPDATED_AT = 'UpdatedAt';
+
     protected $fillable = [
         'Secuencia',
         'FechaOcupacion',
@@ -35,8 +39,6 @@ class Estancia extends ModelSIGH {
 
         // (new)
         'FechaRegistro',
-        'CreatedAt',
-        'UpdatedAt'
     ];
 
     protected $casts = [
@@ -206,22 +208,52 @@ class Estancia extends ModelSIGH {
 
     public function saveData($request)
     {
-        $this->Secuencia = null;
-        $this->FechaOcupacion = null;
-        $this->HoraOcupacion = null;
-        $this->FechaDesocupacion = null;
-        $this->HoraDesocupacion = null;
-        $this->IdServicio = null;
-        $this->IdCama = null;
-        $this->DiasEstancia = null;
-        $this->IdMedicoOrdena = null;
-        $this->IdFacturacionServicio = null;
-        $this->IdAtencion = null;
-        $this->LlegoAlServicio = null;
-        $this->idProducto = null;
-        $this->IdMedicoOrdenaOrigen = null;
-        $this->IdDiagnostico = null;
-        $this->IdUsuarioAuditoria = null;
+        $isNew = !$this->IdEstancia;
+
+        if($isNew) {
+            $this->IdAtencion = $request->IdAtencion;
+            $this->Secuencia = $this->Atencion->estancias()->max('Secuencia') + 1;
+        }
+
+        $this->IdServicio = $request->IdServicio;
+        $this->IdMedicoEnvia = $request->IdMedicoEnvia;
+        $this->Recibido = false;
+        $this->IdProducto = $this->Servicio->IdProducto;
+        $this->IdDiagnostico = $request->IdDiagnostico;
+        $this->IdUsuarioAuditoria = auth()->id();
+        $this->save();
+
+        // Actualizar servicioEgreso en la atencion
+
+        // Liberar cama en la estancia anterior
+
+        dd('estancia', $this->only([
+            'IdServicio',
+            'IdMedicoEnvia',
+            'Recibido',
+            'IdProducto',
+            'IdDiagnostico',
+            'IdUsuarioAuditoria',
+        ]));
+
+        // $this->Secuencia = null;
+        // $this->FechaOcupacion = null;
+        // $this->HoraOcupacion = null;
+        // $this->FechaDesocupacion = null;
+        // $this->HoraDesocupacion = null;
+        // $this->IdServicio = null;
+        // $this->IdCama = null;
+        // $this->DiasEstancia = null;
+        // $this->IdMedicoOrdena = null;
+        // $this->IdFacturacionServicio = null;
+        // $this->IdAtencion = null;
+        // $this->LlegoAlServicio = null;
+        // $this->idProducto = null;
+        // $this->IdMedicoOrdenaOrigen = null;
+        // $this->IdDiagnostico = null;
+        // $this->IdUsuarioAuditoria = null;
+
+        return $this;
     }
 
 
