@@ -85,15 +85,14 @@
                         <v-col cols="2">
                             <PacienteField clearable returnObject ref="pacienteFieldRef"
                                 v-model="form.NroHistoriaClinica" :disabled="disabled.IdPaciente" :loading="form.busy"
-                                :errorMessages="form.errors.get('NroHistoriaClinica') || form.errors.get('IdPaciente')"
-                                @keydown:enter="searchPaciente()" @change="searchPaciente()"
-                                @handleItem="handlePaciente" @click:clear="clearPaciente()">
+                                :errorMessages="form.errors.get('NroHistoriaClinica')" @keydown:enter="searchPaciente()"
+                                @change="searchPaciente()" @handleItem="handlePaciente" @click:clear="clearPaciente()">
                             </PacienteField>
                         </v-col>
                         <v-col cols="4">
                             <v-text-field label="Paciente" hide-details="auto" dense outlined readonly
                                 v-model="form.Paciente" :loading="form.busy"
-                                :error-messages="form.errors.get('IdPaciente')">
+                                :error-messages="form.errors.get('IdPaciente') || form.errors.get('IdServicioPaciente') || form.errors.get('Paciente')">
                             </v-text-field>
                         </v-col>
                         <v-col cols="3">
@@ -122,6 +121,7 @@
                                 <template #prepend>
                                     <v-checkbox v-model="form.IAFANoCubre" hide-details dense label="IAFA No Cubre"
                                         class="fix-check-lbl" :disabled="disabled.IAFANoCubre"
+                                        :error-messages="form.errors.get('IAFANoCubre')"
                                         @change="changeIAFA"></v-checkbox>
                                 </template>
                             </v-text-field>
@@ -179,12 +179,13 @@
                             {{ index + 1 }}
                         </template>
                         <template #Nombre="{ item, index }">
-                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen"
-                                :top="isTop" :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
+                            <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`" :IdFarmacia="form.IdAlmacen" top
+                                :IdPuntoCarga="5" :IdTipoFinanciamiento="form.IdTipoFinanciamiento"
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
+                            <ErrorsMsg
+                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
                         </template>
                         <!-- <template #Nombre="{ item }">
                             <span>{{ item.Nombre }}</span>
@@ -212,6 +213,7 @@
                     <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
                     <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                     <ModalPreventaInfo ref="info" />
+                    <StockWarning ref="stockWarning" />
                 </v-col>
             </v-row>
             <v-row justify="end" dense>
@@ -232,8 +234,9 @@ import BuscarDiagnostico from "../BuscarDiagnostico.vue";
 import moment from "moment";
 import ModalPreventaInfo from "./ModalPreventaInfo.vue";
 import VSelectMed from "./VSelectMed.vue";
+import StockWarning from "./StockWarning.vue"
 export default {
-    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed },
+    components: { BuscadorServMed, BuscarDiagnostico, ModalPreventaInfo, VSelectMed, StockWarning },
     data: () => ({
         tab: 'tab-1',
         title: "FORMULARIO VENTAS",
@@ -442,6 +445,9 @@ export default {
                 if (this.action === 'delete' && !confirm("¿Está seguro de eliminar este registro?"))
                     return;
                 if (this.action === 'create') {
+                    let res = await this.validateDetails();
+                    if (!res) return;
+                    this.form.Detalles = this.form.Detalles.filter(x => x.SaldoFarm >= x.Cantidad);
                     let { data } = await this.form.post(this.apiUrl);
                     if (this.form.TipoVenta == 'P') {
                         await this.$refs.info.open(data);
@@ -649,6 +655,7 @@ export default {
             this.form.Detalles = [];
             item.Detalles.forEach(x => {
                 let saldo = x.SaldosFarm.find(x => x.idAlmacen == this.form.IdAlmacen)?.cantidad || 0;
+                let SaldoGen = x.SaldosFarm.reduce((a, b) => a + b.cantidad, 0) || 0;
                 let precio = x.Precio;
                 // saldo = Number(saldo).toFixed(2);
                 // let precio = Number(x.Precio).toFixed(2);
@@ -660,6 +667,8 @@ export default {
                     Precio: precio,
                     Total: x.Total,
                     SaldoFarm: saldo,
+                    SaldoGen: SaldoGen,
+                    Saldos: x.SaldosFarm,
                     ...x.Producto
                 });
             });
@@ -765,14 +774,27 @@ export default {
         validateForm() {
             this.form.errors.clear();
             this.form.Detalles.forEach((element, idx) => {
-                if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
-                    this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe ingresar una cantidad valida");
-                }
+                // if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
+                //     this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe ingresar una cantidad valida");
+                // }
                 if (this.isNull(element.IdProducto)) {
                     this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe selecionar un producto");
                 }
             })
             return !this.form.errors.any();
+        },
+        async validateDetails() {
+            let valid = true;
+            let temps = [];
+            this.form.Detalles.forEach((element, idx) => {
+                if (element.Cantidad > element.SaldoFarm) {
+                    valid = false;
+                    temps.push(element);
+                }
+            })
+            if (valid) return true;
+            let res = await this.$refs.stockWarning.open(temps, this.form.IdAlmacen);
+            return res;
         }
     },
 }

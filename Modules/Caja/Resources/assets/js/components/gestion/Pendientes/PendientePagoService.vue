@@ -6,6 +6,9 @@
                 <v-icon color="primary"> mdi-plus-circle-outline </v-icon>
             </v-btn>
         </template>
+        <template slot="EstadoFact" slot-scope="{ item }">
+            <v-chip small :color="item.EstadoFactColor" outlined label>{{ item.EstadoFact }}</v-chip>
+        </template>
     </CDataTable>
 </template>
 
@@ -39,6 +42,7 @@ export default {
             { text: "N°Documento", value: "NroDocumento", align: "start", sortable: false, },
             { text: "IdOrden", value: "IdOrden", align: "start", sortable: false, },
             { text: "Servicio", value: "ServicioText", align: "start", sortable: false, },
+            { text: "EstadoFact", value: "EstadoFact", align: "start", sortable: false, },
             { text: "", value: "actions", align: "start", sortable: false, },
         ],
     }),

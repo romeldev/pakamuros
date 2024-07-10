@@ -21,7 +21,7 @@
                             </v-card-subtitle>
                             <v-card-text> -->
                                 <v-row>
-                                    <!-- ServicioTriajeId -->
+                                    <!-- IdServicioTriaje -->
                                     <v-col cols="12" sm="6">
                                         <v-select dense outlined
                                             :items="meta.serviciosTriaje"

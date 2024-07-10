@@ -6,8 +6,11 @@ use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
 use Modules\Enfermeria\Models\Egreso24Detalle;
@@ -22,7 +25,9 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $this->testSem();
+
+        $triaje = Triaje::find(39818);
+        dd('hola', $triaje->Usuario->Medico->IdMedico);
     }
 
 

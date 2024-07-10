@@ -114,22 +114,22 @@
                             </v-text-field>
                         </v-col>
                         <v-col cols="6">
-                            <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
+                            <!-- <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
                                 :disabled="disable.DocumentoOrigenNumero" :readonly="readonly"
                                 v-model="form.DocumentoOrigenNumero" :loading="form.busy"
                                 :error-messages="form.errors.get('DocumentoOrigenNumero')">
-                            </v-text-field>
-                            <!-- <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
+                            </v-text-field> -->
+                            <v-text-field label="N° Documento Origen" hide-details="auto" dense outlined
                                 :disabled="disable.DocumentoOrigenNumero" :readonly="readonly"
                                 @keydown.enter="findNroDocOrigen" v-model="form.DocumentoOrigenNumero"
                                 :loading="form.busy" :error-messages="form.errors.get('DocumentoOrigenNumero')">
                                 <template #append>
-                                    <v-btn v-if="isNull(form.DocumentoOrigenNumero)" icon color="primary"
+                                    <v-btn v-if="form.DocumentoOrigenId == 14" icon color="primary"
                                         @click="findNroDocOrigen" :disabled="readonly">
                                         <v-icon>mdi-magnify</v-icon>
                                     </v-btn>
                                 </template>
-                            </v-text-field> -->
+                            </v-text-field>
                         </v-col>
                         <v-col cols="6">
                             <v-text-field label="Fecha Documento Origen" hide-details="auto" dense outlined
@@ -311,6 +311,7 @@
                         </template>
                     </CSlimDataTable>
                 </v-col>
+                <OrdenCompraDetails ref="ordenCompraDetails" />
             </v-row>
         </template>
         <template #prepend.actions>
@@ -325,9 +326,10 @@
 <script>
 import { mapActions, mapState } from "vuex";
 import BuscarMedicamento from './BuscarMedicamento.vue'
+import OrdenCompraDetails from './OrdenCompraDetails.vue'
 export default {
     components: {
-        BuscarMedicamento
+        BuscarMedicamento, OrdenCompraDetails
     },
     data: () => ({
         title: "FORMULARIO NOTA DE INGRESO ALMACEN",
@@ -410,7 +412,7 @@ export default {
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: false, "width": "5rem" },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false, "width": "10rem" },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -514,11 +516,11 @@ export default {
                 await this.find(data.MovNumero);
             }
         },
-        async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo) {
+        async elijeSiEsEstrategicoDevuelveId(IdTipoSalidaBienInsumo, Nombre) {
             //sghVentaEstrategico
             if (IdTipoSalidaBienInsumo == 3) {
                 let { value } = await Swal.fire({
-                    text: "El tipo de salida es: 'IntervSanitarias/Ventas', lo registrará como VENTAS?",
+                    text: `El insumo ${Nombre} es de tipo de salida: 'IntervSanitarias/Ventas', lo registrará como VENTAS?`,
                     icon: 'question',
                     showDenyButton: true,
                     confirmButtonText: "Si, solo VENTA!",
@@ -532,7 +534,7 @@ export default {
         },
         async handleBuscarMedicamento({ item }) {
             this.disable.DetallesHeaderAdd = true;
-            let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo);
+            let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(item.IdTipoSalidaBienInsumo, item.Descripcion);
             // if (this.form.Detalles.find(x => x.Codigo === item.Codigo)) return;
             this.form.Detalles.push({
                 IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
@@ -858,18 +860,37 @@ export default {
             try {
                 this.form.busy = true;
                 let params = {
-                    servicio: 'findOrdenCompraItems',
-                    NroOrden: this.form.DocumentoOrigenNumero,
+                    service: 'findOrdenCompraItems',
+                    params: {
+                        NroOrden: this.form.DocumentoOrigenNumero,
+                    }
                 }
                 let { data } = await this.fetchCommon(params);
-                console.log(data)
+                let res = await this.$refs.ordenCompraDetails.open(data);
+                this.form.Detalles = [];
+                if (!this.isNull(res) && res.length > 0) {
+                    this.disable.DetallesHeaderAdd = true;
+                    for (let index = 0; index < data.length; index++) {
+                        const element = data[index];
+                        let insumo = element.Bien.InsumoFarm;
+                        let IdTipoSalidaBienInsumo = await this.elijeSiEsEstrategicoDevuelveId(insumo.IdTipoSalidaBienInsumo, insumo.Nombre);
+                        this.form.Detalles.push({
+                            IdTipoSalidaBienInsumo: IdTipoSalidaBienInsumo,
+                            Nombre: insumo.Nombre,
+                            Codigo: insumo.Codigo,
+                            IdProducto: insumo.IdProducto,
+                            Precio: element.PrecUnitMoneda,
+                            Cantidad: element.CantRecibida,
+                            Total: element.PrecTotalMoneda,
+                        })
+                    }
+                }
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
                 this.form.busy = false;
             }
-
-        }
+        },
     },
 }
 </script>

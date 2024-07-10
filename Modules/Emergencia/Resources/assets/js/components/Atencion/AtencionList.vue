@@ -7,6 +7,7 @@
                 <v-icon >mdi-magnify</v-icon>
             </v-btn>
             <v-spacer></v-spacer>
+            
         </v-card-title>
 
         <v-card-text class="pa-0">
@@ -102,14 +103,15 @@
                     >{{item.Estado}}</v-chip>
                 </template>
 
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon color="green" v-if="item.LlegoAlServicio" small title="Confirmado">mdi-check</v-icon>
-                    <v-icon color="error" v-else small title="Pendiente">mdi-clock-outline</v-icon>
+                <template v-slot:[`item.Recibido`]="{ item }" >
+                    <v-icon color="green" v-if="item.Recibido" title="Confirmado">mdi-check-bold</v-icon>
+                    <v-icon color="error" v-else title="Pendiente">mdi-clock-outline</v-icon>
                 </template>
                 <template v-slot:[`item.actions`]="{ item }" >
                     <v-btn x-small rounded outlined
-                        color="info"
-                        @click="$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })"
+                        :color="item.Recibido ? 'info' : 'grey'"
+                        @click="goAtencion(item)"
+                        title="Atender"
                     >
                         Atencion
                     </v-btn>
@@ -139,14 +141,19 @@
                 @input="getData(false)"
             ></v-pagination>
         </v-card-actions>
+
+        <RecibirPaciente ref="RecibirPaciente" @submited="handleRecibirPaciente" />
     </v-card>
 </template>
 
 <script>
-import { duration } from 'moment'
 import {mapState} from 'vuex'
+import RecibirPaciente from './RecibirPaciente.vue'
 
 export default {
+    components: {
+        RecibirPaciente
+    },
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
@@ -175,12 +182,12 @@ export default {
                 { text: 'N° Cuenta', value: 'IdCuentaAtencion' },
                 { text: 'Fecha Ingreso', value: 'FechaHoraIngreso' },
                 { text: 'Paciente', value: 'Paciente' },
-                { text: 'N° Archivo', value: 'NroHistoriaClinica' },
-                { text: 'N° Historia Clínica', value: 'NroDocumento' },
+                { text: 'N° Archivo', value: 'NumeroArchivo' },
+                { text: 'N° Historia', value: 'NumeroHistoria' },
                 { text: 'Servicio Actual', value: 'ServicioActual' },
-                { text: 'Llego AS', value: 'LlegoAlServicio', align: 'center' },
+                { text: 'Recibido', value: 'Recibido', align: 'center' },
                 { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
-                { text: 'Tipo Financiamiento', value: 'Plan' },
+                { text: 'Financ.', value: 'Plan' },
                 { text: '', value: 'actions', align: 'center' },
             ],
 
@@ -213,8 +220,26 @@ export default {
 
     methods: {
 
+        handleRecibirPaciente(data) {
+            // console.log('handleRecibirPaciente', data)
+            let atencion = this.items.find(x => x.IdAtencion == data.IdAtencion)
+            if(atencion) {
+                atencion.Recibido = true
+                atencion.IdMedicoRecibe  = data.IdMedicoRecibe
+                atencion.MedicoRecibe = data.MedicoRecibe
+            }
+        },
+
+        goAtencion(item) {
+            if(item.Recibido) {
+                this.$router.push({name: 'emer.atencion.filiacion', params: {id: item.IdAtencion} })
+                return
+            }
+            this.$refs.RecibirPaciente.open(item)
+        },
+
         mostrarAlerta(item) {
-            console.log('mostrarAlerta', item)
+            // console.log('mostrarAlerta', item)
             const horasTranscurridas = this.horasTranscurridas(item.FechaHoraIngreso)
             const servicioActual = this.servicios.find(x => x.IdServicio==item.IdServicioActual)
             if(item.EstadoCuenta=='Abierto'){

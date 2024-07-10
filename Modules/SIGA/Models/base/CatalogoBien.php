@@ -2,16 +2,11 @@
 
 namespace Modules\SIGA\Models\base;
 
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
 use Illuminate\Database\Eloquent\Builder;
 
-class UnidadMedida extends CatalogoBienServicio
+class CatalogoBien extends CatalogoBienServicio
 {
-    protected $connection   = "siga";
-    protected $dateFormat   = 'd-m-Y H:i:s';
-    public    $timestamps   = false;
-    protected $table        = 'unidad_medida';
-    protected $primaryKey   = 'UNIDAD_MEDIDA';
-
     protected static function booted()
     {
         static::addGlobalScope('isbien', function (Builder $builder) {
@@ -21,6 +16,11 @@ class UnidadMedida extends CatalogoBienServicio
 
     public function getCodeConcatAttribute()
     {
-        return "$this->GRUPO_BIEN . $this->CLASE_BIEN .  $this->FAMILIA_BIEN .  $this->ITEM_BIEN";
+        return "$this->GRUPO_BIEN$this->CLASE_BIEN$this->FAMILIA_BIEN$this->ITEM_BIEN";
+    }
+
+    public function insumoFarm()
+    {
+        return $this->hasOne(CatalogoBienInsumo::class, 'CodigoSiga', 'CodeConcat');
     }
 }

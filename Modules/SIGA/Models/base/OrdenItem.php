@@ -30,7 +30,7 @@ class OrdenItem extends Model
         'CANT_ITEM' => 'float',
         'UNIDAD_MEDIDA' => 'integer',
         'PREC_UNIT_MONEDA' => 'float',
-        'PREC_UNIT_MONEDA' => 'float',
+        // 'PREC_UNIT_MONEDA' => 'float',
         'PREC_TOT_MONEDA' => 'float',
         'PREC_TOT_SOLES' => 'float',
         'CANT_RECIBIDA' => 'float',
@@ -60,9 +60,18 @@ class OrdenItem extends Model
     public function bien()
     {
         return $this->belongsTo(
-            CatalogoBienServicio::class,
-            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
-            ['TIPO_BIEN', 'GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
+            CatalogoBien::class,
+            ['GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
+        )->DefaultSelect();
+    }
+
+    public function servicio()
+    {
+        return $this->belongsTo(
+            CatalogoSrv::class,
+            ['GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN'],
+            ['GRUPO_BIEN', 'CLASE_BIEN', 'FAMILIA_BIEN', 'ITEM_BIEN']
         )->DefaultSelect();
     }
 
