@@ -52,22 +52,26 @@
                 <td style="width: 16.5%"></td>
             </tr>
             <tr>
-                <td colspan="4"> <b>PACIENTE:</b> {{ $paciente->ApellidosNombres }}</td>
-                <td> <b>EDAD:</b> {{ $paciente->EdadText }}</td>
-                <td> <b>SEXO:</b> {{ $paciente->Sexo->Descripcion }}</td>
+                <td colspan="3"> <b>PACIENTE:</b> {{ $paciente->ApellidosNombres }}</td>
+                <td colspan="3">
+                    <b>EDAD:</b> {{ $paciente->EdadText }}
+                    <b style="margin-left: 20px">SEXO:</b> {{ $paciente->Sexo->Descripcion }}
+                </td>
             </tr>
             <tr>
                 <td colspan="3"><b>SEGURO:</b> {{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                 <td colspan="3"><b>N°.H.C:</b> {{ $paciente->NumeroHistoria }}</td>
             </tr>
             <tr>
-                <td colspan="2"><b>DEPARTAMENTO:</b> {{ $interconsulta->EspecialidadSolicitada->Departamento->Nombre }}</td>
-                <td colspan="2"><b>SERVICIO:</b> </td>
-                <td colspan="2"><b>ESPECIALIDAD:</b> {{ $interconsulta->EspecialidadSolicitada->Nombre }}</td>
+                <td colspan="3"><b>DEPARTAMENTO:</b> {{ $interconsulta->EspecialidadSolicitada->Departamento->Nombre }}</td>
+                <td colspan="3"><b>SERVICIO:</b> {{ $interconsulta->Servicio->Nombre }} </td>
             </tr>
             <tr>
-                <td colspan="3"><b>FECHA:</b> {{ $interconsulta->FechaSolicitud->format('d/m/Y') }}</td>
-                <td colspan="3"><b>HORA:</b> {{ $interconsulta->FechaSolicitud->format('H:i') }}</td>
+                <td colspan="3"><b>ESPECIALIDAD SOLICITADA:</b> {{ $interconsulta->EspecialidadSolicitada->Nombre }}</td>
+                <td colspan="3">
+                    <b>FECHA:</b> {{ $interconsulta->FechaSolicitud->format('d/m/Y') }}
+                    <b style="margin-left: 20px">HORA:</b> {{ $interconsulta->FechaSolicitud->format('H:i') }}
+                </td>
             </tr>
             <tr>
                 <td colspan="6"><b>MOTIVO:</b> {{ $interconsulta->MotivoInterconsulta->Descripcion }}</td>
