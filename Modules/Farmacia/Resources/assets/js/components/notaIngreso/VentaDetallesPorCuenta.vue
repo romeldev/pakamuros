@@ -15,7 +15,8 @@
                         <td :colspan="headers.length" class="px-0" :set="groupKey = getIndex(item)">
                             <v-card color="blue lighten-5">
                                 <v-card-text>
-                                    <v-data-table :headers="headersDet" :items="item.Detalles" :search="search">
+                                    <v-data-table :headers="headersDet" :items="item.Detalles" :search="search"
+                                        :items-per-page="-1" disable-pagination hide-default-footer>
                                         <template v-slot:top>
                                             <v-text-field v-model="search" label="NOMBRE DEL MEDICAMENTO" outlined dense
                                                 hide-details></v-text-field>
@@ -75,26 +76,13 @@ export default {
     }),
     computed: {
         _headers() {
-            let headers = [
+            return [
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: true },
                 { text: "Fecha Doc.", value: "FechaDocumento", sortable: true },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: true },
-                // { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                // { text: "Nombre Producto", value: "Nombre", sortable: false },
-                // { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "5rem" },
-                // { text: "Lote", value: "Lote", sortable: false, "width": "5rem" },
-                // { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
-                // { text: "Registro Sanitario", value: "RegistroSanitario", sortable: false, "width": "5rem" },
-                // { text: "Saldo", value: "SaldoFarm", sortable: false, "width": "5rem" },
-                // { text: "Cant.", value: "Cantidad", sortable: false, "width": "5rem" },
-                // { text: "Precio", value: "Precio", sortable: false, "width": "5rem" },
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "2rem" }
             ];
-            // if (this.disableAdd) {
-            //     return headers.filter(x => !['DocumentoNumero', 'FechaDocumento', 'AlmacenOrigen'].includes(x.value));
-            // }
-            return headers;
         },
     },
     methods: {
