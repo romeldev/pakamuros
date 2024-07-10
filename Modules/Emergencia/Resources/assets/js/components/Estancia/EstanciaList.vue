@@ -26,24 +26,18 @@
                 hide-default-footer
                 :loading="loading"
             >
-                <template v-slot:[`item.FechaHoraOcupacion`]="{ item }" >
-                    {{ item.FechaHoraOcupacion | moment('DD/MM/YYYY hh:mm a')}}
+                <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                    {{ item.FechaRegistro? $moment(item.FechaRegistro).format('DD/MM/YYYY HH:mm'): ''}}
                 </template>
                 <template v-slot:[`item.Cama`]="{ item }" >
                     {{ item.Cama?.Codigo }}
                 </template>
-                <template v-slot:[`item.LlegoAlServicio`]="{ item }" >
-                    <v-icon small color="green" v-if="item.LlegoAlServicio">mdi-check-bold</v-icon>
+                <template v-slot:[`item.Recibido`]="{ item }" >
+                    <v-icon small color="green" v-if="item.Recibido">mdi-check-bold</v-icon>
                     <v-icon small color="red" v-else>mdi-close</v-icon>
-                    <!-- <v-btn x-small color="warning" outlined v-else
-                        @click="clickCrud('receive', item, index )"
-                    >
-                        Recibir
-                    </v-btn> -->
                 </template>
 
                 <template v-slot:[`item.actions`]="{ item, index }">
-                    <!-- La ocupacion Secuencia=1 no se puede eliminar porque le pertenece a la admision -->
                     <v-btn icon small
                         @click="clickCrud('delete', item, index )"
                         v-if="item.Secuencia!=1 && index==0"
@@ -74,31 +68,18 @@ export default {
             }),
 
             headers: [
-                { text: 'Secuencia', value: 'Secuencia', align: 'center' },
-                { text: 'Fecha', value: 'FechaHoraOcupacion' },
+                { text: 'N°', value: 'Secuencia', align: 'center' },
+                { text: 'Fecha', value: 'FechaRegistro' },
                 { text: 'Médico Envía', value: 'MedicoEnvia' },
                 { text: 'Servicio', value: 'Servicio' },
                 { text: 'Cama', value: 'Cama' },
                 { text: 'Médico Recibe', value: 'MedicoRecibe' },
-                { text: 'Recibido', value: 'LlegoAlServicio', align: 'center' },
-                // { text: 'DX', value: 'CodigoDiagnostico', align: 'center' },
+                { text: 'Recibido', value: 'Recibido', align: 'center' },
                 { text: '', value: 'actions', width: 100, align: 'right' },
             ],
 
-            // items: [],
-
             meta: {},
-
-            // IdAtencion: null,
         }
-    },
-
-    watch: {
-        // atencionLoaded(value) {
-        //     if(value) {
-        //         this.getData()
-        //     }
-        // }
     },
 
     mounted() {
