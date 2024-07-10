@@ -217,13 +217,14 @@ class NotaIngreso extends ModelSIGH
         $new->IdComprobantePago = 0;
         $new->IdUsuarioAutoriza = auth()->id();
         $new->FechaAutoriza = Carbon::now()->format('Y-m-d H:i:s');
-        $temps = collect([]);
+        $temps = collect();
         foreach ($detalles as $key => $item) {
-            $new->MovNumero = $item['MovNumero'];
-            $new->MovTipo = $item['MovTipo'];
-            $new->idProducto = $item['IdProducto'];
-            $new->CantidadAdevolver = $item['Cantidad'];
-            $new->save();
+            $temp = clone $new;
+            $temp->MovNumero = $item['MovNumero'];
+            $temp->MovTipo = $item['MovTipo'];
+            $temp->idProducto = $item['IdProducto'];
+            $temp->CantidadAdevolver = $item['Cantidad'];
+            $temp->save();
 
             if ($tipoFinanciamiento->GeneraReciboPago) {
                 $bienPago = FactBienPago::where('IdOrden', $item['IdOrden'])
@@ -245,7 +246,7 @@ class NotaIngreso extends ModelSIGH
                 $bienFinan->save();
             }
 
-            $temps->push($new);
+            $temps->push($temp);
         }
         return $temps;
     }

@@ -678,6 +678,8 @@ export default {
             this.disable.Detalles = true;
             this.disable.DetallesHeaderAdd = false;
             this.form.Detalles.push(detail);
+            console.log(detail);
+            this.calcTotal();
         },
         handleVentasWithDetails(ventas) {
             this.disable.Detalles = true;
@@ -707,6 +709,7 @@ export default {
                     });
                 }
             }
+            this.calcTotal();
         },
         changeAlmacen(value) {
             this.clearForm();
@@ -834,19 +837,16 @@ export default {
 
         validateForm() {
             this.form.errors.clear();
-            let pass = true;
             //validate only one farmacia
             this.form.Detalles.forEach(x => {
                 if (!this.isNull(x.IdAlmacenOrigen) && x.IdAlmacenOrigen != this.form.IdAlmacenDestino) {
                     this.form.errors.set(`Detalles.${x.idx_xyz}.IdAlmacenOrigen`, 'Debe ser igual que la farmacia destino');
-                    pass = false;
                 }
             });
             if (this.action == 'delete' && this.isNull(this.form.IdMotivoAnulacion)) {
                 this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
-                pass = false;
             }
-            return pass;
+            return !this.form.errors.any();
         },
     },
 }
