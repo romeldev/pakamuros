@@ -19,6 +19,7 @@ class RegeneracionDetResource extends JsonResource
            'IdEmpleado' => $this->IdEmpleado,
            'IdProducto' => $this->IdProducto,
            'Procesando' => $this->Procesando,
+           'Saldo' => $this->Saldo,
            'Estado' => $this->Procesando ? 'Procesando' : 'Completado',
            'EstadoColor' => $this->Procesando ? 'error' : 'success',
            'Producto' => optional($this->Producto)->Nombre,

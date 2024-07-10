@@ -1,6 +1,4 @@
 <template>
-
-
     <div>
         <Recetas ref="Recetas"
             :atencion="atencion"
@@ -18,7 +16,6 @@
             :evoluciones="evoluciones"
         />
     </div>
-
 </template>
 
 <script>

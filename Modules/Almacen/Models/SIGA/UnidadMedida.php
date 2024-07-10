@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Builder;
 
 class UnidadMedida extends Model
 {
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'unidad_medida';

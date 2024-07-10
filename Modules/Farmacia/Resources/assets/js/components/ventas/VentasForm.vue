@@ -209,7 +209,7 @@
                             </v-btn>
                         </template>
                     </CSlimDataTable>
-                    <small v-if="showFarmBtn" class="primary--text">(F10)AGREGAR</small>
+                    <small v-if="showFarmBtn" class="error--text">(F10)AGREGAR</small>
                     <ErrorsMsg :errors="form.errors.get(`Detalles`)" />
                     <ModalPreventaInfo ref="info" />
                 </v-col>

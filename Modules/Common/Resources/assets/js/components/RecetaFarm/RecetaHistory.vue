@@ -5,34 +5,31 @@
                 <v-icon left>mdi-timeline</v-icon>
                 HISTORIAL RECETAS
                 <v-spacer></v-spacer>
-                <v-btn icon x-small @click="dialog=false">
+                <v-btn icon x-small @click="dialog = false">
                     <v-icon>mdi-close</v-icon>
                 </v-btn>
             </v-card-subtitle>
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pl-0">
                 <v-timeline align-top dense>
-                    <v-timeline-item
-                        v-if="evolucion.RecetasFarm.length>0"
-                        v-for="(evolucion, key) in evoluciones_"
+                    <v-timeline-item v-if="evolucion.RecetasFarm.length > 0" v-for="(evolucion, key) in evoluciones_"
                         :key="key"
-                        :color="evolucion.IdEvolucion === IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'"
-                        small
-                    >
+                        :color="evolucion.IdEvolucion === IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'" small>
                         <v-expansion-panels>
                             <v-expansion-panel>
                                 <v-expansion-panel-header>
-                                <v-row class="pt-1">
-                                    <v-col cols="12" sm="3">
-                                    <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong>
-                                    </v-col>
-                                    <v-col cols="12" sm="9">
-                                    {{ evolucion.Medico }}
-                                    <v-chip small dark color="purple lighten-3" v-if="evolucion.IdEvolucion === IdEvolucion">
-                                        actual
-                                    </v-chip>
-                                    </v-col>
-                                </v-row>
+                                    <v-row class="pt-1">
+                                        <v-col cols="12" sm="3">
+                                            <strong>{{ evolucion.Fecha | moment('DD/MM/YYYY HH:mm A') }}</strong>
+                                        </v-col>
+                                        <v-col cols="12" sm="9">
+                                            {{ evolucion.Medico }}
+                                            <v-chip small dark color="purple lighten-3"
+                                                v-if="evolucion.IdEvolucion === IdEvolucion">
+                                                actual
+                                            </v-chip>
+                                        </v-col>
+                                    </v-row>
                                 </v-expansion-panel-header>
                                 <v-expansion-panel-content>
                                     <table class="table table-sm" style="font-size: .78rem">
@@ -76,25 +73,25 @@ export default {
         IdEvolucion: { type: Number },
     },
 
-    data(){
+    data() {
 
         return {
-            dialog : false,
+            dialog: false,
         }
 
     },
 
-    computed:{
+    computed: {
 
-        evoluciones_(){
-           return this.evoluciones.sort((a, b) => new Date(a.Fecha) - new Date(b.Fecha));
+        evoluciones_() {
+            return this.evoluciones.sort((a, b) => new Date(a.Fecha) - new Date(b.Fecha));
         }
 
     },
 
     methods: {
 
-        open(){
+        open() {
             this.dialog = true
         }
 
@@ -103,5 +100,4 @@ export default {
 </script>
 
 <style>
-
 </style>

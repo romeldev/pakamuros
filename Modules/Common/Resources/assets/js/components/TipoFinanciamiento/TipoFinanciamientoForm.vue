@@ -17,39 +17,40 @@
         </v-btn>
       </v-card-title>
       <v-card-text class="pt-3" ref="form">        
-        <v-row>
-          <v-col class="d-flex" cols="12" md="3">        
-            <v-text-field
-              v-model="form.IdTipoFinanciamiento"
-              type="number"
-              label="ID (*)"
-              hide-details="auto"
-              :error="form.errors.has('IdTipoFinanciamiento')"
-              :error-messages="form.errors.get('IdTipoFinanciamiento')"
-              dense
-              :readonly="action !='create'"
-              outlined 
-            >
-            </v-text-field>
-          </v-col>
-          <v-col class="d-flex" cols="12" md="9">        
-            <v-text-field
-              v-model="form.Descripcion"
-              label="Descripción (*)"
-              :error="form.errors.has('Descripcion')"
-              :error-messages="form.errors.get('Descripcion')"
-              hide-details="auto"
-              dense
-              outlined 
-              :readonly="readonly"
-            >
-            </v-text-field>
-          </v-col>
-        </v-row>
+        
           <v-col cols="12" class="pa-0 py-1">
             <v-card outlined>
               <!--v-card-subtitle>DATOS</v-card-subtitle-->
               <v-card-text>
+                <v-row>
+                  <v-col class="d-flex" cols="12" md="3">        
+                    <v-text-field
+                      v-model="form.IdTipoFinanciamiento"
+                      type="number"
+                      label="ID"
+                      hide-details="auto"
+                      :error="form.errors.has('IdTipoFinanciamiento')"
+                      :error-messages="form.errors.get('IdTipoFinanciamiento')"
+                      dense
+                      :readonly="action !='create'"
+                      outlined 
+                    >
+                    </v-text-field>
+                  </v-col>
+                  <v-col class="d-flex" cols="12" md="9">        
+                    <v-text-field
+                      v-model="form.Descripcion"
+                      label="Descripción"
+                      :error="form.errors.has('Descripcion')"
+                      :error-messages="form.errors.get('Descripcion')"
+                      hide-details="auto"
+                      dense
+                      outlined 
+                      :readonly="readonly"
+                    >
+                    </v-text-field>
+                  </v-col>
+                </v-row>
                 <v-row>
                   <v-col class="d-flex" cols="12" md="12">        
                     <v-select dense outlined
@@ -86,7 +87,8 @@
           </v-col>
           <v-col cols="12" class="px-0 py-1">
             <v-card outlined>
-              <v-card-subtitle>DATOS PARA FARMACIA</v-card-subtitle>
+              <v-card-subtitle class="d-flex py-2">DATOS PARA FARMACIA</v-card-subtitle>
+              <v-divider class="my-0"></v-divider>
               <v-card-text>
                 <v-row>
                   <v-col class="d-flex py-1" cols="12" md="6">        
@@ -120,46 +122,41 @@
                   </v-col>
                   
                 </v-row>
-              </v-card-text>
-            </v-card>
-          </v-col>
-        <!-- TIPO VENTAS  -->
-          <v-row class="pt-2">
-            <v-col class="d-flex pb-0" cols="12" md="12">        
-              <v-checkbox class="mb-0"
-                :disabled="readonly"
-                v-model="form.SeImprimeComprobante"
-                label="Se imprime Comprobante (Fisicamente)?"
-              ></v-checkbox>
-            </v-col>
-            <v-col class="d-flex pt-0" cols="12" md="12">        
-              <v-select dense outlined
-                :disabled="readonly"
-                clearable
-                :items="meta.tipoComprobante"
-                type="search"
-                label="Tipo Comprobante"
-                placeholder="Tipo Comprobante"
-                v-model="form.idCajaTiposComprobante"
-                hide-details
-              ></v-select>
-            </v-col>
-          </v-row>
-          <v-row>
-            <v-col class="d-flex py-1" cols="12" md="6">        
-              <v-checkbox @click="usaVentas()"
-                :disabled="readonly"
-                v-model="form.esSalida"
-                label="Se usa la opción VENTAS?"
-              ></v-checkbox>
-            </v-col>
-          </v-row>
-          
-          <v-col cols="12" class="px-0 py-1">
-          <v-card outlined>
-            <v-card-subtitle>TIPOS VENTAS</v-card-subtitle>
-            <v-card-text>
-              <v-row>
+                <v-row class="pt-2">
+                  <v-col class="d-flex pb-0" cols="12" md="12">        
+                    <v-checkbox class="mb-0"
+                      :disabled="readonly"
+                      v-model="form.SeImprimeComprobante"
+                      label="Se imprime Comprobante (Fisicamente)?"
+                    ></v-checkbox>
+                  </v-col>
+                  <v-col class="d-flex pt-0" cols="12" md="12">        
+                    <v-select dense outlined
+                      :disabled="readonly"
+                      clearable
+                      :items="meta.tipoComprobante"
+                      type="search"
+                      label="Tipo Comprobante"
+                      placeholder="Tipo Comprobante"
+                      v-model="form.idCajaTiposComprobante"
+                      hide-details
+                    ></v-select>
+                  </v-col>
+                </v-row>
+                <v-row>
+                  <v-col class="d-flex py-1" cols="12" md="6">        
+                    <v-checkbox @click="usaVentas()"
+                      :disabled="readonly"
+                      v-model="form.esSalida"
+                      label="Se usa la opción VENTAS?"
+                    ></v-checkbox>
+                  </v-col>
+                </v-row>
+                
+                TIPOS VENTAS
+                <v-divider class="my-0"></v-divider>
+
+                <v-row>
                 <v-radio-group v-model="form.tipoVenta" row>
                   <v-col class="d-flex py-1" cols="12" md="4">
                     <v-radio
@@ -187,9 +184,10 @@
                   </v-col>
               </v-radio-group>                              
               </v-row>
-            </v-card-text>
-          </v-card>
-        </v-col>
+              </v-card-text>
+            </v-card>
+          </v-col>
+
       </v-card-text>
       <v-card-actions>
         <v-spacer></v-spacer>
