@@ -39,6 +39,15 @@
                 <v-col cols="12" sm="4">
                     <v-text-field dense outlined
                         type="search"
+                        placeholder="Código SIGA"
+                        v-model="form.CodigoSiga"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        type="search"
                         placeholder="Descripción"
                         v-model="form.Descripcion"
                         hide-details
@@ -136,6 +145,7 @@ export default {
 
             headers: [
                 { text: 'Codigo', value: 'Codigo' },
+                { text: 'CodigoSIGA', value: 'CodigoSiga' },
                 { text: 'Nombre', value: 'Nombre' },
                 { text: 'T.Producto', value: 'TipoProductoDescripcion' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
@@ -146,6 +156,7 @@ export default {
             form: new Form({
                 Descripcion: null,
                 Codigo: null,
+                CodigoSiga: null,
                 IdTipoFinanciamiento: null,
                 TieneFinanciamiento: false,
             }),
@@ -174,7 +185,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers 
+                return this.headers
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }

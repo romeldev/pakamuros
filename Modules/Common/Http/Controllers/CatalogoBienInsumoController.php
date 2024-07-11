@@ -18,6 +18,9 @@ class CatalogoBienInsumoController extends Controller
             ->when($request->Codigo, function($q, $value){
                 $q->where("Codigo", "like", "%{$value}%");
             })
+            ->when($request->CodigoSiga, function($q, $value){
+                $q->where("CodigoSiga", "like", "%{$value}%");
+            })
             ->when($request->Descripcion, function($q, $value){
                 $q->where("Nombre", "like", "%{$value}%");
             })
