@@ -35,11 +35,17 @@
                         </template>
                         <v-list dense>
                             <template v-if="item.Estado === 'Abierto'">
-                                <v-list-item @click="clickCrud('show', item, index)">
+                                <!-- <v-list-item @click="clickCrud('show', item, index)">
                                     <v-list-item-icon>
                                         <v-icon>mdi-eye</v-icon>
                                     </v-list-item-icon>
                                     <v-list-item-title>Ver</v-list-item-title>
+                                </v-list-item> -->
+                                <v-list-item @click="generaVistaPrevia(item)">
+                                    <v-list-item-title>
+                                        <v-icon left color="success">mdi-eye theme--light</v-icon>
+                                        Vista Previa
+                                    </v-list-item-title>
                                 </v-list-item>
 
                                 <v-list-item @click="clickCrud('edit', item, index)">
@@ -48,6 +54,7 @@
                                     </v-list-item-icon>
                                     <v-list-item-title>Editar</v-list-item-title>
                                 </v-list-item>
+                               
 
                                 <v-list-item @click="clickCrud('delete', item, index)">
                                     <v-list-item-icon>
@@ -66,7 +73,7 @@
                                 </v-list-item>
                                 <v-list-item @click="generaReporte(item)">
                                     <v-list-item-title>
-                                        <v-icon left>mdi mdi-printer theme--light</v-icon>
+                                        <v-icon left color="blue">mdi mdi-printer theme--light</v-icon>
                                         Imprimir
                                     </v-list-item-title>
                                 </v-list-item>
@@ -186,6 +193,10 @@ export default {
         generaReporte(item) {
             console.log('pdf-->', item)
             window.open(`/enfermeria/nota/pdf/${item.IdNota}`);
+        },
+        generaVistaPrevia(item) {
+            console.log('pdf-->', item)
+            window.open(`/enfermeria/notaVista/pdfVistaPrevia/${item.IdNota}`);
         },
         updateItem({ action, item, index }) {
             if (action == 'create') {
