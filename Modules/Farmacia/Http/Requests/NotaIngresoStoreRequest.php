@@ -192,7 +192,10 @@ class NotaIngresoStoreRequest extends FormRequest
         $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
         $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
         if (count($comprobantes) > 1) {
-            $validator->errors()->add('Detalles', 'Las salidas que tienen comprobante de pago deben hacerse una a la vez');
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
+        }
+        if (count($comprobantes)  > 0 && count($docs) > 1) {
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
         }
     }
 
