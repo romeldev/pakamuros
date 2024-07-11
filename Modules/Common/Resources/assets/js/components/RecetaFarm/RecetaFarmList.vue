@@ -14,7 +14,7 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-            <!--v-btn v-if="existeHistorial"
+            <v-btn v-if="existeHistorial"
                 @click="$refs.recetaHistory.open()"
                 color="warning"
                 fab
@@ -22,7 +22,7 @@
                 dark
             >
               <v-icon>mdi-timeline</v-icon>
-            </v-btn-->
+            </v-btn>
         </v-card-subtitle>
 
         <v-card-text class="px-0 py-0">

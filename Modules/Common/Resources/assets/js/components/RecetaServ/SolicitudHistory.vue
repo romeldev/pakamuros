@@ -12,7 +12,7 @@
             <v-divider class="ma-0"></v-divider>
             <v-card-text class="pl-0">
                 <v-timeline align-top dense>
-                    <v-timeline-item v-if="evolucion.RecetasServ.length > 0" v-for="(evolucion, key) in evoluciones_"
+                    <v-timeline-item v-if="evolucion.RecetasServ.length > 0" v-for="(evolucion, key) in evoluciones"
                         :key="key"
                         :color="evolucion.IdEvolucion === IdEvolucion ? 'purple lighten-3' : 'teal lighten-3'" small>
                         <v-expansion-panels>
@@ -82,15 +82,6 @@ export default {
         return {
             dialog: false,
         }
-
-    },
-
-    computed: {
-
-        evoluciones_() {
-            return this.evoluciones;
-            //return this.evoluciones.sort((a, b) => new Date(a.Fecha) - new Date(b.Fecha));
-        },
 
     },
 
