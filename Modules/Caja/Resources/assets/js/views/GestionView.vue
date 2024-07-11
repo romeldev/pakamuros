@@ -291,11 +291,11 @@ export default {
             this.filters.hc = data.NroHistoriaClinica;
         },
         handleNewDoc(data) {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
             this.openDoc(data);
         },
         handleComprobante(data) {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
         },
         estadoColor(item) {
             switch (item.IdEstadoComprobante) {
@@ -318,7 +318,7 @@ export default {
             }
         },
         async getData() {
-            this.$refs.dataRef.getRecordsByFilter();
+            this.$refs.dataRef.getRecordsByFilter(true);
         },
         clearForm() {
             this.filters.reset();
