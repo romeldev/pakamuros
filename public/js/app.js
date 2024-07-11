@@ -130995,6 +130995,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         IdPaciente: null,
         NroHistoriaClinica: null,
         Paciente: null,
+        DocIdentidadExt: null,
+        PacienteExt: null,
         FechaHoraPrescribe: moment__WEBPACK_IMPORTED_MODULE_3___default()().format("YYYY-MM-DDTHH:mm"),
         IdPaquete: null,
         IdReceta: null,
@@ -131563,6 +131565,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (_this10.form.IdCuenta != item.IdCuentaAtencion) {
                 _this10.form.IdCuenta = item.IdCuentaAtencion;
               }
+              if (_this10.form.TipoVenta == 'P') {
+                _this10.clearPacienteExt();
+                _this10.form.DocIdentidadExt = item.Paciente.NroDocumento;
+                _this10.form.PacienteExt = item.Paciente.ApellidosNombres;
+              }
               _this10.form.IdTipoReceta = 1;
               _this10.form.FechaHoraPrescribe = _this10.$moment().format("YYYY-MM-DDTHH:mm");
               _this10.form.IdPrescriptor = item.IdMedicoIngreso;
@@ -131584,7 +131591,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               atencionText += " (".concat(item.DatosActuales.TipoServicioAbreviatura, ") (ESTADO:").concat(item.EstadoCuenta, ")");
               atencionText += " (".concat(item.DatosActuales.Servicio, ")");
               _this10.form.AtencionText = atencionText;
-            case 33:
+            case 34:
             case "end":
               return _context8.stop();
           }
@@ -131595,6 +131602,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.IdPaciente = item.IdPaciente;
       this.form.NroHistoriaClinica = item.NroHistoriaClinica;
       this.form.Paciente = item.ApellidosNombres;
+      this.form.PacienteExt = item.ApellidosNombres;
+      this.form.DocIdentidadExt = item.NroDocumento;
     },
     tieneCodigoPrestacionSIS: function tieneCodigoPrestacionSIS(atencion) {
       var IdSiaSis = atencion.IdSiaSis;
@@ -131701,6 +131710,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.IdPreVenta = null;
       this.form.IdTipoFinanciamiento = null;
       this.form.IdFuenteFinanciamiento = null;
+      this.clearPacienteExt();
       switch (value) {
         case 'P':
           this.form.IdTipoFinanciamiento = 1;
@@ -131740,12 +131750,17 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.IdDiagnostico = null;
       this.form.IdServicioPaciente = null;
       this.form.AtencionText = null;
+      this.clearPacienteExt();
       this.form.Detalles = [];
     },
     clearPaciente: function clearPaciente() {
       this.form.NroHistoriaClinica = null;
       this.form.IdPaciente = null;
       this.form.Paciente = null;
+    },
+    clearPacienteExt: function clearPacienteExt() {
+      this.form.PacienteExt = null;
+      this.form.DocIdentidadExt = null;
     },
     searchCuenta: function searchCuenta() {
       var _this12 = this;
@@ -131813,6 +131828,100 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         }, _callee11);
       }))();
     },
+    findPacienteExt: function findPacienteExt() {
+      var _this15 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+        return _regeneratorRuntime().wrap(function _callee12$(_context12) {
+          while (1) switch (_context12.prev = _context12.next) {
+            case 0:
+              if (!(_this15.isNull(_this15.form.DocIdentidadExt) && _this15.form.DocIdentidadExt.length != 8)) {
+                _context12.next = 2;
+                break;
+              }
+              return _context12.abrupt("return");
+            case 2:
+              _context12.prev = 2;
+              _this15.form.busy = true;
+              _this15.$refs.ConsultaReniec.open();
+              _this15.$refs.ConsultaReniec.form.NroDocumento = _this15.form.DocIdentidadExt;
+              _context12.next = 8;
+              return _this15.$refs.ConsultaReniec.getData();
+            case 8:
+              _context12.next = 13;
+              break;
+            case 10:
+              _context12.prev = 10;
+              _context12.t0 = _context12["catch"](2);
+              _this15.$toast2('error', _context12.t0);
+            case 13:
+              _context12.prev = 13;
+              _this15.form.busy = false;
+              return _context12.finish(13);
+            case 16:
+            case "end":
+              return _context12.stop();
+          }
+        }, _callee12, null, [[2, 10, 13, 16]]);
+      }))();
+    },
+    consultaFiliacionSis: function consultaFiliacionSis() {
+      var _this16 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee13() {
+        return _regeneratorRuntime().wrap(function _callee13$(_context13) {
+          while (1) switch (_context13.prev = _context13.next) {
+            case 0:
+              if (!(_this16.isNull(_this16.form.DocIdentidadExt) && _this16.form.DocIdentidadExt.length != 8)) {
+                _context13.next = 2;
+                break;
+              }
+              return _context13.abrupt("return");
+            case 2:
+              _context13.prev = 2;
+              _this16.form.busy = true;
+              _this16.$refs.ConsultaFiliacion.form.TipoBusqueda = 'PorDocumento';
+              _this16.$refs.ConsultaFiliacion.form.NroDocumento = _this16.form.DocIdentidadExt;
+              _context13.next = 8;
+              return _this16.$refs.ConsultaFiliacion.getData();
+            case 8:
+              _this16.$refs.ConsultaFiliacion.clickAccept();
+              _context13.next = 15;
+              break;
+            case 11:
+              _context13.prev = 11;
+              _context13.t0 = _context13["catch"](2);
+              _this16.$toast('error', 'Error al consultar la filiacion.');
+              _this16.findPacienteExt();
+            case 15:
+              _context13.prev = 15;
+              _this16.form.busy = false;
+              return _context13.finish(15);
+            case 18:
+            case "end":
+              return _context13.stop();
+          }
+        }, _callee13, null, [[2, 11, 15, 18]]);
+      }))();
+    },
+    handleConsultaFiliacion: function handleConsultaFiliacion(data) {
+      var _data$filiacion,
+        _this17 = this;
+      if (data !== null && data !== void 0 && (_data$filiacion = data.filiacion) !== null && _data$filiacion !== void 0 && _data$filiacion.Estado) {
+        var _data$filiacion2;
+        this.$store.dispatch("SHOW_CONFIRM", {
+          title: "".concat((_data$filiacion2 = data.filiacion) === null || _data$filiacion2 === void 0 ? void 0 : _data$filiacion2.FullName, " CUENTA CON SIS ACTIVO"),
+          message: "Por regulaciones y políticas la venta sera auditada, Desea continuar?",
+          callback: function callback() {
+            _this17.findPacienteExt();
+          },
+          fallback: function fallback() {}
+        });
+      } else {
+        this.findPacienteExt();
+      }
+    },
+    handlePacienteExt: function handlePacienteExt(data) {
+      this.form.PacienteExt = "".concat(data.apellido_paterno, " ").concat(data.apellido_materno, " ").concat(data.nombres);
+    },
     removeDetail: function removeDetail(index) {
       var rm = this.form.Detalles.splice(index, 1);
       this.form.errors.clear("Detalles.".concat(rm[0].idx_xyz, ".Cantidad"));
@@ -131820,49 +131929,49 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.calcTotal();
     },
     validateForm: function validateForm() {
-      var _this15 = this;
+      var _this18 = this;
       this.form.errors.clear();
       this.form.Detalles.forEach(function (element, idx) {
         // if (this.isNull(element.Cantidad) || element.Cantidad == 0) {
         //     this.form.errors.set(`Detalles.${idx}.Cantidad`, "Debe ingresar una cantidad valida");
         // }
-        if (_this15.isNull(element.IdProducto)) {
-          _this15.form.errors.set("Detalles.".concat(idx, ".Cantidad"), "Debe selecionar un producto");
+        if (_this18.isNull(element.IdProducto)) {
+          _this18.form.errors.set("Detalles.".concat(idx, ".Cantidad"), "Debe selecionar un producto");
         }
       });
       return !this.form.errors.any();
     },
     validateDetails: function validateDetails() {
-      var _this16 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee12() {
+      var _this19 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee14() {
         var valid, temps, res;
-        return _regeneratorRuntime().wrap(function _callee12$(_context12) {
-          while (1) switch (_context12.prev = _context12.next) {
+        return _regeneratorRuntime().wrap(function _callee14$(_context14) {
+          while (1) switch (_context14.prev = _context14.next) {
             case 0:
               valid = true;
               temps = [];
-              _this16.form.Detalles.forEach(function (element, idx) {
+              _this19.form.Detalles.forEach(function (element, idx) {
                 if (element.Cantidad > element.SaldoFarm) {
                   valid = false;
                   temps.push(element);
                 }
               });
               if (!valid) {
-                _context12.next = 5;
+                _context14.next = 5;
                 break;
               }
-              return _context12.abrupt("return", true);
+              return _context14.abrupt("return", true);
             case 5:
-              _context12.next = 7;
-              return _this16.$refs.stockWarning.open(temps, _this16.form.IdAlmacen);
+              _context14.next = 7;
+              return _this19.$refs.stockWarning.open(temps, _this19.form.IdAlmacen);
             case 7:
-              res = _context12.sent;
-              return _context12.abrupt("return", res);
+              res = _context14.sent;
+              return _context14.abrupt("return", res);
             case 9:
             case "end":
-              return _context12.stop();
+              return _context14.stop();
           }
-        }, _callee12);
+        }, _callee14);
       }))();
     }
   })
@@ -168659,6 +168768,20 @@ function _regeneratorRuntime() { "use strict"; /*! regenerator-runtime -- Copyri
 function asyncGeneratorStep(gen, resolve, reject, _next, _throw, key, arg) { try { var info = gen[key](arg); var value = info.value; } catch (error) { reject(error); return; } if (info.done) { resolve(value); } else { Promise.resolve(value).then(_next, _throw); } }
 function _asyncToGenerator(fn) { return function () { var self = this, args = arguments; return new Promise(function (resolve, reject) { var gen = fn.apply(self, args); function _next(value) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "next", value); } function _throw(err) { asyncGeneratorStep(gen, resolve, reject, _next, _throw, "throw", err); } _next(undefined); }); }; }
 /* harmony default export */ __webpack_exports__["default"] = ({
+  props: {
+    hideButtonAccept: {
+      type: Boolean,
+      "default": false
+    },
+    showOpenBtn: {
+      type: Boolean,
+      "default": false
+    },
+    showSaveBtn: {
+      type: Boolean,
+      "default": false
+    }
+  },
   data: function data() {
     return {
       icon: 'mdi-card-account-details',
@@ -168793,6 +168916,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     exportPdf: function exportPdf(numeroDoc) {
       console.log('pdf::' + numeroDoc);
       window.open("/buscar/consulta-reniec-pdf?NroDocumento=".concat(numeroDoc), '_blank');
+    },
+    save: function save() {
+      this.$emit('success', this.data.data);
+      this.close();
     }
   }
 });
@@ -264910,7 +265037,8 @@ var render = function render() {
           }
         }, [_c("v-col", {
           attrs: {
-            cols: "9"
+            cols: "12",
+            md: "9"
           }
         }, [_c("v-row", {
           attrs: {
@@ -265082,7 +265210,7 @@ var render = function render() {
           }
         }, [_c("v-text-field", {
           attrs: {
-            label: "Paciente",
+            label: "Paciente Interno",
             "hide-details": "auto",
             dense: "",
             outlined: "",
@@ -265139,9 +265267,86 @@ var render = function render() {
             },
             expression: "form.FechaHoraPrescribe"
           }
+        })], 1), _vm._v(" "), _vm.form.TipoVenta == "P" ? [_c("v-col", {
+          attrs: {
+            cols: "2"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Doc Identidad",
+            "hide-details": "auto",
+            dense: "",
+            outlined: "",
+            loading: _vm.form.busy,
+            readonly: _vm.readonly,
+            "error-messages": _vm.form.errors.get("DocIdentidadExt")
+          },
+          on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.consultaFiliacionSis();
+            }
+          },
+          scopedSlots: _vm._u([{
+            key: "append",
+            fn: function fn() {
+              return [!_vm.isNull(_vm.form.DocIdentidadExt) && _vm.isNull(_vm.form.PacienteExt) && _vm.form.DocIdentidadExt.length == 8 ? _c("v-btn", {
+                attrs: {
+                  icon: "",
+                  color: "primary",
+                  disabled: _vm.readonly
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.consultaFiliacionSis();
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-magnify")])], 1) : _vm._e(), _vm._v(" "), !_vm.isNull(_vm.form.PacienteExt) ? _c("v-btn", {
+                attrs: {
+                  icon: "",
+                  color: "error",
+                  disabled: _vm.readonly
+                },
+                on: {
+                  click: function click($event) {
+                    return _vm.clearPacienteExt();
+                  }
+                }
+              }, [_c("v-icon", [_vm._v("mdi-close")])], 1) : _vm._e()];
+            },
+            proxy: true
+          }], null, false, 540444653),
+          model: {
+            value: _vm.form.DocIdentidadExt,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "DocIdentidadExt", $$v);
+            },
+            expression: "form.DocIdentidadExt"
+          }
         })], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "3"
+            cols: "4"
+          }
+        }, [_c("v-text-field", {
+          attrs: {
+            label: "Paciente Externo",
+            "hide-details": "auto",
+            dense: "",
+            outlined: "",
+            loading: _vm.form.busy,
+            readonly: _vm.readonly,
+            "error-messages": _vm.form.errors.get("PacienteExt")
+          },
+          model: {
+            value: _vm.form.PacienteExt,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "PacienteExt", $$v);
+            },
+            expression: "form.PacienteExt"
+          }
+        })], 1)] : _vm._e(), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "2"
           }
         }, [_c("v-autocomplete", {
           attrs: {
@@ -265227,9 +265432,10 @@ var render = function render() {
           on: {
             "click:row": _vm.handleBuscar
           }
-        }) : _vm._e()], 1)], 1)], 1), _vm._v(" "), _c("v-col", {
+        }) : _vm._e()], 1)], 2)], 1), _vm._v(" "), _c("v-col", {
           attrs: {
-            cols: "3"
+            cols: "12",
+            md: "3"
           }
         }, [_c("v-card", {
           attrs: {
@@ -265502,7 +265708,23 @@ var render = function render() {
             },
             expression: "form.Total"
           }
-        })], 1)], 1)];
+        })], 1)], 1), _vm._v(" "), _c("ConsultaReniec", {
+          ref: "ConsultaReniec",
+          attrs: {
+            "show-save-btn": ""
+          },
+          on: {
+            success: _vm.handlePacienteExt
+          }
+        }), _vm._v(" "), _c("ConsultaFiliacionSis", {
+          ref: "ConsultaFiliacion",
+          attrs: {
+            "hide-button-accept": ""
+          },
+          on: {
+            "click:accept": _vm.handleConsultaFiliacion
+          }
+        })];
       },
       proxy: true
     }])
@@ -313441,7 +313663,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-magnify")]), _vm._v("\n                    Buscar\n                ")], 1)], 1), _vm._v(" "), _vm.data.success ? _c("v-col", {
+  }, [_vm._v("mdi-magnify")]), _vm._v("\n                        Buscar\n                    ")], 1)], 1), _vm._v(" "), _vm.data.success ? _c("v-col", {
     attrs: {
       cols: "12"
     }
@@ -313478,11 +313700,11 @@ var render = function render() {
     staticClass: "color"
   }, [_vm._v("Apellido Materno:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.apellido_materno)))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v(" Nombres:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombres)))]), _vm._v(" "), _c("div", [_c("strong", {
+  }, [_vm._v(" Nombres:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombres)) + "\n                                ")]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
   }, [_vm._v("Sexo:")]), _vm._v(" " + _vm._s(_vm.data.data.sexo == "1" ? "Masculino" : "Femenino"))]), _vm._v(" "), _c("div", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Fecha Nacimiento:")]), _vm._v(" " + _vm._s(_vm.data.data.fecha_naci))]), _vm._v(" "), _vm.data.data.estado_civil == "1" | _vm.data.data.estado_civil == "2" ? _c("div", [_c("strong", {
+  }, [_vm._v("Fecha Nacimiento:")]), _vm._v(" " + _vm._s(_vm.data.data.fecha_naci) + "\n                                ")]), _vm._v(" "), _vm.data.data.estado_civil == "1" | _vm.data.data.estado_civil == "2" ? _c("div", [_c("strong", {
     staticClass: "color"
   }, [_vm._v("Estado Civil:")]), _vm._v(" " + _vm._s(_vm.data.data.estado_civil == "1" ? "Soltero(a)" : "Casado(a)"))]) : _vm._e()])], 1), _vm._v(" "), _c("v-row", {
     staticStyle: {
@@ -313490,11 +313712,11 @@ var render = function render() {
     }
   }, [_c("v-col", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Nombre del Padre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_padre)) + "\n                        ")]), _vm._v(" "), _c("v-col", [_c("strong", {
+  }, [_vm._v("Nombre del Padre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_padre)) + "\n                            ")]), _vm._v(" "), _c("v-col", [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Nombre de la Madre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_madre)) + "\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Nombre de la Madre:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.nombre_madre)) + "\n                            ")])], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1 pt-1"
-  }, [_vm._v("\n                        DATOS DOMICILIO\n                        "), _c("hr", {
+  }, [_vm._v("\n                            DATOS DOMICILIO\n                            "), _c("hr", {
     staticStyle: {
       margin: "0px 0px 3px 0px"
     }
@@ -313504,11 +313726,11 @@ var render = function render() {
     staticClass: "pb-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_domi)) + "\n                        ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_domi)) + "\n                            ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_domi)) + "\n                        ")])], 1), _vm._v(" "), _c("v-row", {
+  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_domi)) + "\n                            ")])], 1), _vm._v(" "), _c("v-row", {
     staticClass: "ml-1"
   }, [_c("v-col", {
     staticClass: "pt-0 pb-1"
@@ -313518,9 +313740,9 @@ var render = function render() {
     staticClass: "ml-1 pb-1 pt-0"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Dirección:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.direccion)) + " " + _vm._s(_vm.data.data.numero_direccion) + " " + _vm._s(_vm._f("capitalize")(_vm.data.data.etapa)) + "\n                    ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Dirección:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.direccion)) + " " + _vm._s(_vm.data.data.numero_direccion) + " " + _vm._s(_vm._f("capitalize")(_vm.data.data.etapa)) + "\n                        ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1 pt-1 mt-0"
-  }, [_vm._v("\n                        DATOS NACIMIENTO\n                        "), _c("hr", {
+  }, [_vm._v("\n                            DATOS NACIMIENTO\n                            "), _c("hr", {
     staticStyle: {
       margin: "0px 0px 3px 0px"
     }
@@ -313530,15 +313752,15 @@ var render = function render() {
     staticClass: "pb-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_naci)) + "\n                        ")]), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Departamento:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.depa_naci)) + "\n                            ")]), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_naci)) + "\n                        ")])], 1), _vm._v(" "), _c("v-col", {
+  }, [_vm._v("Provincia:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.prov_naci)) + "\n                            ")])], 1), _vm._v(" "), _c("v-col", {
     staticClass: "pb-1 ml-1"
   }, [_c("strong", {
     staticClass: "color"
-  }, [_vm._v("Distrito:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.dist_naci)) + "\n                    ")]), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+  }, [_vm._v("Distrito:")]), _vm._v(" " + _vm._s(_vm._f("capitalize")(_vm.data.data.dist_naci)) + "\n                        ")]), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
     attrs: {
       color: "info",
       text: ""
@@ -313552,7 +313774,21 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-printer")]), _vm._v("\n                            IMPRIMIR\n                        ")], 1)], 1)], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1);
+  }, [_vm._v("mdi-printer")]), _vm._v("\n                                IMPRIMIR\n                            ")], 1), _vm._v(" "), _c("v-spacer"), _vm._v(" "), _vm.showSaveBtn && _vm.data.success ? _c("v-btn", {
+    attrs: {
+      color: "success",
+      text: ""
+    },
+    on: {
+      click: function click($event) {
+        return _vm.save();
+      }
+    }
+  }, [_c("v-icon", {
+    attrs: {
+      left: ""
+    }
+  }, [_vm._v("mdi-content-save-outline")]), _vm._v("\n                                GUARDAR\n                            ")], 1) : _vm._e()], 1)], 1)], 1) : _vm._e()], 1)], 1)], 1)], 1);
 };
 var staticRenderFns = [];
 render._withStripped = true;
@@ -355491,7 +355727,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../node_modules/css-
 
 
 // module
-exports.push([module.i, "\n.color[data-v-62ca8baa] {\n        color: #707070;\n}\nv-avatar v-list-item__avatar rounded-0 v-avatar--tile grey[data-v-62ca8baa] {\n        height: 160px !important;\n        min-width: 120px;\n        width: 120px;\n}   \n\n    /*.v-image__image, .v-image__placeholder {\n    z-index: -1;\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 80%;\n    height: 100%;\n}*/\n\n", ""]);
+exports.push([module.i, "\n.color[data-v-62ca8baa] {\r\n    color: #707070;\n}\nv-avatar v-list-item__avatar rounded-0 v-avatar--tile grey[data-v-62ca8baa] {\r\n    height: 160px !important;\r\n    min-width: 120px;\r\n    width: 120px;\n}\r\n\r\n/*.v-image__image, .v-image__placeholder {\r\n    z-index: -1;\r\n    position: absolute;\r\n    top: 0;\r\n    left: 0;\r\n    width: 80%;\r\n    height: 100%;\r\n}*/\r\n", ""]);
 
 // exports
 
