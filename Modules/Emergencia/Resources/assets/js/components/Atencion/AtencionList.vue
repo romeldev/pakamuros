@@ -206,7 +206,11 @@ export default {
 
     watch: {
         'form.IdServicio': (val) => {
-            localStorage.setItem('Emergencia.Atenciones.IdServicio', val)
+            if(val){
+                localStorage.setItem('Emergencia.Atenciones.IdServicio', val)
+            }else {
+                localStorage.removeItem('Emergencia.Atenciones.IdServicio')
+            }
         },
     },
 

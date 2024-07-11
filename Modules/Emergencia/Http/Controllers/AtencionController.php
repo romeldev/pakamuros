@@ -63,8 +63,8 @@ class AtencionController extends Controller
         // });
 
 
-        $query->when($request->IdServicio, function($query) use($request){
-            $query->whereHas('EstanciaActual', function($q) use($request){
+        $query->when($request->IdServicio, function($q) use($request){
+            $q->whereHas('EstanciaActual', function($q) use($request){
                 return $q->where('IdServicio', $request->IdServicio);
             });
         });
