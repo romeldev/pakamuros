@@ -277,12 +277,19 @@ class Estancia extends ModelSIGH {
 
     public function ocupar($IdMedico)
     {
-
         $this->IdMedicoRecibe = $IdMedico;
         $this->Recibido = true;
-        // $this->FechaOcupacion = now()->format('d-m-Y');
         $this->FechaOcupacion = now()->format('Y-m-d');
         $this->HoraOcupacion = now()->format('H:i');
+
+
+        // dd($this->only([
+        //     'IdMedicoRecibe',
+        //     'Recibido',
+        //     'FechaOcupacion',
+        //     'HoraOcupacion',
+        // ]));
+
         $this->save();
 
         $estanciaPrevia = $this->Atencion->Estancias()->where('Secuencia', $this->Secuencia-1)->first();

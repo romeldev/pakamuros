@@ -114,7 +114,7 @@ class GestionCamaController extends Controller
             $data['cama'] = new CamaResource($cama);
             $data['estancia'] = $estancia;
 
-            return response()->json(['data' => $data]);
+            // return response()->json(['data' => $data]);
             DB::connection('sigh')->commit();
             return response()->json(['data' => $data]);
         } catch (\Exception $e) {
