@@ -49,7 +49,7 @@
                 </v-col>
 
                  <!-- Alerta responsable ultima evolucion diferente del responsable actual -->
-                 <v-col cols="12" v-if="form.IdMedico !== $user().IdMedico">
+                 <v-col cols="12" v-if="form.IdMedico !== $user().IdMedico && form.TieneAlta===false">
                     <v-alert dense
                         outlined
                         type="error"
@@ -225,6 +225,7 @@ export default {
                 Servicio: null,
                 Cama: null,
                 Medico: null,
+                TieneAlta: false,
             }),
 
 
@@ -259,7 +260,7 @@ export default {
             handler(value) {
                 this.form.reset()
                 if(value) {
-                    // console.log('actualiza alta form', value)
+                    console.log('actualiza alta form', value)
                     this.form.fill(value)
                 }else {
                     // console.log('calcular los datos por defaul del alta')
@@ -278,6 +279,7 @@ export default {
             const evolucion = this.evoluciones[0]?? null
 
             if(evolucion) {
+                this.form.TieneAlta = false
                 this.form.IdServicio = evolucion.IdServicio
                 this.form.Servicio = evolucion.Servicio
 
