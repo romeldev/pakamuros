@@ -13,9 +13,9 @@
                             :error-messages="form.errors.get('file')">
                         </v-file-input>
                     </v-col>
-                    <v-col cols="12">
-                        <v-progress-linear v-if="!isNull(form.Porcentaje)" v-model="form.Porcentaje"
-                            :color="colorPorcentaje(form.Porcentaje)" height="20">
+                    <v-col cols="12" v-if="!isNull(form.Porcentaje)">
+                        <v-progress-linear v-model="form.Porcentaje" :color="colorPorcentaje(form.Porcentaje)"
+                            height="20">
                             <template v-slot:default="{ value }">
                                 <strong>{{ Math.ceil(value) }}%</strong>
                             </template>
@@ -66,6 +66,8 @@ export default {
         },
         close(value) {
             this.dialog = false;
+            this.form.clear();
+            this.form.reset();
             this.resolve(value);
         },
         handleFileUpload(event) {
@@ -104,7 +106,6 @@ export default {
             }
         },
         echoAction({ progreso }) {
-            console.log(progreso)
             this.form.Porcentaje = progreso;
         },
         colorPorcentaje(porcentaje) {
