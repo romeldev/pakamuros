@@ -536,8 +536,13 @@ class NotaEnfermeriaController extends Controller
  
     public function getMetaEnfermeroForm($request)
     {
+        // $data['tipoSubsectorOptions'] = Subsector::displaySelect();
         $data['ApellidoPaetrno'] = Empleado::displaySelect();
+        // $data['distritos'] = Distritos::displaySelect();
+        // $data['provincias'] = Provincias::displaySelect();
+        // $data['departamentos'] = Departamentos::displaySelect();
         return response()->json($data);
     }
+
         
 }

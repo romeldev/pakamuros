@@ -56,6 +56,8 @@ class Estancia extends ModelSIGH {
         'IdMedicoOrdenaOrigen' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdUsuarioAuditoria' => 'integer',
+
+        'FechaRegistro' => 'datetime',
     ];
 
     protected $appends = [
@@ -82,6 +84,16 @@ class Estancia extends ModelSIGH {
     public function setIdEstanciaAttribute($value)
     {
         return $this->attributes['IdEstanciaHospitalaria'] = $value;
+    }
+
+    public function setFechaHoraOcupacionAttribute($value)
+    {
+        if(!$value instanceof Carbon){
+            $value = Carbon::parse($value);
+        }
+
+        $this->FechaOcupacion = $value->format('Y-m-d');
+        $this->HoraOcupacion = $value->format('H:i');
     }
 
     public function getFechaHoraOcupacionAttribute()
@@ -215,53 +227,59 @@ class Estancia extends ModelSIGH {
             $this->Secuencia = $this->Atencion->estancias()->max('Secuencia') + 1;
         }
 
+        $this->FechaRegistro = $request->FechaRegistro;
         $this->IdServicio = $request->IdServicio;
         $this->IdMedicoEnvia = $request->IdMedicoEnvia;
-        $this->Recibido = false;
         $this->IdProducto = $this->Servicio->IdProducto;
         $this->IdDiagnostico = $request->IdDiagnostico;
+        $this->Recibido = false;
         $this->IdUsuarioAuditoria = auth()->id();
         $this->save();
 
-        // Actualizar servicioEgreso en la atencion
 
-        // Liberar cama en la estancia anterior
+        // TODO: cerrar estancia anterior (DESOCUPACION)
 
-        dd('estancia', $this->only([
-            'IdServicio',
-            'IdMedicoEnvia',
-            'Recibido',
-            'IdProducto',
-            'IdDiagnostico',
-            'IdUsuarioAuditoria',
-        ]));
-
-        // $this->Secuencia = null;
-        // $this->FechaOcupacion = null;
-        // $this->HoraOcupacion = null;
-        // $this->FechaDesocupacion = null;
-        // $this->HoraDesocupacion = null;
-        // $this->IdServicio = null;
-        // $this->IdCama = null;
-        // $this->DiasEstancia = null;
-        // $this->IdMedicoOrdena = null;
-        // $this->IdFacturacionServicio = null;
-        // $this->IdAtencion = null;
-        // $this->LlegoAlServicio = null;
-        // $this->idProducto = null;
-        // $this->IdMedicoOrdenaOrigen = null;
-        // $this->IdDiagnostico = null;
-        // $this->IdUsuarioAuditoria = null;
-
+        // Actualizar servicioEgreso en la atencion (Nota: actualizar al momento de ocupar/recibir la estancia)
+        // Liberar cama en la estancia anterior (Nota: liberar la cama al mometo de ocupar/recibir la estancia)
         return $this;
     }
 
+    public function deleteData()
+    {
+        $atencion = $this->atencion;
+
+        // LIBERAR CAMA
+        if($this->IdCama){
+            $camasDesocupadas = Cama::desocupar($atencion->IdPaciente);
+        }
+
+        // ESTANCIA ANTERIOR
+        $estanciaAnterior = $atencion->estancias()->firstWhere('Secuencia', $this->Secuencia-1);
+        if($estanciaAnterior) {
+            $estanciaAnterior->FechaDesocupacion = null;
+            $estanciaAnterior->HoraDesocupacion = null;
+            $estanciaAnterior->DiasEstancia = null;
+
+            if($estanciaAnterior->Recibido && $estanciaAnterior->IdCama) {
+                Cama::ocupar($estanciaAnterior->IdCama, $this->atencion->IdPaciente);
+            }
+            $estanciaAnterior->save();
+
+            // Actualizar servicioEgreso en la atencion
+            $atencion->update([
+                'IdServicioEgreso' => $estanciaAnterior->IdServicio,
+            ]);
+        }
+
+        $this->delete();
+        return true;
+    }
 
     public function ocupar($IdMedico)
     {
         $this->IdMedicoRecibe = $IdMedico;
         $this->Recibido = true;
-        $this->FechaOcupacion = now()->format('d-m-Y');
+        $this->FechaOcupacion = now()->format('Y-m-d');
         $this->HoraOcupacion = now()->format('H:i');
         $this->save();
 
@@ -274,7 +292,7 @@ class Estancia extends ModelSIGH {
     public function desocupar()
     {
         $this->FechaDesocupacion = now()->format('Y-m-d');
-        $this->HoraDesocupacion = now()->format('H:i:s');
+        $this->HoraDesocupacion = now()->format('H:i');
         $this->save();
     }
 }

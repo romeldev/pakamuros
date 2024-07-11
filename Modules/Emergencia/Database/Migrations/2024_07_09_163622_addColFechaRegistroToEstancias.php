@@ -19,6 +19,10 @@ class AddColFechaRegistroToEstancias extends Migration
             $table->dateTime('FechaOcupacion')->nullable()->change();
             $table->string('HoraOcupacion', 5)->nullable()->change();
         });
+
+        DB::connection('sigh')->statement("UPDATE AtencionesEstanciaHospitalaria SET
+            FechaRegistro = (CAST(FechaOcupacion AS DATETIME) + CAST(HoraOcupacion AS DATETIME))
+        ");
     }
 
     /**

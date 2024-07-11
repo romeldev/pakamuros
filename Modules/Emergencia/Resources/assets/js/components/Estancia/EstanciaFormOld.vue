@@ -49,6 +49,7 @@
                             hide-details="auto"
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
+                            @change="changeServicio()"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -108,13 +109,16 @@ export default {
             loading: false,
 
             form: new Form({
-                IdEstancia: null,
+                IdEstanciaHospitalaria: null,
                 IdAtencion: null,
                 IdMedicoEnvia: null,
+                MedicoEnvia: null,
                 IdServicio: null,
+                IdMedicoRecibe: null,
                 IdDiagnostico: null,
 
-                MedicoEnvia: null,
+                Diagnostico: null,
+                EsObservacionEmergencia: false,
             }),
 
             index: null,
@@ -163,6 +167,10 @@ export default {
             this.form.MedicoEnvia = medico.ApellidosNombres
         },
 
+        changeServicio() {
+            this.form.IdMedicoRecibe = null
+        },
+
         async openForm({action='create', item=null, index=null, config}){
             this.form.clear()
             this.form.reset()
@@ -200,7 +208,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
+                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstanciaHospitalaria}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

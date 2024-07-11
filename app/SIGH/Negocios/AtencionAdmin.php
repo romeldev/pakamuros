@@ -32,10 +32,7 @@ class AtencionAdmin extends Atencion {
 
     public $fechaHoraIngreso;
 
-
     public $isNew = false;
-
-    private $beforeIdCamaIngreso;
 
     private $beforeIdTipoFinanciamiento;
 
@@ -52,7 +49,6 @@ class AtencionAdmin extends Atencion {
     public function saveData($request)
     {
         $this->isNew = $this->IdAtencion==null;
-        $this->beforeIdCamaIngreso = $this->IdCamaIngreso;
         $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
 
         // 1.  guardar cuenta
@@ -362,8 +358,6 @@ class AtencionAdmin extends Atencion {
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
- 
-        $this->IdCamaIngreso = $request->IdCamaIngreso;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
 
         $this->IdServicioEgreso = $this->IdServicioIngreso;
@@ -457,9 +451,7 @@ class AtencionAdmin extends Atencion {
         $esTriaje = $this->ServicioIngreso->EsTriaje=='1';
 
         $this->EstanciaInicial->IdServicio = $this->IdServicioIngreso;
-        $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
-        $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
-        $this->EstanciaInicial->IdCama = $request->IdCamaIngreso;
+        $this->EstanciaInicial->FechaRegistro = $this->FechaHoraIngreso;
 
         if($request->IdTriaje) {
             $triaje = Triaje::find($request->IdTriaje);
@@ -471,29 +463,14 @@ class AtencionAdmin extends Atencion {
         if($esTriaje) {
             $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
             $this->EstanciaInicial->Recibido = true;
+            $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
+            $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
         }else {
             $this->EstanciaInicial->IdMedicoRecibe = null;
             $this->EstanciaInicial->Recibido = false;
         }
 
         $this->EstanciaInicial->save();
-
-        // dd('estanciaIngreso', $this->EstanciaInicial->toArray());
-
-        if($this->isNew){
-            if($this->EstanciaInicial->IdCama){
-                Cama::ocupar($this->EstanciaInicial->IdCama, $this->IdPaciente);
-            }
-        }else { //modo edicion
-            if($this->beforeIdCamaIngreso){
-                Cama::desocupar($this->IdPaciente);
-            }
-
-            if($this->EstanciaInicial->IdCama){
-                Cama::ocupar($this->IdPaciente, $this->EstanciaInicial->IdCama);
-            }
-        }
-        // dd('saveEstanciaIngreso', $this->estanciaInicial->toArray());
     }
 
     // OK

@@ -13,15 +13,18 @@ class CreateCatalogoServiciosView extends Migration
      */
     public function up()
     {
-        DB::statement('
+        DB::statement("
+        IF OBJECT_ID('CatalogoServiciosV', 'V') IS NULL
+            BEGIN
+            EXEC('
             CREATE VIEW CatalogoServiciosV AS
                 SELECT
                 IdProducto,
                 Codigo,
                 Nombre,
                 CodigoCpt
-                FROM SIGH..FactCatalogoServicios
-        ');
+                FROM SIGH..FactCatalogoServicios')            
+            END");
     }
 
     /**

@@ -11,15 +11,15 @@
             </v-card-title>
             <v-card-text class="pt-3">
                 <v-row>
-                    <!-- FechaHoraRecepcion -->
+                    <!-- FechaRegistro -->
                     <v-col cols="12">
                         <v-text-field dense outlined
                             type="datetime-local"
-                            label="Fecha Recepcion"
-                            v-model="form.FechaHoraRecepcion"
+                            label="Fecha de registro"
+                            v-model="form.FechaRegistro"
                             hide-details="auto"
-                            :error="form.errors.has('FechaHoraRecepcion')"
-                            :error-messages="form.errors.get('FechaHoraRecepcion')"
+                            :error="form.errors.has('FechaRegistro')"
+                            :error-messages="form.errors.get('FechaRegistro')"
                             :readonly="readonly"
                         ></v-text-field>
                     </v-col>
@@ -49,7 +49,6 @@
                             hide-details="auto"
                             :error="form.errors.has('IdServicio')"
                             :error-messages="form.errors.get('IdServicio')"
-                            @change="changeServicio()"
                             :readonly="readonly"
                         ></v-autocomplete>
                     </v-col>
@@ -109,16 +108,14 @@ export default {
             loading: false,
 
             form: new Form({
-                IdEstanciaHospitalaria: null,
+                IdEstancia: null,
                 IdAtencion: null,
-                IdMedicoEnvia: null,
-                MedicoEnvia: null,
                 IdServicio: null,
-                IdMedicoRecibe: null,
+                IdMedicoEnvia: null,
                 IdDiagnostico: null,
+                FechaRegistro: null,
 
-                Diagnostico: null,
-                EsObservacionEmergencia: false,
+                MedicoEnvia: null,
             }),
 
             index: null,
@@ -167,10 +164,6 @@ export default {
             this.form.MedicoEnvia = medico.ApellidosNombres
         },
 
-        changeServicio() {
-            this.form.IdMedicoRecibe = null
-        },
-
         async openForm({action='create', item=null, index=null, config}){
             this.form.clear()
             this.form.reset()
@@ -179,10 +172,10 @@ export default {
 
             if(action!='create'){
                 this.form.fill(item)
-                this.form.FechaHoraRecepcion = this.$moment(item.FechaHoraOcupacion).format('YYYY-MM-DDTHH:mm')
+                this.form.FechaRegistro = this.$moment(item.FechaRegistro).format('YYYY-MM-DDTHH:mm')
             }else{
                 this.form.IdAtencion = config.IdAtencion
-                this.form.FechaHoraRecepcion = this.$moment().format('YYYY-MM-DDTHH:mm')
+                this.form.FechaRegistro = this.$moment().format('YYYY-MM-DDTHH:mm')
 
                 //asignar medico automatico
                 if(this.$user().IdMedico){
@@ -208,7 +201,7 @@ export default {
                 this.form.clear()
 
                 const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstanciaHospitalaria}`
+                const url = method=='POST'? `/emergencia/estancias`: `/emergencia/estancias/${this.form.IdEstancia}`
                 const {data} = await this.form.submit(method, url)
                 // return
                 if( this.action== 'create'){

@@ -56,6 +56,12 @@ export default [
         props: { clave: "TiposEmpleados" },
     },
     {
+        path: "/spa/general/gestion-camas",
+        name: "general.gestion-camas",
+        component: require('./views/gestion-camas.vue').default,
+        props: { clave: "TiposEmpleados" },
+    },
+    {
         path: "/spa/general/catalogo-especialidades",
         name: "general.catalogo-especialidades",
         component: require('./views/catalogo-especialidades.vue').default,

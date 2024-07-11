@@ -105,7 +105,7 @@ export default {
             this.pagination.current_page = 1;
             await this.getRecordsByFilter();
         },
-        async getRecordsByFilter(newSearch = false) {
+        async getRecordsByFilter(newSearch = true) {
             if (newSearch) {
                 this.pagination.current_page = 1;
             }
