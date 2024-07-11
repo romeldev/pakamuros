@@ -93,6 +93,7 @@ class NotaReporteController extends Controller
             ->join('SIGH.dbo.Empleados as e', 'e.IdEmpleado', '=', 'EnfNotas.IdResponsable')
             ->with(['notasEvaluacion', 'notasIntervencion', 'notasDiagnosticos', 'notasPlanes'])
             ->first();
+       
         // dd($notaenfermeria);
         $atencion = Atencion::with('paciente')->where('IdAtencion', $notaenfermeria->IdAtencion)
             ->with(['paciente'])
