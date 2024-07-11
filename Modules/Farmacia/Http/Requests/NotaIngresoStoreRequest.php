@@ -163,16 +163,36 @@ class NotaIngresoStoreRequest extends FormRequest
                     $validator->errors()->add('RazonSocial', 'Ingresar un Comprobante valido');
                 }
                 $this->validateComprobantePago($validator);
-            } else {
                 $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
                 if (count($docs) > 1) {
                     $validator->errors()->add('Detalles', 'Las devoluciones se realizan un comprobante a la vez');
                 }
+            } else {
+                // $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+                // if (count($docs) > 1) {
+                //     $validator->errors()->add('Detalles', 'Las devoluciones se realizan un comprobante a la vez');
+                // }
                 $this->validateCuenta($validator);
             }
+            $this->validateFarmDoc($validator);
             if (!isset($this->FechaRecepcion)) {
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
+        }
+    }
+
+    public function validateFarmDoc($validator)
+    {
+        $IdsAlmacen = array_unique(Arr::pluck($this->Detalles, 'IdAlmacenOrigen'));
+        if (count($IdsAlmacen) > 1) {
+            $validator->errors()->add('Detalles', 'Las devoluciones se realizan una farmacia a la vez');
+        } else if ($IdsAlmacen[0] != $this->IdAlmacenDestino) {
+            $validator->errors()->add('Detalles', 'Farmacia debe ser igual a la farmacia destino');
+        }
+        $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
+        if (count($comprobantes) > 1) {
+            $validator->errors()->add('Detalles', 'Las salidas que tienen comprobante de pago deben hacerse una a la vez');
         }
     }
 
