@@ -616,7 +616,6 @@ export default {
         this.meta = data;
         this.IdServicioArchivo = data.idArchivoClinico['ValorInt'];
         this.loadedMeta = true;
-        console.log('meta::'+JSON.stringify(this.meta));
       } catch (error) {
         this.$toast("error", error.message);
       } finally {
