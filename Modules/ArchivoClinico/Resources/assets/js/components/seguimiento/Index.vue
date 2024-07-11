@@ -5,16 +5,12 @@
                 <v-col cols="12" class="d-flex">
                     <v-icon left>{{ icon }}</v-icon>{{ title }}
                     <v-spacer></v-spacer>
-                    <!--v-btn color="primary" small rounded @click="clickCrud()">
-                        <v-icon left>mdi-plus</v-icon>
-                        Nuevo
-                    </v-btn-->
                 </v-col>
             </v-row>
         </v-card-title>
         <v-card-text class="px-0 py-0">
             <v-row class="pa-3">
-                 <!-- CITA -->
+
                  <v-col cols="12" sm="6" class="pr-0">
                         <v-card outlined>
                             <v-card-subtitle class="d-flex py-2">
@@ -23,8 +19,6 @@
                             <v-divider class="my-0"></v-divider>
                             <v-card-text>
                                 <v-row>
-                                    <!-- IdTipoServicio -->
-                                    
                                     <v-col cols="5" class="pb-0 pr-0">
                                         <v-text-field dense outlined
                                             v-model="form.NroHistoria"
@@ -76,7 +70,6 @@
                             <v-divider class="my-0"></v-divider>
                             <v-card-text>
                                 <v-row>
-                                    <!-- IdFuenteFinanciamiento -->
                                     <v-col cols="10" class="pb-0 pr-0">
                                         <v-text-field dense outlined
                                                     label="Paciente"
@@ -85,7 +78,6 @@
                                                     hide-details="auto"
                                         />
                                     </v-col>
-                                    <!-- IdTipoFinanciamiento -->
                                     <v-col cols="2" class="pb-0">
                                         <v-text-field dense outlined
                                                     label="Edad"
@@ -162,7 +154,6 @@
                         </v-card>
                     </v-col>
             </v-row>
-            <!--v-row-->
                 <v-data-table v-if="atenciones.length>0" :headers="headersAtenciones" :items="atenciones"  class="mb-2"
                     mobile-breakpoint="0" :items-per-page="5" density="compact">
                     <template v-slot:[`item.CitaMotivo`]="{ item }">
@@ -183,7 +174,6 @@
                         </template>
                     </template>
                 </v-data-table>
-            <!--/v-row-->
         </v-card-text>
         <EstadoCuenta ref="estadoCuenta"/>
     </v-card>
@@ -227,8 +217,6 @@ export default {
                 IdDocIdentidad: null,
 
             },
- 
-            //Paciente2: [],
 
             headers: [
                 
@@ -256,12 +244,6 @@ export default {
 
             atenciones: [],
 
-
-            items: [],
-            page: 1,
-            pageCount: 0,
-            itemsPerPage: 10,
-            pageOptions: [10, 25, 50, 100],
         };
     },
     mounted() {
