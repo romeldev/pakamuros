@@ -9,6 +9,13 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+            <v-btn small icon color="success" class="ml-3"
+                @click="$refs.siga.open()"
+                v-if="$canItem('CatalogoBienes', 'Modificar')"
+            >
+                <v-icon>mdi-microsoft-excel</v-icon>
+            </v-btn>
+            <ModalSiga ref="siga" />
 
             <v-spacer></v-spacer>
         </v-card-title>
@@ -135,7 +142,11 @@
 </template>
 
 <script>
+import ModalSiga from "./ModalSiga.vue"
 export default {
+    components: {
+        ModalSiga,
+    },
     data() {
         return {
             icon: 'mdi-table',
