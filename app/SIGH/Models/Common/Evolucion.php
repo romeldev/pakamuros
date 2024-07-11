@@ -10,14 +10,14 @@ use Modules\ConsultaExterna\Models\AtencionProcedimiento;
 use Modules\Enfermeria\Models\SignoVital;
 
 class Evolucion extends ModelBase {
+
+    use Compoships;
+
     protected $table = 'SISJAEN.dbo.evoluciones';
 
     protected $primaryKey = 'IdEvolucion';
 
     public $timestamps = false;
-
-    use Compoships;
-
 
     protected $fillable = [
         'IdAtencion',

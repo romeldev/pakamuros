@@ -41,6 +41,8 @@ class FarmPreVenta extends ModelSIGH
         'FechaCreacion',
         'FechaModificacion',
         'HoraCreacion',
+        'DocIdentidadExt',
+        'PacienteExt',
     ];
 
     protected $casts = [
@@ -193,6 +195,8 @@ class FarmPreVenta extends ModelSIGH
         $this->idUsuario = auth()->id();
         $this->idEstadoPreventa = 1;
         $this->FechaHoraPrescribe = $FechaHoraPrescribe->format('Y-m-d H:i:s');
+        $this->DocIdentidadExt = $request->DocIdentidadExt;
+        $this->PacienteExt = $request->PacienteExt;
         if (isset($this->idPreventa)) {
             $this->idUsuarioModifica = auth()->id();
             $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
