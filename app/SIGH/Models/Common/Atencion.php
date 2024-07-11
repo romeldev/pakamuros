@@ -52,6 +52,7 @@ use Awobaz\Compoships\Database\Eloquent\Relations\BelongsTo;
 use Modules\CentroQuirurgico\Models\Programacion as ProgramacionCqx;
 use Modules\Enfermeria\Models\SignoVital;
 use App\SIGH\Models\Maestra\TipoServicio;
+use Modules\Emergencia\Models\EvolucionActual;
 
 class Atencion extends ModelSIGH
 {
@@ -696,11 +697,24 @@ class Atencion extends ModelSIGH
         return $this->hasOne(AtencionMaterna::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
-    public function evolucionActual()
+    public function ultimaEvolucion()
     {
         return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
             ->orderByDesc('SecuenciaEstancia')
-            ->orderByDesc('IdEvolucion');
+            ->orderByDesc('IdEvolucion')
+            ->withDefault();
+    }
+
+    // public function evolucionActual()
+    // {
+    //     return $this->hasOne(Evolucion::class, 'IdAtencion', 'IdAtencion')
+    //         ->orderByDesc('SecuenciaEstancia')
+    //         ->orderByDesc('IdEvolucion');
+    // }
+
+    public function evolucionActual()
+    {
+        return $this->hasOne(EvolucionActual::class, 'IdAtencion', 'IdAtencion')->withDefault();
     }
 
     public function evolucionCero()

@@ -133,6 +133,11 @@ class EstanciaActual extends ModelSIGH {
         return $this->belongsTo(Cama::class, 'IdCama', 'IdCama')->withDefault();
     }
 
+    public function diagnostico()
+    {
+        return $this->belongsTo(Diagnostico::class, 'IdDiagnostico', 'IdDiagnostico')->withDefault();
+    }
+
     public function atencion()
     {
         return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion');

@@ -204,6 +204,18 @@ export default {
         }
     },
 
+    watch: {
+        'form.IdServicio': (val) => {
+            localStorage.setItem('Emergencia.Atenciones.IdServicio', val)
+        },
+    },
+
+    created() {
+        if(localStorage.getItem('Emergencia.Atenciones.IdServicio')) {
+            this.form.IdServicio = parseInt(localStorage.getItem('Emergencia.Atenciones.IdServicio'))
+        }
+    },
+
     computed: {
         ...mapState({
             servicios: state => state.repo.maestras.servicios,

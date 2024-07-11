@@ -36,6 +36,26 @@ class Cama extends ModelSIGH {
         'IdPaciente' => 'integer',
     ];
 
+    public function getIdServicioActualAttribute()
+    {
+        return $this->IdServicioUbicacionActual;
+    }
+
+    public function setIdServicioActualAttribute($value)
+    {
+        $this->attributes['IdServicioUbicacionActual'] = $value;
+    }
+
+    public function getIdEstadoAttribute()
+    {
+        return $this->IdEstadoCama;
+    }
+
+    public function setIdEstadoAttribute($value)
+    {
+        $this->attributes['IdEstadoCama'] = $value;
+    }
+
     public function paciente()
     {
         return $this->belongsTo(Paciente::class, 'IdPaciente', 'IdPaciente')->withDefault();
@@ -56,7 +76,17 @@ class Cama extends ModelSIGH {
         return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
     }
 
+    public function estado()
+    {
+        return $this->belongsTo(EstadoCama::class, 'IdEstadoCama', 'IdEstadoCama')->withDefault();
+    }
+
     public function servicioPropietario()
+    {
+        return $this->belongsTo(Servicio::class, 'IdServicioPropietario', 'IdServicio')->withDefault();
+    }
+
+    public function servicioActual()
     {
         return $this->belongsTo(Servicio::class, 'IdServicioPropietario', 'IdServicio')->withDefault();
     }

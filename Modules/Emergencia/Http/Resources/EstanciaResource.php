@@ -37,7 +37,7 @@ class EstanciaResource extends JsonResource
             'Diagnostico' => optional($this->Diagnostico)->Descripcion,
             'CodigoDiagnostico' => optional($this->Diagnostico)->CodigoCIE10,
             'IdTipoServicio' => $this->Servicio->IdTipoServicio,
-            'Cama' => $this->IdCama? new CamaResource($this->Cama) : null,
+            'Cama' => new EstanciaCamaResource($this->Cama),
         ];
     }
 }

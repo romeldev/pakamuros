@@ -39,7 +39,7 @@
 </template>
 
 <script>
-import { mapState, mapGetters } from 'vuex'
+import { mapState } from 'vuex'
 
 export default {
 
@@ -47,10 +47,7 @@ export default {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
             estancias: (state) => state.emergencia.atencion.estancias,
-        }),
-
-        ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL'
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
         }),
 
         paciente() {
