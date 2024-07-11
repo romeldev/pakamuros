@@ -42,7 +42,6 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
             ])->orderBy('IdNumerador')->first();
 
             $NroHistoriaClinica = $generador->NroHistoriaClinica+1;
-            //$generador->update(['NroHistoriaClinica' => $NroHistoriaClinica+1]);
             $generador->update(['NroHistoriaClinica' => $NroHistoriaClinica]);
         }
 
