@@ -40,4 +40,9 @@ class CommonController extends Controller
 
         return response()->json($meta);
     }
+
+    public function regularizarCodigosSiga(Request $request)
+    {
+        dd($request->file);
+    }
 }

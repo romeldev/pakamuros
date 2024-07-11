@@ -43,8 +43,9 @@ class AltaResource extends JsonResource
             }),
 
             'Servicio' => $this->Atencion->ServicioEgreso->Nombre,
-            'Cama' => $this->Atencion->Camaegreso->Codigo,
+            'Cama' => $this->Atencion->CamaEgreso->Codigo,
             'Medico' => $this->Atencion->MedicoEgreso->Empleado->ApellidosNombres,
+            'TieneAlta' => $this->Atencion->TieneAlta,
         ];
     }
 }

@@ -62,6 +62,8 @@
                         </template>
                     </v-list-item-group>
                 </v-list>
+
+                
             </v-card>
         </v-col>
 
@@ -148,13 +150,13 @@ export default {
             atencion: state => state.emergencia.atencion.atencion,
             evoluciones: state => state.emergencia.atencion.evoluciones,
             estancias: state => state.emergencia.atencion.estancias,
+            estanciaActual: state => state.emergencia.atencion.estanciaActual,
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
             evolucionCero: 'emergencia/atencion/GET_EVOLUCION_CERO',
         }),
 

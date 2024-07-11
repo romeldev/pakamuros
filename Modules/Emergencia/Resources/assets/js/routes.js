@@ -53,7 +53,7 @@ export default [
             {
                 path: "egreso",
                 name: "emer.atencion.egreso",
-                component: require('@moduleEmer/views/atencion/egreso').default,
+                component: require('./views/atencion/egreso.vue').default,
             },
             {
                 path: "evoluciones/:IdEvolucion",

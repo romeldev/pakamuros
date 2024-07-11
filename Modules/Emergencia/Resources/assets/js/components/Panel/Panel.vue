@@ -1,5 +1,5 @@
 <template>
-    <v-card flat>
+    <v-card flat tile>
         <v-card-subtitle class="emergencia white--text" dark>
             <v-row no-gutters>
                 <v-col cols="12" class="d-flex">
@@ -12,8 +12,6 @@
                         <v-icon left>mdi-cash</v-icon>
                         {{atencion.IdCuenta}}
                     </v-chip>
-
-
 
                     <span class="pt-1">
                         <b>{{ menu.text }}</b>
@@ -41,7 +39,6 @@
                     </v-btn>
 
                     <template v-for="(menu, key) in menus">
-
                         <v-btn icon dark v-if="menu.path=='emer.atencion.evolucion'"
                             :key="key"
                             :to="defaultRouteEvolucion"
@@ -117,13 +114,13 @@ export default {
         ...mapState({
             atencion: (state) => state.emergencia.atencion.atencion,
             paciente: (state) => state.emergencia.atencion.paciente,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
 
             navigationLoading: state => state.config.navigationLoading,
             navigationIdEvolucion: state => state.config.navigationIdEvolucion,
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
             evolucionActual: 'emergencia/atencion/GET_EVOLUCION_ACTUAL',
         }),
 

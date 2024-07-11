@@ -20,9 +20,14 @@ class EstanciaController extends Controller
             'IdAtencion' => 'required'
         ]);
 
-        // $atencion = Atencion::find($request->IdAtencion);
         $data = Estancia::where('IdAtencion', $request->IdAtencion)
-            ->with(['medicoEnvia.empleado', 'medicoRecibe.empleado', 'servicio', 'cama', 'diagnostico'])
+            ->with([
+                'MedicoEnvia.empleado',
+                'MedicoRecibe.empleado',
+                'Servicio',
+                'Cama',
+                'Diagnostico'
+            ])
             ->orderBy('Secuencia', 'desc')->get();
 
         return EstanciaResource::collection($data);
@@ -33,9 +38,6 @@ class EstanciaController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $estancia = (new Estancia())->saveData($request);
-            // $estancia = new EstanciaAdmin();
-            // $estancia->saveData($request);
-            // return new EstanciaResource($estancia);
             DB::connection('sigh')->commit();
             return new EstanciaResource($estancia);
         } catch (\Exception $e) {
