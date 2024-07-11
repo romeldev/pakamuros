@@ -86,6 +86,16 @@ class Estancia extends ModelSIGH {
         return $this->attributes['IdEstanciaHospitalaria'] = $value;
     }
 
+    public function setFechaHoraOcupacionAttribute($value)
+    {
+        if(!$value instanceof Carbon){
+            $value = Carbon::parse($value);
+        }
+
+        $this->FechaOcupacion = $value->format('Y-m-d');
+        $this->HoraOcupacion = $value->format('H:i');
+    }
+
     public function getFechaHoraOcupacionAttribute()
     {
         if($this->FechaOcupacion) {
