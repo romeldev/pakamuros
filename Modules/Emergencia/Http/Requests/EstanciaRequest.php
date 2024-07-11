@@ -81,7 +81,8 @@ class EstanciaRequest extends FormRequest
         $errors = null;
         $lastServicio = $atencion->estancias()->orderBy('Secuencia', 'desc')->first();
 
-        $fechaHoraServicioActual = Carbon::parse($lastServicio->FechaOcupacion->format('d-m-Y').' '.$lastServicio->HoraOcupacion);
+        // $fechaHoraServicioActual = Carbon::parse($lastServicio->FechaOcupacion->format('d-m-Y').' '.$lastServicio->HoraOcupacion);
+        $fechaHoraServicioActual = $lastServicio->FechaRegistro;
 
         $fechaHoraRecepcion = Carbon::parse($this->FechaHoraRecepcion);
         // dd($fechaHoraServicioActual->format('d-m-Y H:i'), $fechaHoraRecepcion->format('d-m-Y H:i'));
