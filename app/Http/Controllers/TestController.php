@@ -10,6 +10,7 @@ use App\SIGH\Models\Common\EstanciaActual;
 use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
 use Modules\Enfermeria\Models\Egreso24Detalle;
@@ -25,29 +26,8 @@ class TestController extends Controller
     public function index(Request $request)
     {
 
-        // $estancia = EstanciaActual::whereNotNull('FechaDesocupacion')
-        // ->whereNotNull('IdMedicoOrdena')
-        // ->whereNotNull('IdMedicoOrdenaOrigen')
-        // ->first();
-
-        $estancia = EstanciaActual2::whereNotNull('FechaDesocupacion')
-        ->whereNotNull('IdMedicoOrdena')
-        ->whereNotNull('IdMedicoOrdenaOrigen')
-        ->first();
-
-        // $estancia->Recibido = true;
-        // $estancia->save();
-
-        dd([
-            'Recibido' => $estancia->Recibido,
-            'IdEstancia' => $estancia->IdEstancia,
-            'IdMedicoEnvia' => $estancia->IdMedicoEnvia,
-            'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
-            'MedicoEnvia' => $estancia->MedicoEnvia->toArray(),
-            'MedicoRecibe' => $estancia->MedicoRecibe->toArray(),
-            'Servicio' => $estancia->Servicio->toArray(),
-            'Atencion' => $estancia->Atencion->toArray(),
-        ], $estancia->toArray());
+        $triaje = Triaje::find(39818);
+        dd('hola', $triaje->Usuario->Medico->IdMedico);
     }
 
 

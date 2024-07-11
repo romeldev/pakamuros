@@ -28,7 +28,7 @@
                     </v-list-item>
                 </v-list>
             </v-menu>
-            <v-btn
+            <!--v-btn
                 v-if="existeHistorial"
                 @click="$refs.solicitudHistory.open()"
                 color="warning"
@@ -36,8 +36,8 @@
                 x-small
                 dark
             >
-              <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
-            </v-btn>
+              <v-icon>mdi-timeline</v-icon>
+            </v-btn-->
 
         </v-card-subtitle>
 

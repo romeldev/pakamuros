@@ -84,7 +84,8 @@ export default {
     computed: {
 
         evoluciones_() {
-            return this.evoluciones.sort((a, b) => new Date(a.Fecha) - new Date(b.Fecha));
+            return this.evoluciones;
+            //return this.evoluciones.sort((a, b) => new Date(a.Fecha) - new Date(b.Fecha));
         }
 
     },
