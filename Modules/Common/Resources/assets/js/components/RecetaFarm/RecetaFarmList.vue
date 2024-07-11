@@ -14,14 +14,14 @@
                 <v-icon left>mdi-plus</v-icon>
                 Nuevo
             </v-btn>
-            <v-btn
+            <v-btn v-if="existeHistorial"
                 @click="$refs.recetaHistory.open()"
                 color="warning"
                 fab
                 x-small
                 dark
             >
-              <v-icon>mdi-timeline</v-icon><!-- mdi-history -->
+              <v-icon>mdi-timeline</v-icon>
             </v-btn>
         </v-card-subtitle>
 
@@ -146,7 +146,13 @@ export default {
     },
 
     mounted() {
-        // this.getData()
+    },
+
+    computed:{
+
+        existeHistorial(){
+            return this.evoluciones.some(item => item.RecetasFarm.length > 0);
+        }
     },
 
     methods: {

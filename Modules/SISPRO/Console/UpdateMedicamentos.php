@@ -35,8 +35,7 @@ class UpdateMedicamentos extends Command
      */
     public function __construct()
     {
-        parent::__construct();
-        $this->catalogoSis = new CatalogoSis();
+        parent::__construct();        
     }
 
     /**
@@ -47,7 +46,8 @@ class UpdateMedicamentos extends Command
     public function handle()
     {
         ini_set('memory_limit', '-1');
-
+        $this->catalogoSis = new CatalogoSis();
+        
         $medicamentos = Medicamento::orderBy('IdMedicamento')->whereNull('FechaActualiza')->get();
 
         foreach ($medicamentos as $medicamento) {
