@@ -281,15 +281,6 @@ class Estancia extends ModelSIGH {
         $this->Recibido = true;
         $this->FechaOcupacion = now()->format('Y-m-d');
         $this->HoraOcupacion = now()->format('H:i');
-
-
-        // dd($this->only([
-        //     'IdMedicoRecibe',
-        //     'Recibido',
-        //     'FechaOcupacion',
-        //     'HoraOcupacion',
-        // ]));
-
         $this->save();
 
         $estanciaPrevia = $this->Atencion->Estancias()->where('Secuencia', $this->Secuencia-1)->first();
@@ -301,7 +292,7 @@ class Estancia extends ModelSIGH {
     public function desocupar()
     {
         $this->FechaDesocupacion = now()->format('Y-m-d');
-        $this->HoraDesocupacion = now()->format('H:i:s');
+        $this->HoraDesocupacion = now()->format('H:i');
         $this->save();
     }
 }
