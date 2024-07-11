@@ -13,17 +13,19 @@ class CreateDocumentosTable extends Migration
      */
     public function up()
     {
-        Schema::connection('doc')->create('Documentos', function (Blueprint $table) {
-            $table->id('IdDocumento');
-            $table->datetime('FechaCreacion');
-            $table->datetime('FechaActualizacion')->nullable();
-            $table->text('Original')->nullable();
-            $table->text('Firmado')->nullable();
-            $table->string('DocumentableId')->nullable();
-            $table->text('DocumentableType')->nullable();
-            $table->json('Config')->nullable();
-            $table->string('Uuid')->nullable();
-        });
+        if (!Schema::connection('doc')->hasTable('Documentos')) {
+            Schema::connection('doc')->create('Documentos', function (Blueprint $table) {
+                $table->id('IdDocumento');
+                $table->datetime('FechaCreacion');
+                $table->datetime('FechaActualizacion')->nullable();
+                $table->text('Original')->nullable();
+                $table->text('Firmado')->nullable();
+                $table->string('DocumentableId')->nullable();
+                $table->text('DocumentableType')->nullable();
+                $table->json('Config')->nullable();
+                $table->string('Uuid')->nullable();
+            });
+        }
     }
 
     /**
