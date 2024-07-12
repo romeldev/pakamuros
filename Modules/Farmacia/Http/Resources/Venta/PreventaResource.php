@@ -46,6 +46,7 @@ class PreventaResource extends JsonResource
             'Usuario'               => $this->vendedor->FullName,
             'DocumentoNumero'       => $this->movimientoVenta->movimiento->DocumentoNumero ?? null,
             'DocumentoIdtipo'       => $this->movimientoVenta->movimiento->DocumentoIdtipo ?? null,
+            'IdFactDocIdent'        => $this->IdFactDocIdent,
             'DocIdentidadExt'       => $this->DocIdentidadExt,
             'PacienteExt'           => $this->PacienteExt,
             'Detalles'              => PreventaDetalleResource::collection($this->detalles),
