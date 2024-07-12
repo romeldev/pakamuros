@@ -268436,7 +268436,7 @@ var render = function render() {
     }
   }, [_c("v-file-input", {
     attrs: {
-      label: "ARCHIVO",
+      label: "CATALOGO DE PRODUCTOS FARMACEUTICOS",
       outlined: "",
       dense: "",
       "show-size": "",

@@ -7,7 +7,7 @@
             <v-card-text class="align-center justify-center">
                 <v-row>
                     <v-col cols="12">
-                        <v-file-input v-model="form.file" label="ARCHIVO" outlined dense show-size
+                        <v-file-input v-model="form.file" label="CATALOGO DE PRODUCTOS FARMACEUTICOS" outlined dense show-size
                             accept=".xls, .xlsx, application/vnd.ms-excel, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
                             @change="handleFileUpload($event)" hide-details="auto"
                             :error-messages="form.errors.get('file')">
