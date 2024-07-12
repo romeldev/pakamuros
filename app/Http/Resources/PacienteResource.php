@@ -20,6 +20,7 @@ class PacienteResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'IdEstadoCivil' => $this->IdEstadoCivil,
             'IdTipoSexo' => $this->IdTipoSexo,
+            'IdFactDocIdent' => $this->TipoDocIdentidad->DocumentoFact->id,
             'Sexo' => needle($this->TipoSexo)->Descripcion,
             'Edad' => $Edad->Edad,
             'TipoEdad' => $Edad->TipoEdad,

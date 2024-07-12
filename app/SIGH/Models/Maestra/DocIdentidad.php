@@ -3,6 +3,7 @@
 namespace App\SIGH\Models\Maestra;
 
 use App\Models\ModelSIGH;
+use Modules\Caja\Models\FactIdenDoc;
 
 class DocIdentidad extends ModelSIGH {
 
@@ -34,5 +35,10 @@ class DocIdentidad extends ModelSIGH {
                 'text'  => $item->Descripcion
             ];
         });
+    }
+
+    public function documentoFact()
+    {
+        return $this->hasOne(FactIdenDoc::class, 'sigh_doc_id', 'IdDocIdentidad')->withDefault();
     }
 }
