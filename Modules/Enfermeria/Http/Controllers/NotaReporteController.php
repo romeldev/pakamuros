@@ -108,12 +108,13 @@ class NotaReporteController extends Controller
             ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
 
-        $ups = Estancia::select('us.descripcion', 's.Nombre')
-            ->join('servicios as s', 'AtencionesEstanciaHospitalaria.IdServicio', '=', 's.IdServicio')
-            ->join('Especialidades as e', 's.IdEspecialidad', '=', 'e.IdEspecialidad')
-            ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
-            ->where('AtencionesEstanciaHospitalaria.IdAtencion', $atencion->IdAtencion)
-            ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
+        $ups = Estancia::select( 's.Nombre')
+            ->join('Servicios as s', 'AtencionesEstanciaHospitalaria.IdServicio', '=', 's.IdServicio')
+       //     ->join('Especialidades as e', 's.IdEspecialidad', '=', 'e.IdEspecialidad')
+         //   ->join('UPServicios as us', 'us.IdUPS', '=', 'e.IdUps')
+            ->where('s.IdServicio', $notaenfermeria->IdServicio)
+            ->groupBy('s.Nombre')
+         //   ->orderBy('AtencionesEstanciaHospitalaria.IdEstanciaHospitalaria', 'desc')
             ->first();
         $servicios = Estancia::select('ts.descripcion')
             ->join('servicios as s', 'AtencionesEstanciaHospitalaria.IdServicio', '=', 's.IdServicio')
