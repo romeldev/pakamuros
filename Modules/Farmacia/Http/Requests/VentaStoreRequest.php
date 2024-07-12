@@ -41,6 +41,7 @@ class VentaStoreRequest extends FormRequest
             #D
             'IdPrescriptor'           => $IsVentaD ? 'required' : 'nullable',
             #P
+            'IdFactDocIdent'          => $IsPreVenta ? 'required' : 'nullable',
             'DocIdentidadExt'         => $IsPreVenta ? 'required' : 'nullable',
             'PacienteExt'             => $IsPreVenta ? 'required' : 'nullable',
             #P,D,N
