@@ -66,15 +66,19 @@ class CommonController extends Controller
             $insumos = $insumos->merge($temp);
         }
         $total = $records->count();
+        $fixed = collect();
         foreach ($records as $key => $record) {
             $insumo = $insumos->where('Codigo',  $record['cod_sismed'])->first();
             if (empty($insumo)) continue;
+            if ($insumo->CodigoSiga != $record['codigo_siga']) {
+                $fixed->push($record);
+            }
             $insumo->CodigoSiga = $record['codigo_siga'];
             $insumo->save();
             $progreso = (($key + 1) / $total) * 100;
             event(new RegenerarCodigoSigaEvent($progreso));
         }
 
-        return response()->json('Ok');
+        return response()->json($fixed);
     }
 }
