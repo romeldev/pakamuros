@@ -67,3 +67,9 @@ Broadcast::channel('farmacia', function ($user) {
         return $user->datos();
     }
 });
+
+Broadcast::channel('common', function ($user) {
+    if (auth()->check()) {
+        return $user->datos();
+    }
+});

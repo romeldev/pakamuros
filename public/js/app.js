@@ -100698,7 +100698,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   },
   watch: {
     'form.IdServicio': function formIdServicio(val) {
-      localStorage.setItem('Emergencia.Atenciones.IdServicio', val);
+      if (val) {
+        localStorage.setItem('Emergencia.Atenciones.IdServicio', val);
+      } else {
+        localStorage.removeItem('Emergencia.Atenciones.IdServicio');
+      }
     }
   },
   created: function created() {
@@ -133079,22 +133083,35 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       dialog: false,
       resolve: null,
       form: new Form({
+        Porcentaje: null,
         file: null,
         fileName: null,
         service: 'regularizarCodigosSiga'
       })
     };
   },
+  created: function created() {
+    this.connectSocket();
+  },
+  beforeDestroy: function beforeDestroy() {
+    Echo.leave("common");
+  },
   methods: {
-    open: function open() {
+    connectSocket: function connectSocket() {
       var _this = this;
+      Echo["private"]("common").listen(".regenerar-codigo-siga", function (e) {
+        _this.echoAction(e);
+      });
+    },
+    open: function open() {
+      var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              _this.dialog = true;
+              _this2.dialog = true;
               return _context.abrupt("return", new Promise(function (resolve) {
-                _this.resolve = resolve;
+                _this2.resolve = resolve;
               }));
             case 2:
             case "end":
@@ -133105,6 +133122,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     },
     close: function close(value) {
       this.dialog = false;
+      this.form.clear();
+      this.form.reset();
       this.resolve(value);
     },
     handleFileUpload: function handleFileUpload(event) {
@@ -133115,17 +133134,17 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       }
     },
     save: function save() {
-      var _this2 = this;
+      var _this3 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee2() {
         var formData, dataTemp, _i, _Object$keys, key, _yield$axios$post, data, _error$response, errors;
         return _regeneratorRuntime().wrap(function _callee2$(_context2) {
           while (1) switch (_context2.prev = _context2.next) {
             case 0:
               _context2.prev = 0;
-              _this2.form.errors.clear();
-              _this2.form.busy = true;
+              _this3.form.errors.clear();
+              _this3.form.busy = true;
               formData = new FormData();
-              dataTemp = _this2.form.data();
+              dataTemp = _this3.form.data();
               for (_i = 0, _Object$keys = Object.keys(dataTemp); _i < _Object$keys.length; _i++) {
                 key = _Object$keys[_i];
                 if (dataTemp[key] != null) {
@@ -133141,21 +133160,21 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
             case 8:
               _yield$axios$post = _context2.sent;
               data = _yield$axios$post.data;
-              _this2.$emit("submited", data);
-              _this2.close();
+              _this3.$emit("submited", data);
+              _this3.close();
               _context2.next = 18;
               break;
             case 14:
               _context2.prev = 14;
               _context2.t0 = _context2["catch"](0);
               if ((_context2.t0 === null || _context2.t0 === void 0 || (_error$response = _context2.t0.response) === null || _error$response === void 0 ? void 0 : _error$response.status) === 422) {
-                errors = _this2.form.extractErrors(_context2.t0.response);
-                _this2.form.errors.set(errors);
+                errors = _this3.form.extractErrors(_context2.t0.response);
+                _this3.form.errors.set(errors);
               }
-              _this2.$toast2('error', _context2.t0);
+              _this3.$toast2('error', _context2.t0);
             case 18:
               _context2.prev = 18;
-              _this2.form.busy = false;
+              _this3.form.busy = false;
               return _context2.finish(18);
             case 21:
             case "end":
@@ -133163,6 +133182,19 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee2, null, [[0, 14, 18, 21]]);
       }))();
+    },
+    echoAction: function echoAction(_ref) {
+      var progreso = _ref.progreso;
+      this.form.Porcentaje = progreso;
+    },
+    colorPorcentaje: function colorPorcentaje(porcentaje) {
+      if (porcentaje >= 100) {
+        return 'success';
+      } else if (porcentaje >= 50) {
+        return 'warning';
+      } else {
+        return 'error';
+      }
     }
   }
 });
@@ -268424,7 +268456,30 @@ var render = function render() {
       },
       expression: "form.file"
     }
-  })], 1)], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
+  })], 1), _vm._v(" "), !_vm.isNull(_vm.form.Porcentaje) ? _c("v-col", {
+    attrs: {
+      cols: "12"
+    }
+  }, [_c("v-progress-linear", {
+    attrs: {
+      color: _vm.colorPorcentaje(_vm.form.Porcentaje),
+      height: "20"
+    },
+    scopedSlots: _vm._u([{
+      key: "default",
+      fn: function fn(_ref) {
+        var value = _ref.value;
+        return [_c("strong", [_vm._v(_vm._s(Math.ceil(value)) + "%")])];
+      }
+    }], null, false, 3002676263),
+    model: {
+      value: _vm.form.Porcentaje,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "Porcentaje", $$v);
+      },
+      expression: "form.Porcentaje"
+    }
+  })], 1) : _vm._e()], 1)], 1), _vm._v(" "), _c("v-card-actions", [_c("v-btn", {
     attrs: {
       elevation: "0",
       label: "",
