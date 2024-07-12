@@ -62,6 +62,9 @@ class AtencionController extends Controller
         //     return $query->where('IdServicioEgreso', $request->IdServicio);
         // });
 
+        $query->when($request->SoloSinEgreso==='1', function($q) {
+            $q->whereNotNull('FechaEgreso');
+        });
 
         $query->when($request->IdServicio, function($q) use($request){
             $q->whereHas('EstanciaActual', function($q) use($request){

@@ -470,6 +470,11 @@ class AtencionAdmin extends Atencion {
             $this->EstanciaInicial->Recibido = false;
         }
 
+        // $esTopico = $this->ServicioIngreso->EsTopico;
+        // if($esTopico) {
+        //     $this->EstanciaInicial->FechaHoraOcupacion = now();
+        // }
+
         $this->EstanciaInicial->save();
     }
 
