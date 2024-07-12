@@ -109,10 +109,16 @@
                         </v-col>
                         <template v-if="form.TipoVenta == 'P'">
                             <v-col cols="2">
-                                <v-text-field label="Doc Identidad" hide-details="auto" dense outlined
+                                <v-autocomplete label="Tipo Doc." hide-details="auto" dense outlined
+                                    :readonly="readonly" v-model="form.IdFactDocIdent" :items="factDocsIdent"
+                                    :loading="form.busy" :error-messages="form.errors.get('IdFactDocIdent')">
+                                </v-autocomplete>
+                            </v-col>
+                            <v-col cols="2">
+                                <v-text-field label="Doc Identidad" hide-details="auto" dense outlined class="doc-input"
                                     v-model="form.DocIdentidadExt" :loading="form.busy" :readonly="readonly"
-                                    :error-messages="form.errors.get('DocIdentidadExt')"
-                                    @keydown.enter="consultaFiliacionSis()">
+                                    :error-messages="form.errors.get('DocIdentidadExt')" :type="docReglas.type"
+                                    :rules="docReglas.rules" @keydown.enter="consultaFiliacionSis()">
                                     <template #append>
                                         <v-btn
                                             v-if="!isNull(form.DocIdentidadExt) && isNull(form.PacienteExt) && form.DocIdentidadExt.length == 8"
@@ -294,6 +300,7 @@ export default {
             IdPaciente: null,
             NroHistoriaClinica: null,
             Paciente: null,
+            IdFactDocIdent: '1',
             DocIdentidadExt: null,
             PacienteExt: null,
             FechaHoraPrescribe: moment().format("YYYY-MM-DDTHH:mm"),
@@ -321,6 +328,7 @@ export default {
             tiposRecetas: state => state.farmacia.maestras.meta.tiposRecetas || [],
             tiposVenta: state => state.farmacia.maestras.meta.tiposVenta || [],
             tiposDocumento: state => state.farmacia.maestras.meta.tiposDocumento || [],
+            factDocsIdent: state => state.farmacia.maestras.meta.factDocsIdent || [],
             // prescriptores: state => state.farmacia.maestras.meta.prescriptores || [],
             prescriptores: state => state.repo.maestras.medicos,
             tiposFinanciamiento: state => state.repo.maestras.tiposFinanciamiento || [],
@@ -397,7 +405,17 @@ export default {
                 return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
-        }
+        },
+        docReglas() {
+            if (!(this.form.IdFactDocIdent && this.factDocsIdent.length > 0)) return { rules: [] };
+            let docType = this.factDocsIdent.find(x => x.value == this.form.IdFactDocIdent);
+            docType.rules = [
+                (v) => !!v || "El campo es requerido",
+                (v) => (docType.lengExacto ? ((v || '').length == docType.length) : ((v || '').length <= docType.length)) || `Deben ser ${docType.length} caracteres`,
+                (v) => (v || '').length <= docType.length || `Max ${docType.length} caracteres`,
+            ];
+            return docType;
+        },
     },
     created() {
         window.addEventListener('keydown', this.handleKeyDown);
@@ -612,6 +630,7 @@ export default {
                 this.clearPacienteExt();
                 this.form.DocIdentidadExt = item.Paciente.NroDocumento;
                 this.form.PacienteExt = item.Paciente.ApellidosNombres;
+                this.form.IdFactDocIdent = item.Paciente.IdFactDocIdent;
             }
             this.form.IdTipoReceta = 1;
             this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
@@ -642,6 +661,7 @@ export default {
             this.form.Paciente = item.ApellidosNombres;
             this.form.PacienteExt = item.ApellidosNombres;
             this.form.DocIdentidadExt = item.NroDocumento;
+            this.form.IdFactDocIdent = item.IdFactDocIdent;
         },
         tieneCodigoPrestacionSIS(atencion) {
             let IdSiaSis = atencion.IdSiaSis;
@@ -793,6 +813,7 @@ export default {
         clearPacienteExt() {
             this.form.PacienteExt = null;
             this.form.DocIdentidadExt = null;
+            this.form.IdFactDocIdent = '1';
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;
@@ -908,5 +929,16 @@ export default {
 .fix-check-lbl>>>label {
     margin-bottom: 20px !important;
     margin-top: 0px !important;
+}
+
+.doc-input >>>input[type=number]::-webkit-inner-spin-button,
+.doc-input >>>input[type=number]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Estilo para Firefox */
+.doc-input {
+    -moz-appearance: textfield;
 }
 </style>

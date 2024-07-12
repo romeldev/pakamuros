@@ -436,7 +436,7 @@ export default {
                 let doc_type = this.meta['tipos_documento'].find(x => x.value == this.form.fact_doc_id);
                 doc_type.rules = [
                     (v) => !!v || "El campo es requerido",
-                    (v) => doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length) || `${doc_type.length} caracteres`,
+                    (v) => (doc_type.lengExacto ? ((v || '').length == doc_type.length) : ((v || '').length <= doc_type.length)) || `${doc_type.length} caracteres`,
                     (v) => (v || '').length <= doc_type.length || `Max ${doc_type.length} caracteres`,
                 ];
                 return doc_type;

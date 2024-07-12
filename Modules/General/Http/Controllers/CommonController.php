@@ -9,6 +9,11 @@ use Modules\General\Models\DiagnosticoCapitulo;
 use Modules\General\Models\DiagnosticoCategoria;
 use Modules\General\Models\DiagnosticoGrupo;
 use Modules\General\Models\TareaProgramada;
+use Illuminate\Support\Facades\Validator;
+use Maatwebsite\Excel\Facades\Excel;
+use App\Imports\ReadImport;
+use App\SIGH\Models\Facturacion\CatalogoBienInsumo;
+use Modules\Common\Events\RegenerarCodigoSigaEvent;
 
 class CommonController extends Controller
 {
@@ -43,6 +48,37 @@ class CommonController extends Controller
 
     public function regularizarCodigosSiga(Request $request)
     {
-        dd($request->file);
+        set_time_limit(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+        $validator = Validator::make($request->all(), [
+            'file' => 'required|file|mimes:xlsx,xls',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $hojas = Excel::toCollection(new ReadImport(), $request->file('file'));
+        $records = $hojas[0];
+        $records = collect($records)->where('cod_sismed', '!=', null);
+        $codigos = $records->pluck('cod_sismed');
+        $parts = $codigos->chunk(1500);
+        $insumos = collect();
+        foreach ($parts as $part) {
+            $temp = CatalogoBienInsumo::whereIn('Codigo', $part)->get();
+            $insumos = $insumos->merge($temp);
+        }
+        $total = $records->count();
+        $fixed = collect();
+        foreach ($records as $key => $record) {
+            $insumo = $insumos->where('Codigo',  $record['cod_sismed'])->first();
+            if (empty($insumo)) continue;
+            if ($insumo->CodigoSiga != $record['codigo_siga']) {
+                $fixed->push($record);
+            }
+            $insumo->CodigoSiga = $record['codigo_siga'];
+            $insumo->save();
+            $progreso = (($key + 1) / $total) * 100;
+            event(new RegenerarCodigoSigaEvent($progreso));
+        }
+
+        return response()->json($fixed);
     }
 }
