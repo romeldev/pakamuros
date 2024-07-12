@@ -94,11 +94,17 @@ class NotaSalida extends MovSalida
     public function anularNotaIngresoAutomatica($request)
     {
         $date = $this->fechaCreacion->format('Y-m-d H:i:s');
-        $mov = MovIngreso::where('DocumentoNumero', $this->DocumentoNumero)
-            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
+        $mov = MovIngreso::query()
+            ->where('idAlmacenOrigen', $this->idAlmacenOrigen)
             ->where('idAlmacenDestino', $this->idAlmacenDestino)
+            ->where('idTipoConcepto', $this->idTipoConcepto)
+            ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
+            ->where('DocumentoNumero', $this->DocumentoNumero)
             ->where('Total', $this->Total)
             ->where('idUsuario', $this->idUsuario)
+            ->whereYear("fechaCreacion", $this->fechaCreacion->year)
+            ->whereMonth("fechaCreacion", $this->fechaCreacion->month)
+            ->whereDay("fechaCreacion", $this->fechaCreacion->day)
             // ->whereRaw("fechaCreacion = {ts'$date'}")
             ->first();
         if ($mov) {
