@@ -472,8 +472,16 @@ class AtencionAdmin extends Atencion {
 
         // $esTopico = $this->ServicioIngreso->EsTopico;
         // if($esTopico) {
+        //     $this->EstanciaInicial->Recibido = true;
         //     $this->EstanciaInicial->FechaHoraOcupacion = now();
+        //     $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
         // }
+
+        // dd($this->EstanciaInicial->only([
+        //     'Recibido',
+        //     'IdMedicoRecibe',
+        //     'FechaHoraOcupacion',
+        // ]));
 
         $this->EstanciaInicial->save();
     }
