@@ -17,6 +17,7 @@ class OrdenSrvResource extends JsonResource
         return [
             'IdOrden' => $this->IdOrden,
             'IdOrdenPago' => $this->OrdenServicioPago->idOrdenPago ?? null,
+            'Comprobante' => optional($this->OrdenServicioPago->ComprobantePago)->ComprobanteFMT,
             'IdPuntoCarga' => $this->IdPuntoCarga,
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuentaAtencion,

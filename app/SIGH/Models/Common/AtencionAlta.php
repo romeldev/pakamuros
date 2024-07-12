@@ -90,6 +90,10 @@ class AtencionAlta extends ModelSIGH
             $estancia->DiasEstancia = $estancia->calDiasEstancia();
             $estancia->IdUsuarioAuditoria = auth()->id();
             $estancia->save();
+
+            if($estancia->IdCama) {
+                Cama::desocupar($this->Atencion->IdPaciente);
+            }
         }
 
         // 4. GUARDAR DIAGNOSTICOS

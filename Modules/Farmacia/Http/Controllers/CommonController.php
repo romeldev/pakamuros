@@ -186,54 +186,18 @@ class CommonController extends Controller
         $request->validate([
             'IdCuenta' => 'required|integer',
         ]);
-        $dinit = now();
         $records = VentaDetalleView::with([
             'Saldos',
             'Origen',
-            // 'Destino',
             'TipoSalida',
-            // 'BienesFinanciados',
-            // 'Devoluciones.Detalles',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
             ->orderBy('Item', 'asc')
-            // ->limit(1)
             ->get();
-
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\MovDetalleVentaViewResource::collection($records));
     }
-
-    // public function findMovVentaDetallesPorCuenta($request)
-    // {
-    //     //VALIDATE REQUEST
-    //     $request->validate([
-    //         'IdCuenta' => 'required|integer',
-    //     ]);
-    //     $dinit = now();
-    //     $records = Venta::query()
-    //         ->with([
-    //             'ordenBien.comprobantePago',
-    //             'movimiento.destino',
-    //             'movimiento.origen',
-    //             'tipoFinanciamiento',
-    //             'movDetalles.devoluciones.detalles',
-    //             'movDetalles.tipoSalida',
-    //             'movDetalles.bien.saldos',
-    //             'movDetalles.ventaDetalle.ordenBien',
-    //             'movDetalles.ventaDetalle.BienesFinanciados',
-    //             'movDetalles.ventaDetalle.devoluciones.detalles',
-    //         ])
-    //         ->where('idCuentaAtencion', $request->IdCuenta)
-    //         ->whereHas('movimiento', function ($q) {
-    //             $q->where('idEstadoMovimiento', 1);
-    //         })
-    //         ->get();
-    //         // dd($records->count(), now()->diffInSeconds($dinit));
-
-    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
-    // }
 
     public function findMovVentaPorComprobante($request)
     {
@@ -789,6 +753,7 @@ class CommonController extends Controller
             ->get();
 
         if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
 
         return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
     }

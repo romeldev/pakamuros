@@ -2,7 +2,7 @@
     <Prescripcion ref="Prescripcion"
         :IdEvolucion="evolucion.IdEvolucion"
         :evoluciones="evoluciones"
-        :readonly="!esEvolucionActual"
+        :readonly="!evoEmEditable"
     />
 </template>
 

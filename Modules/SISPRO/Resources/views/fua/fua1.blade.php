@@ -4,6 +4,7 @@
     use Modules\SISPRO\Models\Maestra\LugarAtencion;
     use Modules\SISPRO\Models\Maestra\TipoAtencion;
 
+
     $CodigoIpress = $fua->IpressRenaes;
     $NombreIpress = $fua->Ipress->Nombre;
 

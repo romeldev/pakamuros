@@ -68,7 +68,7 @@
                                     </v-col>
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
-                                        <v-select dense outlined
+                                        <v-autocomplete dense outlined
                                             :items="serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
@@ -78,7 +78,7 @@
                                             :error="form.errors.has('IdServicioIngreso')"
                                             :error-messages="form.errors.get('IdServicioIngreso')"
                                             @change="handleServicioIngreso"
-                                        ></v-select>
+                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- FechaHoraIngreso -->
                                     <v-col cols="12">
@@ -122,18 +122,6 @@
                                             hide-details="auto"
                                             :error="form.errors.has('IdTipoEdad')"
                                             :error-messages="form.errors.get('IdTipoEdad')"
-                                        ></v-select>
-                                    </v-col>
-                                    <!-- IdCamaIngreso -->
-                                    <v-col cols="12" v-if="form.EsObservacionEmergencia==1">
-                                        <v-select dense outlined
-                                            :items="camasIngreso"
-                                            :label="`Cama ${form.IdCamaIngreso||''}`"
-                                            v-model="form.IdCamaIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdCamaIngreso')"
-                                            :error-messages="form.errors.get('IdCamaIngreso')"
-                                            :loading="loadingCamas"
                                         ></v-select>
                                     </v-col>
                                     <!-- IdTipoGravedad -->
@@ -420,7 +408,6 @@ export default {
                 IdTipoEdad: 1, //años
                 IdTipoSexo: null,
                 RecienNacido: null,
-                IdCamaIngreso: null,
                 IdTipoGravedad: 1,
                 NombreAcompaniante: null,
 
@@ -511,7 +498,6 @@ export default {
             loadedMeta: false,
 
             medicosIngreso: [],
-            camasIngreso: [],
 
             index: null,
             action: null,
@@ -520,10 +506,8 @@ export default {
             paciente: {},
 
             loadingMedicos: false,
-            loadingCamas: false,
 
             deudasText: null,
-
 
             generandoFua: false,
         }
@@ -740,7 +724,6 @@ export default {
 
             this.form.IdEspecialidad = item.IdEspecialidad
             this.form.EsObservacionEmergencia = item.EsObservacionEmergencia
-            this.form.IdCamaIngreso = item.IdCama
 
             this.form.NombreAcompaniante = item.AcompanianteNombre
             this.form.IdCausaExternaMorbilidad = item.IdCausaExternaMorbilidad
@@ -753,10 +736,6 @@ export default {
 
             this.getMedicosPorEspecialidad()
             // this.getMedicosPorServicio()
-
-            if(this.form.EsObservacionEmergencia==1) {
-                this.getCamasPorServicio()
-            }
 
             if(item.Paciente) {
                 this.form.Paciente = item.Paciente
@@ -786,7 +765,6 @@ export default {
 
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
-            this.form.IdCamaIngreso = null
 
             const servicio = this.serviciosIngreso.find(x => x.IdServicio == this.form.IdServicioIngreso)
 
@@ -794,10 +772,6 @@ export default {
             this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
 
             this.getMedicosPorEspecialidad()
-
-            if(servicio.EsObservacionEmergencia){
-                this.getCamasPorServicio()
-            }
 
             this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion
         },
@@ -843,31 +817,6 @@ export default {
                 this.$toast('error', error.message)
             } finally {
                 this.loadingMedicos = false
-            }
-        },
-
-        async getCamasPorServicio() {
-            try {
-                this.loadingCamas = true
-                this.camasIngreso = []
-                const data = await this.$store.dispatch('repo/main/camasPorServicio', {
-                    IdServicio: this.form.IdServicioIngreso
-                })
-
-                this.camasIngreso = data.map( x => {
-                    const disabled = x.IdPaciente==this.form.IdPaciente? false: (x.IdEstadoCama!=1)
-                    const paciente = disabled? [x.ApellidoPaterno, x.ApellidoMaterno, x.PrimerNombre].join(" "): ""
-                    return {
-                        ...x,
-                        value: x.IdCama,
-                        text: x.Codigo+( paciente? ' - '+paciente: ''),
-                        disabled: disabled
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingCamas = false
             }
         },
 
@@ -936,8 +885,6 @@ export default {
                 this.form.fill(item)
 
                 this.getMedicosPorEspecialidad()
-                if(this.form.EsObservacionEmergencia==1) this.getCamasPorServicio()
-
 
                 if(this.form.IdCausaExternaMorbilidad) this.$refs.AtencionCausasEM.loadDataSelects()
 

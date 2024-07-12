@@ -30,6 +30,22 @@
                                     :loading="loadingMeta"
                                 ></v-text-field>
                             </v-col>
+                            <!-- CodigoSiga -->
+                            <v-col cols="12">
+                                <v-text-field dense outlined
+                                    label="Código SIGA"
+                                    v-model="form.CodigoSiga"
+                                    hide-details="auto"
+                                    :error="form.errors.has('CodigoSiga')"
+                                    :error-messages="form.errors.get('CodigoSiga')"
+                                    append-icon="mdi-magnify"
+                                    clearable
+                                    @click:append="$refs.insumoSIGA.open()"
+                                    :loading="loadingMeta"
+                                    @keydown.enter="$refs.insumoSIGA.open()"
+                                ></v-text-field>
+                                <SearchInsumoSIGA ref="insumoSIGA" @success="handleInsumo" />
+                            </v-col>
                             <!-- Nombre (d+p+c+f) -->
                             <v-col cols="12">
                                 <v-text-field dense outlined
@@ -153,7 +169,7 @@
                                     :error-messages="form.errors.get('TipoProductoSismed')"
                                 ></v-select>
                             </v-col>
-        
+
                             <!-- TipoProducto -->
                             <v-col cols="12" sm="6">
                                 <v-select dense outlined
@@ -176,7 +192,7 @@
                                     :error-messages="form.errors.get('IdTipoSalidaBienInsumo')"
                                 ></v-select>
                             </v-col>
-        
+
                             <!-- IdGrupoFarmacologico -->
                             <v-col cols="12" sm="6">
                                 <v-select dense outlined
@@ -201,7 +217,7 @@
                                     :error-messages="form.errors.get('IdSubGrupoFarmacologico')"
                                 ></v-select>
                             </v-col>
-                            
+
                         </v-row>
                     </v-col>
                     <v-col cols="12" sm="6">
@@ -351,6 +367,7 @@ export default {
             form: new Form({
                 IdProducto: null,
                 Codigo: null,
+                CodigoSiga: null,
                 Nombre: null,
                 NombreComercial: null,
                 IdGrupoFarmacologico: null,
@@ -419,7 +436,7 @@ export default {
                 this.$refs.inputPrecioUnico.value = ''
             }
         },
-        
+
         async open({action, item=null}) {
             this.form.clear()
             this.form.reset()
@@ -501,6 +518,10 @@ export default {
                 this.saving = false
             }
         },
+
+        handleInsumo(item){
+            this.form.CodigoSiga = item.Codigo;
+        }
     }
 }
 </script>

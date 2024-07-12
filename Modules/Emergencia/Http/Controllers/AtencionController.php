@@ -6,6 +6,7 @@ use App\SIGH\Models\Common\Alta;
 use App\SIGH\Models\Common\Atencion;
 use App\SIGH\Models\Common\AtencionDiagnostico;
 use App\SIGH\Models\Common\AtencionEmergencia;
+use App\SIGH\Models\Common\Estancia;
 use App\SIGH\Models\Maestra\SubClasificacionDx;
 use App\SIGH\Negocios\AltaAdmin;
 // use App\SIGH\Negocios\AtencionAlta;
@@ -47,6 +48,8 @@ class AtencionController extends Controller
             'Estancias.Servicio',
             'Cuenta.Estado',
             'Cuenta.UsuarioCrea',
+            'EstanciaActual.Servicio',
+            'EstanciaActual.MedicoRecibe.Empleado',
         ])
         ->where('IdTipoServicio', [2, 4]) //emergencia
         ->where('EsPacienteExterno', '<>', 1);
@@ -55,8 +58,15 @@ class AtencionController extends Controller
             return $query->whereDate('FechaIngreso', $request->Fecha);
         });
 
-        $query->when($request->IdServicio, function($query) use($request){
-            return $query->where('IdServicioEgreso', $request->IdServicio);
+        // $query->when($request->IdServicio, function($query) use($request){
+        //     return $query->where('IdServicioEgreso', $request->IdServicio);
+        // });
+
+
+        $query->when($request->IdServicio, function($q) use($request){
+            $q->whereHas('EstanciaActual', function($q) use($request){
+                return $q->where('IdServicio', $request->IdServicio);
+            });
         });
 
         $query->when($request->BuscarPor=='NroCuenta' && $request->BuscarTexto, function($query) use($request){
@@ -84,7 +94,9 @@ class AtencionController extends Controller
 
         $data = $query->orderBy('FechaIngreso', 'desc')
         ->orderBy('HoraIngreso', 'desc')
-        ->paginate($request->itemsPerPage?? 10);
+        ->paginate($request->itemsPerPage?? 10)
+        // ->get()
+        ;
 
         return AtencionResource::collection($data);
     }
@@ -556,5 +568,20 @@ class AtencionController extends Controller
         }
 
         return $atencion;
+    }
+
+    public function recibirPaciente(Request $request, Atencion $atencion)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $estancia = Estancia::find($request->IdEstancia);
+            $estancia->ocupar($request->IdMedico);
+            // return new AtencionResource($atencion);
+            DB::connection('sigh')->commit();
+            return new AtencionResource($atencion);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }

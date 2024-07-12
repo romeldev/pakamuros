@@ -6,8 +6,12 @@ use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
 use Modules\Enfermeria\Models\Egreso24Detalle;
@@ -22,7 +26,13 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        $this->testSem();
+        // $atencion = Atencion::find(565112);
+        // dd($atencion->Evoluciones->count(), $atencion->UltimaEvolucion->toArray(), $atencion->EvolucionActual);
+
+        $evolucionActual = EvolucionActual::first();
+        // $evolucionActual->Motivo = "motivo demo....";
+        // $evolucionActual->save();
+        dd($evolucionActual->toArray());
     }
 
 

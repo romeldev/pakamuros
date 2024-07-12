@@ -48,6 +48,23 @@
                     </span>
                 </v-col>
 
+                 <!-- Alerta responsable ultima evolucion diferente del responsable actual -->
+                 <v-col cols="12" v-if="form.IdMedico !== $user().IdMedico && form.TieneAlta===false">
+                    <v-alert dense
+                        outlined
+                        type="error"
+                        border="left"
+                        class="mb-0"
+                    >
+                        <div class="text-caption">
+                            El responsable de la última evolución es <b>{{ form.Medico }}</b> y es será responsable del alta. <br>
+                        </div>
+                        <div class="text-caption">
+                            Si usted es un profesional de la salud y desea dar de alta a su nombre, debe registrar una nueva evolución.
+                        </div>
+                    </v-alert>
+                </v-col>
+
 
                 <!-- IdDestino -->
                 <v-col cols="12" sm="6">
@@ -208,6 +225,7 @@ export default {
                 Servicio: null,
                 Cama: null,
                 Medico: null,
+                TieneAlta: false,
             }),
 
 
@@ -227,6 +245,7 @@ export default {
             estancias: state => state.emergencia.atencion.estancias || [],
             evoluciones: state => state.emergencia.atencion.evoluciones || [],
             alta: state => state.emergencia.atencion.alta,
+            estanciaActual: state => state.emergencia.atencion.estanciaActual,
         }),
 
         readonly() {
@@ -241,7 +260,7 @@ export default {
             handler(value) {
                 this.form.reset()
                 if(value) {
-                    // console.log('actualiza alta form', value)
+                    console.log('actualiza alta form', value)
                     this.form.fill(value)
                 }else {
                     // console.log('calcular los datos por defaul del alta')
@@ -258,18 +277,18 @@ export default {
     methods: {
         initForm() {
             const evolucion = this.evoluciones[0]?? null
-            const estancia = this.estancias[0]?? null
 
             if(evolucion) {
+                this.form.TieneAlta = false
                 this.form.IdServicio = evolucion.IdServicio
                 this.form.Servicio = evolucion.Servicio
 
                 this.form.IdMedico = evolucion.IdMedico
                 this.form.Medico = evolucion.Medico
 
-                if(estancia) {
-                    this.form.IdCama = evolucion.IdCama
-                    this.form.Cama = evolucion.Cama
+                if(this.estanciaActual) {
+                    this.form.IdCama = this.estanciaActual.IdCama
+                    this.form.Cama = this.estanciaActual.Cama?.Codigo || null
                 }
 
                 this.form.Diagnosticos = evolucion.Diagnosticos.map(item => {

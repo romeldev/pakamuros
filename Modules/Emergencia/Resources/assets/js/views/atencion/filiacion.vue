@@ -37,10 +37,10 @@ export default {
             paciente: (state) => state.emergencia.atencion.paciente,
             estancias: (state) => state.emergencia.atencion.estancias,
             diagnosticos: (state) => state.emergencia.atencion.diagnosticos,
+            estanciaActual: (state) => state.emergencia.atencion.estanciaActual,
         }),
 
         ...mapGetters({
-            estanciaActual: 'emergencia/atencion/GET_ESTANCIA_ACTUAL',
             estanciaIngreso: 'emergencia/atencion/GET_ESTANCIA_INGRESO',
         }),
 

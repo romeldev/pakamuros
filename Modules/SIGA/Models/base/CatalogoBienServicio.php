@@ -67,7 +67,7 @@ class CatalogoBienServicio extends Model
 
     public function grupo()
     {
-        return $this->belongsTo('.\GrupoBien', ['tipo_bien', 'grupo_bien'], ['TIPO_BIEN', 'GRUPO_BIEN']);
+        return $this->belongsTo(GrupoBien::class, ['tipo_bien', 'grupo_bien'], ['TIPO_BIEN', 'GRUPO_BIEN']);
     }
 
     public function unidadMedida()
