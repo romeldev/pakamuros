@@ -36,6 +36,7 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
                 $generador->update(['estado' => 0]);
             }
         }else {
+            //dd('11111');
             $generador = GeneradorNroHistoriaClinica::where([
                 'IdTipoNumeracion' => $IdTipoNumeracion,
                 'estado' => 1
@@ -46,9 +47,10 @@ class GeneradorNroHistoriaClinica extends ModelSIGH {
         }
 
         if($IdTipoNumeracion == sghTipoNumeracionDeNroHistoria_sghHistoriaDefinitivaAutomatica){
+            
             $historia = HistoriaClinica::find($NroHistoriaClinica);
             if($historia) {
-                
+                dd($IdTipoNumeracion);
                 $ultimaHistoria = HistoriaClinica::orderBy('NroHistoriaClinica', 'desc')->first();
                 $NroHistoriaClinica = $ultimaHistoria->NroHistoriaClinica + 1;
                 GeneradorNroHistoriaClinica::where('IdNumerador', 17)->update(['NroHistoriaClinica' => $NroHistoriaClinica]);
