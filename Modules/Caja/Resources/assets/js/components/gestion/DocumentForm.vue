@@ -788,15 +788,23 @@ export default {
             this.form.Exoneraciones = data.ImporteExonerado;
             this.form.IdCuentaAtencion = data.IdCuentaAtencion;
             this.form.IdPaciente = data.IdPaciente;
-            this.form.RUC = data.NroDocumento;
-            this.form.RazonSocial = data.PacienteText;
+            // this.form.RUC = data.NroDocumento;
+            // this.form.RazonSocial = data.PacienteText;
             this.form.IdTipoOrden = data.IdTipoOrden;
             this.form.IdOrdenPago = data.IdOrdenPago;
             this.form.IdPreventa = data.IdPreventa;
+            //PACIENTE EXT
+            this.form.RUC = data.DocIdentidadExt ?? data.NroDocumento;
+            this.form.RazonSocial = data.PacienteExt ?? data.PacienteText;
+
             this.params.NroHistoriaClinica = data.NroHistoriaClinica;
             this.params.NroDocumento = data.NroDocumento;
             this.params.orden = data.Nro_PreVta;
-            this.searchDocEq(data.IdDocIdentidad);
+            if (this.isNull(data.IdFactDocIdent)) {
+                this.searchDocEq(data.IdDocIdentidad);
+            } else {
+                this.form.fact_doc_id = data.IdFactDocIdent;
+            }
         },
         handlerNroCuenta(atencion) {
             this.form.IdCuentaAtencion = atencion.IdCuentaAtencion;
