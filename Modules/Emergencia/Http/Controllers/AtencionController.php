@@ -63,7 +63,7 @@ class AtencionController extends Controller
         // });
 
         $query->when($request->SoloSinEgreso==='1', function($q) {
-            $q->whereNotNull('FechaEgreso');
+            $q->where('FechaEgreso');
         });
 
         $query->when($request->IdServicio, function($q) use($request){
