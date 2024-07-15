@@ -82222,8 +82222,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdUPS: null,
         idServicio: null,
         TipoPunto: null,
-        //NombreUps: null, //aux
-        //NombreServicio: null, // aux      
         GeneraOrdenMedica: false
       }),
       meta: {
