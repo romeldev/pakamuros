@@ -75,7 +75,7 @@ class Servicio  extends ModelSIGH
     }
     
     public function saveData($request){
-        //dd($request->EspecialidadCE);
+
         $this->Nombre=$request->Nombre;
         $this->IdDepartamento=$request->IdDepartamento;                     
         $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;  
@@ -91,11 +91,9 @@ class Servicio  extends ModelSIGH
             $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
             $especialidadCE->IdProductoInterconsulta = $request->EspecialidadCE['IdProductoInterconsulta'];
             $this->especialidadCE()->associate($especialidadCE);
-            $especialidadCE->save();
-            
-            
+            $especialidadCE->save();            
         }
-        //$this->save();
+
         return $this;
     } 
     
