@@ -3,8 +3,9 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
-use App\SIGH\Models\Common\EspecialidadCe;
+use App\SIGH\Models\Common\Cama;
 use App\SIGH\Models\Maestra\TipoServicio;
+use App\SIGH\Models\Common\EspecialidadCe;
 
 
 /*El servio es un alias vinculado a la tabla especialidades */
@@ -67,7 +68,11 @@ class Servicio  extends ModelSIGH
     public function especialidadCE(){
         return $this->belongsTo(EspecialidadCe::class,'IdServicio','IdEspecialidad');
     }
-    
+
+    public function camas()
+    {
+        return $this->hasMany(Cama::class, 'IdServicioPropietario', 'IdServicio');
+    }
     
     public function saveData($request){
         //dd($request->EspecialidadCE);

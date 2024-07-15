@@ -35,6 +35,7 @@ class Cama extends ModelSIGH {
         'IdEstadoCama' => 'integer',
         'IdPaciente' => 'integer',
     ];
+    
 
     public function getIdServicioActualAttribute()
     {
@@ -54,6 +55,16 @@ class Cama extends ModelSIGH {
     public function setIdEstadoAttribute($value)
     {
         $this->attributes['IdEstadoCama'] = $value;
+    }
+
+    public function getIdTipoAttribute()
+    {
+        return $this->IdTiposCama;
+    }
+
+    public function setIdTipoAttribute($value)
+    {
+        $this->attributes['IdTiposCama'] = $value;
     }
 
     public function paciente()

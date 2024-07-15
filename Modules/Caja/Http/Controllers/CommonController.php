@@ -177,19 +177,24 @@ class CommonController extends Controller
         $date_end = dateFormat($request->date_end);
         $query = null;
         if ($tipo == 'F') {
-            $query = FactOrdenBien::query();
+            $query = FactOrdenBien::with(['preventa']);
         } else {
             $query =  FactOrdenServicio::with([
+                'ServicioPago.Pagos',
                 'EstadoFact',
                 'Servicio',
-                'ServicioPago.Pagos'
-            ])->whereHas('ServicioPago');
+            ]);
         }
-        $query->with('paciente', 'puntoCarga')
+        $query->with([
+            'paciente',
+            'puntoCarga'
+        ])
             ->pendientePago()
             ->whereDate('FechaCreacion', '>=', $date_start)
             ->whereDate('FechaCreacion', '<=', $date_end)
             ->orderByDesc('FechaCreacion');
+
+        // dd($query->limit(10)->get()->toArray());
         isset($request->historiaClinica) && $query->whereHas('paciente', function ($q) use ($request) {
             $q->where('NroHistoriaClinica', $request->historiaClinica);
         });

@@ -630,6 +630,7 @@ export default {
                 this.clearPacienteExt();
                 this.form.DocIdentidadExt = item.Paciente.NroDocumento;
                 this.form.PacienteExt = item.Paciente.ApellidosNombres;
+                this.form.IdFactDocIdent = item.Paciente.IdFactDocIdent;
             }
             this.form.IdTipoReceta = 1;
             this.form.FechaHoraPrescribe = this.$moment().format("YYYY-MM-DDTHH:mm");
@@ -660,6 +661,7 @@ export default {
             this.form.Paciente = item.ApellidosNombres;
             this.form.PacienteExt = item.ApellidosNombres;
             this.form.DocIdentidadExt = item.NroDocumento;
+            this.form.IdFactDocIdent = item.IdFactDocIdent;
         },
         tieneCodigoPrestacionSIS(atencion) {
             let IdSiaSis = atencion.IdSiaSis;
@@ -811,6 +813,7 @@ export default {
         clearPacienteExt() {
             this.form.PacienteExt = null;
             this.form.DocIdentidadExt = null;
+            this.form.IdFactDocIdent = '1';
         },
         async searchCuenta() {
             if (this.isNull(this.form.IdCuenta) || this.$refs.atencionFieldRef.searched) return;

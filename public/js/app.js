@@ -71252,21 +71252,29 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.searchDocEq(data.IdDocIdentidad);
     },
     load_orden_data: function load_orden_data(data) {
+      var _data$DocIdentidadExt, _data$PacienteExt;
       //clear
       this.form.IdReceta = null;
       //end clear
       this.form.Exoneraciones = data.ImporteExonerado;
       this.form.IdCuentaAtencion = data.IdCuentaAtencion;
       this.form.IdPaciente = data.IdPaciente;
-      this.form.RUC = data.NroDocumento;
-      this.form.RazonSocial = data.PacienteText;
+      // this.form.RUC = data.NroDocumento;
+      // this.form.RazonSocial = data.PacienteText;
       this.form.IdTipoOrden = data.IdTipoOrden;
       this.form.IdOrdenPago = data.IdOrdenPago;
       this.form.IdPreventa = data.IdPreventa;
+      //PACIENTE EXT
+      this.form.RUC = (_data$DocIdentidadExt = data.DocIdentidadExt) !== null && _data$DocIdentidadExt !== void 0 ? _data$DocIdentidadExt : data.NroDocumento;
+      this.form.RazonSocial = (_data$PacienteExt = data.PacienteExt) !== null && _data$PacienteExt !== void 0 ? _data$PacienteExt : data.PacienteText;
       this.params.NroHistoriaClinica = data.NroHistoriaClinica;
       this.params.NroDocumento = data.NroDocumento;
       this.params.orden = data.Nro_PreVta;
-      this.searchDocEq(data.IdDocIdentidad);
+      if (this.isNull(data.IdFactDocIdent)) {
+        this.searchDocEq(data.IdDocIdentidad);
+      } else {
+        this.form.fact_doc_id = data.IdFactDocIdent;
+      }
     },
     handlerNroCuenta: function handlerNroCuenta(atencion) {
       var _this12 = this;
@@ -72283,12 +72291,12 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         sortable: false
       }, {
         text: "Paciente",
-        value: "PacienteText",
+        value: "PacienteExt",
         align: "start",
         sortable: false
       }, {
-        text: "N°DocIdentidad",
-        value: "NroDocumento",
+        text: "N°Documento",
+        value: "DocIdentidadExt",
         align: "start",
         sortable: false
       }, {
@@ -100601,12 +100609,13 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       pageCount: 0,
       itemsPerPage: 10,
       form: new Form({
-        Fecha: this.$moment().format('YYYY-MM-DD'),
-        // Fecha: null,
+        // Fecha: this.$moment().format('YYYY-MM-DD'),
+        Fecha: null,
         BuscarPor: 'NroCuenta',
         BuscarTexto: null,
         IdServicio: null,
-        page: 1
+        page: 1,
+        SoloSinEgreso: '1'
       }),
       filtros: [{
         text: 'N° Cuenta',
@@ -100643,9 +100652,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         text: 'Recibido',
         value: 'Recibido',
         align: 'center'
-      }, {
-        text: 'Estado Cuenta',
-        value: 'EstadoCuenta',
+      },
+      // { text: 'Estado Cuenta', value: 'EstadoCuenta', align: 'center' },
+      {
+        text: 'Egreso',
+        value: 'TieneEgreso',
         align: 'center'
       }, {
         text: 'Financ.',
@@ -125096,19 +125107,22 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               data = _arguments.length > 1 ? _arguments[1] : undefined;
               _this3.action = action;
               _this3.dialog = true;
+              _context.next = 6;
+              return _this3.getResources();
+            case 6:
               if (!data) {
-                _context.next = 10;
+                _context.next = 12;
                 break;
               }
               _this3.form.fillMatch(data);
-              _context.next = 8;
+              _context.next = 10;
               return _this3.find(data.MovNumero);
-            case 8:
-              _context.next = 11;
-              break;
             case 10:
+              _context.next = 13;
+              break;
+            case 12:
               _this3.form.IdAlmacenOrigen = _this3.idFarmNSFDefault;
-            case 11:
+            case 13:
             case "end":
               return _context.stop();
           }
@@ -125260,36 +125274,30 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         return _regeneratorRuntime().wrap(function _callee5$(_context5) {
           while (1) switch (_context5.prev = _context5.next) {
             case 0:
-              if (!_this6.metaLoaded) {
-                _context5.next = 2;
-                break;
-              }
-              return _context5.abrupt("return");
-            case 2:
-              _context5.prev = 2;
+              _context5.prev = 0;
               _this6.form.busy = true;
-              _context5.next = 6;
+              _context5.next = 4;
               return _this6.fetchCommon('CRUDNotaSalida');
-            case 6:
+            case 4:
               _yield$_this6$fetchCo = _context5.sent;
               data = _yield$_this6$fetchCo.data;
               _this6.meta = data;
               _this6.metaLoaded = true;
-              _context5.next = 15;
+              _context5.next = 13;
               break;
-            case 12:
-              _context5.prev = 12;
-              _context5.t0 = _context5["catch"](2);
+            case 10:
+              _context5.prev = 10;
+              _context5.t0 = _context5["catch"](0);
               _this6.$toast2('error', _context5.t0);
-            case 15:
-              _context5.prev = 15;
+            case 13:
+              _context5.prev = 13;
               _this6.form.busy = false;
-              return _context5.finish(15);
-            case 18:
+              return _context5.finish(13);
+            case 16:
             case "end":
               return _context5.stop();
           }
-        }, _callee5, null, [[2, 12, 15, 18]]);
+        }, _callee5, null, [[0, 10, 13, 16]]);
       }))();
     },
     findMovVentaDetallesPorCuenta: function findMovVentaDetallesPorCuenta() {
@@ -131614,6 +131622,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 _this11.clearPacienteExt();
                 _this11.form.DocIdentidadExt = item.Paciente.NroDocumento;
                 _this11.form.PacienteExt = item.Paciente.ApellidosNombres;
+                _this11.form.IdFactDocIdent = item.Paciente.IdFactDocIdent;
               }
               _this11.form.IdTipoReceta = 1;
               _this11.form.FechaHoraPrescribe = _this11.$moment().format("YYYY-MM-DDTHH:mm");
@@ -131649,6 +131658,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.Paciente = item.ApellidosNombres;
       this.form.PacienteExt = item.ApellidosNombres;
       this.form.DocIdentidadExt = item.NroDocumento;
+      this.form.IdFactDocIdent = item.IdFactDocIdent;
     },
     tieneCodigoPrestacionSIS: function tieneCodigoPrestacionSIS(atencion) {
       var IdSiaSis = atencion.IdSiaSis;
@@ -131806,6 +131816,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     clearPacienteExt: function clearPacienteExt() {
       this.form.PacienteExt = null;
       this.form.DocIdentidadExt = null;
+      this.form.IdFactDocIdent = '1';
     },
     searchCuenta: function searchCuenta() {
       var _this13 = this;
@@ -232110,6 +232121,36 @@ var render = function render() {
       },
       expression: "form.BuscarTexto"
     }
+  })], 1), _vm._v(" "), _c("v-col", {
+    attrs: {
+      cols: "12",
+      sm: "6",
+      md: "4"
+    }
+  }, [_c("v-switch", {
+    staticClass: "mt-1",
+    attrs: {
+      dense: "",
+      inset: "",
+      "true-value": "1",
+      "false-value": "0",
+      label: "SOLO SIN ALTA",
+      "hide-details": "auto",
+      error: _vm.form.errors.has("SoloSinEgreso"),
+      "error-messages": _vm.form.errors.get("SoloSinEgreso")
+    },
+    on: {
+      change: function change($event) {
+        return _vm.getData();
+      }
+    },
+    model: {
+      value: _vm.form.SoloSinEgreso,
+      callback: function callback($$v) {
+        _vm.$set(_vm.form, "SoloSinEgreso", $$v);
+      },
+      expression: "form.SoloSinEgreso"
+    }
   })], 1)], 1), _vm._v(" "), _c("v-data-table", {
     attrs: {
       headers: _vm.headers,
@@ -232125,7 +232166,7 @@ var render = function render() {
       key: "item.FechaHoraIngreso",
       fn: function fn(_ref) {
         var item = _ref.item;
-        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.FechaHoraIngreso, "DD/MM/YYYY HH:mm")) + "\n                ")];
+        return [_vm._v("\n                " + _vm._s(_vm._f("moment")(item.FechaHoraIngreso, "DD/MM/YYYY HH:mm")) + "\n            ")];
       }
     }, {
       key: "item.Paciente",
@@ -232180,9 +232221,15 @@ var render = function render() {
         }, [_vm._v("mdi-clock-outline")])];
       }
     }, {
-      key: "item.actions",
+      key: "item.TieneEgreso",
       fn: function fn(_ref7) {
         var item = _ref7.item;
+        return [_c("span", [_vm._v(_vm._s(item.TieneEgreso ? "SI" : "NO"))])];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref8) {
+        var item = _ref8.item;
         return [_c("v-btn", {
           attrs: {
             "x-small": "",
@@ -232196,17 +232243,7 @@ var render = function render() {
               return _vm.goAtencion(item);
             }
           }
-        }, [_vm._v("\n                    Atencion\n                ")]), _vm._v(" "), _vm.mostrarAlerta(item) ? _c("v-btn", {
-          staticClass: "heartbeat-chip",
-          attrs: {
-            icon: "",
-            title: _vm.horasTranscurridas(item.FechaHoraIngreso) + " horas"
-          }
-        }, [_c("v-icon", {
-          attrs: {
-            color: _vm.colorAlerta(item)
-          }
-        }, [_vm._v("mdi-bell-alert")])], 1) : _vm._e()];
+        }, [_vm._v("\n                    Atencion\n                ")])];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("div", {

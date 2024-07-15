@@ -146,4 +146,5 @@ Route::prefix('common')->group(function() {
         ->parameters(['auditorias' => 'auditoria'])
         ->only(['index','show']);
 
+    Route::get('camas','CamaController@index');
 });

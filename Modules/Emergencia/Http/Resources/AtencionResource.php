@@ -84,6 +84,7 @@ class AtencionResource extends JsonResource
 
             'NumeroHistoria' => $this->Paciente->NumeroHistoria,
             'NumeroArchivo' => $this->Paciente->NumeroArchivo,
+            'TieneEgreso' => $this->TieneEgreso,
         ];
     }
 }
