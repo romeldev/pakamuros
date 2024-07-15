@@ -219,7 +219,7 @@
                               <td></td>
                               <td>{{ item.paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.paciente.pacienteNombre + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
                               </td>
                               <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                               <td class="text-truncate">{{item.fecha_cita}}</td>

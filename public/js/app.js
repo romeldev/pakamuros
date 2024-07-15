@@ -192592,7 +192592,7 @@ var render = function render() {
         var item = _ref5.item;
         return [_c("tr", [_c("td"), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.paciente.NroHistoriaClinica))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
-        }, [_vm._v("\n                              " + _vm._s(item.paciente.pacienteNombre + " " + item.paciente.ApellidoMaterno + " " + item.paciente.PrimerNombre) + "\n                            ")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_item$atencion$forma_ = (_item$atencion = item.atencion) === null || _item$atencion === void 0 || (_item$atencion = _item$atencion.forma_pago) === null || _item$atencion === void 0 ? void 0 : _item$atencion.Descripcion) !== null && _item$atencion$forma_ !== void 0 ? _item$atencion$forma_ : ""))]), _vm._v(" "), _c("td", {
+        }, [_vm._v("\n                              " + _vm._s(item.paciente.ApellidoPaterno + " " + item.paciente.ApellidoMaterno + " " + item.paciente.PrimerNombre) + "\n                            ")]), _vm._v(" "), _c("td", [_vm._v(_vm._s((_item$atencion$forma_ = (_item$atencion = item.atencion) === null || _item$atencion === void 0 || (_item$atencion = _item$atencion.forma_pago) === null || _item$atencion === void 0 ? void 0 : _item$atencion.Descripcion) !== null && _item$atencion$forma_ !== void 0 ? _item$atencion$forma_ : ""))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
         }, [_vm._v(_vm._s(item.fecha_cita))]), _vm._v(" "), _c("td", {
           staticClass: "text-truncate"
@@ -192602,7 +192602,7 @@ var render = function render() {
           staticClass: "text-truncate"
         }, [_vm._v(_vm._s(item.destino.Nombre))]), _vm._v(" "), _c("td", [_vm._v(_vm._s(item.Observacion))])])];
       }
-    }], null, false, 2344370500)
+    }], null, false, 2738667993)
   }) : _vm._e()], 1), _vm._v(" "), _c("v-tab-item", [_c("v-container", {
     staticClass: "mt-3"
   }, [_c("v-row", {
