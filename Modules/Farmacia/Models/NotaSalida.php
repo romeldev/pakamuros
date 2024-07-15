@@ -100,7 +100,7 @@ class NotaSalida extends MovSalida
             ->where('idAlmacenDestino', $this->idAlmacenDestino)
             ->where('idTipoConcepto', $this->idTipoConcepto)
             ->where('DocumentoIdtipo', $this->DocumentoIdtipo)
-            ->where('DocumentoNumero', $this->DocumentoNumero)
+            ->whereNroDocumento( $this->DocumentoNumero)
             ->where('Total', $this->Total)
             ->where('idUsuario', $this->idUsuario)
             ->whereYear("fechaCreacion", $this->fechaCreacion->year)

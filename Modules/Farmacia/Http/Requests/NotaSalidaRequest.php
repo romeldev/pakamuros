@@ -57,7 +57,7 @@ class NotaSalidaRequest extends FormRequest
                 if ($mov->tipoDocumento->UniqueInYear) {
                     $date = $mov->fechaCreacion;
                     if ($date->format('Y') == date('Y')) {
-                        $validator->errors()->add('DocumentoOrigenNumero', 'El N° Documento ya fue registrado en el año actual');
+                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
                     }
                 } else {
                     $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');

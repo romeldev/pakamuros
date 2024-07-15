@@ -121,7 +121,7 @@ class NotaSalidaController extends Controller
         isset($request->almacenId) && $query->where('idAlmacenOrigen', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
         isset($request->comprobante) && $query->whereHas('detalles', function ($q) use ($request) {
             $q->where('DocumentoNumero', 'like', "%{$request->comprobante}%");
         });
