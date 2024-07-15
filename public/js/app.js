@@ -82222,10 +82222,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdUPS: null,
         idServicio: null,
         TipoPunto: null,
-        NombreUps: null,
-        //aux
-        NombreServicio: null,
-        // aux      
+        //NombreUps: null, //aux
+        //NombreServicio: null, // aux      
         GeneraOrdenMedica: false
       }),
       meta: {
@@ -82470,12 +82468,8 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         IdPuntoCarga: null,
         Descripcion: null,
         IdUPS: null,
-        idServicio: null,
-        NombreUps: null,
-        //aux
-        NombreServicio: null // aux        
+        idServicio: null
       }),
-
       meta: {
         servicioOptions: [],
         upsOptions: []
@@ -82576,9 +82570,6 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
           }
         }, _callee, null, [[2, 15, 18, 21]]);
       }))();
-    },
-    test: function test(item) {
-      //console.log(item);
     },
     updateItem: function updateItem(_ref) {
       var action = _ref.action,

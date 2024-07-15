@@ -269,7 +269,7 @@ export default {
       dialog: false,
       saving: false,
       loading: false,
-      loadingForm: false,   
+      loadingForm: false,
       newTarifa: [],
       msgAlert: {
         ruc: null,
@@ -286,19 +286,19 @@ export default {
         EsUsadoEnCaja: null,
         CodigoHIS: null,
         idTipoFinanciador: null,
-        codigo: null,  
+        codigo: null,
         tarifas: [],
-        modificaTarifario: false,    
+        modificaTarifario: false,
       }),
       meta: {
-        
+
         areaTramitaSeguro: [],
         utilizadoEn: [],
         areaTramitaSeguro: [],
         tipoFinanciamiento: [],
       },
-      tipoFinanciador: [],       
-      tipoConcepto:[],
+      tipoFinanciador: [],
+      tipoConcepto: [],
 
       tarifa: null,
       loadingMeta: false,
@@ -306,21 +306,23 @@ export default {
       action: null,
     };
   },
+
   computed: {
-    readonly(){
+    readonly() {
       if (this.action == "create") {
         return false;
-      }else {
+      } else {
         return this.action == "edit" ? false : true;
       }
     },
 
-    readonlyCodigo(){
-      return this.form.idTipoFinanciador == 2 ? false: true; 
+    readonlyCodigo() {
+      return this.form.idTipoFinanciador == 2 ? false : true;
     }
   },
+
   methods: {
-    async open({ action = "create", item = null, meta=null }) {
+    async open({ action = "create", item = null, meta = null }) {
 
       this.form.clear();
       this.form.reset();
@@ -330,75 +332,75 @@ export default {
       this.tipoConcepto = meta.tipoConcepto;
       this.msgAlert.ruc = null;
       this.msgAlert.tarifario = null;
-      
-      if(!this.loadedMeta) await this.getMeta()
-      if(action!='create'){
-          try{                    
-              this.loading=true;
-              const itemTemp=  JSON.parse(JSON.stringify(item));
-              this.form.fill(itemTemp);
-              // formato para vizualizar las tarifas
-              this.newTarifa = item.tarifas.map(element => {
-                const tarifaData  = this.meta.tipoFinanciamiento.find(e => e.value == element.idTipoFinanciamiento);
-                  return {
-                      "value": tarifaData.value,
-                      "text": tarifaData.text
-                  };
-              });
-              this.form.tarifas = this.newTarifa;
-              
-          }catch(error){
-              this.toast('error', 'No se pudo recuperar la informacion!!.')
-          }finally{
-              this.loading=false
-          }
+
+      if (!this.loadedMeta) await this.getMeta()
+      if (action != 'create') {
+        try {
+          this.loading = true;
+          const itemTemp = JSON.parse(JSON.stringify(item));
+          this.form.fill(itemTemp);
+          // formato para vizualizar las tarifas
+          this.newTarifa = item.tarifas.map(element => {
+            const tarifaData = this.meta.tipoFinanciamiento.find(e => e.value == element.idTipoFinanciamiento);
+            return {
+              "value": tarifaData.value,
+              "text": tarifaData.text
+            };
+          });
+          this.form.tarifas = this.newTarifa;
+
+        } catch (error) {
+          this.toast('error', 'No se pudo recuperar la informacion!!.')
+        } finally {
+          this.loading = false
+        }
       }
     },
 
-    devuelveCodigoFinanciador($event){
+    devuelveCodigoFinanciador($event) {
       if ($event) {
-        const financiador = this.tipoFinanciador.find((element) => element.value ==  $event);
+        const financiador = this.tipoFinanciador.find((element) => element.value == $event);
         this.form.codigo = financiador.codigo;
-      }else{
+      } else {
         this.form.codigo = null;
       }
 
     },
 
-    addTarifas(){
+    addTarifas() {
 
       if (this.tarifa) {
         // verifico que el registro no exista
-        const existe      = this.form.tarifas.findIndex(x => x.value==this.tarifa)
-        if (existe>=0) {
+        const existe = this.form.tarifas.findIndex(x => x.value == this.tarifa)
+        if (existe >= 0) {
           this.$toast("info", "Tarifa ya registrada")
           return
         }
 
-        const tarifaData  = this.meta.tipoFinanciamiento.find(element => element.value == this.tarifa)
+        const tarifaData = this.meta.tipoFinanciamiento.find(element => element.value == this.tarifa)
         this.form.tarifas.push(tarifaData)
         this.form.modificaTarifario = true
         this.tarifa = null
         this.msgAlert.ruc = null
         this.msgAlert.tarifario = null
       }
-      
+
     },
-    validarRuc : (ruc) =>{
+    validarRuc: (ruc) => {
 
       if (!(ruc >= 1e10 && ruc < 11e9
         || ruc >= 15e9 && ruc < 18e9
         || ruc >= 2e10 && ruc < 21e9))
         return false;
-      
-      for (var suma = -(ruc%10<2), i = 0; i<11; i++, ruc = ruc/10|0)
-      suma += (ruc % 10) * (i % 7 + (i/7|0) + 1);
+
+      for (var suma = -(ruc % 10 < 2), i = 0; i < 11; i++, ruc = ruc / 10 | 0)
+        suma += (ruc % 10) * (i % 7 + (i / 7 | 0) + 1);
       return suma % 11 === 0;
 
     },
 
-    eliminarTarifa(id){
-      const index = this.form.tarifas.findIndex(x => x.value==id)
+    eliminarTarifa(id) {
+      const index = this.form.tarifas.findIndex(x => x.value == id)
       this.form.tarifas.splice(index, 1)
       this.form.modificaTarifario = true
     },
@@ -409,17 +411,17 @@ export default {
       this.action = null;
       this.item = null;
       this.dialog = false;
-      
+
     },
 
     mounted() {
       this.getMeta();
-    }, 
+    },
 
     async onSubmit() {
       try {
         //validar formato de ruc
-        if(this.form.idTipoFinanciador == 2){
+        if (this.form.idTipoFinanciador == 2) {
           const esvalido = this.validarRuc(this.form.codigo);
           if (!esvalido) {
             this.msgAlert.ruc = 'Formato de ruc inválido';
@@ -437,9 +439,9 @@ export default {
         this.saving = true;
         this.form.clear();
         this.msgRuc == null;
-        const method = this.action=='edit'? 'PUT': (this.action=='delete'? 'DELETE': 'POST')
-        const url = method=='POST' ? `${this.apiResource}`: `${this.apiResource}/${this.form.IdFuenteFinanciamiento}`
-        const {data} = await this.form.submit(method, url)
+        const method = this.action == 'edit' ? 'PUT' : (this.action == 'delete' ? 'DELETE' : 'POST')
+        const url = method == 'POST' ? `${this.apiResource}` : `${this.apiResource}/${this.form.IdFuenteFinanciamiento}`
+        const { data } = await this.form.submit(method, url)
 
         if (this.action == "create") {
           this.$toast("success", "Fuente de financieamiento Registrado!");
@@ -473,7 +475,7 @@ export default {
       }
     },
 
-    closeForm(){
+    closeForm() {
       this.form.clear()
       this.form.reset()
       this.action = null
@@ -485,7 +487,7 @@ export default {
     async getMeta() {
       try {
         this.loadingMeta = true;
-        const params = {service: "getMetaFuenteFinanciamientoForm"};
+        const params = { service: "getMetaFuenteFinanciamientoForm" };
         const { data } = await this.form.get("/common", { params });
         this.meta = data;
         this.loadedMeta = true;

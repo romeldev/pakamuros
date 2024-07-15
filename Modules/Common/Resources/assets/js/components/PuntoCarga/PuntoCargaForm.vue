@@ -172,8 +172,8 @@ export default {
         IdUPS: null,
         idServicio: null,  
         TipoPunto: null,
-        NombreUps: null, //aux
-        NombreServicio: null, // aux      
+        //NombreUps: null, //aux
+        //NombreServicio: null, // aux      
         GeneraOrdenMedica: false,
       }),
       meta: {
