@@ -39,9 +39,7 @@ class ServicioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-            $turno= (new Servicio())->saveData($request);
-            //return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            $turno= (new Servicio())->saveData($request);          
             DB::connection('sigh')->commit();
             return new ServicioResource($turno);
         }catch(\Exception $e){
@@ -59,9 +57,7 @@ class ServicioController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try{
-            $servicio->saveData($request);
-           // return new TurnoResource($turno);
-            // auditoria(ModelsTurno::tableName(), $turno->IdTurno, Auditoria::AGREGAR, "IdTurno: $turno->IdTurno");            
+            $servicio->saveData($request);          
             DB::connection('sigh')->commit();
             return new ServicioResource($servicio);
         }catch(\Exception $e){
@@ -75,8 +71,6 @@ class ServicioController extends Controller
         DB::connection('sigh')->beginTransaction();
         try {
             $deleted = $servicio->deleteData();
-            //auditoria(Triaje::tableName(), $triaje->idAtencion, Auditoria::ELIMINAR, "IdAtencion: $triaje->idAtencion");
-            // return response()->json([ 'deleted' => $deleted ]);
             DB::connection('sigh')->commit();
             return response()->json([ 'deleted' => $deleted ]);
         } catch (\Exception $e) {
