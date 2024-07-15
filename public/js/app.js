@@ -212365,18 +212365,22 @@ var render = function render() {
       left: ""
     }
   }, [_vm._v("mdi-plus")]), _vm._v("\n            Nuevo\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.existeHistorial ? _c("v-btn", {
+    staticClass: "ml-3 info",
     attrs: {
-      color: "warning",
-      fab: "",
-      "x-small": "",
-      dark: ""
+      rounded: "",
+      "x-small": ""
     },
     on: {
       click: function click($event) {
         return _vm.$refs.recetaHistory.open();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", {
+    attrs: {
+      small: "",
+      left: ""
+    }
+  }, [_vm._v("mdi-timeline")]), _vm._v(" Historial\n        ")], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "px-0 py-0"
   }, [_c("v-data-table", {
     attrs: {
@@ -213092,18 +213096,22 @@ var render = function render() {
       }
     }, [_c("v-list-item-title", [_vm._v(_vm._s(puntoCarga.text))])], 1);
   }), 1)], 1) : _vm._e(), _vm._v(" "), _vm.existeHistorial ? _c("v-btn", {
+    staticClass: "ml-3 info",
     attrs: {
-      color: "warning",
-      fab: "",
-      "x-small": "",
-      dark: ""
+      rounded: "",
+      "x-small": ""
     },
     on: {
       click: function click($event) {
         return _vm.$refs.solicitudHistory.open();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-timeline")])], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
+  }, [_c("v-icon", {
+    attrs: {
+      small: "",
+      left: ""
+    }
+  }, [_vm._v("mdi-timeline")]), _vm._v(" Historial\n        ")], 1) : _vm._e()], 1), _vm._v(" "), _c("v-card-text", {
     staticClass: "px-0 py-0"
   }, [_c("v-data-table", {
     attrs: {
