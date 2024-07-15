@@ -182,4 +182,29 @@ class Cama extends ModelSIGH {
         $cama->save();
         return $cama;
     }
+
+    public function ocupar2($IdCama=null, $IdPaciente=null)
+    {
+
+    }
+
+    public static function desocupar2($IdCama=null, $IdPaciente=null)
+    {
+        if($IdCama || $IdPaciente) {
+            $result = Cama::query()
+                ->when($IdPaciente, function($q, $value) {
+                    $q->where('IdPaciente', $value);
+                })
+                ->when($IdCama, function($q, $value) {
+                    $q->where('IdCama', $value);
+                })
+                ->update([
+                    'IdEstadoCama' => Cama::ESTADO_DISPONIBLE,
+                    'IdPaciente' => null,
+                ]);
+            return $result;
+        }
+
+        return null;
+    }
 }
