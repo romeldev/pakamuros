@@ -3,6 +3,7 @@
 namespace Modules\Common\Models;
 
 use App\Models\ModelSIGH;
+use App\SIGH\Models\Common\EspecialidadCe;
 use App\SIGH\Models\Maestra\TipoServicio;
 
 
@@ -60,12 +61,16 @@ class Servicio  extends ModelSIGH
     }
 
     public function Ups(){
-        return $this->belongsTo(Ups::class,'IdUps')->withDefault()->withDefault();;
+        return $this->belongsTo(Ups::class,'IdUps')->withDefault();
+    }
+
+    public function especialidadCE(){
+        return $this->belongsTo(EspecialidadCe::class,'IdServicio','IdEspecialidad');
     }
     
     
-    public function saveData($request){                  
-             
+    public function saveData($request){
+        //dd($request->EspecialidadCE);
         $this->Nombre=$request->Nombre;
         $this->IdDepartamento=$request->IdDepartamento;                     
         $this->TiempoPromedioAtencion=$request->TiempoPromedioAtencion;  
@@ -73,11 +78,26 @@ class Servicio  extends ModelSIGH
         $this->IdServicioCatalogo=$request->IdServicioCatalogo;  
         $this->IdUps=$request->IdUps;                     
         $this->IdTipoServicio=$request->IdTipoServicio;                     
-        $this->save();   
+        $this->save();
+        if($request->EspecialidadCE){
+            $especialidadCE = $this->especialidadCE ?? new EspecialidadCe();
+            $especialidadCE->IdEspecialidad = $this->IdServicio;
+            $especialidadCE->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
+            $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
+            $especialidadCE->IdProductoInterconsulta = $request->EspecialidadCE['IdProductoInterconsulta'];
+            $this->especialidadCE()->associate($especialidadCE);
+            $especialidadCE->save();
+            
+            
+        }
+        //$this->save();
         return $this;
     } 
     
     public function deleteData(){
+        if ($this->EspecialidadCE) {
+            $this->EspecialidadCE->delete();
+        }
         return $this->delete();
     } 
 

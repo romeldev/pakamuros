@@ -29,4 +29,15 @@ class EspecialidadCe extends ModelSIGH {
     {
         return $this->belongsTo(Especialidad::class, 'IdEspecialidad');
     }
+
+    public function productoConsulta()
+    {
+        return $this->belongsTo(FactCatalogoServicio::class, 'IdProductoConsulta', 'IdProducto');
+    }
+
+    public function productoInterConsulta()
+    {
+        return $this->belongsTo(FactCatalogoServicio::class, 'IdProductoInterconsulta', 'IdProducto');
+    }
+
 }
