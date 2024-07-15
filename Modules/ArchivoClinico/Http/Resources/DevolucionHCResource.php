@@ -43,7 +43,7 @@ class DevolucionHCResource extends JsonResource
             'IdAtencion'=> $this->IdAtencion,
             'paciente'  => $this->paciente,
             'hc'        => $this->paciente->NroHistoriaClinica,
-            'pacienteNombre' => $this->paciente->ApellidoPaterno.' '.$this->paciente->ApellidoMaterno.' '.$this->paciente->PrimerNombre,
+            'pacienteNombre' => $this->paciente->FullName,
             'ultimoMovimiento' => $ultimoMovimiento,
             'servicio_id'       => $destino['IdServicio'],
             'servicio'   => $destino,
@@ -51,7 +51,7 @@ class DevolucionHCResource extends JsonResource
             'empleadoTransporte' => $this->empleadoTransporte,
             'empleadoRecepcion' => $this->empleadoRecepcion,
             'empleadoArchivo' =>$this->empleadoArchivo,
-            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidoPaterno.' '.$this->empleadoArchivo->ApellidoMaterno.' '.$this->empleadoArchivo->Nombres,
+            'empleadoArchivoNombres' =>$this->empleadoArchivo->ApellidosNombres,
 
         ];
     }

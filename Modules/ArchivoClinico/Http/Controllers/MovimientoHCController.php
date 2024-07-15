@@ -12,7 +12,6 @@ use Illuminate\Support\Facades\DB;
 use Modules\ArchivoClinico\Http\Resources\MovimientoHCResource;
 use Modules\ArchivoClinico\Models\MovimientoHistoria;
 use App\Models\Paciente;
-use App\Models\Parametros;
 use App\SIGH\Models\Common\Auditoria;
 use App\SIGH\Models\Common\HistoriaSolicitada;
 use Modules\ArchivoClinico\Http\Resources\DevolucionHCResource;
@@ -75,13 +74,12 @@ class MovimientoHCController extends Controller
     }
 
     public function listCitasAsignadasFilter(Request $request){
+
         $this->validate($request, [
             'IdMotivo' => 'required',
             'fecha' => 'required',
             'servicio_destino'=> $request->hc != null ? 'nullable' : 'required'
         ]);
-
-        //$data2 = HistoriaSolicitada::
 
         $tipoMotivoServicio = [
             1 =>  1, //CE
