@@ -55,35 +55,27 @@
                             @change="getData()"
                         ></v-autocomplete>
                     </v-col>
-                    <v-col cols="12" sm="3">
-                        <v-text-field
-                            dense
-                            outlined
+
+                    <!-- BuscarPor -->
+                    <v-col cols="12" sm="6" md="3">
+                        <v-select dense outlined
+                            :items="opcionesBuscar"
+                            label="Buscar por"
+                            v-model="form.BuscarPor"
+                            hide-details="auto"
+                        ></v-select>
+                    </v-col>
+                    <!-- BuscarTexto -->
+                    <v-col cols="12" sm="6" md="3">
+                        <v-text-field clearable dense outlined
                             type="search"
-                            label="Historia"
-                            v-model="form.NumeroHistoria"
+                            label="Buscar texto"
+                            v-model="form.BuscarTexto"
                             hide-details="auto"
                             @search="getData()"
                         ></v-text-field>
                     </v-col>
-                    <v-col cols="12" sm="3">
-                        <v-text-field
-                            dense
-                            outlined
-                            label="Cuenta"
-                            v-model="form.IdCuenta"
-                            hide-details="auto"
-                        ></v-text-field>
-                    </v-col>
-                    <v-col cols="12" sm="6">
-                        <v-text-field
-                            dense
-                            outlined
-                            label="Apellidos"
-                            v-model="form.Apellidos"
-                            hide-details="auto"
-                        ></v-text-field>
-                    </v-col>
+
                 </v-row>
                 <v-row>
                     <v-col cols="12" v-for="(servicio, i) in _serviciosYCamas" :key="i">
@@ -140,7 +132,16 @@ export default {
                 NumeroHistoria: "",
                 IdCuenta: "",
                 Apellidos: "",
+
+                BuscarPor: "Historia",
+                BuscarTexto: ""
             }),
+
+            opcionesBuscar: [
+                { value: 'Cuenta', text: 'Cuenta' },
+                { value: 'Historia', text: 'Historia' },
+                { value: 'Apellidos', text: 'Apellidos' },
+            ],
 
             items: [],
 

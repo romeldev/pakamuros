@@ -148,4 +148,5 @@ Route::prefix('common')->group(function() {
     Route::get('camas','CamaController@index');
     Route::put('camas/{cama}/ocupar','CamaController@ocupar');
     Route::put('camas/{cama}/desocupar','CamaController@desocupar');
+    Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
 });

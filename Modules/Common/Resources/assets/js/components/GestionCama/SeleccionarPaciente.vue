@@ -5,10 +5,16 @@
         persistent
         :fullscreen="$vuetify.breakpoint.xsOnly"
     >
-        <v-card outlined :loading="loading">
+        <v-card outlined>
             <v-card-title>
                 <v-icon left>{{ icon }}</v-icon>
                 {{ title }}
+
+                <v-chip v-if="cama" label class="ml-3 warning">
+                    <v-icon left dark>mdi-bed-empty</v-icon>
+                    {{  cama.Tipo.toUpperCase() }} - {{ cama.Codigo }}
+                </v-chip>
+
                 <v-spacer></v-spacer>
                 <v-btn icon @click="close()">
                     <v-icon>mdi-close</v-icon>
@@ -17,10 +23,10 @@
             <v-card-text class="pt-1">
                 <v-row>
                     <!-- Filtro -->
-                    <v-col cols="12" sm="4">
+                    <v-col cols="12" sm="12">
                         <v-row>
                             <!-- IdTipoServicio -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-autocomplete dense outlined
                                     :items="tiposServicios"
                                     item-text="Descripcion"
@@ -34,7 +40,7 @@
                                 ></v-autocomplete>
                             </v-col>
                             <!-- IdServicio -->
-                            <v-col cols="12">
+                            <v-col cols="12" sm="6">
                                 <v-autocomplete clearable dense outlined
                                     :items="_servicios"
                                     item-text="Nombre"
@@ -44,20 +50,71 @@
                                     hide-details="auto"
                                 ></v-autocomplete>
                             </v-col>
+                            <!-- BuscarPor -->
+                            <v-col cols="12" sm="6" md="3">
+                                <v-select dense outlined
+                                    :items="opcionesBuscar"
+                                    label="Buscar por"
+                                    v-model="form.BuscarPor"
+                                    hide-details="auto"
+                                ></v-select>
+                            </v-col>
+                            <!-- BuscarTexto -->
+                            <v-col cols="12" sm="6" md="3">
+                                <v-text-field clearable dense outlined
+                                    label="Buscar texto"
+                                    v-model="form.BuscarTexto"
+                                    hide-details="auto"
+                                ></v-text-field>
+                            </v-col>
+                            <!-- CambiarCama -->
+                            <v-col cols="12" sm="6" md="3">
+                                <v-switch clearable dense outlined
+                                    inset
+                                    true-value="1"
+                                    false-value="0"
+                                    label="Cambiar cama"
+                                    v-model="form.CambiarCama"
+                                    hide-details="auto"
+                                    class="mt-0"
+                                    @change="getData()"
+                                ></v-switch>
+                            </v-col>
 
-                            <!-- IdServicio -->
-                            <v-col cols="12">
+                            <!-- Actions -->
+                            <v-col cols="12" sm="6" md="3">
                                 <v-btn @click="getData()" text class="info" block>BUSCAR</v-btn>
                             </v-col>
-                           
                         </v-row>
                     </v-col>
 
                     <!-- Atenciones -->
-                    <v-col cols="12" sm="8">
-
-                        {{  form.data() }}
-                        tabla de resultados/atenciones
+                    <v-col cols="12" sm="12">
+                        <v-card outlined>
+                            <v-card-text class="pa-0">
+                                <v-data-table dense
+                                    :headers="headers"
+                                    :items="items"
+                                    :loading="loading"
+                                    disable-filtering
+                                    disable-pagination
+                                    disable-sort
+                                    hide-default-footer
+                                >
+                                    <template v-slot:[`item.FechaRegistro`]="{ item }" >
+                                        {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                                    </template>
+                                </v-data-table>
+                            </v-card-text>
+                            <v-card-actions>
+                                <v-pagination class="mx-auto"
+                                    v-model="page"
+                                    :length="pageCount"
+                                    total-visible="7"
+                                    @input="getData(false)"
+                                ></v-pagination>
+                            </v-card-actions>
+                        </v-card>
                     </v-col>
                 </v-row>
             </v-card-text>
@@ -88,13 +145,37 @@ export default {
             form: new Form({
                 IdTipoServicio: null,
                 IdServicio: null,
+                IdCuenta: null,
+                Historia: null,
+                CambiarCama: 0,
+
+                BuscarPor: 'Cuenta',
+                BuscarTexto: null,
             }),
 
+            opcionesBuscar: [
+                { value: 'Cuenta', text: 'Cuenta' },
+                { value: 'Historia', text: 'Historia' },
+                { value: 'Apellidos', text: 'Apellidos' },
+            ],
+
             items: [],
+            page: 1,
+            itemsPerPage: 10,
+            pageCount: 0,
+
 
             meta: {},
             loadedMeta: false,
             loadingMeta: false,
+
+            headers: [
+                { text: 'F.REGISTRO', value: 'FechaRegistro' },
+                { text: 'PACIENTE', value: 'ApellidosNombres' },
+                { text: 'CAMA', value: 'Cama' },
+            ],
+
+            cama: null,
         }
     },
 
@@ -111,6 +192,7 @@ export default {
     methods: {
         async open(cama) {
             this.dialog = true
+            this.cama = cama
 
             const servicio = this.servicios.find(x => x.IdServicio === cama.IdServicioPropietario)
             if(servicio) {
@@ -118,20 +200,28 @@ export default {
                 this.form.IdServicio = servicio.IdServicio
             }
 
-            console.log(servicio, cama)
-
+            this.getData();
         },
 
         close() {
             this.dialog = false
+            this.cama = null
         },
 
-        async getData() {
+        async getData(resetPage=true) {
+            if(resetPage) this.page = 1
             try {
                 this.loading = true
                 this.items = []
-                const { data } = await axios.get('/common/camas')
+                this.pageCount = 0
+                const params = {
+                    ...this.form.data(),
+                    page: this.page,
+                    itemsPerPage: this.itemsPerPage,
+                }
+                const { data } = await this.form.get('/common/camas/recibir/estancias', {params})
                 this.items = data.data
+                this.pageCount = data.data.length==0? 0: data.meta.last_page
             } catch (error) {
                 this.$toast('error', 'Error al cargar las camas')
             } finally {

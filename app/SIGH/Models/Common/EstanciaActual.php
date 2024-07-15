@@ -28,6 +28,9 @@ class EstanciaActual extends ModelSIGH {
         'IdMedicoOrdenaOrigen',
         'IdDiagnostico',
         'IdUsuarioAuditoria',
+
+        // (new)
+        'FechaRegistro',
     ];
 
     protected $casts = [
@@ -45,6 +48,7 @@ class EstanciaActual extends ModelSIGH {
         'IdMedicoOrdenaOrigen' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdUsuarioAuditoria' => 'integer',
+        'FechaRegistro' => 'datetime',
     ];
 
     public function getFechaHoraOcupacionAttribute()

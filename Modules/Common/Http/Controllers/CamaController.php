@@ -4,10 +4,14 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Events\GenericEvent;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
 use Modules\Common\Http\Requests\DesocuparCamaRequest;
+use Modules\Common\Http\Resources\CamaRecibirEstancia;
 use Modules\Common\Http\Resources\CamaResource;
 
 class CamaController extends Controller
@@ -27,6 +31,18 @@ class CamaController extends Controller
         ->when($request->IdServicio, function($q, $value) {
             $q->where('IdServicioPropietario', $value);
         })
+        ->when($request->BuscarPor=='Historia' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Paciente', function($q) use ($request) {
+                $q->where('NroDocumento', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Apellidos' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Paciente', function($q) use ($request) {
+                $text = str_replace(" ", "", $request->BuscarTexto);
+                return $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$text%'");
+            });
+        })
+
         ->get();
 
         return CamaResource::collection($data);
@@ -52,5 +68,51 @@ class CamaController extends Controller
             DB::connection('sigh')->rollBack();
             return response()->json($e->getMessage(), 500);
         }
+    }
+
+    public function recibirEstancias(Request $request)
+    {
+        $data = EstanciaActual::query()
+        ->whereHas('Atencion', function($q) {
+            $q->where('IdEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                ->whereNull('FechaEgreso')
+                ->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION]);
+        })
+        ->with([
+            'Atencion.Paciente'
+        ])
+        ->when($request->CambiarCama=="0", function($q, $value) {
+            $q->whereNull('IdCama');
+        }, function($q) {
+            $q->whereNotNull('IdCama');
+        })
+        ->when($request->IdTipoServicio, function($q, $value) {
+            $q->whereHas('Servicio', function($q) use ($value) {
+                $q->where('IdTipoServicio', $value);
+            });
+        })
+        ->when($request->IdServicio, function($q, $value) {
+            $q->where('IdServicio', $value);
+        })
+        ->when($request->BuscarPor=='Cuenta' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion', function($q) use ($request) {
+                $q->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Historia' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion.Paciente', function($q) use ($request) {
+                $q->where('NroDocumento', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Apellidos' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion.Paciente', function($q) use ($request) {
+                $text = str_replace(" ", "", $request->BuscarTexto);
+                return $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$text%'");
+            });
+        })
+        ->orderBy('FechaRegistro', 'desc')
+        ->paginate(10);
+
+        return CamaRecibirEstancia::collection($data);
     }
 }
