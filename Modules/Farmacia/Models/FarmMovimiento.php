@@ -80,6 +80,11 @@ class FarmMovimiento extends ModelSIGH
         }
     }
 
+    public function scopeWhereEsActivo($query)
+    {
+        return $query->where('idEstadoMovimiento', 1);
+    }
+
     public function detalles()
     {
         return $this->hasMany(FarmMovimientoDetalle::class, ['MovNumero', 'MovTipo'], ['MovNumero', 'MovTipo']);
