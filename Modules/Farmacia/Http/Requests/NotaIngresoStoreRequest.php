@@ -111,9 +111,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $concept = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
-            ->whereHas('Concepto', function ($q) {
-                $q->where('idTipoConcepto', $this->IdTipoConcepto);
-            })
+            ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
         if (!$concept) {

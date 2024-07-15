@@ -36,6 +36,7 @@ class NotaSalida extends MovSalida
                 ->where('TipoMov', 'S')
                 ->where('TipoSuministro', $almacenOrigen->idTipoSuministro)
                 ->where('DocumentoId', $request['DocumentoIdTipo'])
+                ->whereIdTipoConcepto($request['IdTipoConcepto'])
                 ->lockForUpdate()
                 ->first();
             $relMod->DocumentoUltimoNumero = $request['DocumentoNumero'];
