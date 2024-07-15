@@ -69,8 +69,15 @@ class FarmMovimiento extends ModelSIGH
 
     public function scopeWhereNroDocumento($query, $nroDocumento)
     {
-        return $query->where(DB::raw("RTRIM(LTRIM(DocumentoNumero))"), trim($nroDocumento))
-            ->whereNotNull('DocumentoNumero');
+        $value = trim($nroDocumento);
+        if (esEntero($nroDocumento)) {
+            $value = (int) $nroDocumento;
+            return $query->whereRaw("NOT DocumentoNumero LIKE '%[^0-9]%'")
+                ->where(DB::raw("TRY_CAST(DocumentoNumero AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(DocumentoNumero))"), $value)
+                ->whereNotNull('DocumentoNumero');
+        }
     }
 
     public function detalles()
