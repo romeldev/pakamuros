@@ -68,6 +68,18 @@
                         <td class="text-bold">Financ.:</td>
                         <td>{{ $atencion->FuenteFinanciamiento->Descripcion }}</td>
                     </tr>
+                    <tr>
+                        <td class="text-bold">Destino:</td>
+                        <td>{{ $atencion->DestinoAtencion->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Tipo:</td>
+                        <td>{{ $atencion->TipoAlta->Descripcion }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">Condición:</td>
+                        <td>{{ $atencion->CondicionAlta->Descripcion }}</td>
+                    </tr>
                 </table>
             </td>
             <td width="50%">
@@ -95,6 +107,14 @@
                     <tr>
                         <td class="text-bold">Afiliación:</td>
                         <td>{{ $filiacion->CodigoAsegurado }}</td>
+                    </tr>
+                    <tr>
+                        <td class="text-bold">
+                            @if ($atencion->AtencionAlta->NroActaDef)
+                                N° acta de defuncion:
+                            @endif
+                        </td>
+                        <td>{{ $atencion->AtencionAlta->NroActaDef }}</td>
                     </tr>
                 </table>
             </td>
