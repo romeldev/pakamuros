@@ -219,7 +219,7 @@
                               <td></td>
                               <td>{{ item.paciente.NroHistoriaClinica }}</td>
                               <td class="text-truncate">
-                                {{ item.paciente.ApellidoPaterno + ' ' + item.paciente.ApellidoMaterno + ' ' + item.paciente.PrimerNombre }}
+                                {{ item.pacienteNombre }}
                               </td>
                               <td>{{ item.atencion?.forma_pago?.Descripcion ?? '' }}</td>
                               <td class="text-truncate">{{item.fecha_cita}}</td>
@@ -331,7 +331,7 @@ export default {
       IdServicioArchivo: null,
       empleadosTransporte: [],
       empleadosRecepcion: [],
-      message: null,
+      //message: null,
       transferencia: null,
       operadorFiltro: [
           { value : 'ninguno',    text : 'Ninguno'},
@@ -391,7 +391,7 @@ export default {
           { text: 'Servicio Destino'},
           { text: 'Observaciones'},
       ],
-      selectedItems: [],
+      //selectedItems: [],
     };
   },
 
@@ -593,6 +593,7 @@ export default {
       this.clearTransferencia()
       
     },
+
     clearTransferencia(){
       this.form.servicio_destino  = null
       this.origen                 = null
@@ -608,7 +609,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    }, 
+      
     async getMeta() {
       try {
         this.loadingMeta = true;
