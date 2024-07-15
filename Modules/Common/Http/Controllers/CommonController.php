@@ -286,7 +286,7 @@ class CommonController extends Controller
     {
         $meta['utilizadoEn']        = ModelsFuenteFinanciamiento::UTILIZADOEN;
         $meta['areaTramitaSeguro']  = AreaTramitaSeguro::displaySelect();
-        $meta['tipoFinanciamiento'] = TipoFinanciamiento::displaySelect();
+        $meta['tipoFinanciamiento'] = TipoFinanciamiento::where('esFuenteFinanciamiento',1)->displaySelect();
 
         return response()->json($meta);
     }

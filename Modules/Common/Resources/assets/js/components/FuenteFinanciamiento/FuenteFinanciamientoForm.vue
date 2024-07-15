@@ -163,7 +163,8 @@
         <!-- TARIFARIO  -->
         <v-col cols="12" class="px-0 py-1">
           <v-card outlined>
-            <v-card-subtitle>TARIFARIO</v-card-subtitle>
+            <v-card-subtitle class="d-flex py-2">TARIFARIO</v-card-subtitle>
+            <v-divider class="my-0"></v-divider>
             <v-card-text>
               <v-row>
                 <v-col class="d-flex pb-0"  cols="12" md="9">
@@ -320,6 +321,7 @@ export default {
   },
   methods: {
     async open({ action = "create", item = null, meta=null }) {
+
       this.form.clear();
       this.form.reset();
       this.dialog = true;
@@ -330,8 +332,6 @@ export default {
       this.msgAlert.tarifario = null;
       
       if(!this.loadedMeta) await this.getMeta()
-
-      
       if(action!='create'){
           try{                    
               this.loading=true;
@@ -346,7 +346,6 @@ export default {
                   };
               });
               this.form.tarifas = this.newTarifa;
-              // fin formato para tarifas
               
           }catch(error){
               this.toast('error', 'No se pudo recuperar la informacion!!.')
@@ -355,6 +354,7 @@ export default {
           }
       }
     },
+
     devuelveCodigoFinanciador($event){
       if ($event) {
         const financiador = this.tipoFinanciador.find((element) => element.value ==  $event);
@@ -364,7 +364,9 @@ export default {
       }
 
     },
+
     addTarifas(){
+
       if (this.tarifa) {
         // verifico que el registro no exista
         const existe      = this.form.tarifas.findIndex(x => x.value==this.tarifa)
@@ -372,7 +374,7 @@ export default {
           this.$toast("info", "Tarifa ya registrada")
           return
         }
-        // si no exite agrego a tarifas
+
         const tarifaData  = this.meta.tipoFinanciamiento.find(element => element.value == this.tarifa)
         this.form.tarifas.push(tarifaData)
         this.form.modificaTarifario = true
@@ -383,7 +385,7 @@ export default {
       
     },
     validarRuc : (ruc) =>{
-      //11 dígitos y empieza en 10,15,16,17 o 20
+
       if (!(ruc >= 1e10 && ruc < 11e9
         || ruc >= 15e9 && ruc < 18e9
         || ruc >= 2e10 && ruc < 21e9))
@@ -394,11 +396,13 @@ export default {
       return suma % 11 === 0;
 
     },
+
     eliminarTarifa(id){
       const index = this.form.tarifas.findIndex(x => x.value==id)
       this.form.tarifas.splice(index, 1)
       this.form.modificaTarifario = true
     },
+
     close() {
       this.form.clear();
       this.form.reset();
@@ -406,7 +410,8 @@ export default {
       this.item = null;
       this.dialog = false;
       
-    }, 
+    },
+
     mounted() {
       this.getMeta();
     }, 
@@ -475,7 +480,8 @@ export default {
       this.item = null
       this.index = null
       this.dialog = false
-    },   
+    },
+
     async getMeta() {
       try {
         this.loadingMeta = true;

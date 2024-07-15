@@ -90,7 +90,7 @@ class Servicio  extends ModelSIGH
             $especialidadCE->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
             $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
             $especialidadCE->IdProductoInterconsulta = $request->EspecialidadCE['IdProductoInterconsulta'];
-            $this->especialidadCE()->associate($especialidadCE);
+            //$this->especialidadCE()->associate($especialidadCE);
             $especialidadCE->save();            
         }
 

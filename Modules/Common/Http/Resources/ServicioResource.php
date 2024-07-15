@@ -29,7 +29,7 @@ class ServicioResource extends JsonResource
             'NombreServicio'=> $this->ServicioCatalogo->Denominacion,
             'NombreUps'=> $this->Ups->Denominacion,
             'NombreDepartamento'=> $this->DepartamentoHospital->Nombre,
-            'EspecialidadCE' => isset($this->EspecialidadCE->IdEspecialidad) ? EspecialidadCEResource::make($this->EspecialidadCE) : null,             
+            'EspecialidadCE' => EspecialidadCEResource::make($this->EspecialidadCE),             
         ];
     }
 }
