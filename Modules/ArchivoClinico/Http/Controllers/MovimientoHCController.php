@@ -231,7 +231,7 @@ class MovimientoHCController extends Controller
             $cant = 0;
             $historiaSolicitada = null;
             $parametro = Parametro::find(9);
-            foreach ($request->input('elementos') as $data) {
+            foreach ($request->input('historias') as $data) {
                 $datos = (Object)[
                     'IdPaciente' => $data['paciente_id'],
                     'IdMotivo' =>   $formData['IdMotivo'],
@@ -247,7 +247,6 @@ class MovimientoHCController extends Controller
                 $movimiento = (new MovimientoHistoria)->saveData($datos);
 
                 if($idMotivo != 7 && $idMotivo != 9){ // transferencia entre servicios y devolucion de archivo no registra historia solicitada
-                    //$idHistoriaSolicitud = $historiaSolicitada ?  $historiaSolicitada->IdHistoriaSolicitada : $data['idHistoriaSolicitada'];
                     HistoriaSolicitada::find($historiaSolicitada->IdHistoriaSolicitada)->update([
                         'IdMovimiento' => $movimiento->IdMovimiento,
                     ]);

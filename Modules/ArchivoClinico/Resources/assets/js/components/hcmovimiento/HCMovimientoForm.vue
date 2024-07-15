@@ -493,7 +493,7 @@ export default {
             return;
           }
           const res = await axios.post(this.apiResource, {
-            elementos: { ...elementosSeleccionados },
+            historias: { ...elementosSeleccionados },
             formData: { ...this.form }
           });
           if (res.data.message) {

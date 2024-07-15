@@ -68277,7 +68277,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
             case 20:
               _context2.next = 22;
               return axios.post(_this2.apiResource, {
-                elementos: _objectSpread({}, elementosSeleccionados),
+                historias: _objectSpread({}, elementosSeleccionados),
                 formData: _objectSpread({}, _this2.form)
               });
             case 22:
