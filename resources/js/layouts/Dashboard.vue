@@ -88,6 +88,13 @@
                 <!-- Dev -->
             </v-chip>
 
+            <GestionCama ref="GestionCama"/>
+            <v-btn icon @click="$refs.GestionCama.open()" title="Gestión de camas" v-if="$canItem('GestionCama', 'Consultar')">
+                <v-avatar class="orange" size="38">
+                    <v-icon color="white">mdi-bed</v-icon>
+                </v-avatar>
+            </v-btn>
+
             <MedicamentosStocks ref="MedicamentosStocks" />
             <ConsultaReniec ref="ConsultaReniec" :show-open-btn="false" hide-button-accept />
             <v-btn icon>
@@ -157,12 +164,16 @@ import { reportOptions } from '../config/reports';
 
 import { mapState } from 'vuex';
 
+import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+
+
 export default {
     components: {
         passwordForm,
         navegationDrawerLeft,
         notifications,
         NavegationDrawerRight,
+        GestionCama,
     },
     props: ["user"],
     data() {

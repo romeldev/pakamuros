@@ -9,7 +9,7 @@
                 <v-icon>mdi-hand-extended</v-icon>
             </v-btn>
 
-            <v-menu offset-y>
+            <v-menu offset-y v-if="cama.IdEstado==3">
                 <template v-slot:activator="{ on, attrs }">
                     <v-btn icon small
                         v-bind="attrs"
@@ -25,7 +25,13 @@
                         <v-list-item-title>Liberar</v-list-item-title>
                     </v-list-item>
                     <!-- <v-list-item>
-                        <v-list-item-title>Cambiar</v-list-item-title>
+                        <v-list-item-title>Atencion médica</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item>
+                        <v-list-item-title>Atencion enfermería</v-list-item-title>
+                    </v-list-item>
+                    <v-list-item>
+                        <v-list-item-title>Atencion obstétrica</v-list-item-title>
                     </v-list-item> -->
                 </v-list>
             </v-menu>
@@ -55,7 +61,11 @@
                 </span>
             </div>
             <div class="font-weight-bold">
-                HISTORIA: {{ cama.Paciente.NumeroHistoria }}
+                HC: {{ cama.Paciente.NumeroHistoria }}
+                
+                <span class="ml-3" v-if="cama.IdCuenta">
+                    CTA: {{ cama.IdCuenta }}
+                </span>
             </div>
         </v-card-text>
     </v-card>

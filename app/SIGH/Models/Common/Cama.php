@@ -25,6 +25,10 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion',
         'IdEstadoCama',
         'IdPaciente',
+        
+        // (new)
+        'IdEstancia',
+        'IdAtencion',
     ];
 
     protected $casts = [
@@ -34,6 +38,9 @@ class Cama extends ModelSIGH {
         'IdCondicionOcupacion' => 'integer',
         'IdEstadoCama' => 'integer',
         'IdPaciente' => 'integer',
+
+        'IdEstancia' => 'integer',
+        'IdAtencion' => 'integer',
     ];
     
 
@@ -65,6 +72,16 @@ class Cama extends ModelSIGH {
     public function setIdTipoAttribute($value)
     {
         $this->attributes['IdTiposCama'] = $value;
+    }
+
+    public function atencion()
+    {
+        return $this->belongsTo(Atencion::class, 'IdAtencion', 'IdAtencion')->withDefault();
+    }
+
+    public function estancia()
+    {
+        return $this->belongsTo(Estancia::class, 'IdEstancia', 'IdEstancia')->withDefault();
     }
 
     public function paciente()

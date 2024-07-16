@@ -3,7 +3,7 @@
         v-model="dialog"
         scrollable width="900"
         persistent
-        :fullscreen="$vuetify.breakpoint.xsOnly"
+        :fullscreen="$vuetify.breakpoint.smAndDown"
     >
         <v-card outlined :loading="loading">
             <v-card-title>
@@ -133,11 +133,12 @@ export default {
                 IdCuenta: "",
                 Apellidos: "",
 
-                BuscarPor: "Historia",
+                BuscarPor: "Cama",
                 BuscarTexto: ""
             }),
 
             opcionesBuscar: [
+                { value: 'Cama', text: 'Cama' },
                 { value: 'Cuenta', text: 'Cuenta' },
                 { value: 'Historia', text: 'Historia' },
                 { value: 'Apellidos', text: 'Apellidos' },
@@ -156,8 +157,26 @@ export default {
         }
     },
 
+    watch: {
+        'form.IdTipoServicio': (val) => {
+            if(val){
+                localStorage.setItem('GestionCama.IdTipoServicio', val)
+            }else {
+                localStorage.removeItem('GestionCama.IdTipoServicio')
+            }
+        },
+
+        'form.IdServicio': (val) => {
+            if(val){
+                localStorage.setItem('GestionCama.IdServicio', val)
+            }else {
+                localStorage.removeItem('GestionCama.IdServicio')
+            }
+        },
+    },
+
     mounted() {
-        this.open()
+        // this.open()
     },
 
     computed: {
@@ -186,46 +205,8 @@ export default {
             .filter(x => x)
             .sort((a, b) => a.Nombre.localeCompare(b.Nombre))
             ;
-                
-
-
-
-
-            // let servicios = [...new Set(IdServicios)].map(IdServicio => {
-            //     let servicio =  this.servicios.find(x => x.IdServicio === IdServicio)
-
-            //     if(servicio) {
-            //         let camas = this.camas.filter(cama => {
-            //             let found = cama.IdServicioPropietario === IdServicio
-
-
-            //             if(this.form.IdServicio) {
-            //                 found = found && cama.IdServicioPropietario === this.form.IdServicio
-            //             }
-
-            //             if(this.form.NumeroHistoria) {
-            //                 found = found && cama.Paciente.NumeroHistoria && cama.Paciente.NumeroHistoria.startsWith(this.form.NumeroHistoria)
-            //             }
-
-            //             return found
-            //         })
-
-
-
-
-            //         servicio.Camas = camas
-            //         return servicio
-            //     }else {
-            //         return null
-            //     }
-            // })
-            // .filter(x => x && x.Camas.length > 0)
-            // .sort((a, b) => a.Nombre.localeCompare(b.Nombre));
-            
             return servicios;
         }
-
-
     },
 
     beforeDestroy() {
@@ -239,6 +220,11 @@ export default {
                 const data = e.payload
                 this.handleEventCama('desocupar', data)
             })
+
+            Echo.private('auth').listen('.cama-ocupar', (e) => {
+                const data = e.payload
+                this.handleEventCama('ocupar', data)
+            })
         },
 
         stopSocket() {
@@ -246,10 +232,10 @@ export default {
         },
 
         handleEventCama(action, item) {
-            if(action=='desocupar') {
-                const index = this.camas.findIndex(x => x.IdCama === item.IdCama)
+            if(action=='desocupar' || action=='ocupar') {
+                const index = this.items.findIndex(x => x.IdCama === item.IdCama)
                 if(index >= 0) {
-                    this.camas.splice(index, 1, this.setRelations(item))
+                    this.items.splice(index, 1, item)
                 }
             }
         },
@@ -267,13 +253,17 @@ export default {
         },
 
         handleSeleccionarPaciente(data) {
-
+            console.log('handleSeleccionarPaciente', data)
         },
 
         async open() {
             this.startSocket()
             this.dialog = true
             if(!this.loadedMeta) await this.getMeta()
+
+
+            if(localStorage.getItem('GestionCama.IdTipoServicio')) this.form.IdTipoServicio = parseInt(localStorage.getItem('GestionCama.IdTipoServicio'))
+            if(localStorage.getItem('GestionCama.IdServicio')) this.form.IdServicio = parseInt(localStorage.getItem('GestionCama.IdServicio'))
 
             this.getData()
         },
@@ -311,14 +301,6 @@ export default {
                 this.loadingMeta = false
             }
         },
-
-        setRelations(cama) {
-            cama.NumeroHistoria = cama.Paciente.NumeroHistoria || "" 
-            cama.ApellidosNombres = (cama.Paciente.ApellidosNombres || "").toUpperCase() 
-            cama.Tipo = this.meta.tipos.find(x => x.IdTipo === cama.IdTipo)
-            cama.Estado = this.meta.estados.find(x => x.IdEstado === cama.IdEstado)
-            return cama;
-        }
     }
 }
 </script>

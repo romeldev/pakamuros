@@ -232317,15 +232317,7 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _vm.atencion ? _c("v-card-text", [_vm._servicio.EsObservacionEmergencia === true ? _c("v-alert", {
-    staticClass: "mb-0",
-    attrs: {
-      outlined: "",
-      type: "error",
-      text: "",
-      icon: "mdi-message-alert"
-    }
-  }, [_vm._v("\n                El paciente "), _c("b", [_vm._v(_vm._s(_vm.atencion.Paciente))]), _vm._v(" fua enviado al servicio de "), _c("b", [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v(" y debe ser recepcionado por el "), _c("b", [_vm._v("MÓDULO DE CAMAS.")])]) : _vm._e(), _vm._v(" "), _vm._servicio.EsObservacionEmergencia === false ? _c("v-alert", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _vm.atencion ? _c("v-card-text", [_c("v-alert", {
     staticClass: "mb-0",
     attrs: {
       outlined: "",
@@ -232337,7 +232329,7 @@ var render = function render() {
     staticClass: "info--text"
   }, [_vm._v(_vm._s(_vm.atencion.Paciente))]), _vm._v(" en el servicio "), _c("b", {
     staticClass: "green--text"
-  }, [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v("?\n            ")]) : _vm._e()], 1) : _vm._e(), _vm._v(" "), _c("v-card-actions", [_vm._servicio.EsObservacionEmergencia === false && !!_vm.$user().IdMedico ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v("?\n            ")])], 1) : _vm._e(), _vm._v(" "), _c("v-card-actions", [!!_vm.$user().IdMedico ? _c("v-btn", {
     attrs: {
       color: "primary",
       block: "",
@@ -232348,7 +232340,7 @@ var render = function render() {
         return _vm.onSave();
       }
     }
-  }, [_vm._v("\n                Confirmar\n            ")]) : _vm._e(), _vm._v(" "), _vm._servicio.EsObservacionEmergencia === false && !_vm.$user().IdMedico ? _c("v-alert", {
+  }, [_vm._v("\n                Confirmar\n            ")]) : _vm._e(), _vm._v(" "), !_vm.$user().IdMedico ? _c("v-alert", {
     staticClass: "mb-0",
     staticStyle: {
       width: "100%"
@@ -576553,7 +576545,7 @@ var routes = [{
   name: "home",
   redirect: "/spa",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: homeChildrens,
   meta: {
@@ -577045,7 +577037,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(18)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -577389,7 +577381,7 @@ var noFound = {
   path: "/spa/*",
   name: "homeNoFound",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/*",
@@ -577414,7 +577406,7 @@ var unauthorizedRoute = {
   path: "/spa",
   name: "homeUnauthorized",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/unauthorized",

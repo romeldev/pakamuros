@@ -450,10 +450,13 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         NumeroHistoria: "",
         IdCuenta: "",
         Apellidos: "",
-        BuscarPor: "Historia",
+        BuscarPor: "Cama",
         BuscarTexto: ""
       }),
       opcionesBuscar: [{
+        value: 'Cama',
+        text: 'Cama'
+      }, {
         value: 'Cuenta',
         text: 'Cuenta'
       }, {
@@ -473,6 +476,22 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       loadedMeta: false,
       loadingMeta: false
     };
+  },
+  watch: {
+    'form.IdTipoServicio': function formIdTipoServicio(val) {
+      if (val) {
+        localStorage.setItem('GestionCama.IdTipoServicio', val);
+      } else {
+        localStorage.removeItem('GestionCama.IdTipoServicio');
+      }
+    },
+    'form.IdServicio': function formIdServicio(val) {
+      if (val) {
+        localStorage.setItem('GestionCama.IdServicio', val);
+      } else {
+        localStorage.removeItem('GestionCama.IdServicio');
+      }
+    }
   },
   mounted: function mounted() {
     this.open();
@@ -512,34 +531,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
       }).sort(function (a, b) {
         return a.Nombre.localeCompare(b.Nombre);
       });
-
-      // let servicios = [...new Set(IdServicios)].map(IdServicio => {
-      //     let servicio =  this.servicios.find(x => x.IdServicio === IdServicio)
-
-      //     if(servicio) {
-      //         let camas = this.camas.filter(cama => {
-      //             let found = cama.IdServicioPropietario === IdServicio
-
-      //             if(this.form.IdServicio) {
-      //                 found = found && cama.IdServicioPropietario === this.form.IdServicio
-      //             }
-
-      //             if(this.form.NumeroHistoria) {
-      //                 found = found && cama.Paciente.NumeroHistoria && cama.Paciente.NumeroHistoria.startsWith(this.form.NumeroHistoria)
-      //             }
-
-      //             return found
-      //         })
-
-      //         servicio.Camas = camas
-      //         return servicio
-      //     }else {
-      //         return null
-      //     }
-      // })
-      // .filter(x => x && x.Camas.length > 0)
-      // .sort((a, b) => a.Nombre.localeCompare(b.Nombre));
-
       return servicios;
     }
   },
@@ -553,17 +544,21 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
         var data = e.payload;
         _this3.handleEventCama('desocupar', data);
       });
+      Echo["private"]('auth').listen('.cama-ocupar', function (e) {
+        var data = e.payload;
+        _this3.handleEventCama('ocupar', data);
+      });
     },
     stopSocket: function stopSocket() {
       Echo["private"]('auth').stopListening('.cama-desocupar');
     },
     handleEventCama: function handleEventCama(action, item) {
-      if (action == 'desocupar') {
-        var index = this.camas.findIndex(function (x) {
+      if (action == 'desocupar' || action == 'ocupar') {
+        var index = this.items.findIndex(function (x) {
           return x.IdCama === item.IdCama;
         });
         if (index >= 0) {
-          this.camas.splice(index, 1, this.setRelations(item));
+          this.items.splice(index, 1, item);
         }
       }
     },
@@ -590,8 +585,10 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
               _context.next = 5;
               return _this4.getMeta();
             case 5:
+              if (localStorage.getItem('GestionCama.IdTipoServicio')) _this4.form.IdTipoServicio = parseInt(localStorage.getItem('GestionCama.IdTipoServicio'));
+              if (localStorage.getItem('GestionCama.IdServicio')) _this4.form.IdServicio = parseInt(localStorage.getItem('GestionCama.IdServicio'));
               _this4.getData();
-            case 6:
+            case 8:
             case "end":
               return _context.stop();
           }
@@ -674,17 +671,6 @@ function _arrayLikeToArray(arr, len) { if (len == null || len > arr.length) len 
           }
         }, _callee3, null, [[0, 11, 14, 17]]);
       }))();
-    },
-    setRelations: function setRelations(cama) {
-      cama.NumeroHistoria = cama.Paciente.NumeroHistoria || "";
-      cama.ApellidosNombres = (cama.Paciente.ApellidosNombres || "").toUpperCase();
-      cama.Tipo = this.meta.tipos.find(function (x) {
-        return x.IdTipo === cama.IdTipo;
-      });
-      cama.Estado = this.meta.estados.find(function (x) {
-        return x.IdEstado === cama.IdEstado;
-      });
-      return cama;
     }
   }
 });
@@ -729,7 +715,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       icon: 'mdi-account-injury',
       title: 'SELECCIONAR PACIENTE',
       dialog: false,
-      saving: false,
+      saving: [],
       loading: false,
       form: new Form({
         IdTipoServicio: null,
@@ -759,13 +745,24 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       loadingMeta: false,
       headers: [{
         text: 'F.REGISTRO',
-        value: 'FechaRegistro'
+        value: 'FechaRegistro',
+        width: '150',
+        align: 'center'
+      }, {
+        text: 'CUENTA',
+        value: 'IdCuenta',
+        width: '80',
+        align: 'center'
       }, {
         text: 'PACIENTE',
         value: 'ApellidosNombres'
       }, {
         text: 'CAMA',
         value: 'Cama'
+      }, {
+        text: '',
+        value: 'actions',
+        width: '60'
       }],
       cama: null
     };
@@ -783,6 +780,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     }
   },
   methods: {
+    onSelect: function onSelect(item) {
+      this.$emit('click:select', item);
+      this.close();
+    },
     open: function open(cama) {
       var _this2 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee() {
@@ -853,6 +854,43 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
               return _context2.stop();
           }
         }, _callee2, null, [[2, 15, 18, 21]]);
+      }))();
+    },
+    onSubmit: function onSubmit(estancia) {
+      var _this4 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
+        var params, _yield$axios$post, data;
+        return _regeneratorRuntime().wrap(function _callee3$(_context3) {
+          while (1) switch (_context3.prev = _context3.next) {
+            case 0:
+              _context3.prev = 0;
+              _this4.saving.push(estancia.IdEstancia);
+              params = {
+                IdEstancia: estancia.IdEstancia,
+                IdCama: _this4.cama.IdCama
+              };
+              _context3.next = 5;
+              return axios.post('/common/camas/recibir/estancias', params);
+            case 5:
+              _yield$axios$post = _context3.sent;
+              data = _yield$axios$post.data;
+              _context3.next = 12;
+              break;
+            case 9:
+              _context3.prev = 9;
+              _context3.t0 = _context3["catch"](0);
+              _this4.$toast('error', 'Error al recepcionar el paciente en la cama');
+            case 12:
+              _context3.prev = 12;
+              _this4.saving = _this4.saving.filter(function (x) {
+                return x !== estancia.IdEstancia;
+              });
+              return _context3.finish(12);
+            case 15:
+            case "end":
+              return _context3.stop();
+          }
+        }, _callee3, null, [[0, 9, 12, 15]]);
       }))();
     }
   }
@@ -1500,10 +1538,35 @@ var render = function render() {
       "hide-default-footer": ""
     },
     scopedSlots: _vm._u([{
-      key: "item.FechaRegistro",
+      key: "item.ApellidosNombres",
       fn: function fn(_ref) {
         var item = _ref.item;
+        return [_vm._v("\n                                    " + _vm._s("".concat(item.NumeroHistoria, " - ").concat(item.ApellidosNombres)) + "\n                                ")];
+      }
+    }, {
+      key: "item.FechaRegistro",
+      fn: function fn(_ref2) {
+        var item = _ref2.item;
         return [_vm._v("\n                                    " + _vm._s(_vm._f("moment")(item.FechaRegistro, "DD/MM/YYYY HH:mm")) + "\n                                ")];
+      }
+    }, {
+      key: "item.actions",
+      fn: function fn(_ref3) {
+        var item = _ref3.item;
+        return [_c("v-btn", {
+          attrs: {
+            icon: "",
+            small: "",
+            color: "info",
+            loading: _vm.saving.includes(item.IdEstancia),
+            disabled: _vm.saving.length > 0
+          },
+          on: {
+            click: function click($event) {
+              return _vm.onSubmit(item);
+            }
+          }
+        }, [_c("v-icon", [_vm._v("mdi-cursor-pointer")])], 1)];
       }
     }], null, true)
   })], 1), _vm._v(" "), _c("v-card-actions", [_c("v-pagination", {

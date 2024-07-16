@@ -101,8 +101,19 @@
                                     disable-sort
                                     hide-default-footer
                                 >
+                                    <template v-slot:[`item.ApellidosNombres`]="{ item }" >
+                                        {{ `${item.NumeroHistoria} - ${item.ApellidosNombres}` }}
+                                    </template>
                                     <template v-slot:[`item.FechaRegistro`]="{ item }" >
                                         {{ item.FechaRegistro | moment('DD/MM/YYYY HH:mm') }}
+                                    </template>
+                                    <template v-slot:[`item.actions`]="{ item }" >
+                                        <v-btn icon small @click="onSubmit(item)" color="info"
+                                            :loading="saving.includes(item.IdEstancia)"
+                                            :disabled="saving.length > 0"
+                                        >
+                                            <v-icon>mdi-cursor-pointer</v-icon>
+                                        </v-btn>
                                     </template>
                                 </v-data-table>
                             </v-card-text>
@@ -140,7 +151,7 @@ export default {
             icon: 'mdi-account-injury',
             title: 'SELECCIONAR PACIENTE',
             dialog: false,
-            saving: false,
+            saving: [],
             loading: false,
             form: new Form({
                 IdTipoServicio: null,
@@ -170,9 +181,11 @@ export default {
             loadingMeta: false,
 
             headers: [
-                { text: 'F.REGISTRO', value: 'FechaRegistro' },
+                { text: 'F.REGISTRO', value: 'FechaRegistro', width: '150', align: 'center' },
+                { text: 'CUENTA', value: 'IdCuenta', width: '80', align: 'center' },
                 { text: 'PACIENTE', value: 'ApellidosNombres' },
                 { text: 'CAMA', value: 'Cama' },
+                { text: '', value: 'actions', width: '60' },
             ],
 
             cama: null,
@@ -190,6 +203,10 @@ export default {
     },
 
     methods: {
+        onSelect(item) {
+            
+        },
+
         async open(cama) {
             this.dialog = true
             this.cama = cama
@@ -226,6 +243,23 @@ export default {
                 this.$toast('error', 'Error al cargar las camas')
             } finally {
                 this.loading = false
+            }
+        },
+
+        async onSubmit(estancia) {
+            try {
+                this.saving.push(estancia.IdEstancia)
+                const params = {
+                    IdEstancia: estancia.IdEstancia,
+                    IdCama: this.cama.IdCama,
+                }
+                const { data } = await axios.post('/common/camas/recibir/estancias', params)
+                this.$emit('submited', data.data)
+                this.close()
+            } catch (error) {
+                this.$toast('error', 'Error al recepcionar el paciente en la cama')
+            } finally {
+                this.saving = this.saving.filter(x => x !== estancia.IdEstancia)
             }
         },
     }

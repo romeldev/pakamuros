@@ -287,6 +287,11 @@ class Estancia extends ModelSIGH {
         if($estanciaPrevia) {
             $estanciaPrevia->desocupar();
         }
+
+        // Actualizar servicioEgreso en la atencion
+        $this->Atencion->update([
+            'IdServicioEgreso' => $this->IdServicio,
+        ]);
     }
 
     public function desocupar()
