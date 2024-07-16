@@ -54,7 +54,14 @@ class NotaSalidaRequest extends FormRequest
                 ->where('idTipoConcepto', $this->IdTipoConcepto)
                 ->first();
             if ($mov) {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                if ($mov->tipoDocumento->UniqueInYear) {
+                    $date = $mov->fechaCreacion;
+                    if ($date->format('Y') == date('Y')) {
+                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
+                    }
+                } else {
+                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                }
             }
         }
     }

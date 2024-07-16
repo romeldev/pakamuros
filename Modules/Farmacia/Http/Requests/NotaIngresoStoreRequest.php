@@ -111,9 +111,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $concept = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
-            ->whereHas('Concepto', function ($q) {
-                $q->where('idTipoConcepto', $this->IdTipoConcepto);
-            })
+            ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
         if (!$concept) {
@@ -241,9 +239,17 @@ class NotaIngresoStoreRequest extends FormRequest
                 ->whereNroDocumento($nroDocumento)
                 ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
                 ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->whereEsActivo()
                 ->first();
             if ($mov) {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                if ($mov->tipoDocumento->UniqueInYear) {
+                    $date = $mov->fechaCreacion;
+                    if ($date->format('Y') == date('Y')) {
+                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
+                    }
+                } else {
+                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                }
             }
         }
     }

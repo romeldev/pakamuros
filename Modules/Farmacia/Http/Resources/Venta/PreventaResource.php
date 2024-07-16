@@ -14,6 +14,7 @@ class PreventaResource extends JsonResource
      */
     public function toArray($request)
     {
+        request()->merge(['idAlmacen' => $this->idAlmacen]);
         return [
             'Despachado'            => false,
             'TipoVenta'             => 'P',

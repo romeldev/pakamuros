@@ -236,6 +236,22 @@
                                 :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
+                        <template #SaldoGen="{ item }">
+                            <v-menu top offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn :color="item.SaldoGen > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
+                                        small label>
+                                        {{ item.SaldoGen }}
+                                    </v-btn>
+                                </template>
+
+                                <v-list dense>
+                                    <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                                        <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
                         <template #actions="{ item }">
                             <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-minus-circle-outline</v-icon>
@@ -401,7 +417,7 @@ export default {
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
-            if (this.isCreate) {
+            if (this.isCreate || !this.form.Despachado) {
                 return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
@@ -503,10 +519,12 @@ export default {
                     }
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    let api = this.form.EsPreventa ? `/farmacia/preventa/${this.form.IdPreVenta}` : `${this.apiUrl}/${this.form.MovNumero}`;
+                    let { data } = await this.form.delete(api);
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'edit') {
-                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
+                    let api = this.form.EsPreventa ? '/farmacia/preventa' : this.apiUrl;
+                    let { data } = await this.form.put(`${api}/${this.form.IdPreVenta}`);
                     if (this.form.TipoVenta == 'P') {
                         await this.$refs.info.open(data);
                     }
@@ -534,6 +552,14 @@ export default {
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            //load Saldos
+            this.form.Detalles.map(element => {
+                let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
+                let SaldoGen = element._Saldos.reduce((a, b) => a + b.Cantidad, 0) || 0;
+                element.SaldoFarm = saldo;
+                element.SaldoGen = SaldoGen;
+                return element;
+            });
         },
         async buscarDiagnostico() {
             this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
@@ -931,10 +957,10 @@ export default {
     margin-top: 0px !important;
 }
 
-.doc-input >>>input[type=number]::-webkit-inner-spin-button,
-.doc-input >>>input[type=number]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+.doc-input>>>input[type=number]::-webkit-inner-spin-button,
+.doc-input>>>input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 /* Estilo para Firefox */

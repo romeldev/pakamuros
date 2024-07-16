@@ -5,6 +5,7 @@ namespace App\SIGH\Models\Facturacion;
 use App\Models\ModelSIGH;
 use App\SIGH\Models\Common\Servicio;
 use Modules\Common\Models\Ups;
+use Modules\Facturacion\Models\PuntoCargaHL7Type;
 use Modules\Programacion\Models\Consultorio;
 
 class PuntoCarga extends ModelSIGH {
@@ -26,7 +27,7 @@ class PuntoCarga extends ModelSIGH {
         'IdUPS',
         'idServicio',
         'GeneraOrdenMedica', // (new)
-        'HL7Type', // (new)
+        'HL7DefaultType', // (new)
     ];
 
     protected $casts = [
@@ -85,6 +86,10 @@ class PuntoCarga extends ModelSIGH {
     public function catalogoPaquetes()
     {
         return $this->hasMany(CatalogoPaquete::class, 'IdPuntoCarga', 'IdPuntoCarga');
+    }
+
+    public function hl7Types(){
+        return $this->hasMany(PuntoCargaHL7Type::class, 'IdPuntoCarga', 'IdPuntoCarga');
     }
 
     public function getDescripcionAttribute()

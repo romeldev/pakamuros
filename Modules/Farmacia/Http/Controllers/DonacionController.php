@@ -123,7 +123,7 @@ class DonacionController extends Controller
         isset($request->fechaFin) && $query->whereDate('fechaCreacion', '<=', $request->fechaFin);
         isset($request->almacenId) && $query->where('idAlmacenOrigen', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
 
         return $query;
     }

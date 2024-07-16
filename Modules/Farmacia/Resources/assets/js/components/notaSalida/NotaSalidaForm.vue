@@ -312,6 +312,7 @@ export default {
         async openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
+            await this.getResources();
             if (data) {
                 this.form.fillMatch(data);
                 await this.find(data.MovNumero);
@@ -374,7 +375,6 @@ export default {
             }
         },
         async getResources() {
-            if (this.metaLoaded) return;
             try {
                 this.form.busy = true;
                 let { data } = await this.fetchCommon('CRUDNotaSalida');

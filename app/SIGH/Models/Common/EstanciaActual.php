@@ -152,7 +152,8 @@ class EstanciaActual extends ModelSIGH {
         try {
             if($this->FechaOcupacion && $this->HoraOcupacion && $this->FechaDesocupacion && $this->HoraDesocupacion) {
                 $horas = $this->FechaHoraDesocupacion->diffInHours($this->FechaHoraOcupacion);
-                $dias = number_format($horas/24, 3);
+                // $dias = number_format($horas/24, 3);
+                $dias = number_format($horas / 24, 2, '.', '');
                 return $dias;
             }
             return 0;
