@@ -49,6 +49,7 @@ class Evolucion extends ModelBase {
         'Prescripcion',
         'Extras',
         'GeneraNuevoIngreso',
+        'GeneraEnfermedadActual',
     ];
 
     protected $casts = [
@@ -61,6 +62,7 @@ class Evolucion extends ModelBase {
         'IdSignoVital' => 'integer',
         'Extras' => 'array',
         'GeneraNuevoIngreso' => 'boolean',
+        'GeneraEnfermedadActual' => 'boolean',
     ];
 
     public function getExamenFisicoAttribute()
@@ -221,6 +223,8 @@ class Evolucion extends ModelBase {
 
         $this->copiarDiagnosticosPrevios();
 
+        $this->generaEnfermedadActual();
+
         return $this;
     }
 
@@ -243,6 +247,28 @@ class Evolucion extends ModelBase {
             }
         }else {
             $this->GeneraNuevoIngreso = false;
+        }
+        $this->save();
+    }
+
+    public function generaEnfermedadActual(){
+        $fechaIngreo = $this->Atencion->FechaHoraIngreso;
+        $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
+
+        if($horasTranscurridas >= 6) {
+            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
+            $existe = $this->Atencion->Evoluciones()
+                ->where('GeneraEnfermedadActual', true)
+                ->where('IdEvolucion', '<>', $this->IdEvolucion)
+                ->exists();
+
+            if($existe===false) {
+                $this->GeneraEnfermedadActual = true;
+            }else {
+                $this->GeneraEnfermedadActual = false;
+            }
+        }else {
+            $this->GeneraEnfermedadActual = false;
         }
         $this->save();
     }

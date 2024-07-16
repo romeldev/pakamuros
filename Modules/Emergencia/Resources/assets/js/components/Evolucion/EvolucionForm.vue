@@ -180,6 +180,16 @@
             </v-btn>
 
             <v-btn
+                v-if="form.GeneraEnfermedadActual"
+                @click="printEnfermedadActual()"
+                title="Formato enfermedad actual"
+                class="warning"
+            >
+                <v-icon left>mdi-file-eye-outline</v-icon>
+                Enfermedad Actual
+            </v-btn>
+
+            <v-btn
                 v-if="form.IdEvolucion == evolucionCero.IdEvolucion"
                 @click="printHistoria()"
                 title="Historia de emergencia"
@@ -272,6 +282,7 @@ export default {
                 Rams: {},
                 Transfusiones: {},
                 GeneraNuevoIngreso: false,
+                GeneraEnfermedadActual: false,
             }),
         }
     },
@@ -285,6 +296,7 @@ export default {
 
     methods: {
         setData(data) {
+            console.log('data::'+JSON.stringify(data));
             const dataTmp = JSON.parse(JSON.stringify(data))
             dataTmp.Fecha = this.$moment(dataTmp.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.fill(dataTmp)
@@ -298,6 +310,10 @@ export default {
 
         printEvolucion(tipo='evolucion') {
             window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporte?tipo=${tipo}`, '_blank')
+        },
+
+        printEnfermedadActual() {
+            window.open(`/emergencia/evoluciones/${this.form.IdEvolucion}/reporteEnfermedad`, '_blank')
         },
 
         printHistoria() {
