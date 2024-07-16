@@ -9,7 +9,7 @@ use Aranyasen\HL7\Message;
 class ORM extends Hl7Message
 {
 
-    public static function build(int $idCuenta, int $idReceta, int $idItem, $event = 'O01', bool $regenerar = false, $address = '192.168.13.11:50072'): Hl7Message
+    public static function build(int $idCuenta, int $idReceta, int $idItem, $hl7Type, $event = 'O01', bool $regenerar = false, $address = '192.168.13.11:50072'): Hl7Message
     {
 
         $orm = ORM::whereRecetaItem($idReceta, $idItem)->Activo()->first();
@@ -32,7 +32,7 @@ class ORM extends Hl7Message
             ->get();
         $obrSegments = [];
         foreach ($recetasServ as $key => $receta) {
-            $temps = self::buildOBR($key + 1, $ate, $receta);
+            $temps = self::buildOBR($key + 1, $ate, $receta, $hl7Type);
             foreach ($temps as $key => $row) {
                 $obrSegments[] = $row;
             }
