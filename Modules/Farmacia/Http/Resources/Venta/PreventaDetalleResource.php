@@ -14,11 +14,13 @@ class PreventaDetalleResource extends JsonResource
      */
     public function toArray($request)
     {
+        $SaldosFarm = $this->bien->saldos->where('idAlmacen', $request->idAlmacen);
         return [
             'IdProducto'    => $this->idProducto,
             'Codigo'        => $this->bien->Codigo,
             'Nombre'        => $this->bien->Nombre,
-            'SaldoFarm'     => $this->bien->saldos->sum('cantidad'),
+            'SaldoFarm'     => $SaldosFarm->sum('cantidad'),
+            'SaldoGen'     => $this->bien->saldos->sum('cantidad'),
             '_Saldos'        => $this->bien->saldos->map(function ($saldo) {
                 return  [
                     'IdTipoSalidaBienInsumo' => $saldo->IdTipoSalidaBienInsumo,
