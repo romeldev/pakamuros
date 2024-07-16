@@ -9,6 +9,7 @@ use Modules\Farmacia\Models\TipoSalidaBienInsumo;
 use Modules\Facturacion\Models\TipoFinanciamiento;
 use App\SIGH\Models\Facturacion\PuntoCargaBienInsumo;
 use App\SIGH\Models\Facturacion\CatalogoBienInsumoHosp;
+use Illuminate\Support\Facades\DB;
 
 class CatalogoBienInsumo extends ModelSIGH
 {
@@ -118,6 +119,19 @@ class CatalogoBienInsumo extends ModelSIGH
     public function getCodigoAttribute()
     {
         return trim($this->attributes['Codigo']);
+    }
+
+    public function scopeWhereCodigoFmt($query, $codigo)
+    {
+        $value = trim($codigo);
+        if (esEntero($codigo)) {
+            $value = (int) $codigo;
+            return $query->whereRaw("NOT Codigo LIKE '%[^0-9]%'")
+                ->where(DB::raw("TRY_CAST(Codigo AS BIGINT)"), $value);
+        } else {
+            return $query->where(DB::raw("RTRIM(LTRIM(Codigo))"), $value)
+                ->whereNotNull('Codigo');
+        }
     }
 
     public function precios()
