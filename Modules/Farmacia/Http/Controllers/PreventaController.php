@@ -25,7 +25,9 @@ class PreventaController extends Controller
 
     public function show(FarmPreVenta $preventa)
     {
-        $idAlmacen = $preventa->idAlmacen;
+        //add to request
+        request()->merge(['idAlmacen' => $preventa->idAlmacen]);
+        $IdFarmacias = [6, 8, 116, 155, 211];
         $preventa->load([
             "almacen",
             "paciente",
@@ -34,11 +36,19 @@ class PreventaController extends Controller
             "atencion",
             "movimientoVenta",
             "tipoFinanciamiento",
-            "detalles.bien" => function ($q) use ($idAlmacen) {
-                $q->with(['saldos' => function ($q) use ($idAlmacen) {
-                    $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            "detalles.bien" => function ($q) use ($IdFarmacias) {
+                $q->with(['saldos' => function ($query) use ($IdFarmacias) {
+                    return $query->where('cantidad', '>=', 0)->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->where(['idTipoLocales' => 'F'])
+                            ->whereIn('idAlmacen', $IdFarmacias);
+                    });
                 }]);
             },
+            // "detalles.bien" => function ($q) use ($idAlmacen) {
+            //     $q->with(['saldos' => function ($q) use ($idAlmacen) {
+            //         $q->where('cantidad', '>', 0)->where('idAlmacen', $idAlmacen);
+            //     }]);
+            // },
         ]);
 
         return response()->json(new PreventaResource($preventa));
@@ -74,7 +84,7 @@ class PreventaController extends Controller
             "estado",
             "tipoFinanciamiento"
         ])
-        ->OrderBy('idPreventa', 'desc');
+            ->OrderBy('idPreventa', 'desc');
 
         isset($request->idCuenta) && $query->where('idCuentaAtencion', $request->idCuenta);
         isset($request->fechaInicio) && $query->whereDate('FechaCreacion', '>=', $request->fechaInicio);

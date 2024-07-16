@@ -101,7 +101,7 @@ class NotaIngresoController extends Controller
     }
 
     public function export(NotaIngreso $ingreso, $formato = 'ticket')
-    {   
+    {
         $ingreso->load([
             "Movimiento.Detalles",
             "Movimiento.Origen",
@@ -148,7 +148,7 @@ class NotaIngresoController extends Controller
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
         isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
             $q->where('idCuentaAtencion', $request->idCuenta);
         });

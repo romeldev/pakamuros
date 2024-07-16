@@ -31,6 +31,13 @@ class AtencionProcedimientoRequest extends FormRequest
             'CantidadEjecutada' => "nullable|integer|gt:0|lte:CantidadSolicitada",
         ];
 
+
+        if($this->IdEvolucion) {
+            $rules['IdProducto'] = "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion,IdEvolucion,$this->IdEvolucion";
+        }else {
+            $rules['IdProducto'] = "required|integer|unique:atenciones_procedimientos,IdProducto,$id,IdAtencionProcedimiento,IdAtencion,$this->IdAtencion";
+        }
+
         return $rules;
     }
 

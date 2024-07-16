@@ -6,8 +6,12 @@ use App\Core\JPKTool;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Common\EstanciaActual2;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\DB;
+use Modules\Emergencia\Models\EvolucionActual;
+use Modules\Emergencia\Models\Triaje;
 use Modules\Enfermeria\Models\BalanceHidricoParametro;
 use Modules\Enfermeria\Models\Egreso24;
 use Modules\Enfermeria\Models\Egreso24Detalle;
@@ -22,24 +26,26 @@ class TestController extends Controller
 {
     public function index(Request $request)
     {
-        // atenciones con mas de dos estancias
-        // $atenciones = Atencion::query()
-        //     ->with('Estancias.Servicio')
-        //     ->where('IdTipoServicio', TipoServicio::EMERGENCIA)
-        //     ->has('Estancias', '>', 2)
-        //     ->first();
-        // dd($atenciones->toArray());
-        // $this->generarSignosVitalesYEgresos24();
+        // $atencion = Atencion::find(565112);
+        // dd($atencion->Evoluciones->count(), $atencion->UltimaEvolucion->toArray(), $atencion->EvolucionActual);
 
-        $this->testSem();
+        $evolucionActual = EvolucionActual::first();
+        // $evolucionActual->Motivo = "motivo demo....";
+        // $evolucionActual->save();
+        dd($evolucionActual->toArray());
     }
 
-    function testSem() {
-        $dbase = new DBase("C:\\sem_vfp\\romel\\emergencias.DBF");
+
+    public function testSem()
+    {
+        $path = "C:\\sem_vfp\\romel\\emergencias.DBF";
+
+        $dbase = new DBase($path);
         $dbase->open();
-        $headers = $dbase->getHeaders();
+        $headers = $dbase->getHeaders('');
         $dbase->close();
         dd($headers);
+
     }
 
     function generaSignosVitales($IdAtencion, $Fecha)

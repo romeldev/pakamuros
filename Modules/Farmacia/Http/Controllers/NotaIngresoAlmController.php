@@ -120,7 +120,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
         isset($request->almacenId) && $query->where('idAlmacenDestino', $request->almacenId);
         isset($request->movNumero) && $query->where('MovNumero', $request->movNumero);
         isset($request->conceptoId) && $query->where('idTipoConcepto', $request->conceptoId);
-        isset($request->documentoNumero) && $query->where('DocumentoNumero', $request->documentoNumero);
+        isset($request->documentoNumero) && $query->whereNroDocumento($request->documentoNumero);
         isset($request->idCuenta) && $query->whereHas('notaIngreso', function ($q) use ($request) {
             $q->where('idCuentaAtencion', $request->idCuenta);
         });

@@ -23,8 +23,8 @@ class EvolucionDiagnosticoResource extends JsonResource
             'IdClasificacionDx' => $this->IdClasificacionDx,
 
             // Relaciones
-            'Diagnostico' => $this->Diagnostico->Descripcion,
-            'Codigo' => $this->Diagnostico->Codigo,
+            'Diagnostico' => optional($this->Diagnostico)->Descripcion,
+            'Codigo' => optional($this->Diagnostico)->Codigo,
             'SubClasificacionDx' => $this->SubClasificacionDx->Descripcion,
             'OrdenDx' => $this->OrdenDx->Descripcion,
         ];

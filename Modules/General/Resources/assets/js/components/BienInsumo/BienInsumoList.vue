@@ -9,6 +9,13 @@
             >
                 <v-icon>mdi-plus</v-icon>
             </v-btn>
+            <v-btn small icon color="success" class="ml-3"
+                @click="$refs.siga.open()"
+                v-if="$canItem('CatalogoBienes', 'Modificar')"
+            >
+                <v-icon>mdi-microsoft-excel</v-icon>
+            </v-btn>
+            <ModalSiga ref="siga" />
 
             <v-spacer></v-spacer>
         </v-card-title>
@@ -32,6 +39,15 @@
                         type="search"
                         placeholder="Código"
                         v-model="form.Codigo"
+                        hide-details
+                        @keyup.enter="getData()"
+                    ></v-text-field>
+                </v-col>
+                <v-col cols="12" sm="4">
+                    <v-text-field dense outlined
+                        type="search"
+                        placeholder="Código SIGA"
+                        v-model="form.CodigoSiga"
                         hide-details
                         @keyup.enter="getData()"
                     ></v-text-field>
@@ -126,7 +142,11 @@
 </template>
 
 <script>
+import ModalSiga from "./ModalSiga.vue"
 export default {
+    components: {
+        ModalSiga,
+    },
     data() {
         return {
             icon: 'mdi-table',
@@ -136,6 +156,7 @@ export default {
 
             headers: [
                 { text: 'Codigo', value: 'Codigo' },
+                { text: 'CodigoSIGA', value: 'CodigoSiga' },
                 { text: 'Nombre', value: 'Nombre' },
                 { text: 'T.Producto', value: 'TipoProductoDescripcion' },
                 { text: 'Financiamiento', value: 'Financiamiento', align: 'center' },
@@ -146,6 +167,7 @@ export default {
             form: new Form({
                 Descripcion: null,
                 Codigo: null,
+                CodigoSiga: null,
                 IdTipoFinanciamiento: null,
                 TieneFinanciamiento: false,
             }),
@@ -174,7 +196,7 @@ export default {
     computed: {
         _headers() {
             if(this.form.IdTipoFinanciamiento){
-                return this.headers 
+                return this.headers
             } else {
                 return this.headers.filter(x => x.value != 'Precio')
             }

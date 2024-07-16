@@ -293,26 +293,26 @@ export default {
                 // Realizar la petición GET
                         const response = await axios.get('/enfermeria/obtenerultimafecha_apertura');
                         // Imprimir la respuesta completa en la consola
-                        // console.log('Respuesta completa:', response.data);
-                        // console.log('fecha formulario',this.form.FechaCierre+ ' ' +this.form.FechaCierre) 
-                        // console.log('fecha ultima',response.data.FechaCierre)
-                        const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
-                        const fechaUltima = moment(response.data.FechaCierre); 
-                        const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
-                        // console.log('fecha formulario', fechaFormulario.format('YYYY-MM-DD HH:mm'));
-                        // console.log('fecha ultima', fechaUltima.format('YYYY-MM-DD HH:mm'));
-                        // console.log('fecha actual', fechaActual.format('YYYY-MM-DD HH:mm'));
+                     //   const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+                     //   const fechaUltima = moment(response.data.FechaCierre); 
+                      //  const fechaActual = moment();  // Captura la fecha y hora actual del sistema
+                    const fechaFormulario = moment(this.form.FechaApertura + ' ' + this.form.HoraApertura);
+                    const fechaUltima = response.data.FechaCierre ? moment(response.data.FechaCierre) : null;
+                    const fechaActual = moment();  // Captura la fecha y hora actual del sistema
 
-                        // Imprimir solo los datos recibidos
-                        // console.log('Datos recibidos:', response.data);
-                        // Comparar fechas
-                        if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
-                            // La fecha del formulario es mayor o igual, proceder con el registro
-                            const { data } = await this.form.submit(method, url);
-                            this.$toast('success', 'Nota del paciente registrada!');
-                            this.$emit('submited', { action: this.action, item: data.data, index: this.index });
-                            this.close(); // Cierra el modal o componente
+                        // if (fechaFormulario.isAfter(fechaUltima) && fechaFormulario.isBefore(fechaActual)) {
+                        //     // La fecha del formulario es mayor o igual, proceder con el registro
+                        //     const { data } = await this.form.submit(method, url);
+                        //     this.$toast('success', 'Nota del paciente registrada!');
+                        //     this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                        //     this.close(); // Cierra el modal o componente
+                    if ((fechaUltima === null || fechaFormulario.isAfter(fechaUltima)) && fechaFormulario.isBefore(fechaActual)) {
+                        // La fecha del formulario es mayor o igual, proceder con el registro
+                        const { data } = await this.form.submit(method, url);
+                        this.$toast('success', 'Nota del paciente registrada!');
+                        this.$emit('submited', { action: this.action, item: data.data, index: this.index });
+                        this.close(); // Cierra el modal o componente
                         } else {
                             // La fecha del formulario es menor, mostrar mensaje de error
                             this.$toast('error', 'La fecha y hora del formulario deben ser iguales o posteriores a la última fecha registrada y no mayores a la fecha actual.');

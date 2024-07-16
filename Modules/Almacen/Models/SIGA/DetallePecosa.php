@@ -10,7 +10,7 @@ use App\Traits\HasCompositePrimaryKey;
 class DetallePecosa extends Model
 {
     use HasCompositePrimaryKey, Compoships;
-    protected $connection   = "sqlsrv_siga";
+    protected $connection   = "siga";
     protected $dateFormat   = 'd-m-Y H:i:s';
     public    $timestamps   = false;
     protected $table        = 'SIG_DETALLE_PECOSA';

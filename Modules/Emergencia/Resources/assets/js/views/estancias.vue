@@ -14,7 +14,7 @@
 </template>
 
 <script>
-import ResourceForm from './../components/Estancia/EstanciaForm.vue'
+import ResourceForm from '../components/Estancia/EstanciaForm.vue'
 import ResourceList from './../components/Estancia/EstanciaList.vue'
 
 export default {

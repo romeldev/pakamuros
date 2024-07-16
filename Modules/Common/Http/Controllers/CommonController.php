@@ -86,6 +86,8 @@ use Modules\Facturacion\Models\PartidaPresupuestal;
 use Modules\Common\Models\Servicio as ModelsServicio;
 use Modules\Facturacion\Models\CatalogoServicioGrupo;
 use App\SIGH\Models\Common\Atencion as AtencionCommon;
+use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Servicio as CommonServicio;
 use Modules\Common\Http\Resources\AtencionShowResource;
 use Modules\Common\Models\Parametro as ModelsParametro;
 use Modules\Facturacion\Models\CatalogoServicioSeccion;
@@ -103,6 +105,8 @@ use Modules\Refcon\Models\Especialidad as EspecialidadRefcon;
 use Modules\SISPRO\Models\Maestra\Especialidad as EspecialidadSis;
 use Modules\SISPRO\Models\Maestra\TipoPersonal as TipoPersonalSis;
 use App\SIGH\Models\Maestra\CentroPoblado as SIGHMasterCentroPoblado;
+use App\SIGH\Models\Maestra\EstadoCama;
+use App\SIGH\Models\Maestra\TipoCama;
 use Modules\Common\Models\DepartamentoHospital as ModelsDepartamentoHospital;
 use Modules\Common\Models\Empleado;
 use Modules\Common\Models\RptIndicador;
@@ -1005,5 +1009,27 @@ class CommonController extends Controller
             ->get();
 
         return response()->json(['enfermeros' => $enfermeros]);
+    }
+
+    public function getMetaCamaForm($request)
+    {
+        $data['servicios'] = CommonServicio::has('Camas')->orderBy('Nombre')->get();
+        
+        $data['estados'] = EstadoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdEstado' => $item->IdEstadoCama,
+                'Descripcion' => $item->Descripcion,
+                'Color' => $item->Color,
+            ];
+        });
+
+        $data['tipos'] = TipoCama::orderBy('Descripcion')->get()->map(function($item) {
+            return [
+                'IdTipo' => $item->IdTipoCama,
+                'Descripcion' => $item->Descripcion,
+            ];
+        });
+
+        return response()->json($data);
     }
 }

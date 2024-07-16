@@ -34,6 +34,9 @@ class FactOrdenBienResource extends JsonResource
             'ImporteExonerado'     => $this->ImporteExonerado ?? 0,
             'Descripcion'          => $this->Descripcion,
             //PACIENTE
+            'IdFactDocIdent'       => $this->preventa->IdFactDocIdent ?? null,
+            'DocIdentidadExt'      => $this->preventa->DocIdentidadExt ?? null,
+            'PacienteExt'          => $this->preventa->PacienteExt ?? null,
             'PacienteText'         => $paciente->FullName,
             'IdDocIdentidad'       => $paciente->IdDocIdentidad,
             'NroDocumento'         => $paciente->NroDocumento,

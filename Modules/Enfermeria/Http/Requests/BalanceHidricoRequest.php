@@ -28,7 +28,9 @@ class BalanceHidricoRequest extends FormRequest
             'IdAtencion' => 'required'
         ];
 
-        $count = BalanceHidrico::where('FechaCierre',null)->count();
+        $count = BalanceHidrico::where('FechaCierre',null)
+                                    ->where('IdAtencion',$this->IdAtencion)
+                                    ->count();
         if($count > 0){
             $rules['message'] = 'required';
         }

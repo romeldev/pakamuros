@@ -21,9 +21,12 @@ class CreateEnfNotasTable extends Migration
             $table->foreignId('IdResponsable');
             $table->datetime('FechaApertura');
             $table->datetime('FechaCierre')->nullable();
-            $table->text('DatosSubjetivos')->nullable();
-            $table->text('DatosObjetivos')->nullable();
-            $table->text('Observacion')->nullable();
+            // $table->string('DatosSubjetivos')->nullable();
+            // $table->string('DatosObjetivos')->nullable();
+            // $table->text('Observacion')->nullable();
+            // $table->text('DatosSubjetivos')->nullable();
+            // $table->text('DatosObjetivos')->nullable();
+             $table->text('Observacion')->nullable();
             $table->foreignId('IdSignoVital')->nullable()->constrained('enf_signos_vitales', 'IdSignoVital');
 
         });

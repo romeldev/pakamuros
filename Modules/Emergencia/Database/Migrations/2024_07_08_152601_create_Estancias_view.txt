@@ -1,0 +1,50 @@
+<?php
+
+use Illuminate\Support\Facades\Schema;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Database\Migrations\Migration;
+
+class CreateEstanciasView extends Migration
+{
+    /**
+     * Run the migrations.
+     *
+     * @return void
+     */
+    public function up()
+    {
+        DB::connection('sigh')->statement("CREATE VIEW EstanciasV AS
+            SELECT
+                IdAtencion AS IdAtencion,
+                IdEstanciaHospitalaria AS IdEstancia,
+                Secuencia AS Secuencia,
+                FechaOcupacion AS FechaOcupacion,
+                HoraOcupacion AS HoraOcupacion,
+                FechaDesocupacion AS FechaDesocupacion,
+                HoraDesocupacion AS HoraDesocupacion,
+                IdServicio AS IdServicio,
+                IdCama AS IdCama,
+                LlegoAlServicio AS Recibido,
+                IdMedicoOrdena AS IdMedicoEnvia,
+                IdMedicoOrdenaOrigen AS IdMedicoRecibe,
+                IdDiagnostico AS IdDiagnostico,
+                DiasEstancia AS DiasEstancia,
+                IdFacturacionServicio AS IdFacturacionServicio,
+                idProducto AS IdProducto,
+                IdUsuarioAuditoria AS IdUsuarioAuditoria,
+            FROM  AtencionesEstanciaHospitalaria
+        ");
+    }
+
+    /**
+     * Reverse the migrations.
+     *
+     * @return void
+     */
+    public function down()
+    {
+        if (DB::connection('sigh')->select("SELECT OBJECT_ID('EstanciasV', 'V') AS ViewExists")[0]->ViewExists) {
+            DB::connection('sigh')->statement('DROP VIEW EstanciasV');
+        }
+    }
+}

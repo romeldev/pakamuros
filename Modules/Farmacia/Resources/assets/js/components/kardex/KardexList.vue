@@ -133,11 +133,10 @@ export default {
                 this.saldoIni = data.saldoIni;
                 this.ingresos = data.ingresos;
                 this.salidas = data.salidas;
-                this.items.unshift({ 'Saldo': this.saldoIni })
                 if (data.records.length > 0) {
                     this.items.push({ 'Ingreso': this.ingresos, 'Salida': this.salidas })
                 }
-                console.log(data.records.length)
+                this.items.unshift({ 'Saldo': this.saldoIni })
             } catch (error) {
                 this.$toast2('error', error);
             } finally {

@@ -15,6 +15,9 @@ class IngresoResource extends JsonResource
      */
     public function toArray($request)
     {
+        $atencion = $this->Triaje->Atencion;
+        $estancia = $atencion->EstanciaActual;
+
         return [
             'IdIngreso' => $this->IdIngreso,
             'IdServicioTriaje' => $this->IdServicioTriaje,
@@ -33,8 +36,6 @@ class IngresoResource extends JsonResource
             'AcompanianteParentesco' => $this->AcompanianteParentesco,
             'AcompanianteNombre' => $this->AcompanianteNombre,
             'IdUsuario' => $this->IdUsuario,
-            'IdAtencion' => $this->IdAtencion,
-            'IdCuenta' => $this->Triaje->Atencion->IdCuenta,
 
             'FechaRegistro' => $this->FechaRegistro,
 
@@ -46,13 +47,22 @@ class IngresoResource extends JsonResource
             'ServicioTriaje' => $this->ServicioTriaje->Nombre,
             'IdSigno' => $this->SignosVitales->IdSigno,
             'IdTriaje' => $this->Triaje->IdTriaje,
-            'IdAtencion' => $this->Triaje->IdAtencion,
 
             'Filiacion' => $this->SisFiliacion->idSiasis? new ConsultaFiliacionSisResource($this->sisFiliacion): (object)[],
 
+            'IdTriajeServicio' => $this->Triaje->IdServicio,
             'TriajeServicio' => $this->Triaje->Servicio->Nombre,
             'TriajeTipoAtencion' => $this->Triaje->TipoAtencion,
             'TriajeTipoAtencionText' => $this->Triaje->TipoAtencionText,
+
+            'IdCuenta' => $atencion->IdCuenta,
+            'IdAtencion' => $atencion->IdAtencion,
+            'IdEstanciaActual' => $estancia->IdEstancia,
+            'IdServicioActual' => $estancia->IdServicio,
+            'Recibido' => $estancia->Recibido,
+            'ServicioActual' => $estancia->Servicio->Nombre,
+            'IdMedicoRecibe' => $estancia->IdMedicoRecibe,
+            'MedicoRecibe' => $estancia->MedicoRecibe->Empleado->ApellidosNombres,
         ];
     }
 }
