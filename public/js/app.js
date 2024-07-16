@@ -131178,7 +131178,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         sortable: false,
         "width": "3rem"
       }];
-      if (this.isCreate) {
+      if (this.isCreate || !this.form.Despachado) {
         return items.filter(function (x) {
           return !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value);
         });
@@ -131460,7 +131460,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               data = _yield$_this8$form$ge.data;
               _this8.form.busy = false;
               _this8.form.fillMatch(data);
-            case 7:
+              //load Saldos
+              _this8.form.Detalles.map(function (element) {
+                var _element$_Saldos$find;
+                var saldo = ((_element$_Saldos$find = element._Saldos.find(function (x) {
+                  return x.IdAlmacen == _this8.form.IdAlmacen;
+                })) === null || _element$_Saldos$find === void 0 ? void 0 : _element$_Saldos$find.Cantidad) || 0;
+                var SaldoGen = element._Saldos.reduce(function (a, b) {
+                  return a + b.Cantidad;
+                }, 0) || 0;
+                element.SaldoFarm = saldo;
+                element.SaldoGen = SaldoGen;
+                return element;
+              });
+            case 8:
             case "end":
               return _context6.stop();
           }
@@ -266317,9 +266330,42 @@ var render = function render() {
               })];
             }
           }, {
-            key: "actions",
+            key: "SaldoGen",
             fn: function fn(_ref5) {
               var item = _ref5.item;
+              return [_c("v-menu", {
+                attrs: {
+                  top: "",
+                  "offset-y": ""
+                },
+                scopedSlots: _vm._u([{
+                  key: "activator",
+                  fn: function fn(_ref6) {
+                    var on = _ref6.on,
+                      attrs = _ref6.attrs;
+                    return [_c("v-btn", _vm._g(_vm._b({
+                      attrs: {
+                        color: item.SaldoGen > 0 ? "success" : "error",
+                        small: "",
+                        label: ""
+                      }
+                    }, "v-btn", attrs, false), on), [_vm._v("\n                                    " + _vm._s(item.SaldoGen) + "\n                                ")])];
+                  }
+                }], null, true)
+              }, [_vm._v(" "), _c("v-list", {
+                attrs: {
+                  dense: ""
+                }
+              }, _vm._l(item._Saldos, function (row, idx) {
+                return _c("v-list-item", {
+                  key: idx
+                }, [_c("v-list-item-title", [_vm._v(_vm._s(row.Text))])], 1);
+              }), 1)], 1)];
+            }
+          }, {
+            key: "actions",
+            fn: function fn(_ref7) {
+              var item = _ref7.item;
               return [_c("v-btn", {
                 attrs: {
                   icon: "",
@@ -355650,7 +355696,7 @@ exports = module.exports = __webpack_require__(/*! ../../../../../../../node_mod
 
 
 // module
-exports.push([module.i, "\n.rm-inputline[data-v-206f10f7] ::before,[data-v-206f10f7]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-206f10f7] .v-input__slot::after {\r\n    content: none !important;\n}\n.pt-0-fix[data-v-206f10f7] .v-input__prepend-outer {\r\n    margin-top: 0px !important;\n}\n.fix-check-lbl[data-v-206f10f7] {\r\n    margin-top: 0px !important;\r\n    padding-top: 0px !important;\n}\n.fix-check-lbl[data-v-206f10f7] label {\r\n    margin-bottom: 20px !important;\r\n    margin-top: 0px !important;\n}\n.doc-input[data-v-206f10f7] input[type=number]::-webkit-inner-spin-button,\r\n.doc-input[data-v-206f10f7] input[type=number]::-webkit-outer-spin-button {\r\n  -webkit-appearance: none;\r\n  margin: 0;\n}\r\n\r\n/* Estilo para Firefox */\n.doc-input[data-v-206f10f7] {\r\n    -moz-appearance: textfield;\n}\r\n", ""]);
+exports.push([module.i, "\n.rm-inputline[data-v-206f10f7] ::before,[data-v-206f10f7]::after {\r\n    content: none !important;\n}\n.rm-inputline[data-v-206f10f7] .v-input__slot::after {\r\n    content: none !important;\n}\n.pt-0-fix[data-v-206f10f7] .v-input__prepend-outer {\r\n    margin-top: 0px !important;\n}\n.fix-check-lbl[data-v-206f10f7] {\r\n    margin-top: 0px !important;\r\n    padding-top: 0px !important;\n}\n.fix-check-lbl[data-v-206f10f7] label {\r\n    margin-bottom: 20px !important;\r\n    margin-top: 0px !important;\n}\n.doc-input[data-v-206f10f7] input[type=number]::-webkit-inner-spin-button,\r\n.doc-input[data-v-206f10f7] input[type=number]::-webkit-outer-spin-button {\r\n    -webkit-appearance: none;\r\n    margin: 0;\n}\r\n\r\n/* Estilo para Firefox */\n.doc-input[data-v-206f10f7] {\r\n    -moz-appearance: textfield;\n}\r\n", ""]);
 
 // exports
 

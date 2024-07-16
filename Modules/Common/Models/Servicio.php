@@ -66,7 +66,7 @@ class Servicio  extends ModelSIGH
     }
 
     public function especialidadCE(){
-        return $this->belongsTo(EspecialidadCe::class,'IdServicio','IdEspecialidad');
+        return $this->hasOne(EspecialidadCe::class,'IdEspecialidad','IdServicio');
     }
 
     public function camas()
@@ -85,7 +85,7 @@ class Servicio  extends ModelSIGH
         $this->IdTipoServicio=$request->IdTipoServicio;                     
         $this->save();
         if($request->EspecialidadCE){
-            $especialidadCE = $this->especialidadCE ?? new EspecialidadCe();
+            $especialidadCE = $this->EspecialidadCE ?? new EspecialidadCe();
             $especialidadCE->IdEspecialidad = $this->IdServicio;
             $especialidadCE->TiempoPromedioAtencion = $request->TiempoPromedioAtencion;
             $especialidadCE->IdProductoConsulta = $request->EspecialidadCE['IdProductoConsulta'];
