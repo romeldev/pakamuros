@@ -37,6 +37,10 @@
                         <v-text-field label="N° Mov" v-model="form.movimiento" hide-details dense outlined clearable
                             @change="getData()" @keydown.enter="getData()"></v-text-field>
                     </v-col>
+                    <v-col cols="12" md="2" v-if="form.preventa">
+                        <v-text-field label="DocIdentidadExt" v-model="form.DocIdentidadExt" hide-details dense outlined clearable
+                            @change="getData()" @keydown.enter="getData()"></v-text-field>
+                    </v-col>
                     <v-col cols="12" md="2">
                         <v-text-field label="Fecha Inicio" type="date" v-model="form.fechaInicio" hide-details dense
                             outlined clearable @change="getData()" @keydown.enter="getData()">
@@ -117,6 +121,7 @@ export default {
             idCuenta: null,
             docNumero: null,
             movimiento: null,
+            DocIdentidadExt: null,
             idFuenteFinanciamiento: null,
             fechaInicio: moment().format('YYYY-MM-DD'),
             fechaFin: moment().format('YYYY-MM-DD'),
@@ -201,7 +206,12 @@ export default {
 };
 </script>
 <style scoped>
+.fix-check-lbl {
+    margin-top: 0px !important;
+    margin-bottom: 0px !important;
+}
 .fix-check-lbl>>>label {
+    margin-top: 0px !important;
     margin-bottom: 0px !important;
 }
 </style>
