@@ -271,7 +271,7 @@ class FarmPreVenta extends ModelSIGH
         if ($preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
         if (isset($preventa->factOrdenBien->idComprobantePago)) throw new \Exception("Preventa tiene comprobante emitido en caja", 1);
         $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
-        $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+        $preventa->FechaModificacion = Carbon::now()->format('d-m-Y H:i:s');
         $preventa->idUsuarioModifica = auth()->id();
         $preventa->save();
         auditSIGH($preventa, 'E');
