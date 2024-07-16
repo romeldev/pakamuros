@@ -19,12 +19,20 @@
                             <v-row dense>
                                 <v-col cols="12">
                                     <v-autocomplete v-model="form.IdReceta" :items="recetas" hide-details="auto" dense
-                                        outlined :error-messages="form.errors.get('IdReceta')" :loading="form.busy">
+                                        label="Receta" outlined :error-messages="form.errors.get('IdReceta')"
+                                        :loading="form.busy">
                                     </v-autocomplete>
                                 </v-col>
                                 <v-col cols="12">
                                     <v-autocomplete v-model="form.IdItem" :items="servicios" hide-details="auto" dense
-                                        outlined :error-messages="form.errors.get('IdItem')" :loading="form.busy">
+                                        label="Item" outlined :error-messages="form.errors.get('IdItem')"
+                                        :loading="form.busy" @change="changeItem()">
+                                    </v-autocomplete>
+                                </v-col>
+                                <v-col cols="12" v-if="hl7Types.length > 0">
+                                    <v-autocomplete v-model="form.IdHL7Type" :items="hl7Types" hide-details="auto" dense
+                                        label="Grupo Dispositivos" outlined :error-messages="form.errors.get('IdHL7Type')"
+                                        :loading="form.busy">
                                     </v-autocomplete>
                                 </v-col>
                                 <v-col cols="12">
@@ -54,6 +62,7 @@ export default {
             IdCuenta: null,
             IdReceta: null,
             IdItem: null,
+            IdHL7Type: null,
             RecetasServ: [],
             ADT: new Object(),
             ORM: new Object(),
@@ -68,7 +77,8 @@ export default {
             return this.form.RecetasServ.map(receta => {
                 return {
                     text: `RECETA N°${receta.IdReceta} - PUNTO CARGA: ${receta.PuntoCarga} - ${receta.Detalles.length} ITEMS`,
-                    value: receta.IdReceta
+                    value: receta.IdReceta,
+                    HL7DefaultType: receta.HL7DefaultType
                 }
             })
         },
@@ -87,6 +97,18 @@ export default {
                 })
             });
             return items;
+        },
+        hl7Types() {
+            if (!this.form.IdReceta) return [];
+            let receta = this.form.RecetasServ.find(receta => receta.IdReceta == this.form.IdReceta);
+            if (receta.HL7Types.length == 0) return [];
+            console.log(receta.HL7Types)
+            return receta.HL7Types.map(hl7 => {
+                return {
+                    value: hl7.IdHL7Type,
+                    text: `(${hl7.IdHL7Type}) ${hl7.Descripcion}`
+                }
+            });
         }
     },
     methods: {
@@ -95,9 +117,14 @@ export default {
         }),
 
         async findCuenta() {
-            let params = { IdCuenta: this.form.IdCuenta };
-            let { data } = await this.fetchCommon({ service: 'findCuenta', params });
-            this.form.fill(data)
+            try {
+                let params = { IdCuenta: this.form.IdCuenta };
+                let { data } = await this.fetchCommon({ service: 'findCuenta', params });
+                this.form.fill(data)
+            } catch (error) {
+                console.log(error)
+                this.$toast2('error', error)
+            }
         },
 
         async generar() {
@@ -108,6 +135,14 @@ export default {
                 this.$toast2('error', error)
             }
         },
+
+        changeItem() {
+            this.form.HL7Type = null;
+            let item = this.recetas.find(item => item.value == this.form.IdReceta);
+            if (!this.isNull(item)) {
+                this.form.HL7Type = item.HL7DefaultType;
+            }
+        }
 
     }
 }

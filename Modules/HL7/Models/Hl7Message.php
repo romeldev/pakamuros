@@ -209,11 +209,11 @@ class Hl7Message extends ModelBase
         return $orc;
     }
 
-    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ): array
+    public static function buildOBR(int $id, Atencion $ate, RecetaServ $recetaServ, string $hl7Type): array
     {
         $segments = [];
         foreach ($recetaServ->detalles as $key => $row) {
-            if (!$recetaServ->puntoCarga->HL7Type) throw new \Exception("PUNTO DE CARGA NO TIENE HL7 TYPE");
+            // if (!$recetaServ->puntoCarga->HL7Type) throw new \Exception("PUNTO DE CARGA NO TIENE HL7 TYPE");
             $obr = new Segment('OBR');
             $obr->setField(1, $id);
             $obr->setField(2, $row->idReceta);
@@ -221,7 +221,7 @@ class Hl7Message extends ModelBase
             $srvId = $row->item->Codigo . '^' . $row->item->Nombre;
             $obr->setField(4, $srvId);
             $obr->setField(16, $ate->medicoIngreso->empleado->ApellidosNombres);
-            $obr->setField(24, $recetaServ->puntoCarga->HL7Type);
+            $obr->setField(24, $hl7Type);
             $obr->setField(27, Self::defaultQuantityTiming());
             $segments[] = $obr;
         }

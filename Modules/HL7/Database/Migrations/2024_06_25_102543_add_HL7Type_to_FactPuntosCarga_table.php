@@ -15,12 +15,12 @@ class AddHL7TypeToFactPuntosCargaTable extends Migration
     public function up()
     {
         Schema::connection('sigh')->table('FactPuntosCarga', function (Blueprint $table) {
-            $table->string('HL7Type')->nullable();
+            $table->string('HL7DefaultType')->nullable();
         });
-        PuntoCarga::where('IdPuntoCarga', 20)->update(['HL7Type' => 'US']);
-        PuntoCarga::where('IdPuntoCarga', 23)->update(['HL7Type' => 'US']);
-        PuntoCarga::where('IdPuntoCarga', 21)->update(['HL7Type' => 'DX']);
-        PuntoCarga::where('IdPuntoCarga', 22)->update(['HL7Type' => 'CT']);
+        PuntoCarga::where('IdPuntoCarga', 20)->update(['HL7DefaultType' => 'US']);
+        PuntoCarga::where('IdPuntoCarga', 23)->update(['HL7DefaultType' => 'US']);
+        PuntoCarga::where('IdPuntoCarga', 21)->update(['HL7DefaultType' => 'DX']);
+        PuntoCarga::where('IdPuntoCarga', 22)->update(['HL7DefaultType' => 'CT']);
         //RADIOGRAFIA COMPUTARIZADA -> CR
     }
 
@@ -32,7 +32,7 @@ class AddHL7TypeToFactPuntosCargaTable extends Migration
     public function down()
     {
         Schema::connection('sigh')->table('FactPuntosCarga', function (Blueprint $table) {
-            $table->dropColumn('HL7Type');
+            $table->dropColumn('HL7DefaultType');
         });
     }
 }
