@@ -401,7 +401,7 @@ export default {
                 { text: "Total", value: "Total", sortable: false, "width": "5rem" },
                 { text: "", value: "actions", sortable: false, "width": "3rem" }
             ];
-            if (this.isCreate) {
+            if (this.isCreate || !this.form.Despachado) {
                 return items.filter(x => !['Lote', 'FechaVencimiento', 'TipoSalida'].includes(x.value));
             }
             return items;
@@ -534,6 +534,14 @@ export default {
             let { data } = await this.form.get(`/farmacia/preventa/${idPreventa}`);
             this.form.busy = false;
             this.form.fillMatch(data);
+            //load Saldos
+            this.form.Detalles.map(element => {
+                let saldo = element._Saldos.find(x => x.IdAlmacen == this.form.IdAlmacen)?.Cantidad || 0;
+                let SaldoGen = element._Saldos.reduce((a, b) => a + b.Cantidad, 0) || 0;
+                element.SaldoFarm = saldo;
+                element.SaldoGen = SaldoGen;
+                return element;
+            });
         },
         async buscarDiagnostico() {
             this.$refs.BuscarDiagnostico.form.Codigo = this.form.Diagnostico;
