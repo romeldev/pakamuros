@@ -236,6 +236,22 @@
                                 :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
+                        <template #SaldoGen="{ item }">
+                            <v-menu top offset-y>
+                                <template v-slot:activator="{ on, attrs }">
+                                    <v-btn :color="item.SaldoGen > 0 ? 'success' : 'error'" v-bind="attrs" v-on="on"
+                                        small label>
+                                        {{ item.SaldoGen }}
+                                    </v-btn>
+                                </template>
+
+                                <v-list dense>
+                                    <v-list-item v-for="(row, idx) in item._Saldos" :key="idx">
+                                        <v-list-item-title>{{ row.Text }}</v-list-item-title>
+                                    </v-list-item>
+                                </v-list>
+                            </v-menu>
+                        </template>
                         <template #actions="{ item }">
                             <v-btn icon @click="removeDetail(item.idx_xyz)" small :disabled="readonly" tabindex="-1">
                                 <v-icon color="error">mdi-minus-circle-outline</v-icon>
@@ -939,10 +955,10 @@ export default {
     margin-top: 0px !important;
 }
 
-.doc-input >>>input[type=number]::-webkit-inner-spin-button,
-.doc-input >>>input[type=number]::-webkit-outer-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+.doc-input>>>input[type=number]::-webkit-inner-spin-button,
+.doc-input>>>input[type=number]::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
 }
 
 /* Estilo para Firefox */
