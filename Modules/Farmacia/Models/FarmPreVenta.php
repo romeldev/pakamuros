@@ -139,15 +139,17 @@ class FarmPreVenta extends ModelSIGH
         return $this->hasOne(FactOrdenBien::class, 'idPreventa', 'idPreventa')->withDefault();
     }
 
-    public function comprobantePago(){
+    public function comprobantePago()
+    {
         return $this->hasOne(CajaComprobantePago::class, 'IdPreventa', 'idPreventa')->withDefault();
     }
 
-    public function receta(){
+    public function receta()
+    {
         return $this->hasOneThrough(RecetaFarm::class, Venta::class, 'idPreVenta', 'IdReceta', 'idPreventa', 'idReceta');
     }
 
-    public static function storePreVenta($request) : FarmPreVenta
+    public static function storePreVenta($request): FarmPreVenta
     {
         $detalles = $request->Detalles;
         /*graba tabla PreVentas*/
@@ -222,6 +224,7 @@ class FarmPreVenta extends ModelSIGH
 
     public function saveFactOrdenBien($request): FactOrdenBien
     {
+        if (isset($this->idComprobantePago)) throw new \Exception("La preventa tiene comprobante emitido en caja", 1);
         $this->factOrdenBien->idPuntoCarga = FactOrdenBien::PTO_CARGA_FARM;
         $this->factOrdenBien->IdPaciente = $this->idPaciente;
         $this->factOrdenBien->idCuentaAtencion = $this->idCuentaAtencion;
@@ -265,7 +268,8 @@ class FarmPreVenta extends ModelSIGH
     {
         $preventa = Self::find($request->IdPreVenta);
         if (!$preventa) throw new \Exception("Preventa no encontrada", 1);
-        if ( $preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
+        if ($preventa->idEstadoPreventa == EstadoPreventa::ANULADO) throw new \Exception("Preventa ya anulada", 1);
+        if (isset($preventa->factOrdenBien->idComprobantePago)) throw new \Exception("Preventa tiene comprobante emitido en caja", 1);
         $preventa->idEstadoPreventa = EstadoPreventa::ANULADO;
         $preventa->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
         $preventa->idUsuarioModifica = auth()->id();

@@ -519,10 +519,12 @@ export default {
                     }
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    let api = this.form.EsPreventa ? `/farmacia/preventa/${this.form.IdPreVenta}` : `${this.apiUrl}/${this.form.MovNumero}`;
+                    let { data } = await this.form.delete(api);
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'edit') {
-                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
+                    let api = this.form.EsPreventa ? '/farmacia/preventa' : this.apiUrl;
+                    let { data } = await this.form.put(`${api}/${this.form.IdPreVenta}`);
                     if (this.form.TipoVenta == 'P') {
                         await this.$refs.info.open(data);
                     }
