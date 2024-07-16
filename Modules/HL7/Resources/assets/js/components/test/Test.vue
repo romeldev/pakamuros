@@ -137,10 +137,10 @@ export default {
         },
 
         changeItem() {
-            this.form.HL7Type = null;
+            this.form.IdHL7Type = null;
             let item = this.recetas.find(item => item.value == this.form.IdReceta);
             if (!this.isNull(item)) {
-                this.form.HL7Type = item.HL7DefaultType;
+                this.form.IdHL7Type = item.HL7DefaultType;
             }
         }
 
