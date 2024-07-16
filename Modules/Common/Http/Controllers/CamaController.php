@@ -2,9 +2,18 @@
 
 namespace Modules\Common\Http\Controllers;
 
+use App\Events\GenericEvent;
 use App\SIGH\Models\Common\Cama;
+use App\SIGH\Models\Common\Estancia;
+use App\SIGH\Models\Common\EstanciaActual;
+use App\SIGH\Models\Maestra\EstadoAtencion;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
+use Modules\Common\Http\Requests\DesocuparCamaRequest;
+use Modules\Common\Http\Requests\SaveRecibirEstanciaRequest;
+use Modules\Common\Http\Resources\CamaRecibirEstancia;
 use Modules\Common\Http\Resources\CamaResource;
 
 class CamaController extends Controller
@@ -12,9 +21,145 @@ class CamaController extends Controller
     public function index(Request $request)
     {
         $data = Cama::with([
-            'Paciente'
-        ])->get();
+            'Paciente',
+            'EstadoCama',
+            'TIpoCama',
+        ])
+        ->when($request->IdTipoServicio, function($q, $value) {
+            $q->whereHas('ServicioPropietario', function($q) use ($value) {
+                $q->where('IdTipoServicio', $value);
+            });
+        })
+        ->when($request->IdServicio, function($q, $value) {
+            $q->where('IdServicioPropietario', $value);
+        })
+        ->when($request->BuscarPor=='Cama' && $request->BuscarTexto, function($q) use ($request) {
+            $q->where('Codigo', $request->BuscarTexto);
+        })
+        ->when($request->BuscarPor=='Historia' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Paciente', function($q) use ($request) {
+                $q->where('NroDocumento', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Cuenta' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion', function($q) use ($request) {
+                $q->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Apellidos' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Paciente', function($q) use ($request) {
+                $text = str_replace(" ", "", $request->BuscarTexto);
+                return $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$text%'");
+            });
+        })
+
+        ->get();
 
         return CamaResource::collection($data);
+    }
+
+    public function ocupar(Cama $cama)
+    {
+        dd('ocupar capa....');
+    }
+
+    public function desocupar(Cama $cama)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            Cama::desocupar2($cama->IdCama);
+            $cama->refresh();
+            $data = new CamaResource($cama);
+            GenericEvent::dispatch('auth', 'cama-desocupar', $data);
+            return new CamaResource($data);
+            DB::connection('sigh')->commit();
+            return new CamaResource($data);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
+    }
+
+    public function recibirEstancias(Request $request)
+    {
+        $data = EstanciaActual::query()
+        ->whereHas('Atencion', function($q) {
+            $q->where('IdEstadoAtencion', '<>', EstadoAtencion::ANULADO)
+                ->whereNull('FechaEgreso')
+                ->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::HOSPITALIZACION]);
+        })
+        ->with([
+            'Atencion.Paciente'
+        ])
+        ->when($request->CambiarCama=="0", function($q, $value) {
+            $q->whereNull('IdCama');
+        }, function($q) {
+            $q->whereNotNull('IdCama');
+        })
+        ->when($request->IdTipoServicio, function($q, $value) {
+            $q->whereHas('Servicio', function($q) use ($value) {
+                $q->where('IdTipoServicio', $value);
+            });
+        })
+        ->when($request->IdServicio, function($q, $value) {
+            $q->where('IdServicio', $value);
+        })
+        ->when($request->BuscarPor=='Cuenta' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion', function($q) use ($request) {
+                $q->where('IdCuentaAtencion', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Historia' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion.Paciente', function($q) use ($request) {
+                $q->where('NroDocumento', $request->BuscarTexto);
+            });
+        })
+        ->when($request->BuscarPor=='Apellidos' && $request->BuscarTexto, function($q) use ($request) {
+            $q->whereHas('Atencion.Paciente', function($q) use ($request) {
+                $text = str_replace(" ", "", $request->BuscarTexto);
+                return $q->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$text%'");
+            });
+        })
+        ->orderBy('FechaRegistro', 'desc')
+        ->paginate(10);
+
+        return CamaRecibirEstancia::collection($data);
+    }
+
+    public function saveRecibirEstancias(SaveRecibirEstanciaRequest $request)
+    {
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $estancia = Estancia::find($request->IdEstancia);
+            // Desocupar al paciente de todas las camas en las que se encuentre
+            $camas = Cama::where('IdPaciente', $estancia->Atencion->IdPaciente)->get();
+            foreach($camas as $cama) {
+                $cama->IdEstadoCama = Cama::ESTADO_DISPONIBLE;
+                $cama->IdPaciente = null;
+                $cama->IdEstancia = null;
+                $cama->IdAtencion = null;
+                $cama->save();
+                GenericEvent::dispatch('auth', 'cama-desocupar', new CamaResource($cama));
+            }
+
+            // Ocupar la cama seleccionada
+            $cama = Cama::find($request->IdCama);
+            $cama->IdEstadoCama = Cama::ESTADO_OCUPADA;
+            $cama->IdPaciente = $estancia->Atencion->IdPaciente;
+            $cama->IdEstancia = $estancia->IdEstancia;
+            $cama->IdAtencion = $estancia->IdAtencion;
+            $cama->save();
+            GenericEvent::dispatch('auth', 'cama-ocupar', new CamaResource($cama));
+
+            // Actualizar la estancia actual
+            $estancia->IdCama = $cama->IdCama;
+            $estancia->save();
+            // return new CamaResource($cama);
+            DB::connection('sigh')->commit();
+            return new CamaResource($cama);
+        } catch (\Exception $e) {
+            DB::connection('sigh')->rollBack();
+            return response()->json($e->getMessage(), 500);
+        }
     }
 }
