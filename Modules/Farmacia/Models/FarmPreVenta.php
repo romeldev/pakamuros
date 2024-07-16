@@ -203,7 +203,7 @@ class FarmPreVenta extends ModelSIGH
         $this->PacienteExt = $request->PacienteExt;
         if (isset($this->idPreventa)) {
             $this->idUsuarioModifica = auth()->id();
-            $this->FechaModificacion = Carbon::now()->format('Y-m-d H:i:s');
+            $this->FechaModificacion = Carbon::now()->format('d-m-Y H:i:s');
         } else {
             $this->idAlmacen = $request->IdAlmacen;
             $this->idPaciente = $request->IdPaciente;
