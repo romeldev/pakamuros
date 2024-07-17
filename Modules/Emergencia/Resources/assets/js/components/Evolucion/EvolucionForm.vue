@@ -186,7 +186,7 @@
                 class="warning"
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>
-                Enfermedad Actual
+                ENFERMEDAD ACTUAL
             </v-btn>
 
             <v-btn

@@ -233202,7 +233202,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-eye-outline")]), _vm._v("\n            Enfermedad Actual\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.form.IdEvolucion == _vm.evolucionCero.IdEvolucion ? _c("v-btn", {
+  }, [_vm._v("mdi-file-eye-outline")]), _vm._v("\n            ENFERMEDAD ACTUAL\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.form.IdEvolucion == _vm.evolucionCero.IdEvolucion ? _c("v-btn", {
     staticClass: "emergencia",
     attrs: {
       title: "Historia de emergencia"
