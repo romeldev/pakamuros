@@ -29,7 +29,8 @@ class SaldoLoteCalcController extends Controller
             $mpdf = new MPDFClass(['margin_top' => 22, 'format' => 'Legal']);
             $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();
             $mpdf->loadHeaderView('farmacia::layouts.oficio.header');
-            $mpdf->loadView('farmacia::reports.saldoLoteCalc.saldoLoteCalcPdf', compact('resources', 'filtros'));
+            $mpdf->loadView('farmacia::reports.saldoLoteCalc.saldoLoteCalcGroupedPdf', compact('resources', 'filtros'));
+            // return view('farmacia::reports.saldoLoteCalc.saldoLoteCalcPdf', compact('resources', 'filtros'));
             return $mpdf->stream('Saldo de farmacia por Lote Calculados ' . Carbon::now() . '.pdf');
         } else {
             $resources['records'] = SaldoLoteCalcResource::collection($data)->resolve();

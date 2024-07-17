@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Type"
+        content="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet; charset=utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+</head>
+<link href="{{ mix('css/style_pdf_print.css') }}" rel="stylesheet">
+@php
+    $codigo = $filtros['codigo'];
+    $farm = \App\SIGH\Models\Common\FarmAlmacen::find($filtros['almacenId']);
+    $records = collect($resources['records']);
+    $grouped = $records->groupBy(['Almacen', 'Insumo']);
+    $grouped = $grouped->mapWithKeys(function ($group, $key) {
+        $grouped = $group->sortKeys();
+        return [$key => $grouped];
+    });
+    $grouped = $grouped->sortKeys();
+@endphp
+<table width="100%">
+    <tr>
+        <td class="text-center">
+            <strong><span class="font-size-10">SALDO DE FARMACIA POR LOTES CALCULADOS</span></strong> <br>
+            @if ($farm)
+                <span class="font-size-12">{{ capitalize($farm->descripcion) }}</span> <br>
+            @endif
+            @if (isset($filtros['codigo']))
+                @php
+                    $codigos = explode(',', $filtros['codigo']);
+                    $prods = \App\SIGH\Models\Facturacion\CatalogoBienInsumo::whereIn('Codigo', $codigos)->get();
+                    $prods_text = $prods
+                        ->map(function ($item) {
+                            return '(' . $item->Codigo . ') ' . $item->Nombre;
+                        })
+                        ->implode(', ');
+                @endphp
+                <span class="font-size-12">Producto: {{ capitalize($prods_text) }} </span>
+            @endif
+            <br>
+        </td>
+    </tr>
+</table>
+@foreach ($grouped as $keyA => $group)
+    <div class="almacen-class text-center">
+        <strong>{{ $keyA }}</strong>
+    </div><br>
+    @foreach ($group as $keyI => $items)
+        <hr>
+        @php
+            $ingreso = 0;
+            $salida = 0;
+        @endphp
+        <table width="100%" class="tbl-unbreaker">
+            <thead>
+                <tr>
+                    <th colspan="6" class="text-left">
+                        <strong>{{ '(' . trim($items[0]['Codigo']) . ') ' . "$keyI" }}</strong><br>
+                    </th>
+                </tr>
+                <tr>
+                    {{-- <th>Almacen</th>
+                    <th>Codigo</th> --}}
+                    <th width="40%">Insumo</th>
+                    <th width="15%">Lote</th>
+                    <th width="15%">TipoSalida</th>
+                    <th width="10%">Ingreso</th>
+                    <th width="10%">Egreso</th>
+                    <th width="10%">Saldo</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($items as $row)
+                    @php
+                        $ingreso += $row['Ingreso'];
+                        $salida += $row['Egreso'];
+                        $class = $row['Saldo'] < 0 ? 'error-row red--text' : 'black--text';
+                    @endphp
+                    <tr class="{{ $class }}">
+                        {{-- <td>{{ $row['Almacen'] }}</td>
+                        <td>{{ $row['Codigo'] }}</td> --}}
+                        <td>{{ $row['Insumo'] }}</td>
+                        <td>{{ $row['Lote'] }}</td>
+                        <td>{{ $row['TipoSalida'] }}</td>
+                        <td>{{ $row['Ingreso'] }}</td>
+                        <td>{{ $row['Egreso'] }}</td>
+                        <td>{{ $row['Saldo'] }}</td>
+                @endforeach
+                <tr>
+                    <th colspan="3">
+                    </th>
+                    <th style="font-weight: bold;">
+                        {{ $ingreso }}
+                    </th>
+                    <th style="font-weight: bold;">
+                        {{ $salida }}
+                    </th>
+                    <th style="font-weight: bold;">
+                        {{ $ingreso - $salida }}
+                    </th>
+                </tr>
+                {{-- <tr>
+                    <th colspan="7" style="font-weight: bold;">REPORTE GENERADO POR:
+                        {{ Auth::user()->FullName }} - {{ \Carbon\Carbon::now()->format('Y-m-d H:i') }}</th>
+                </tr> --}}
+            </tbody>
+        </table>
+    @endforeach
+@endforeach
+
+<style>
+    table th {
+        border: 1px solid #ddd;
+        font-weight: bold;
+    }
+
+    th,
+    td {
+        border: 1px solid #ddd;
+        padding: 2px;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    tr.error-row {
+        background-color: #ffcccc;
+    }
+
+    .almacen-class {
+        font-size: 20px;
+        font-weight: bold;
+        width: 100% !important;
+    }
+</style>
