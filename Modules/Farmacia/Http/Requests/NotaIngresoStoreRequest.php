@@ -70,7 +70,7 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function attributes()
     {
-        return [
+        $attr = [
             'IdAlmacenOrigen' => 'Farm Origen',
             'IdAlmacenDestino' => 'Farm Destino',
             'IdTipoConcepto' => 'Concepto',
@@ -87,6 +87,16 @@ class NotaIngresoStoreRequest extends FormRequest
             'HC' => 'N° Archivo',
             'RUC' => 'RUC',
         ];
+
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.IdTipoSalidaBienInsumo"] = 'Tipo Salida';
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Cantidad"] = 'Cantidad';
+            $attr["Detalles.{$key}.Precio"] = 'Precio';
+            $attr["Detalles.{$key}.Total"] = 'Total';
+        }
+
+        return $attr;
     }
 
     public function withValidator($validator)

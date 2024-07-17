@@ -122913,6 +122913,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         this.form.errors.set('IdMotivoAnulacion', 'El motivo de anulación es requerido');
       }
       return !this.form.errors.any();
+    },
+    detailError: function detailError(idx) {
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -124520,6 +124523,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           }
         }, _callee15, null, [[4, 30, 33, 36]]);
       }))();
+    },
+    detailError: function detailError(idx) {
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -125623,6 +125629,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         pass = false;
       }
       return pass;
+    },
+    detailError: function detailError(idx) {
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -126724,6 +126733,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         pass = false;
       }
       return pass;
+    },
+    detailError: function detailError(idx) {
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".IdTipoSalidaBienInsumo")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -256710,7 +256722,7 @@ var render = function render() {
                 staticClass: "primary--text"
               }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                            ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                        ")]), _c("br"), _vm._v(" "), _c("ErrorsMsg", {
                 attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad")) || _vm.form.errors.get("Detalles.".concat(item.idx_xyz)) || _vm.form.errors.get("Detalles")
+                  errors: _vm.detailError(item.idx_xyz)
                 }
               })];
             }
@@ -258414,7 +258426,7 @@ var render = function render() {
                 staticClass: "primary--text"
               }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                            ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                        ")]), _c("br"), _vm._v(" "), _c("ErrorsMsg", {
                 attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad"))
+                  errors: _vm.detailError(item.idx_xyz)
                 }
               })];
             }
@@ -259627,7 +259639,7 @@ var render = function render() {
                 staticClass: "primary--text"
               }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                            ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                        ")]), _c("br"), _vm._v(" "), _c("ErrorsMsg", {
                 attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad"))
+                  errors: _vm.detailError(item.idx_xyz)
                 }
               })];
             }
@@ -260673,11 +260685,7 @@ var render = function render() {
                 staticClass: "primary--text"
               }, [_vm._v("(" + _vm._s((_item$Item = item.Item) !== null && _item$Item !== void 0 ? _item$Item : index + 1) + ")\n                            ")]), _vm._v(" " + _vm._s(item.Nombre) + "\n                        ")]), _c("br"), _vm._v(" "), _c("ErrorsMsg", {
                 attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad"))
-                }
-              }), _vm._v(" "), _c("ErrorsMsg", {
-                attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad"))
+                  errors: _vm.detailError(item.idx_xyz)
                 }
               })];
             }
@@ -266350,7 +266358,10 @@ var render = function render() {
                 on: {
                   keydown: function keydown($event) {
                     if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
-                    return _vm.addCleanDetail();
+                    return function () {
+                      _vm.addCleanDetail();
+                      _vm.changeCantidad(item);
+                    }.apply(null, arguments);
                   },
                   keyup: function keyup($event) {
                     return _vm.changeCantidad(item);
