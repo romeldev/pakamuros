@@ -82,6 +82,7 @@ public function destroy(NotaIngreso $ingreso, Request $request)
             "Movimiento.Destino",
             "Atencion.Cuenta",
         ]);
+        $ingreso->Movimiento->Detalles = $ingreso->Movimiento->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaIngreso.ticket', compact('ingreso'))->render();
             //return MPDFClass::makeTicket($html,  70);

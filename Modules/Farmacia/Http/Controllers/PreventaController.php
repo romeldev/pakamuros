@@ -71,6 +71,7 @@ class PreventaController extends Controller
             "tipoFinanciamiento",
             "detalles.bien",
         ]);
+        $preventa->detalles = $preventa->detalles->sortBy('bien.Nombre');
         $html = view('farmacia::reports.preventa.ticket', compact('preventa'))->render();
         return MPDFClass::makeTicket($html,  70);
     }

@@ -117830,9 +117830,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.errors.clear("Detalles.".concat(rm[0].idx_xyz, ".Cantidad"));
       this.$emit("removed", rm[0]);
     },
+    buscarDiagnostico: function buscarDiagnostico() {
+      var _this7 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
+        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
+          while (1) switch (_context5.prev = _context5.next) {
+            case 0:
+              _this7.$refs.BuscarDiagnostico.form.Codigo = _this7.form.Diagnostico;
+              _context5.next = 3;
+              return _this7.$refs.BuscarDiagnostico.getData();
+            case 3:
+            case "end":
+              return _context5.stop();
+          }
+        }, _callee5);
+      }))();
+    },
     handleBuscarDiagnostico: function handleBuscarDiagnostico(item) {
+      this.form.Diagnostico = "(".concat(item.CodigoCIE10, ") ").concat(item.Descripcion);
       this.form.IdDiagnostico = item.IdDiagnostico;
-      this.form.Diagnostico = item.Descripcion;
     },
     clearDiagnostico: function clearDiagnostico() {
       this.form.IdDiagnostico = null;
@@ -117850,25 +117866,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.IdPrescriptorReceta = item.IdUsuarioMedicoIngreso;
     },
     searchCuenta: function searchCuenta() {
-      var _this7 = this;
-      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee5() {
-        return _regeneratorRuntime().wrap(function _callee5$(_context5) {
-          while (1) switch (_context5.prev = _context5.next) {
+      var _this8 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee6() {
+        return _regeneratorRuntime().wrap(function _callee6$(_context6) {
+          while (1) switch (_context6.prev = _context6.next) {
             case 0:
-              if (!(_this7.isNull(_this7.form.IdCuentaAtencion) || _this7.$refs.atencionFieldRef.searched)) {
-                _context5.next = 2;
+              if (!(_this8.isNull(_this8.form.IdCuentaAtencion) || _this8.$refs.atencionFieldRef.searched)) {
+                _context6.next = 2;
                 break;
               }
-              return _context5.abrupt("return");
+              return _context6.abrupt("return");
             case 2:
-              _this7.clearCuenta();
-              _context5.next = 5;
-              return _this7.$refs.atencionFieldRef.search();
+              _this8.clearCuenta();
+              _context6.next = 5;
+              return _this8.$refs.atencionFieldRef.search();
             case 5:
             case "end":
-              return _context5.stop();
+              return _context6.stop();
           }
-        }, _callee5);
+        }, _callee6);
       }))();
     },
     clearCuenta: function clearCuenta() {
@@ -119074,9 +119090,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.errors.clear("Detalles.".concat(rm[0].idx_xyz, ".Cantidad"));
       this.$emit("removed", rm[0]);
     },
+    buscarDiagnostico: function buscarDiagnostico() {
+      var _this9 = this;
+      return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee7() {
+        return _regeneratorRuntime().wrap(function _callee7$(_context7) {
+          while (1) switch (_context7.prev = _context7.next) {
+            case 0:
+              _this9.$refs.BuscarDiagnostico.form.Codigo = _this9.form.Diagnostico;
+              _context7.next = 3;
+              return _this9.$refs.BuscarDiagnostico.getData();
+            case 3:
+            case "end":
+              return _context7.stop();
+          }
+        }, _callee7);
+      }))();
+    },
     handleBuscarDiagnostico: function handleBuscarDiagnostico(item) {
       this.form.IdDiagnostico = item.IdDiagnostico;
-      this.form.Diagnostico = item.Descripcion;
+      this.form.Diagnostico = "(".concat(item.CodigoCIE10, ") ").concat(item.Descripcion);
       this.$toast2('success', item.Descripcion + ' agregado correctamente');
     },
     clearDiagnostico: function clearDiagnostico() {
@@ -119091,11 +119123,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
     },
     changeSubComponente: function changeSubComponente() {
-      var _this9 = this;
+      var _this10 = this;
       this.form.IdDiagnostico = null;
       if (this.form.IdSubComponente) {
         var item = this._subComponentes.find(function (x) {
-          return x.value == _this9.form.IdSubComponente;
+          return x.value == _this10.form.IdSubComponente;
         });
         console.log(item);
         if (item.diagnosticoId) {
@@ -130238,7 +130270,8 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
         almacenId: null,
         codigo: null,
         IdTipoSalida: null,
-        negativos: false
+        negativos: false,
+        hideStockZero: 0
       }),
       meta: [],
       headers: [{
@@ -252010,6 +252043,12 @@ var render = function render() {
             readonly: _vm.readonly,
             "error-messages": _vm.form.errors.get("IdDiagnostico")
           },
+          on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.buscarDiagnostico.apply(null, arguments);
+            }
+          },
           scopedSlots: _vm._u([{
             key: "append",
             fn: function fn() {
@@ -253695,6 +253734,12 @@ var render = function render() {
             loading: _vm.form.busy,
             readonly: _vm.readonly,
             "error-messages": _vm.form.errors.get("IdDiagnostico")
+          },
+          on: {
+            keydown: function keydown($event) {
+              if (!$event.type.indexOf("key") && _vm._k($event.keyCode, "enter", 13, $event.key, "Enter")) return null;
+              return _vm.buscarDiagnostico.apply(null, arguments);
+            }
           },
           scopedSlots: _vm._u([{
             key: "append",
@@ -264844,6 +264889,27 @@ var render = function render() {
               _vm.$set(_vm.form, "negativos", $$v);
             },
             expression: "form.negativos"
+          }
+        })], 1), _vm._v(" "), _c("v-col", {
+          attrs: {
+            cols: "12",
+            md: "2"
+          }
+        }, [_c("v-checkbox", {
+          staticClass: "fix-check-lbl",
+          attrs: {
+            dense: "",
+            label: "Ocultar Stock Zero",
+            "hide-details": "auto",
+            "true-value": "1",
+            "false-value": "0"
+          },
+          model: {
+            value: _vm.form.hideStockZero,
+            callback: function callback($$v) {
+              _vm.$set(_vm.form, "hideStockZero", $$v);
+            },
+            expression: "form.hideStockZero"
           }
         })], 1), _vm._v(" "), _c("v-spacer")];
       },
