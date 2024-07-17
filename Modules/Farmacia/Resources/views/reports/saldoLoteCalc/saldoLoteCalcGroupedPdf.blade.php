@@ -49,6 +49,7 @@
     </div><br>
     @foreach ($group as $keyI => $items)
         <hr>
+        </hr>
         @php
             $ingreso = 0;
             $salida = 0;
@@ -56,8 +57,8 @@
         <table width="100%" class="tbl-unbreaker">
             <thead>
                 <tr>
-                    <th colspan="6" class="text-left">
-                        <strong>{{ '(' . trim($items[0]['Codigo']) . ') ' . "$keyI" }}</strong><br>
+                    <th colspan="6" class="text-left" width="100%">
+                        <strong>{{ '(' . trim($items[0]['Codigo']) . ') ' . "$keyI" }}</strong>
                     </th>
                 </tr>
                 <tr>
