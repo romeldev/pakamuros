@@ -71,7 +71,7 @@ class CamaController extends Controller
             $cama->refresh();
             $data = new CamaResource($cama);
             GenericEvent::dispatch('auth', 'cama-desocupar', $data);
-            return new CamaResource($data);
+            // return new CamaResource($data);
             DB::connection('sigh')->commit();
             return new CamaResource($data);
         } catch (\Exception $e) {
