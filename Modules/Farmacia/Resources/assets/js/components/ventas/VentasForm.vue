@@ -227,8 +227,8 @@
                         <template #Cantidad="{ item, index }">
                             <v-text-field dense v-mask="'############'" :ref="`cantRef${index}`" hide-details="auto"
                                 class="rm-inputline" append-icon="" :background-color="detailsCantColor"
-                                v-model="item.Cantidad" @keydown.enter="addCleanDetail()" @keyup="changeCantidad(item)"
-                                :readonly="readonly || disabled.Detalles">
+                                v-model="item.Cantidad" @keydown.enter="() => { addCleanDetail(); changeCantidad(item); }"
+                                @keyup="changeCantidad(item)" :readonly="readonly || disabled.Detalles">
                             </v-text-field>
                         </template>
                         <template #SaldoGen="{ item }">
