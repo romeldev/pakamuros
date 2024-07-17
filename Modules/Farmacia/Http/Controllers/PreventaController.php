@@ -5,6 +5,7 @@ namespace Modules\Farmacia\Http\Controllers;
 use App\Classes\MPDFClass;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
+use Illuminate\Support\Facades\DB;
 use Modules\Farmacia\Http\Requests\PreVentaUpdateRequest;
 use Modules\Farmacia\Http\Resources\Venta\PreventaListResource;
 use Modules\Farmacia\Http\Resources\Venta\PreventaResource;
@@ -72,6 +73,20 @@ class PreventaController extends Controller
         ]);
         $html = view('farmacia::reports.preventa.ticket', compact('preventa'))->render();
         return MPDFClass::makeTicket($html,  70);
+    }
+
+    public function destroy(FarmPreVenta $preventa, Request $request)
+    {
+
+        DB::connection('sigh')->beginTransaction();
+        try {
+            $preventa = FarmPreVenta::anularPreVenta($request);
+            DB::connection('sigh')->commit();
+        } catch (\Throwable $th) {
+            DB::connection('sigh')->rollBack();
+            return response()->json(['message' => $th->getMessage()], 500);
+        }
+        return response()->json('Ok', 200);
     }
 
     private function getData($request): \Illuminate\Database\Eloquent\Builder

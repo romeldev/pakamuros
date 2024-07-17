@@ -15,10 +15,10 @@ export default {
     },
     methods: {
         async success(item, action) {
-            if (action === "delete") return;
+            // if (action === "delete") return;
+            await this.$nextTick();
             this.$refs.listRef.getData(false)
             this.$refs.listRef.ticket(item)
-            await this.$nextTick();
             // this.$refs.listRef.onPrint('direct')
 
         }

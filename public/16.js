@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 (window["webpackJsonp"] = window["webpackJsonp"] || []).push([[16],{
 
 /***/ "./node_modules/babel-loader/lib/index.js?!./node_modules/vue-loader/lib/index.js?!./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue?vue&type=script&lang=js&":
@@ -386,3 +387,6 @@ __webpack_require__.r(__webpack_exports__);
 /***/ })
 
 }]);
+=======
+(window.webpackJsonp=window.webpackJsonp||[]).push([[16],{mnRW:function(n,t,e){"use strict";e.r(t);var o={components:{GestionCama:e("EOSW").a}},s=e("KHd+"),a=Object(s.a)(o,(function(){return(0,this._self._c)("GestionCama")}),[],!1,null,null,null);t.default=a.exports}}]);
+>>>>>>> bd5632abd78b08b81d9ebfcae87db800efd7d5c7

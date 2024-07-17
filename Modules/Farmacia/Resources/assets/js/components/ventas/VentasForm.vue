@@ -216,13 +216,8 @@
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
                                 @click:clear="clearDetail(index)" title="Farmacia" hideStockZero
                                 :search="isNull(item.IdProducto)" />
-                            <ErrorsMsg
-                                :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`) || form.errors.get(`Detalles.${item.idx_xyz}.IdProducto`)" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                         </template>
-                        <!-- <template #Nombre="{ item }">
-                            <span>{{ item.Nombre }}</span>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
-                        </template> -->
                         <template #FechaVencimiento="{ item }">
                             <v-text-field dense hide-details="auto" class="rm-inputline" tabindex="-1"
                                 :background-color="detailsColor" v-model="item.FechaVencimiento" :readonly="readonly"
@@ -519,10 +514,12 @@ export default {
                     }
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'delete') {
-                    let { data } = await this.form.delete(this.apiUrl + '/' + this.form.MovNumero);
+                    let api = this.form.EsPreventa ? `/farmacia/preventa/${this.form.IdPreVenta}` : `${this.apiUrl}/${this.form.MovNumero}`;
+                    let { data } = await this.form.delete(api);
                     this.$emit("event:success", data, this.action);
                 } else if (this.action === 'edit') {
-                    let { data } = await this.form.put('/farmacia/preventa/' + this.form.IdPreVenta);
+                    let api = this.form.EsPreventa ? '/farmacia/preventa' : this.apiUrl;
+                    let { data } = await this.form.put(`${api}/${this.form.IdPreVenta}`);
                     if (this.form.TipoVenta == 'P') {
                         await this.$refs.info.open(data);
                     }
@@ -927,7 +924,14 @@ export default {
             if (valid) return true;
             let res = await this.$refs.stockWarning.open(temps, this.form.IdAlmacen);
             return res;
-        }
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
+        },
     },
 }
 </script>

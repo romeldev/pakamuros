@@ -89,7 +89,7 @@
                     <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit || true"
+                    <CDataActionsDial @click="$emit('click:crud', $event, item)" :hiddeEdit="!item.CanEdit"
                         :hiddeDelete="!item.CanDelete" :permissions="permissions">
                         <template #body.prepend>
                             <v-btn fab x-small color="success" title="TICKET" @click="ticket(item)">

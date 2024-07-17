@@ -131367,7 +131367,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     submit: function submit() {
       var _this5 = this;
       return _asyncToGenerator( /*#__PURE__*/_regeneratorRuntime().mark(function _callee3() {
-        var res, _yield$_this5$form$po, data, _yield$_this5$form$de, _data, _yield$_this5$form$pu, _data2;
+        var res, _yield$_this5$form$po, data, api, _yield$_this5$form$de, _data, _api, _yield$_this5$form$pu, _data2;
         return _regeneratorRuntime().wrap(function _callee3$(_context3) {
           while (1) switch (_context3.prev = _context3.next) {
             case 0:
@@ -131414,53 +131414,55 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               return _this5.$refs.info.open(data);
             case 19:
               _this5.$emit("event:success", data, _this5.action);
-              _context3.next = 39;
+              _context3.next = 41;
               break;
             case 22:
               if (!(_this5.action === 'delete')) {
-                _context3.next = 30;
+                _context3.next = 31;
                 break;
               }
-              _context3.next = 25;
-              return _this5.form["delete"](_this5.apiUrl + '/' + _this5.form.MovNumero);
-            case 25:
+              api = _this5.form.EsPreventa ? "/farmacia/preventa/".concat(_this5.form.IdPreVenta) : "".concat(_this5.apiUrl, "/").concat(_this5.form.MovNumero);
+              _context3.next = 26;
+              return _this5.form["delete"](api);
+            case 26:
               _yield$_this5$form$de = _context3.sent;
               _data = _yield$_this5$form$de.data;
               _this5.$emit("event:success", _data, _this5.action);
-              _context3.next = 39;
+              _context3.next = 41;
               break;
-            case 30:
+            case 31:
               if (!(_this5.action === 'edit')) {
-                _context3.next = 39;
+                _context3.next = 41;
                 break;
               }
-              _context3.next = 33;
-              return _this5.form.put('/farmacia/preventa/' + _this5.form.IdPreVenta);
-            case 33:
+              _api = _this5.form.EsPreventa ? '/farmacia/preventa' : _this5.apiUrl;
+              _context3.next = 35;
+              return _this5.form.put("".concat(_api, "/").concat(_this5.form.IdPreVenta));
+            case 35:
               _yield$_this5$form$pu = _context3.sent;
               _data2 = _yield$_this5$form$pu.data;
               if (!(_this5.form.TipoVenta == 'P')) {
-                _context3.next = 38;
+                _context3.next = 40;
                 break;
               }
-              _context3.next = 38;
+              _context3.next = 40;
               return _this5.$refs.info.open(_data2);
-            case 38:
+            case 40:
               _this5.$emit("event:success", _data2, _this5.action);
-            case 39:
+            case 41:
               _this5.$toast('success', "Operación realizada con éxito");
               _this5.closeForm();
-              _context3.next = 46;
+              _context3.next = 48;
               break;
-            case 43:
-              _context3.prev = 43;
+            case 45:
+              _context3.prev = 45;
               _context3.t0 = _context3["catch"](0);
               _this5.$toast2('error', _context3.t0);
-            case 46:
+            case 48:
             case "end":
               return _context3.stop();
           }
-        }, _callee3, null, [[0, 43]]);
+        }, _callee3, null, [[0, 45]]);
       }))();
     },
     getResources: function getResources() {
@@ -132080,6 +132082,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
           }
         }, _callee14);
       }))();
+    },
+    detailError: function detailError(idx) {
+      return this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".IdProducto")) || this.form.errors.get("Detalles.".concat(idx, ".Cantidad")) || this.form.errors.get("Detalles.".concat(idx, ".Precio")) || this.form.errors.get("Detalles.".concat(idx, ".Total"));
     }
   })
 });
@@ -132617,17 +132622,13 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
         return _regeneratorRuntime().wrap(function _callee$(_context) {
           while (1) switch (_context.prev = _context.next) {
             case 0:
-              if (!(action === "delete")) {
-                _context.next = 2;
-                break;
-              }
-              return _context.abrupt("return");
+              _context.next = 2;
+              return _this.$nextTick();
             case 2:
               _this.$refs.listRef.getData(false);
               _this.$refs.listRef.ticket(item);
-              _context.next = 6;
-              return _this.$nextTick();
-            case 6:
+              // this.$refs.listRef.onPrint('direct')
+            case 4:
             case "end":
               return _context.stop();
           }
@@ -232370,15 +232371,7 @@ var render = function render() {
         return _vm.close();
       }
     }
-  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _vm.atencion ? _c("v-card-text", [_vm._servicio.EsObservacionEmergencia === true ? _c("v-alert", {
-    staticClass: "mb-0",
-    attrs: {
-      outlined: "",
-      type: "error",
-      text: "",
-      icon: "mdi-message-alert"
-    }
-  }, [_vm._v("\n                El paciente "), _c("b", [_vm._v(_vm._s(_vm.atencion.Paciente))]), _vm._v(" fua enviado al servicio de "), _c("b", [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v(" y debe ser recepcionado por el "), _c("b", [_vm._v("MÓDULO DE CAMAS.")])]) : _vm._e(), _vm._v(" "), _vm._servicio.EsObservacionEmergencia === false ? _c("v-alert", {
+  }, [_c("v-icon", [_vm._v("mdi-close")])], 1)], 1), _vm._v(" "), _vm.atencion ? _c("v-card-text", [_c("v-alert", {
     staticClass: "mb-0",
     attrs: {
       outlined: "",
@@ -232390,7 +232383,7 @@ var render = function render() {
     staticClass: "info--text"
   }, [_vm._v(_vm._s(_vm.atencion.Paciente))]), _vm._v(" en el servicio "), _c("b", {
     staticClass: "green--text"
-  }, [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v("?\n            ")]) : _vm._e()], 1) : _vm._e(), _vm._v(" "), _c("v-card-actions", [_vm._servicio.EsObservacionEmergencia === false && !!_vm.$user().IdMedico ? _c("v-btn", {
+  }, [_vm._v(_vm._s(_vm.atencion.ServicioActual))]), _vm._v("?\n            ")])], 1) : _vm._e(), _vm._v(" "), _c("v-card-actions", [!!_vm.$user().IdMedico ? _c("v-btn", {
     attrs: {
       color: "primary",
       block: "",
@@ -232401,7 +232394,7 @@ var render = function render() {
         return _vm.onSave();
       }
     }
-  }, [_vm._v("\n                Confirmar\n            ")]) : _vm._e(), _vm._v(" "), _vm._servicio.EsObservacionEmergencia === false && !_vm.$user().IdMedico ? _c("v-alert", {
+  }, [_vm._v("\n                Confirmar\n            ")]) : _vm._e(), _vm._v(" "), !_vm.$user().IdMedico ? _c("v-alert", {
     staticClass: "mb-0",
     staticStyle: {
       width: "100%"
@@ -266308,7 +266301,7 @@ var render = function render() {
                 }
               }), _vm._v(" "), _c("ErrorsMsg", {
                 attrs: {
-                  errors: _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".Cantidad")) || _vm.form.errors.get("Detalles.".concat(item.idx_xyz, ".IdProducto"))
+                  errors: _vm.detailError(item.idx_xyz)
                 }
               })];
             }
@@ -266918,7 +266911,7 @@ var render = function render() {
         var item = _ref6.item;
         return [_c("CDataActionsDial", {
           attrs: {
-            hiddeEdit: !item.CanEdit || true,
+            hiddeEdit: !item.CanEdit,
             hiddeDelete: !item.CanDelete,
             permissions: _vm.permissions
           },
@@ -576710,7 +576703,7 @@ var routes = [{
   name: "home",
   redirect: "/spa",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: homeChildrens,
   meta: {
@@ -577202,7 +577195,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(18)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -577546,7 +577539,7 @@ var noFound = {
   path: "/spa/*",
   name: "homeNoFound",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/*",
@@ -577571,7 +577564,7 @@ var unauthorizedRoute = {
   path: "/spa",
   name: "homeUnauthorized",
   component: function component() {
-    return __webpack_require__.e(/*! import() */ 0).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/unauthorized",
