@@ -296,7 +296,6 @@ export default {
 
     methods: {
         setData(data) {
-            console.log('data::'+JSON.stringify(data));
             const dataTmp = JSON.parse(JSON.stringify(data))
             dataTmp.Fecha = this.$moment(dataTmp.Fecha).format('YYYY-MM-DDTHH:mm')
             this.form.fill(dataTmp)
@@ -385,7 +384,6 @@ export default {
         validateDelete(){
             const errors = []
             const evolucion = this.evoluciones.find(x => x.IdEvolucion == this.form.IdEvolucion)
-            console.log('evolucion', evolucion)
             const nroRecetas = evolucion.RecetasFarm.length
             const nroSolicitudes = evolucion.RecetasServ.length
             const nroInterconsultas = evolucion.Interconsultas.length

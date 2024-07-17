@@ -69352,7 +69352,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
   },
   components: {
     PostulanteForm: function PostulanteForm() {
-      return __webpack_require__.e(/*! import() */ 1).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
+      return __webpack_require__.e(/*! import() */ 2).then(__webpack_require__.bind(null, /*! ./form/PostulanteForm.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/PostulanteForm.vue"));
     },
     ExamenPreDonacion: function ExamenPreDonacion() {
       return __webpack_require__.e(/*! import() */ 11).then(__webpack_require__.bind(null, /*! ./form/ExamenPreDonacion.vue */ "./Modules/BancoSangre/Resources/assets/js/components/seleccion/form/ExamenPreDonacion.vue"));
@@ -101606,7 +101606,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
   })),
   methods: {
     setData: function setData(data) {
-      console.log('data::' + JSON.stringify(data));
       var dataTmp = JSON.parse(JSON.stringify(data));
       dataTmp.Fecha = this.$moment(dataTmp.Fecha).format('YYYY-MM-DDTHH:mm');
       this.form.fill(dataTmp);
@@ -101737,7 +101736,6 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       var evolucion = this.evoluciones.find(function (x) {
         return x.IdEvolucion == _this3.form.IdEvolucion;
       });
-      console.log('evolucion', evolucion);
       var nroRecetas = evolucion.RecetasFarm.length;
       var nroSolicitudes = evolucion.RecetasServ.length;
       var nroInterconsultas = evolucion.Interconsultas.length;
@@ -182394,7 +182392,7 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
       return __webpack_require__.e(/*! import() */ 8).then(__webpack_require__.bind(null, /*! ./PrescripcionForm.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionForm.vue"));
     },
     PrescripcionDetalles: function PrescripcionDetalles() {
-      return __webpack_require__.e(/*! import() */ 16).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
+      return __webpack_require__.e(/*! import() */ 17).then(__webpack_require__.bind(null, /*! ./PrescripcionDetalles.vue */ "./resources/js/views/oxigeno/produccion/PrescripcionDetalles.vue"));
     },
     ContabilizarProdForm: function ContabilizarProdForm() {
       return __webpack_require__.e(/*! import() */ 7).then(__webpack_require__.bind(null, /*! ./ContabilizarProdForm.vue */ "./resources/js/views/oxigeno/produccion/ContabilizarProdForm.vue"));
@@ -576703,7 +576701,7 @@ var routes = [{
   name: "home",
   redirect: "/spa",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: homeChildrens,
   meta: {
@@ -577195,7 +577193,7 @@ __webpack_require__.r(__webpack_exports__);
   path: "/spa/example",
   name: "example",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(18)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(15)]).then(__webpack_require__.bind(null, /*! ../../views/Example.vue */ "./resources/js/views/Example.vue"));
   }
 }]);
 
@@ -577539,7 +577537,7 @@ var noFound = {
   path: "/spa/*",
   name: "homeNoFound",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/*",
@@ -577564,7 +577562,7 @@ var unauthorizedRoute = {
   path: "/spa",
   name: "homeUnauthorized",
   component: function component() {
-    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(17)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
+    return Promise.all(/*! import() */[__webpack_require__.e(0), __webpack_require__.e(1)]).then(__webpack_require__.bind(null, /*! ../layouts/Dashboard.vue */ "./resources/js/layouts/Dashboard.vue"));
   },
   children: [{
     path: "/spa/unauthorized",
