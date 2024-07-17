@@ -255,8 +255,7 @@ class Evolucion extends ModelBase {
         $fechaIngreo = $this->Atencion->FechaHoraIngreso;
         $horasTranscurridas = $fechaIngreo->diffInHours($this->Fecha);
 
-        if($horasTranscurridas >= 6) {
-            // verificar si aun no hay una evolucion que ya haya generado "nuevo ingreso"
+        if($horasTranscurridas >= 24) {
             $existe = $this->Atencion->Evoluciones()
                 ->where('GeneraEnfermedadActual', true)
                 ->where('IdEvolucion', '<>', $this->IdEvolucion)

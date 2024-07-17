@@ -587,4 +587,21 @@ class AtencionController extends Controller
             return response()->json($e->getMessage(), 500);
         }
     }
+
+    public function informeMedico(Request $request, Atencion $atencion)
+    {   
+        $title = 'INFORME MÉDICO';
+        $view = view('emergencia::reports.informe-medico', compact('atencion','title'))->render();
+        //if($request->format=='html') return $view;
+
+        $pdf = \App::make('snappy.pdf.wrapper');
+        $pdf->setOption('margin-top', '30mm');
+        $pdf->setOption('margin-left', '15mm');
+        $pdf->setOption('margin-right', '15mm');
+        $pdf->setOption('margin-bottom', '30mm');
+        $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        $pdf->setOption('header-html', view('reports.common.header')->render());
+        $pdf->loadHTML($view);
+        return $pdf->inline();
+    }
 }
