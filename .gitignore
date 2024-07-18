@@ -15,3 +15,5 @@ yarn-error.log
 /.idea
 /docker/supervisor/logs/*.log
 /docker/supervisor/logs/*.log.*
+/docker/scheduling/logs/*.log
+/docker/scheduling/logs/*.log.*
