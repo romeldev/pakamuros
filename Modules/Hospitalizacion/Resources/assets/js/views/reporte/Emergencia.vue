@@ -54,6 +54,11 @@
                                 <v-icon>mdi-file-document</v-icon>
                             </v-btn>
                         </v-col>
+                        <v-col cols="4" class="pb-0">
+                            <v-btn color="primary" class="d-block" @click="generarReporteHospi">Generar reporte Hospitalización
+                                <v-icon>mdi-file-document</v-icon>
+                            </v-btn>
+                        </v-col>
                     <!-- </v-row> -->
                     <!-- </div> -->
 
@@ -141,6 +146,13 @@ export default {
             
             window.open(
                 `/hospitalizacion/reporte/exportarexcel?anio=${this.anio}&mes=${this.mes}`,
+                "_blank"
+            );
+        },
+        generarReporteHospi() {
+            
+            window.open(
+                `/hospitalizacion/reporte/exportarexcelhosp?anio=${this.anio}&mes=${this.mes}`,
                 "_blank"
             );
         },
