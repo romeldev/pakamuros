@@ -169,7 +169,7 @@
                 EVOLUCIÓN
             </v-btn>
 
-            <v-btn
+            <!--v-btn
                 v-if="form.GeneraNuevoIngreso"
                 @click="printEvolucion('ingreso')"
                 title="Formato nuevo ingreso"
@@ -177,7 +177,7 @@
             >
                 <v-icon left>mdi-file-eye-outline</v-icon>
                 NUEVO INGRESO
-            </v-btn>
+            </v-btn-->
 
             <v-btn
                 v-if="form.GeneraEnfermedadActual"

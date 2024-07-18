@@ -233207,21 +233207,7 @@ var render = function render() {
     attrs: {
       left: ""
     }
-  }, [_vm._v("mdi-file-eye-outline")]), _vm._v("\n            EVOLUCIÓN\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.form.GeneraNuevoIngreso ? _c("v-btn", {
-    staticClass: "info",
-    attrs: {
-      title: "Formato nuevo ingreso"
-    },
-    on: {
-      click: function click($event) {
-        return _vm.printEvolucion("ingreso");
-      }
-    }
-  }, [_c("v-icon", {
-    attrs: {
-      left: ""
-    }
-  }, [_vm._v("mdi-file-eye-outline")]), _vm._v("\n            NUEVO INGRESO\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.form.GeneraEnfermedadActual ? _c("v-btn", {
+  }, [_vm._v("mdi-file-eye-outline")]), _vm._v("\n            EVOLUCIÓN\n        ")], 1) : _vm._e(), _vm._v(" "), _vm.form.GeneraEnfermedadActual ? _c("v-btn", {
     staticClass: "warning",
     attrs: {
       title: "Formato enfermedad actual"
