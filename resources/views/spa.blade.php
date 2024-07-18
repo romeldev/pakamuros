@@ -1,6 +1,8 @@
 @extends('layouts.spa')
 
 @section('content')
+
+    
     @php
         $user = Auth::user()->append(['ApellidosNombres']);
         $user->IdMedico = $user->medico? $user->medico->IdMedico: null;
