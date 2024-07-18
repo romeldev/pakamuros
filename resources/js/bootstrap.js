@@ -68,8 +68,8 @@ if( process.env.MIX_DEV_WITHOUT_SOCKETS != 'true' ) {
         //wssPort: 6001,
         disableStats: true,
         encrypted: false,
-        //enabledTransports: ['ws','wss'],
-        enabledTransports: ['ws'],
+        enabledTransports: ['ws','wss'],
+        // enabledTransports: ['ws'],
     });
 }else {
     console.warn('sockets desactivados!')
