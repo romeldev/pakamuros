@@ -82,6 +82,8 @@ class TriajeRequest extends FormRequest
         return [
             'Fecha.date_equals' => 'El triaje solo puede ser registrado el mismo día de la cita',
             'Filiacion.FechaCaducidad.after_or_equal' => 'La filiacion SIS a expirado a la fecha de hoy',
+            // 'CondicionMaterna.required' => 'Debe seleccionar una opción para la condición materna',
+            // 'CondicionMaterna.integer' => 'La condición materna debe ser un valor numérico válido',
         ];
     }
 
