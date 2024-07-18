@@ -8,6 +8,7 @@ docker exec -it pkm.fpm composer install
 cp .env.example .env
 docker exec -it pkm.fpm php artisan key:generate
 docker exec -it pkm.fpm php artisan storage:link
+docker exec -it pkm.fpm php artisan config:clear
 
 # dar permisos a carptes
 chmod -R 777 storage
