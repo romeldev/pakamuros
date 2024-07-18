@@ -1,1 +1,6 @@
-./*.log.*
+./queueWork.log
+./queueWork.log.*
+./websockets.log
+./websockets.log.*
+./watchprinters.log
+./watchprinters.log.*
