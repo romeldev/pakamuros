@@ -145,4 +145,9 @@ Route::prefix('common')->group(function() {
         ->parameters(['auditorias' => 'auditoria'])
         ->only(['index','show']);
 
+    Route::get('camas','CamaController@index');
+    Route::put('camas/{cama}/ocupar','CamaController@ocupar');
+    Route::put('camas/{cama}/desocupar','CamaController@desocupar');
+    Route::get('camas/recibir/estancias','CamaController@recibirEstancias');
+    Route::post('camas/recibir/estancias','CamaController@saveRecibirEstancias');
 });

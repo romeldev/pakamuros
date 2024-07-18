@@ -33,7 +33,7 @@ export default [
     // ANTENCION
     {
         path: "/spa/emergencia/atencion/:id",
-        component: require('@moduleEmer/views/atencion/index').default,
+        component: require('./views/atencion/index.vue').default,
         children: [
             {
                 path: "",
@@ -53,7 +53,7 @@ export default [
             {
                 path: "egreso",
                 name: "emer.atencion.egreso",
-                component: require('@moduleEmer/views/atencion/egreso').default,
+                component: require('./views/atencion/egreso.vue').default,
             },
             {
                 path: "evoluciones/:IdEvolucion",
@@ -92,7 +92,7 @@ export default [
                     {
                         path: "recetas",
                         name: "emer.atencion.evolucion.recetas",
-                        component: require('@moduleEmer/views/evolucion/recetas').default,
+                        component: require('./views/evolucion/recetas.vue').default,
                     },
                     {
                         path: "solicitudes",

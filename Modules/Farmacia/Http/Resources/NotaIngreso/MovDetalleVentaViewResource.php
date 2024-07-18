@@ -36,7 +36,7 @@ class MovDetalleVentaViewResource extends JsonResource
             'FechaDocumento'    => $this->fechaCreacion->format('Y-m-d H:i'),
             'IdProducto'        => $this->idProducto,
             'AlmacenOrigen'     => $this->Origen->descripcion,
-            'IdAlmanceOrigen'   => $this->IdAlmanceOrigen,
+            'IdAlmacenOrigen'   => $this->idAlmacenOrigen,
             'IdTipoSalidaBienInsumo'    => $this->IdTipoSalidaBienInsumo,
             'TipoSalidaBienInsumo'      => $this->TipoSalida->tipo,
             //Relaciones

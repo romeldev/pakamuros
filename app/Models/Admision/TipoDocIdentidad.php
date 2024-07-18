@@ -3,6 +3,7 @@
 namespace App\Models\Admision;
 
 use App\Models\ModelSIGH;
+use Modules\Caja\Models\FactIdenDoc;
 
 class TipoDocIdentidad extends ModelSIGH
 {
@@ -44,5 +45,10 @@ class TipoDocIdentidad extends ModelSIGH
             ['id' => 3, 'value' => '7', 'text' => 'PASAPORTE', 'length' => 12, 'lengExacto' => false, 'type' => 'text'],
             ['id' => null, 'value' => '0', 'text' => 'PART.NACIMIENTO', 'length' => 15, 'lengExacto' => false, 'type' => 'text'],
         ];
+    }
+
+    public function documentoFact()
+    {
+        return $this->hasOne(FactIdenDoc::class, 'sigh_doc_id', 'IdDocIdentidad');
     }
 }

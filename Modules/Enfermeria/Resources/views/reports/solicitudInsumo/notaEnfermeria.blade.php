@@ -3,10 +3,8 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
- 
     <style scoped>
         
-     
         .datos-generales {
             font-family: 'Verdana', sans-serif;
             margin-bottom: 20px;
@@ -51,7 +49,6 @@
 
             /* Reduce font size */
         }
-    
         .container {
             position: absolute;
             width: 100%;
@@ -88,11 +85,11 @@
             flex: 1;
         }
         .footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    text-align: right;
-    }
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            text-align: right;
+        }
         .datos-generales {
             margin: 0;
             padding: 0;
@@ -127,10 +124,6 @@
             $horaCierre = substr($horaCierre, 0, 5);
         @endphp
 
-    {{-- <br><br><br>     --}}
-    {{-- <body> --}}
-      
-          
                 <table>
                     <tr>
                         <th class="datos-generales" style="text-transform: uppercase;">Upss</th>
@@ -152,23 +145,9 @@
                     </tr>
                 </table>
                     <br><br><br>    
-
-                
-                {{-- <div class="datos-generales"><strong>FECHA Y HORA DE CIERRE:</strong> {{$fechaCierre}}{{$horaCierre}}</div> --}}
                 <div class="datos-generales"><strong>FECHA DE CIERRE:</strong> {{$fechaCierre . ' ' . $horaCierre }}</div>
-                {{-- <div class="datos-generales"><strong>FIRMA Y SELLO:</strong> </div> --}}
-
-
-                {{-- <div class="datos-generales"><strong>HORA CIERRE:</strong> {{$horaCierre}}</div> --}}
                 <hr style="border-top: 1px solid #000; margin: 90px 10;">
 
-             
-       
-        
-    {{-- </body> --}}
-
-
 </body>
-
 
 </html>

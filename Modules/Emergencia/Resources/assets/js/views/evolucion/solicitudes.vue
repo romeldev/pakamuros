@@ -1,6 +1,4 @@
 <template>
-
-
     <div>
         <Recetas ref="Recetas"
             :atencion="atencion"
@@ -14,9 +12,10 @@
             :IdEvolucion="evolucion.IdEvolucion"
 
             :readMode="!evoEmEditable"
+
+            :evoluciones="evoluciones"
         />
     </div>
-
 </template>
 
 <script>

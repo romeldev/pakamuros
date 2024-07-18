@@ -70,7 +70,7 @@ class NotaIngresoStoreRequest extends FormRequest
 
     public function attributes()
     {
-        return [
+        $attr = [
             'IdAlmacenOrigen' => 'Farm Origen',
             'IdAlmacenDestino' => 'Farm Destino',
             'IdTipoConcepto' => 'Concepto',
@@ -87,6 +87,16 @@ class NotaIngresoStoreRequest extends FormRequest
             'HC' => 'N° Archivo',
             'RUC' => 'RUC',
         ];
+
+        foreach ($this->Detalles as $key => $detalle) {
+            $attr["Detalles.{$key}.IdTipoSalidaBienInsumo"] = 'Tipo Salida';
+            $attr["Detalles.{$key}.IdProducto"] = "Producto";
+            $attr["Detalles.{$key}.Cantidad"] = 'Cantidad';
+            $attr["Detalles.{$key}.Precio"] = 'Precio';
+            $attr["Detalles.{$key}.Total"] = 'Total';
+        }
+
+        return $attr;
     }
 
     public function withValidator($validator)
@@ -111,9 +121,7 @@ class NotaIngresoStoreRequest extends FormRequest
         $concept = RelMod::where('TipoMov', 'E')
             ->where('TipoAlmacen', $almacen->idTipoLocales)
             ->where('TipoSuministro', $almacen->idTipoSuministro)
-            ->whereHas('Concepto', function ($q) {
-                $q->where('idTipoConcepto', $this->IdTipoConcepto);
-            })
+            ->whereIdTipoConcepto($this->IdTipoConcepto)
             ->with('concepto')
             ->first();
         if (!$concept) {
@@ -163,16 +171,39 @@ class NotaIngresoStoreRequest extends FormRequest
                     $validator->errors()->add('RazonSocial', 'Ingresar un Comprobante valido');
                 }
                 $this->validateComprobantePago($validator);
-            } else {
                 $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
                 if (count($docs) > 1) {
                     $validator->errors()->add('Detalles', 'Las devoluciones se realizan un comprobante a la vez');
                 }
+            } else {
+                // $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+                // if (count($docs) > 1) {
+                //     $validator->errors()->add('Detalles', 'Las devoluciones se realizan un comprobante a la vez');
+                // }
                 $this->validateCuenta($validator);
             }
+            $this->validateFarmDoc($validator);
             if (!isset($this->FechaRecepcion)) {
                 $validator->errors()->add('FechaRecepcion', 'La Fecha de Recepcion es requerida');
             }
+        }
+    }
+
+    public function validateFarmDoc($validator)
+    {
+        $IdsAlmacen = array_unique(Arr::pluck($this->Detalles, 'IdAlmacenOrigen'));
+        if (count($IdsAlmacen) > 1) {
+            $validator->errors()->add('Detalles', 'Las devoluciones se realizan una farmacia a la vez');
+        } else if ($IdsAlmacen[0] != $this->IdAlmacenDestino) {
+            $validator->errors()->add('Detalles', 'Farmacia debe ser igual a la farmacia destino');
+        }
+        $docs = array_unique(Arr::pluck($this->Detalles, 'DocumentoNumero'));
+        $comprobantes = CajaComprobantePago::whereRaw("CONCAT(NroSerie, '-', NroDocumento) IN ('" . implode("','", $docs) . "')")->get();
+        if (count($comprobantes) > 1) {
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
+        }
+        if (count($comprobantes)  > 0 && count($docs) > 1) {
+            $validator->errors()->add('Detalles', 'Los ingresos que tienen comprobante de pago deben de hacer uno a la vez');
         }
     }
 
@@ -216,9 +247,17 @@ class NotaIngresoStoreRequest extends FormRequest
                 ->whereNroDocumento($nroDocumento)
                 ->where('DocumentoIdtipo', $this->DocumentoIdTipo)
                 ->where('idTipoConcepto', $this->IdTipoConcepto)
+                ->whereEsActivo()
                 ->first();
             if ($mov) {
-                $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                if ($mov->tipoDocumento->UniqueInYear) {
+                    $date = $mov->fechaCreacion;
+                    if ($date->format('Y') == date('Y')) {
+                        $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado en el año actual');
+                    }
+                } else {
+                    $validator->errors()->add('DocumentoNumero', 'El N° Documento ya fue registrado');
+                }
             }
         }
     }

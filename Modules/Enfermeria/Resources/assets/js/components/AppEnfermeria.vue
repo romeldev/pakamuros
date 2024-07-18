@@ -75,7 +75,7 @@ export default {
             { text: 'SIGNOS VITALES', path: 'enfermeria.atencion.signos', icon: 'mdi-heart-pulse' },
             { text: 'NOTAS ENFERMERIA', path: 'enfermeria.atencion.notas', icon: 'mdi-clipboard-edit-outline' },
             { text: 'BALANCE HIDRICO', path: 'enfermeria.atencion.balance-hidrico', icon: 'mdi-scale-balance' },
-            { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' }, 
+            // { text: 'GESTIÓN CAMAS', path: 'enfermeria.atencion.gestioncamas', icon: 'notranslate mdi mdi-bed theme--light' }, 
             // { text: 'KARDEX', path: 'externa.atencion.kardex', icon: 'mdi-table' },
             // { text: 'INSUMOS', path: 'enfermeria.atencion.insumos', icon: 'mdi-file-document-arrow-right-outline' },
             // { text: 'OTROS1', path: 'externa.atencion.interconsultas', icon: 'mdi-cube' },

@@ -30,5 +30,6 @@
     "OpenClinic": true,
     "Epidemio": true,
     "HL7": true,
-    "Reporte": true
+    "Reporte": true,
+    "SIGA": true
 }

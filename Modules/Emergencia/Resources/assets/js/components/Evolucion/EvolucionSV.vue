@@ -28,10 +28,10 @@
                         {{form.SignoVital.Presion}}
                     </td>
                     <td>
-                        {{form.SignoVital.Fc}}
+                        {{form.SignoVital.Fr}}
                     </td>
                     <td>
-                        {{form.SignoVital.Fr}}
+                        {{form.SignoVital.Fc}}
                     </td>
                     <td>
                         {{form.SignoVital.Sato2}}

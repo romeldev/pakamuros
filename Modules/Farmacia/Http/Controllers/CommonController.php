@@ -36,6 +36,9 @@ use Modules\Farmacia\Http\Resources\InventarioCabeceraResource;
 use Modules\Farmacia\Models\VentaDetalleView;
 use App\Models\Farmacia\FarmAlmacen;
 use App\Models\Servicio;
+use App\SIGH\Models\Common\TipoFinanciamiento;
+use Modules\Caja\Models\FactIdenDoc;
+use Modules\Farmacia\Http\Resources\MedicamentoStockResource;
 
 class CommonController extends Controller
 {
@@ -66,6 +69,7 @@ class CommonController extends Controller
         $meta['tiposVenta'] =  TipoVenta::DisplaySelect();
         $meta['tiposDocumento'] = TipoDocumento::DisplaySelect();
         $meta['recetaEstados'] = RecetaEstado::DisplaySelect();
+        $meta['factDocsIdent'] = FactIdenDoc::DisplaySelect();
         $meta['config'] = [
             '302' => Parametro::findKey('SIS.SIS_CONSULTA'),
         ];
@@ -184,54 +188,18 @@ class CommonController extends Controller
         $request->validate([
             'IdCuenta' => 'required|integer',
         ]);
-        $dinit = now();
         $records = VentaDetalleView::with([
             'Saldos',
             'Origen',
-            // 'Destino',
             'TipoSalida',
-            // 'BienesFinanciados',
-            // 'Devoluciones.Detalles',
         ])->where('idEstadoMovimiento', 1)
             ->where('idCuentaAtencion', $request->IdCuenta)
             ->orderBy('MovNumero', 'asc')
             ->orderBy('Item', 'asc')
-            // ->limit(1)
             ->get();
-
 
         return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\MovDetalleVentaViewResource::collection($records));
     }
-
-    // public function findMovVentaDetallesPorCuenta($request)
-    // {
-    //     //VALIDATE REQUEST
-    //     $request->validate([
-    //         'IdCuenta' => 'required|integer',
-    //     ]);
-    //     $dinit = now();
-    //     $records = Venta::query()
-    //         ->with([
-    //             'ordenBien.comprobantePago',
-    //             'movimiento.destino',
-    //             'movimiento.origen',
-    //             'tipoFinanciamiento',
-    //             'movDetalles.devoluciones.detalles',
-    //             'movDetalles.tipoSalida',
-    //             'movDetalles.bien.saldos',
-    //             'movDetalles.ventaDetalle.ordenBien',
-    //             'movDetalles.ventaDetalle.BienesFinanciados',
-    //             'movDetalles.ventaDetalle.devoluciones.detalles',
-    //         ])
-    //         ->where('idCuentaAtencion', $request->IdCuenta)
-    //         ->whereHas('movimiento', function ($q) {
-    //             $q->where('idEstadoMovimiento', 1);
-    //         })
-    //         ->get();
-    //         // dd($records->count(), now()->diffInSeconds($dinit));
-
-    //     return response()->json(\Modules\Farmacia\Http\Resources\NotaIngreso\VentaLightResource::collection($records));
-    // }
 
     public function findMovVentaPorComprobante($request)
     {
@@ -712,5 +680,83 @@ class CommonController extends Controller
             })
             ->DisplaySelect();
         return $meta;
+    }
+
+    public function listStockDisponible($request)
+    {
+        $data['TiposSalidas'] = TipoSalidaBienInsumo::DisplaySelect();
+        $data['TiposFinanciamientos'] = TipoFinanciamiento::DisplaySelect();
+        $data['Farmacias'] = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->DisplaySelect();
+
+        return $data;
+    }
+
+    public function medicamentosStock($request)
+    {
+        $validator = Validator::make($request->all(), [
+            'IdFarmacia' => 'required|integer',
+            'IdTipoFinanciamiento' => 'required|integer',
+            'IdTipoSalidaBienInsumo' => 'required|integer',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $IdTipoSalidaBienInsumo = $request->IdTipoSalidaBienInsumo;
+        $SaldoComparador = $request->HideStockZero == 1 ? '>' : '>=';
+        $IdFarmacias = FarmAlmacen::whereIn('idTipoLocales', ['F', 'A'])->pluck('idAlmacen');
+
+        $data = CatalogoBienInsumo::query()
+            ->when($request->Search, function ($query, $search) {
+                if (is_numeric($search)) {
+                    return $query->where('Codigo', $search);
+                } else {
+                    return $query->where('Nombre', 'like', "{$search}%");
+                }
+            })
+            ->whereHas('Saldos', function ($query) use ($IdFarmacias, $SaldoComparador, $IdTipoSalidaBienInsumo) {
+                return $query->where('cantidad', $SaldoComparador, 0)
+                    ->where('IdTipoSalidaBienInsumo', $IdTipoSalidaBienInsumo)
+                    ->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->whereIn('idAlmacen', $IdFarmacias->toArray());
+                    });
+            })
+            ->with(['Saldos' => function ($query) use ($IdFarmacias, $SaldoComparador, $IdTipoSalidaBienInsumo) {
+                return $query->with('Almacen')
+                    ->where('cantidad', $SaldoComparador, 0)
+                    ->where('IdTipoSalidaBienInsumo', $IdTipoSalidaBienInsumo)
+                    ->whereHas('almacen', function ($query) use ($IdFarmacias) {
+                        return $query->whereIn('idAlmacen', $IdFarmacias->toArray());
+                    });
+            }])
+            ->whereHas('Precios', function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            })
+            ->with(['Precios' => function ($query) use ($request) {
+                return $query->where('Activo', true)
+                    ->where('IdTipoFinanciamiento', $request->IdTipoFinanciamiento);
+            }])
+            ->orderBy('Nombre')
+            ->paginate($request->itemsPerPage ?? 10);
+
+        return MedicamentoStockResource::collection($data);
+    }
+
+    private function findOrdenCompraItems(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'NroOrden' => 'required',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $year = \Illuminate\Support\Carbon::now()->year;
+        $items = \Modules\SIGA\Models\base\OrdenItem::query()
+            ->with(['Bien.InsumoFarm', 'UnidadMedida'])
+            ->where('ANO_EJE',  $year)
+            ->where('NRO_ORDEN', $request->NroOrden)
+            ->IsBien()
+            ->get();
+
+        if ($items->isEmpty()) throw new \Exception("No se encontraron datos en la busqueda", 1);
+        // dd($items->toArray());
+
+        return response()->json(\Modules\Farmacia\Http\Resources\OrdenCompraItemResource::collection($items));
     }
 }

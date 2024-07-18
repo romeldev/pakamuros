@@ -115,7 +115,7 @@
                                 <strong class="primary--text">({{ item.Item ?? index + 1 }})
                                 </strong> {{ item.Nombre }}
                             </span><br>
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
+                            <ErrorsMsg :errors="detailError(item.idx_xyz)" />
                             <!-- <VSelectMed v-model="item.Nombre" :ref="`prodRef${index}`"
                                 :IdFarmacia="form.IdAlmacenOrigen" top :tipoPrecioNiNs="form.TipoPrecioNiNs"
                                 :readonly="readonly || !showFarmBtn" @click:item="handleDetail($event, index)"
@@ -126,7 +126,6 @@
                                     </strong>
                                 </template>
         </VSelectMed><br> -->
-                            <ErrorsMsg :errors="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)" />
                             <!-- <v-text-field dense hide-details="auto" class="rm-inputline" readonly
                                 :error-messages="form.errors.get(`Detalles.${item.idx_xyz}.Cantidad`)"
                                 v-model="item.Nombre">
@@ -245,7 +244,7 @@ export default {
                 { text: "N° Doc.", value: "DocumentoNumero", sortable: false },
                 { text: "Farmacia", value: "AlmacenOrigen", sortable: false },
                 { text: "Código", value: "Codigo", sortable: false, "width": "5rem" },
-                { text: "Nombre Producto", value: "Nombre", sortable: false },
+                { text: "Nombre Producto", value: "Nombre", sortable: true },
                 { text: "Tipo Salida", value: "TipoSalidaBienInsumo", sortable: false, "width": "10rem" },
                 { text: "Lote", value: "Lote", sortable: false, "width": "10rem" },
                 { text: "Fecha Vencimiento", value: "FechaVencimiento", sortable: false, "width": "7rem" },
@@ -603,6 +602,14 @@ export default {
                 pass = false;
             }
             return pass;
+        },
+        detailError(idx) {
+            return this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.IdProducto`)
+                || this.form.errors.get(`Detalles.${idx}.IdTipoSalidaBienInsumo`)
+                || this.form.errors.get(`Detalles.${idx}.Cantidad`)
+                || this.form.errors.get(`Detalles.${idx}.Precio`)
+                || this.form.errors.get(`Detalles.${idx}.Total`)
         },
     },
 }

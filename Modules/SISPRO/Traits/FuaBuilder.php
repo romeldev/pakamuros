@@ -246,7 +246,7 @@ trait FuaBuilder
                 'CodigoDx' => $procedimiento->Diagnostico->CodigoSis,
 
                 'CodigoCPMS' => $procedimiento->Producto->Codigo, //CPMS
-                'Resultado' => null,
+                'Resultado' => $procedimiento->Resultado,
                 // 'IdTipoDocProf' => $responsable->idTipoDocumento,
                 'IdTipoDocProf' => $responsable->TipoDocumento->CodigoSIS,
                 'NroDocProf' => $responsable->NroDocumento,

@@ -1,6 +1,6 @@
 @extends('farmacia::layouts.oficio.body')
 @php
-    $mov = $ingreso->movimiento;
+    $mov = $ingreso->Movimiento;
     $documentoSc =
         $mov->DocumentoIdtipo != 22
             ? $mov->TipoDocumento->Nombre . ' - N°' . $mov->DocumentoNumero
@@ -65,7 +65,7 @@
             <th class="text-center" width="10%">P.UNIT</th>
             <th class="text-right" width="10%">TOTAL</th>
         </tr>
-        @foreach ($mov->detalles as $detalle)
+        @foreach ($mov->Detalles as $detalle)
             <tr>
                 <td class="style-detalles text-left" width="13%">{{ $detalle->bien->Codigo }}</td>
                 <td class="style-detalles text-left">{{ $detalle->bien->Nombre }}</td>
@@ -85,7 +85,7 @@
                 TOTAL:
             </td>
             <td colspan="7" class="style-detalles  align-top text-right">
-                {{ formatMoney($mov->detalles->sum('Total')) }}
+                {{ formatMoney($mov->Detalles->sum('Total')) }}
             </td>
         </tr>
     </table>

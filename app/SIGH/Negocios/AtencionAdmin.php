@@ -32,10 +32,7 @@ class AtencionAdmin extends Atencion {
 
     public $fechaHoraIngreso;
 
-
     public $isNew = false;
-
-    private $beforeIdCamaIngreso;
 
     private $beforeIdTipoFinanciamiento;
 
@@ -52,7 +49,6 @@ class AtencionAdmin extends Atencion {
     public function saveData($request)
     {
         $this->isNew = $this->IdAtencion==null;
-        $this->beforeIdCamaIngreso = $this->IdCamaIngreso;
         $this->beforeIdTipoFinanciamiento = $this->IdTipoFinanciamiento;
 
         // 1.  guardar cuenta
@@ -60,7 +56,6 @@ class AtencionAdmin extends Atencion {
 
         // 2.  guardar atencion
         $this->saveAtencion($request);
-
 
         // 3.  guardar datos adicionales (FALTA REVISAR)
         $this->saveDatosAdicionales($request);
@@ -73,8 +68,6 @@ class AtencionAdmin extends Atencion {
 
         // 5.  guardar solicitud historia
         $this->saveSolicitudHistoria2($request);
-
-
 
         // 6.  guardar facturacion
         if($this->isNew) {
@@ -365,8 +358,6 @@ class AtencionAdmin extends Atencion {
         $this->IdFormaPago = $request->IdTipoFinanciamiento;
         $this->idFuenteFinanciamiento = $request->IdFuenteFinanciamiento;
         $this->idEstadoAtencion = $request->IdEstadoAtencion;
- 
-        $this->IdCamaIngreso = $request->IdCamaIngreso;
         $this->IdTipoGravedad = $request->IdTipoGravedad;
 
         $this->IdServicioEgreso = $this->IdServicioIngreso;
@@ -457,29 +448,48 @@ class AtencionAdmin extends Atencion {
     // OK
     public function saveEstanciaIngreso($request)
     {
-        $llegoAlServicio = !$this->servicioEgreso->EsObservacionEmergencia;
+        $esTriaje = $this->ServicioIngreso->EsTriaje=='1';
+
         $this->EstanciaInicial->IdServicio = $this->IdServicioIngreso;
-        $this->EstanciaInicial->IdMedicoOrdena = $this->IdMedicoIngreso;
-        $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
-        $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
-        $this->EstanciaInicial->IdCama = $request->IdCamaIngreso;
-        $this->EstanciaInicial->LlegoAlServicio = $llegoAlServicio;
+        $this->EstanciaInicial->FechaRegistro = $this->FechaHoraIngreso;
+
+        if($request->IdTriaje) {
+            $triaje = Triaje::find($request->IdTriaje);
+            $this->EstanciaInicial->IdMedicoEnvia = $triaje->Usuario->Medico->IdMedico;
+        }else {
+            $this->EstanciaInicial->IdMedicoEnvia = null;
+        }
+
+        if($esTriaje) {
+            $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
+            $this->EstanciaInicial->Recibido = true;
+            $this->EstanciaInicial->FechaOcupacion = $this->FechaIngreso;
+            $this->EstanciaInicial->HoraOcupacion = $this->HoraIngreso;
+        }else {
+            $this->EstanciaInicial->IdMedicoRecibe = null;
+            $this->EstanciaInicial->Recibido = false;
+        }
+
+        $esTopico = $this->ServicioIngreso->EsTopico;
+        if($esTopico) {
+            $this->EstanciaInicial->Recibido = true;
+            $this->EstanciaInicial->FechaHoraOcupacion = now();
+            $this->EstanciaInicial->IdMedicoRecibe = $this->IdMedicoIngreso;
+        }
+
+        // dd($this->EstanciaInicial->only([
+        //     'Recibido',
+        //     'IdMedicoRecibe',
+        //     'FechaHoraOcupacion',
+        // ]));
+
         $this->EstanciaInicial->save();
 
-        if($this->isNew){
-            if($this->EstanciaInicial->IdCama){
-                Cama::ocupar($this->EstanciaInicial->IdCama, $this->IdPaciente);
-            }
-        }else { //modo edicion
-            if($this->beforeIdCamaIngreso){
-                Cama::desocupar($this->IdPaciente);
-            }
 
-            if($this->EstanciaInicial->IdCama){
-                Cama::ocupar($this->IdPaciente, $this->EstanciaInicial->IdCama);
-            }
+        if($this->EstanciaActual->Recibido===true) {
+            $this->IdServicioEgreso = $this->EstanciaActual->IdServicio;
+            $this->save();
         }
-        // dd('saveEstanciaIngreso', $this->estanciaInicial->toArray());
     }
 
     // OK

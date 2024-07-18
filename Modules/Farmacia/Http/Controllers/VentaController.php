@@ -121,6 +121,7 @@ class VentaController extends Controller
             "detalles.bien",
         ]);
         $tipoComprobante = TipoComprobante::UseInFarm()->first();
+        $venta->detalles = $venta->detalles->sortBy('bien.Nombre');
         $html = view('farmacia::reports.venta.ticket', compact('venta', 'tipoComprobante'))->render();
         return MPDFClass::makeTicket($html,  $formato);
         // return TicketGenerator::make($html, 80, 90);
