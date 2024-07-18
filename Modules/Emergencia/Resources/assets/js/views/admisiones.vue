@@ -6,8 +6,8 @@
 </template>
 
 <script>
-import ResourceList from './../components/Adminision/AdmisionList.vue'
-import ResourceForm from './../components/Adminision/AdmisionForm.vue'
+import ResourceList from './../components/Admision/AdmisionList.vue'
+import ResourceForm from './../components/Admision/AdmisionForm.vue'
 
 export default {
     components: {

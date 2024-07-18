@@ -13,6 +13,7 @@
         @change="$emit('change', $event)"
         :return-object="returnObject"
         :readonly="readonly"
+        :clearable="clearable"
     >
         <template #append>
             <v-icon>mdi-magnify</v-icon>
@@ -44,9 +45,10 @@ export default {
     props: {
         value: { type: undefined },
         returnObject: { type: Boolean },
-        error: { type: Boolean },
-        errorMessages: { type: Array },
+        error: { type: undefined },
+        errorMessages: { type: undefined },
         readonly: { type: Boolean },
+        clearable: { type: Boolean },
         IdFuenteFinanciamiento: { type: Number },
     },
 
@@ -75,6 +77,7 @@ export default {
 
     methods: {
         initFocus() {
+            console.log('pasar el cursor')
             this.$nextTick(() => {
                 this.$refs.autocomplete.focus()
             })

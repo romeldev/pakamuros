@@ -1,12 +1,12 @@
 <template>
-    <GestionCama />
+    <Diagnosticos class="ma-5" />
 </template>
 
 <script>
-import GestionCama from '@moduleCommon/components/GestionCama/GestionCama.vue'
+import Diagnosticos from '@moduleEmer/components/Admision/DiagnosticosIngreso.vue'
 export default {
     components: {
-        GestionCama
+        Diagnosticos
     },
 }
 </script>

@@ -16,6 +16,34 @@
 
         <v-card-text class="pa-0">
             <v-row class="pa-3 mb-3">
+                <!-- IdTipoServicio -->
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined
+                        :items="_tiposServicios"
+                        label="Tipo de servicio"
+                        v-model="form.IdTipoServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdTipoServicio')"
+                        :error-messages="form.errors.get('IdTipoServicio')"
+                        @change="() => {
+                            form.IdServicio = null
+                            getData()
+                        }"
+                    ></v-autocomplete>
+                </v-col>
+                <!-- IdServicio -->
+                <v-col cols="12" sm="6">
+                    <v-autocomplete dense outlined clearable
+                        :items="_servicios"
+                        label="Servicio"
+                        v-model="form.IdServicio"
+                        hide-details="auto"
+                        :error="form.errors.has('IdServicio')"
+                        :error-messages="form.errors.get('IdServicio')"
+                        @change="getData()"
+                    ></v-autocomplete>
+                </v-col>
+
                 <!-- TipoFecha -->
                 <v-col cols="12" sm="6" md="2">
                     <v-select dense outlined
@@ -69,20 +97,7 @@
                     </v-text-field>
                 </v-col>
 
-                <!-- IdServicio -->
-                <v-col cols="12" sm="6" md="4">
-                    <v-autocomplete dense outlined clearable
-                        :items="serviciosEmergencia"
-                        label="Servicio"
-                        v-model="form.IdServicio"
-                        hide-details="auto"
-                        :error="form.errors.has('IdServicio')"
-                        :error-messages="form.errors.get('IdServicio')"
-                        @change="getData()"
-                        append-outer-icon="mdi-magnify"
-                        @click:append-outer="getData()"
-                    ></v-autocomplete>
-                </v-col>
+                
             </v-row>
 
             <v-data-table
@@ -226,16 +241,17 @@ export default {
     data() {
         return {
             icon: 'mdi-clipboard-file-outline',
-            title: 'ADMISION DE EMERGENCIA',
+            title: 'ADMISIÓN - EMERGENCIA | HOSPITALIZACIÓN',
             loading: false,
             apiResource: 'hospitalizacion/admision',
 
             form: new Form({
+                IdTipoServicio: null,
+                IdServicio: null,
                 TipoFecha: null,
                 Fecha: null,
                 BuscarPor: null,
                 BuscarTexto: null,
-                IdServicio: null,
                 page: null,
             }),
 
@@ -273,6 +289,12 @@ export default {
         }
     },
 
+    created() {
+        if(localStorage.getItem('AdmisionEmerHosp.IdTipoServicio')) {
+            this.form.IdTipoServicio = parseInt(localStorage.getItem('AdmisionEmerHosp.IdTipoServicio')) || null
+        }
+    },
+
     mounted() {
         this.loadFiltro()
         this.getData()
@@ -284,13 +306,32 @@ export default {
 
     computed: {
         ...mapState({
+            tiposServicios: state => state.repo.maestras.tiposServicios,
             servicios: state => state.repo.maestras.servicios,
             EmerImprimeFua: state => state.system.config.EmerImprimeFua || false,
         }),
 
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _servicios() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
+
         serviciosEmergencia() {
             return this.servicios.filter(servicio => servicio.IdTipoServicio == 2)
         }
+    },
+
+    watch: {
+        'form.IdTipoServicio': (val) => {
+            if(val){
+                localStorage.setItem('AdmisionEmerHosp.IdTipoServicio', val)
+            }else {
+                localStorage.removeItem('AdmisionEmerHosp.IdTipoServicio')
+            }
+        },
     },
 
     methods: {
@@ -357,6 +398,7 @@ export default {
 
             newQuery.Fecha = this.form.Fecha
             if(this.form.Orden) newQuery.Orden = this.form.Orden
+            if(this.form.IdTipoServicio) newQuery.IdTipoServicio = this.form.IdTipoServicio+''
             if(this.form.IdServicio) newQuery.IdServicio = this.form.IdServicio+''
             if(this.form.BuscarPor) newQuery.BuscarPor = this.form.BuscarPor
             if(this.form.BuscarTexto) newQuery.BuscarTexto = this.form.BuscarTexto
@@ -379,6 +421,18 @@ export default {
             this.form.BuscarPor = this.$route.query.BuscarPor || 'NroCuenta'
             if(this.$route.query.BuscarTexto) this.form.BuscarTexto = this.$route.query.BuscarTexto
 
+
+
+            if(this.$route.query.IdTipoServicio !== undefined) {
+                console.log('obtener de la ruta')
+                this.form.IdTipoServicio = parseInt(this.$route.query.IdTipoServicio) || null
+            }else {
+                // valor por defecto
+                console.log('valor por defecto', this.form.IdTipoServicio)
+            }
+
+
+            // this.form.IdTipoServicio = this.$route.query.IdTipoServicio? parseInt(this.$route.query.IdTipoServicio): null
             this.form.IdServicio = this.$route.query.IdServicio? parseInt(this.$route.query.IdServicio): null
             this.page = this.$route.query.Page? parseInt(this.$route.query.Page): null
 

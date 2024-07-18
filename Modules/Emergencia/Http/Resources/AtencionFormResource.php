@@ -82,6 +82,18 @@ class AtencionFormResource extends JsonResource
 
             'IdFua' => $this->Fua->IdFua?? null,
             'IdEstadoFua' => $this->Fua->IdEstado?? null,
+            
+            'DiagnosticosIngreso' => $this->DiagnosticosIngreso->map(function($dx) {
+                return [
+                    'IdDiagnostico' => $dx->IdDiagnostico,
+                    'Codigo' => $dx->Diagnostico->Codigo,
+                    'Descripcion' => $dx->Diagnostico->Descripcion,
+                    'IdOrden' => (int) $dx->IdOrden,
+                    'Orden' => $dx->Orden->Descripcion,
+                    'IdTipo' => (int) $dx->IdTipo,
+                    'Tipo' => $dx->Tipo->Descripcion,
+                ];
+            }),
         ];
     }
 

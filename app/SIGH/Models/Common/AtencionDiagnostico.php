@@ -31,13 +31,33 @@ class AtencionDiagnostico extends ModelSIGH {
         'IdClasificacionDx' => 'integer',
         'IdDiagnostico' => 'integer',
         'IdSubclasificacionDx' => 'integer',
-        'idordenDx' => 'integer',
+        'idordenDx' => 'boolean',
     ];
 
     protected $attributes = [
         'GrupoHIS' => 0,
         'SubGrupoHIS' => 0,
     ];
+
+    // public function getIdOrdenAttribute()
+    // {
+    //     return $this->idordenDx;
+    // }
+
+    // public function setIdOrdenAttribute($value)
+    // {
+    //     $this->attributes['idordenDx'] = $value;
+    // }
+
+    // public function getIdTipoAttribute()
+    // {
+    //     return $this->IdSubclasificacionDx;
+    // }
+
+    // public function setIdTipoAttribute($value)
+    // {
+    //     $this->attributes['IdSubclasificacionDx'] = $value;
+    // }
 
     public function atencion()
     {
@@ -54,12 +74,22 @@ class AtencionDiagnostico extends ModelSIGH {
         return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
     }
 
+    public function tipo()
+    {
+        return $this->belongsTo(SubClasificacionDx::class, 'IdSubclasificacionDx', 'IdSubclasificacionDx')->withDefault();
+    }
+
     public function clasificacionDx()
     {
         return $this->belongsTo(ClasificacionDx::class, 'IdClasificacionDx', 'IdClasificacionDx')->withDefault();
     }
 
     public function ordenDx()
+    {
+        return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
+    }
+
+    public function orden()
     {
         return $this->belongsTo(OrdenDx::class, 'idordenDx', 'IdOrdenDx')->withDefault();
     }

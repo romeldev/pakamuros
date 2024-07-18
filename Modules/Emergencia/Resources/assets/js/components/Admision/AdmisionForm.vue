@@ -54,11 +54,23 @@
                             <v-divider class="my-0"></v-divider>
                             <v-card-text>
                                 <v-row>
+                                    <!-- IdTipoServicio -->
+                                    <v-col cols="12">
+                                        <v-select dense outlined
+                                            :items="_tiposServicios"
+                                            label="Tipo de servicio"
+                                            v-model="form.IdTipoServicio"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdTipoServicio')"
+                                            :error-messages="form.errors.get('IdTipoServicio')"
+                                            @change="changeTipoServicio()"
+                                        ></v-select>
+                                    </v-col>
                                     <!-- IdOrigenAtencion -->
                                     <v-col cols="12">
                                         <v-select dense outlined
-                                            :items="meta.origenes"
-                                            label="Origen"
+                                            :items="_origenesAtencion"
+                                            label="Origen de atencion"
                                             v-model="form.IdOrigenAtencion"
                                             hide-details="auto"
                                             :error="form.errors.has('IdOrigenAtencion')"
@@ -69,7 +81,7 @@
                                     <!-- IdServicioIngreso -->
                                     <v-col cols="12">
                                         <v-autocomplete dense outlined
-                                            :items="serviciosIngreso"
+                                            :items="_serviciosIngreso"
                                             item-value="IdServicio"
                                             item-text="Nombre"
                                             :label="`Servicio ${form.IdServicioIngreso||''}`"
@@ -78,6 +90,18 @@
                                             :error="form.errors.has('IdServicioIngreso')"
                                             :error-messages="form.errors.get('IdServicioIngreso')"
                                             @change="handleServicioIngreso"
+                                        ></v-autocomplete>
+                                    </v-col>
+                                    <!-- IdMedicoIngreso -->
+                                    <v-col cols="12">
+                                        <v-autocomplete dense outlined
+                                            :items="_medicosIngreso"
+                                            :label="`Medico ${form.IdMedicoIngreso||''}`"
+                                            v-model="form.IdMedicoIngreso"
+                                            hide-details="auto"
+                                            :error="form.errors.has('IdMedicoIngreso')"
+                                            :error-messages="form.errors.get('IdMedicoIngreso')"
+                                            :loading="loadingMedicos"
                                         ></v-autocomplete>
                                     </v-col>
                                     <!-- FechaHoraIngreso -->
@@ -90,18 +114,6 @@
                                             :error="form.errors.has('FechaHoraIngreso')"
                                             :error-messages="form.errors.get('FechaHoraIngreso')"
                                         ></v-text-field>
-                                    </v-col>
-                                    <!-- IdMedicoIngreso -->
-                                    <v-col cols="12">
-                                        <v-autocomplete dense outlined
-                                            :items="medicosIngreso"
-                                            :label="`Medico ${form.IdMedicoIngreso||''}`"
-                                            v-model="form.IdMedicoIngreso"
-                                            hide-details="auto"
-                                            :error="form.errors.has('IdMedicoIngreso')"
-                                            :error-messages="form.errors.get('IdMedicoIngreso')"
-                                            :loading="loadingMedicos"
-                                        ></v-autocomplete>
                                     </v-col>
                                     <!-- Edad -->
                                     <v-col cols="12" sm="6">
@@ -125,7 +137,7 @@
                                         ></v-select>
                                     </v-col>
                                     <!-- IdTipoGravedad -->
-                                    <v-col cols="12">
+                                    <v-col cols="12" v-if="form.IdTipoServicio === 2">
                                         <v-select dense outlined
                                             :items="meta.gravedades"
                                             label="Gravedad"
@@ -305,14 +317,20 @@
                         </v-row>
                     </v-col>
 
-                    <!-- CAUSAS EXTERNAS DE MORBILIDAD -->
-                    <v-col cols="12">
+                    <!-- CAUSAS EXTERNAS DE MORBILIDAD (solo emergencia)-->
+                    <v-col cols="12" v-if="form.IdTipoServicio === 2">
                         <AtencionCausasEM
                             ref="AtencionCausasEM"
                             :form="form"
                             :causas-em="meta.causasEM"
                         />
                     </v-col>
+
+                    <v-col cols="12">
+                        <DiagnosticosIngreso :form="form" formKey="DiagnosticosIngreso" />
+                        <error-message :message="form.errors.get('DiagnosticosIngreso')" class="ml-2 mt-1"></error-message>
+                    </v-col>
+
                 </v-row>
 
             </v-card-text>
@@ -367,6 +385,7 @@ import BuscarTriaje from './BuscarTriaje.vue'
 import InfoPaciente from '@moduleCE/components/Admision/InfoPaciente.vue'
 import InfoFiliacion from '@moduleCE/components/Admision/InfoFiliacion.vue'
 import PacienteForm from '@moduleArchivo/components/Paciente/PacienteForm.vue'
+import DiagnosticosIngreso from './DiagnosticosIngreso.vue'
 
 import BtnFua from './BtnFua.vue'
 
@@ -381,6 +400,7 @@ export default {
         InfoFiliacion,
         PacienteForm,
         BtnFua,
+        DiagnosticosIngreso,
     },
 
     data() {
@@ -393,13 +413,13 @@ export default {
 
             IdAtencion: null,
             form: new Form({
+                IdTipoServicio: 2,
                 TieneTriaje: false,
                 IdTriaje: null,
                 IdPaciente: null,
                 // ATENCION
                 IdAtencion: null,
                 IdCuentaAtencion: null,
-                IdTipoServicio: 2,
                 IdOrigenAtencion: null,
                 IdServicioIngreso: null,
                 FechaHoraIngreso: null,
@@ -475,6 +495,8 @@ export default {
                 IdEstadoAtencion: null,
                 IdFua: null,
                 IdEstadoFua: null,
+
+                DiagnosticosIngreso: [],
             }),
 
             servicioIngreso: null,
@@ -523,8 +545,33 @@ export default {
             return !!this.form.IdTriaje
         },
         ...mapState({
+            tiposServicios: (state) => state.repo.maestras.tiposServicios,
+            origenesAtencion: (state) => state.repo.maestras.origenesAtencion,
             servicios: (state) => state.repo.maestras.servicios,
+            medicos: (state) => state.repo.maestras.medicos,
         }),
+
+        _tiposServicios() {
+            return this.tiposServicios.filter( x => [2, 3].includes(x.IdTipoServicio))
+        },
+
+        _origenesAtencion() {
+            if(this.form.IdTipoServicio === 2) {
+                return this.origenesAtencion.filter( x => x.IdTipoServicio === 2)
+            }else if(this.form.IdTipoServicio === 3) {
+                return this.origenesAtencion.filter( x => x.TipoServicioHosp == 1)
+            }else {
+                return []
+            }
+        },
+
+        _serviciosIngreso() {
+            return this.servicios.filter( x => x.IdTipoServicio === this.form.IdTipoServicio)
+        },
+
+        _medicosIngreso() {
+            return this.medicos.filter( x => x.Servicios.includes(this.form.IdServicioIngreso))
+        },
 
         serviciosIngreso() {
             return this.servicios.filter( x => x.IdTipoServicio==2)
@@ -601,7 +648,6 @@ export default {
             this.form.IdReferenciaOrigen = null
         },
 
-
         // ok
         openSearchEstablecimiento() {
             const noMinsa = this.form.IdTipoReferenciaOrigen!=1
@@ -613,6 +659,7 @@ export default {
             this.form.IdEstablecimientoOrigen = item.IdEstablecimiento
             this.form.EstablecimientoOrigen = `${item.Codigo} - ${item.Nombre}`
         },
+
         // ok
         setPaciente(data){
             const beforeIdPaciente = this.form.Paciente.IdPaciente
@@ -734,9 +781,6 @@ export default {
             this.form.IdEstadoCuenta = 1 // ABIERTO
             this.form.IdEstadoAtencion = 1 // REGISTRADO
 
-            this.getMedicosPorEspecialidad()
-            // this.getMedicosPorServicio()
-
             if(item.Paciente) {
                 this.form.Paciente = item.Paciente
                 this.form.IdPaciente = item.Paciente.IdPaciente
@@ -763,6 +807,7 @@ export default {
         },
 
 
+        // TODO: deprecated, ya no se usa pero en backend marcar IdEspecialidad and EsObservacionEmergencia
         handleServicioIngreso() {
             this.form.IdMedicoIngreso = null
 
@@ -771,61 +816,38 @@ export default {
             this.form.IdEspecialidad = servicio.IdEspecialidad
             this.form.EsObservacionEmergencia = servicio.EsObservacionEmergencia
 
-            this.getMedicosPorEspecialidad()
-
             this.form.CodigoPrestacion = this.servicioSeleccionado.FuaCodigoPrestacion
         },
 
-        async getMedicosPorEspecialidad() {
-            try {
-                this.loadingMedicos = true
-                this.medicosIngreso = []
-
-                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
-                    IdServicio: this.form.IdServicioIngreso
-                })
-
-                this.medicosIngreso = items.map( x => {
-                    return {
-                        value: x.IdMedico,
-                        text: x.Empleado
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMedicos = false
-            }
+        changeTipoServicio() {
+            this.form.IdOrigenAtencion = null
+            this.form.IdServicioIngreso = null
+            this.form.IdMedicoIngreso = null
+            this.form.IdTipoGravedad = null
+            this.changeOrigenAtencion()
+            this.clearMorvilidad()
         },
 
-        async getMedicosPorServicio() {
-            try {
-                this.loadingMedicos = true
-                this.medicosIngreso = []
-
-                const items = await this.$store.dispatch('repo/main/medicosPorServicio', {
-                    IdServicio: this.form.IdServicioIngreso
-                })
-
-                this.medicosIngreso = items.map( x => {
-                    return {
-                        value: x.IdMedico,
-                        text: x.Empleado
-                    }
-                })
-            } catch (error) {
-                this.$toast('error', error.message)
-            } finally {
-                this.loadingMedicos = false
-            }
-        },
-
-        // ok
         changeOrigenAtencion() {
             this.form.IdTipoReferenciaOrigen = null
             this.form.NroReferenciaOrigen = null
             this.form.IdEstablecimientoOrigen = null
             this.form.EstablecimientoOrigen = null
+        },
+
+        clearMorvilidad() {
+            this.form.IdCausaExternaMorbilidad = null
+            this.form.IdLugarEvento = null
+            this.form.IdTipoEvento = null
+            this.form.IdSeguridad = null
+            this.form.IdRelacionAgresorVictima = null
+            this.form.IdClaseAccidente = null
+            this.form.IdTipoVehiculo = null
+            this.form.IdTipoTransporte = null
+            this.form.IdUbicacionLesionado = null
+            this.form.IdPosicionLesionadoALAB = null
+            this.form.IdGrupoOcupacionalALAB = null
+            this.form.IdTipoAgenteAGAN = null
         },
 
         openForm({action='create', item=null, index=null}){
@@ -883,9 +905,6 @@ export default {
                 item.FechaHoraIngreso = this.$moment(item.FechaHoraIngreso).format('YYYY-MM-DDTHH:mm')
                 item.FechaReferencia = item.FechaReferencia? this.$moment(item.FechaReferencia).format('YYYY-MM-DD'): null
                 this.form.fill(item)
-
-                this.getMedicosPorEspecialidad()
-
                 if(this.form.IdCausaExternaMorbilidad) this.$refs.AtencionCausasEM.loadDataSelects()
 
             } catch (error) {

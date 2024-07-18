@@ -92,6 +92,7 @@ class Repo extends ModelBase {
 
         $data['tiposCondicionPaciente'] = CondicionPaciente::all();
 
+
         return $data;
     }
 }

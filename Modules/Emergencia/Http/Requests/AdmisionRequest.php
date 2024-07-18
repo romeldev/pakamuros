@@ -4,6 +4,7 @@ namespace Modules\Emergencia\Http\Requests;
 
 use App\SIGH\Models\Common\Paciente;
 use App\SIGH\Models\Common\Servicio;
+use App\SIGH\Models\Maestra\TipoServicio;
 use Illuminate\Foundation\Http\FormRequest;
 
 class AdmisionRequest extends FormRequest
@@ -34,10 +35,14 @@ class AdmisionRequest extends FormRequest
             'IdTipoGravedad' => 'required',
             'IdFuenteFinanciamiento' => 'required',
             'IdTipoFinanciamiento' => 'required',
-            'IdCausaExternaMorbilidad' => 'required',
+            // 'IdCausaExternaMorbilidad' => 'required',
             'IdTipoEdad' => 'required',
             'Edad' => 'required|integer|gte:0',
         ];
+
+        if($this->IdTipoServicio === TipoServicio::EMERGENCIA) {
+            $rules['IdCausaExternaMorbilidad'] = 'required';
+        }
 
         if( in_array($this->IdOrigenAtencion, $refOrigenes) ){
             $rules['IdTipoReferenciaOrigen'] = 'required';
@@ -47,6 +52,11 @@ class AdmisionRequest extends FormRequest
 
         if( $this->FechaHoraIngreso ){
             $rules['FechaHoraIngreso'] = ['date_format:Y-m-d\TH:i', 'before_or_equal:now'];
+        }
+
+
+        if($this->IdTipoServicio === TipoServicio::HOSPITALIZACION) {
+            $rules['DiagnosticosIngreso'] = 'required|array|min:1';
         }
 
         return $rules;

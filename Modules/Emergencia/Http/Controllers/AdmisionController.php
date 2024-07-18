@@ -30,7 +30,14 @@ class AdmisionController extends Controller
             'Fua',
             'EstanciaActual.Servicio',
         ])
-        ->where('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS]) //emergencia
+        // ->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]) //emergencia
+
+        ->when($request->IdTipoServicio, function($query) use($request) {
+            $query->where('IdTipoServicio', $request->IdTipoServicio);
+        }, function($query){
+            $query->whereIn('IdTipoServicio', [TipoServicio::EMERGENCIA, TipoServicio::EMERGENCIA_OBS, TipoServicio::HOSPITALIZACION]);
+        })
+
         ->where('EsPacienteExterno', '<>', 1)
         ->when($request->TipoFecha=='Ingreso' && $request->Fecha, function($query) use($request){
             return $query->whereDate('FechaIngreso', $request->Fecha);
@@ -59,7 +66,8 @@ class AdmisionController extends Controller
                 $ApellidosNombres = str_replace(" ", "", request()->BuscarTexto);
                 return $query->whereRaw("CONCAT(Pacientes.ApellidoPaterno, Pacientes.ApellidoMaterno, Pacientes.PrimerNombre) like '%$ApellidosNombres%'");
             });
-        });
+        })
+        ;
 
         $data = $query->orderBy('FechaIngreso', 'desc')
 
@@ -121,6 +129,12 @@ class AdmisionController extends Controller
 
     public function show(Atencion $atencion)
     {
+        $atencion->load([
+            'DiagnosticosIngreso.Orden',
+            'DiagnosticosIngreso.Tipo',
+            'DiagnosticosIngreso.Diagnostico',
+        ]);
+
         $data = new AtencionFormResource($atencion);
         return $data;
     }
