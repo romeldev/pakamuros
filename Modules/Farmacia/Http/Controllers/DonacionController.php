@@ -88,6 +88,7 @@ class DonacionController extends Controller
             "Empleado",
             "TipoDocumento",
         ]);
+        $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.donacion.ticket', compact('salida'))->render();
             //return MPDFClass::makeTicket($html,  70);

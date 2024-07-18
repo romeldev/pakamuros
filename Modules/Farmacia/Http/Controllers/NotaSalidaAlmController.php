@@ -84,6 +84,7 @@ class NotaSalidaAlmController extends Controller
             "Empleado",
             "TipoDocumento",
         ]);
+        $salida->Detalles = $salida->Detalles->sortBy('bien.Nombre');
         if ($formato === 'ticket') {
             $html = view('farmacia::reports.notaSalida.ticket', compact('salida'))->render();
             //return MPDFClass::makeTicket($html,  $formato);
