@@ -276,6 +276,7 @@ export default {
             SAT: 10,
            
 
+            // paciente: {},
             paciente: {},
             atencion: {},
 
@@ -353,6 +354,7 @@ export default {
     if (this.registro) {
       this.cargarRegistro();
     }
+    // this.checkGender();
   },
 
     methods: {
@@ -377,6 +379,11 @@ export default {
             }
             return ''
         },
+        // checkGender() {
+        //     if (this.paciente.sexo === 'Masculino') {
+        //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
+        //     }
+        // },
 
         rangeArr(vn) {
             let range = []
@@ -406,18 +413,33 @@ export default {
             console.log('busco paciente--->',paciente)
             
             let esgestante = paciente.EsGestante; //0 , 1 , null
-
-
-            if(esgestante == 1){
-                this.isdisabled = true; //deshabilita
-                this.form.CondicionMaterna = 1;
-            }else if(esgestante == 0){
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = 0;
-            }else{
-                this.isdisabled = false; //true
-                this.form.CondicionMaterna = null;
+            let esmasculino = paciente.Sexo;
+            if (esmasculino === 'Masculino') {
+                this.isdisabled = true; // deshabilita
+                this.form.CondicionMaterna = 0; // Marca "No" por defecto
+            } else {
+                if (esgestante == 1) {
+                    this.isdisabled = true; // deshabilita
+                    this.form.CondicionMaterna = 1;
+                } else if (esgestante == 0) {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = 0;
+                } else {
+                    this.isdisabled = false; // habilita
+                    this.form.CondicionMaterna = null;
+                }
             }
+
+            // if(esgestante == 1){
+            //     this.isdisabled = true; //deshabilita
+            //     this.form.CondicionMaterna = 1;
+            // }else if(esgestante == 0){
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = 0;
+            // }else{
+            //     this.isdisabled = false; //true
+            //     this.form.CondicionMaterna = null;
+            // }
 
 
             if(this.esAtencionSis){
