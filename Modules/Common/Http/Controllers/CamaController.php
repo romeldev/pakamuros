@@ -67,8 +67,11 @@ class CamaController extends Controller
     {
         DB::connection('sigh')->beginTransaction();
         try {
-            Cama::desocupar2($cama->IdCama);
-            $cama->refresh();
+            $cama->IdEstadoCama = Cama::ESTADO_DISPONIBLE;
+            $cama->IdPaciente = null;
+            $cama->IdEstancia = null;
+            $cama->IdAtencion = null;
+            $cama->save();
             $data = new CamaResource($cama);
             GenericEvent::dispatch('auth', 'cama-desocupar', $data);
             // return new CamaResource($data);

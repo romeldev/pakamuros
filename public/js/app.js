@@ -96393,6 +96393,10 @@ function _asyncToGenerator(fn) { return function () { var self = this, args = ar
     // this.getData()
   },
   methods: {
+    goRecetaPsico: function goRecetaPsico(IdReceta, IdItem) {
+      var codigo = "".concat(IdReceta, "-").concat(IdItem);
+      window.open("/common/receta-psico/".concat(codigo), '_blank');
+    },
     diagnostico: function diagnostico(id) {
       return this.diagnosticos.find(function (x) {
         return x.IdDiagnostico == id;
@@ -96784,6 +96788,7 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       FR: 8,
       PULSO: 9,
       SAT: 10,
+      // paciente: {},
       paciente: {},
       atencion: {},
       loadingAtencion: false,
@@ -96862,7 +96867,9 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
     if (this.registro) {
       this.cargarRegistro();
     }
+    // this.checkGender();
   },
+
   methods: {
     clearForm: function clearForm() {
       this.form.clear();
@@ -96887,6 +96894,11 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       }
       return '';
     },
+    // checkGender() {
+    //     if (this.paciente.sexo === 'Masculino') {
+    //         this.form.CondicionMaterna = 0; // Marca "No" por defecto
+    //     }
+    // },
     rangeArr: function rangeArr(vn) {
       var range = [];
       if (vn) {
@@ -96912,17 +96924,34 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
       this.form.Fecha = this.$moment(atencion.FechaIngreso).format('YYYY-MM-DD');
       console.log('busco paciente--->', paciente);
       var esgestante = paciente.EsGestante; //0 , 1 , null
-
-      if (esgestante == 1) {
-        this.isdisabled = true; //deshabilita
-        this.form.CondicionMaterna = 1;
-      } else if (esgestante == 0) {
-        this.isdisabled = false; //true
-        this.form.CondicionMaterna = 0;
+      var esmasculino = paciente.Sexo;
+      if (esmasculino === 'Masculino') {
+        this.isdisabled = true; // deshabilita
+        this.form.CondicionMaterna = 0; // Marca "No" por defecto
       } else {
-        this.isdisabled = false; //true
-        this.form.CondicionMaterna = null;
+        if (esgestante == 1) {
+          this.isdisabled = true; // deshabilita
+          this.form.CondicionMaterna = 1;
+        } else if (esgestante == 0) {
+          this.isdisabled = false; // habilita
+          this.form.CondicionMaterna = 0;
+        } else {
+          this.isdisabled = false; // habilita
+          this.form.CondicionMaterna = null;
+        }
       }
+
+      // if(esgestante == 1){
+      //     this.isdisabled = true; //deshabilita
+      //     this.form.CondicionMaterna = 1;
+      // }else if(esgestante == 0){
+      //     this.isdisabled = false; //true
+      //     this.form.CondicionMaterna = 0;
+      // }else{
+      //     this.isdisabled = false; //true
+      //     this.form.CondicionMaterna = null;
+      // }
+
       if (this.esAtencionSis) {
         this.buscarFiliacion(paciente.NroDocumento);
       }
@@ -96977,13 +97006,16 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               if (esgestante == 1) {
                 _this2.isdisabled = true; //deshabilita
                 _this2.form.CondicionMaterna = item.CondicionMaterna;
+                // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
               } else if (esgestante == 0) {
                 _this2.isdisabled = false; //true
                 _this2.form.CondicionMaterna = item.CondicionMaterna;
               } else {
                 _this2.isdisabled = false; //true
                 _this2.form.CondicionMaterna = item.CondicionMaterna;
+                // this.$toast('error', 'La fecha y hora de ingreso debe ser posterior a la fecha y hora de apertura.');
               }
+
               console.log('paciente--->', item.Paciente.EsGestante);
               _this2.paciente = item.Paciente;
               if (_this2.esAtencionSis) {
@@ -97038,13 +97070,20 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
               _this3.form.Filiacion = _this3.esAtencionSis ? _this3.atencion.Filiacion : null;
               // this.form.Filiacion.FechaCaducidad = '2024-01-14'
               _context2.prev = 1;
+              if (!(_this3.form.CondicionMaterna === null || _this3.form.CondicionMaterna === undefined)) {
+                _context2.next = 5;
+                break;
+              }
+              _this3.$toast('warning', 'Debe seleccionar una opción para la condición materna');
+              return _context2.abrupt("return");
+            case 5:
               _this3.saving = true;
               _this3.form.clear();
               method = _this3.action == 'edit' ? 'PUT' : _this3.action == 'delete' ? 'DELETE' : 'POST';
               url = method == 'POST' ? "/ce/triajes" : "/ce/triajes/".concat(_this3.form.IdAtencion);
-              _context2.next = 8;
+              _context2.next = 11;
               return _this3.form.submit(method, url);
-            case 8:
+            case 11:
               _yield$_this3$form$su = _context2.sent;
               data = _yield$_this3$form$su.data;
               // return
@@ -97071,25 +97110,25 @@ function _toPrimitive(input, hint) { if (_typeof(input) !== "object" || input ==
                 });
               }
               _this3.closeForm();
-              _context2.next = 19;
+              _context2.next = 22;
               break;
-            case 14:
-              _context2.prev = 14;
+            case 17:
+              _context2.prev = 17;
               _context2.t0 = _context2["catch"](1);
               _this3.form.errors.has('TriajeFecha') && _this3.$toast('warning', _this3.form.errors.get('TriajeFecha'));
               _this3.form.errors.has('IdAtencion') && _this3.$toast('warning', _this3.form.errors.get('IdAtencion'));
               if (_context2.t0.response && _context2.t0.response.status != 422) {
                 _this3.$toast('error', _context2.t0.message);
               }
-            case 19:
-              _context2.prev = 19;
-              _this3.saving = false;
-              return _context2.finish(19);
             case 22:
+              _context2.prev = 22;
+              _this3.saving = false;
+              return _context2.finish(22);
+            case 25:
             case "end":
               return _context2.stop();
           }
-        }, _callee2, null, [[1, 14, 19, 22]]);
+        }, _callee2, null, [[1, 17, 22, 25]]);
       }))();
     },
     getMeta: function getMeta() {
@@ -228005,12 +228044,12 @@ var render = function render() {
         }, [_vm._l(item.Detalles, function (detalle) {
           return [_c("v-list-item", {
             key: detalle.IdItem
-          }, [_c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                        " + _vm._s(detalle.Nombre) + "\n                                    ")])], 1), _vm._v(" "), _c("v-list-item-action", [_c("v-chip", {
+          }, [_c("v-list-item-content", [_c("v-list-item-title", [_vm._v("\n                                        " + _vm._s(detalle.Nombre) + "\n                                    ")])], 1), _vm._v(" "), _c("v-list-item-action", [_c("div", [_c("v-chip", {
             attrs: {
               outlined: "",
               "x-small": ""
             }
-          }, [_vm._v(" DX: " + _vm._s(_vm.diagnostico(detalle.IdDiagnostico).Codigo))])], 1)], 1)];
+          }, [_vm._v(" DX: " + _vm._s(_vm.diagnostico(detalle.IdDiagnostico).Codigo))])], 1)])], 1)];
         })], 2)], 1)];
       }
     }, {

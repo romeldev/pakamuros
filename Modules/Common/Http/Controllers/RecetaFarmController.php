@@ -4,7 +4,10 @@ namespace Modules\Common\Http\Controllers;
 
 use App\Services\Jasper;
 use App\Services\TicketGenerator;
+use App\SIGH\Models\Common\RecetaDetalleFarm;
+use App\SIGH\Models\Common\RecetaDetalleItem;
 use App\SIGH\Models\Common\RecetaFarm;
+use App\SIGH\Models\Maestra\Establecimiento;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use Illuminate\Support\Facades\DB;
@@ -141,5 +144,34 @@ class RecetaFarmController extends Controller
         $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
         $pdf->loadHTML($view);
         return $pdf->inline();
+    }
+
+    public function reporteRecetaPsico(Request $request, $codigo)
+    {
+        $estab = Establecimiento::where('Codigo', param('DATOS_GENERALES.CODIGO'))->first();
+
+
+        // dd($estab->Distrito->Descripcion);
+
+        $parts = explode('-', $codigo);
+
+        $detalle = RecetaDetalleFarm::where('idReceta', $parts[0])
+            ->where('idItem', $parts[1])
+            ->first();
+
+
+        $view = view('common::reports.receta.receta-psico', compact('detalle', 'estab'))->render();
+        if($request->format=='html') return $view;
+
+        // $pdf = \App::make('snappy.pdf.wrapper');
+        // $pdf->setOption('margin-top', '30mm');
+        // $pdf->setOption('margin-left', '15mm');
+        // $pdf->setOption('margin-right', '15mm');
+        // $pdf->setOption('margin-bottom', '30mm');
+        // $pdf->setOption('footer-left', $atencion->MedicoEgreso->Empleado->ApellidosNombres);
+        // $pdf->setOption('header-html', view('emergencia::reports.common.header')->render());
+        // $pdf->loadHTML($view);
+        // return $pdf->inline();
+      
     }
 }
