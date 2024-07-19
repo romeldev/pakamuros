@@ -14,7 +14,7 @@ class CreateDiabetesCaptacionTable extends Migration
     public function up()
     {
         Schema::create('DiabetesCaptacion', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdCaptacion')->primary();
+            $table->id('IdCaptacion');
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
             $table->date('FechaCaptacion');
             $table->string('IdTipoCaso', 2)->constrained('DiabetesTiposCasos', 'IdTipoCaso');

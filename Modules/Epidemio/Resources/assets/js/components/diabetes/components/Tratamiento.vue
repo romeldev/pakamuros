@@ -10,11 +10,12 @@
                 <v-col cols="12">
                     <v-checkbox dense label="Tratamiento no medicamentoso" hide-details="auto" class="custom-checkbox"
                         :false-value="0" :true-value="1" v-model="data.TratamientoNoMed"
-                        @change="changeTratamiento()" />
+                        :error-messages="errors.get('TratamientoNoMed')" @change="changeTratamiento()" />
                 </v-col>
                 <v-col cols="12">
                     <v-checkbox dense label="Tratamiento medicamentoso" hide-details="auto" class="custom-checkbox"
-                        :false-value="1" :true-value="0" v-model="data.TratamientoNoMed" />
+                        :false-value="1" :true-value="0" v-model="data.TratamientoNoMed"
+                        :error-messages="errors.get('TratamientoNoMed')" />
                     <hr class="my-2">
                 </v-col>
                 <v-col cols="12" sm="6" v-if="!data.TratamientoNoMed">
@@ -95,14 +96,21 @@
                 </v-col>
                 <v-col cols="12">
                     <v-checkbox dense label="Recibión educación en diabetes" hide-details="auto" class="custom-checkbox"
-                        :false-value="2" :true-value="1" v-model="data.Educacion" />
+                        :error-messages="errors.get('Educacion')" :false-value="2" :true-value="1"
+                        v-model="data.Educacion" />
                 </v-col>
                 <v-col cols="12" sm="6">
-                    <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdCumplimiento"
-                        :items="indicadores" :error-messages="errors.get('IdCumplimiento')" dense outlined />
+                    <v-select label="Cumplimiento del tratamiento" hide-details="auto" v-model="data.IdIndicador"
+                        :items="indicadores" :error-messages="errors.get('IdIndicador')" dense outlined />
                 </v-col>
             </v-row>
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+                Guardar
+            </v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -113,6 +121,10 @@ export default {
     props: {
         data: {
             type: Object,
+        },
+        idCuenta: {
+            type: Number / String,
+            required: true,
         },
         readonly: {
             type: Boolean,
@@ -126,6 +138,7 @@ export default {
 
     data() {
         return {
+            busy: false,
             title: 'VI.- Tratamiento',
         }
     },
@@ -153,6 +166,24 @@ export default {
                 this.data.Glifozinas = 0;
                 this.data.Agonistas = 0;
                 this.data.OtroTratamiento = '';
+            }
+        },
+        async onSave() {
+            try {
+                this.errors.clear();
+                this.busy = true
+                let params = this.data;
+                console.log(params)
+                const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/tratamiento`, params)
+                this.data.fill(data);
+                this.$toast('success', 'Datos de consulta guardados!')
+            } catch (error) {
+                this.$toast('error', error)
+                if (error.response && error.response.status === 422) {
+                    this.errors.set(this.extractErrors(error.response));
+                }
+            } finally {
+                this.busy = false
             }
         }
     }

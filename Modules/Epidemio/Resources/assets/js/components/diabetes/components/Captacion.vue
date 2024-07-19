@@ -9,63 +9,70 @@
             <v-row dense>
                 <v-col cols="6">
                     <v-text-field label="Fecha Captación" hide-details="auto" v-model="data.FechaCaptacion"
-                        :error-messages="errors.get('FechaCaptacion')" :readonly="readonly" dense outlined />
+                        :error-messages="errors.get('FechaCaptacion')" :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-select label="Tipo caso" hide-details="auto" v-model="data.IdTipoCaso" :items="tiposCasos"
-                        :error-messages="errors.get('IdTipoCaso')" :readonly="readonly" dense outlined />
+                        :error-messages="errors.get('IdTipoCaso')" :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Tiempo enfermedad años" hide-details="auto" v-model="data.TiempoEnfAnios"
-                        v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly" dense
+                        v-mask="'##'" :error-messages="errors.get('TiempoEnfAnios')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Tiempo enfermedad meses" hide-details="auto" v-model="data.TiempoEnfMeses"
-                        v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly" dense
+                        v-mask="'##'" :error-messages="errors.get('TiempoEnfMeses')" :readonly="readonly || busy" dense
                         outlined />
                 </v-col>
                 <v-col cols="3">
                     <v-select label="Tipo diabetes" hide-details="auto" v-model="data.IdTipoDiabetes"
                         :items="tiposDiabetes" @change="changeTipoDiabetes()"
-                        :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly" dense outlined />
+                        :error-messages="errors.get('IdTipoDiabetes')" :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Otro tipo diabetes" hide-details="auto" v-model="data.OtroTipoDiabetes"
                         :disabled="data.IdTipoDiabetes != 7" :error-messages="errors.get('OtroTipoDiabetes')"
-                        :readonly="readonly" dense outlined />
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Peso corporal" type="number" hide-details="auto" v-model="data.Peso"
-                        :error-messages="errors.get('Peso')" :readonly="readonly" dense outlined suffix="Kg." />
+                        :error-messages="errors.get('Peso')" :readonly="readonly || busy" dense outlined suffix="Kg." />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Talla" type="number" hide-details="auto" v-model="data.Talla"
-                        :error-messages="errors.get('Talla')" :readonly="readonly" dense outlined suffix="cm." />
+                        :error-messages="errors.get('Talla')" :readonly="readonly || busy" dense outlined
+                        suffix="cm." />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field label="Perímetro de cintura" hide-details="auto" v-model="data.PerimetroCintura"
-                        :error-messages="errors.get('PerimetroCintura')" :readonly="readonly" dense outlined
+                        :error-messages="errors.get('PerimetroCintura')" :readonly="readonly || busy" dense outlined
                         suffix="cm." />
                 </v-col>
                 <v-col cols="3">
                     <v-text-field :label="`P.A ${rangeStr(vnPS)}/${rangeStr(vnPD)}`" hide-details="auto"
-                        v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly" dense
-                        outlined />
+                        v-model="data.Presion" :error-messages="errors.get('Presion')" :readonly="readonly || busy"
+                        dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="N°Consultas por diabetes (Últimos 12 meses)" hide-details="auto"
                         v-model="data.NroConsultas" :error-messages="errors.get('NroConsultas')" v-mask="'###'"
-                        :readonly="readonly" dense outlined />
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
                 <v-col cols="6">
                     <v-text-field label="N°Hospitalizaciones por diabetes (Últimos 12 meses)" hide-details="auto"
                         v-model="data.NroHospi" :error-messages="errors.get('NroHospi')" v-mask="'###'"
-                        :readonly="readonly" dense outlined />
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
             </v-row>
 
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly">
+                Guardar
+            </v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -76,6 +83,10 @@ export default {
     props: {
         data: {
             type: Object,
+        },
+        idCuenta: {
+            type: Number / String,
+            required: true,
         },
         readonly: {
             type: Boolean,
@@ -90,6 +101,7 @@ export default {
     data() {
         return {
             title: 'II.- FECHA DE CAPTACIÓN',
+            busy: false,
             PESO: 1,    //no
             TALLA: 2,   //no
             PS: 4,
@@ -184,6 +196,23 @@ export default {
             let item = this._valoresNormales.find(x => x.IdTriajeVariable == key) || null
             return item
         },
+        async onSave() {
+            try {
+                this.errors.clear();
+                this.busy = true
+                let params = this.data;
+                const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/captacion`, params)
+                this.data.fill(data);
+                this.$toast('success', 'Datos de consulta guardados!')
+            } catch (error) {
+                this.$toast('error', error)
+                if (error.response && error.response.status === 422) {
+                    this.errors.set(this.extractErrors(error.response));
+                }
+            } finally {
+                this.busy = false
+            }
+        }
     }
 }
 </script>

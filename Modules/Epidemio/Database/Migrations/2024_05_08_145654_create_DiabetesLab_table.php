@@ -14,7 +14,7 @@ class CreateDiabetesLabTable extends Migration
     public function up()
     {
         Schema::create('DiabetesLab', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdLab')->primary();
+            $table->id('IdLab');
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
             $table->string('Glicemia')->nullable();
             $table->string('GlicemiaPostPrandial')->nullable();

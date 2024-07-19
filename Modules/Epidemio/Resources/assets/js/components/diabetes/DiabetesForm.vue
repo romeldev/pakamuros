@@ -6,8 +6,9 @@
                     <v-icon left> {{ icon }} </v-icon> {{ title }}
                 </span>
                 <AtencionField ref="atencionFieldRef" clearable disabledSearched v-model="form.IdCuentaAtencion"
-                    @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly"
+                    @handleItem="(item) => loadByCuenta(item.IdAtencion)" :readonly="readonly || !isCreate"
                     :disableSelectFunction="(x) => x.IdEstadoCuenta != 1" :loading="form.busy"
+                    :error="form.errors.has('IdCuentaAtencion')" :error-messages="form.errors.get('IdCuentaAtencion')"
                     @keydown:enter="searchCuenta()" @click:clear="clearCuenta()">
                 </AtencionField>
                 <v-spacer></v-spacer>
@@ -25,45 +26,51 @@
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 I.-RESUMEN
                             </v-tab>
-                            <v-tab href="#tab-2" :disabled="form.busy">
+                            <v-tab href="#tab-2" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 II.-CAPTACIÓN
                             </v-tab>
-                            <v-tab href="#tab-3" :disabled="form.busy">
+                            <v-tab href="#tab-3" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 III.-LABORATORIO
                             </v-tab>
-                            <v-tab href="#tab-4" :disabled="form.busy">
+                            <v-tab href="#tab-4" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 IV.-COMORBILIDADES
                             </v-tab>
-                            <v-tab href="#tab-5" :disabled="form.busy">
+                            <v-tab href="#tab-5" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 V.-COMPLICACIONES
                             </v-tab>
-                            <v-tab href="#tab-6" :disabled="form.busy">
+                            <v-tab href="#tab-6" :disabled="form.busy || isNull(form.Seguimiento.IdSeguimiento)">
                                 <v-icon>mdi-checkbox-blank-outline</v-icon>
                                 VI.-TRATAMIENTO
                             </v-tab>
                         </v-tabs>
                         <v-tabs-items v-model="tab">
                             <v-tab-item value="tab-1">
-                                <FiliacionPaciente :data="form.Paciente" ref="pacienteRef" />
+                                <FiliacionSeguimiento :data="form.Seguimiento" :idCuenta="form.IdCuentaAtencion"
+                                    :readonly="readonly" ref="seguimientoRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-2">
-                                <Captacion :data="form.Captacion" ref="captacionRef" />
+                                <Captacion :data="form.Captacion" :idCuenta="form.IdCuentaAtencion" :readonly="readonly"
+                                    ref="captacionRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-3">
-                                <Laboratorio :data="form.Laboratorio" ref="LaboratorioRef" />
+                                <Laboratorio :data="form.Laboratorio" :idCuenta="form.IdCuentaAtencion"
+                                    :readonly="readonly" ref="LaboratorioRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-4">
-                                <Comorbilidad :data="form.Comorbilidad" ref="comorbilidadRef" />
+                                <Comorbilidad :data="form.Comorbilidad" :idCuenta="form.IdCuentaAtencion"
+                                    :readonly="readonly" ref="comorbilidadRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-5">
-                                <Complicacion :data="form.Complicacion" ref="complicacionRef" />
+                                <Complicacion :data="form.Complicacion" :idCuenta="form.IdCuentaAtencion"
+                                    :readonly="readonly" ref="complicacionRef" />
                             </v-tab-item>
                             <v-tab-item value="tab-6">
-                                <Tratamiento :data="form.Tratamiento" ref="tratamientoRef" />
+                                <Tratamiento :data="form.Tratamiento" :idCuenta="form.IdCuentaAtencion"
+                                    :readonly="readonly" ref="tratamientoRef" />
                             </v-tab-item>
                         </v-tabs-items>
                     </v-col>
@@ -80,7 +87,7 @@
 import { mapActions, mapState } from "vuex";
 import moment from 'moment';
 import FiliacionIngreso from "./components/FiliacionIngreso.vue";
-import FiliacionPaciente from "./components/FiliacionPaciente.vue";
+import FiliacionSeguimiento from "./components/FiliacionSeguimiento.vue";
 import Captacion from "./components/Captacion.vue";
 import Laboratorio from "./components/Laboratorio.vue";
 import Comorbilidad from "./components/Comorbilidad.vue";
@@ -89,7 +96,7 @@ import Tratamiento from "./components/Tratamiento.vue";
 export default {
     components: {
         FiliacionIngreso,
-        FiliacionPaciente,
+        FiliacionSeguimiento,
         Captacion,
         Laboratorio,
         Comorbilidad,
@@ -107,10 +114,13 @@ export default {
         dataOriginal: null,
         form: new Form({
             IdCuentaAtencion: null,
-            Paciente: {
+            Seguimiento: {
+                IdSeguimiento: null,
+                IdPaciente: null,
                 EESS: null,
                 NroHistoriaClinica: null,
                 NroFicha: null,
+                ApellidosNombres: null,
                 ApellidoPaterno: null,
                 ApellidoMaterno: null,
                 Nombres: null,
@@ -127,7 +137,7 @@ export default {
                 UbigeoRes: null,
                 Direccion: null,
                 Telefono: null,
-                Celular: null,
+                TelefonoAcompanante: null,
                 Asegurado: 2,
                 IdTipoSeguro: null,
                 OtroSeguro: null,
@@ -159,51 +169,51 @@ export default {
                 ColesterolTotal: null,
                 Trigliceridos: null,
                 CreatininaSerica: null,
-                IdEstatus: null,
+                IdEstadoCaso: null,
             },
             Comorbilidad: {
                 HipertensionArt: 0,
-                Obesidad: 0,
-                Displidemia: 0,
-                Anemia: 0,
-                HigadoGraso: 0,
-                EnfTiroidea: 0,
-                Tuberculosis: 0,
-                Tabaquismo: 0,
-                Cancer: 0,
+                Obesidad: null,
+                Dislipidemia: null,
+                Anemia: null,
+                HigadoGraso: null,
+                EnfTiroidea: null,
+                Tuberculosis: null,
+                Tabaquismo: null,
+                Cancer: null,
                 OtroCancer: null,
                 Otros: 0,
                 OtraComorbilidad: null,
             },
             Complicacion: {
                 Evaluado: 2,
-                Neuropatia: 0,
-                NoProliferativa: 0,
-                Proliferativa: 0,
-                SinAmputacion: 0,
-                ConAmputacion: 0,
-                Hipoglicemia: 0,
-                Nefropatia: 0,
-                EnfIsquemica: 0,
-                EnfCerebroVascular: 0,
-                EnfArterial: 0,
+                Neuropatia: null,
+                NoProliferativa: null,
+                Proliferativa: null,
+                SinAmputacion: null,
+                ConAmputacion: null,
+                Hipoglicemia: null,
+                Nefropatia: null,
+                EnfIsquemica: null,
+                EnfCerebroVascular: null,
+                EnfArterial: null,
             },
             Tratamiento: {
                 TratamientoNoMed: false,
-                Metformina: 0,
-                Sulfolinurea: 0,
-                InhibidoresDPP4: 0,
-                InsulinaHuman: 0,
-                InsulinaAnalogas: 0,
-                Glargina100: 0,
-                Glargina300: 0,
-                Lyspro: 0,
-                Glusilina: 0,
-                Aspart: 0,
-                Deglude: 0,
-                Glitazonas: 0,
-                Glifozinas: 0,
-                Agonistas: 0,
+                Metformina: null,
+                Sulfolinurea: null,
+                InhibidoresDPP4: null,
+                InsulinaHuman: null,
+                InsulinaAnalogas: null,
+                Glargina100: null,
+                Glargina300: null,
+                Lyspro: null,
+                Glusilina: null,
+                Aspart: null,
+                Deglude: null,
+                Glitazonas: null,
+                Glifozinas: null,
+                Agonistas: null,
                 OtroTratamiento: null,
                 TiempoAnios: null,
                 TiempoMeses: null,
@@ -249,22 +259,19 @@ export default {
         async openForm(action = 'create', data) {
             this.action = action;
             this.dialog = true;
-            this.form.Paciente.EESS = this.eess;
-            if (data) {
-                this.form.fillMatch(data);
-                await this.find(data.MovNumero);
-            } else {
-                this.form.IdAlmacenOrigen = this.idFarmNSFDefault;
-            }
+            this.form.Seguimiento.EESS = this.eess;
+            if (!data) return;
+            this.form.fillMatch(data);
+            await this.find(data.IdSeguimiento);
         },
-        async find(numero) {
+        async find(id) {
             try {
                 this.form.busy = true;
-                let { data } = await this.form.get(`${this.apiUrl}/${numero}`);
-                this.form.IdTipoConcepto = data.IdTipoConcepto;
-                this.form.IdAlmacenOrigen = data.IdAlmacenOrigen;
-                await this.getAlmacenesByConcept();
+                let { data } = await this.form.get(`${this.apiUrl}/${id}`);
                 this.form.fillMatch(data);
+                await this.$nextTick()
+                this.$refs.seguimientoRef.getProvincias();
+                this.$refs.seguimientoRef.getDistritos();
             } catch (error) {
                 this.$toast2('error', error);
             } finally {
@@ -275,10 +282,13 @@ export default {
             await this.$nextTick();
             try {
                 this.form.busy = true;
-                let { data } = await axios.get(`/epidemio/atencion/diabetes/${IdAtencion}`);
+                let { data } = await axios.get(`/epidemio/diabetes/${IdAtencion}/atencion`);
                 this.handleAtencion(data);
             } catch (error) {
                 this.$toast2('error', error);
+                if (error.response && error.response.status === 422) {
+                    this.form.errors.set(this.extractErrors(error.response));
+                }
             } finally {
                 this.form.busy = false;
             }
@@ -316,29 +326,29 @@ export default {
         },
         async handleAtencion(data) {
             this.form.IdCuentaAtencion = data.IdCuenta;
-            this.form.Paciente.IdPaciente = data.Paciente.IdPaciente;
-            this.form.Paciente.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
-            this.form.Paciente.ApellidoPaterno = data.Paciente.ApellidoPaterno;
-            this.form.Paciente.ApellidoMaterno = data.Paciente.ApellidoMaterno;
-            this.form.Paciente.Nombres = data.Paciente.Nombres;
-            this.form.Paciente.ApellidosNombres = data.Paciente.ApellidosNombres;
-            this.form.Paciente.Sexo = data.Paciente.Sexo;
-            this.form.Paciente.IdSexo = data.Paciente.IdTipoSexo;
-            this.form.Paciente.IdPais = data.Paciente.IdPaisDomicilio;
-            this.form.Paciente.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
-            this.form.Paciente.IdProvincia = data.Paciente.IdProvinciaDomicilio;
-            this.form.Paciente.IdDistrito = data.Paciente.IdDistritoDomicilio;
-            this.form.Paciente.Direccion = data.Paciente.DireccionDomicilio;
-            this.form.Paciente.FechaNacimiento = data.Paciente.FechaNacimiento;
-            this.form.Paciente.Edad = data.Paciente.Edad;
-            this.form.Paciente.IdGradoInstruccion = data.Paciente.IdGradoInstruccion;
-            this.form.Paciente.IdDocIdentidad = data.Paciente.IdDocIdentidad;
-            this.form.Paciente.NroDocumento = data.Paciente.NroDocumento;
-            this.form.Paciente.Telefono = data.Paciente.Telefono;
-            this.form.Paciente.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
+            this.form.Seguimiento.IdPaciente = data.Paciente.IdPaciente;
+            this.form.Seguimiento.NroHistoriaClinica = data.Paciente.NroHistoriaClinica;
+            this.form.Seguimiento.ApellidoPaterno = data.Paciente.ApellidoPaterno;
+            this.form.Seguimiento.ApellidoMaterno = data.Paciente.ApellidoMaterno;
+            this.form.Seguimiento.Nombres = data.Paciente.Nombres;
+            this.form.Seguimiento.ApellidosNombres = data.Paciente.ApellidosNombres;
+            this.form.Seguimiento.Sexo = data.Paciente.Sexo;
+            this.form.Seguimiento.IdSexo = data.Paciente.IdTipoSexo;
+            this.form.Seguimiento.IdPais = data.Paciente.IdPaisDomicilio;
+            this.form.Seguimiento.IdDepartamento = data.Paciente.IdDepartamentoDomicilio;
+            this.form.Seguimiento.IdProvincia = data.Paciente.IdProvinciaDomicilio;
+            this.form.Seguimiento.IdDistrito = data.Paciente.IdDistritoDomicilio;
+            this.form.Seguimiento.Direccion = data.Paciente.DireccionDomicilio;
+            this.form.Seguimiento.FechaNacimiento = data.Paciente.FechaNacimiento;
+            this.form.Seguimiento.Edad = data.Paciente.Edad;
+            this.form.Seguimiento.IdGradoInstruccion = data.Paciente.IdGradoInstruccion;
+            this.form.Seguimiento.IdDocIdentidad = data.Paciente.IdDocIdentidad;
+            this.form.Seguimiento.NroDocumento = data.Paciente.NroDocumento;
+            this.form.Seguimiento.Telefono = data.Paciente.Telefono;
+            this.form.Seguimiento.TieneSeguro = data.Paciente.TieneSeguro ? 1 : 2;
             await this.$nextTick()
-            this.$refs.pacienteRef.getProvincias();
-            this.$refs.pacienteRef.getDistritos();
+            this.$refs.seguimientoRef.getProvincias();
+            this.$refs.seguimientoRef.getDistritos();
             //captacion
             this.form.Captacion.Peso = data.Triaje.Peso;
             this.form.Captacion.Talla = data.Triaje.Talla;
@@ -346,10 +356,11 @@ export default {
             this.form.Captacion.IdTipoEdad = data.Triaje.IdTipoEdad;
             this.form.Captacion.IdTipoSexo = data.Triaje.IdTipoSexo;
             this.form.Captacion.Edad = data.Triaje.Edad;
-            this.form.Captacion.TiempoEnfAnios = data.TiempoEnfermedad[0];
-            this.form.Captacion.TiempoEnfMeses = data.TiempoEnfermedad[1];
+            this.form.Captacion.TiempoEnfAnios = data.TiempoEnfermedad[0] ?? 0;
+            this.form.Captacion.TiempoEnfMeses = data.TiempoEnfermedad[1] ?? 0;
             this.form.Captacion.NroConsultas = data.CEPorDiabetes12Meses;
             this.form.Captacion.NroHospi = data.HospPorDiabetes12Meses;
+            this.form.Captacion.PerimetroCintura = data.TriajePab;
             //laboratorio
             this.form.Laboratorio.Glicemia = data.Laboratorio.Glicemia;
             this.form.Laboratorio.GlicemiaPostPrandial = data.Laboratorio.GlicemiaPostPrandial;
@@ -365,7 +376,7 @@ export default {
             //comorbilidad
             this.form.Comorbilidad.HipertensionArt = data.Comorbilidades.HipertensionArt;
             this.form.Comorbilidad.Obesidad = data.Comorbilidades.Obesidad;
-            this.form.Comorbilidad.Displidemia = data.Comorbilidades.Displidemia;
+            this.form.Comorbilidad.Dislipidemia = data.Comorbilidades.Dislipidemia;
             this.form.Comorbilidad.Anemia = data.Comorbilidades.Anemia;
             this.form.Comorbilidad.HigadoGraso = data.Comorbilidades.HigadoGraso;
             this.form.Comorbilidad.EnfTiroidea = data.Comorbilidades.EnfTiroidea;
@@ -382,6 +393,25 @@ export default {
             this.form.Complicacion.Nefropatia = data.Complicaciones.Nefropatia;
             this.form.Complicacion.EnfIsquemica = data.Complicaciones.EnfIsquemica;
             this.form.Complicacion.EnfCerebroVascular = data.Complicaciones.EnfCerebroVascular;
+            //tratamiento
+            this.form.Tratamiento.TratamientoNoMed = data.Tratamientos.TratamientoNoMed;
+            this.form.Tratamiento.Metformina = data.Tratamientos.Metformina;
+            this.form.Tratamiento.Sulfolinurea = data.Tratamientos.Sulfolinurea;
+            this.form.Tratamiento.InhibidoresDPP4 = data.Tratamientos.InhibidoresDPP4;
+            this.form.Tratamiento.InsulinaHuman = data.Tratamientos.InsulinaHuman;
+            this.form.Tratamiento.InsulinaAnalogas = data.Tratamientos.InsulinaAnalogas;
+            this.form.Tratamiento.Glargina100 = data.Tratamientos.Glargina100;
+            this.form.Tratamiento.Glargina300 = data.Tratamientos.Glargina300;
+            this.form.Tratamiento.Lyspro = data.Tratamientos.Lyspro;
+            this.form.Tratamiento.Glusilina = data.Tratamientos.Glusilina;
+            this.form.Tratamiento.Aspart = data.Tratamientos.Aspart;
+            this.form.Tratamiento.Deglude = data.Tratamientos.Deglude;
+            this.form.Tratamiento.Glitazonas = data.Tratamientos.Glitazonas;
+            this.form.Tratamiento.Glifozinas = data.Tratamientos.Glifozinas;
+            this.form.Tratamiento.Agonistas = data.Tratamientos.Agonistas;
+            this.form.Tratamiento.OtroTratamiento = data.Tratamientos.OtroTratamiento;
+            this.form.Tratamiento.TiempoAnios = data.Tratamientos.TiempoAnios ?? 0;
+            this.form.Tratamiento.TiempoMeses = data.Tratamientos.TiempoMeses ?? 0;
         },
     },
 }

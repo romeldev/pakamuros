@@ -3,15 +3,14 @@
 namespace Modules\Laboratorio\Http\Controllers\v1;
 
 use App\Events\Laboratorio\OrdenEvent;
-use App\SIGH\Models\Common\Atencion;
+use App\Models\Atencion;
 use App\SIGH\Models\Common\RecetaServ;
-use Hamcrest\Type\IsNumeric;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
-use Illuminate\Support\Facades\DB;
 use Modules\Caja\Models\CajaComprobantePago;
 use Modules\Laboratorio\Http\Resources\v1\OrdenListResources;
 use Modules\Laboratorio\Models\v1\Orden;
+use Illuminate\Support\Facades\Validator;
 
 class OrdenController extends Controller
 {
@@ -55,39 +54,22 @@ class OrdenController extends Controller
 
     public function test(Request $request)
     {
-        $test = Orden::storeInCita(749572, null, 738, false);
+        $validator = Validator::make($request->all(), [
+            'IdCuenta' => 'required|numeric',
+        ]);
+        if ($validator->fails()) return response()->json($validator->errors(), 422);
+        $atencion = Atencion::where('IdCuentaAtencion', $request->IdCuenta)->first();
+        $idCuenta = $request->IdCuenta;
+        $idOrden = $atencion->IdRecetaV;
+        $idTomoPrueba = $atencion->cita->IdEmpleadoPrueba;
+        $esPrograma = $atencion->cita->EsPrograma;
+        // dd($idCuenta, $idOrden, $idTomoPrueba, $esPrograma);
+        $test = Orden::storeInCita($idCuenta, $idOrden, $idTomoPrueba, $esPrograma);
         return response()->json([
             'message' => 'Registros actualizados',
             'errors' => 'test'
         ]);
     }
-
-    // public function test(Request $request)
-    // {
-    //     $records = Orden::with('receta')
-    //     ->where('TipoReferencia', 'N° Orden')
-    //     ->whereHas('receta', function ($q) {
-    //         $q->where('idEstado', 1);
-    //     })
-    //     ->whereNotNull('IdReceta')
-    //     ->orderBy('IdOrdenLaboratorio', 'desc')
-    //     ->get();
-    //     $errors = collect();
-    //     foreach ($records as $key => $row) {
-
-    //         $row->despacharReceta();
-    //         // if (ctype_digit($row->CodigoReferencia)) {
-    //         //     $row->IdReceta = $row->CodigoReferencia;
-    //         //     $row->save();
-    //         // }else{
-    //         //     $errors->push($row);
-    //         // }
-    //     }
-    //     return response()->json([
-    //         'message' => 'Registros actualizados',
-    //         'errors' => $errors->toArray()
-    //     ]);
-    // }
 
     public function fix()
     {

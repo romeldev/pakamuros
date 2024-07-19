@@ -11,32 +11,32 @@
                     <v-row dense>
                         <v-col cols="12">
                             <v-text-field label="Glicemia (ayunas)" hide-details="auto" suffix="mg/dL"
-                                v-model="data.Glicemia" :error-messages="errors.get('Glicemia')" :readonly="readonly"
-                                dense outlined />
+                                v-model="data.Glicemia" :error-messages="errors.get('Glicemia')"
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Glicemia post prandial" hide-details="auto" suffix="mg/dL"
                                 v-model="data.GlicemiaPostPrandial" :error-messages="errors.get('GlicemiaPostPrandial')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="TTG (2 horas)" hide-details="auto" suffix="mg/dL" v-model="data.TTG"
-                                :error-messages="errors.get('TTG')" :readonly="readonly" dense outlined />
+                                :error-messages="errors.get('TTG')" :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Hemoglobina glicosilada" hide-details="auto" suffix="%"
                                 v-model="data.HemoGlicolisada" :error-messages="errors.get('HemoGlicolisada')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Microalbuminuria" hide-details="auto" suffix="mg/24 horas"
                                 v-model="data.Microalbuminuria" :error-messages="errors.get('Microalbuminuria')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Proteinuria (24 h)" hide-details="auto" suffix="mg/dL"
                                 v-model="data.Proteinuria" :error-messages="errors.get('Proteinuria')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
@@ -45,38 +45,44 @@
                         <v-col cols="12">
                             <v-text-field label="Colesterol LDL" hide-details="auto" suffix="mg/dL"
                                 v-model="data.ColesterolLDL" :error-messages="errors.get('ColesterolLDL')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Colesterol HGL" hide-details="auto" suffix="mg/dL"
                                 v-model="data.ColesterolHDL" :error-messages="errors.get('ColesterolHDL')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Colesterol total" hide-details="auto" suffix="mg/dL"
                                 v-model="data.ColesterolTotal" :error-messages="errors.get('ColesterolTotal')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Triglicéridos" hide-details="auto" suffix="mg/dL"
                                 v-model="data.Trigliceridos" :error-messages="errors.get('Trigliceridos')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                         <v-col cols="12">
                             <v-text-field label="Creatinina serica" hide-details="auto" suffix="g/24 horas"
                                 v-model="data.CreatininaSerica" :error-messages="errors.get('CreatininaSerica')"
-                                :readonly="readonly" dense outlined />
+                                :readonly="readonly || busy" dense outlined />
                         </v-col>
                     </v-row>
                 </v-col>
                 <v-col cols="12">
                     <v-select label="Estado del caso al momento de la consulta" hide-details="auto"
-                        v-model="data.IdEstatus" :items="estadosCasos" :error-messages="errors.get('IdEstatus')"
-                        :readonly="readonly" dense outlined />
+                        v-model="data.IdEstadoCaso" :items="estadosCasos" :error-messages="errors.get('IdEstadoCaso')"
+                        :readonly="readonly || busy" dense outlined />
                 </v-col>
             </v-row>
 
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+                Guardar
+            </v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -85,8 +91,13 @@ import { Errors } from 'vform';
 import { mapState } from "vuex";
 export default {
     props: {
+        busy: false,
         data: {
             type: Object,
+        },
+        idCuenta: {
+            type: Number / String,
+            required: true,
         },
         readonly: {
             type: Boolean,
@@ -100,6 +111,7 @@ export default {
 
     data() {
         return {
+            busy: false,
             title: 'III.- DATOS DE LABORATORIO',
         }
     },
@@ -108,6 +120,25 @@ export default {
         ...mapState({
             estadosCasos: state => state.epidemio.diabetes.meta.EstadosCasos || [],
         }),
+    },
+    methods: {
+        async onSave() {
+            try {
+                this.errors.clear();
+                this.busy = true
+                let params = this.data;
+                const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/laboratorio`, params)
+                this.data.fill(data);
+                this.$toast('success', 'Datos de consulta guardados!')
+            } catch (error) {
+                this.$toast('error', error)
+                if (error.response && error.response.status === 422) {
+                    this.errors.set(this.extractErrors(error.response));
+                }
+            } finally {
+                this.busy = false
+            }
+        }
     }
 }
 </script>

@@ -14,17 +14,17 @@ class CreateDiabetesComorbilidadesTable extends Migration
     public function up()
     {
         Schema::create('DiabetesComorbilidades', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdComorbilidad')->primary();
+            $table->id('IdComorbilidad');
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
-            $table->boolean('HipertensionArt')->default(false);
-            $table->boolean('Obesidad')->default(false);
-            $table->boolean('Dislipidemia')->default(false);
-            $table->boolean('Anemia')->default(false);
-            $table->boolean('HigadoGraso')->default(false);
-            $table->boolean('EnfTiroidea')->default(false);
-            $table->boolean('Tuberculosis')->default(false);
-            $table->boolean('Tabaquismo')->default(false);
-            $table->boolean('Cancer')->default(false);
+            $table->boolean('HipertensionArt')->nullable();
+            $table->boolean('Obesidad')->nullable();
+            $table->boolean('Dislipidemia')->nullable();
+            $table->boolean('Anemia')->nullable();
+            $table->boolean('HigadoGraso')->nullable();
+            $table->boolean('EnfTiroidea')->nullable();
+            $table->boolean('Tuberculosis')->nullable();
+            $table->boolean('Tabaquismo')->nullable();
+            $table->boolean('Cancer')->nullable();
             $table->string('OtroCancer')->nullable();
             $table->boolean('Otros')->default(false);
             $table->string('OtraComorbilidad')->nullable();

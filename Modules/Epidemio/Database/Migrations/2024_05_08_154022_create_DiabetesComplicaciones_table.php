@@ -14,19 +14,19 @@ class CreateDiabetesComplicacionesTable extends Migration
     public function up()
     {
         Schema::create('DiabetesComplicaciones', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdComplicacion')->primary();
+            $table->id('IdComplicacion');
             $table->foreignId('IdSeguimiento')->constrained('DiabetesSeguimientos', 'IdSeguimiento');
             $table->unsignedTinyInteger('Evaluado')->default(1);
-            $table->boolean('Neuropatia')->default(false);
-            $table->boolean('NoProliferativa')->default(false);
-            $table->boolean('Proliferativa')->default(false);
-            $table->boolean('SinAmputacion')->default(false);
-            $table->boolean('ConAmputacion')->default(false);
-            $table->boolean('Hipoglicemia')->default(false);
-            $table->boolean('Nefropatia')->default(false);
-            $table->boolean('EnfIsquemica')->default(false);
-            $table->boolean('EnfCerebroVascular')->default(false);
-            $table->boolean('EnfArterial')->default(false);
+            $table->boolean('Neuropatia')->nullable();
+            $table->boolean('NoProliferativa')->nullable();
+            $table->boolean('Proliferativa')->nullable();
+            $table->boolean('SinAmputacion')->nullable();
+            $table->boolean('ConAmputacion')->nullable();
+            $table->boolean('Hipoglicemia')->nullable();
+            $table->boolean('Nefropatia')->nullable();
+            $table->boolean('EnfIsquemica')->nullable();
+            $table->boolean('EnfCerebroVascular')->nullable();
+            $table->boolean('EnfArterial')->nullable();
 
             $table->timestamps();
         });

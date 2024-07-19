@@ -2,45 +2,117 @@
 
 namespace Modules\Epidemio\Http\Controllers;
 
-use Illuminate\Http\Request;
 use Illuminate\Routing\Controller;
 use App\SIGH\Models\Common\Atencion;
-use Modules\Epidemio\Http\Requests\DiabetesRequest;
+use Illuminate\Validation\ValidationException;
+use Modules\Epidemio\Http\Requests\Diabetes\CaptacionRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\ComorbilidadRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\ComplicacionRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\LaboratorioRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\SeguimientoRequest;
+use Modules\Epidemio\Http\Requests\Diabetes\TratamientoRequest;
 use Modules\Epidemio\Http\Resources\Diabetes\AtencionShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\CaptacionShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\ComorbilidadShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\ComplicacionShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\DiabetesListResource;
+use Modules\Epidemio\Http\Resources\Diabetes\DiabetesShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\LaboratorioShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\SeguimientoShowResource;
+use Modules\Epidemio\Http\Resources\Diabetes\TratamientoShowResource;
+use Modules\Epidemio\Models\Diabetes\Seguimiento;
+use Modules\Epidemio\Models\EpiCuentaAtencion;
 
 class DiabetesController extends Controller
 {
     public function index()
     {
-        return [];
+        $records = $this->getData(request())->paginate();
+        return DiabetesListResource::collection($records);
     }
 
-    public function store(DiabetesRequest $request)
+    public function show(Seguimiento $diabetes)
     {
-        dd($request->all());
-    }
-
-    public function update(Request $request, $id)
-    {
-        //
-    }
-
-    public function destroy($id)
-    {
-        //
-    }
-
-    public function atencion(Atencion $cuenta)
-    {
-        $cuenta->load([
-            'AtencionCe',
-            'EpiPaciente.CePorDiabetes12Meses',
-            'EpiPaciente.HospPorDiabetes12Meses',
-
-            'medicoIngreso.empleado',
-            'RecetasServ',
+        $diabetes->load([
+            'Captacion',
+            'Laboratorio',
+            'Comorbilidad',
+            'Complicacion',
+            'Tratamiento',
         ]);
 
-        return response()->json(AtencionShowResource::make($cuenta));
+        return response()->json(DiabetesShowResource::make($diabetes));
+    }
+
+    public function atencion(EpiCuentaAtencion $cuenta)
+    {
+        if ($cuenta->SeguimientoDiabetes->IdSeguimiento) {
+            throw ValidationException::withMessages([
+                'IdCuentaAtencion' => ['Esta cuenta ya tiene un seguimiento registrado'],
+            ]);
+        } else {
+            $cuenta->load([
+                'Atencion.RecetasServ',
+                'Atencion.AtencionCe',
+                'Atencion.MedicoIngreso.Empleado',
+                'EpiPaciente.CePorDiabetes12Meses',
+                'EpiPaciente.HospPorDiabetes12Meses',
+            ]);
+
+            return response()->json(AtencionShowResource::make($cuenta));
+        }
+    }
+
+    public function getData($request)
+    {
+        $query = Seguimiento::with([
+            'Captacion',
+            'Laboratorio',
+            'Comorbilidad',
+            'Complicacion',
+            'Tratamiento',
+        ]);
+
+        isset($request->fechaInicio) && $query->whereDate('created_at', '>=', $request->fechaInicio);
+        isset($request->fechaFin) && $query->whereDate('created_at', '<=', $request->fechaFin);
+
+        return $query;
+    }
+
+    public function seguimiento(SeguimientoRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $request->merge(['IdCuentaAtencion' => $cuenta->IdCuentaAtencion]);
+        $record = $cuenta->seguimientoDiabetes->saveData($request);
+        return response(SeguimientoShowResource::make($record));
+    }
+
+    public function captacion(CaptacionRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->captacion->saveData($request);
+        return response(CaptacionShowResource::make($record));
+    }
+
+    public function laboratorio(LaboratorioRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->laboratorio->saveData($request);
+        return response(LaboratorioShowResource::make($record));
+    }
+
+    public function comorbilidad(ComorbilidadRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->comorbilidad->saveData($request);
+        return response(ComorbilidadShowResource::make($record));
+    }
+
+    public function complicacion(ComplicacionRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->complicacion->saveData($request);
+        return response(ComplicacionShowResource::make($record));
+    }
+
+    public function tratamiento(TratamientoRequest $request, EpiCuentaAtencion $cuenta)
+    {
+        $record = $cuenta->seguimientoDiabetes->tratamiento->saveData($request);
+        return response(TratamientoShowResource::make($record));
     }
 }

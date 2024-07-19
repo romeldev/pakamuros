@@ -14,8 +14,10 @@ class CreateDiabetesSeguimientosTable extends Migration
     public function up()
     {
         Schema::create('DiabetesSeguimientos', function (Blueprint $table) {
-            $table->unsignedBigInteger('IdSeguimiento')->primary();
+            $table->id('IdSeguimiento');
+            $table->string('EESS');
             $table->unsignedBigInteger('IdPaciente');
+            $table->unsignedBigInteger('IdCuentaAtencion');
             $table->unsignedMediumInteger('Edad');
             $table->string('TelefonoAcompanante')->nullable();
             $table->unsignedTinyInteger('IdGradoInstruccion');

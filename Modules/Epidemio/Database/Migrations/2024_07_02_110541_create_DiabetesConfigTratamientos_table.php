@@ -3,9 +3,9 @@
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Database\Migrations\Migration;
-use Modules\Epidemio\Database\Seeders\DiabetesConfigComplicacionesTableSeeder;
+use Modules\Epidemio\Database\Seeders\DiabetesConfigTratamientosTableSeeder;
 
-class CreateDiabetesConfigComplicacionesTable extends Migration
+class CreateDiabetesConfigTratamientosTable extends Migration
 {
     /**
      * Run the migrations.
@@ -14,13 +14,13 @@ class CreateDiabetesConfigComplicacionesTable extends Migration
      */
     public function up()
     {
-        Schema::create('DiabetesConfigComplicaciones', function (Blueprint $table) {
+        Schema::create('DiabetesConfigTratamientos', function (Blueprint $table) {
             $table->id();
             $table->string('Parametro');
             $table->json('Codigo');
         });
 
-        $seeder = new DiabetesConfigComplicacionesTableSeeder();
+        $seeder = new DiabetesConfigTratamientosTableSeeder();
         $seeder->run();
     }
 
@@ -31,6 +31,6 @@ class CreateDiabetesConfigComplicacionesTable extends Migration
      */
     public function down()
     {
-        Schema::dropIfExists('DiabetesConfigComplicaciones');
+        Schema::dropIfExists('DiabetesConfigTratamientos');
     }
 }

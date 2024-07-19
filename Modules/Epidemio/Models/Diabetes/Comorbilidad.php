@@ -14,7 +14,7 @@ class Comorbilidad extends ModelBase
         'IdSeguimiento',
         'HipertensionArt',
         'Obesidad',
-        'Displidemia',
+        'Dislipidemia',
         'Anemia',
         'HigadoGraso',
         'EnfTiroidea',
@@ -26,8 +26,38 @@ class Comorbilidad extends ModelBase
         'OtraComorbilidad',
     ];
 
+    protected $casts = [
+        'HipertensionArt' => 'integer',
+        'Obesidad' => 'integer',
+        'Dislipidemia' => 'integer',
+        'Anemia' => 'integer',
+        'HigadoGraso' => 'integer',
+        'EnfTiroidea' => 'integer',
+        'Tuberculosis' => 'integer',
+        'Tabaquismo' => 'integer',
+        'Cancer' => 'integer',
+    ];
+
     public function seguimiento()
     {
         return $this->belongsTo(Seguimiento::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function saveData($request): Self
+    {
+        $this->HipertensionArt = $request->HipertensionArt;
+        $this->Obesidad = $request->Obesidad;
+        $this->Dislipidemia = $request->Dislipidemia;
+        $this->Anemia = $request->Anemia;
+        $this->HigadoGraso = $request->HigadoGraso;
+        $this->EnfTiroidea = $request->EnfTiroidea;
+        $this->Tuberculosis = $request->Tuberculosis;
+        $this->Tabaquismo = $request->Tabaquismo;
+        $this->Cancer = $request->Cancer;
+        $this->OtroCancer = $request->OtroCancer;
+        $this->Otros = $request->Otros;
+        $this->OtraComorbilidad = $request->OtraComorbilidad;
+        $this->save();
+        return $this;
     }
 }

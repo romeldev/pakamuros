@@ -10,29 +10,30 @@
             <v-row dense>
                 <v-col cols="12">
                     <v-checkbox dense label="El caso fue evaluado?" hide-details="auto" class="custom-checkbox"
-                        :false-value="2" :true-value="1" v-model="data.Evaluado" />
+                        color="success" :false-value="2" :true-value="1" v-model="data.Evaluado" />
                     <hr class="my-2">
                 </v-col>
                 <v-col cols="12" sm="6">
                     <v-row dense>
                         <v-col cols="12">
                             <v-checkbox dense label="Polineuropatía" hide-details="auto" class="custom-checkbox"
-                                :false-value="0" :true-value="1" v-model="data.Neuropatia" />
+                                color="success" :false-value="0" :true-value="1" v-model="data.Neuropatia" />
                         </v-col>
                         <v-col cols="12">
-                            <v-checkbox dense label="Retinopatía no proliferativa" hide-details="auto"
-                                class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.NoProliferativa" />
+                            <v-checkbox dense label="Retinopatía no proliferativa" hide-details="auto" color="success"
+                                class="custom-checkbox" :false-value="0" :true-value="1"
+                                v-model="data.NoProliferativa" />
                         </v-col>
                         <v-col cols="12">
-                            <v-checkbox dense label="Retinopatía proliferativa" hide-details="auto"
+                            <v-checkbox dense label="Retinopatía proliferativa" hide-details="auto" color="success"
                                 class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.Proliferativa" />
                         </v-col>
                         <v-col cols="12">
-                            <v-checkbox dense label="Pie diabético (s/amputación)" hide-details="auto"
+                            <v-checkbox dense label="Pie diabético (s/amputación)" hide-details="auto" color="success"
                                 class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.SinAmputacion" />
                         </v-col>
                         <v-col cols="12">
-                            <v-checkbox dense label="Pie diabético (c/amputación)" hide-details="auto"
+                            <v-checkbox dense label="Pie diabético (c/amputación)" hide-details="auto" color="success"
                                 class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.ConAmputacion" />
                         </v-col>
                     </v-row>
@@ -41,28 +42,35 @@
                     <v-row dense>
                         <v-col cols="12">
                             <v-checkbox dense label="Nefrópatia diabética" hide-details="auto" class="custom-checkbox"
-                                :false-value="0" :true-value="1" v-model="data.Nefropatia" />
+                                color="success" :false-value="0" :true-value="1" v-model="data.Nefropatia" />
                         </v-col>
                         <v-col cols="12">
                             <v-checkbox dense label="Enf. isquemica corazón" hide-details="auto" class="custom-checkbox"
-                                :false-value="0" :true-value="1" v-model="data.EnfIsquemica" />
+                                color="success" :false-value="0" :true-value="1" v-model="data.EnfIsquemica" />
                         </v-col>
                         <v-col cols="12">
                             <v-checkbox dense label="Enf. Cerebrovascular" hide-details="auto" class="custom-checkbox"
-                                :false-value="0" :true-value="1" v-model="data.EnfCerebroVascular" />
+                                color="success" :false-value="0" :true-value="1" v-model="data.EnfCerebroVascular" />
                         </v-col>
                         <v-col cols="12">
-                            <v-checkbox dense label="Enf. Arterial periférica" hide-details="auto"
+                            <v-checkbox dense label="Enf. Arterial periférica" hide-details="auto" color="success"
                                 class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.EnfArterial" />
                         </v-col>
                         <v-col cols="12">
                             <v-checkbox dense label="Episodios de hipoglicemia (ultimos 6 meses)" hide-details="auto"
-                                class="custom-checkbox" :false-value="0" :true-value="1" v-model="data.Hipoglicemia" />
+                                color="success" class="custom-checkbox" :false-value="0" :true-value="1"
+                                v-model="data.Hipoglicemia" />
                         </v-col>
                     </v-row>
                 </v-col>
             </v-row>
         </v-card-text>
+        <v-card-actions>
+            <v-spacer></v-spacer>
+            <v-btn color="primary" text @click="onSave" :loading="busy" :disabled="readonly || busy">
+                Guardar
+            </v-btn>
+        </v-card-actions>
     </v-card>
 </template>
 
@@ -72,6 +80,10 @@ export default {
     props: {
         data: {
             type: Object,
+        },
+        idCuenta: {
+            type: Number / String,
+            required: true,
         },
         readonly: {
             type: Boolean,
@@ -85,9 +97,29 @@ export default {
 
     data() {
         return {
+            busy: false,
             title: 'V.- COMPLICACIONES',
         }
     },
+    methods: {
+        async onSave() {
+            try {
+                this.errors.clear();
+                this.busy = true
+                let params = this.data;
+                const { data } = await axios.put(`/epidemio/diabetes/${this.idCuenta}/complicacion`, params)
+                this.data.fill(data);
+                this.$toast('success', 'Datos de consulta guardados!')
+            } catch (error) {
+                this.$toast('error', error)
+                if (error.response && error.response.status === 422) {
+                    this.errors.set(this.extractErrors(error.response));
+                }
+            } finally {
+                this.busy = false
+            }
+        }
+    }
 }
 </script>
 <style scoped>

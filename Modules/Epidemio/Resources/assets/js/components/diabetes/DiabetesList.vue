@@ -20,35 +20,24 @@
             </CDataFilter>
         </v-card-subtitle>
         <v-card-text>
-            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headersComp" autoSearch queryActions
+            <CDataTable :apiResource="apiUrl" ref="dataTable" :headers="headers" autoSearch queryActions
                 :filters="form">
-                <template slot="AlmacenOrigen" slot-scope="{ item }">
-                    {{ item.AlmacenOrigen | capitalize }}
-                </template>
-
-                <template slot="AlmacenDestino" slot-scope="{ item }">
-                    {{ item.AlmacenDestino | capitalize }}
-                </template>
-
-                <template slot="TipoConcepto" slot-scope="{ item }">
-                    {{ item.TipoConcepto | capitalize }}
-                </template>
-
                 <template #FechaCreacion="{ item }">
                     {{ $moment(item.FechaCreacion, "YYYY-MM-DD HH:mm").format("DD/MM/YYYY HH:mm") }}
                 </template>
-                <template #Estado="{ item }">
-                    <v-chip :color="item.EstadoColor" label outlined small>{{ item.Estado }}</v-chip>
+                <template #Progreso="{ item }">
+                    <v-progress-linear v-if="!isNull(item.Progreso)" v-model="item.Progreso"
+                        :color="colorPorcentaje(item.Progreso)" height="20">
+                        <template v-slot:default="{ value }">
+                            <strong>{{ Math.ceil(value) }}%</strong>
+                        </template>
+                    </v-progress-linear>
                 </template>
                 <template #actions="{ item }">
-                    <CDataActionsDial hiddeEdit :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
+                    <CDataActionsDial :hiddeDelete="item.EstadoId == 0" @click="$emit('click:crud', $event, item)"
                         :permissions="permissions">
                         <template #body.prepend>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="TICKET"
-                                @click="formato(item)">
-                                <v-icon>mdi-invoice-text-outline </v-icon>
-                            </v-btn>
-                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="warning" title="OFICIO"
+                            <v-btn v-if="$can(permissions, 'C')" fab x-small color="success" title="OFICIO"
                                 @click="formato(item, 'oficio')">
                                 <v-icon>mdi-file-document </v-icon>
                             </v-btn>
@@ -81,31 +70,18 @@ export default {
         }),
         meta: [],
         headers: [
-            { text: 'N° Movimiento', value: 'MovNumero' },
-            { text: 'Tipo', value: 'MovTipo' },
-            { text: 'Origen', value: 'AlmacenOrigen' },
-            { text: 'Destino', value: 'AlmacenDestino' },
-            { text: 'Tipo Doc.', value: 'TipoDocAbreviatura' },
-            { text: 'N° Documento', value: 'DocumentoNumero' },
-            { text: 'Estado', value: 'Estado' },
-            { text: 'Concepto', value: 'TipoConcepto' },
-            { text: 'Total', value: 'Total' },
-            { text: 'Fecha', value: 'FechaCreacion' },
+            { text: 'N°Cuenta', value: 'IdCuentaAtencion' },
+            { text: 'EESS', value: 'EESS' },
+            { text: 'N°HC', value: 'NroDocumento' },
+            { text: 'N°Archivo', value: 'NroHistoriaClinica' },
+            { text: 'Paciente', value: 'Paciente' },
+            { text: 'Edad', value: 'Edad' },
+            { text: 'Progreso', value: 'Progreso' },
+            { text: 'Fecha Creación', value: 'FechaCreacion' },
+            { text: 'Ultima actualización', value: 'UltimaActualizacion' },
             { text: '', value: 'actions', sortable: false, "width": "1rem" },
         ],
     }),
-    computed: {
-        ...mapState({
-            almacenes: state => state.farmacia.maestras.meta.almacenes || [],
-        }),
-        headersComp() {
-            let headers = this.headers;
-            if (this.form.almacenId) {
-                headers = headers.filter(x => x.value != 'AlmacenDestino');
-            }
-            return headers;
-        },
-    },
     created() {
         this.getMaestras();
         // this.getResources();
@@ -113,7 +89,6 @@ export default {
     methods: {
         ...mapActions({
             getMaestras: "epidemio/diabetes/FETCH_MAESTRAS",
-            fetchCommon: "farmacia/maestras/FETCH_TO_COMMON",
         }),
         clearForm() {
             this.form.reset();
@@ -127,6 +102,11 @@ export default {
         formato(item, formato = 'ticket') {
             let url = `${this.apiUrl}/${item.MovNumero}/${formato}`
             this.$refs.PrintTicket.open(url)
+        },
+        colorPorcentaje(value) {
+            if (value < 50) return 'error'
+            if (value < 80) return 'warning'
+            return 'success'
         },
     },
 };

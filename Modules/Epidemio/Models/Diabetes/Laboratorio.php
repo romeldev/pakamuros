@@ -26,6 +26,11 @@ class Laboratorio extends ModelBase
         'IdEstadoCaso',
     ];
 
+    protected $casts = [
+        'IdSeguimiento' => 'integer',
+        'IdEstadoCaso' => 'integer',
+    ];
+
     public function estado()
     {
         return $this->belongsTo(EstadoCaso::class, 'IdEstadoCaso', 'IdEstadoCaso')->withDefault();
@@ -34,5 +39,23 @@ class Laboratorio extends ModelBase
     public function seguimiento()
     {
         return $this->belongsTo(Seguimiento::class, 'IdSeguimiento', 'IdSeguimiento')->withDefault();
+    }
+
+    public function saveData($request): Laboratorio
+    {
+        $this->Glicemia             = $request->Glicemia;
+        $this->GlicemiaPostPrandial = $request->GlicemiaPostPrandial;
+        $this->TTG                  = $request->TTG;
+        $this->HemoGlicolisada      = $request->HemoGlicolisada;
+        $this->Microalbuminuria     = $request->Microalbuminuria;
+        $this->Proteinuria          = $request->Proteinuria;
+        $this->ColesterolLDL        = $request->ColesterolLDL;
+        $this->ColesterolHDL        = $request->ColesterolHDL;
+        $this->ColesterolTotal      = $request->ColesterolTotal;
+        $this->Trigliceridos        = $request->Trigliceridos;
+        $this->CreatininaSerica     = $request->CreatininaSerica;
+        $this->IdEstadoCaso         = $request->IdEstadoCaso;
+        $this->save();
+        return $this;
     }
 }

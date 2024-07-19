@@ -3,11 +3,13 @@
 namespace Modules\Epidemio\Http\Resources\Diabetes;
 
 use App\SIGH\Models\Common\AtencionDiagnostico;
+use App\SIGH\Models\Common\RecetaFarm;
 use Carbon\Carbon;
 use Illuminate\Http\Resources\Json\JsonResource;
-use Illuminate\Support\Arr;
 use Modules\Epidemio\Models\Diabetes\ConfigComorbilidad;
+use Modules\Epidemio\Models\Diabetes\ConfigComplicacion;
 use Modules\Epidemio\Models\Diabetes\ConfigLab;
+use Modules\Epidemio\Models\Diabetes\ConfigTratamiento;
 
 class AtencionShowResource extends JsonResource
 {
@@ -24,13 +26,15 @@ class AtencionShowResource extends JsonResource
             'IdPaciente' => $this->IdPaciente,
             'IdCuenta' => $this->IdCuenta,
             'Paciente' => new PacienteShowResource($this->EpiPaciente),
-            'Triaje' => new TriajeCeResource($this->atencionCe),
+            'Triaje' => new TriajeCeResource($this->Atencion->AtencionCe),
             //calculados
             'TiempoEnfermedad' => $this->tiempoEnfermedad(),
             'CEPorDiabetes12Meses' => $this->EpiPaciente->cePorDiabetes12Meses->count(),
             'HospPorDiabetes12Meses' => $this->EpiPaciente->hospPorDiabetes12Meses->count(),
             'Laboratorio' => $this->laboratorio(),
             'Comorbilidades' => $this->comorbilidades(),
+            'Complicaciones' => $this->complicaciones(),
+            'Tratamientos' => $this->tratamientos(),
         ];
     }
 
@@ -49,7 +53,7 @@ class AtencionShowResource extends JsonResource
         $values = [];
         $configsLab = ConfigLab::all();
         $codigos = $configsLab->pluck('Codigo');
-        $recetasLab = $this->RecetasServ->where('IdPuntoCarga', 2);
+        $recetasLab = $this->Atencion->RecetasServ->where('IdPuntoCarga', 2);
         $recetasLab->load(['OrdenLab.Examenes' => function ($query) use ($codigos) {
             $query->whereHas('Plantilla', function ($query) use ($codigos) {
                 $query->whereIn('codigo', $codigos->toArray());
@@ -88,15 +92,74 @@ class AtencionShowResource extends JsonResource
             ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
                 $query->where('Codigo', 'D');
             })
-            ->limit(50)
             ->get();
         foreach ($configs as $config) {
-            $values[$config->Parametro] = false;
+            $values[$config->Parametro] = null;
             $temps = $diagnosticos->filter(function ($item) use ($config) {
                 return  in_array(trim($item->diagnostico->CodigoCIE10), $config->Codigo);
             });
             if ($temps->count() == 0) continue;
-            $values[$config->Parametro] = true;
+            $values[$config->Parametro] = 1;
+        }
+        return $values;
+    }
+
+    public function complicaciones(): array
+    {
+        $values = array();
+        $configs = ConfigComplicacion::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $diagnosticos = AtencionDiagnostico::query()
+            ->with(['diagnostico'])
+            ->whereHas('atencion', function ($query) {
+                $query->where('IdPaciente', $this->IdPaciente);
+            })
+            ->whereHas('diagnostico', function ($query) use ($codigos) {
+                $query->whereIn('CodigoCIE10', $codigos);
+            })
+            ->whereHas('subClasificacionDx', function ($query) use ($codigos) {
+                $query->where('Codigo', 'D');
+            })
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = null;
+            $temps = $diagnosticos->filter(function ($item) use ($config) {
+                return  in_array(trim($item->diagnostico->CodigoCIE10), $config->Codigo);
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = 1;
+        }
+        return $values;
+    }
+
+    public function tratamientos(): array
+    {
+        $values = array();
+        $configs = ConfigTratamiento::all();
+        $codigos = $configs->pluck('Codigo')->toArray();
+        $codigos = array_reduce($codigos, 'array_merge', array());
+        $recetas = RecetaFarm::query()
+            ->with(['detalles.item'])
+            ->whereHas('atencion', function ($query) {
+                $query->where('IdPaciente', $this->IdPaciente);
+            })
+            ->whereHas('detalles', function ($query) use ($codigos) {
+                $query->whereHas('item', function ($query) use ($codigos) {
+                    $query->whereIn('Codigo', $codigos);
+                });
+            })
+            ->get();
+        foreach ($configs as $config) {
+            $values[$config->Parametro] = null;
+            $temps = $recetas->filter(function ($item) use ($config) {
+                $exits = $item->detalles->filter(function ($detalle) use ($config) {
+                    return in_array(trim($detalle->item->Codigo), $config->Codigo);
+                });
+                return $exits->count() > 0;
+            });
+            if ($temps->count() == 0) continue;
+            $values[$config->Parametro] = 1;
         }
         return $values;
     }
